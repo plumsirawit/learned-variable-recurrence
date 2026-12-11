@@ -1,0 +1,25 @@
+{
+ "run_id": "T-s17",
+ "model": {
+  "family": "untied",
+  "d": 384,
+  "n_heads": 12,
+  "ffn": 1536,
+  "n_core": 16
+ },
+ "arch": "T",
+ "seed": 17,
+ "budget_flops": 2.4299012358144e+16,
+ "lr": 0.0003,
+ "microbatch": 32,
+ "stages": [
+  {
+   "objective": "ce",
+   "until": 1.0
+  }
+ ],
+ "eval_every_frac": 0.041666666666666664,
+ "protocol_version": "v1",
+ "max_updates": 12000,
+ "patience": 5
+}

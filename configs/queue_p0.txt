@@ -1,0 +1,9 @@
+# P0 queue, seed 17 (order: cheap baselines first; teacher last so it never blocks gates)
+U-s17
+I-F-s17
+II-F-s17
+III-F-s17
+I-A-s17
+II-A-s17
+III-A-s17
+T-s17

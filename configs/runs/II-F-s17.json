@@ -1,0 +1,26 @@
+{
+ "run_id": "II-F-s17",
+ "model": {
+  "family": "gate2",
+  "d": 192,
+  "n_heads": 6,
+  "ffn": 848,
+  "n_stages": 2
+ },
+ "arch": "II",
+ "seed": 17,
+ "budget_flops": 770300706816000.0,
+ "lr": 0.0003,
+ "microbatch": 32,
+ "stages": [
+  {
+   "objective": "fixed",
+   "until": 1.0
+  }
+ ],
+ "eval_every_frac": 0.1,
+ "protocol_version": "v1",
+ "milestones": [
+  0.6
+ ]
+}

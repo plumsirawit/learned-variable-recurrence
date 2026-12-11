@@ -1,0 +1,100 @@
+# Preregistration — LVR (protocol v1)
+
+Status: **DRAFT** (Phase 0). It is final once the line "FROZEN at commit …" below is filled in,
+which happens before the first core (non-pilot) run. After that, changes are appended under
+"Amendments" with a date and reason, before the runs they affect.
+
+## Benchmark (LVR-Synth v1), frozen 2026-12-11
+- Manifest: `benchmarks/manifest.json` (data seed 20261211; per-split sha256 of tokens/labels/difficulty).
+  Generation order per task: test_iid, test_ood, dev_iid, dev_ood, train. Each later split
+  excludes every earlier split's canonical input hashes, and each split is internally deduplicated.
+- Sizes per task: train pool 250,000; dev 2,048 IID + 2,048 OOD; locked test 4,096 IID + 4,096 OOD.
+- Token layout: fixed length 80 = task token + 71 body slots (PAD) + 8 query slots. Vocabulary 48
+  (PAD, QUERY, SEP, START, HOPS, TERM, 4 task tokens, alpha, beta, + - *, numbers 0..31).
+  Output: 32 value classes per query slot; unused slots are masked.
+- T1: random permutation on 32 vertices, canonical ordered (v, f(v)) table, START s, HOPS h.
+  Train/IID h 1–8, OOD 9–16. Diagnostics: cycle length, answer == start.
+- T2: N=8; alpha moves the element at position i to i+1 (mod 8); beta swaps positions 0 and 1;
+  applied left to right. Lengths 1–8 / 9–16, word padded to 16. Diagnostic: greedy reduced length.
+- T3: prefix expressions over F17. Exact max depth via a forced spine; side branches use a shape
+  mixture fixed for all depths: 20% balanced (branch prob. 1), 20% skewed (0), 60% random (0.5).
+  Depth 2–3 / 4–5 (≤ 63 nodes). Diagnostics: shape, node count, zero-valued root.
+- T4: chain of h edges from the start to a terminal, with random labels. The other vertices
+  form short distractor paths (2–4 vertices) that end in a terminal (0.6), a cycle within the
+  path (0.15) or a merge into a uniformly chosen vertex outside the path (0.25). Nothing is
+  reachable from the start except the chain. h 1–8 / 9–16.
+  - *Pre-freeze adjustment (recorded before the freeze).* The first design used long
+    distractor paths and biased merge targets, which allowed degree shortcuts. Picking a random
+    terminal with in-degree ≥ 1 scored 45–54%. After the adjustment, both the
+    max-in-degree-terminal and random-candidate heuristics sit at the candidate floor,
+    15% (h=1) to 28% (h=16). This floor is a known residual shortcut level. A learned
+    bag/linear shortcut baseline will be reported.
+- Locked test: loading needs `LVR_OPEN_TEST=1`. This is a procedural holdout, not cryptographic
+  blinding: the agent can technically read every file.
+
+## Architectures (all counts include embeddings, E, D, heads and merger)
+| ID | d | heads | FFN | blocks | params |
+|---|---|---|---|---|---|
+| U | 192 | 6 | 896 | E + 2 untied core + D | 1,992,352 |
+| I (I-F/I-A) | 192 | 6 | 880 | E + R (2 tied blocks) + D + H | 2,006,216 |
+| II | 192 | 6 | 848 | E + R1 + R2 + D + H1, H2 | 1,995,440 |
+| III | 176 | 4 | 672 | E + R1(root) + R2, R3(leaves) + merge L1 + D + 3 heads | 1,987,192 |
+| III-Mean | 176 | 4 | 720 | as III, symmetric mean merge | 2,009,784 |
+| T | 384 | 12 | 1536 | E + 16 + D | 31,971,872 |
+
+All blocks are pre-norm LayerNorm with bidirectional SDPA attention, GELU FFN and no dropout.
+Positions are fixed sinusoidal, and initialisation is truncated normal (std 0.02, zero biases).
+Heads see the masked mean of non-pad latent tokens plus the mean of the query-slot features,
+through LN → Linear(2d, d/2) → GELU → Linear(d/2, K). Fixed controls keep their (inactive) heads
+in the parameter count; the effective used count excludes them.
+
+## Training (common)
+AdamW (0.9, 0.95), weight decay 0.01 on ≥2-D tensors only, grad clip 1.0, BF16 autocast with
+FP32 loss and FP32 optimizer state. Peak LR 3e-4, 3% warmup, then cosine to 10%, all as functions
+of the *FLOP fraction* of the run budget. Effective batch 128 = 4 microbatches of 32; every
+microbatch holds 8 examples per task. The data stream is deterministic and identical across runs.
+
+- **Budget anchor:** B = logical training FLOPs of U at 6,000 updates × 128, computed analytically
+  as 3 × forward = **7.703e14 FLOPs**. Every student is trained to B. Teacher: up to 12,000 updates
+  (2.43e16 FLOPs), with a dev check every 500 updates and patience 5.
+- **FLOP estimator:** forward MACs per block = 4Ld² + 2L·d·ffn + 2L²d at the fixed padded L=80,
+  plus the readout and heads (and the merger for III); FLOPs = 2 × MACs; training = 3 × forward
+  for trainable parts. Frozen-backbone stages count 1× the backbone forward plus 3× the heads.
+  Gate I exact expectation counts all K applications and all K decodes. This is an analytic
+  estimate; a profiler calibration sample will be added.
+- **Normalised cost:** c = (core block evaluations) / maximum. Gate I: k/8; II: (k1+k2)/16;
+  III: (k1+k2+k3)/16.
+- **Fixed controls (I-F, II-F, III-F):** one uniformly sampled legal schedule per microbatch
+  (independent per node), full task loss, for the whole budget B; checkpoint at 0.60·B.
+  I-F/II-F/III-F at 1.0·B are also the equal-additional-training controls for the adaptive runs.
+- **I-A:** warm start from I-F@0.6 → head-only exact expectation (0.60–0.75) → joint exact
+  expectation (0.75–1.0) with λ=0.1, μ=0.2 (joint only), and γ=0.01 annealed linearly to 0
+  within each stage.
+- **II-A / III-A:** warm start from the fixed control @0.6 → head-only score-function policy
+  gradient (0.60–0.75) → joint (0.75–1.0). Per-task EMA baseline (decay 0.95), detached
+  advantage, λ=0.1, γ=0.01 annealed.
+- **Inference:** argmax heads with a global additive bias −β·c(k), β ∈ {−4,−2,−1,0,1,2,4,8},
+  selected on dev only. Static grids are I {1..8}; II {1,2,4,8}² ∪ {(k,k)}; III root {1,2,3,6} ×
+  leaves {1,2,3,5}². Shuffled controls permute realized schedules within task (frozen seed 4242),
+  plus a global shuffle. The oracle is the cheapest correct static schedule (non-deployable).
+- **Matched anchors:** 4, 8 and 12 block-equivalents at the reference width d=192, plus E/D
+  overhead. They are reported only when both models attain the budget on dev; no interpolation
+  is presented as a measurement.
+- **Statistics:** paired bootstrap over examples, stratified by task × difficulty, 2,000
+  replicates, seed 12345, 95% CI. Seeds: 17 (pilot and preliminary), then 29 and 43 for confirmation.
+
+## Resource profile (owner decision 2026-12-11; amends spec §2)
+- Until Fri 11 Dec 24:00: `nice 19`, idle ionice, shared caps; CPU-only setup work.
+- Sat 12–Sun 13 Dec: equal priority with other users. Spec shared caps (≤ 12 GiB VRAM,
+  ≤ 8 threads, one GPU job) and `nice 15` whenever another user has an active login, a GPU
+  process or a real workload. **Owner-authorized relaxation:** if nobody else has been present
+  for 30 continuous minutes, use up to 75% of the machine (nice 0). The guard re-checks every 60 s,
+  and running chunks yield within about 60 s when someone appears. If the guard fails, the
+  shared caps apply.
+- 14–31 Dec (until 18:00): approved reservation with the owner as highest-priority user. Up to
+  75% of resources by default, up to 90% when useful (**owner-authorized amendment** to the spec's
+  32/36 GiB VRAM reserved caps). Still one GPU job and checkpointable.
+- Weekend GPU-active cap 24 h; December cap 90 h. Tracked in `reports/budget.json`.
+
+## Amendments
+(none yet)
