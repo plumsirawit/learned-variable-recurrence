@@ -40,12 +40,15 @@ def main():
            "budget_flops": cfg["budget_flops"]}
     if "teacher_flops" in ck["state"]:
         res["train_state"]["teacher_flops"] = ck["state"]["teacher_flops"]
+    arrays = {}
     for split in ("dev_iid", "dev_ood"):
         st = to_dev(bench.load(split), a.device)
-        res[split] = full_eval(m, st, split)
+        res[split] = full_eval(m, st, split, arrays)
         if not isinstance(m, Untied) and split == "dev_iid":
             res["parity_max_abs_diff"] = parity_check(m, st[0][:256])
     res["eval_wall_s"] = time.time() - t0
+    import numpy as np
+    np.savez_compressed(rdir / "per_example_dev.npz", **arrays)
     (rdir / "eval_dev.json").write_text(json.dumps(res, indent=1))
     out = REPO / "reports" / "runs"
     out.mkdir(parents=True, exist_ok=True)

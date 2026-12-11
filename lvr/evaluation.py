@@ -125,12 +125,16 @@ def shuffle_within_task(sched, tk, seed=SHUFFLE_SEED, global_=False):
     return out
 
 
-def full_eval(model, split_t: list, tag: str) -> dict:
-    """Everything for one model on one split (tensors from to_dev)."""
+def full_eval(model, split_t: list, tag: str, arrays: dict | None = None) -> dict:
+    """Everything for one model on one split (tensors from to_dev).  If `arrays` is given,
+    per-example correctness (and schedules) are stored there for paired statistics."""
     x, y, tk, df = split_t
+    arrays = {} if arrays is None else arrays
+    arrays[f"{tag}/task"], arrays[f"{tag}/difficulty"] = tk.cpu().numpy(), df.cpu().numpy()
     res = {"split": tag}
     if isinstance(model, Untied):
-        res["untied"], _ = eval_untied(model, x, y, tk, df)
+        res["untied"], em = eval_untied(model, x, y, tk, df)
+        arrays[f"{tag}/untied/em"] = em.cpu().numpy()
         return res
     grid = static_grid(model)
     em_mat, cost_mat = [], []
@@ -141,6 +145,7 @@ def full_eval(model, split_t: list, tag: str) -> dict:
         fl = fwd_flops(model, sch[:1]).item()
         res["static"][",".join(map(str, s))] = summarize(em, ce, fl, tk, df)
         em_mat.append(em.cpu()); cost_mat.append(fl)
+        arrays[f"{tag}/static/{','.join(map(str, s))}/em"] = em.cpu().numpy()
     em_mat = torch.stack(em_mat)                           # [S, N]
     cost = torch.tensor(cost_mat, dtype=torch.float64)
     # oracle over static grid: cheapest correct schedule; if none correct, cheapest schedule
@@ -158,10 +163,19 @@ def full_eval(model, split_t: list, tag: str) -> dict:
         sch = policy_schedules(model, x, beta)
         em, ce = eval_schedule(model, x, y, sch)
         r = summarize(em, ce, fwd_flops(model, sch), tk, df, sched=sch)
+        arrays[f"{tag}/policy/{beta}/em"] = em.cpu().numpy()
+        arrays[f"{tag}/policy/{beta}/sched"] = sch.cpu().numpy()
+        arrays[f"{tag}/policy/{beta}/flops"] = fwd_flops(model, sch).cpu().numpy()
+        r["sched_by_diff"] = {t: {int(d): sch[(tk == t) & (df == d)].float().mean(0).tolist()
+                                  for d in df[tk == t].unique().tolist()} for t in tk.unique().tolist()}
+        r["var_within_task_diff"] = {t: float(np.mean([sch[(tk == t) & (df == d)].float().sum(1).var().item()
+                                                       for d in df[tk == t].unique().tolist()]))
+                                     for t in tk.unique().tolist()}
         if beta == 0:
             shuf = shuffle_within_task(sch, tk)
             em2, ce2 = eval_schedule(model, x, y, shuf)
             r["shuffled_within_task"] = summarize(em2, ce2, fwd_flops(model, shuf), tk, df)
+            arrays[f"{tag}/policy/shuffled/em"] = em2.cpu().numpy()
             shg = shuffle_within_task(sch, tk, global_=True)
             em3, ce3 = eval_schedule(model, x, y, shg)
             r["shuffled_global"] = summarize(em3, ce3, fwd_flops(model, shg), tk, df)
