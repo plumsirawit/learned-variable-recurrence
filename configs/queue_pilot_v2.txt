@@ -1,0 +1,5 @@
+# Diagnostic pilots after P0 v1 failed to learn (budget x10, LR 3e-4 vs 1e-3)
+pilot-U-lr1e-3-10B
+pilot-U-lr3e-4-10B
+pilot-I-lr1e-3-10B
+pilot-I-lr3e-4-10B
