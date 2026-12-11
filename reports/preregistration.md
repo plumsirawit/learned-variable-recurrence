@@ -1,6 +1,6 @@
 # Preregistration — LVR (protocol v1)
 
-Status: **FROZEN** 2026-12-12 00:35 CET, at the commit that adds this line (git log: "preregistration frozen"),
+Status: **FROZEN** 2026-12-12 00:10 CET, at the commit that adds this line (git log: "preregistration frozen"),
 before the first core (non-pilot) run. After that, changes are appended under
 "Amendments" with a date and reason, before the runs they affect.
 
