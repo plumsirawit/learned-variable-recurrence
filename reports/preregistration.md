@@ -1,7 +1,7 @@
 # Preregistration — LVR (protocol v1)
 
-Status: **DRAFT** (Phase 0). It is final once the line "FROZEN at commit …" below is filled in,
-which happens before the first core (non-pilot) run. After that, changes are appended under
+Status: **FROZEN** 2026-12-12 00:35 CET, at the commit that adds this line (git log: "preregistration frozen"),
+before the first core (non-pilot) run. After that, changes are appended under
 "Amendments" with a date and reason, before the runs they affect.
 
 ## Benchmark (LVR-Synth v1), frozen 2026-12-11
@@ -96,5 +96,27 @@ microbatch holds 8 examples per task. The data stream is deterministic and ident
   32/36 GiB VRAM reserved caps). Still one GPU job and checkpointable.
 - Weekend GPU-active cap 24 h; December cap 90 h. Tracked in `reports/budget.json`.
 
+## Phase 0 measurements used for the freeze (2026-12-12)
+- **Overfit, 128 fixed examples:** U reaches 98% train EM in 400 updates. Gates I/II/III reach
+  100% on T1/T3/T4 but are still at about 0% on T2 at 400 updates. Gate I with sampled depths
+  reaches 100% on all tasks at every depth 1, 4 and 8 after 1,500 updates, so the pipeline is
+  correct and T2 memorisation is just slower under recurrence. Fixed depth-1 Gate I (the same
+  architecture as U) reached 38% on T2 at 400 updates. (`reports/overfit.json`)
+- **Throughput** (L40S shared with another user's job, nice 15; `reports/throughput.json`):
+  U 0.034 s/update; I-F 0.076; II-F 0.071; III-F 0.104; Gate I exact head-only 0.055, joint 0.142;
+  II PG joint 0.136; III PG joint 0.238; teacher 0.119. Peak reserved VRAM ≤ 2 GiB.
+  Each student run over B takes under 15 minutes, so B is **not** reduced. The teacher gets the
+  full 12,000-update allowance.
+- **Compute-matched updates** (B / FLOPs per update): U 6,000; I-F about 2,090; II-F about 2,220;
+  III-F about 2,680. Recurrent students therefore see fewer examples, as the spec anticipates
+  (§1). A data-matched comparison (768k examples) is a P1 item for finalists.
+
 ## Amendments
-(none yet)
+- A1 (2026-12-12, before any core run; resource only): the shared-profile VRAM cap is **6 GiB**,
+  lower than the spec's 12 GiB, because measured peaks are ≤ 2 GiB. The GPU is used cooperatively
+  alongside another user's job when free VRAM stays ≥ 12 GiB above our cap and that job's average
+  utilisation is ≤ 80%; otherwise we defer for 5 minutes and re-check. Lowering a cap is allowed
+  by spec §2.
+- A2 (2026-12-12, before any core run): `fixed_sched` was added as an optional training
+  objective for prespecified fixed-schedule controls. It is unused in the P0 configs (sampled
+  schedules are primary).

@@ -57,7 +57,7 @@ def gpu_gate(caps) -> str | None:
             utils.append(gpu_status()["util"])
             time.sleep(4)
         u = sum(utils) / len(utils)
-        if u > 50 and caps.profile != "reserved":
+        if u > 80 and caps.profile != "reserved":
             return f"another user's GPU job is busy (util {u:.0f}%)"
     return None
 

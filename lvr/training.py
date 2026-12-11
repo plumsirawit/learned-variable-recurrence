@@ -201,7 +201,9 @@ class Run:
     def obj_fixed(self, x, y, tk):
         """Sampled legal schedule per microbatch (uniform per node); hard recurrence."""
         m = self.model
-        sched = torch.tensor([[self.rng.randint(1, K) for K in m.node_K]], device=x.device).expand(len(x), -1)
+        fs = self.cfg.get("fixed_sched")         # prespecified fixed schedule (optional control)
+        sched = torch.tensor([fs if fs else [self.rng.randint(1, K) for K in m.node_K]],
+                             device=x.device).expand(len(x), -1)
         out = m.run_schedule(x, sched)
         loss = per_example_ce(out, y)
         if self.teacher is not None:

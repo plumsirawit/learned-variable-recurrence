@@ -139,7 +139,7 @@ def presence(me: str | None = None) -> dict:
 def shared_caps(profile: str, nice: int, reason: str) -> Caps:
     threads = min(8, max(1, ncpus() // 4))
     ram = min(16.0, 0.25 * mem_total_gib())
-    return Caps(profile, nice, threads, 12.0, ram, True, reason, now().isoformat())
+    return Caps(profile, nice, threads, 6.0, ram, True, reason, now().isoformat())  # below spec 12 GiB: our models are small
 
 
 def open_caps(profile: str, reason: str, frac: float = 0.75) -> Caps:

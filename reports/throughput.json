@@ -1,0 +1,65 @@
+{
+ "U/ce": {
+  "s_per_update": 0.0338,
+  "flops_per_update": 128383451136.0,
+  "updates_for_B": 6000,
+  "hours_for_B": 0.056,
+  "mem_gib": 0.82
+ },
+ "I/fixed": {
+  "s_per_update": 0.0762,
+  "flops_per_update": 368418816000.0,
+  "updates_for_B": 2091,
+  "hours_for_B": 0.044,
+  "mem_gib": 1.46
+ },
+ "II/fixed": {
+  "s_per_update": 0.0705,
+  "flops_per_update": 346779942912.0,
+  "updates_for_B": 2221,
+  "hours_for_B": 0.043,
+  "mem_gib": 1.46
+ },
+ "III/fixed": {
+  "s_per_update": 0.1037,
+  "flops_per_update": 287043846144.0,
+  "updates_for_B": 2684,
+  "hours_for_B": 0.077,
+  "mem_gib": 1.46
+ },
+ "I/g1exact_head": {
+  "s_per_update": 0.0545,
+  "flops_per_update": 264370716672.0,
+  "updates_for_B": 2914,
+  "hours_for_B": 0.044,
+  "mem_gib": 1.46
+ },
+ "I/g1exact_joint": {
+  "s_per_update": 0.1419,
+  "flops_per_update": 793054347264.0,
+  "updates_for_B": 971,
+  "hours_for_B": 0.038,
+  "mem_gib": 1.48
+ },
+ "II/pg_joint": {
+  "s_per_update": 0.1357,
+  "flops_per_update": 342161031168.0,
+  "updates_for_B": 2251,
+  "hours_for_B": 0.085,
+  "mem_gib": 1.48
+ },
+ "III/pg_joint": {
+  "s_per_update": 0.238,
+  "flops_per_update": 271748235264.0,
+  "updates_for_B": 2835,
+  "hours_for_B": 0.187,
+  "mem_gib": 1.49
+ },
+ "T/ce": {
+  "s_per_update": 0.119,
+  "flops_per_update": 2024917696512.0,
+  "updates_for_B": 380,
+  "hours_for_B": 0.013,
+  "mem_gib": 1.94
+ }
+}
