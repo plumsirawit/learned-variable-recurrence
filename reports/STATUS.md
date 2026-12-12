@@ -1,7 +1,7 @@
-# STATUS (updated 2026-12-12 14:45 CET)
+# STATUS (updated 2026-12-12 15:40 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
-- **v2-A (8/46 done; T1 + T4 seed 17 complete), full dev:**
+- **v2-A (11/46 done at 15:40; T1 + T4 seed 17 complete, T2 s17 done), full dev:**
   - T1: Gate I + trace = 100% IID / 89.9% OOD / 31.8% far (9–16 hops). U-ans 49/29, U-trace 67/28, I-ans 61/32. **H2a passes on seed 17** (I-trace − U-ans OOD = +0.61 [+0.58, +0.63]). It does not extrapolate to far OOD (2–4× the training length).
   - T4 (n=16): every arm at the 25% floor (I-trace IID 34%). H2a fails; read as lookup learnability, not looping.
   - T2: about 100% IID, OOD ≤6% in every arm (subset).
