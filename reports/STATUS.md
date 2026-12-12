@@ -1,4 +1,13 @@
-# STATUS — LVR autoresearch
+# STATUS (updated 2026-12-12 04:55 CET)
+
+- v1 (frozen): every trained model is at chance, recorded as negative evidence.
+- **H-cap result:** the hand-built Gate-I construction scores 100% on v1 T1/T4 dev IID and OOD with <1k nonzero weights (reports/capacity.md). The v1 failure is learnability, not capacity.
+- v2 learnability probe (CPU, 64 threads): LR 1e-3 makes T2(n=4) learnable (100% IID); pointer lookup (T1/T4) stays hard; RoPE helps T1. Batch 3 is running in `lvr-jobs:pb3` (reports/probe_v2_table.md).
+- Next: freeze v2 (sizes + LR 1e-3 + RoPE), then the answer-only matrix, then the trace arm; capacity constructions for T2/T3 in parallel (CPU).
+- GPU: idle under rule A1e (another user holds about 41 GiB).
+
+---
+
 
 _Last update: 2026-12-12 03:40 CET (Claude)_
 
