@@ -124,6 +124,12 @@ microbatch holds 8 examples per task. The data stream is deterministic and ident
   to 2 GiB when other users' GPU jobs are idle (mean util ≤ 5% over 60 s). Chunks yield the GPU
   whenever device free memory drops below 1 GiB. Pilots were re-queued ahead of the remaining
   teacher chunks (`configs/queue_pilots_then_T.txt`).
+- A1d (2026-12-12 03:40, owner clarification: the reserve protects other jobs from running out of
+  memory; GPU compute is shared freely). The rule now: a 2 GiB device-memory growth reserve
+  normally, and the full 12 GiB for 30 min after the guard sees a new login session by another
+  user. Chunks check device free memory every 15 s and release the GPU if it drops 0.75 GiB below
+  our settled level, or below 0.3 GiB. The orchestrator backs off 180 s after a release. This
+  replaces A1c's idle-utilisation condition.
 - A2 (2026-12-12, before any core run): `fixed_sched` was added as an optional training
   objective for prespecified fixed-schedule controls. It is unused in the P0 configs (sampled
   schedules are primary).

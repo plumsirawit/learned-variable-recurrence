@@ -25,7 +25,9 @@ RUNS = ROOT / "runs"
 CKPT_EVERY_UPDATES = 500
 CKPT_EVERY_S = 600
 CHECK_EVERY_S = 60
-MIN_FREE_GIB = 1.0
+MIN_FREE_GIB = 0.3      # absolute floor of device free memory
+GROWTH_YIELD_GIB = 0.75  # yield if free memory drops this much below our settled level
+MEM_CHECK_S = 15
 
 
 # ---------------- data stream ----------------
@@ -34,9 +36,10 @@ class Sampler:
     Order depends only on (data_seed, task, epoch) so runs see identical data."""
 
     def __init__(self, pool: dict, device, per_task: int = 32, seed: int = bench.DATA_SEED):
-        self.pool = {t: (torch.as_tensor(a["tokens"].astype(np.int64), device=device),
-                         torch.as_tensor(a["labels"].astype(np.int64), device=device),
-                         torch.as_tensor(a["difficulty"].astype(np.int64), device=device))
+        # compact on-device storage (uint8 tokens, int16 labels); converted per batch
+        self.pool = {t: (torch.as_tensor(a["tokens"], device=device),
+                         torch.as_tensor(a["labels"], device=device),
+                         torch.as_tensor(a["difficulty"], device=device))
                      for t, a in pool.items()}
         self.n = {t: len(a["tokens"]) for t, a in pool.items()}
         self.per_task, self.seed, self.cursor = per_task, seed, 0
@@ -63,7 +66,7 @@ class Sampler:
                     break
             idx = torch.cat(idx).to(self.pool[t][0].device)
             tok, lab, _ = self.pool[t]
-            xs.append(tok[idx]); ys.append(lab[idx]); ts.append(torch.full((len(idx),), t, device=idx.device))
+            xs.append(tok[idx].long()); ys.append(lab[idx].long()); ts.append(torch.full((len(idx),), t, device=idx.device))
         self.cursor += self.per_task
         x, y, tk = torch.cat(xs), torch.cat(ys), torch.cat(ts)
         # interleave so every microbatch of 32 has 8 examples per task
@@ -355,8 +358,9 @@ class Run:
         stop = {"sig": False}
         signal.signal(signal.SIGTERM, lambda *_: stop.update(sig=True))
         signal.signal(signal.SIGINT, lambda *_: stop.update(sig=True))
+        signal.signal(signal.SIGHUP, lambda *_: stop.update(sig=True))   # tmux pane closed
         t_start = t_check = t_ck = time.time()
-        u_ck = self.state["updates"]
+        u_ck = u_start = self.state["updates"]
         status = "chunk_end"
         last_t = time.time()
         while True:
@@ -389,6 +393,14 @@ class Run:
                 self.state["nonfinite"] = self.state.get("nonfinite", 0) + 1
                 if self.state["nonfinite"] > 20:
                     status = "failed_nan"; break
+            if self.device == "cuda" and now - getattr(self, "_t_mem", 0) >= MEM_CHECK_S:
+                self._t_mem = now
+                free = torch.cuda.mem_get_info()[0] / 2 ** 30
+                if not hasattr(self, "_steady_free") and self.state["updates"] - u_start >= 20:
+                    self._steady_free = free         # our own footprint has settled
+                ref = getattr(self, "_steady_free", None)
+                if free < MIN_FREE_GIB or (ref is not None and free < ref - GROWTH_YIELD_GIB):
+                    status = "yield"; break          # another job is growing: release device memory
             if now - t_check >= CHECK_EVERY_S or stop["sig"]:
                 t_check = now
                 if stop["sig"] or sentinel("STOP"):
@@ -398,8 +410,6 @@ class Run:
                 c = current_caps()
                 if not c.gpu_allowed or c.nice > frac0_nice:
                     status = "yield"; break
-                if self.device == "cuda" and torch.cuda.mem_get_info()[0] / 2 ** 30 < MIN_FREE_GIB:
-                    status = "yield"; break          # someone else needs device memory: release
 
             if self.state["updates"] - u_ck >= CKPT_EVERY_UPDATES or now - t_ck >= CKPT_EVERY_S:
                 self.save(); t_ck, u_ck = now, self.state["updates"]

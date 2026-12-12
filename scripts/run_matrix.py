@@ -15,15 +15,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lvr.notify import send  # noqa: E402
-from lvr.resources import REPO, ROOT, current_caps, gpu_status, presence, sentinel  # noqa: E402
+from lvr.resources import REPO, ROOT, current_caps, gpu_status, recent_new_login, sentinel  # noqa: E402
 
 PY = str(ROOT / "venv" / "bin" / "python")
 LEDGER = REPO / "reports" / "experiment_ledger.tsv"
 BUDGET = REPO / "reports" / "budget.json"
 LOG = ROOT / "orchestrator.log"
 RESERVE_GIB = 12.0
-RELAXED_RESERVE_GIB = 2.0
-IDLE_UTIL = 5.0
+GROWTH_RESERVE_GIB = 2.0
 COLS = ["run_id", "arch", "seed", "objective", "params", "parent", "status", "updates", "examples",
         "train_flops", "budget_frac", "gpu_active_h", "peak_reserved_gib", "dev_iid", "dev_ood",
         "test", "commit", "config", "artifacts", "finished"]
@@ -43,32 +42,23 @@ def run_status(rid):
 
 def gpu_gate(caps) -> str | None:
     """None if we may start a GPU chunk now, else reason to defer.
-    Reserve for others: RESERVE_GIB (12) normally.  Owner guidance (2026-12-12): 12 GiB is an upper
-    bound; a smaller reserve (RELAXED_RESERVE_GIB) is used when the other GPU job is idle
-    (mean util <= IDLE_UTIL over a 60 s sample).  Running chunks yield if device free memory
-    drops below MIN_FREE_GIB (see training.py), so a waking job can reclaim memory promptly."""
+    The reserve is *device memory* kept free so other users' jobs can grow or start (an OOM in
+    their job would be real interference); GPU compute is shared freely.  Owner guidance
+    (2026-12-12): 12 GiB is an upper bound.  Rule: GROWTH_RESERVE_GIB normally; the full
+    RESERVE_GIB for 30 min after the guard sees a new login by another user.  Running chunks
+    check device free memory every 15 s and yield below MIN_FREE_GIB (training.py)."""
     try:
         g = gpu_status()
-        pres = presence()
     except Exception as e:  # noqa: BLE001
-        return f"gpu/presence check failed: {e!r}"
+        return f"gpu check failed: {e!r}"
     free_gib = (g["total_mib"] - g["used_mib"]) / 1024
     if caps.profile == "reserved":
         return None if free_gib >= caps.vram_gib * 0.5 else f"free VRAM {free_gib:.1f} GiB too low"
-    u = None
-    if pres["other_gpu_procs"]:
-        utils = []
-        for _ in range(12):
-            utils.append(gpu_status()["util"])
-            time.sleep(5)
-        u = sum(utils) / len(utils)
-        if u > 80:
-            return f"another user's GPU job is busy (util {u:.0f}%)"
-    reserve = RELAXED_RESERVE_GIB if (u is not None and u <= IDLE_UTIL) else RESERVE_GIB
+    new_login = recent_new_login()
+    reserve = RESERVE_GIB if new_login else GROWTH_RESERVE_GIB
     if free_gib - caps.vram_gib < reserve:
-        return f"free VRAM {free_gib:.1f} GiB leaves < {reserve} GiB reserve after our cap (util {u})"
-    if reserve != RESERVE_GIB:
-        log(f"relaxed reserve {reserve} GiB: other GPU job idle (util {u:.1f}%), free {free_gib:.1f} GiB")
+        return (f"free VRAM {free_gib:.1f} GiB leaves < {reserve} GiB reserve after our cap"
+                + (" (recent new login)" if new_login else ""))
     return None
 
 
@@ -182,6 +172,9 @@ def main():
         st = run_status(rid)
         if status == "stop":
             log("stopped"); return
+        if status == "yield":
+            log(f"{rid} yielded (profile change or another job needs GPU memory); backing off 180 s")
+            time.sleep(180)
         if status in ("done", "failed_nan"):
             finish(rid, cfg, st)
         elif status in ("crashed", "unknown"):

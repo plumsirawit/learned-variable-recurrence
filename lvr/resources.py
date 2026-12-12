@@ -101,7 +101,7 @@ def presence(me: str | None = None) -> dict:
     """
     me = me or pwd.getpwuid(os.getuid()).pw_name
     human = {p.pw_name for p in pwd.getpwall() if p.pw_uid >= 1000 and p.pw_name != "nobody"}
-    sessions = 0
+    sessions, sids = 0, []
     for line in _run(["loginctl", "list-sessions", "--no-legend"]).splitlines():
         parts = line.split()
         if len(parts) < 3:
@@ -112,6 +112,7 @@ def presence(me: str | None = None) -> dict:
         state = _run(["loginctl", "show-session", sid, "-p", "State", "--value"]).strip()
         if state in ("active", "online"):
             sessions += 1
+            sids.append(sid)
     gpu = gpu_status()
     other_gpu = sum(1 for pid, _ in gpu["apps"] if _pid_user(pid) not in (me, None))
     other_cpu = own_cpu = other_rss = 0.0
@@ -127,6 +128,7 @@ def presence(me: str | None = None) -> dict:
     busy = other_cpu > CPU_ACTIVE_PCT or other_rss > RSS_ACTIVE_GIB
     return {
         "other_sessions": sessions,
+        "other_session_ids": sids,     # opaque login-session ids (no identities), for new-login detection
         "other_gpu_procs": other_gpu,
         "other_cpu_pct": round(other_cpu, 1),
         "other_busy": busy,
@@ -189,6 +191,13 @@ def guard_tick() -> Caps:
         state["last_error"] = repr(e)
     if pres is None or pres["present"]:
         last_other = time.time()
+    if pres is not None:
+        prev_ids = set(state.get("presence", {}) and state["presence"].get("other_session_ids", []) or [])
+        new = set(pres["other_session_ids"]) - prev_ids
+        if new and "presence" in state:
+            state["last_new_login"] = time.time()
+            with open(LOG_PATH, "a") as f:
+                f.write(f"{now().isoformat()}\tnew login session(s) by another user: {len(new)}\n")
     caps = decide(now(), pres, last_other)
     prev = state.get("profile")
     state.update(last_other_seen=last_other, profile=caps.profile, presence=pres)
@@ -198,6 +207,15 @@ def guard_tick() -> Caps:
         with open(LOG_PATH, "a") as f:
             f.write(f"{caps.updated}\t{prev}->{caps.profile}\t{caps.reason}\n")
     return caps
+
+
+def recent_new_login(window_s: float = 1800) -> bool:
+    """True if the guard saw a new login session by another user within window_s."""
+    try:
+        st = json.loads(STATE_PATH.read_text())
+        return time.time() - st.get("last_new_login", 0) < window_s
+    except Exception:  # noqa: BLE001
+        return True                     # fail safe: assume someone new may need memory
 
 
 def current_caps(max_age_s: float = 300) -> Caps:
