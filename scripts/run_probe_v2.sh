@@ -11,9 +11,9 @@ n=0
 while IFS= read -r s; do
   [ -z "$s" ] && continue
   if [ "$other" -gt 6400 ]; then
-    OMP_NUM_THREADS=8 nice -n 15 ionice -c 3 $PY scripts/probe_v2.py "$s"
+    OMP_NUM_THREADS=${THREADS:-8} nice -n 15 ionice -c 3 $PY scripts/probe_v2.py "$s"
   else
-    OMP_NUM_THREADS=8 nice -n 15 ionice -c 3 $PY scripts/probe_v2.py "$s" &
+    OMP_NUM_THREADS=${THREADS:-8} nice -n 15 ionice -c 3 $PY scripts/probe_v2.py "$s" &
     n=$((n+1)); if [ $n -ge 8 ]; then wait -n; n=$((n-1)); fi
   fi
 done < "$1"

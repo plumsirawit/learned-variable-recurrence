@@ -45,7 +45,10 @@ def main():
         return head + win2 + toks[1 + n + 1 + mw:]
 
     def batch(rng, diffs, n, train=False):
-        ex = [gen(rng, rng.choice(list(diffs)), **kw) for _ in range(n)]
+        if train and spec.get("n_choices"):
+            ex = [gen(rng, rng.choice(list(diffs)), **dict(kw, n=rng.choice(spec["n_choices"]))) for _ in range(n)]
+        else:
+            ex = [gen(rng, rng.choice(list(diffs)), **kw) for _ in range(n)]
         if train and spec.get("t2_offset") and spec["task"] == 2:
             for e in ex:
                 e.tokens = shift_t2(rng, e.tokens)
@@ -58,10 +61,19 @@ def main():
     # Gate I "oracle depth" probe: loop k = depth_mult * difficulty (one difficulty per batch)
     dm = spec.get("depth_mult", 1)
 
+    inject = spec.get("inject", False)
+
+    def rstep(z, z0, mm):
+        return m.R(z + z0, mm) - z0 if inject else m.R(z, mm)
+
     def fwd(x, d=None):
         if mname == "U":
             return m(x)
-        return m.forward_at_depth(x, int(dm * d))
+        z, keep, mm = m.encode(x)
+        z0 = z
+        for _ in range(int(dm * d)):
+            z = rstep(z, z0, mm)
+        return m.decode(z, mm)
 
     use_trace = spec.get("trace", False)
 
@@ -73,7 +85,7 @@ def main():
         for b in range(B):
             t = xl[b]
             if spec["task"] == 1:
-                n = kw.get("n", D.N_VERT)
+                n = (t.index(D.START) - 1) // 2
                 succ = [t[1 + 2 * v + 1] - D.NUM0 for v in range(n)]
                 v = t[1 + 2 * n + 1] - D.NUM0
                 for i in range(k):
@@ -91,10 +103,11 @@ def main():
 
     def trace_loss(x, k):
         z, keep, mm = m.encode(x)
+        z0 = z
         tl = trace_labels(x, k)
         tot = 0.0
         for i in range(k):
-            z = m.R(z, mm)
+            z = rstep(z, z0, mm)
             tot = tot + per_example_ce(m.decode(z, mm), tl[:, i]).mean()
         return tot / k
 

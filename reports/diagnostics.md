@@ -43,3 +43,17 @@ bit-identical. It becomes a protocol change only if adopted uniformly in a v2 am
 - Trace-supervised T1: n=8 47% IID (3.5k steps), n=16 and n=32 at chance. Each iteration is
   a one-hop content lookup, and that primitive itself learns slowly (U needed about 15k steps for
   1 hop at n=8). The T1 bottleneck is *learning lookup*, not composing it.
+
+## Trace batch final + positional test (2026-12-12 06:55)
+- T2 trace (n=8, train 1–4): OOD 1%. With random word offsets (all slots seen): OOD 2%.
+  **Positional coverage is not the cause.**
+- T2 trace with v1 lengths (train 1–8): length 9 67%, 10 13%, then 0. The loop extrapolates
+  about 1 step. Hypothesis: the step counter / letter pointer is held in an unanchored latent
+  form that drifts outside the trained range.
+- Literature: looped transformers that length-generalize use **input injection** (re-adding
+  the input embedding at every iteration) and per-step-local algorithms (Fan et al. 2024,
+  "Looped Transformers for Length Generalization"). Our Gate I has no input injection.
+  Batch 6 tests z_{t+1} = R(z_t + z0) - z0 (answer-only and trace), plus T1 lookup
+  learnability fixes (n-curriculum {4,6,8}, batch 128).
+- T1 trace n=8: 74% IID at 6k steps (U answer-only 13%), so traces do help T1, but
+  n=16 and n=32 stay at chance: lookup over larger tables is not found in 6k steps.
