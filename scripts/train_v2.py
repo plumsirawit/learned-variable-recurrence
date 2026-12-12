@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Protocol v2 trainer (CPU or GPU): single-task, on-the-fly data (eval hashes excluded),
 models U / I, arms ans (final answer only) / trace (per-iteration targets).
-Usage: train_v2.py '<json spec>'   spec: name, task, model, arm, seed, [steps, bs, lr, threads, renorm, loopln]
+Usage: train_v2.py '<json spec>'   spec: name, task, model, arm, seed, [steps, bs, lr, threads, renorm, loopln, disc]
 Writes $LVR_STORE/runs_v2/<name>/{log.jsonl, weights.pt, dev_per_example.npz, result.json}
 and reports/v2_runs/<name>.json.  Resumable: restarts from ckpt.pt if present.
 """
@@ -46,6 +46,12 @@ def main():
     loopln = spec.get("loopln", False)  # v2-B option: learnable LayerNorm on each loop output; off in v2-A
     if loopln:
         m.loop_ln = torch.nn.LayerNorm(MODEL_CFGS[mname]["d"])
+    disc = spec.get("disc", False)  # v2-B option: discrete interface state, z_t = R(z0 + E[v_{t-1}]); off in v2-A
+    NULL = D.NUM_CLASSES
+    if disc:
+        assert mname == "I"
+        m.state_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS[mname]["d"])
+        torch.nn.init.normal_(m.state_emb.weight, std=0.02)
     opt = torch.optim.AdamW([{"params": [p for p in m.parameters() if p.dim() >= 2], "weight_decay": 0.01},
                              {"params": [p for p in m.parameters() if p.dim() < 2], "weight_decay": 0.0}],
                             lr=lr, betas=(0.9, 0.95))
@@ -55,6 +61,16 @@ def main():
         st = torch.load(ck, weights_only=False)
         m.load_state_dict(st["model"]); opt.load_state_dict(st["opt"]); step0 = st["step"]
         rng.setstate(st["rng"]); torch.set_rng_state(st["trng"])
+
+    def used_slots(x):
+        u = torch.zeros((x.shape[0], D.N_QUERY), dtype=torch.bool)
+        if task in (1, 4):
+            u[:, 0] = True
+        elif task == 2:
+            u[:, :T["kw"]["n"]] = True
+        else:
+            raise ValueError("disc needs a trace task")
+        return u
 
     def sample(d):
         toks, labs = [], []
@@ -69,6 +85,25 @@ def main():
         """Returns final logits and summed auxiliary trace loss."""
         z, keep, mm = m.encode(x)
         aux, naux = 0.0, 0
+        if disc:
+            # Counter-free loop: every iteration restarts from the encoder output z0 plus an embedding
+            # of the previous discrete state (decoded query slots). Train: teacher-forced with the
+            # trace; eval: argmax rollout. `used` marks the answer slots (others stay NULL).
+            z0, QS = z, D.QUERY_START
+            used = used_slots(x)
+            v = torch.full((x.shape[0], D.N_QUERY), NULL, dtype=torch.long)
+            for i in range(k):
+                zi = z0.clone()
+                zi[:, QS:QS + D.N_QUERY] = zi[:, QS:QS + D.N_QUERY] + m.state_emb(v)
+                lg = m.decode(m.R(zi, mm), mm)
+                if trace is not None and m.training:
+                    if i < k - 1:
+                        aux = aux + per_example_ce(lg, trace[:, i]).mean(); naux += 1
+                    tv = trace[:, i]
+                    v = torch.where(tv == D.IGNORE, torch.full_like(tv, NULL), tv)
+                else:
+                    v = torch.where(used, lg.argmax(-1), torch.full_like(v, NULL))
+            return lg, aux, naux
         if mname == "U":
             for j, blk in enumerate(m.core.blocks):
                 z = blk(z, mm)

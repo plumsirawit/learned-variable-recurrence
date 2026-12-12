@@ -117,3 +117,10 @@ bit-identical. It becomes a protocol change only if adopted uniformly in a v2 am
 | cos | – | .67 | .77 | .85 | .88 | .91 | .93 | .96 | .97 | .99 | .995 | .999 |
 
 The same signature: the norm grows about 12 per iteration, and the step fails gradually once ‖z‖ leaves the trained range (≤142). Seed 18 tolerates more overshoot (exact to about 1.4×, half-accuracy at about 1.75× the trained norm). For s17 those figures are about 1.25× and 1.45×. Its state also changes more per step (lower cos), i.e. less of the state is a static accumulated residual. Accuracy collapses as cos → 1, when the update becomes negligible relative to the accumulated state. Both seeds support the norm/accumulation account.
+
+## v2-B fix probes, first results (2026-12-12 23:59)
+
+- `renorm` (hard per-token RMS reset each iteration), T1 s17 final: IID 52.7 / OOD 23.2 / far 17.1, against the baseline's 100 / 89.9 / 31.8. It **hurts learning badly**: only 1-hop is learned (96.6%).
+- `loopln` (learnable LayerNorm on each loop output): 16 / 13 at 2k steps, against a baseline of 50 / 28 at 2k. Also impaired so far; still running.
+- Reading: in this setup, SGD seems to *use* the growing residual (norm as a counter or scaffold) to learn the step. Bounding the norm removes that scaffold instead of yielding a counter-free step.
+- New probe, `disc` (discrete interface state): each iteration restarts from the encoder output, z_t = R(z0 + E[v_{t-1}]) with v = the decoded query-slot values (argmax at test; teacher-forced with traces in training). Nothing accumulates across iterations, so no continuous counter can exist. This mirrors the hand-built construction. Run `v2B_I_disc_t1_s17` (lvr-jobs:v2Bdc, 6 threads). For T2 the decoded array alone is not a sufficient state (the next letter position is needed), so T2 needs a consumed-marker state. Deferred.
