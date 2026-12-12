@@ -1,0 +1,8 @@
+{"name":"b2_t1_n8_lr1e-3","task":1,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3}
+{"name":"b2_t1_n8_lr1e-3_rope","task":1,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
+{"name":"b2_t1_n8_lr3e-3","task":1,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":3e-3}
+{"name":"b2_t2_p4_lr1e-3","task":2,"kw":{"n":4},"iid":[1,4],"ood":[5,8],"lr":1e-3}
+{"name":"b2_t2_p4_lr1e-3_rope","task":2,"kw":{"n":4},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
+{"name":"b2_t3_p17_lr1e-3","task":3,"kw":{"p":17},"iid":[1,2],"ood":[3,3],"lr":1e-3}
+{"name":"b2_t3_p5_lr1e-3","task":3,"kw":{"p":5},"iid":[1,2],"ood":[3,3],"lr":1e-3}
+{"name":"b2_t4_n16_lr1e-3","task":4,"kw":{"n":16},"iid":[1,4],"ood":[5,8],"lr":1e-3}
