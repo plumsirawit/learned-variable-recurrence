@@ -129,7 +129,8 @@ def finish(rid, cfg, st):
             f"Dev headline (exact match, macro over 4 tasks):\n{json.dumps(head, indent=1)}\n\n"
             "Dev results are preliminary; the locked test split is unopened.\n"
             "Details: reports/runs/<run>.json and reports/experiment_ledger.tsv in the repo.\n")
-    send(f"Run finished: {rid}", body)
+    if os.environ.get("LVR_EMAIL_PER_RUN") == "1":   # default off: results are batched into hourly reports
+        send(f"Run finished: {rid}", body)
     log(f"finished {rid}: {json.dumps(head)}")
 
 
