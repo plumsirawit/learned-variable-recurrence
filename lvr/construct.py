@@ -189,3 +189,130 @@ def evaluate(model, split: dict, task: int, k=None, bs=256):
     acc = (p == y)
     return {"em": float(acc.mean()), "by_d": {int(d): float(acc[diff == d].mean()) for d in np.unique(diff)},
             "mean_k": float(kk.mean())}
+
+
+# ------------------------------------------------------------------ T2 permutation words
+class PermWord:
+    """Gate-I construction for T2: no step counter.  One iteration = consume the leftmost
+    unconsumed letter and apply it to the array held at the query slots.
+
+    z: TOK(48) | POS(80) | ARR(32) array value at query slots | C(1) consumed flag at letter slots
+       | A,B (2) letter just read (query slots) | PREV(32), PARTNER(32) | LD(1) "left neighbour is
+       done" (consumed letter or SEP)
+    Head 1 (read): query slots attend to the leftmost unconsumed letter; a null key at SEP wins
+       when every letter is consumed, giving A=B=0: the step is then the identity, so any
+       k >= word length is correct (absorbing; constant k = MAX_WORD).
+    Head 2 (left): every position reads C+SEP of position j-1 -> LD.
+    Heads 3/4: query slot i reads ARR of slot i-1 (mod n) -> PREV; slots 0/1 read each other -> PARTNER.
+    MLP (ReLU, exact on 0/1 values): ARR += A*(PREV-ARR) + B*S*(PARTNER-ARR) (S = slot 0 or 1);
+       C += [letter unconsumed and LD]; then clear A, B, PREV, PARTNER, LD.
+    """
+
+    def __init__(self, n: int = D.N_PERM, max_word: int = D.MAX_WORD):
+        self.n, self.mw = n, max_word
+        L = self.L = Layout([("TOK", D.VOCAB_SIZE), ("POS", D.SEQ_LEN), ("ARR", 32), ("C", 1), ("A", 1), ("B", 1),
+                             ("PREV", 32), ("PART", 32), ("LD", 1)])
+        d = L.d
+        T0, P0 = L["TOK"].start, L["POS"].start
+        q0 = D.QUERY_START
+        w0 = 1 + n + 1                                          # first word slot
+        a, b, C, LD = L["A"].start, L["B"].start, L["C"].start, L["LD"].start
+        # E: query slot i copies the array token at position 1+i
+        self.E = Attn(d, D.SEQ_LEN)
+        for i in range(D.N_QUERY):
+            if i < n:
+                self.E.Wq[P0 + q0 + i, i] = 1.0
+                self.E.Wk[P0 + 1 + i, i] = 1.0
+        self.E.Wv = np.zeros((d, 32)); self.E.Wo = np.zeros((32, d))
+        for v in range(32):
+            self.E.Wv[T0 + D.NUM0 + v, v] = 1.0; self.E.Wo[v, L["ARR"].start + v] = 1.0
+        # R head 1: leftmost unconsumed letter (null key at SEP)
+        self.H1 = Attn(d, 1)
+        self.H1.Wq[T0 + D.QUERY, 0] = 1.0
+        for tok in (D.ALPHA, D.BETA):
+            self.H1.Wk[T0 + tok, 0] = 16.0
+        self.H1.Wk[C, 0] = -16.0
+        for j in range(max_word):
+            self.H1.Wk[P0 + w0 + j, 0] = -0.5 * j
+        self.H1.Wk[T0 + D.SEP, 0] = 8.0
+        self.H1.Wv = np.zeros((d, 2)); self.H1.Wo = np.zeros((2, d))
+        self.H1.Wv[T0 + D.ALPHA, 0] = 1.0; self.H1.Wv[T0 + D.BETA, 1] = 1.0
+        self.H1.Wo[0, a] = 1.0; self.H1.Wo[1, b] = 1.0
+        # head 2: read left neighbour's (C + SEP) into LD
+        self.H2 = Attn(d, D.SEQ_LEN)
+        for j in range(1, D.SEQ_LEN):
+            self.H2.Wq[P0 + j, j] = 1.0
+            self.H2.Wk[P0 + j - 1, j] = 1.0
+        self.H2.Wv = np.zeros((d, 1)); self.H2.Wo = np.zeros((1, d))
+        self.H2.Wv[C, 0] = 1.0; self.H2.Wv[T0 + D.SEP, 0] = 1.0; self.H2.Wo[0, LD] = 1.0
+        # heads 3/4: PREV (slot i-1 mod n), PARTNER (0<->1)
+        self.H3, self.H4 = Attn(d, D.SEQ_LEN), Attn(d, D.SEQ_LEN)
+        for i in range(n):
+            self.H3.Wq[P0 + q0 + i, i] = 1.0; self.H3.Wk[P0 + q0 + (i - 1) % n, i] = 1.0
+            partner = {0: 1, 1: 0}.get(i, i)
+            self.H4.Wq[P0 + q0 + i, i] = 1.0; self.H4.Wk[P0 + q0 + partner, i] = 1.0
+        for H, dst in ((self.H3, "PREV"), (self.H4, "PART")):
+            H.Wv = np.zeros((d, 32)); H.Wo = np.zeros((32, d))
+            for v in range(32):
+                H.Wv[L["ARR"].start + v, v] = 1.0; H.Wo[v, L[dst].start + v] = 1.0
+        # MLP
+        units = []                      # (input weights dict, bias, output dict)
+        G = 10.0                        # gate: (isQuery - 1) * G added to array units
+        def u(win, bias, wout):
+            units.append((win, bias, wout))
+        for c in range(32):
+            ARRc, PREVc, PARTc = L["ARR"].start + c, L["PREV"].start + c, L["PART"].start + c
+            gq = {T0 + D.QUERY: G}
+            u({PREVc: 1, a: 1, **gq}, -1 - G, {ARRc: 1})
+            u({ARRc: 1, a: 1, **gq}, -1 - G, {ARRc: -1})
+            sw = {P0 + q0: 1, P0 + q0 + 1: 1}
+            u({PARTc: 1, b: 1, **sw, **gq}, -2 - G, {ARRc: 1})
+            u({ARRc: 1, b: 1, **sw, **gq}, -2 - G, {ARRc: -1})
+            u({PREVc: 1}, 0, {PREVc: -1}); u({PARTc: 1}, 0, {PARTc: -1})
+        u({LD: 1, T0 + D.ALPHA: 1, T0 + D.BETA: 1, C: -1}, -1, {C: 1})
+        for x in (a, b, LD):
+            u({x: 1}, 0, {x: -1})
+        self.M = MLP(d, len(units))
+        for h, (win, bias, wout) in enumerate(units):
+            for i, w in win.items():
+                self.M.W1[i, h] += w
+            self.M.b1[h] = bias
+            for o, w in wout.items():
+                self.M.W2[h, o] += w
+        self.Wout = np.zeros((d, D.NUM_CLASSES))
+        for c in range(32):
+            self.Wout[L["ARR"].start + c, c] = SCALE
+
+    def embed(self, x):
+        z = np.zeros(x.shape + (self.L.d,))
+        np.put_along_axis(z[..., self.L["TOK"]], x[..., None], 1.0, axis=-1)
+        z[..., self.L["POS"]] = np.eye(x.shape[1])[None]
+        return z
+
+    def forward(self, x, k=None):
+        keep = x != D.PAD
+        z = self.embed(x)
+        z = z + self.E(z, keep)
+        kk = self.mw if k is None else k
+        for _ in range(kk):
+            # H2/H3/H4 must also see PAD positions? keys at PAD: H2 (left neighbour) may need a PAD
+            # key only for non-letter queries, which do not matter; H1 keys are letters/SEP.
+            z = z + self.H1(z, keep) + self.H2(z, keep) + self.H3(z, keep) + self.H4(z, keep)
+            z = z + self.M(z)
+        return z[:, D.QUERY_START:D.QUERY_START + D.N_QUERY] @ self.Wout, np.full(len(x), kk)
+
+    def param_count(self):
+        mats = (self.E.mats() + self.H1.mats() + self.H2.mats() + self.H3.mats() + self.H4.mats()
+                + self.M.mats() + [self.Wout])
+        return count(mats)
+
+
+def evaluate_multi(model, tokens, labels, diff, bs=256):
+    """Exact match over all non-ignored output slots."""
+    ok = []
+    for i in range(0, len(tokens), bs):
+        lg, _ = model.forward(tokens[i:i + bs].astype(np.int64))
+        p = lg.argmax(-1); y = labels[i:i + bs]; msk = y != D.IGNORE
+        ok.append(((p == y) | ~msk).all(1))
+    ok = np.concatenate(ok)
+    return {"em": float(ok.mean()), "by_d": {int(v): float(ok[diff == v].mean()) for v in np.unique(diff)}}
