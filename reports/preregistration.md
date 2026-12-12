@@ -139,3 +139,18 @@ microbatch holds 8 examples per task. The data stream is deterministic and ident
 - A2 (2026-12-12, before any core run): `fixed_sched` was added as an optional training
   objective for prespecified fixed-schedule controls. It is unused in the P0 configs (sampled
   schedules are primary).
+
+## Protocol v2 direction (owner decision 2026-12-12 ~03:50)
+- v1 outcome: every model (U, I/II/III fixed and adaptive, the 32M teacher at 6.5k updates) stayed
+  near chance on LVR-Synth v1 (macro dev EM 4–7%). Even T1 one-hop lookup stays at chance after
+  20k CPU steps, with sinusoidal or rotary positions (reports/diagnostics.md). v1 is kept and
+  reported as negative evidence: at 2M parameters and this budget, no architecture learns v1.
+- Decision: build an **easier LVR-Synth v2** suite with the same four task types scaled down,
+  chosen by an exploratory learnability probe (`scripts/probe_v2.py`: single-task U, batch 32 ×
+  6,000 updates = one task's share of the U budget). v2 gets its own frozen manifest and amendment
+  before any v2 core run.
+- Roles (owner): the owner is mission captain; Claude is the lead agent and may revise hypotheses,
+  tasks, models and data in service of the core question. Scope-level deviations go to the owner
+  (by email when away).
+- Weekend CPU cap raised by the owner to 64 threads (8 parallel × 8 threads, nice 15). It drops
+  back to 8 threads when other users exceed about 50% machine load.

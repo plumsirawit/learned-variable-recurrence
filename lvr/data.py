@@ -75,12 +75,12 @@ def solve_t1(succ: list[int], start: int, h: int) -> int:
     return v
 
 
-def gen_t1(rng: random.Random, h: int) -> Example:
-    succ = list(range(N_VERT))
+def gen_t1(rng: random.Random, h: int, n: int = N_VERT) -> Example:
+    succ = list(range(n))
     rng.shuffle(succ)                               # random permutation (labels random)
-    start = rng.randrange(N_VERT)
+    start = rng.randrange(n)
     body = []
-    for v in range(N_VERT):                         # canonical ordered table
+    for v in range(n):                              # canonical ordered table
         body += [num(v), num(succ[v])]
     body += [START, num(start), HOPS, num(h)]
     ans = solve_t1(succ, start, h)
@@ -106,48 +106,48 @@ def apply_word(arr: list[int], word: str) -> list[int]:
     return a
 
 
-def reduced_word_len(word: str) -> int:
+def reduced_word_len(word: str, n: int = N_PERM) -> int:
     """Diagnostic effective difficulty: cancel 'bb' and reduce runs of 'a' mod 8 (greedy)."""
     out: list[str] = []
     for c in word:
         out.append(c)
         while len(out) >= 2 and out[-1] == out[-2] == "b":
             out.pop(); out.pop()
-        while len(out) >= N_PERM and all(x == "a" for x in out[-N_PERM:]):
-            del out[-N_PERM:]
+        while len(out) >= n and all(x == "a" for x in out[-n:]):
+            del out[-n:]
     return len(out)
 
 
-def gen_t2(rng: random.Random, length: int) -> Example:
-    sigma = list(range(N_PERM))
+def gen_t2(rng: random.Random, length: int, n: int = N_PERM, max_word: int = MAX_WORD) -> Example:
+    sigma = list(range(n))
     rng.shuffle(sigma)
     word = "".join(rng.choice("ab") for _ in range(length))
     body = [num(x) for x in sigma] + [SEP] + [ALPHA if c == "a" else BETA for c in word]
-    body += [PAD] * (MAX_WORD - length)
+    body += [PAD] * (max_word - length)
     toks, lab = _finish(2, body, apply_word(sigma, word))
-    return Example(2, length, toks, lab, {"reduced_len": reduced_word_len(word), "n_alpha": word.count("a")})
+    return Example(2, length, toks, lab, {"reduced_len": reduced_word_len(word, n), "n_alpha": word.count("a")})
 
 
 # ---------------- T3 modular expression trees ----------------
-def _gen_tree(rng: random.Random, depth: int, forced: bool, p_branch: float):
+def _gen_tree(rng: random.Random, depth: int, forced: bool, p_branch: float, p: int = P_MOD):
     """Tree as nested tuples: int leaf or (op, left, right). `depth` = remaining levels."""
     if depth == 0 or (not forced and rng.random() >= p_branch):
-        return rng.randrange(P_MOD)
+        return rng.randrange(p)
     op = rng.choice("+-*")
     if forced:
         side = rng.randrange(2)
-        kids = [_gen_tree(rng, depth - 1, i == side, p_branch) for i in range(2)]
+        kids = [_gen_tree(rng, depth - 1, i == side, p_branch, p) for i in range(2)]
     else:
-        kids = [_gen_tree(rng, depth - 1, False, p_branch) for _ in range(2)]
+        kids = [_gen_tree(rng, depth - 1, False, p_branch, p) for _ in range(2)]
     return (op, kids[0], kids[1])
 
 
-def eval_tree(t) -> int:
+def eval_tree(t, p: int = P_MOD) -> int:
     if isinstance(t, int):
         return t
     op, a, b = t
-    x, y = eval_tree(a), eval_tree(b)
-    return (x + y) % P_MOD if op == "+" else (x - y) % P_MOD if op == "-" else (x * y) % P_MOD
+    x, y = eval_tree(a, p), eval_tree(b, p)
+    return (x + y) % p if op == "+" else (x - y) % p if op == "-" else (x * y) % p
 
 
 def tree_depth(t) -> int:
@@ -164,13 +164,13 @@ def prefix(t) -> list[int]:
     return [OP_TOK[t[0]]] + prefix(t[1]) + prefix(t[2])
 
 
-def gen_t3(rng: random.Random, depth: int) -> Example:
+def gen_t3(rng: random.Random, depth: int, p: int = P_MOD) -> Example:
     u = rng.random()                                # shape mixture: balanced / skewed / random
-    shape, p = ("balanced", 1.0) if u < 0.2 else ("skewed", 0.0) if u < 0.4 else ("random", 0.5)
-    t = _gen_tree(rng, depth, True, p)
+    shape, pb = ("balanced", 1.0) if u < 0.2 else ("skewed", 0.0) if u < 0.4 else ("random", 0.5)
+    t = _gen_tree(rng, depth, True, pb, p)
     assert tree_depth(t) == depth
     body = prefix(t)
-    val = eval_tree(t)
+    val = eval_tree(t, p)
     toks, lab = _finish(3, body, [val])
     return Example(3, depth, toks, lab, {"shape": shape, "n_nodes": tree_size(t), "is_zero": int(val == 0)})
 
@@ -185,11 +185,11 @@ def solve_t4(succ: list[int | None], start: int, limit: int = 64) -> int:
     raise ValueError("no terminal reached")
 
 
-def gen_t4(rng: random.Random, h: int) -> Example:
-    verts = list(range(N_VERT))
+def gen_t4(rng: random.Random, h: int, n: int = N_VERT) -> Example:
+    verts = list(range(n))
     rng.shuffle(verts)                              # random labels
     chain, rest = verts[: h + 1], verts[h + 1:]
-    succ: list[int | None] = [None] * N_VERT
+    succ: list[int | None] = [None] * n
     for a, b in zip(chain, chain[1:]):
         succ[a] = b
     placed = list(chain)
@@ -209,13 +209,13 @@ def gen_t4(rng: random.Random, h: int) -> Example:
         elif u < 0.75:
             succ[path[-1]] = rng.choice(path)
         else:
-            succ[path[-1]] = rng.choice([v for v in range(N_VERT) if v not in path])
+            succ[path[-1]] = rng.choice([v for v in range(n) if v not in path])
         placed += path
     start = chain[0]
     ans = solve_t4(succ, start)
     assert ans == chain[-1]
     body = []
-    for v in range(N_VERT):
+    for v in range(n):
         body += [num(v), TERM if succ[v] is None else num(succ[v])]
     body += [START, num(start)]
     toks, lab = _finish(4, body, [ans])

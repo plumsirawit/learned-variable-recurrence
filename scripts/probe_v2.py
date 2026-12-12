@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""v2 benchmark learnability probe (exploratory, CPU): train U on ONE task variant with
+on-the-fly generated data.  Batch 32 x 6,000 updates = one task's share of the multitask
+U budget (spec 7.1).  Evaluates held-out IID / OOD examples by difficulty.
+    python scripts/probe_v2.py '{"name": "t1_n8", "task": 1, "kw": {"n": 8}, "iid": [1,4], "ood": [5,7]}'
+Results -> $LVR_STORE/probe/<name>.json (+ .log)."""
+import json
+import math
+import random
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import torch  # noqa: E402
+
+from lvr import data as D  # noqa: E402
+from lvr.configs import MODEL_CFGS  # noqa: E402
+from lvr.models import build  # noqa: E402
+from lvr.resources import ROOT  # noqa: E402
+from lvr.training import exact_match, lr_at, per_example_ce  # noqa: E402
+
+
+def main():
+    spec = json.loads(sys.argv[1])
+    torch.set_num_threads(spec.get("threads", 8))
+    torch.manual_seed(17)
+    out_dir = ROOT / "probe"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    gen = D.GEN[spec["task"]]
+    kw = spec.get("kw", {})
+    iid = range(spec["iid"][0], spec["iid"][1] + 1)
+    ood = range(spec["ood"][0], spec["ood"][1] + 1)
+    r_train, r_eval = random.Random(1), random.Random(2)
+
+    def batch(rng, diffs, n):
+        ex = [gen(rng, rng.choice(list(diffs)), **kw) for _ in range(n)]
+        return (torch.tensor([e.tokens for e in ex]), torch.tensor([e.label for e in ex]),
+                torch.tensor([e.difficulty for e in ex]))
+
+    ev = {"iid": batch(r_eval, iid, 1024), "ood": batch(r_eval, ood, 1024)}
+    m = build(dict(MODEL_CFGS["U"], pos=spec.get("pos", "sin")))
+    opt = torch.optim.AdamW(m.parameters(), lr=spec.get("lr", 3e-4), betas=(0.9, 0.95), weight_decay=0.01)
+    steps, bs = spec.get("steps", 6000), spec.get("bs", 32)
+    hist, t0 = [], time.time()
+    for step in range(1, steps + 1):
+        for g in opt.param_groups:
+            g["lr"] = lr_at(step / steps, spec.get("lr", 3e-4))
+        x, y, _ = batch(r_train, iid, bs)
+        loss = per_example_ce(m(x), y).mean()
+        opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
+        if step % 500 == 0 or step == steps:
+            rec = {"step": step, "loss": float(loss.detach()), "s": round(time.time() - t0)}
+            with torch.no_grad():
+                for k, (xe, ye, de) in ev.items():
+                    em = exact_match(m(xe), ye).float()
+                    rec[k] = round(float(em.mean()), 4)
+                    rec[f"{k}_by_d"] = {int(d): round(float(em[de == d].mean()), 3) for d in de.unique()}
+            hist.append(rec)
+            with open(out_dir / f"{spec['name']}.log", "a") as f:
+                f.write(json.dumps(rec) + "\n")
+    (out_dir / f"{spec['name']}.json").write_text(json.dumps({"spec": spec, "hist": hist}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
