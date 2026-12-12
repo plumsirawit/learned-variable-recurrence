@@ -57,3 +57,17 @@ bit-identical. It becomes a protocol change only if adopted uniformly in a v2 am
   learnability fixes (n-curriculum {4,6,8}, batch 128).
 - T1 trace n=8: 74% IID at 6k steps (U answer-only 13%), so traces do help T1, but
   n=16 and n=32 stay at chance: lookup over larger tables is not found in 6k steps.
+
+## Input injection (batch 6, 2026-12-12 07:35)
+- Input injection does not fix T2 extrapolation: answer-only 3%, trace 1%, trace+offset 1% at
+  lengths 5–8 (all 100% IID). Trace v1len: 9→1% (worse than without injection, 61%).
+- Working hypothesis: T2's per-iteration rule as posed needs a *counter* ("apply letter t").
+  Learned counters do not extrapolate. T1's rule is counter-free (follow the pointer from the
+  current vertex, held in the state).
+- Test (batch 7): **full-state trace with a local rule**. Each iteration shifts the remaining
+  word left by one slot (a relative-position op) and applies the front letter. The array and
+  the remaining word are both supervised every iteration. Prediction: if the learned step is
+  local and translation-invariant, it extrapolates.
+- T1 lookup: n-curriculum {4,6,8} did not help (U 20%, Gate I trace 25% at n=8). Batch 128
+  helps (U 49% at 2.5k steps vs 13% at bs 32). Lookup learning is data-hungry; batch 7 runs
+  12k steps at bs 128.

@@ -101,14 +101,33 @@ def main():
                 raise NotImplementedError("trace only for T1/T2")
         return out
 
+    full = spec.get("trace_full", False)
+
+    def word_shift_labels(x, k):
+        """T2 full-state trace: at iteration i (1-based) word slot j holds letter j+i of the
+        word (class 0 alpha / 1 beta) or class 2 if past the end. [B, k, MW]"""
+        n = kw.get("n", D.N_PERM); mw = kw.get("max_word", D.MAX_WORD)
+        w = x[:, 1 + n + 1:1 + n + 1 + mw]
+        cls = torch.full_like(w, 2); cls[w == D.ALPHA] = 0; cls[w == D.BETA] = 1
+        out = torch.full((x.shape[0], k, mw), 2, dtype=torch.long)
+        for i in range(1, k + 1):
+            out[:, i - 1, :mw - i] = cls[:, i:]
+        return out
+
     def trace_loss(x, k):
         z, keep, mm = m.encode(x)
         z0 = z
         tl = trace_labels(x, k)
         tot = 0.0
+        if full:
+            wl = word_shift_labels(x, k)
+            n = kw.get("n", D.N_PERM); mw = kw.get("max_word", D.MAX_WORD)
         for i in range(k):
             z = rstep(z, z0, mm)
             tot = tot + per_example_ce(m.decode(z, mm), tl[:, i]).mean()
+            if full:
+                allz = m.readout(m.ln_f(m.dec(z, mm)))[:, 1 + n + 1:1 + n + 1 + mw]
+                tot = tot + torch.nn.functional.cross_entropy(allz.reshape(-1, allz.shape[-1]).float(), wl[:, i].reshape(-1))
         return tot / k
 
     def fwd_eval(xe, de):
