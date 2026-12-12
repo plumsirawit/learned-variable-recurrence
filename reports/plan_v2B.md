@@ -34,3 +34,7 @@ iterations instead of parameters, but only when every iteration is supervised. T
 is cheap for synthetic tasks. For real math reasoning the analogue is step-level supervision
 (process rewards / verified intermediate states). The discrete bottleneck in (1-ii) is the bridge
 to "reasoning in a learned discrete state space", which would also make iterations inspectable.
+
+## Owner decisions (2026-12-12 23:40)
+- v2-B direction delegated to Claude. Order: (a) bounded/discrete loop state first (loopln probe, then discrete argmax→re-embed bottleneck); then (b) a learned halting head on the best variant.
+- GPU use from Mon 14 Dec under the owner's reservation is approved (75% default, ≤90%; per-job VRAM cap; CUDA_VISIBLE_DEVICES guard for CPU jobs stays).
