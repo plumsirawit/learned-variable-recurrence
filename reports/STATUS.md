@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-13 00:05 CET)
+# STATUS (updated 2026-12-13 00:55 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -15,6 +15,7 @@
 - 21:50: v2-A 28/46. The renorm probe learns slowly (4k steps: 43/24 vs baseline about 97/45), so a hard per-token RMS reset hurts optimisation. Added a second fix probe, `v2B_I_trace_loopln_t1_s17`: a learnable LayerNorm on each loop output (bounded norm, learned scale), running in lvr-jobs:v2Bln.
 - 22:50: v2-A 31/46. s19 I-trace T1 at 3.5k steps: 99.8/94.7 (subset), others about 30% OOD. Renorm 5k: 49/27. loopln 1k: 17/11 (same slow early phase as the s17 baseline).
 - 00:00: v2-A 36/46 (s19 I-trace T1 at 100/100 on the subset at 5.5k). Owner (present at 23:35) delegated the v2-B direction and approved GPU use from Monday. renorm failed (52.7/23.2/17.1); loopln impaired (16/13 at 2k). New probe `v2B_I_disc_t1_s17`: discrete interface state, counter-free by construction (lvr-jobs:v2Bdc).
+- **00:55: H2a passes on T1 in 3/3 seeds.** s19 I-trace: 100 / 99.9 / far 65.6; I-trace − U-ans OOD = +0.72 [+0.70, +0.73]. v2-A 37/46. Disc probe (counter-free discrete state) at 1.5k steps: 83/52, learning faster than the baseline (41/29 at 1.5k). loopln still at chance at 3k.
 
 ---
 
