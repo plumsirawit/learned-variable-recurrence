@@ -20,3 +20,17 @@ are queued; meanwhile a 20,000-step CPU RoPE toy is running.
 
 The RoPE option is implemented as model config `pos: "rope"`. The default `"sin"` keeps v1 configs
 bit-identical. It becomes a protocol change only if adopted uniformly in a v2 amendment.
+
+## v2 probes, key learnability findings (2026-12-12 05:40)
+- **Answer-only recurrence does not learn an iterative step.** Gate I trained at the oracle depth
+  (k = number of letters) on T2 (n=8, lengths 1–4) reaches 100% IID but only 3% at lengths 5–8,
+  the same as U (6%). Looping longer at test time does not extrapolate: the shared block does
+  not become "apply one letter".
+- **Lookup is learned eventually; composition is not.** U on T1 n=8 (RoPE, LR 1e-3, 15.5k
+  steps): 1 hop 97%, 2 hops 24%, 3 hops 21%.
+- LR 3e-4 (the spec's value) is far too low at this scale and budget. 1e-3 turns T2(n=4/8,
+  lengths 1–4) from 0% into 100% IID.
+- T1 small-n OOD scores (n=4: 55%) reflect short permutation cycles, not extrapolation.
+- T4 OOD > IID at n=12/16 (shortcut, probably fewer remaining candidates on long paths): the T4
+  distractor design must be re-audited at v2 sizes.
+- Next: trace-supervised Gate I probe (batch 5), with per-iteration targets for T1/T2.

@@ -49,6 +49,41 @@ def main():
             return m(x)
         return m.forward_at_depth(x, int(dm * d))
 
+    use_trace = spec.get("trace", False)
+
+    def trace_labels(x, k):
+        """[B, k, 8] per-iteration targets: T1 vertex after t hops; T2 array after t letters."""
+        B = x.shape[0]
+        out = torch.full((B, k, D.N_QUERY), D.IGNORE, dtype=torch.long)
+        xl = x.tolist()
+        for b in range(B):
+            t = xl[b]
+            if spec["task"] == 1:
+                n = kw.get("n", D.N_VERT)
+                succ = [t[1 + 2 * v + 1] - D.NUM0 for v in range(n)]
+                v = t[1 + 2 * n + 1] - D.NUM0
+                for i in range(k):
+                    v = succ[v]; out[b, i, 0] = v
+            elif spec["task"] == 2:
+                n = kw.get("n", D.N_PERM)
+                arr = [t[1 + j] - D.NUM0 for j in range(n)]
+                word = [c for c in t[1 + n + 1:] if c in (D.ALPHA, D.BETA)]
+                for i in range(k):
+                    arr = D.apply_word(arr, "a" if word[i] == D.ALPHA else "b")
+                    out[b, i, :n] = torch.tensor(arr)
+            else:
+                raise NotImplementedError("trace only for T1/T2")
+        return out
+
+    def trace_loss(x, k):
+        z, keep, mm = m.encode(x)
+        tl = trace_labels(x, k)
+        tot = 0.0
+        for i in range(k):
+            z = m.R(z, mm)
+            tot = tot + per_example_ce(m.decode(z, mm), tl[:, i]).mean()
+        return tot / k
+
     def fwd_eval(xe, de):
         if mname == "U":
             return m(xe)
@@ -72,8 +107,8 @@ def main():
         else:
             dsel = r_train.choice(list(iid))
             x, y, _ = batch(r_train, [dsel], bs)
-            lg = fwd(x, dsel)
-        loss = per_example_ce(lg, y).mean()
+            lg = fwd(x, dsel) if not use_trace else None
+        loss = per_example_ce(lg, y).mean() if lg is not None else trace_loss(x, int(dm * dsel))
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
         if step % 500 == 0 or step == steps:
             rec = {"step": step, "loss": float(loss.detach()), "s": round(time.time() - t0)}
