@@ -71,3 +71,11 @@ bit-identical. It becomes a protocol change only if adopted uniformly in a v2 am
 - T1 lookup: n-curriculum {4,6,8} did not help (U 20%, Gate I trace 25% at n=8). Batch 128
   helps (U 49% at 2.5k steps vs 13% at bs 32). Lookup learning is data-hungry; batch 7 runs
   12k steps at bs 128.
+
+## Full-state trace (batch 7, 2026-12-12 08:15)
+- Shift-left full-state trace: 100% IID, 4% at lengths 5–8; with injection 0%; v1len 9→3%.
+- Confound found: without offsets, word slots beyond 4 never hold letters in training, and
+  the shift rule moves unseen content into them. Batch 8 adds **random offsets** plus an
+  **in-place consume** rule (each pass erases the leftmost remaining letter; "leftmost" is
+  decidable locally from the left neighbour). It also runs shift+offset.
+- Two clearly-failed batch-7 T2 runs were stopped early to stay within the CPU cap.

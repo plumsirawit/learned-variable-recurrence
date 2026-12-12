@@ -93,7 +93,7 @@ def main():
             elif spec["task"] == 2:
                 n = kw.get("n", D.N_PERM)
                 arr = [t[1 + j] - D.NUM0 for j in range(n)]
-                word = [c for c in t[1 + n + 1:] if c in (D.ALPHA, D.BETA)]
+                word = [c for c in t[1 + n + 1:1 + n + 1 + kw.get("max_word", D.MAX_WORD)] if c in (D.ALPHA, D.BETA)]
                 for i in range(k):
                     arr = D.apply_word(arr, "a" if word[i] == D.ALPHA else "b")
                     out[b, i, :n] = torch.tensor(arr)
@@ -110,6 +110,12 @@ def main():
         w = x[:, 1 + n + 1:1 + n + 1 + mw]
         cls = torch.full_like(w, 2); cls[w == D.ALPHA] = 0; cls[w == D.BETA] = 1
         out = torch.full((x.shape[0], k, mw), 2, dtype=torch.long)
+        if full == "consume":          # in place: the first i letters (left to right) become PAD
+            is_l = (cls < 2)
+            rank = torch.cumsum(is_l.long(), 1)              # 1-based letter index at letter slots
+            for i in range(1, k + 1):
+                out[:, i - 1] = torch.where(is_l & (rank > i), cls, torch.full_like(cls, 2))
+            return out
         for i in range(1, k + 1):
             out[:, i - 1, :mw - i] = cls[:, i:]
         return out
