@@ -1,0 +1,4 @@
+{"name":"b9_Itr_t2_iterOOD","model":"I","trace":true,"train_lens":[1,8],"k_max_train":4,"task":2,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope","save":true}
+{"name":"b9_Icons_t2_iterOOD","model":"I","trace":true,"trace_full":"consume","train_lens":[1,8],"k_max_train":4,"task":2,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope","save":true}
+{"name":"b9_Ians_t1_n8_bs128","model":"I","task":1,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope","bs":128}
+{"name":"b9_Itr_t1_n8_bs128_ood16","model":"I","trace":true,"task":1,"kw":{"n":8},"iid":[1,4],"ood":[9,16],"lr":1e-3,"pos":"rope","bs":128,"save":true}

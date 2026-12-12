@@ -1,4 +1,7 @@
-# STATUS (updated 2026-12-12 04:55 CET)
+# STATUS (updated 2026-12-12 09:00 CET)
+
+- **H-learn positive:** trace-supervised Gate I on T1 (n=8, batch 128) is 99.8% IID and 84% at 5–8 hops after training on 1–4; U is 51%/31% (reports/diagnostics.md).
+- T2 length extrapolation with a learned loop: negative so far, across 8 variants (injection, traces, full-state/local rules, offsets); diagnostic batch 9 running.
 
 - v1 (frozen): every trained model is at chance, recorded as negative evidence.
 - **H-cap result:** the hand-built Gate-I construction scores 100% on v1 T1/T4 dev IID and OOD with <1k nonzero weights (reports/capacity.md). The v1 failure is learnability, not capacity.

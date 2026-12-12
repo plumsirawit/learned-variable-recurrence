@@ -157,10 +157,12 @@ def main():
             x, y, _ = batch(r_train, iid, bs, train=True)
             lg = fwd(x)
         else:
-            dsel = r_train.choice(list(iid))
+            tl_rng = range(spec["train_lens"][0], spec["train_lens"][1] + 1) if spec.get("train_lens") else iid
+            dsel = r_train.choice(list(tl_rng))
             x, y, _ = batch(r_train, [dsel], bs, train=True)
+            kk = min(dsel, spec.get("k_max_train", 10 ** 9))
             lg = fwd(x, dsel) if not use_trace else None
-        loss = per_example_ce(lg, y).mean() if lg is not None else trace_loss(x, int(dm * dsel))
+        loss = per_example_ce(lg, y).mean() if lg is not None else trace_loss(x, int(dm * kk))
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
         if step % 500 == 0 or step == steps:
             rec = {"step": step, "loss": float(loss.detach()), "s": round(time.time() - t0)}
@@ -172,6 +174,8 @@ def main():
             hist.append(rec)
             with open(out_dir / f"{spec['name']}.log", "a") as f:
                 f.write(json.dumps(rec) + "\n")
+    if spec.get("save"):
+        torch.save(m.state_dict(), out_dir / f"{spec['name']}.pt")
     (out_dir / f"{spec['name']}.json").write_text(json.dumps({"spec": spec, "hist": hist}, indent=1))
 
 

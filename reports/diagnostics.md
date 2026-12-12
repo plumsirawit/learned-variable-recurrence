@@ -79,3 +79,13 @@ bit-identical. It becomes a protocol change only if adopted uniformly in a v2 am
   **in-place consume** rule (each pass erases the leftmost remaining letter; "leftmost" is
   decidable locally from the left neighbour). It also runs shift+offset.
 - Two clearly-failed batch-7 T2 runs were stopped early to stay within the CPU cap.
+
+## FIRST POSITIVE: trace-supervised loop extrapolates on T1 (2026-12-12 08:56)
+- Gate I, per-iteration trace (vertex after t hops), T1 n=8, batch 128, LR 1e-3, RoPE,
+  trained on hops 1–4 only, 2.5k steps: **IID 99.8%, OOD 83.8%** (5: 95%, 6: 93%, 7: 80%,
+  8: 64%). U (answer-only, same batch): IID 51%, OOD 31%.
+- The T1 step is counter-free: the state carries the current vertex, and the step is one
+  lookup. The decay with hops is consistent with a small per-step error compounding.
+- T2 with the local consume rule plus offsets: still 0.1% at lengths 5–8. Batch 9 separates
+  "more letters than seen" from "more iterations than run" (train on lengths 1–8 with at most
+  4 supervised iterations) and adds the answer-only Gate I control on T1 at batch 128.
