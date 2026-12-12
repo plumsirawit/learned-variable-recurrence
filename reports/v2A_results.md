@@ -37,9 +37,13 @@
 | model | arm | seed | dev IID | dev OOD | dev far | OOD by difficulty |
 |---|---|---|---|---|---|---|
 | I | ans | 17 | 0.246 | 0.252 |  | {'5': 0.232, '6': 0.282, '7': 0.238, '8': 0.254} |
+| I | ans | 18 | 0.261 | 0.244 |  | {'5': 0.244, '6': 0.224, '7': 0.25, '8': 0.258} |
 | I | trace | 17 | 0.342 | 0.251 |  | {'5': 0.234, '6': 0.252, '7': 0.266, '8': 0.252} |
+| I | trace | 18 | 0.303 | 0.244 |  | {'5': 0.222, '6': 0.238, '7': 0.244, '8': 0.272} |
 | U | ans | 17 | 0.255 | 0.246 |  | {'5': 0.262, '6': 0.262, '7': 0.242, '8': 0.22} |
+| U | ans | 18 | 0.260 | 0.240 |  | {'5': 0.246, '6': 0.244, '7': 0.256, '8': 0.216} |
 | U | trace | 17 | 0.272 | 0.247 |  | {'5': 0.236, '6': 0.256, '7': 0.252, '8': 0.244} |
+| U | trace | 18 | 0.256 | 0.241 |  | {'5': 0.232, '6': 0.24, '7': 0.25, '8': 0.242} |
 | U_long | ans | 17 | 0.231 | 0.243 |  | {'5': 0.268, '6': 0.234, '7': 0.218, '8': 0.252} |
 
 ## Preregistered hypotheses (per seed; paired stratified bootstrap, 95% CI)
@@ -50,19 +54,22 @@
 - H2a T1 s18: I-trace − I-ans OOD = +0.519 [+0.497, +0.543] → PASS
 - H2a T4 s17: I-trace − U-ans OOD = +0.005 [-0.022, +0.029] → fail
 - H2a T4 s17: I-trace − I-ans OOD = -0.001 [-0.026, +0.024] → fail
+- H2a T4 s18: I-trace − U-ans OOD = +0.004 [-0.025, +0.031] → fail
+- H2a T4 s18: I-trace − I-ans OOD = +0.000 [-0.028, +0.026] → fail
 - H2b T1 s17: I-ans − U-ans OOD = +0.028 [+0.007, +0.048] → within 5 pts
 - H2b T1 s18: I-ans − U-ans OOD = +0.133 [+0.109, +0.156] → differs
 - H2b T2 s17: I-ans − U-ans OOD = -0.001 [-0.010, +0.009] → within 5 pts
 - H2b T4 s17: I-ans − U-ans OOD = +0.005 [-0.015, +0.024] → within 5 pts
+- H2b T4 s18: I-ans − U-ans OOD = +0.004 [-0.018, +0.026] → within 5 pts
 - H2c T2 s17: I-trace OOD = 0.110 → < 20% (as predicted)
 
 ### Summary (seeds passing / available)
 
 - ('H2a', 1, ('I', 'ans')): 2/2  ← H2a criterion met (≥2 of 3 seeds)
 - ('H2a', 1, ('U', 'ans')): 2/2  ← H2a criterion met (≥2 of 3 seeds)
-- ('H2a', 4, ('I', 'ans')): 0/1
-- ('H2a', 4, ('U', 'ans')): 0/1
+- ('H2a', 4, ('I', 'ans')): 0/2
+- ('H2a', 4, ('U', 'ans')): 0/2
 - ('H2b', 1): 1/2
 - ('H2b', 2): 1/1
-- ('H2b', 4): 1/1
+- ('H2b', 4): 2/2
 - ('H2c',): 1/1
