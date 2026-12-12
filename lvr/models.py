@@ -30,10 +30,30 @@ def sinusoidal(L: int, d: int) -> torch.Tensor:
     return pe
 
 
+POS_MODE = "sin"   # set by build(): "sin" (v1: absolute sinusoidal added to embeddings) or "rope"
+
+
+def rope_tables(L: int, dh: int):
+    inv = 1.0 / (10000 ** (torch.arange(0, dh, 2).float() / dh))
+    ang = torch.arange(L).float()[:, None] * inv[None]
+    return torch.cos(ang), torch.sin(ang)            # [L, dh/2]
+
+
+def apply_rope(x, cos, sin):
+    x1, x2 = x[..., 0::2], x[..., 1::2]
+    out = torch.stack([x1 * cos - x2 * sin, x1 * sin + x2 * cos], -1)
+    return out.flatten(-2)
+
+
 class Block(nn.Module):
     def __init__(self, d: int, n_heads: int, ffn: int):
         super().__init__()
         self.d, self.h, self.ffn = d, n_heads, ffn
+        self.rope = POS_MODE == "rope"
+        if self.rope:
+            c, s_ = rope_tables(SEQ_LEN, d // n_heads)
+            self.register_buffer("rcos", c, persistent=False)
+            self.register_buffer("rsin", s_, persistent=False)
         self.ln1, self.ln2 = nn.LayerNorm(d), nn.LayerNorm(d)
         self.qkv, self.proj = nn.Linear(d, 3 * d), nn.Linear(d, d)
         self.fc1, self.fc2 = nn.Linear(d, ffn), nn.Linear(ffn, d)
@@ -41,6 +61,9 @@ class Block(nn.Module):
     def forward(self, z: torch.Tensor, attn_mask: torch.Tensor) -> torch.Tensor:
         B, L, d = z.shape
         q, k, v = self.qkv(self.ln1(z)).view(B, L, 3, self.h, d // self.h).permute(2, 0, 3, 1, 4)
+        if self.rope:
+            c, s_ = self.rcos[:L].to(q.dtype), self.rsin[:L].to(q.dtype)
+            q, k = apply_rope(q, c, s_), apply_rope(k, c, s_)
         a = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
         z = z + self.proj(a.transpose(1, 2).reshape(B, L, d))
         return z + self.fc2(F.gelu(self.fc1(self.ln2(z))))
@@ -99,7 +122,8 @@ class Base(nn.Module):
     def encode(self, x):
         keep = x != PAD
         mask = keep[:, None, None, :]
-        z = self.enc(self.emb(x) + self.pe, mask)
+        h = self.emb(x) if self.enc.rope else self.emb(x) + self.pe
+        z = self.enc(h, mask)
         return z, keep, mask
 
     def decode(self, z, mask):
@@ -254,6 +278,8 @@ class GateIII(Base):
 
 # ---------------- construction / sizing ----------------
 def build(cfg: dict) -> Base:
+    global POS_MODE
+    POS_MODE = cfg.get("pos", "sin")
     fam, d, ffn = cfg["family"], cfg["d"], cfg["ffn"]
     h = cfg.get("n_heads", max(1, d // 32))
     if fam == "untied":
