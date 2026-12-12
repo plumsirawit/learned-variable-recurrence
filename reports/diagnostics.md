@@ -104,3 +104,16 @@ bit-identical. It becomes a protocol change only if adopted uniformly in a v2 am
 **Reading:** the learned step is exact while ‖z‖ stays in the trained range (t ≤ 4: 81–113). It fails as the residual-stream norm grows past it. Local step accuracy (applying succ to the model's own previous belief) collapses, so this is the step breaking, not an early error propagating. The norm grows monotonically with t (residual updates accumulate), so the norm is an implicit iteration counter. This is the same failure mode suspected for T2. It also suggests the counter-free hand-built constructions work because their updates overwrite state instead of accumulating.
 
 **Fix under test:** `renorm` (train_v2 option, off in v2-A): after each R application, rescale every token back to its encoder-output RMS. It is parameter-free. Run `v2B_I_trace_renorm_t1_s17` (lvr-jobs:v2Brn, 4 threads); compare against v2A_I_trace_t1_s17 on dev_far.
+
+### Seed 18 comparison (19:50)
+
+`diag_drift.py v2A_I_trace_t1_s18 20 dev_far` (far EM 58.7%, vs 31.8% for s17):
+
+| t | 1 | 4 | 6 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 16 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| rollout | 1.00 | 1.00 | .999 | .981 | .96 | .89 | .76 | .63 | .47 | .34 | .28 | .24 |
+| local | 1.00 | 1.00 | .999 | .981 | .95 | .87 | .76 | .62 | .47 | .36 | .26 | .21 |
+| ‖z_t‖ | 106 | 142 | 168 | 194 | 207 | 218 | 229 | 239 | 249 | 258 | 275 | 307 |
+| cos | – | .67 | .77 | .85 | .88 | .91 | .93 | .96 | .97 | .99 | .995 | .999 |
+
+The same signature: the norm grows about 12 per iteration, and the step fails gradually once ‖z‖ leaves the trained range (≤142). Seed 18 tolerates more overshoot (exact to about 1.4×, half-accuracy at about 1.75× the trained norm). For s17 those figures are about 1.25× and 1.45×. Its state also changes more per step (lower cos), i.e. less of the state is a static accumulated residual. Accuracy collapses as cos → 1, when the update becomes negligible relative to the accumulated state. Both seeds support the norm/accumulation account.
