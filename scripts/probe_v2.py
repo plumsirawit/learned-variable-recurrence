@@ -39,21 +39,47 @@ def main():
                 torch.tensor([e.difficulty for e in ex]))
 
     ev = {"iid": batch(r_eval, iid, 1024), "ood": batch(r_eval, ood, 1024)}
-    m = build(dict(MODEL_CFGS["U"], pos=spec.get("pos", "sin")))
+    mname = spec.get("model", "U")
+    m = build(dict(MODEL_CFGS[mname], pos=spec.get("pos", "sin")))
+    # Gate I "oracle depth" probe: loop k = depth_mult * difficulty (one difficulty per batch)
+    dm = spec.get("depth_mult", 1)
+
+    def fwd(x, d=None):
+        if mname == "U":
+            return m(x)
+        return m.forward_at_depth(x, int(dm * d))
+
+    def fwd_eval(xe, de):
+        if mname == "U":
+            return m(xe)
+        out = None
+        for d in de.unique():
+            idx = de == d
+            lg = fwd(xe[idx], int(d))
+            if out is None:
+                out = torch.zeros((len(xe),) + lg.shape[1:], dtype=lg.dtype)
+            out[idx] = lg
+        return out
     opt = torch.optim.AdamW(m.parameters(), lr=spec.get("lr", 3e-4), betas=(0.9, 0.95), weight_decay=0.01)
     steps, bs = spec.get("steps", 6000), spec.get("bs", 32)
     hist, t0 = [], time.time()
     for step in range(1, steps + 1):
         for g in opt.param_groups:
             g["lr"] = lr_at(step / steps, spec.get("lr", 3e-4))
-        x, y, _ = batch(r_train, iid, bs)
-        loss = per_example_ce(m(x), y).mean()
+        if mname == "U":
+            x, y, _ = batch(r_train, iid, bs)
+            lg = fwd(x)
+        else:
+            dsel = r_train.choice(list(iid))
+            x, y, _ = batch(r_train, [dsel], bs)
+            lg = fwd(x, dsel)
+        loss = per_example_ce(lg, y).mean()
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
         if step % 500 == 0 or step == steps:
             rec = {"step": step, "loss": float(loss.detach()), "s": round(time.time() - t0)}
             with torch.no_grad():
                 for k, (xe, ye, de) in ev.items():
-                    em = exact_match(m(xe), ye).float()
+                    em = exact_match(fwd_eval(xe, de), ye).float()
                     rec[k] = round(float(em.mean()), 4)
                     rec[f"{k}_by_d"] = {int(d): round(float(em[de == d].mean()), 3) for d in de.unique()}
             hist.append(rec)

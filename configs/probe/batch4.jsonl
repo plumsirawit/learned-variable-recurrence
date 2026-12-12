@@ -1,0 +1,7 @@
+{"name":"b4_I_t2_p8","model":"I","task":2,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
+{"name":"b4_I_t1_n8","model":"I","task":1,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
+{"name":"b4_I_t1_n4","model":"I","task":1,"kw":{"n":4},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
+{"name":"b4_I_t3_p7","model":"I","task":3,"kw":{"p":7},"iid":[1,2],"ood":[3,3],"lr":1e-3,"pos":"rope","depth_mult":2}
+{"name":"b4_I_t4_n16","model":"I","task":4,"kw":{"n":16},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
+{"name":"b4_U_t1_n6","task":1,"kw":{"n":6},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
+{"name":"b4_U_t4_n12","task":4,"kw":{"n":12},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
