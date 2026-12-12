@@ -130,6 +130,12 @@ microbatch holds 8 examples per task. The data stream is deterministic and ident
   user. Chunks check device free memory every 15 s and release the GPU if it drops 0.75 GiB below
   our settled level, or below 0.3 GiB. The orchestrator backs off 180 s after a release. This
   replaces A1c's idle-utilisation condition.
+- A1e (2026-12-12 03:50, owner decision after another user's job grew gradually to ~41 GiB;
+  supersedes A1b–A1d for starting chunks). All GPU work was stopped. For shared/open profiles a
+  chunk may start only if (1) device free memory minus our cap (2.5 GiB) is ≥ 12 GiB, **and**
+  (2) other users' total GPU memory has not grown in the last 30 min (guard history,
+  tolerance 256 MiB). Running chunks release the GPU if device free memory drops 0.75 GiB below
+  their settled level. The reserved profile from 14 Dec is unchanged.
 - A2 (2026-12-12, before any core run): `fixed_sched` was added as an optional training
   objective for prespecified fixed-schedule controls. It is unused in the P0 configs (sampled
   schedules are primary).

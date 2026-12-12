@@ -114,7 +114,9 @@ def presence(me: str | None = None) -> dict:
             sessions += 1
             sids.append(sid)
     gpu = gpu_status()
-    other_gpu = sum(1 for pid, _ in gpu["apps"] if _pid_user(pid) not in (me, None))
+    other_apps = [(pid, mem) for pid, mem in gpu["apps"] if _pid_user(pid) not in (me, None)]
+    other_gpu = len(other_apps)
+    other_gpu_mib = sum(mem for _, mem in other_apps)
     other_cpu = own_cpu = other_rss = 0.0
     for line in _run(["ps", "-eo", "user:32=,pcpu=,rss=,stat="]).splitlines():
         u, pcpu, rss, stat = line.split()[:4]
@@ -130,6 +132,7 @@ def presence(me: str | None = None) -> dict:
         "other_sessions": sessions,
         "other_session_ids": sids,     # opaque login-session ids (no identities), for new-login detection
         "other_gpu_procs": other_gpu,
+        "other_gpu_mib": other_gpu_mib,
         "other_cpu_pct": round(other_cpu, 1),
         "other_busy": busy,
         "own_cpu_pct": round(own_cpu, 1),
@@ -191,7 +194,10 @@ def guard_tick() -> Caps:
         state["last_error"] = repr(e)
     if pres is None or pres["present"]:
         last_other = time.time()
-    if pres is not None:
+    if pres is not None:            # history of other users' GPU memory (for the stability rule)
+        hist = [h for h in state.get("gpu_hist", []) if time.time() - h[0] <= GPU_HIST_S]
+        hist.append([time.time(), pres["other_gpu_mib"]])
+        state["gpu_hist"] = hist
         prev_ids = set(state.get("presence", {}) and state["presence"].get("other_session_ids", []) or [])
         new = set(pres["other_session_ids"]) - prev_ids
         if new and "presence" in state:
@@ -207,6 +213,28 @@ def guard_tick() -> Caps:
         with open(LOG_PATH, "a") as f:
             f.write(f"{caps.updated}\t{prev}->{caps.profile}\t{caps.reason}\n")
     return caps
+
+
+GPU_HIST_S = 40 * 60
+STABLE_WINDOW_S = 30 * 60
+STABLE_TOL_MIB = 256
+
+
+def others_gpu_mem_stable() -> tuple[bool, str]:
+    """Owner rule (2026-12-12): other users' GPU memory must not have grown in the last 30 min.
+    Needs >= 30 min of guard history (fails safe otherwise)."""
+    try:
+        hist = json.loads(STATE_PATH.read_text()).get("gpu_hist", [])
+    except Exception as e:  # noqa: BLE001
+        return False, f"no guard history ({e!r})"
+    if not hist or time.time() - hist[0][0] < STABLE_WINDOW_S - 90:
+        return False, "less than 30 min of GPU-memory history"
+    win = [m for t, m in hist if time.time() - t <= STABLE_WINDOW_S]
+    lo_first = win[0]
+    grown = max(win) - lo_first
+    if grown > STABLE_TOL_MIB:
+        return False, f"other users' GPU memory grew {grown:.0f} MiB in the last 30 min"
+    return True, "stable"
 
 
 def recent_new_login(window_s: float = 1800) -> bool:
