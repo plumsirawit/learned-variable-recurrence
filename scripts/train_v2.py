@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Protocol v2 trainer (CPU or GPU): single-task, on-the-fly data (eval hashes excluded),
 models U / I, arms ans (final answer only) / trace (per-iteration targets).
-Usage: train_v2.py '<json spec>'   spec: name, task, model, arm, seed, [steps, bs, lr, threads, renorm]
+Usage: train_v2.py '<json spec>'   spec: name, task, model, arm, seed, [steps, bs, lr, threads, renorm, loopln]
 Writes $LVR_STORE/runs_v2/<name>/{log.jsonl, weights.pt, dev_per_example.npz, result.json}
 and reports/v2_runs/<name>.json.  Resumable: restarts from ckpt.pt if present.
 """
@@ -43,6 +43,9 @@ def main():
     dm = T["dm"]
     renorm = spec.get("renorm", False)  # v2-B option; off in v2-A
     m = build(dict(MODEL_CFGS[mname], pos="rope"))
+    loopln = spec.get("loopln", False)  # v2-B option: learnable LayerNorm on each loop output; off in v2-A
+    if loopln:
+        m.loop_ln = torch.nn.LayerNorm(MODEL_CFGS[mname]["d"])
     opt = torch.optim.AdamW([{"params": [p for p in m.parameters() if p.dim() >= 2], "weight_decay": 0.01},
                              {"params": [p for p in m.parameters() if p.dim() < 2], "weight_decay": 0.0}],
                             lr=lr, betas=(0.9, 0.95))
@@ -75,6 +78,8 @@ def main():
         r0 = z.pow(2).mean(-1, keepdim=True).sqrt() if renorm else None
         for i in range(k):
             z = m.R(z, mm)
+            if loopln:
+                z = m.loop_ln(z)
             if renorm:  # v2-B: rescale each token back to its encoder RMS (removes norm-as-counter)
                 z = z * (r0 / z.pow(2).mean(-1, keepdim=True).sqrt().clamp_min(1e-6))
             if trace is not None and i < k - 1:
