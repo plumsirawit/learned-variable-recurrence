@@ -120,6 +120,10 @@ microbatch holds 8 examples per task. The data stream is deterministic and ident
   - A1b (2026-12-12 01:12): the shared cap was lowered further to **2.5 GiB** (measured peak ≤ 2 GiB),
     because another user's job grew to about 31 GB and a 6 GiB cap would breach the 12 GiB reserve.
     OOM under this cap counts as a crash: retried, and if it persists the run is deferred.
+- A1c (2026-12-12 03:27, owner guidance: the 12 GiB reserve is an upper bound): the reserve drops
+  to 2 GiB when other users' GPU jobs are idle (mean util ≤ 5% over 60 s). Chunks yield the GPU
+  whenever device free memory drops below 1 GiB. Pilots were re-queued ahead of the remaining
+  teacher chunks (`configs/queue_pilots_then_T.txt`).
 - A2 (2026-12-12, before any core run): `fixed_sched` was added as an optional training
   objective for prespecified fixed-schedule controls. It is unused in the P0 configs (sampled
   schedules are primary).

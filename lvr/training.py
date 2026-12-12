@@ -25,6 +25,7 @@ RUNS = ROOT / "runs"
 CKPT_EVERY_UPDATES = 500
 CKPT_EVERY_S = 600
 CHECK_EVERY_S = 60
+MIN_FREE_GIB = 1.0
 
 
 # ---------------- data stream ----------------
@@ -397,6 +398,9 @@ class Run:
                 c = current_caps()
                 if not c.gpu_allowed or c.nice > frac0_nice:
                     status = "yield"; break
+                if self.device == "cuda" and torch.cuda.mem_get_info()[0] / 2 ** 30 < MIN_FREE_GIB:
+                    status = "yield"; break          # someone else needs device memory: release
+
             if self.state["updates"] - u_ck >= CKPT_EVERY_UPDATES or now - t_ck >= CKPT_EVERY_S:
                 self.save(); t_ck, u_ck = now, self.state["updates"]
             if now - t_start >= max_seconds:

@@ -1,0 +1,6 @@
+# Pilots first (they decide the v2 repair), then resume the v1 teacher
+pilot-U-lr1e-3-10B
+pilot-U-lr3e-4-10B
+pilot-I-lr1e-3-10B
+pilot-I-lr3e-4-10B
+T-s17

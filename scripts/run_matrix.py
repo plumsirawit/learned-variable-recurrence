@@ -22,6 +22,8 @@ LEDGER = REPO / "reports" / "experiment_ledger.tsv"
 BUDGET = REPO / "reports" / "budget.json"
 LOG = ROOT / "orchestrator.log"
 RESERVE_GIB = 12.0
+RELAXED_RESERVE_GIB = 2.0
+IDLE_UTIL = 5.0
 COLS = ["run_id", "arch", "seed", "objective", "params", "parent", "status", "updates", "examples",
         "train_flops", "budget_frac", "gpu_active_h", "peak_reserved_gib", "dev_iid", "dev_ood",
         "test", "commit", "config", "artifacts", "finished"]
@@ -40,25 +42,33 @@ def run_status(rid):
 
 
 def gpu_gate(caps) -> str | None:
-    """None if we may start a GPU chunk now, else reason to defer."""
+    """None if we may start a GPU chunk now, else reason to defer.
+    Reserve for others: RESERVE_GIB (12) normally.  Owner guidance (2026-12-12): 12 GiB is an upper
+    bound; a smaller reserve (RELAXED_RESERVE_GIB) is used when the other GPU job is idle
+    (mean util <= IDLE_UTIL over a 60 s sample).  Running chunks yield if device free memory
+    drops below MIN_FREE_GIB (see training.py), so a waking job can reclaim memory promptly."""
     try:
         g = gpu_status()
         pres = presence()
     except Exception as e:  # noqa: BLE001
         return f"gpu/presence check failed: {e!r}"
     free_gib = (g["total_mib"] - g["used_mib"]) / 1024
-    if free_gib - caps.vram_gib < RESERVE_GIB and caps.profile != "reserved":
-        return f"free VRAM {free_gib:.1f} GiB leaves < {RESERVE_GIB} GiB reserve after our cap"
-    if caps.profile == "reserved" and free_gib < caps.vram_gib * 0.5:
-        return f"free VRAM {free_gib:.1f} GiB too low"
+    if caps.profile == "reserved":
+        return None if free_gib >= caps.vram_gib * 0.5 else f"free VRAM {free_gib:.1f} GiB too low"
+    u = None
     if pres["other_gpu_procs"]:
         utils = []
-        for _ in range(5):
+        for _ in range(12):
             utils.append(gpu_status()["util"])
-            time.sleep(4)
+            time.sleep(5)
         u = sum(utils) / len(utils)
-        if u > 80 and caps.profile != "reserved":
+        if u > 80:
             return f"another user's GPU job is busy (util {u:.0f}%)"
+    reserve = RELAXED_RESERVE_GIB if (u is not None and u <= IDLE_UTIL) else RESERVE_GIB
+    if free_gib - caps.vram_gib < reserve:
+        return f"free VRAM {free_gib:.1f} GiB leaves < {reserve} GiB reserve after our cap (util {u})"
+    if reserve != RESERVE_GIB:
+        log(f"relaxed reserve {reserve} GiB: other GPU job idle (util {u:.1f}%), free {free_gib:.1f} GiB")
     return None
 
 
