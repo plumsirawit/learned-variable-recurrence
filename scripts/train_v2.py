@@ -11,6 +11,8 @@ import random
 import sys
 import time
 from pathlib import Path
+import os
+os.environ["CUDA_VISIBLE_DEVICES"] = ""  # CPU-only: never create a CUDA context on the shared GPU
 
 import numpy as np
 

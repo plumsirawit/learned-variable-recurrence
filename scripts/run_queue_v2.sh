@@ -19,7 +19,7 @@ while IFS= read -r s; do
   done
   echo "$(date '+%F %T') launch $name (mine=$mine other=${other}%)"
   s2=$(echo "$s" | python3 -c "import sys,json;d=json.load(sys.stdin);d.setdefault('threads',$THREADS);print(json.dumps(d))")
-  ( OMP_NUM_THREADS=$THREADS nice -n 15 ionice -c 3 $PY scripts/train_v2.py "$s2" > /tmp/lvr-spongn/runs_v2/$name.out 2>&1; echo "$(date '+%F %T') done $name rc=$?" ) &
+  ( CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=$THREADS nice -n 15 ionice -c 3 $PY scripts/train_v2.py "$s2" > /tmp/lvr-spongn/runs_v2/$name.out 2>&1; rc=$?; echo "$(date '+%F %T') done $name rc=$rc" ) &
   sleep 5
 done < "$1"
 wait
