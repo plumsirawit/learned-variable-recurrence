@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-12 18:50 CET)
+# STATUS (updated 2026-12-12 19:50 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -10,6 +10,7 @@
 - Draft v2-B plan (not frozen): reports/plan_v2B.md (far-OOD drift diagnostics, discrete state bottleneck, learned halting, T4 n=8).
 - **v2-B diagnostic 1 (no training):** the T1 loop fails past 2× length because the residual-stream norm grows every iteration (81 → 113 over the trained t ≤ 4, 400 at t = 20) and acts as an iteration counter. The local step stays exact until the norm leaves the trained range (reports/diagnostics.md). Fix probe `v2B_I_trace_renorm_t1_s17` (per-iteration RMS reset) is running in lvr-jobs:v2Brn.
 - 18:45: v2-A 17/46 done. T1 s18 final: U-ans 51/30, U-trace 64/32, I-ans 84/43 (H2b "differs" in favour of looping, +13 pts OOD). I-trace s18 at 5.5k steps: 100/95. Renorm probe at 1k steps: 15/14 (s17 baseline was 32/29 at 1k; slow start, too early to tell).
+- **19:45: H2a criterion met on T1 (2/2 seeds so far).** Seed 18 I-trace: 100% IID / 94.8% OOD / 58.7% far; I-trace − U-ans OOD = +0.65 [+0.63, +0.67]. v2-A 22/46 done. The renorm probe learns more slowly than the baseline (2k steps: 24/20 vs 50/28).
 
 ---
 
