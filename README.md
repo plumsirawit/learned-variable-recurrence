@@ -29,11 +29,11 @@ python3 -m venv /tmp/lvr-spongn/venv
 To restore run artifacts after a wipe, extract the latest backup into `/tmp/lvr-spongn/`
 (`tar -xzf <archive> -C /tmp/lvr-spongn`).
 
-## Running (tmux session `lvr`)
+## Running (background jobs in tmux session `lvr-jobs`; `lvr` is the owner's interactive session)
 
 ```bash
-tmux new-window -t lvr -n guard  'nice -n 19 python3 scripts/guard.py'                  # resource guard
-tmux new-window -t lvr -n matrix 'python3 scripts/run_matrix.py --queue configs/queue_p0.txt'
+tmux new-window -t lvr-jobs -n guard  'nice -n 19 python3 scripts/guard.py'                  # resource guard
+tmux new-window -t lvr-jobs -n matrix 'python3 scripts/run_matrix.py --queue configs/queue_p0.txt'
 ```
 * `touch STOP` in the repo root: everything checkpoints and exits (never removed automatically).
 * `touch PAUSE`: chunks checkpoint and release the GPU until the file is removed.
