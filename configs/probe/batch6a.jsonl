@@ -1,0 +1,1 @@
+{"name":"b6_Itr_t2_p8_off","model":"I","trace":true,"t2_offset":true,"task":2,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}

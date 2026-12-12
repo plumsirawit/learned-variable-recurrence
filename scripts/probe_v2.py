@@ -33,8 +33,22 @@ def main():
     ood = range(spec["ood"][0], spec["ood"][1] + 1)
     r_train, r_eval = random.Random(1), random.Random(2)
 
-    def batch(rng, diffs, n):
+    def shift_t2(rng, toks):
+        """T2 positional augmentation: move the word to a random offset inside the word window
+        (PADs before it), so every word slot is seen during training."""
+        n = kw.get("n", D.N_PERM)
+        mw = kw.get("max_word", D.MAX_WORD)
+        head, win = toks[:1 + n + 1], toks[1 + n + 1:1 + n + 1 + mw]
+        word = [c for c in win if c != D.PAD]
+        off = rng.randrange(0, mw - len(word) + 1)
+        win2 = [D.PAD] * off + word + [D.PAD] * (mw - len(word) - off)
+        return head + win2 + toks[1 + n + 1 + mw:]
+
+    def batch(rng, diffs, n, train=False):
         ex = [gen(rng, rng.choice(list(diffs)), **kw) for _ in range(n)]
+        if train and spec.get("t2_offset") and spec["task"] == 2:
+            for e in ex:
+                e.tokens = shift_t2(rng, e.tokens)
         return (torch.tensor([e.tokens for e in ex]), torch.tensor([e.label for e in ex]),
                 torch.tensor([e.difficulty for e in ex]))
 
@@ -102,11 +116,11 @@ def main():
         for g in opt.param_groups:
             g["lr"] = lr_at(step / steps, spec.get("lr", 3e-4))
         if mname == "U":
-            x, y, _ = batch(r_train, iid, bs)
+            x, y, _ = batch(r_train, iid, bs, train=True)
             lg = fwd(x)
         else:
             dsel = r_train.choice(list(iid))
-            x, y, _ = batch(r_train, [dsel], bs)
+            x, y, _ = batch(r_train, [dsel], bs, train=True)
             lg = fwd(x, dsel) if not use_trace else None
         loss = per_example_ce(lg, y).mean() if lg is not None else trace_loss(x, int(dm * dsel))
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()

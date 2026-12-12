@@ -34,3 +34,12 @@ bit-identical. It becomes a protocol change only if adopted uniformly in a v2 am
 - T4 OOD > IID at n=12/16 (shortcut, probably fewer remaining candidates on long paths): the T4
   distractor design must be re-audited at v2 sizes.
 - Next: trace-supervised Gate I probe (batch 5), with per-iteration targets for T1/T2.
+
+## Trace probe, partial (2026-12-12 06:20)
+- Trace-supervised Gate I on T2 (n=8, lengths 1–4): 100% IID, **0%** at lengths 5–8. A
+  per-step target alone does not give extrapolation. Suspected confound: word slots 5–16 are
+  always PAD in IID training, so "read the next letter" was never trained at those positions.
+  Test: random word offset within the window (`t2_offset`, run b6).
+- Trace-supervised T1: n=8 47% IID (3.5k steps), n=16 and n=32 at chance. Each iteration is
+  a one-hop content lookup, and that primitive itself learns slowly (U needed about 15k steps for
+  1 hop at n=8). The T1 bottleneck is *learning lookup*, not composing it.
