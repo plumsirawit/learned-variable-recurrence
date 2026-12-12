@@ -117,6 +117,9 @@ microbatch holds 8 examples per task. The data stream is deterministic and ident
   alongside another user's job when free VRAM stays ≥ 12 GiB above our cap and that job's average
   utilisation is ≤ 80%; otherwise we defer for 5 minutes and re-check. Lowering a cap is allowed
   by spec §2.
+  - A1b (2026-12-12 01:12): the shared cap was lowered further to **2.5 GiB** (measured peak ≤ 2 GiB),
+    because another user's job grew to about 31 GB and a 6 GiB cap would breach the 12 GiB reserve.
+    OOM under this cap counts as a crash: retried, and if it persists the run is deferred.
 - A2 (2026-12-12, before any core run): `fixed_sched` was added as an optional training
   objective for prespecified fixed-schedule controls. It is unused in the P0 configs (sampled
   schedules are primary).
