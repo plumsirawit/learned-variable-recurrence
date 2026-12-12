@@ -154,3 +154,45 @@ microbatch holds 8 examples per task. The data stream is deterministic and ident
   (by email when away).
 - Weekend CPU cap raised by the owner to 64 threads (8 parallel × 8 threads, nice 15). It drops
   back to 8 threads when other users exceed about 50% machine load.
+
+# PROTOCOL v2: LVR-Synth v2, phase v2-A (FROZEN 2026-12-12 09:55 CET, before any v2-A run)
+
+Rationale: v1 was unlearnable for every model (negative evidence, kept). The probes
+(reports/diagnostics.md, probe_v2_table.md) located a learnable regime and showed that the
+training signal (per-iteration traces) decides whether a loop learns a reusable step.
+
+**Benchmark** `lvr/bench_v2.py`, manifest `benchmarks/manifest_v2.json` (sha256 per split), seed
+20261212, 2,000 examples per task and split, balanced over difficulty, deduplicated across splits;
+training data on the fly from per-run seeds, excluding every eval hash (except the small-space cell
+T3 depth 1, which has only 147 expressions).
+| task | params | IID | OOD | far-OOD | oracle depth k | trace |
+|---|---|---|---|---|---|---|
+| T1 pointer chasing | n=8 | h 1–4 | 5–8 | 9–16 | h | vertex after t hops |
+| T2 permutation word | n=8 | len 1–4 | 5–8 | – | len | array after t letters |
+| T3 mod-p expression | p=7 | depth 1–2 | 3 | – | 2·depth | none (answer only) |
+| T4 terminal chasing | n=16, exactly 3 distractor terminals | h 1–4 | 5–8 | – | h (absorbing) | vertex after t hops |
+T4 shortcut audit (scripts/shortcut_t4_v2.py): random terminal floor 25.0% at every h;
+bag-of-edges MLP ≤ 30% for h ≥ 2.
+
+**Phase v2-A: Gate I step learning at oracle depth.** Depth policy learning is deferred to v2-B.
+- Models: U (untied, 1.99M, 4 blocks) and Gate I (2-block R looped k times, 2.01M), RoPE.
+- Arms: `ans` (loss on the final answer only) and `trace` (Gate I: every iteration decoded and
+  supervised with the solver state; U: the same trace on its first core block, where defined).
+- Training: single-task, AdamW (0.9, 0.95), wd 0.01, LR 1e-3, 3% warmup then cosine, batch 128,
+  6,000 updates. One difficulty per batch, the same sampling for U and I (data-matched).
+  Gate I uses (2+2k)/4 of U's FLOPs per update. Compute control: U-long (15,000 updates, ans,
+  seed 17, every task).
+- Seeds 17, 18, 19. 14 configurations × 3 seeds + 4 U-long = 46 runs.
+- Evaluation: frozen dev splits at oracle depth; per-example correctness saved; paired stratified
+  bootstrap over examples (2,000 replicates, seed 12345), macro over difficulty. Test splits are
+  opened once, at the end of v2-A, for the final table.
+- Primary hypotheses (directional):
+  - H2a (loop extrapolates with traces): I-trace beats U-ans and I-ans on dev OOD for T1 and T4
+    by ≥ 10 points (95% CI excludes 0) in ≥ 2 of 3 seeds.
+  - H2b (answer-only loops do not learn a reusable step): I-ans OOD within 5 points of U-ans.
+  - H2c (counter-dependent steps do not extrapolate even with traces): I-trace on T2 OOD < 20%.
+    Exploratory: the probes predict it.
+  - Capacity contrast (H-cap): hand-constructed loops solve T1/T4 at 100%
+    (reports/capacity.md).
+- v2-B (after v2-A): learned depth policy (Gate I-A) with trace pretraining; Gate II/III only if
+  Gate I passes H2a.

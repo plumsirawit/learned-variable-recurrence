@@ -1,4 +1,6 @@
-# STATUS (updated 2026-12-12 09:00 CET)
+# STATUS (updated 2026-12-12 10:00 CET)
+
+- **Protocol v2 frozen** (reports/preregistration.md, benchmarks/manifest_v2.json). Phase v2-A (U vs Gate I, answer vs trace, 4 tasks, 3 seeds, 46 runs) is running on CPU in `lvr-jobs:v2A` (10 jobs × 6 threads, shared with the remaining probes).
 
 - **H-learn positive:** trace-supervised Gate I on T1 (n=8, batch 128) is 99.8% IID and 84% at 5–8 hops after training on 1–4; U is 51%/31% (reports/diagnostics.md).
 - T2 length extrapolation with a learned loop: negative so far, across 8 variants (injection, traces, full-state/local rules, offsets); diagnostic batch 9 running.

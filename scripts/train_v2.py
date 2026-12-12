@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Protocol v2 trainer (CPU or GPU): single-task, on-the-fly data (eval hashes excluded),
+models U / I, arms ans (final answer only) / trace (per-iteration targets).
+Usage: train_v2.py '<json spec>'   spec: name, task, model, arm, seed, [steps, bs, lr, threads]
+Writes $LVR_STORE/runs_v2/<name>/{log.jsonl, weights.pt, dev_per_example.npz, result.json}
+and reports/v2_runs/<name>.json.  Resumable: restarts from ckpt.pt if present.
+"""
+import json
+import math
+import random
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import torch  # noqa: E402
+
+from lvr import bench_v2 as B  # noqa: E402
+from lvr import data as D  # noqa: E402
+from lvr.configs import MODEL_CFGS  # noqa: E402
+from lvr.models import build  # noqa: E402
+from lvr.resources import REPO, ROOT  # noqa: E402
+from lvr.training import lr_at, per_example_ce  # noqa: E402
+
+
+def main():
+    spec = json.loads(sys.argv[1])
+    torch.set_num_threads(spec.get("threads", 6))
+    task, mname, arm, seed = spec["task"], spec["model"], spec["arm"], spec["seed"]
+    steps, bs, lr = spec.get("steps", 6000), spec.get("bs", 128), spec.get("lr", 1e-3)
+    T = B.TASKS[task]
+    assert arm == "ans" or T["trace"], "no trace for this task"
+    out = ROOT / "runs_v2" / spec["name"]
+    out.mkdir(parents=True, exist_ok=True)
+    torch.manual_seed(seed)
+    rng = random.Random(seed * 7919 + task)
+    excl = B.eval_hashes()
+    iid = list(range(T["iid"][0], T["iid"][1] + 1))
+    dm = T["dm"]
+    m = build(dict(MODEL_CFGS[mname], pos="rope"))
+    opt = torch.optim.AdamW([{"params": [p for p in m.parameters() if p.dim() >= 2], "weight_decay": 0.01},
+                             {"params": [p for p in m.parameters() if p.dim() < 2], "weight_decay": 0.0}],
+                            lr=lr, betas=(0.9, 0.95))
+    step0 = 0
+    ck = out / "ckpt.pt"
+    if ck.exists():
+        st = torch.load(ck, weights_only=False)
+        m.load_state_dict(st["model"]); opt.load_state_dict(st["opt"]); step0 = st["step"]
+        rng.setstate(st["rng"]); torch.set_rng_state(st["trng"])
+
+    def sample(d):
+        toks, labs = [], []
+        while len(toks) < bs:
+            e = B.gen(rng, task, d)
+            if B.thash(e.tokens) in excl:
+                continue
+            toks.append(e.tokens); labs.append(e.label)
+        return np.array(toks, np.int64), np.array(labs, np.int64)
+
+    def run(x, k, trace=None):
+        """Returns final logits and summed auxiliary trace loss."""
+        z, keep, mm = m.encode(x)
+        aux, naux = 0.0, 0
+        if mname == "U":
+            for j, blk in enumerate(m.core.blocks):
+                z = blk(z, mm)
+                if trace is not None and j < trace.shape[1] - 1 and j < len(m.core.blocks) - 1:
+                    aux = aux + per_example_ce(m.decode(z, mm), trace[:, j]).mean(); naux += 1
+            return m.decode(z, mm), aux, naux
+        for i in range(k):
+            z = m.R(z, mm)
+            if trace is not None and i < k - 1:
+                aux = aux + per_example_ce(m.decode(z, mm), trace[:, i]).mean(); naux += 1
+        return m.decode(z, mm), aux, naux
+
+    def evaluate(split, limit=None):
+        a = B.load(split, task)
+        x, y, d = a["tokens"].astype(np.int64), a["labels"].astype(np.int64), a["difficulty"]
+        if limit:
+            sel = np.random.default_rng(0).choice(len(x), limit, replace=False)
+            x, y, d = x[sel], y[sel], d[sel]
+        correct = np.zeros(len(x), bool)
+        m.eval()
+        with torch.no_grad():
+            for dd in np.unique(d):
+                idx = np.where(d == dd)[0]
+                for i in range(0, len(idx), 256):
+                    j = idx[i:i + 256]
+                    lg, _, _ = run(torch.from_numpy(x[j]), int(dm * dd))
+                    pred = lg.argmax(-1).numpy()
+                    msk = y[j] != D.IGNORE
+                    correct[j] = ((pred == y[j]) | ~msk).all(1)
+        m.train()
+        return correct, d
+
+    log = open(out / "log.jsonl", "a")
+    t0 = time.time()
+    m.train()
+    for step in range(step0 + 1, steps + 1):
+        for g in opt.param_groups:
+            g["lr"] = lr_at(step / steps, lr)
+        d = rng.choice(iid)
+        k = int(dm * d)
+        xn, yn = sample(d)
+        x, y = torch.from_numpy(xn), torch.from_numpy(yn)
+        tr = torch.from_numpy(B.trace_labels(xn, task, k)) if arm == "trace" else None
+        lg, aux, naux = run(x, k, tr)
+        loss = per_example_ce(lg, y).mean()
+        if naux:
+            loss = (loss + aux) / (1 + naux)
+        opt.zero_grad(); loss.backward()
+        torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
+        if step % 500 == 0 or step == steps:
+            rec = {"step": step, "loss": round(float(loss.detach()), 4), "s": round(time.time() - t0)}
+            for sp in ("dev_iid", "dev_ood"):
+                c, _ = evaluate(sp, limit=512)
+                rec[sp] = round(float(c.mean()), 4)
+            log.write(json.dumps(rec) + "\n"); log.flush()
+            torch.save({"model": m.state_dict(), "opt": opt.state_dict(), "step": step,
+                        "rng": rng.getstate(), "trng": torch.get_rng_state()}, ck)
+    # final dev evaluation (full)
+    res = {"spec": spec, "n_params": m.n_params(), "wall_s": round(time.time() - t0)}
+    arrays = {}
+    for sp in ("dev_iid", "dev_ood") + (("dev_far",) if T["far"] else ()):
+        c, d = evaluate(sp)
+        arrays[sp] = c; arrays[sp + "_diff"] = d
+        res[sp] = round(float(c.mean()), 4)
+        res[sp + "_by_d"] = {int(v): round(float(c[d == v].mean()), 4) for v in np.unique(d)}
+    np.savez(out / "dev_per_example.npz", **arrays)
+    torch.save(m.state_dict(), out / "weights.pt")
+    (out / "result.json").write_text(json.dumps(res, indent=1))
+    rep = REPO / "reports" / "v2_runs"
+    rep.mkdir(parents=True, exist_ok=True)
+    (rep / f"{spec['name']}.json").write_text(json.dumps(res, indent=1))
+    ck.unlink(missing_ok=True)
+    print(json.dumps(res))
+
+
+if __name__ == "__main__":
+    main()

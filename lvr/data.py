@@ -185,7 +185,9 @@ def solve_t4(succ: list[int | None], start: int, limit: int = 64) -> int:
     raise ValueError("no terminal reached")
 
 
-def gen_t4(rng: random.Random, h: int, n: int = N_VERT) -> Example:
+def gen_t4(rng: random.Random, h: int, n: int = N_VERT, fixed_terms: int | None = None) -> Example:
+    if fixed_terms is not None:
+        return _gen_t4_fixed(rng, h, n, fixed_terms)
     verts = list(range(n))
     rng.shuffle(verts)                              # random labels
     chain, rest = verts[: h + 1], verts[h + 1:]
@@ -221,6 +223,48 @@ def gen_t4(rng: random.Random, h: int, n: int = N_VERT) -> Example:
     toks, lab = _finish(4, body, [ans])
     indeg_start = sum(1 for s in succ if s == start)
     return Example(4, h, toks, lab, {"n_terminals": n_term, "start_indeg": indeg_start})
+
+
+def _gen_t4_fixed(rng: random.Random, h: int, n: int, m: int) -> Example:
+    """v2 T4: exactly m distractor terminals for every h (so terminal counting carries no
+    information about the answer).  Each distractor terminal ends a path of 2..3 vertices
+    (in-degree >= 1, like the answer).  All remaining vertices are non-terminal: they form paths
+    that end in a cycle or merge into a uniformly chosen vertex outside the path, possibly
+    into the answer chain or into distractor paths."""
+    assert n >= h + 1 + 2 * m + 1, (n, h, m)
+    verts = list(range(n))
+    rng.shuffle(verts)
+    chain, rest = verts[: h + 1], verts[h + 1:]
+    succ: list[int | None] = [None] * n
+    for a, b in zip(chain, chain[1:]):
+        succ[a] = b
+    for _ in range(m):
+        L = min(rng.randint(2, 3), len(rest) - (m - _ - 1) * 2 - 1)
+        L = max(L, 2)
+        path, rest = rest[:L], rest[L:]
+        for a, b in zip(path, path[1:]):
+            succ[a] = b
+        succ[path[-1]] = None
+    while rest:
+        L = min(len(rest), rng.randint(1, 4))
+        path, rest = rest[:L], rest[L:]
+        for a, b in zip(path, path[1:]):
+            succ[a] = b
+        if rng.random() < 0.3:
+            succ[path[-1]] = rng.choice(path)
+        else:
+            succ[path[-1]] = rng.choice([v for v in range(n) if v not in path and v != chain[0]])
+    # merges must not create a path back into the start (keeps start's chain acyclic & unique)
+    start = chain[0]
+    ans = solve_t4(succ, start)
+    assert ans == chain[-1], "chain must end at its terminal"
+    body = []
+    for v in range(n):
+        body += [num(v), TERM if succ[v] is None else num(succ[v])]
+    body += [START, num(start)]
+    toks, lab = _finish(4, body, [ans])
+    n_term = sum(1 for s_ in succ if s_ is None)
+    return Example(4, h, toks, lab, {"n_terminals": n_term, "start_indeg": sum(1 for s_ in succ if s_ == start)})
 
 
 GEN = {1: gen_t1, 2: gen_t2, 3: gen_t3, 4: gen_t4}
