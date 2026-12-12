@@ -22,6 +22,7 @@
 
 | model | arm | seed | dev IID | dev OOD | dev far | OOD by difficulty |
 |---|---|---|---|---|---|---|
+| I | ans | 17 | 0.653 | 0.173 |  | {'3': 0.1735} |
 | U | ans | 17 | 0.661 | 0.191 |  | {'3': 0.191} |
 
 ## T4

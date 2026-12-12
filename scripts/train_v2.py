@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Protocol v2 trainer (CPU or GPU): single-task, on-the-fly data (eval hashes excluded),
 models U / I, arms ans (final answer only) / trace (per-iteration targets).
-Usage: train_v2.py '<json spec>'   spec: name, task, model, arm, seed, [steps, bs, lr, threads]
+Usage: train_v2.py '<json spec>'   spec: name, task, model, arm, seed, [steps, bs, lr, threads, renorm]
 Writes $LVR_STORE/runs_v2/<name>/{log.jsonl, weights.pt, dev_per_example.npz, result.json}
 and reports/v2_runs/<name>.json.  Resumable: restarts from ckpt.pt if present.
 """
@@ -41,6 +41,7 @@ def main():
     excl = B.eval_hashes()
     iid = list(range(T["iid"][0], T["iid"][1] + 1))
     dm = T["dm"]
+    renorm = spec.get("renorm", False)  # v2-B option; off in v2-A
     m = build(dict(MODEL_CFGS[mname], pos="rope"))
     opt = torch.optim.AdamW([{"params": [p for p in m.parameters() if p.dim() >= 2], "weight_decay": 0.01},
                              {"params": [p for p in m.parameters() if p.dim() < 2], "weight_decay": 0.0}],
@@ -71,8 +72,11 @@ def main():
                 if trace is not None and j < trace.shape[1] - 1 and j < len(m.core.blocks) - 1:
                     aux = aux + per_example_ce(m.decode(z, mm), trace[:, j]).mean(); naux += 1
             return m.decode(z, mm), aux, naux
+        r0 = z.pow(2).mean(-1, keepdim=True).sqrt() if renorm else None
         for i in range(k):
             z = m.R(z, mm)
+            if renorm:  # v2-B: rescale each token back to its encoder RMS (removes norm-as-counter)
+                z = z * (r0 / z.pow(2).mean(-1, keepdim=True).sqrt().clamp_min(1e-6))
             if trace is not None and i < k - 1:
                 aux = aux + per_example_ce(m.decode(z, mm), trace[:, i]).mean(); naux += 1
         return m.decode(z, mm), aux, naux

@@ -89,3 +89,18 @@ bit-identical. It becomes a protocol change only if adopted uniformly in a v2 am
 - T2 with the local consume rule plus offsets: still 0.1% at lengths 5–8. Batch 9 separates
   "more letters than seen" from "more iterations than run" (train on lengths 1–8 with at most
   4 supervised iterations) and adds the answer-only Gate I control on T1 at batch 128.
+
+## v2-B diagnostic 1: why the T1 loop stops extrapolating (2026-12-12 17:55)
+
+`scripts/diag_drift.py v2A_I_trace_t1_s17 20 dev_far`: roll out R for 20 iterations on 1,000 dev_far examples and decode every iteration. T1 has no terminal, so the true t-hop vertex is defined for every t. Output: reports/diag/drift_v2A_I_trace_t1_s17.json.
+
+| t | 1 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| rollout acc | 1.00 | 1.00 | .997 | .989 | .93 | .79 | .53 | .35 | .35 | .30 | .26 |
+| local step acc | 1.00 | 1.00 | .997 | .986 | .92 | .75 | .49 | .28 | .17 | .18 | .17 |
+| ‖z_t‖ (slot 0) | 81 | 113 | 123 | 133 | 142 | 152 | 164 | 177 | 210 | 295 | 399 |
+| cos(z_t, z_{t-1}) | – | .967 | .977 | .983 | .986 | .989 | .991 | .993 | .995 | .998 | .999 |
+
+**Reading:** the learned step is exact while ‖z‖ stays in the trained range (t ≤ 4: 81–113). It fails as the residual-stream norm grows past it. Local step accuracy (applying succ to the model's own previous belief) collapses, so this is the step breaking, not an early error propagating. The norm grows monotonically with t (residual updates accumulate), so the norm is an implicit iteration counter. This is the same failure mode suspected for T2. It also suggests the counter-free hand-built constructions work because their updates overwrite state instead of accumulating.
+
+**Fix under test:** `renorm` (train_v2 option, off in v2-A): after each R application, rescale every token back to its encoder-output RMS. It is parameter-free. Run `v2B_I_trace_renorm_t1_s17` (lvr-jobs:v2Brn, 4 threads); compare against v2A_I_trace_t1_s17 on dev_far.
