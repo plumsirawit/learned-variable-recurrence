@@ -1,0 +1,23 @@
+{
+ "spec": {
+  "name": "v2B_I_discan_t3_s19",
+  "task": 3,
+  "model": "I",
+  "arm": "trace",
+  "seed": 19,
+  "disc": true,
+  "annot": true,
+  "threads": 6
+ },
+ "n_params": 2025257,
+ "wall_s": 4348,
+ "dev_iid": 1.0,
+ "dev_iid_by_d": {
+  "1": 1.0,
+  "2": 1.0
+ },
+ "dev_ood": 0.1795,
+ "dev_ood_by_d": {
+  "3": 0.1795
+ }
+}

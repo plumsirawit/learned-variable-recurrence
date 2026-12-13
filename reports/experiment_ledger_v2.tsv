@@ -51,12 +51,18 @@ v2B_I_disc_t1_s19	1	I	trace	{"disc": true}	19	2012552	6000	768000	1.0	0.798	0.67
 v2B_I_disc_t4_s17	4	I	trace	{"disc": true, "kextra": 3}	17	2012552	6000	768000	1.0	1.0		n/a			14638	/tmp/lvr-spongn/runs_v2/v2B_I_disc_t4_s17	2026-12-13T07:16:17+01:00
 v2B_I_disc_t4_s18	4	I	trace	{"disc": true, "kextra": 3}	18	2012552	6000	768000	1.0	1.0		n/a			14511	/tmp/lvr-spongn/runs_v2/v2B_I_disc_t4_s18	2026-12-13T08:06:40+01:00
 v2B_I_disc_t4_s19	4	I	trace	{"disc": true, "kextra": 3}	19	2012552	6000	768000	1.0	1.0		n/a			14551	/tmp/lvr-spongn/runs_v2/v2B_I_disc_t4_s19	2026-12-13T08:07:22+01:00
+v2B_I_discan_t3_s17	3	I	trace	{"disc": true, "annot": true}	17	2025257	6000	768000	1.0	0.196		n/a			4393	/tmp/lvr-spongn/runs_v2/v2B_I_discan_t3_s17	2026-12-13T13:16:42+01:00
+v2B_I_discan_t3_s18	3	I	trace	{"disc": true, "annot": true}	18	2025257	6000	768000	0.9975	0.2105		n/a			4458	/tmp/lvr-spongn/runs_v2/v2B_I_discan_t3_s18	2026-12-13T13:17:52+01:00
+v2B_I_discan_t3_s19	3	I	trace	{"disc": true, "annot": true}	19	2025257	6000	768000	1.0	0.1795		n/a			4348	/tmp/lvr-spongn/runs_v2/v2B_I_discan_t3_s19	2026-12-13T13:16:10+01:00
 v2B_I_discmark_t2_s17	2	I	trace	{"disc": true, "mark": true}	17	2013322	6000	768000	1.0	0.2565		n/a			7485	/tmp/lvr-spongn/runs_v2/v2B_I_discmark_t2_s17	2026-12-13T09:47:38+01:00
 v2B_I_discmark_t2_s18	2	I	trace	{"disc": true, "mark": true}	18	2013322	6000	768000	1.0	0.2205		n/a			7446	/tmp/lvr-spongn/runs_v2/v2B_I_discmark_t2_s18	2026-12-13T09:47:04+01:00
 v2B_I_discmarkws_t2_s17	2	I	trace	{"disc": true, "mark": true, "wshift": true}	17	2013322	6000	768000	1.0	0.2775		n/a			6709	/tmp/lvr-spongn/runs_v2/v2B_I_discmarkws_t2_s17	2026-12-13T10:32:55+01:00
 v2B_I_discmarkws_t2_s18	2	I	trace	{"disc": true, "mark": true, "wshift": true}	18	2013322	6000	768000	1.0	0.6815		n/a			6614	/tmp/lvr-spongn/runs_v2/v2B_I_discmarkws_t2_s18	2026-12-13T10:31:26+01:00
 v2B_I_discmh_t1_s19	1	I	trace	{"disc": true, "mask_hops": true}	19	2012552	6000	768000	1.0	1.0	1.0	n/a			8668	/tmp/lvr-spongn/runs_v2/v2B_I_discmh_t1_s19	2026-12-13T08:42:42+01:00
 v2B_I_discmh_t1_s20	1	I	trace	{"disc": true, "mask_hops": true}	20	2012552	6000	768000	1.0	1.0	1.0	n/a			8586	/tmp/lvr-spongn/runs_v2/v2B_I_discmh_t1_s20	2026-12-13T08:41:21+01:00
+v2B_I_discpf_t2_s17	2	I	trace	{"disc": true, "mark": true, "wshift": true, "premark": 4, "postfix": 4}	17	2013322	6000	768000	1.0	1.0		n/a			6860	/tmp/lvr-spongn/runs_v2/v2B_I_discpf_t2_s17	2026-12-13T12:58:52+01:00
+v2B_I_discpf_t2_s18	2	I	trace	{"disc": true, "mark": true, "wshift": true, "premark": 4, "postfix": 4}	18	2013322	6000	768000	1.0	1.0		n/a			6985	/tmp/lvr-spongn/runs_v2/v2B_I_discpf_t2_s18	2026-12-13T13:01:01+01:00
+v2B_I_discpf_t2_s19	2	I	trace	{"disc": true, "mark": true, "wshift": true, "premark": 4, "postfix": 4}	19	2013322	6000	768000	1.0	1.0		n/a			6974	/tmp/lvr-spongn/runs_v2/v2B_I_discpf_t2_s19	2026-12-13T13:00:55+01:00
 v2B_I_discpm_t2_s17	2	I	trace	{"disc": true, "mark": true, "wshift": true, "premark": 4}	17	2013322	6000	768000	1.0	0.3145		n/a			6315	/tmp/lvr-spongn/runs_v2/v2B_I_discpm_t2_s17	2026-12-13T11:56:09+01:00
 v2B_I_discpm_t2_s18	2	I	trace	{"disc": true, "mark": true, "wshift": true, "premark": 4}	18	2013322	6000	768000	1.0	1.0		n/a			6358	/tmp/lvr-spongn/runs_v2/v2B_I_discpm_t2_s18	2026-12-13T11:56:54+01:00
 v2B_I_discpmnows_t2_s17	2	I	trace	{"disc": true, "mark": true, "premark": 4}	17	2013322	6000	768000	1.0	0.917		n/a			6333	/tmp/lvr-spongn/runs_v2/v2B_I_discpmnows_t2_s17	2026-12-13T11:56:36+01:00

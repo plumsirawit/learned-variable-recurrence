@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-13 12:10 CET)
+# STATUS (updated 2026-12-13 13:25 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -42,3 +42,4 @@ _Last update: 2026-12-12 03:40 CET (Claude)_
 - **Locked test:** unopened.
 - **Next reproducible command:** `python3 scripts/run_matrix.py --queue configs/queue_p0.txt` (resumes).
 - **Blockers:** none.
+- **13:25 T2 solved on the benchmark range, 3/3 seeds:** `discpf` (premark + postfix + word shift) final 100/100 dev for s17–19; fresh words L10/12/16 = 99/81/4, 100/100/100, 98/91/2. T3 `discan` (per-operator value annotation) final IID ≈ 100, OOD 18–21%: fails (operand spans grow with depth). Launched `discrw` (state = the expression itself, reduced one level per iteration, PAD-hole augmentation) s17–19 plus a no-holes control (lvr-jobs:v2Brw; finals ≈ 14:30).

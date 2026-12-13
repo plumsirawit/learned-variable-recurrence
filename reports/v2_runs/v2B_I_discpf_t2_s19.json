@@ -1,0 +1,31 @@
+{
+ "spec": {
+  "name": "v2B_I_discpf_t2_s19",
+  "task": 2,
+  "model": "I",
+  "arm": "trace",
+  "seed": 19,
+  "disc": true,
+  "mark": true,
+  "wshift": true,
+  "premark": 4,
+  "postfix": 4,
+  "threads": 6
+ },
+ "n_params": 2013322,
+ "wall_s": 6974,
+ "dev_iid": 1.0,
+ "dev_iid_by_d": {
+  "1": 1.0,
+  "2": 1.0,
+  "3": 1.0,
+  "4": 1.0
+ },
+ "dev_ood": 1.0,
+ "dev_ood_by_d": {
+  "5": 1.0,
+  "6": 1.0,
+  "7": 1.0,
+  "8": 1.0
+ }
+}

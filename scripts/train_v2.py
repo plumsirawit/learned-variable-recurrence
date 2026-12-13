@@ -33,7 +33,7 @@ def main():
     task, mname, arm, seed = spec["task"], spec["model"], spec["arm"], spec["seed"]
     steps, bs, lr = spec.get("steps", 6000), spec.get("bs", 128), spec.get("lr", 1e-3)
     T = B.TASKS[task]
-    assert arm == "ans" or T["trace"] or spec.get("annot"), "no trace for this task"
+    assert arm == "ans" or T["trace"] or spec.get("annot") or spec.get("rewrite"), "no trace for this task"
     out = ROOT / "runs_v2" / spec["name"]
     out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(seed)
@@ -61,6 +61,11 @@ def main():
     if annot:
         assert task == 3
         dm = 1  # one tree level per iteration
+    rewrite = spec.get("rewrite", False)  # v2-B option (T3, with disc): the state IS the expression, rewritten
+    holes = int(spec.get("holes", 0))     # v2-B option (rewrite): random PAD runs up to this length in training
+    if rewrite:
+        assert task == 3 and disc
+        dm = 1  # each iteration reduces every height-1 operator in place (children -> PAD)
     postfix = int(spec.get("postfix", 0))  # v2-B option (T2 mark): up to this many trailing unconsumed letters
     premark = int(spec.get("premark", 0))  # v2-B option (T2 mark): up to this many pre-consumed letters
     wshift = spec.get("wshift", False)  # v2-B option (T2): random word offset in training
@@ -69,6 +74,8 @@ def main():
         m.annot_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS[mname]["d"])
         torch.nn.init.normal_(m.annot_emb.weight, std=0.02)
         m.annot_head = torch.nn.Linear(MODEL_CFGS[mname]["d"], D.NUM_CLASSES + 1)
+    if rewrite:
+        m.rw_head = torch.nn.Linear(MODEL_CFGS[mname]["d"], D.VOCAB_SIZE)
     mark = spec.get("mark", False)  # v2-B option (T2, with disc): consumed-letter marks as extra state
     if mark:
         assert disc and task == 2
@@ -124,6 +131,48 @@ def main():
                     out[b, i, j] = v if h <= i + 1 else NULL
         return out
 
+    def reduce_once(xn):
+        """One parallel reduction step: every operator whose two children are numbers becomes the number
+        of its value; its children become PAD. PAD holes inside the body are skipped."""
+        P = T["kw"]["p"]
+        out = xn.copy()
+        for b in range(len(xn)):
+            pos = [j for j in range(1, D.QUERY_START) if xn[b, j] != D.PAD]
+            t = [int(xn[b, j]) for j in pos]
+            for i in range(len(t) - 2):
+                if t[i] in OPS and t[i + 1] not in OPS and t[i + 2] not in OPS:
+                    va, vb = t[i + 1] - D.NUM0, t[i + 2] - D.NUM0
+                    op = [o for o, c in D.OP_TOK.items() if c == t[i]][0]
+                    v = (va + vb) % P if op == "+" else (va - vb) % P if op == "-" else (va * vb) % P
+                    out[b, pos[i]] = D.NUM0 + v
+                    out[b, pos[i + 1]] = D.PAD; out[b, pos[i + 2]] = D.PAD
+        return out
+
+    def add_holes(xn):
+        out = np.full_like(xn, D.PAD)
+        out[:, D.QUERY_START:] = xn[:, D.QUERY_START:]
+        for b in range(len(xn)):
+            body = [int(t) for t in xn[b, 1:D.QUERY_START] if t != D.PAD]
+            room = D.QUERY_START - 1 - len(body)
+            seq = [int(xn[b, 0])]
+            for j, t in enumerate(body):
+                if j and room > 0 and rng.random() < 0.4:
+                    g = min(room, rng.randint(1, holes)); seq += [D.PAD] * g; room -= g
+                seq.append(t)
+            out[b, :len(seq)] = seq
+        return out
+
+    if rewrite:  # self-check: d reductions of a depth-d expression (with holes) leave exactly its value
+        for dd in (1, 2, 3):
+            xs = np.array([B.gen(rng, task, dd) for _ in range(64)], dtype=object)
+            xn_ = np.array([e.tokens for e in xs], np.int64); yl = np.array([e.label[0] for e in xs])
+            if holes:
+                xn_ = add_holes(xn_)
+            for _ in range(dd):
+                xn_ = reduce_once(xn_)
+            body = xn_[:, 1:D.QUERY_START]
+            assert ((body != D.PAD).sum(1) == 1).all() and (body.max(1) - D.NUM0 == yl).all(), "reduce_once"
+
     def sample(d):
         toks, labs = [], []
         while len(toks) < bs:
@@ -139,6 +188,28 @@ def main():
             x = x.clone()
             hp = (x == D.HOPS).float().argmax(1) + 1
             x[torch.arange(x.shape[0]), hp] = D.PAD
+        if rewrite:
+            # state = the expression itself: each iteration re-encodes the current (holey) expression and
+            # predicts its one-step reduction token-by-token; train: teacher-forced with true reductions.
+            aux, naux = 0.0, 0
+            xc = x.clone()
+            for i in range(k):
+                z, keep, mm = m.encode(xc)
+                zo = m.R(z, mm)
+                lg = m.decode(zo, mm)
+                if i == k - 1:
+                    break
+                rl = m.rw_head(zo[:, BSL])
+                live = xc[:, BSL] != D.PAD
+                if trace is not None and m.training:
+                    nx = torch.from_numpy(reduce_once(xc.numpy()))
+                    tgt = torch.where(live, nx[:, BSL], torch.full_like(nx[:, BSL], D.IGNORE))
+                    aux = aux + per_example_ce(rl, tgt).mean(); naux += 1
+                    xc = nx
+                else:
+                    xc = xc.clone()
+                    xc[:, BSL] = torch.where(live, rl.argmax(-1), torch.full_like(xc[:, BSL], D.PAD))
+            return lg, aux, naux
         z, keep, mm = m.encode(x)
         aux, naux = 0.0, 0
         if disc:
@@ -290,6 +361,8 @@ def main():
             yn = full[:, p0 + k - 1].copy()
         else:
             xn, yn = sample(d)
+        if holes:
+            xn = add_holes(xn)
         if wshift:  # v2-B (T2): shift each word right inside its 16-slot window, so letters occur at every slot
             W0 = 1 + T["kw"]["n"] + 1
             for b in range(len(xn)):
@@ -305,7 +378,7 @@ def main():
                 v0 = torch.where(fv == D.IGNORE, torch.full_like(fv, NULL), fv)
             tr = torch.from_numpy(full[:, p0:p0 + k])
         else:
-            tr = (torch.from_numpy(B.trace_labels(xn, task, k)) if not annot else torch.zeros(1)) \
+            tr = (torch.from_numpy(B.trace_labels(xn, task, k)) if not (annot or rewrite) else torch.zeros(1)) \
                 if arm == "trace" else None
         lg, aux, naux = run(x, k, tr, v0, p0)
         pce = per_example_ce(lg, y)
