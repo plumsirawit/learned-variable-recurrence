@@ -51,8 +51,12 @@ v2B_I_disc_t1_s19	1	I	trace	{"disc": true}	19	2012552	6000	768000	1.0	0.798	0.67
 v2B_I_disc_t4_s17	4	I	trace	{"disc": true, "kextra": 3}	17	2012552	6000	768000	1.0	1.0		n/a			14638	/tmp/lvr-spongn/runs_v2/v2B_I_disc_t4_s17	2026-12-13T07:16:17+01:00
 v2B_I_disc_t4_s18	4	I	trace	{"disc": true, "kextra": 3}	18	2012552	6000	768000	1.0	1.0		n/a			14511	/tmp/lvr-spongn/runs_v2/v2B_I_disc_t4_s18	2026-12-13T08:06:40+01:00
 v2B_I_disc_t4_s19	4	I	trace	{"disc": true, "kextra": 3}	19	2012552	6000	768000	1.0	1.0		n/a			14551	/tmp/lvr-spongn/runs_v2/v2B_I_disc_t4_s19	2026-12-13T08:07:22+01:00
+v2B_I_discmark_t2_s17	2	I	trace	{"disc": true, "mark": true}	17	2013322	6000	768000	1.0	0.2565		n/a			7485	/tmp/lvr-spongn/runs_v2/v2B_I_discmark_t2_s17	2026-12-13T09:47:38+01:00
+v2B_I_discmark_t2_s18	2	I	trace	{"disc": true, "mark": true}	18	2013322	6000	768000	1.0	0.2205		n/a			7446	/tmp/lvr-spongn/runs_v2/v2B_I_discmark_t2_s18	2026-12-13T09:47:04+01:00
 v2B_I_discmh_t1_s19	1	I	trace	{"disc": true, "mask_hops": true}	19	2012552	6000	768000	1.0	1.0	1.0	n/a			8668	/tmp/lvr-spongn/runs_v2/v2B_I_discmh_t1_s19	2026-12-13T08:42:42+01:00
 v2B_I_discmh_t1_s20	1	I	trace	{"disc": true, "mask_hops": true}	20	2012552	6000	768000	1.0	1.0	1.0	n/a			8586	/tmp/lvr-spongn/runs_v2/v2B_I_discmh_t1_s20	2026-12-13T08:41:21+01:00
+v2B_I_discrl_t1_s17	1	I	ans	{"disc": true, "disc_rl": true, "mask_hops": true}	17	2012552	6000	768000	0.53	0.329	0.327	n/a			7542	/tmp/lvr-spongn/runs_v2/v2B_I_discrl_t1_s17	2026-12-13T09:46:04+01:00
+v2B_I_discrl_t1_s18	1	I	ans	{"disc": true, "disc_rl": true, "mask_hops": true}	18	2012552	6000	768000	0.5245	0.312	0.319	n/a			7500	/tmp/lvr-spongn/runs_v2/v2B_I_discrl_t1_s18	2026-12-13T09:45:32+01:00
 v2B_I_discst_t1_s17	1	I	ans	{"disc": true, "disc_st": true}	17	2012552	6000	768000	0.5495	0.2755	0.2725	n/a			10206	/tmp/lvr-spongn/runs_v2/v2B_I_discst_t1_s17	2026-12-13T06:56:54+01:00
 v2B_I_discst_t1_s18	1	I	ans	{"disc": true, "disc_st": true}	18	2012552	6000	768000	0.5225	0.3145	0.2945	n/a			10092	/tmp/lvr-spongn/runs_v2/v2B_I_discst_t1_s18	2026-12-13T06:55:27+01:00
 v2B_I_trace_renorm_t1_s17	1	I	trace	{"renorm": true}	17	2006216	6000	768000	0.527	0.2315	0.171	n/a			20987	/tmp/lvr-spongn/runs_v2/v2B_I_trace_renorm_t1_s17	2026-12-12T23:36:38+01:00

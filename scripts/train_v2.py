@@ -57,6 +57,7 @@ def main():
         assert mname == "I"
         m.state_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS[mname]["d"])
         torch.nn.init.normal_(m.state_emb.weight, std=0.02)
+    premark = int(spec.get("premark", 0))  # v2-B option (T2 mark): up to this many pre-consumed letters
     wshift = spec.get("wshift", False)  # v2-B option (T2): random word offset in training
     mark = spec.get("mark", False)  # v2-B option (T2, with disc): consumed-letter marks as extra state
     if mark:
@@ -93,7 +94,7 @@ def main():
             toks.append(e.tokens); labs.append(e.label)
         return np.array(toks, np.int64), np.array(labs, np.int64)
 
-    def run(x, k, trace=None):
+    def run(x, k, trace=None, v_init=None, p_init=0):
         """Returns final logits and summed auxiliary trace loss."""
         if mask_hops:  # v2-B: hide the hop-count value token (depth comes from k), PAD in its place
             x = x.clone()
@@ -108,13 +109,13 @@ def main():
             z0, QS = z, D.QUERY_START
             used = used_slots(x)
             RL["logp"] = torch.zeros(x.shape[0])
-            v = torch.full((x.shape[0], D.N_QUERY), NULL, dtype=torch.long)
+            v = torch.full((x.shape[0], D.N_QUERY), NULL, dtype=torch.long) if v_init is None else v_init
             e = m.state_emb(v)
             if mark:  # T2: second state component = "consumed" mark on each word letter (counter-free pointer)
                 W0 = 1 + T["kw"]["n"] + 1
                 wsl = slice(W0, W0 + D.MAX_WORD)
                 isl = (x[:, wsl] == D.ALPHA) | (x[:, wsl] == D.BETA)
-                marks = torch.zeros_like(isl, dtype=torch.long)
+                marks = ((isl.long().cumsum(1) <= p_init) & isl).long()
             for i in range(k):
                 zi = z0.clone()
                 zi[:, QS:QS + D.N_QUERY] = zi[:, QS:QS + D.N_QUERY] + e
@@ -125,7 +126,7 @@ def main():
                 if mark:
                     mlg = m.mark_head(zo[:, wsl])
                     if trace is not None and m.training:
-                        mt = ((isl.long().cumsum(1) <= i + 1) & isl).long()
+                        mt = ((isl.long().cumsum(1) <= p_init + i + 1) & isl).long()
                         if i < k - 1:
                             ml = torch.nn.functional.cross_entropy(mlg.transpose(1, 2), mt, reduction="none")
                             aux = aux + ((ml * isl).sum(1) / isl.sum(1).clamp_min(1)).mean(); naux += 1
@@ -216,7 +217,20 @@ def main():
             g["lr"] = lr_at(step / steps, lr)
         d = rng.choice(iid)
         k = int(dm * d) + (rng.randint(0, kextra) if kextra else 0)
-        xn, yn = sample(d)
+        v0, p0 = None, 0
+        if premark:  # v2-B (T2): start mid-word: p0 already-consumed (marked) letters, state = array after them
+            p0 = rng.randint(0, premark)
+        if p0:
+            toks = []
+            while len(toks) < bs:
+                e_ = B.gen(rng, task, d + p0)
+                if B.thash(e_.tokens) not in excl:
+                    toks.append(e_.tokens)
+            xn = np.array(toks, np.int64)
+            full = B.trace_labels(xn, task, d + p0)
+            yn = full[:, -1].copy()
+        else:
+            xn, yn = sample(d)
         if wshift:  # v2-B (T2): shift each word right inside its 16-slot window, so letters occur at every slot
             W0 = 1 + T["kw"]["n"] + 1
             for b in range(len(xn)):
@@ -226,8 +240,13 @@ def main():
                 if r:
                     xn[b, W0:W0 + D.MAX_WORD] = np.concatenate([w[nl:nl + r], w[:nl], w[nl + r:]])
         x, y = torch.from_numpy(xn), torch.from_numpy(yn)
-        tr = torch.from_numpy(B.trace_labels(xn, task, k)) if arm == "trace" else None
-        lg, aux, naux = run(x, k, tr)
+        if p0:
+            fv = torch.from_numpy(full[:, p0 - 1])
+            v0 = torch.where(fv == D.IGNORE, torch.full_like(fv, NULL), fv)
+            tr = torch.from_numpy(full[:, p0:p0 + k])
+        else:
+            tr = torch.from_numpy(B.trace_labels(xn, task, k)) if arm == "trace" else None
+        lg, aux, naux = run(x, k, tr, v0, p0)
         pce = per_example_ce(lg, y)
         loss = pce.mean()
         if disc_rl and tr is None:
