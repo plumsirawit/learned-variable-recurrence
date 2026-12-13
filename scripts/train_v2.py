@@ -57,6 +57,7 @@ def main():
         assert mname == "I"
         m.state_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS[mname]["d"])
         torch.nn.init.normal_(m.state_emb.weight, std=0.02)
+    postfix = int(spec.get("postfix", 0))  # v2-B option (T2 mark): up to this many trailing unconsumed letters
     premark = int(spec.get("premark", 0))  # v2-B option (T2 mark): up to this many pre-consumed letters
     wshift = spec.get("wshift", False)  # v2-B option (T2): random word offset in training
     mark = spec.get("mark", False)  # v2-B option (T2, with disc): consumed-letter marks as extra state
@@ -217,18 +218,20 @@ def main():
             g["lr"] = lr_at(step / steps, lr)
         d = rng.choice(iid)
         k = int(dm * d) + (rng.randint(0, kextra) if kextra else 0)
-        v0, p0 = None, 0
+        v0, p0, q0 = None, 0, 0
         if premark:  # v2-B (T2): start mid-word: p0 already-consumed (marked) letters, state = array after them
             p0 = rng.randint(0, premark)
-        if p0:
+        if postfix:  # v2-B (T2): q0 unconsumed letters after the k processed ones; target = state after k steps
+            q0 = rng.randint(0, postfix)
+        if p0 or q0:
             toks = []
             while len(toks) < bs:
-                e_ = B.gen(rng, task, d + p0)
+                e_ = B.gen(rng, task, d + p0 + q0)
                 if B.thash(e_.tokens) not in excl:
                     toks.append(e_.tokens)
             xn = np.array(toks, np.int64)
-            full = B.trace_labels(xn, task, d + p0)
-            yn = full[:, -1].copy()
+            full = B.trace_labels(xn, task, d + p0 + q0)
+            yn = full[:, p0 + k - 1].copy()
         else:
             xn, yn = sample(d)
         if wshift:  # v2-B (T2): shift each word right inside its 16-slot window, so letters occur at every slot
@@ -240,9 +243,10 @@ def main():
                 if r:
                     xn[b, W0:W0 + D.MAX_WORD] = np.concatenate([w[nl:nl + r], w[:nl], w[nl + r:]])
         x, y = torch.from_numpy(xn), torch.from_numpy(yn)
-        if p0:
-            fv = torch.from_numpy(full[:, p0 - 1])
-            v0 = torch.where(fv == D.IGNORE, torch.full_like(fv, NULL), fv)
+        if p0 or q0:
+            if p0:
+                fv = torch.from_numpy(full[:, p0 - 1])
+                v0 = torch.where(fv == D.IGNORE, torch.full_like(fv, NULL), fv)
             tr = torch.from_numpy(full[:, p0:p0 + k])
         else:
             tr = torch.from_numpy(B.trace_labels(xn, task, k)) if arm == "trace" else None

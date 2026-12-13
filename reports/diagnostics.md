@@ -193,3 +193,10 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
   - Reading: the discrete step extrapolates in depth **iff every local state met at test time is inside the training distribution of local states**. For T1 and T4 the local state (graph, current vertex) is always in-distribution. For T2 the local state (array, word, marks) contains a longer word at test time.
 - New runs `v2B_I_discpm_t2_s{17,18}` (+ `discpmnows_s17`, which omits the shift): training starts mid-word. Up to 4 letters are pre-marked as consumed, and the initial state is the array after them (`premark` 4). The iteration count stays ≤ 4 and the word length stays ≤ 8, but training now covers every local state the test rollouts reach.
 - Idea for answer-only grounding (not yet run): put the state in the input's own alphabet, i.e. rewrite the START token. The 1-step map learned from d = 1 examples is then exactly the step applied to the state, so answer-only training on short chains would ground it. This turns the loop into a bounded-context input-rewriting system, which is related to scratchpads but without a growing context.
+
+### Update 11:05: T2 premark works in 2 of 3 runs; postfix added
+
+- `discmarkws` finals: OOD 27.0 (s17) / 65.6 (s18).
+- `discpm` (premark 4) at 3k steps (dev subset): s18 (shift) **100 / 100**; `discpmnows` s17 **100 / 98.2**; s17 (shift) 99.4 / 31.8.
+- diag_t2mark on the failing s17 (shift): words of ≥ 6 letters fail from **step 1**, with marks wrong from the start. In premark training the unconsumed count is always ≤ 4 (a long word always has a marked prefix), so "≥ 5 unconsumed letters" is still a new local state. Seed 18 happens to generalise over it; seed 17 does not.
+- Added `postfix`: q0 ∈ U{0..4} trailing unconsumed letters beyond the k processed ones, with the target set to the state after k steps (from the trace), not the final answer. With premark + postfix, training covers every (consumed prefix, unconsumed suffix) combination met at test, while iterations stay ≤ 4. Runs: `v2B_I_discpf_t2_s{17,18,19}` (lvr-jobs:v2Bpf).
