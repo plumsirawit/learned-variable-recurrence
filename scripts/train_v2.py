@@ -57,6 +57,7 @@ def main():
         assert mname == "I"
         m.state_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS[mname]["d"])
         torch.nn.init.normal_(m.state_emb.weight, std=0.02)
+    wshift = spec.get("wshift", False)  # v2-B option (T2): random word offset in training
     mark = spec.get("mark", False)  # v2-B option (T2, with disc): consumed-letter marks as extra state
     if mark:
         assert disc and task == 2
@@ -124,8 +125,7 @@ def main():
                 if mark:
                     mlg = m.mark_head(zo[:, wsl])
                     if trace is not None and m.training:
-                        jj = torch.arange(D.MAX_WORD)[None, :]
-                        mt = ((jj <= i) & isl).long()
+                        mt = ((isl.long().cumsum(1) <= i + 1) & isl).long()
                         if i < k - 1:
                             ml = torch.nn.functional.cross_entropy(mlg.transpose(1, 2), mt, reduction="none")
                             aux = aux + ((ml * isl).sum(1) / isl.sum(1).clamp_min(1)).mean(); naux += 1
@@ -217,6 +217,14 @@ def main():
         d = rng.choice(iid)
         k = int(dm * d) + (rng.randint(0, kextra) if kextra else 0)
         xn, yn = sample(d)
+        if wshift:  # v2-B (T2): shift each word right inside its 16-slot window, so letters occur at every slot
+            W0 = 1 + T["kw"]["n"] + 1
+            for b in range(len(xn)):
+                w = xn[b, W0:W0 + D.MAX_WORD]
+                nl = int(((w == D.ALPHA) | (w == D.BETA)).sum())
+                r = rng.randint(0, D.MAX_WORD - nl)
+                if r:
+                    xn[b, W0:W0 + D.MAX_WORD] = np.concatenate([w[nl:nl + r], w[:nl], w[nl + r:]])
         x, y = torch.from_numpy(xn), torch.from_numpy(yn)
         tr = torch.from_numpy(B.trace_labels(xn, task, k)) if arm == "trace" else None
         lg, aux, naux = run(x, k, tr)

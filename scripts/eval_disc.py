@@ -95,6 +95,17 @@ def main():
                 byh[int(dd)] = round(float((ph == y[idx, 0]).mean()), 4)
                 st[int(dd)] = round(float(sh.mean()), 2)
             res[sp + "_given_k_by_d"], res[sp + "_halt_by_d"], res[sp + "_halt_steps_by_d"] = by, byh, st
+        rng = random.Random(4242)
+        fr, frs = {}, {}
+        for H in (8, 10, 12):  # fresh; the 3-terminal generator caps depth at 8 for n = 16, so use 1 distractor
+            try:
+                ex = [D._gen_t4_fixed(rng, H, 16, 1) for _ in range(nf)]
+            except Exception as err:  # generator may not support this depth
+                fr[H] = f"n/a ({type(err).__name__})"; continue
+            xs = np.array([e.tokens for e in ex], np.int64); ys = np.array([e.label[0] for e in ex], np.int64)
+            ph, sh = rollout_halt(xs)
+            fr[H], frs[H] = round(float((ph == ys).mean()), 4), round(float(sh.mean()), 2)
+        res["fresh_1term_halt_by_H"], res["fresh_1term_halt_steps_by_H"] = fr, frs
         p = REPO / "reports" / "diag" / f"evaldisc_{name}.json"
         p.write_text(json.dumps(res, indent=1))
         print(json.dumps(res))

@@ -176,3 +176,10 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
 - Launched (exploratory):
   - `v2B_I_discrl_t1_s{17,18}`: answer-only with REINFORCE on sampled intermediate states. Reward = final log-likelihood with a batch-mean baseline; mask_hops.
   - `v2B_I_discmark_t2_s{17,18}`: T2 with a two-part discrete state, the array (n query slots) plus a "consumed" mark on each word letter, predicted by a small head on the word positions and fed back through a mark embedding. This is a counter-free pointer: each step should find the first unmarked letter, apply it, and mark it. Trace-supervised.
+
+### Update 09:30: replication complete for T1 and T4; T2 marks
+
+- **T4 disc, 3/3 seeds final** (s17, s18, s19; 6k steps): 100.0% at every d = 1–8 with oracle depth **and** with fixed-point halting; halting step = d for every example. Fresh deeper graphs (1 distractor terminal, since the 3-terminal generator caps depth at 8 for n = 16), with self-halting and no depth given: **100% at depth 8, 10 and 12 for all 3 seeds**, mean halting step exactly 8.0 / 10.0 / 12.0. That is 3× the trained depth.
+- **T1 disc with the hop token hidden** (`mask_hops`; s19, s20) final: IID / OOD / far = 100 / 100 / 100 for both seeds, and fresh 20 / 24 / 31 hops = 100 / 100 / 100. Seed 19, which was hurt by the unseen hop token, is now exact.
+- **T2 disc + consumed marks** (s17, s18) at 4k: IID 100, OOD 22–23%. This is above the continuous I-trace (11–17) but far from solved. Hypothesis: word positions 4–7 never hold letters in training (word length ≤ 4), so the mark/pointer mechanism never sees those slots. Launched `discmarkws` (s17, s18): the same model with a random word offset inside the 16-slot window during training. At 1k steps it is at 97/32 and 100/48, already above the no-shift runs at the same step.
+- **Answer-only REINFORCE** (s17, s18) at 4k: 42/35, 42/30. Not learning composition so far (same level as ST and continuous I-ans).

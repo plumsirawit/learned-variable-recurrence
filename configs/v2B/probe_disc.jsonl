@@ -12,3 +12,5 @@
 {"name": "v2B_I_discrl_t1_s18", "task": 1, "model": "I", "arm": "ans", "seed": 18, "disc": true, "disc_rl": true, "mask_hops": true, "threads": 6}
 {"name": "v2B_I_discmark_t2_s17", "task": 2, "model": "I", "arm": "trace", "seed": 17, "disc": true, "mark": true, "threads": 6}
 {"name": "v2B_I_discmark_t2_s18", "task": 2, "model": "I", "arm": "trace", "seed": 18, "disc": true, "mark": true, "threads": 6}
+{"name": "v2B_I_discmarkws_t2_s17", "task": 2, "model": "I", "arm": "trace", "seed": 17, "disc": true, "mark": true, "wshift": true, "threads": 6}
+{"name": "v2B_I_discmarkws_t2_s18", "task": 2, "model": "I", "arm": "trace", "seed": 18, "disc": true, "mark": true, "wshift": true, "threads": 6}
