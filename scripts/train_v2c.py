@@ -77,7 +77,9 @@ def main():
             c, s_ = rope_tables(128, blk.d // blk.h)
             blk.rcos, blk.rsin = c, s_
     task = spec.get("task", "add")
-    V = C.V_EXPR if task == "expr" else D.VOCAB_SIZE
+    if task == "expr":
+        C.P_EXPR = spec.get("mod", 97)          # read at call time by the generator and reference step
+    V = D.NUM0 + C.P_EXPR if task == "expr" else D.VOCAB_SIZE
     if task == "expr":
         assert arm in ("LR", "GR"), "C-EXPR pilot: rewrite arms only so far"
         m.emb = torch.nn.Embedding(V, MODEL_CFGS["I"]["d"]); torch.nn.init.trunc_normal_(m.emb.weight, std=0.02)
@@ -212,6 +214,10 @@ def main():
         x = torch.tensor(xs); done = torch.zeros(cnt, dtype=torch.bool); iters = torch.zeros(cnt, dtype=torch.long)
         m.eval()
         with torch.no_grad():
+            tg = torch.tensor([row(PE, expr_targets([int(v) for v in r[1:QS] if v != D.PAD])) for r in x])[:, :QS]
+            red = (x[:, :QS] < D.NUM0) & (x[:, :QS] > D.SEP) & (tg >= D.NUM0)      # op/NEG tokens that reduce
+            red[:, 0] = False
+            redex_acc = float((step_logits(x).argmax(-1) == tg)[red].float().mean())
             for i in range(3 * d + 5):
                 lg = step_logits(x)
                 nx = x.clone(); live = x[:, :QS] != D.PAD
@@ -224,7 +230,7 @@ def main():
                     break
         m.train()
         ok = ((x[:, 1] == torch.tensor(vals)) & (x[:, 2] == D.PAD) & done).float().mean()
-        return round(float(ok), 4), round(float((iters == d).float().mean()), 4)
+        return round(float(ok), 4), round(float((iters == d).float().mean()), 4), round(redex_acc, 4)
 
     def batch(bs=128):
         xs, ts = [], []
@@ -292,7 +298,7 @@ def main():
             rec = {"step": st, "loss": round(float(loss.detach()), 4), "s": round(time.time() - t0)}
             if task == "expr":
                 for dd in (3, 4, 6, 8):
-                    rec[f"d{dd}"], rec[f"d{dd}_iters_exact"] = expr_evaluate(dd)
+                    rec[f"d{dd}"], rec[f"d{dd}_iters_exact"], rec[f"d{dd}_redex"] = expr_evaluate(dd)
             else:
                 for n in (8, 12, 16, 20):
                     rec[f"n{n}"], rec[f"n{n}_iters_exact"] = {"U": u_evaluate, "SP": sp_evaluate}.get(arm, evaluate)(n)

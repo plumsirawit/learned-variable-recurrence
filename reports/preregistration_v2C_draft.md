@@ -14,15 +14,20 @@ parameters with standard architectures.
 
 ## Tasks (new generator `lvr/bench_v2c.py`; longer layout, body up to 192 tokens)
 
-- **C-ADD**: a + b in base 10, n-digit operands, digits interleaved per position (least significant first).
-  - Rewrite state: per-position digit sums with carry marks.
-  - One iteration resolves all carries that are currently determined, so the iteration count equals the
-    longest carry chain, which depends on the input.
-  - Train n ≤ 8; test n = 12, 16, 32 (fresh, balanced on carry-chain length).
+- **C-ADD**: a + b in base 10, n-digit operands, self-delimiting pairs `SEP a_i b_i` (least significant first;
+  see decision 5).
+  - Rewrite: step 1 merges each pair into a cell a_i + b_i; each later step moves every carry one cell left
+    (c_i → c_i mod 10 + [c_{i−1} ≥ 10]); the fixed point is the sum. The iteration count is 1 + the
+    longest carry chain + 1, so it depends on the input.
+  - Train n ≤ 8; test n = 12, 16, 20 (fresh, balanced on carry-chain length; 22 is the layout maximum).
 - **C-MUL**: n-digit × 1-digit, then n × 2-digit via partial products plus C-ADD style carry rewriting.
   Train n ≤ 6; test n = 9, 12.
-- **C-EXPR**: T3 generalised to mod 97, operators + − × and unary negation, depth ≤ 3 train, depth 4–8 test.
-  This tests value-vocabulary scaling of the local step.
+- **C-EXPR**: T3 generalised to mod p, operators + − × and unary negation (token 15), prefix order,
+  depth ≤ 3 train, depth 4, 6, 8 test (trees ≤ 70 tokens). Two cells: **p = 23** and **p = 97**.
+  - Rewrite: every redex (`op n m`, `NEG n`) is replaced by its value at once; the fixed point is one number
+    after exactly d steps. Generator and self-check: `lvr/bench_v2c.py`.
+  - Reported separately: final-value EM, halting EM (stops after exactly d steps) and per-redex value
+    accuracy. This separates structural extrapolation from learning the value table (3p² entries).
 - *(Optional, if time allows)* **C-NORM**: boolean formula to negation normal form by local
   De Morgan / double-negation rewrites. Train depth ≤ 3, test ≤ 8.
 
@@ -69,6 +74,14 @@ for a self-check (iterating the reference step to its fixed point equals the ans
    (a or b digit) is a position-parity property that no bounded window can see. This is a design rule
    for local rewriting: **the input encoding must be locally parseable**.
 
+6. **SP strength.** The plain reversed-digit SP does not learn C-ADD in 500 steps (pilot). Proposal: two SP
+   variants, SP (plain) and SP+pos (each digit token also carries its pair index, as a learned embedding,
+   a known fix for length generalisation in addition). SP+pos is the fair "strong baseline".
+7. **C-EXPR budget.** Values are the bottleneck (per-redex accuracy 35% after 500 steps at p = 23). Proposal:
+   C-EXPR arms get 12k steps (twice C-ADD), with the per-redex accuracy curve reported, so a failure of
+   values is not confused with a failure of extrapolation.
+8. **C-MUL** is deferred until C-ADD and C-EXPR core runs are in (scope control). C-NORM is dropped.
+
 ## Pilot log (pipeline checks, ≤ 500 steps, seed 1, not evidence for H3)
 
 - 2026-12-13 19:55, `scripts/train_v2c.py`, C-ADD, n ≤ 8 trained, randstr 0.3, 256 chain-balanced items per n.
@@ -106,3 +119,13 @@ for a self-check (iterating the reference step to its fixed point equals the ans
     extrapolation (locality) and the value function (sample complexity). Proposed for the freeze:
     report both, plus per-redex value accuracy, and give the value table its training budget (or a
     smaller modulus, e.g. 23, as a second cell).
+- 2026-12-13 23:05, C-EXPR p = 23, 500 steps (value EM / halts after d / per-redex value accuracy):
+
+    | Arm | depth 3 | 4 | 6 | 8 |
+    |---|---|---|---|---|
+    | LR | 8.2 / 100 / 34.8 | 9.4 / 99.2 / 36.7 | 7.0 / 98.4 / 36.8 | 7.4 / 97.7 / 37.3 |
+    | GR | 7.0 / 100 / 33.0 | 7.4 / 100 / 30.5 | 4.3 / 74.2 / 29.8 | 3.5 / 52.7 / 29.8 |
+
+  - Same split as p = 97: the halting structure extrapolates for LR and not for GR; the value table is still
+    being learned. LR's per-redex accuracy does not drop with depth (34.8 → 37.3), which is consistent
+    with a value function that is depth-independent.
