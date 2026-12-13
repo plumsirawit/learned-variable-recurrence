@@ -71,6 +71,9 @@ v2B_I_discrl_t1_s18	1	I	ans	{"disc": true, "disc_rl": true, "mask_hops": true}	1
 v2B_I_discrw_t3_s17	3	I	trace	{"disc": true, "rewrite": true, "holes": 6}	17	2021816	6000	768000	1.0	0.192		n/a			4370	/tmp/lvr-spongn/runs_v2/v2B_I_discrw_t3_s17	2026-12-13T14:14:31+01:00
 v2B_I_discrw_t3_s18	3	I	trace	{"disc": true, "rewrite": true, "holes": 6}	18	2021816	6000	768000	0.9995	0.191		n/a			4382	/tmp/lvr-spongn/runs_v2/v2B_I_discrw_t3_s18	2026-12-13T14:14:46+01:00
 v2B_I_discrw_t3_s19	3	I	trace	{"disc": true, "rewrite": true, "holes": 6}	19	2021816	6000	768000	1.0	0.2005		n/a			4361	/tmp/lvr-spongn/runs_v2/v2B_I_discrw_t3_s19	2026-12-13T14:14:33+01:00
+v2B_I_discrwf_t3_s17	3	I	trace	{"disc": true, "rewrite": true, "holes": 6, "forest": 0.5}	17	2021816	6000	768000	1.0	0.9735		n/a			4498	/tmp/lvr-spongn/runs_v2/v2B_I_discrwf_t3_s17	2026-12-13T15:17:14+01:00
+v2B_I_discrwf_t3_s18	3	I	trace	{"disc": true, "rewrite": true, "holes": 6, "forest": 0.5}	18	2021816	6000	768000	1.0	0.951		n/a			4434	/tmp/lvr-spongn/runs_v2/v2B_I_discrwf_t3_s18	2026-12-13T15:16:18+01:00
+v2B_I_discrwf_t3_s19	3	I	trace	{"disc": true, "rewrite": true, "holes": 6, "forest": 0.5}	19	2021816	6000	768000	1.0	0.8525		n/a			4460	/tmp/lvr-spongn/runs_v2/v2B_I_discrwf_t3_s19	2026-12-13T15:16:51+01:00
 v2B_I_discrwnh_t3_s17	3	I	trace	{"disc": true, "rewrite": true}	17	2021816	6000	768000	1.0	0.19		n/a			4260	/tmp/lvr-spongn/runs_v2/v2B_I_discrwnh_t3_s17	2026-12-13T14:12:59+01:00
 v2B_I_discst_t1_s17	1	I	ans	{"disc": true, "disc_st": true}	17	2012552	6000	768000	0.5495	0.2755	0.2725	n/a			10206	/tmp/lvr-spongn/runs_v2/v2B_I_discst_t1_s17	2026-12-13T06:56:54+01:00
 v2B_I_discst_t1_s18	1	I	ans	{"disc": true, "disc_st": true}	18	2012552	6000	768000	0.5225	0.3145	0.2945	n/a			10092	/tmp/lvr-spongn/runs_v2/v2B_I_discst_t1_s18	2026-12-13T06:55:27+01:00

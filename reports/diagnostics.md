@@ -246,3 +246,20 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
 - **Every remaining error class is a configuration the training never contains.** Forests put height-2 operators after a number (fixed: 0.4%), but never directly after an operator (the first child of the root in a depth-3 tree).
 - Fix `stray` 0.5: in forest rows, a random operator token is placed before each tree with probability 0.5. The target is still the same local rule (`reduce_once` on the string), so every "operator, then a subtree" context occurs at depth ≤ 2. Runs: `v2B_I_discrwfs_t3_s{17,18,19}` (lvr-jobs:v2Brwfs).
 - Methodological note: this is a constructive loop. Diagnose the uncovered local state, then cover it with in-distribution (depth ≤ 2) material. For a rewrite system the training distribution is over *contexts of the step*, not over whole problems, so data-coverage design is the main lever.
+
+### Update 15:25: **T3 depth extrapolation, forest finals: depth-3 EM 97.4 / 95.1 / 85.3** (v2-A: every arm ≈ 20–25%)
+
+- `discrwf` (rewrite + holes + forest 0.5), full dev: IID 100 / 100 / 100, **OOD (depth 3, never trained) 97.35 / 95.1 / 85.25**.
+- diag_t3rw, dev_ood:
+  - Step-1 rewrite exact: 96.3 / 92.6 / 80.9.
+  - Step 2: ≥ 99%.
+  - Answer from the model's own state: 97.1 / 94.5 / 84.0. All residual error is in step 1, i.e. the uncovered "operator, then height-2 subtree" context.
+- Fresh deeper trees (rollout, k = depth, 512 each), seeds s17 / s18 / s19:
+
+  | Depth | s17 | s18 | s19 |
+  |---|---|---|---|
+  | 4 | 80.9 | 85.0 | 71.1 |
+  | 5 | 47.1 | 47.1 | 39.3 |
+
+  Chance ≈ 14%. A step error rate of e per hard context compounds with the number of such contexts, which grows with depth.
+- `discrwfs` (+ stray) at 3.5k (subset): OOD 68.8 / 90.6 / 71.7, still rising. Finals ≈ 16:20 decide whether covering the last context gives near-exact depth 3 and better 4–5.

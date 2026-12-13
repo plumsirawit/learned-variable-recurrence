@@ -71,6 +71,16 @@ def main():
                     r["answer_rollout"] = round(float((am == y[idx]).mean()), 4)
                 xo, xm = to, pm
             res[f"{sp}_d{int(dd)}"] = r
+    import random  # fresh deeper trees (not in any split), model rollout with k = depth
+    rr = random.Random(4242)
+    for dd in (4, 5):
+        es = [B.gen(rr, 3, dd) for _ in range(n)]
+        xm = np.array([e.tokens for e in es], np.int64); yy = np.array([e.label[0] for e in es])
+        if (xm[:, 1:D.QUERY_START] != D.PAD).sum(1).max() >= D.QUERY_START - 1:
+            continue
+        for i in range(dd):
+            xm, am = step(xm)
+        res[f"fresh_d{dd}_answer_rollout"] = round(float((am == yy).mean()), 4)
     out = REPO / "reports" / "diag"; out.mkdir(parents=True, exist_ok=True)
     (out / f"t3rw_{name}.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
 
