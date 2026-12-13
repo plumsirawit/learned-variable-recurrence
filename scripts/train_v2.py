@@ -48,6 +48,7 @@ def main():
         m.loop_ln = torch.nn.LayerNorm(MODEL_CFGS[mname]["d"])
     kextra = int(spec.get("kextra", 0))  # v2-B option: train with k = d + U{0..kextra} (absorbing traces); off in v2-A
     disc_st = spec.get("disc_st", False)  # v2-B option: answer-only disc training via straight-through state
+    mask_hops = spec.get("mask_hops", False)  # v2-B option: hide num(h) in T1 inputs; off in v2-A
     disc = spec.get("disc", False)  # v2-B option: discrete interface state, z_t = R(z0 + E[v_{t-1}]); off in v2-A
     NULL = D.NUM_CLASSES
     if disc:
@@ -85,6 +86,10 @@ def main():
 
     def run(x, k, trace=None):
         """Returns final logits and summed auxiliary trace loss."""
+        if mask_hops:  # v2-B: hide the hop-count value token (depth comes from k), PAD in its place
+            x = x.clone()
+            hp = (x == D.HOPS).float().argmax(1) + 1
+            x[torch.arange(x.shape[0]), hp] = D.PAD
         z, keep, mm = m.encode(x)
         aux, naux = 0.0, 0
         if disc:

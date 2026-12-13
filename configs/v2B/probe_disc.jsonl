@@ -6,3 +6,5 @@
 {"name": "v2B_I_disc_t4_s19", "task": 4, "model": "I", "arm": "trace", "seed": 19, "disc": true, "kextra": 3, "threads": 6}
 {"name": "v2B_I_discst_t1_s17", "task": 1, "model": "I", "arm": "ans", "seed": 17, "disc": true, "disc_st": true, "threads": 6}
 {"name": "v2B_I_discst_t1_s18", "task": 1, "model": "I", "arm": "ans", "seed": 18, "disc": true, "disc_st": true, "threads": 6}
+{"name": "v2B_I_discmh_t1_s19", "task": 1, "model": "I", "arm": "trace", "seed": 19, "disc": true, "mask_hops": true, "threads": 6}
+{"name": "v2B_I_discmh_t1_s20", "task": 1, "model": "I", "arm": "trace", "seed": 20, "disc": true, "mask_hops": true, "threads": 6}

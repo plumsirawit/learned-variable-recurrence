@@ -151,3 +151,10 @@ Caveats: (1) per-iteration supervision (traces) defines what the interface symbo
 | mean R applications before halting (−1) | 1.11 | 2.15 | 3.19 | 4.16 | 5.05 | 6.17 | 7.09 | 8.08 |
 
 For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) sits at the 25% floor (IID 24–34, OOD 20–26). So the discrete state turns T4 from unlearnable into nearly solved at 1k steps. With absorbing over-run training, "the state stops changing" becomes a learned, counter-free halting rule: the number of iterations tracks the true depth (≈ d + 0.1) and the model generalises to 2× depth with no oracle. Interpretation: with z_t = R(z0 + E[v]), each iteration is a single "look up succ(v)" query, which is the step the continuous models never learned to isolate. Seeds 18 and 19 were launched at 04:04 (lvr-jobs:v2Bt4r).
+
+### Update 06:40: disc s19 is held back by the unseen hop-count token, not by a bad step
+
+- `v2B_I_disc_t1_s19` final: IID 100 / OOD 79.8 / far 67.8; fresh 20/24/31 hops 64.2/64.8/67.8. Accuracy is **flat in depth**, which is not the decay pattern a per-step error rate would give.
+- `scripts/diag_hoptoken.py`: replacing the input's hop-count token num(h) with any value seen in training (1–4) gives **100.0% on dev_ood and dev_far** (oracle depth k = h). So s19's step is exact. Its errors come from num(h) for h ≥ 5. Those values never occur in T1 training (n = 8, h ≤ 4, so NUM tokens ≥ 8 are never seen), their embeddings are untrained, and they perturb z0. Seeds 17 and 18 happen to be insensitive to them.
+- Implication: all 3 disc seeds learned an exact successor step. The residual s19 failure is an input-OOD artifact of the benchmark encoding. The same artifact may contribute to the v2-A I-trace far-OOD failures (checking: `diag_hoptoken.py v2A_I_trace_t1_s{17,19}`).
+- New runs `v2B_I_discmh_t1_s{19,20}` (option `mask_hops`: num(h) replaced by PAD in training and evaluation; depth comes only from k), lvr-jobs:v2Bmh.

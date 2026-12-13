@@ -44,7 +44,13 @@ def main():
     m.eval()
     NULL, QS = D.NUM_CLASSES, D.QUERY_START
 
+    def hide(x):  # runs trained with mask_hops never see the hop-count value token
+        if spec.get("mask_hops"):
+            x = x.copy(); x[np.arange(len(x)), np.argmax(x == D.HOPS, axis=1) + 1] = D.PAD
+        return x
+
     def rollout(x, k):
+        x = hide(x)
         with torch.no_grad():
             z0, keep, mm = m.encode(torch.from_numpy(x))
             v = torch.full((len(x), D.N_QUERY), NULL, dtype=torch.long)
@@ -58,6 +64,7 @@ def main():
 
     def rollout_halt(x, kmax=40):
         """No depth given: iterate until the state stops changing (fixed point), per example."""
+        x = hide(x)
         with torch.no_grad():
             z0, keep, mm = m.encode(torch.from_numpy(x))
             v = torch.full((len(x), D.N_QUERY), NULL, dtype=torch.long)

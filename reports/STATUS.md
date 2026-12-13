@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-13 05:15 CET)
+# STATUS (updated 2026-12-13 06:40 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -22,6 +22,7 @@
 - 04:15: new probe `v2B_I_discst_t1_s{17,18}` (lvr-jobs:v2Bst): the discrete-state loop trained on **answers only** (no traces), with a straight-through one-hot state (hard symbol forward, softmax gradient). This tests whether the interface symbol's meaning can be learned without per-step supervision (H-learn).
 - **05:15 v2-A COMPLETE (46/46); test splits opened once.** H2a: T1 PASS 3/3 (test OOD margins over U-ans +0.59/+0.63/+0.72); T4 FAIL 0/3 (every arm at the 25% floor). H2b mostly supported (8/9 cells within 5 points). H2c supported 3/3 (T2 I-trace OOD 11–17%). Test agrees with dev to within about 2 points. Conclusions: reports/v2A_conclusions.md. v2 ledger: reports/experiment_ledger_v2.tsv (scripts/ledger_v2.py).
 - 05:15 v2-B: disc T1 s18 final: 100% on every split, including far 9–16 and fresh 20/24/31 hops. disc T4 at 1k–2k steps: s17 99.2/99.2, s18 99.8/100, s19 97.9/99.2 (subset). Answer-only disc (straight-through) at 1.5k: 38/27 and 32/31 (early).
+- 06:40: disc T1 s19 final 100/79.8/far 67.8. The cause is the unseen hop-count token: with num(h) set to a trained value, s19 scores 100% on OOD and far, so its step is exact (diagnostics.md). Launched `v2B_I_discmh_t1_s{19,20}` (hop token hidden). disc T4 at 2.5–4k: 98.4–100 (subset). Answer-only disc at 4k: 48/25, 47/30 (slow).
 
 ---
 
