@@ -63,6 +63,10 @@ def main():
         dm = 1  # one tree level per iteration
     rewrite = spec.get("rewrite", False)  # v2-B option (T3, with disc): the state IS the expression, rewritten
     forest = float(spec.get("forest", 0))  # v2-B option (rewrite): fraction of training rows that are 1-3 trees
+    local = int(spec.get("local", 0))     # v2-B option (rewrite): body tokens attend only within +-local
+    # positions (per layer), and the expression is compacted (PAD removed) after every rewrite
+    randstr = float(spec.get("randstr", 0))  # v2-B option (rewrite): fraction of rows that are random op/number
+    # strings (length 3-20): the rewrite step is supervised on them (its full domain), the answer is masked
     stray = float(spec.get("stray", 0))   # v2-B option (forest): prob. of a stray operator token before each tree
     holes = int(spec.get("holes", 0))     # v2-B option (rewrite): random PAD runs up to this length in training
     if rewrite:
@@ -150,6 +154,15 @@ def main():
                     out[b, pos[i + 1]] = D.PAD; out[b, pos[i + 2]] = D.PAD
         return out
 
+    def compact(xt):
+        """Left-align the live body tokens (fixed, non-learned tape operation)."""
+        body = xt[:, BSL]
+        live = body != D.PAD
+        idx = torch.argsort((~live).to(torch.int8), dim=1, stable=True)
+        out = xt.clone()
+        out[:, BSL] = torch.gather(body, 1, idx)
+        return out
+
     def add_holes(xn):
         out = np.full_like(xn, D.PAD)
         out[:, D.QUERY_START:] = xn[:, D.QUERY_START:]
@@ -194,9 +207,18 @@ def main():
             # state = the expression itself: each iteration re-encodes the current (holey) expression and
             # predicts its one-step reduction token-by-token; train: teacher-forced with true reductions.
             aux, naux = 0.0, 0
-            xc = x.clone()
+            xc = compact(x) if local else x.clone()
             for i in range(k):
-                z, keep, mm = m.encode(xc)
+                if local:
+                    keep = xc != D.PAD
+                    ar = torch.arange(D.SEQ_LEN)
+                    band = (ar[:, None] - ar[None, :]).abs() <= local
+                    band[D.QUERY_START:, :] = True  # query slots read the whole sequence
+                    mm = (band[None] & keep[:, None, :]) | torch.eye(D.SEQ_LEN, dtype=torch.bool)[None]
+                    mm = mm[:, None]
+                    z = m.enc(m.emb(xc), mm)
+                else:
+                    z, keep, mm = m.encode(xc)
                 zo = m.R(z, mm)
                 lg = m.decode(zo, mm)
                 if i == k - 1:
@@ -211,6 +233,8 @@ def main():
                 else:
                     xc = xc.clone()
                     xc[:, BSL] = torch.where(live, rl.argmax(-1), torch.full_like(xc[:, BSL], D.PAD))
+                if local:
+                    xc = compact(xc)
             return lg, aux, naux
         z, keep, mm = m.encode(x)
         aux, naux = 0.0, 0
@@ -380,6 +404,17 @@ def main():
                     xn[b, 1:D.QUERY_START] = D.PAD
                     xn[b, 1:1 + len(body)] = body
                     yn[b] = D.IGNORE
+        if randstr:
+            for b in range(len(xn)):
+                if rng.random() < randstr:
+                    L = rng.randint(3, 20)
+                    body = [rng.choice(sorted(OPS)) if rng.random() < 0.45 else D.NUM0 + rng.randrange(T["kw"]["p"])
+                            for _ in range(L)]
+                    xn[b, 1:D.QUERY_START] = D.PAD
+                    xn[b, 1:1 + L] = body
+                    yn[b] = D.IGNORE
+                    if B.thash(xn[b]) in excl:  # never an eval item (practically impossible; checked anyway)
+                        xn[b, 1:1 + L] = D.PAD; xn[b, 1] = D.NUM0
         if holes:
             xn = add_holes(xn)
         if wshift:  # v2-B (T2): shift each word right inside its 16-slot window, so letters occur at every slot
@@ -401,7 +436,7 @@ def main():
                 if arm == "trace" else None
         lg, aux, naux = run(x, k, tr, v0, p0)
         pce = per_example_ce(lg, y)
-        if forest:
+        if forest or randstr:
             vr = (y != D.IGNORE).any(1)
             pce = torch.where(vr, pce, torch.zeros_like(pce))
             loss = pce.sum() / vr.sum().clamp_min(1)

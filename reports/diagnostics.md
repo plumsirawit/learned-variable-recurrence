@@ -263,3 +263,36 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
 
   Chance ≈ 14%. A step error rate of e per hard context compounds with the number of such contexts, which grows with depth.
 - `discrwfs` (+ stray) at 3.5k (subset): OOD 68.8 / 90.6 / 71.7, still rising. Finals ≈ 16:20 decide whether covering the last context gives near-exact depth 3 and better 4–5.
+
+### Update 16:25: stray finals (no gain); residual errors are far-context effects; local-step architecture + string-domain training
+
+- `discrwfs` (forest + stray) finals, s17 / s18 / s19:
+
+  | Split | s17 | s18 | s19 |
+  |---|---|---|---|
+  | IID | 100 | 100 | 100 |
+  | Depth 3 | 84.1 | 91.2 | 79.5 |
+  | Fresh depth 4 | 63.5 | 79.3 | 62.9 |
+  | Fresh depth 5 | 32.8 | 36.7 | 29.1 |
+
+  Not better than forest alone (97.4 / 95.1 / 85.3).
+- `scripts/diag_t3ctx.py` (step-1 token error by subtree height, preceding token and parent = root):
+  - `discrwf` s17 is ≈ 0 in every class (≤ 0.9%).
+  - `discrwf` s19 and `discrwfs` s17 fail mainly on **a number that is a direct child of the root and follows a number** (60% / 68% token error): the trailing operand in "op [height-2 subtree] num".
+  - Which context fails varies by seed. The step uses far context (global attention), and depth ≤ 2 material cannot cover all far contexts.
+- Coverage count, windows of ±w live tokens over the op/number pattern, all intermediate states, depth ≤ 2 training (20k rows) vs 500 test trees:
+
+  | Setting | Uncovered windows, depth 3 | Depth 4 | Trees with any uncovered window, depth 3 |
+  |---|---|---|---|
+  | w = 2, forest | 8/35 | 19/46 | 485/500 |
+  | w = 2, forest + stray | 2/35 | 9/46 | 121/500 |
+  | w = 3, forest + stray | 11/72 | 56/136 | 220/500 |
+
+  Runs of ≥ 4 operators exist only at depth ≥ 4, so **no depth ≤ 2 tree distribution covers the local contexts of deep trees**. Pure tree-level coverage has a ceiling for T3.
+- Two changes:
+  1. **`local` 1.** Body tokens attend only within ±1 position per layer (3 layers before the rewrite head, so ±3 receptive field; query slots read globally), and the expression is **compacted** after each rewrite (PAD removed, a fixed tape operation, not learned). The step then depends only on a bounded window.
+  2. **`randstr` 0.3.** 30% of rows are random op/number strings (length 3–20) with one supervised rewrite; the answer is masked. The rewrite rule is a string rewrite, and this trains it on its full domain. **This changes the claim**: random strings contain deep fragments for single-step rewriting. The OOD test then measures whether a locally learned step *composes* over more iterations (≤ 2 trained, 3–5 tested) on whole expressions, not whether it extrapolates to new local contexts.
+- Runs (lvr-jobs:v2Brwl):
+  - `v2B_I_discrwl_t3_s17`: local, forest + stray, pure depth ≤ 2 data.
+  - `v2B_I_discrwlr_t3_s{17,18,19}`: local + randstr.
+  - `v2B_I_discrwr_t3_s17`: global attention + randstr, a control for locality.
