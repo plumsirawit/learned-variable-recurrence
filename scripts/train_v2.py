@@ -49,12 +49,20 @@ def main():
     kextra = int(spec.get("kextra", 0))  # v2-B option: train with k = d + U{0..kextra} (absorbing traces); off in v2-A
     disc_st = spec.get("disc_st", False)  # v2-B option: answer-only disc training via straight-through state
     mask_hops = spec.get("mask_hops", False)  # v2-B option: hide num(h) in T1 inputs; off in v2-A
+    disc_rl = spec.get("disc_rl", False)  # v2-B option: answer-only disc training via REINFORCE on the state
+    RL = {"logp": None}
     disc = spec.get("disc", False)  # v2-B option: discrete interface state, z_t = R(z0 + E[v_{t-1}]); off in v2-A
     NULL = D.NUM_CLASSES
     if disc:
         assert mname == "I"
         m.state_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS[mname]["d"])
         torch.nn.init.normal_(m.state_emb.weight, std=0.02)
+    mark = spec.get("mark", False)  # v2-B option (T2, with disc): consumed-letter marks as extra state
+    if mark:
+        assert disc and task == 2
+        m.mark_emb = torch.nn.Embedding(2, MODEL_CFGS[mname]["d"])
+        torch.nn.init.normal_(m.mark_emb.weight, std=0.02)
+        m.mark_head = torch.nn.Linear(MODEL_CFGS[mname]["d"], 2)
     opt = torch.optim.AdamW([{"params": [p for p in m.parameters() if p.dim() >= 2], "weight_decay": 0.01},
                              {"params": [p for p in m.parameters() if p.dim() < 2], "weight_decay": 0.0}],
                             lr=lr, betas=(0.9, 0.95))
@@ -98,12 +106,40 @@ def main():
             # trace; eval: argmax rollout. `used` marks the answer slots (others stay NULL).
             z0, QS = z, D.QUERY_START
             used = used_slots(x)
+            RL["logp"] = torch.zeros(x.shape[0])
             v = torch.full((x.shape[0], D.N_QUERY), NULL, dtype=torch.long)
             e = m.state_emb(v)
+            if mark:  # T2: second state component = "consumed" mark on each word letter (counter-free pointer)
+                W0 = 1 + T["kw"]["n"] + 1
+                wsl = slice(W0, W0 + D.MAX_WORD)
+                isl = (x[:, wsl] == D.ALPHA) | (x[:, wsl] == D.BETA)
+                marks = torch.zeros_like(isl, dtype=torch.long)
             for i in range(k):
                 zi = z0.clone()
                 zi[:, QS:QS + D.N_QUERY] = zi[:, QS:QS + D.N_QUERY] + e
-                lg = m.decode(m.R(zi, mm), mm)
+                if mark:
+                    zi[:, wsl] = zi[:, wsl] + m.mark_emb(marks) * isl[..., None]
+                zo = m.R(zi, mm)
+                lg = m.decode(zo, mm)
+                if mark:
+                    mlg = m.mark_head(zo[:, wsl])
+                    if trace is not None and m.training:
+                        jj = torch.arange(D.MAX_WORD)[None, :]
+                        mt = ((jj <= i) & isl).long()
+                        if i < k - 1:
+                            ml = torch.nn.functional.cross_entropy(mlg.transpose(1, 2), mt, reduction="none")
+                            aux = aux + ((ml * isl).sum(1) / isl.sum(1).clamp_min(1)).mean(); naux += 1
+                        marks = mt
+                    else:
+                        marks = mlg.argmax(-1) * isl
+                if disc_rl and trace is None and m.training and i < k - 1:
+                    # answer-only: sample the intermediate discrete state, REINFORCE with final log-lik
+                    dist = torch.distributions.Categorical(logits=lg)
+                    sv = dist.sample()
+                    RL["logp"] = RL["logp"] + (dist.log_prob(sv) * used).sum(1)
+                    v = torch.where(used, sv, torch.full_like(sv, NULL))
+                    e = m.state_emb(v)
+                    continue
                 if disc_st and trace is None and m.training:
                     # answer-only: straight-through one-hot state (hard forward, softmax gradient)
                     soft = torch.softmax(lg, -1)
@@ -184,7 +220,11 @@ def main():
         x, y = torch.from_numpy(xn), torch.from_numpy(yn)
         tr = torch.from_numpy(B.trace_labels(xn, task, k)) if arm == "trace" else None
         lg, aux, naux = run(x, k, tr)
-        loss = per_example_ce(lg, y).mean()
+        pce = per_example_ce(lg, y)
+        loss = pce.mean()
+        if disc_rl and tr is None:
+            adv = -pce.detach(); adv = adv - adv.mean()
+            loss = loss - (adv * RL["logp"]).mean()
         if naux:
             loss = (loss + aux) / (1 + naux)
         opt.zero_grad(); loss.backward()

@@ -168,3 +168,11 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
   | v2-A I-trace s19 | 99.9 | 99.8 | 65.6 | 64.1–65.4 |
 
   For the continuous-state loop the hop token is **not** the cause: far OOD is unchanged with in-range tokens, which confirms the drift (norm-as-counter) diagnosis. For the discrete-state loop, once the token is neutralised, **all three seeds are exact (100%) on 9–16 hops.**
+
+### Update 07:45: T4 final; answer-only straight-through fails; new probes
+
+- `v2B_I_disc_t4_s17` final (6k): **100.0% at every d = 1–8**, both with oracle depth and with fixed-point halting. Halting step = d exactly for every example (mean 1.00, 2.00, …, 8.00). s18 and s19 are at 100/100 (subset, 4.5–5k steps).
+- `v2B_I_discst_t1_s{17,18}` (answer-only, straight-through state) final: IID 53.7 / 52.9, OOD 26.4 / 28.5, far 27.3 / 29.5. By depth: d = 1 is 99–100%, d = 2 is 42–47%, d ≥ 3 is near chance. The step from the NULL state (one hop from the input's start vertex) is learned, but it is never transferred to the "apply the step to state v" input. Biased ST gradients do not discover the compositional use of the state. Same level as continuous I-ans (58–85 / 30–45).
+- Launched (exploratory):
+  - `v2B_I_discrl_t1_s{17,18}`: answer-only with REINFORCE on sampled intermediate states. Reward = final log-likelihood with a batch-mean baseline; mask_hops.
+  - `v2B_I_discmark_t2_s{17,18}`: T2 with a two-part discrete state, the array (n query slots) plus a "consumed" mark on each word letter, predicted by a small head on the word positions and fed back through a mark embedding. This is a counter-free pointer: each step should find the first unmarked letter, apply it, and mark it. Trace-supervised.
