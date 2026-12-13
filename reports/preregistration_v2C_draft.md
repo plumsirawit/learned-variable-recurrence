@@ -60,3 +60,7 @@ for a self-check (iterating the reference step to its fixed point equals the ans
 1. C-MUL partial-product layout (keep the step local?).
 2. Whether SP gets the same random-string augmentation (fairness: yes).
 3. Exact body length / positional scheme (RoPE, positions ≤ 256).
+4. C-ADD carry chains: with uniform digits at n = 8, the reference uses 2–3 iterations in 96% of cases
+   (histogram of trajectory lengths 1..5: 52 / 3480 / 1324 / 126 / 18 of 5000). Train and test therefore need
+   **chain-balanced sampling** (the `chain` argument of `gen_add`), or the depth OOD is trivial.
+   Generator and reference rewrite: `lvr/bench_v2c.py` (self-check passes on n ≤ 32).
