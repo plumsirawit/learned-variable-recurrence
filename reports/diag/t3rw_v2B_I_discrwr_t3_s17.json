@@ -23,8 +23,18 @@
   "answer_rollout": 1.0
  },
  "fresh_d4_answer_rollout": 1.0,
+ "fresh_d4_halt_EM": 0.5176,
+ "fresh_d4_halt_iters_eq_depth": 0.5176,
  "fresh_d5_answer_rollout": 0.6445,
+ "fresh_d5_halt_EM": 0.2422,
+ "fresh_d5_halt_iters_eq_depth": 0.2422,
  "fresh_d6_answer_rollout": 0.4453,
+ "fresh_d6_halt_EM": 0.127,
+ "fresh_d6_halt_iters_eq_depth": 0.1328,
  "fresh_d8_answer_rollout": 0.209,
- "fresh_d10_answer_rollout": 0.1973
+ "fresh_d8_halt_EM": 0.0254,
+ "fresh_d8_halt_iters_eq_depth": 0.0293,
+ "fresh_d10_answer_rollout": 0.1973,
+ "fresh_d10_halt_EM": 0.0039,
+ "fresh_d10_halt_iters_eq_depth": 0.0039
 }

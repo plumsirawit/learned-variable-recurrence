@@ -112,9 +112,20 @@ def main():
         if len(es) < n:
             continue
         xm = np.array([e.tokens for e in es], np.int64); yy = np.array([e.label[0] for e in es])
+        x0 = xm.copy()
         for i in range(dd):
             xm, am = step(xm)
         res[f"fresh_d{dd}_answer_rollout"] = round(float((am == yy).mean()), 4)
+        # halting with no depth given: iterate until the step's output body is a single token
+        xh = x0; done = np.zeros(len(yy), bool); ah = np.full(len(yy), -1); it = np.zeros(len(yy), int)
+        for i in range(3 * dd + 5):
+            nx, a = step(xh)
+            fin = ((nx[:, BSL] != D.PAD).sum(1) == 1) & ~done
+            ah[fin] = a[fin]; it[fin] = i + 1; done |= fin; xh = nx
+            if done.all():
+                break
+        res[f"fresh_d{dd}_halt_EM"] = round(float((ah == yy).mean()), 4)
+        res[f"fresh_d{dd}_halt_iters_eq_depth"] = round(float((it == dd).mean()), 4)
     out = REPO / "reports" / "diag"; out.mkdir(parents=True, exist_ok=True)
     (out / f"t3rw_{name}.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
 

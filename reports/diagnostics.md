@@ -317,3 +317,21 @@ Finals (full dev), with `diag_t3rw.py` on fresh trees (512 per depth; model's ow
   3. With pure depth ≤ 2 data, locality still helps a lot (depth 6: 65 vs < 47, depth 10: 38), but uncovered windows (runs of ≥ 4 operators) cap it, as counted at 16:25.
 - **Claim scope (`discrwlr`):** the step sees random op/number strings, which contain deep fragments for single-step rewriting. The result says *a locally learned rewrite composes to arbitrary depth*. It does not say *depth ≤ 2 trees alone suffice*; that weaker setting is `discrwl`.
 - Architectural takeaway for the big picture (efficient math reasoners): **a ~2M-parameter local rewrite step + a fixed compaction tape + iteration to a fixed point** is an exact, length-general evaluator for this expression language. Its training cost is the step's local context set, not the problem distribution. That is a concrete alternative to deep stacks and to unconstrained looped transformers.
+
+### Update 18:55: T3 controls replicated (3 seeds each) + halting with no depth given
+
+Fresh trees (512 per depth). Each cell is **rollout EM with k = depth / halting EM (iterate until the body is one token, no depth given) / fraction halting at exactly d steps**.
+
+| Run (seed) | Depth 3 (dev) | d4 | d6 | d10 |
+|---|---|---|---|---|
+| `discrwlr` local + randstr (s17, s18, s19) | 100, 100, 100 | 100 / 100 / 100 (all) | 100 / 100 / 100 (all) | 100 / 100 / 100 (all) |
+| `discrwr` global + randstr s17 | 99.95 | 100 / 51.8 / 51.8 | 44.5 / 12.7 / 13.3 | 19.7 / 0.4 / 0.4 |
+| `discrwr` s18 | 100 | 99.8 / 60.0 / 60.2 | 41.6 / 17.4 / 18.4 | 14.3 / 0.8 / 1.2 |
+| `discrwr` s19 | 99.95 | 100 / 51.2 / 51.2 | 37.1 / 11.7 / 11.7 | 16.2 / 0.4 / 0.4 |
+| `discrwl` local, depth ≤ 2 trees only, s17 | 96.7 | 89.5 / 89.5 / 100 | 65.2 / 65.2 / 100 | 37.9 / 37.9 / 100 |
+| `discrwl` s18 | 97.4 | 89.7 / 89.7 / 100 | 69.0 / 69.0 / 99.8 | 38.3 / 38.3 / 100 |
+| `discrwl` s19 | 86.6 | 66.2 / 64.3 / 93.8 | 26.8 / 24.6 / 65.0 | 21.7 / 15.8 / 43.0 |
+
+- **Local + full-domain step: exact with self-halting at every depth, 3/3 seeds.** It halts after exactly d rewrites in 100% of cases.
+- **Global control (3/3 seeds):** at depth 4 the answer head is right (≈ 100%), but the *rewrite state* is corrupted in about half of the trees (halting 51–60%). The global model computes part of the answer through a non-iterative shortcut, and its state is not a faithful trace. This is the second reason to prefer a local step: its state stays interpretable and checkable.
+- **Local, depth ≤ 2 trees only:** 2/3 seeds give 97 / 90 / 67 / 38 at depths 3 / 4 / 6 / 10, with exact halting, so errors are wrong values, not wrong structure. s19 is weaker (87 / 66 / 27 / 22). This is consistent with the coverage ceiling counted at 16:25.

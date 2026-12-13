@@ -1,0 +1,40 @@
+{
+ "run": "v2B_I_discrwl_t3_s19",
+ "src": "weights.pt",
+ "dev_iid_d1": {
+  "answer_oracle_state": 1.0,
+  "answer_rollout": 1.0
+ },
+ "dev_iid_d2": {
+  "step1_rewrite_oracle_in": 1.0,
+  "step1_rewrite_own_in": 1.0,
+  "step1_own_state_correct": 1.0,
+  "answer_oracle_state": 1.0,
+  "answer_rollout": 1.0
+ },
+ "dev_ood_d3": {
+  "step1_rewrite_oracle_in": 0.8281,
+  "step1_rewrite_own_in": 0.8281,
+  "step1_own_state_correct": 0.8281,
+  "step2_rewrite_oracle_in": 1.0,
+  "step2_rewrite_own_in": 1.0,
+  "step2_own_state_correct": null,
+  "answer_oracle_state": 1.0,
+  "answer_rollout": 0.8691
+ },
+ "fresh_d4_answer_rollout": 0.6621,
+ "fresh_d4_halt_EM": 0.6426,
+ "fresh_d4_halt_iters_eq_depth": 0.9375,
+ "fresh_d5_answer_rollout": 0.5059,
+ "fresh_d5_halt_EM": 0.4922,
+ "fresh_d5_halt_iters_eq_depth": 0.8223,
+ "fresh_d6_answer_rollout": 0.2676,
+ "fresh_d6_halt_EM": 0.2461,
+ "fresh_d6_halt_iters_eq_depth": 0.6504,
+ "fresh_d8_answer_rollout": 0.1992,
+ "fresh_d8_halt_EM": 0.1523,
+ "fresh_d8_halt_iters_eq_depth": 0.502,
+ "fresh_d10_answer_rollout": 0.2168,
+ "fresh_d10_halt_EM": 0.1582,
+ "fresh_d10_halt_iters_eq_depth": 0.4297
+}

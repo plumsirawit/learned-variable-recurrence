@@ -41,9 +41,11 @@ extrapolation work**.
    - **Local step:** ±1 attention per layer, plus a fixed compaction tape after each rewrite.
    - **Step trained on its full domain:** random op/number strings plus short trees.
 
-   Result: **exact on depth 3, 4, 5, 6, 8 and 10 in 3/3 seeds**, with ≤ 2 trained iterations. Controls:
-   - The same data with global attention decays from depth 5 (64%, then 21% at depth 8). Locality is necessary.
-   - Local attention with depth ≤ 2 trees only reaches 97 / 89 / 65 / 38 at depth 3 / 4 / 6 / 10.
+   Result: **exact on depth 3, 4, 5, 6, 8 and 10 in 3/3 seeds, including halting with no depth given** (it
+   stops when one number is left, after exactly d steps), with ≤ 2 trained iterations. Controls:
+   - The same data with global attention decays from depth 5 (64%, then 21% at depth 8), 3 seeds. At depth 4
+     its answer is right but its state is corrupted in half of the trees (shortcut). Locality is necessary.
+   - Local attention with depth ≤ 2 trees only reaches 97 / 89 / 65 / 38 at depth 3 / 4 / 6 / 10 (2 of 3 seeds).
      Coverage is also necessary.
 
 5. **Per-step supervision is currently necessary.** With answers only, neither straight-through nor
@@ -85,4 +87,3 @@ term-rewriting or normalisation systems with exactly this structure.
 - **C2, learning without traces.** Learn the step when only answers (plus, at most, the step's *type
   signature*) are given, e.g. a curriculum where the d = 1 answer *is* one rewrite step, or search or EM over
   discrete intermediate states.
-- **C3, halting by fixed point for T3.** Stop when the expression is a single number; no depth given.
