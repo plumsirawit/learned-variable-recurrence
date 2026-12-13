@@ -28,6 +28,7 @@
 - 10:15: answer-only REINFORCE disc failed (only 1 hop learned, like ST). T2 failure located: words longer than 4 letters are new local states (diag_t2mark). Launched `discpm` (pre-consumed prefix augmentation; ≤ 4 iterations, words ≤ 8).
 - 11:05: T2 with premark at 3k: s18 100/100, no-shift s17 100/98, shift s17 99/32 (its failure: ≥ 5 unconsumed letters never seen in training). Added `postfix` (trailing unconsumed letters, target = state after k steps); launched `discpf` s17–s19.
 - 12:10: T2 solved on OOD 5–8 by state-coverage augmentation: `discpm` s18 100/100 (fresh L = 10: 100%, L = 12: 1%), `discpf` s17–19 at 2.5k: 92 / 100 / 100. T2 extrapolation is bounded by the word lengths covered in training (coverage principle), unlike T1/T4.
+- 12:05: launched T3 with per-token value annotations as the discrete state (`discan` s17–19).
 
 ---
 

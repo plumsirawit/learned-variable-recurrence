@@ -33,7 +33,7 @@ def main():
     task, mname, arm, seed = spec["task"], spec["model"], spec["arm"], spec["seed"]
     steps, bs, lr = spec.get("steps", 6000), spec.get("bs", 128), spec.get("lr", 1e-3)
     T = B.TASKS[task]
-    assert arm == "ans" or T["trace"], "no trace for this task"
+    assert arm == "ans" or T["trace"] or spec.get("annot"), "no trace for this task"
     out = ROOT / "runs_v2" / spec["name"]
     out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(seed)
@@ -57,9 +57,18 @@ def main():
         assert mname == "I"
         m.state_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS[mname]["d"])
         torch.nn.init.normal_(m.state_emb.weight, std=0.02)
+    annot = spec.get("annot", False)  # v2-B option (T3, with disc): per-token value annotations as the state
+    if annot:
+        assert task == 3
+        dm = 1  # one tree level per iteration
     postfix = int(spec.get("postfix", 0))  # v2-B option (T2 mark): up to this many trailing unconsumed letters
     premark = int(spec.get("premark", 0))  # v2-B option (T2 mark): up to this many pre-consumed letters
     wshift = spec.get("wshift", False)  # v2-B option (T2): random word offset in training
+    if annot:
+        assert disc
+        m.annot_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS[mname]["d"])
+        torch.nn.init.normal_(m.annot_emb.weight, std=0.02)
+        m.annot_head = torch.nn.Linear(MODEL_CFGS[mname]["d"], D.NUM_CLASSES + 1)
     mark = spec.get("mark", False)  # v2-B option (T2, with disc): consumed-letter marks as extra state
     if mark:
         assert disc and task == 2
@@ -82,9 +91,38 @@ def main():
             u[:, 0] = True
         elif task == 2:
             u[:, :T["kw"]["n"]] = True
+        elif task == 3:
+            u[:, 0] = True
         else:
             raise ValueError("disc needs a trace task")
         return u
+
+    OPS = set(D.OP_TOK.values())
+    BSL = slice(1, D.QUERY_START)
+
+    def annot_targets(xn, k):
+        """[B, k, QUERY_START-1]: at step i, each operator token whose subtree height <= i+1 is labelled
+        with its value; other operator tokens NULL; number/PAD tokens IGNORE (not predicted)."""
+        P = T["kw"]["p"]
+        out = np.full((len(xn), k, D.QUERY_START - 1), D.IGNORE, np.int64)
+        for b in range(len(xn)):
+            t = xn[b, 1:D.QUERY_START].tolist()
+            hv = {}
+
+            def parse(j):
+                if t[j] in OPS:
+                    ja, ha, va = parse(j + 1)
+                    jb, hb, vb = parse(ja)
+                    op = [o for o, c in D.OP_TOK.items() if c == t[j]][0]
+                    v = (va + vb) % P if op == "+" else (va - vb) % P if op == "-" else (va * vb) % P
+                    h = 1 + max(ha, hb); hv[j] = (h, v)
+                    return jb, h, v
+                return j + 1, 0, t[j] - D.NUM0
+            parse(0)
+            for j, (h, v) in hv.items():
+                for i in range(k):
+                    out[b, i, j] = v if h <= i + 1 else NULL
+        return out
 
     def sample(d):
         toks, labs = [], []
@@ -117,9 +155,27 @@ def main():
                 wsl = slice(W0, W0 + D.MAX_WORD)
                 isl = (x[:, wsl] == D.ALPHA) | (x[:, wsl] == D.BETA)
                 marks = ((isl.long().cumsum(1) <= p_init) & isl).long()
+            if annot:
+                isop = torch.zeros_like(x[:, BSL], dtype=torch.bool)
+                for c in OPS:
+                    isop |= x[:, BSL] == c
+                ann = torch.full(isop.shape, NULL, dtype=torch.long)
+                atr = torch.from_numpy(annot_targets(x.numpy(), k)) if (trace is not None and m.training) else None
             for i in range(k):
                 zi = z0.clone()
                 zi[:, QS:QS + D.N_QUERY] = zi[:, QS:QS + D.N_QUERY] + e
+                if annot:
+                    zi[:, BSL] = zi[:, BSL] + m.annot_emb(ann) * isop[..., None]
+                    zo = m.R(zi, mm)
+                    lg = m.decode(zo, mm)
+                    alg = m.annot_head(zo[:, BSL])
+                    if atr is not None:
+                        if i < k - 1:
+                            aux = aux + per_example_ce(alg, atr[:, i]).mean(); naux += 1
+                        ann = torch.where(isop, atr[:, i].clamp_min(0), torch.full_like(ann, NULL))
+                    else:
+                        ann = torch.where(isop, alg.argmax(-1), torch.full_like(ann, NULL))
+                    continue
                 if mark:
                     zi[:, wsl] = zi[:, wsl] + m.mark_emb(marks) * isl[..., None]
                 zo = m.R(zi, mm)
@@ -249,7 +305,8 @@ def main():
                 v0 = torch.where(fv == D.IGNORE, torch.full_like(fv, NULL), fv)
             tr = torch.from_numpy(full[:, p0:p0 + k])
         else:
-            tr = torch.from_numpy(B.trace_labels(xn, task, k)) if arm == "trace" else None
+            tr = (torch.from_numpy(B.trace_labels(xn, task, k)) if not annot else torch.zeros(1)) \
+                if arm == "trace" else None
         lg, aux, naux = run(x, k, tr, v0, p0)
         pce = per_example_ce(lg, y)
         loss = pce.mean()
