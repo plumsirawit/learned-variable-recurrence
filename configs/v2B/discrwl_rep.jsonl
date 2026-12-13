@@ -1,0 +1,4 @@
+{"name": "v2B_I_discrwl_t3_s18", "task": 3, "model": "I", "arm": "trace", "seed": 18, "disc": true, "rewrite": true, "local": 1, "forest": 0.5, "stray": 0.5, "threads": 6}
+{"name": "v2B_I_discrwl_t3_s19", "task": 3, "model": "I", "arm": "trace", "seed": 19, "disc": true, "rewrite": true, "local": 1, "forest": 0.5, "stray": 0.5, "threads": 6}
+{"name": "v2B_I_discrwr_t3_s18", "task": 3, "model": "I", "arm": "trace", "seed": 18, "disc": true, "rewrite": true, "holes": 6, "forest": 0.3, "stray": 0.5, "randstr": 0.3, "threads": 6}
+{"name": "v2B_I_discrwr_t3_s19", "task": 3, "model": "I", "arm": "trace", "seed": 19, "disc": true, "rewrite": true, "holes": 6, "forest": 0.3, "stray": 0.5, "randstr": 0.3, "threads": 6}
