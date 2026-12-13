@@ -75,8 +75,14 @@ for a self-check (iterating the reference step to its fixed point equals the ans
    for local rewriting: **the input encoding must be locally parseable**.
 
 6. **SP strength.** The plain reversed-digit SP does not learn C-ADD in 500 steps (pilot). Proposal: two SP
-   variants, SP (plain) and SP+pos (each digit token also carries its pair index, as a learned embedding,
-   a known fix for length generalisation in addition). SP+pos is the fair "strong baseline".
+   variants, SP (plain) and SP+pos (position coupling: pair i's tokens and answer digit i share a learned
+   index embedding, random offset in training; no RoPE, as in the literature). SP+pos is the fair
+   "strong baseline". Pilot: with RoPE kept, SP+pos does not extrapolate at all; without RoPE it does a
+   little at 500 steps (below).
+9. **Compute.** v2-C models are ~2M parameters at sequence length ≤ 86; one 6k-step run takes ~30 min on
+   8 CPU threads. The full grid (~60 runs) is ~4–8 h on 64 CPU threads, so **v2-C runs on CPU** and needs
+   no GPU (the GPU is in use by another user, 39 GB, at 00:10 on 14 Dec). This removes any risk of GPU
+   memory interference.
 7. **C-EXPR budget.** Values are the bottleneck (per-redex accuracy 35% after 500 steps at p = 23). Proposal:
    C-EXPR arms get 12k steps (twice C-ADD), with the per-redex accuracy curve reported, so a failure of
    values is not confused with a failure of extrapolation.
@@ -129,3 +135,7 @@ for a self-check (iterating the reference step to its fixed point equals the ans
   - Same split as p = 97: the halting structure extrapolates for LR and not for GR; the value table is still
     being learned. LR's per-redex accuracy does not drop with depth (34.8 → 37.3), which is consistent
     with a value function that is depth-independent.
+- 2026-12-14 00:15, C-ADD SP+pos (position coupling), 500 steps, EM at n = 8 / 12 / 16 / 20:
+  - with RoPE: 63.7 / 0.4 / 0 / 0 (loss 0.15);
+  - without RoPE (`nope`): 50.0 / 5.5 / 12.5 / 3.9 (loss 0.19). Under-fit; extrapolation signal only
+    without RoPE, so the strong baseline is SP+pos without RoPE.

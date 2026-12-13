@@ -10,7 +10,9 @@ arm "U" (answer-only baseline): untied stack E + 2 blocks + D, full attention, o
 digit i is read at the 'a_i' token of triple i (same token interface, no rewrite supervision).
 arm "SP" (autoregressive baseline): same untied stack, causal, sequence [PM] body SEP s_0 .. s_n (sum digits
 LSB first, the digit-aligned reversed format), loss on the answer only, greedy decoding; RoPE tables
-extended to 128 positions. A full rewrite-trace scratchpad does not fit (n x iterations tokens).
+extended to 128 positions. arm "SPpos": SP plus a learned pair-index embedding (position coupling): pair i's
+tokens and answer digit i share index i + offset, with a random offset per row in training so that every
+index embedding up to 31 is trained (offset 0 at evaluation). A full rewrite-trace scratchpad does not fit (n x iterations tokens).
 Usage: train_v2c.py '<json spec>'  spec: name, seed, [arm=LR, steps=500, local=1, randstr=0.3, nmax=8, threads]"""
 import json
 import os
@@ -68,9 +70,17 @@ def main():
     rng = random.Random(seed)
     out = ROOT / "runs_v2c" / spec["name"]; out.mkdir(parents=True, exist_ok=True)
     arm = spec.get("arm", "LR")
+    sp_pos = arm == "SPpos"
+    if sp_pos:
+        arm = "SP"
     if arm in ("U", "SP"):
         local = 0
     m = build(dict(MODEL_CFGS["U" if arm in ("U", "SP") else "I"], pos="rope"))
+    if sp_pos:
+        m.pidx = torch.nn.Embedding(32, MODEL_CFGS["U"]["d"]); torch.nn.init.trunc_normal_(m.pidx.weight, std=0.02)
+    if sp_pos and spec.get("nope", 0):                    # position coupling only, no RoPE (as in the literature)
+        for blk in [m.enc, *m.core.blocks, m.dec]:
+            blk.rope = False
     if arm == "SP":
         from lvr.models import rope_tables
         for blk in [m.enc, *m.core.blocks, m.dec]:
@@ -139,11 +149,23 @@ def main():
     def sp_seq(body, o):
         return [PM] + list(body) + [D.SEP] + [D.NUM0 + v for v in o]
 
-    def sp_logits(x):
+    def pair_index(x, train):
+        B, Lx = x.shape
+        k = (x == D.SEP).sum(1) - 1                       # pairs per row (the last SEP ends the body)
+        pos = torch.arange(Lx)[None].expand(B, Lx)
+        a0 = 3 * k[:, None] + 2                          # first answer position
+        idx = torch.where(pos < a0, ((pos - 1).clamp(min=0) // 3), pos - a0).clamp(max=31)
+        if train:
+            off = (torch.rand(B) * (32 - (k + 1)).clamp(min=1)).long()
+            idx = (idx + off[:, None]).clamp(max=31)
+        return idx
+
+    def sp_logits(x, train=True):
         Lx = x.shape[1]
         causal = torch.ones(Lx, Lx, dtype=torch.bool).tril()
         mm = (causal[None] & (x != D.PAD)[:, None, :] | torch.eye(Lx, dtype=torch.bool)[None])[:, None]
-        z = m.core(m.enc(m.emb(x), mm), mm)
+        h = m.emb(x) + (m.pidx(pair_index(x, train and m.training)) if sp_pos else 0)
+        z = m.core(m.enc(h, mm), mm)
         return m.rw_head(m.ln_f(m.dec(z, mm)))
 
     def sp_batch(bs=128):
