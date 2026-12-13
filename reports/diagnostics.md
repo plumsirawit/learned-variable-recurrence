@@ -124,3 +124,17 @@ The same signature: the norm grows about 12 per iteration, and the step fails gr
 - `loopln` (learnable LayerNorm on each loop output): 16 / 13 at 2k steps, against a baseline of 50 / 28 at 2k. Also impaired so far; still running.
 - Reading: in this setup, SGD seems to *use* the growing residual (norm as a counter or scaffold) to learn the step. Bounding the norm removes that scaffold instead of yielding a counter-free step.
 - New probe, `disc` (discrete interface state): each iteration restarts from the encoder output, z_t = R(z0 + E[v_{t-1}]) with v = the decoded query-slot values (argmax at test; teacher-forced with traces in training). Nothing accumulates across iterations, so no continuous counter can exist. This mirrors the hand-built construction. Run `v2B_I_disc_t1_s17` (lvr-jobs:v2Bdc, 6 threads). For T2 the decoded array alone is not a sufficient state (the next letter position is needed), so T2 needs a consumed-marker state. Deferred.
+
+## v2-B RESULT: a discrete interface state gives exact length generalisation (2026-12-13 02:05)
+
+`v2B_I_disc_t1_s17` (Gate I, z_t = R(z0 + E[v_{t-1}]), trained on 1–4 hops with teacher-forced traces), evaluated mid-run at ckpt step 3000 with `scripts/eval_disc.py` (argmax rollout, oracle depth k = hops):
+
+| split | 1–4 (IID, subset) | 5–8 (OOD, subset) | 9–16 (dev_far, full) | 20 hops (fresh) | 24 | 31 |
+|---|---|---|---|---|---|---|
+| EM | 100 | 100 | 99.4 | 99.6 | 100 | 99.8 |
+
+Compare the trace-supervised baseline Gate I (continuous state): far 31.8 / 58.7 / 65.6 across seeds, degrading with depth. With a discrete state nothing accumulates across iterations, so no implicit counter can form. SGD then finds the exact, reusable step, which matches what the hand-built H-cap construction does. It also learns faster than the baseline (83/52 at 1.5k steps vs 41/29).
+
+Caveats: (1) per-iteration supervision (traces) defines what the interface symbol means; answer-only training of a discrete loop needs straight-through or RL and is untested. (2) Depth is still given by an oracle; learned halting is next. (3) One seed so far; s18 and s19 launched at 02:00. (4) The hop count appears in the input as a token (values ≥ 5 never seen in training); the model evidently ignores it.
+
+`loopln` stopped at 4k steps (21/15, still near chance): bounding the continuous state impairs learning.
