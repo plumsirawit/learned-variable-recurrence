@@ -46,6 +46,7 @@ def main():
     loopln = spec.get("loopln", False)  # v2-B option: learnable LayerNorm on each loop output; off in v2-A
     if loopln:
         m.loop_ln = torch.nn.LayerNorm(MODEL_CFGS[mname]["d"])
+    kextra = int(spec.get("kextra", 0))  # v2-B option: train with k = d + U{0..kextra} (absorbing traces); off in v2-A
     disc = spec.get("disc", False)  # v2-B option: discrete interface state, z_t = R(z0 + E[v_{t-1}]); off in v2-A
     NULL = D.NUM_CLASSES
     if disc:
@@ -148,7 +149,7 @@ def main():
         for g in opt.param_groups:
             g["lr"] = lr_at(step / steps, lr)
         d = rng.choice(iid)
-        k = int(dm * d)
+        k = int(dm * d) + (rng.randint(0, kextra) if kextra else 0)
         xn, yn = sample(d)
         x, y = torch.from_numpy(xn), torch.from_numpy(yn)
         tr = torch.from_numpy(B.trace_labels(xn, task, k)) if arm == "trace" else None

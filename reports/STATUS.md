@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-13 02:05 CET)
+# STATUS (updated 2026-12-13 03:05 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -17,6 +17,7 @@
 - 00:00: v2-A 36/46 (s19 I-trace T1 at 100/100 on the subset at 5.5k). Owner (present at 23:35) delegated the v2-B direction and approved GPU use from Monday. renorm failed (52.7/23.2/17.1); loopln impaired (16/13 at 2k). New probe `v2B_I_disc_t1_s17`: discrete interface state, counter-free by construction (lvr-jobs:v2Bdc).
 - **00:55: H2a passes on T1 in 3/3 seeds.** s19 I-trace: 100 / 99.9 / far 65.6; I-trace − U-ans OOD = +0.72 [+0.70, +0.73]. v2-A 37/46. Disc probe (counter-free discrete state) at 1.5k steps: 83/52, learning faster than the baseline (41/29 at 1.5k). loopln still at chance at 3k.
 - **02:05 v2-B result: discrete interface state ⇒ near-exact length generalisation.** `v2B_I_disc_t1_s17` (trained on 1–4 hops) at 3k steps: OOD 100, far (9–16) 99.4, fresh 20/24/31 hops 99.6/100/99.8 (baseline far 32–66). Seeds 18 and 19 launched. loopln stopped (impaired). Details: reports/diagnostics.md.
+- 03:05: v2-A 42/46 (the last s19 T2/T3 runs are running). disc s17 at 5k steps: 100/99.4 (subset). disc s18 at 1.5k: 98.8/93.6; s19: 99.4/75.0 (s17 was 83/52 at 1.5k). Queued `v2B_I_disc_t4_s17` (lvr-jobs:v2Bt4, starts when a slot frees): disc on T4, trained with k = d + U{0..3} on absorbing traces, so that "the state stops changing" can serve as a learned halting signal with no depth given. eval_disc.py now reports fixed-point-halting EM for T4 and reads specs mid-run correctly.
 
 ---
 

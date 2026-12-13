@@ -27,8 +27,11 @@ def main():
     nf = int(sys.argv[2]) if len(sys.argv) > 2 else 500
     torch.set_num_threads(4)
     run = ROOT / "runs_v2" / name
-    spec = json.loads((REPO / "configs" / "v2B" / "probe_disc.jsonl").read_text().splitlines()[0]) \
-        if not (run / "result.json").exists() else json.loads((run / "result.json").read_text())["spec"]
+    if (run / "result.json").exists():
+        spec = json.loads((run / "result.json").read_text())["spec"]
+    else:
+        lines = (REPO / "configs" / "v2B" / "probe_disc.jsonl").read_text().splitlines()
+        spec = next(json.loads(ln) for ln in lines if ln.strip() and json.loads(ln)["name"] == name)
     task = spec["task"]
     m = build(dict(MODEL_CFGS["I"], pos="rope"))
     m.state_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS["I"]["d"])
@@ -53,7 +56,42 @@ def main():
                 v = torch.where(used, lg.argmax(-1), torch.full_like(v, NULL))
         return v[:, 0].numpy()
 
-    res = {"run": name, "weights": src}
+    def rollout_halt(x, kmax=40):
+        """No depth given: iterate until the state stops changing (fixed point), per example."""
+        with torch.no_grad():
+            z0, keep, mm = m.encode(torch.from_numpy(x))
+            v = torch.full((len(x), D.N_QUERY), NULL, dtype=torch.long)
+            used = torch.zeros_like(v, dtype=torch.bool); used[:, 0] = True
+            pred = torch.full((len(x),), -1, dtype=torch.long)
+            steps = torch.full((len(x),), kmax, dtype=torch.long)
+            for t in range(kmax):
+                zi = z0.clone()
+                zi[:, QS:QS + D.N_QUERY] = zi[:, QS:QS + D.N_QUERY] + m.state_emb(v)
+                lg = m.decode(m.R(zi, mm), mm)
+                nv = torch.where(used, lg.argmax(-1), torch.full_like(v, NULL))
+                newly = (pred < 0) & (nv[:, 0] == v[:, 0])
+                pred[newly] = nv[newly, 0]; steps[newly] = t
+                v = nv
+            pred[pred < 0] = v[pred < 0, 0]
+        return pred.numpy(), steps.numpy()
+
+    res = {"run": name, "weights": src, "task": task}
+    if task == 4:  # absorbing terminals: report given-depth EM and fixed-point-halting EM
+        for sp in ("dev_iid", "dev_ood"):
+            a = B.load(sp, task)
+            x, y, d = a["tokens"].astype(np.int64), a["labels"].astype(np.int64), a["difficulty"]
+            by, byh, st = {}, {}, {}
+            for dd in np.unique(d):
+                idx = np.where(d == dd)[0]
+                by[int(dd)] = round(float((rollout(x[idx], int(dd)) == y[idx, 0]).mean()), 4)
+                ph, sh = rollout_halt(x[idx])
+                byh[int(dd)] = round(float((ph == y[idx, 0]).mean()), 4)
+                st[int(dd)] = round(float(sh.mean()), 2)
+            res[sp + "_given_k_by_d"], res[sp + "_halt_by_d"], res[sp + "_halt_steps_by_d"] = by, byh, st
+        p = REPO / "reports" / "diag" / f"evaldisc_{name}.json"
+        p.write_text(json.dumps(res, indent=1))
+        print(json.dumps(res))
+        return
     a = B.load("dev_far", task)
     x, y, d = a["tokens"].astype(np.int64), a["labels"].astype(np.int64), a["difficulty"]
     by = {}
