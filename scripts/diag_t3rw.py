@@ -43,15 +43,35 @@ def main():
     else:
         st = torch.load(run / "ckpt.pt", weights_only=False); sd, src = st["model"], f"ckpt@{st['step']}"
     m.load_state_dict(sd); m.eval()
+    spec = json.loads((run / "result.json").read_text())["spec"] if (run / "result.json").exists() else \
+        next(json.loads(l) for l in (REPO / "configs/v2B/probe_disc.jsonl").read_text().splitlines()
+             if l.strip() and json.loads(l)["name"] == name)
+    local = int(spec.get("local", 0))
+
+    def compact(xc):
+        out = np.full_like(xc, D.PAD); out[:, 0] = xc[:, 0]; out[:, D.QUERY_START:] = xc[:, D.QUERY_START:]
+        for b in range(len(xc)):
+            bb = [t for t in xc[b, BSL] if t != D.PAD]; out[b, 1:1 + len(bb)] = bb
+        return out
 
     def step(xc):
+        if local:
+            xc = compact(xc)
         with torch.no_grad():
-            x = torch.from_numpy(xc); z, keep, mm = m.encode(x); zo = m.R(z, mm)
+            x = torch.from_numpy(xc)
+            if local:
+                keep = x != D.PAD; ar = torch.arange(D.SEQ_LEN)
+                band = (ar[:, None] - ar[None, :]).abs() <= local; band[D.QUERY_START:, :] = True
+                mm = ((band[None] & keep[:, None, :]) | torch.eye(D.SEQ_LEN, dtype=torch.bool)[None])[:, None]
+                z = m.enc(m.emb(x), mm)
+            else:
+                z, keep, mm = m.encode(x)
+            zo = m.R(z, mm)
             ans = m.decode(zo, mm)[:, 0].argmax(-1).numpy()
             rl = m.rw_head(zo[:, BSL]).argmax(-1).numpy()
         nx = xc.copy(); live = xc[:, BSL] != D.PAD
         nx[:, BSL] = np.where(live, rl, D.PAD)
-        return nx, ans
+        return (compact(nx) if local else nx), ans
 
     res = {"run": name, "src": src}
     for sp in ("dev_iid", "dev_ood"):
@@ -59,12 +79,17 @@ def main():
         for dd in np.unique(d):
             idx = np.where(d == dd)[0][:n]; xo = x[idx]; xm = xo.copy(); r = {}
             for i in range(int(dd)):
+                if local:
+                    xo = compact(xo)
                 po, ao = step(xo)          # model step on oracle state
                 pm, am = step(xm)          # model step on own state
                 to = reduce_once(xo)
+                if local:
+                    to = compact(to)
                 if i < dd - 1:
                     r[f"step{i+1}_rewrite_oracle_in"] = round(float((po == to).all(1).mean()), 4)
-                    r[f"step{i+1}_rewrite_own_in"] = round(float((pm == reduce_once(xm)).all(1).mean()), 4)
+                    tm = compact(reduce_once(xm)) if local else reduce_once(xm)
+                    r[f"step{i+1}_rewrite_own_in"] = round(float((pm == tm).all(1).mean()), 4)
                     r[f"step{i+1}_own_state_correct"] = round(float((pm == to).all(1).mean()), 4) if i == 0 else None
                 else:
                     r["answer_oracle_state"] = round(float((ao == y[idx]).mean()), 4)
@@ -73,11 +98,20 @@ def main():
             res[f"{sp}_d{int(dd)}"] = r
     import random  # fresh deeper trees (not in any split), model rollout with k = depth
     rr = random.Random(4242)
-    for dd in (4, 5):
-        es = [B.gen(rr, 3, dd) for _ in range(n)]
-        xm = np.array([e.tokens for e in es], np.int64); yy = np.array([e.label[0] for e in es])
-        if (xm[:, 1:D.QUERY_START] != D.PAD).sum(1).max() >= D.QUERY_START - 1:
+    for dd in (4, 5, 6, 8, 10):
+        es = []
+        for _ in range(200 * n):
+            try:
+                e = B.gen(rr, 3, dd)
+            except (AssertionError, ValueError, IndexError):
+                continue
+            if sum(1 for t in e.tokens[1:D.QUERY_START] if t != D.PAD) <= D.QUERY_START - 2:
+                es.append(e)
+            if len(es) == n:
+                break
+        if len(es) < n:
             continue
+        xm = np.array([e.tokens for e in es], np.int64); yy = np.array([e.label[0] for e in es])
         for i in range(dd):
             xm, am = step(xm)
         res[f"fresh_d{dd}_answer_rollout"] = round(float((am == yy).mean()), 4)

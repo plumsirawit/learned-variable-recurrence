@@ -296,3 +296,24 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
   - `v2B_I_discrwl_t3_s17`: local, forest + stray, pure depth ≤ 2 data.
   - `v2B_I_discrwlr_t3_s{17,18,19}`: local + randstr.
   - `v2B_I_discrwr_t3_s17`: global attention + randstr, a control for locality.
+
+### Update 17:45: **locality + full-domain step training ⇒ exact T3 to depth 10 (3/3 seeds)**; locality is necessary
+
+Finals (full dev), with `diag_t3rw.py` on fresh trees (512 per depth; model's own rollout, k = depth):
+
+| Run | Attention | Step training data | IID | Depth 3 | Depth 4 | 5 | 6 | 8 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| `discrwlr` s17 | local ±1/layer + compaction | trees ≤ 2 + random strings | 100 | **100** | 100 | 100 | 100 | 100 | 100 |
+| `discrwlr` s18 | local | same | 100 | **100** | 100 | 100 | 100 | 100 | 100 |
+| `discrwlr` s19 | local | same | 100 | **100** | 100 | 100 | 100 | 100 | 100 |
+| `discrwr` s17 | global (holes) | same | 100 | 99.95 | 100 | 64.5 | 44.5 | 20.9 | 19.7 |
+| `discrwl` s17 | local | trees ≤ 2 only (forest + stray) | 100 | 96.7 | 89.5 | 82.4 | 65.2 | 46.3 | 37.9 |
+| `discrwf` s17 (15:25) | global (holes) | trees ≤ 2 only (forest) | 100 | 97.4 | 80.9 | 47.1 | – | – | – |
+
+- Fresh depth ≥ 6 trees are filtered to bodies ≤ 70 tokens, which biases them toward skewed shapes. Depth-3 dev is unfiltered.
+- **Reading:**
+  1. A step that sees only a bounded window **and** is trained on all windows composes exactly over ≥ 5× the trained iteration count, with no deep whole-problem examples ever trained. With 3/3 seeds at 100% through depth 10, the loop computes the exact algorithm here.
+  2. Full-domain training alone is not enough: the global-attention step trained on the same data decays from depth 5 (64 → 20%). The global step picks up far-context features that differ in long expressions, which is the same failure as the continuous-state drift in v2-A but in context space. **Locality is what turns local correctness into global correctness.**
+  3. With pure depth ≤ 2 data, locality still helps a lot (depth 6: 65 vs < 47, depth 10: 38), but uncovered windows (runs of ≥ 4 operators) cap it, as counted at 16:25.
+- **Claim scope (`discrwlr`):** the step sees random op/number strings, which contain deep fragments for single-step rewriting. The result says *a locally learned rewrite composes to arbitrary depth*. It does not say *depth ≤ 2 trees alone suffice*; that weaker setting is `discrwl`.
+- Architectural takeaway for the big picture (efficient math reasoners): **a ~2M-parameter local rewrite step + a fixed compaction tape + iteration to a fixed point** is an exact, length-general evaluator for this expression language. Its training cost is the step's local context set, not the problem distribution. That is a concrete alternative to deep stacks and to unconstrained looped transformers.

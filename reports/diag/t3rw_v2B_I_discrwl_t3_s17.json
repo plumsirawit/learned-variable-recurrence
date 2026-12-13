@@ -1,0 +1,30 @@
+{
+ "run": "v2B_I_discrwl_t3_s17",
+ "src": "weights.pt",
+ "dev_iid_d1": {
+  "answer_oracle_state": 1.0,
+  "answer_rollout": 1.0
+ },
+ "dev_iid_d2": {
+  "step1_rewrite_oracle_in": 1.0,
+  "step1_rewrite_own_in": 1.0,
+  "step1_own_state_correct": 1.0,
+  "answer_oracle_state": 1.0,
+  "answer_rollout": 1.0
+ },
+ "dev_ood_d3": {
+  "step1_rewrite_oracle_in": 0.9707,
+  "step1_rewrite_own_in": 0.9707,
+  "step1_own_state_correct": 0.9707,
+  "step2_rewrite_oracle_in": 1.0,
+  "step2_rewrite_own_in": 1.0,
+  "step2_own_state_correct": null,
+  "answer_oracle_state": 1.0,
+  "answer_rollout": 0.9707
+ },
+ "fresh_d4_answer_rollout": 0.8945,
+ "fresh_d5_answer_rollout": 0.8242,
+ "fresh_d6_answer_rollout": 0.6523,
+ "fresh_d8_answer_rollout": 0.4629,
+ "fresh_d10_answer_rollout": 0.3789
+}
