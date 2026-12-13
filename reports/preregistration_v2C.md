@@ -1,6 +1,6 @@
 # Preregistration v2-C (FROZEN 2026-12-14)
 
-Status: frozen 2026-12-14 ~01:00 CET by the commit titled "v2-C preregistration frozen", with the owner's
+Status: frozen 2026-12-14 00:55 CET by the commit titled "v2-C preregistration frozen", with the owner's
 approval, before the first core run. Pilots that only check pipelines (≤ 500 steps, dev only) may run before the
 freeze and are labelled `pilot`.
 
@@ -196,7 +196,7 @@ hypothesis** supported by T3, not an established result; H3d tests it further.
     without RoPE, so the strong baseline is SP+pos without RoPE.
 - 2026-12-14 00:50, C-ADD I-cont (continuous loop, per-iteration targets), 500 steps, dev EM (halting EM) at
   n = 8 / 12 / 16 / 20: 99.6 (82.8) / 31.3 (44.1) / 2.0 (22.7) / 0.8 (8.2); 1.7 s per step on 8 threads.
-- 2026-12-14 01:30, before the freeze: an external review (forwarded by the owner) asked for explicit
+- 2026-12-14 00:50, before the freeze: an external review (forwarded by the owner) asked for explicit
   extrapolation axes, answer-only vs trace-supervised autoregressive controls (AR renamed from SP; AR-trace
   added; position coupling causally aligned), separated metrics (struct / redex / step / traj / halt / final),
   supervision-, parameter- and compute-matched reporting with a reference-implementation baseline, the
