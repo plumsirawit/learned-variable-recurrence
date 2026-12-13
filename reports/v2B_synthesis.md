@@ -1,7 +1,10 @@
 # v2-B synthesis: when does a looped ~2M-parameter network extrapolate in depth?
 
 Status: draft, 2026-12-13 (exploratory, not preregistered; all numbers are dev splits or freshly generated
-items; the sealed v2 test splits were opened once for v2-A only). Details and the chronological record are in
+items; the sealed v2 test splits were opened once for v2-A only). **Framing:** the positive result is compositional generalisation through *discrete, local,
+trace-supervised* recurrent transitions, not learned variable recurrence in an unrestricted latent form
+(the continuous looped arms of v1/v2-A did not extrapolate). The compaction tape, layout and halting test
+are hand-coded and are not credited to the network. Details and the chronological record are in
 `reports/diagnostics.md`. Per-run results are in `reports/v2_runs/` and the ledger is `reports/experiment_ledger_v2.tsv`.
 
 ## Question
@@ -25,9 +28,10 @@ extrapolation work**.
    - **T4** (terminal chasing, trained 1–4): 100% on 1–8, **halting by itself at the fixed point** with no
      depth given, and exact at fresh depth 8/10/12. 3/3 seeds. All v2-A arms were at the 25% floor.
 
-3. **Coverage principle.** A discrete step extrapolates in depth **iff every local state it meets at test
-   time occurs in training**. Every failure we found was an uncovered local state, located by per-step
-   diagnosis:
+3. **Coverage principle (empirical hypothesis, not a theorem).** In every case we examined, a discrete step
+   extrapolated in depth when every local state it met at test time occurred in training, and every failure
+   we found was an uncovered local state, located by per-step diagnosis. This is a working hypothesis from
+   three tasks and 1–3 seeds; v2-C (H3d) tests it further:
    - **T2** (permutation word): the step fails at the first letter position or word length never seen. Covering it by
      training from mid-word (premark) and with extra trailing letters (postfix) gives 100% on 5–8 letters
      (3/3), with fresh lengths holding up to the covered length (12) and beyond it in 1 seed.

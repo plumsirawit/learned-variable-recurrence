@@ -1,0 +1,62 @@
+{
+ "add_n8": {
+  "ms_per_item": 0.0094,
+  "steps": 5.216,
+  "prim_ops": 46.944
+ },
+ "add_n12": {
+  "ms_per_item": 0.0152,
+  "steps": 7.149,
+  "prim_ops": 92.937
+ },
+ "add_n16": {
+  "ms_per_item": 0.0229,
+  "steps": 9.099,
+  "prim_ops": 154.683
+ },
+ "add_n20": {
+  "ms_per_item": 0.0325,
+  "steps": 11.433,
+  "prim_ops": 240.093
+ },
+ "expr23_d3": {
+  "ms_per_item": 0.0044,
+  "steps": 3.0,
+  "prim_ops": 4.677
+ },
+ "expr23_d4": {
+  "ms_per_item": 0.0064,
+  "steps": 4.0,
+  "prim_ops": 7.442
+ },
+ "expr23_d6": {
+  "ms_per_item": 0.0128,
+  "steps": 6.0,
+  "prim_ops": 15.878
+ },
+ "expr23_d8": {
+  "ms_per_item": 0.0217,
+  "steps": 8.0,
+  "prim_ops": 23.211
+ },
+ "expr97_d3": {
+  "ms_per_item": 0.0036,
+  "steps": 3.0,
+  "prim_ops": 4.603
+ },
+ "expr97_d4": {
+  "ms_per_item": 0.0058,
+  "steps": 4.0,
+  "prim_ops": 7.441
+ },
+ "expr97_d6": {
+  "ms_per_item": 0.013,
+  "steps": 6.0,
+  "prim_ops": 15.924
+ },
+ "expr97_d8": {
+  "ms_per_item": 0.0212,
+  "steps": 8.0,
+  "prim_ops": 22.974
+ }
+}

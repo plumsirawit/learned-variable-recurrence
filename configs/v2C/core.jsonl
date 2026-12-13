@@ -1,0 +1,54 @@
+{"name": "cadd_Icont_s17", "seed": 17, "task": "add", "arm": "Icont", "steps": 6000}
+{"name": "cadd_LR_s17", "seed": 17, "task": "add", "arm": "LR", "steps": 6000}
+{"name": "cadd_LRtree_s17", "seed": 17, "task": "add", "arm": "LR", "steps": 6000, "randstr": 0}
+{"name": "cadd_GR_s17", "seed": 17, "task": "add", "arm": "GR", "steps": 6000}
+{"name": "cadd_U_s17", "seed": 17, "task": "add", "arm": "U", "steps": 6000}
+{"name": "cadd_AR_s17", "seed": 17, "task": "add", "arm": "AR", "steps": 6000}
+{"name": "cadd_ARpos_s17", "seed": 17, "task": "add", "arm": "ARpos", "steps": 6000, "nope": 1}
+{"name": "cadd_ARtrace_s17", "seed": 17, "task": "add", "arm": "ARtrace", "steps": 6000, "nope": 1}
+{"name": "cexpr23_Icont_s17", "seed": 17, "task": "expr", "mod": 23, "arm": "Icont", "steps": 12000}
+{"name": "cexpr23_LR_s17", "seed": 17, "task": "expr", "mod": 23, "arm": "LR", "steps": 12000}
+{"name": "cexpr23_LRtree_s17", "seed": 17, "task": "expr", "mod": 23, "arm": "LR", "steps": 12000, "randstr": 0}
+{"name": "cexpr23_GR_s17", "seed": 17, "task": "expr", "mod": 23, "arm": "GR", "steps": 12000}
+{"name": "cexpr23_U_s17", "seed": 17, "task": "expr", "mod": 23, "arm": "U", "steps": 12000}
+{"name": "cexpr97_Icont_s17", "seed": 17, "task": "expr", "mod": 97, "arm": "Icont", "steps": 12000}
+{"name": "cexpr97_LR_s17", "seed": 17, "task": "expr", "mod": 97, "arm": "LR", "steps": 12000}
+{"name": "cexpr97_LRtree_s17", "seed": 17, "task": "expr", "mod": 97, "arm": "LR", "steps": 12000, "randstr": 0}
+{"name": "cexpr97_GR_s17", "seed": 17, "task": "expr", "mod": 97, "arm": "GR", "steps": 12000}
+{"name": "cexpr97_U_s17", "seed": 17, "task": "expr", "mod": 97, "arm": "U", "steps": 12000}
+{"name": "cadd_Icont_s18", "seed": 18, "task": "add", "arm": "Icont", "steps": 6000}
+{"name": "cadd_LR_s18", "seed": 18, "task": "add", "arm": "LR", "steps": 6000}
+{"name": "cadd_LRtree_s18", "seed": 18, "task": "add", "arm": "LR", "steps": 6000, "randstr": 0}
+{"name": "cadd_GR_s18", "seed": 18, "task": "add", "arm": "GR", "steps": 6000}
+{"name": "cadd_U_s18", "seed": 18, "task": "add", "arm": "U", "steps": 6000}
+{"name": "cadd_AR_s18", "seed": 18, "task": "add", "arm": "AR", "steps": 6000}
+{"name": "cadd_ARpos_s18", "seed": 18, "task": "add", "arm": "ARpos", "steps": 6000, "nope": 1}
+{"name": "cadd_ARtrace_s18", "seed": 18, "task": "add", "arm": "ARtrace", "steps": 6000, "nope": 1}
+{"name": "cexpr23_Icont_s18", "seed": 18, "task": "expr", "mod": 23, "arm": "Icont", "steps": 12000}
+{"name": "cexpr23_LR_s18", "seed": 18, "task": "expr", "mod": 23, "arm": "LR", "steps": 12000}
+{"name": "cexpr23_LRtree_s18", "seed": 18, "task": "expr", "mod": 23, "arm": "LR", "steps": 12000, "randstr": 0}
+{"name": "cexpr23_GR_s18", "seed": 18, "task": "expr", "mod": 23, "arm": "GR", "steps": 12000}
+{"name": "cexpr23_U_s18", "seed": 18, "task": "expr", "mod": 23, "arm": "U", "steps": 12000}
+{"name": "cexpr97_Icont_s18", "seed": 18, "task": "expr", "mod": 97, "arm": "Icont", "steps": 12000}
+{"name": "cexpr97_LR_s18", "seed": 18, "task": "expr", "mod": 97, "arm": "LR", "steps": 12000}
+{"name": "cexpr97_LRtree_s18", "seed": 18, "task": "expr", "mod": 97, "arm": "LR", "steps": 12000, "randstr": 0}
+{"name": "cexpr97_GR_s18", "seed": 18, "task": "expr", "mod": 97, "arm": "GR", "steps": 12000}
+{"name": "cexpr97_U_s18", "seed": 18, "task": "expr", "mod": 97, "arm": "U", "steps": 12000}
+{"name": "cadd_Icont_s19", "seed": 19, "task": "add", "arm": "Icont", "steps": 6000}
+{"name": "cadd_LR_s19", "seed": 19, "task": "add", "arm": "LR", "steps": 6000}
+{"name": "cadd_LRtree_s19", "seed": 19, "task": "add", "arm": "LR", "steps": 6000, "randstr": 0}
+{"name": "cadd_GR_s19", "seed": 19, "task": "add", "arm": "GR", "steps": 6000}
+{"name": "cadd_U_s19", "seed": 19, "task": "add", "arm": "U", "steps": 6000}
+{"name": "cadd_AR_s19", "seed": 19, "task": "add", "arm": "AR", "steps": 6000}
+{"name": "cadd_ARpos_s19", "seed": 19, "task": "add", "arm": "ARpos", "steps": 6000, "nope": 1}
+{"name": "cadd_ARtrace_s19", "seed": 19, "task": "add", "arm": "ARtrace", "steps": 6000, "nope": 1}
+{"name": "cexpr23_Icont_s19", "seed": 19, "task": "expr", "mod": 23, "arm": "Icont", "steps": 12000}
+{"name": "cexpr23_LR_s19", "seed": 19, "task": "expr", "mod": 23, "arm": "LR", "steps": 12000}
+{"name": "cexpr23_LRtree_s19", "seed": 19, "task": "expr", "mod": 23, "arm": "LR", "steps": 12000, "randstr": 0}
+{"name": "cexpr23_GR_s19", "seed": 19, "task": "expr", "mod": 23, "arm": "GR", "steps": 12000}
+{"name": "cexpr23_U_s19", "seed": 19, "task": "expr", "mod": 23, "arm": "U", "steps": 12000}
+{"name": "cexpr97_Icont_s19", "seed": 19, "task": "expr", "mod": 97, "arm": "Icont", "steps": 12000}
+{"name": "cexpr97_LR_s19", "seed": 19, "task": "expr", "mod": 97, "arm": "LR", "steps": 12000}
+{"name": "cexpr97_LRtree_s19", "seed": 19, "task": "expr", "mod": 97, "arm": "LR", "steps": 12000, "randstr": 0}
+{"name": "cexpr97_GR_s19", "seed": 19, "task": "expr", "mod": 97, "arm": "GR", "steps": 12000}
+{"name": "cexpr97_U_s19", "seed": 19, "task": "expr", "mod": 97, "arm": "U", "steps": 12000}

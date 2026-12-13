@@ -35,6 +35,7 @@ from lvr.resources import REPO, ROOT  # noqa: E402
 from lvr.training import per_example_ce  # noqa: E402
 
 PM, PC = D.TASK_TOK[1], D.TASK_TOK[2]
+TEST_SEED, N_TEST = 20261214, 1000      # fixed at the v2-C freeze; test sets are evaluated once, at the end
 QS, L = D.QUERY_START, D.SEQ_LEN
 
 
@@ -70,7 +71,13 @@ def main():
     rng = random.Random(seed)
     out = ROOT / "runs_v2c" / spec["name"]; out.mkdir(parents=True, exist_ok=True)
     arm = spec.get("arm", "LR")
-    sp_pos = arm == "SPpos"
+    if arm == "GR":
+        arm, local = "LR", 0
+    if arm == "Icont":
+        local = 0
+    arm = {"AR": "SP", "ARpos": "SPpos"}.get(arm, arm)      # AR* = answer-only autoregressive (pilot name SP*)
+    sp_trace = arm == "ARtrace"                            # trace-supervised scratchpad, with position coupling
+    sp_pos = arm in ("SPpos", "ARtrace")
     if sp_pos:
         arm = "SP"
     if arm in ("U", "SP"):
@@ -91,7 +98,7 @@ def main():
         C.P_EXPR = spec.get("mod", 97)          # read at call time by the generator and reference step
     V = D.NUM0 + C.P_EXPR if task == "expr" else D.VOCAB_SIZE
     if task == "expr":
-        assert arm in ("LR", "GR"), "C-EXPR pilot: rewrite arms only so far"
+        assert arm in ("LR", "U", "Icont"), "C-EXPR arms: LR, GR, LR-tree, U, I-cont"
         m.emb = torch.nn.Embedding(V, MODEL_CFGS["I"]["d"]); torch.nn.init.trunc_normal_(m.emb.weight, std=0.02)
     m.rw_head = torch.nn.Linear(MODEL_CFGS["I"]["d"], V)
     opt = torch.optim.AdamW(m.parameters(), lr=1e-3, betas=(0.9, 0.95), weight_decay=0.01)
@@ -133,7 +140,7 @@ def main():
             xs.append(row(PM, body)); ts.append(u_target(body, o))
         return torch.tensor(xs), torch.tensor(ts)
 
-    def u_evaluate(n, cnt=256, er=random.Random(4242)):
+    def u_evaluate(n, er, cnt=256):
         xs, ts = [], []
         for _ in range(cnt):
             body, o = C.gen_add(er, n, er.choice([None] + list(range(1, n + 1))))
@@ -144,17 +151,31 @@ def main():
             p = u_logits(x).argmax(-1)
         m.train()
         ok = ((p == t) | (t == D.IGNORE)).all(1).float().mean()
-        return round(float(ok), 4), None
+        return round(float(ok), 4), None, {}
+
+    def sp_answer(body, o):
+        if not sp_trace:
+            return [D.NUM0 + v for v in o]
+        cells = [body[3 * i + 1] + body[3 * i + 2] - 2 * D.NUM0 for i in range(len(body) // 3)]
+        ans, c = [], 0
+        for cl in cells:                                  # carry trace: (cell, carry in, digit) per position
+            ans += [D.NUM0 + cl, D.NUM0 + c, D.NUM0 + (cl + c) % 10]; c = int(cl + c >= 10)
+        assert [a - D.NUM0 for a in ans[2::3]] == list(o)[:len(cells)]
+        return ans
 
     def sp_seq(body, o):
-        return [PM] + list(body) + [D.SEP] + [D.NUM0 + v for v in o]
+        return [PM] + list(body) + [D.SEP] + sp_answer(body, o)
+
+    W = 3 if sp_trace else 1                             # answer tokens per pair: (cell, carry, digit) or digit
 
     def pair_index(x, train):
+        """Position coupling, causally aligned: input pair i's tokens get index i; in the answer region the
+        position that PREDICTS a token of pair i (i.e. the token before it, from the final SEP on) gets i."""
         B, Lx = x.shape
         k = (x == D.SEP).sum(1) - 1                       # pairs per row (the last SEP ends the body)
         pos = torch.arange(Lx)[None].expand(B, Lx)
         a0 = 3 * k[:, None] + 2                          # first answer position
-        idx = torch.where(pos < a0, ((pos - 1).clamp(min=0) // 3), pos - a0).clamp(max=31)
+        idx = torch.where(pos < a0 - 1, ((pos - 1).clamp(min=0) // 3), (pos + 1 - a0) // W).clamp(max=31)
         if train:
             off = (torch.rand(B) * (32 - (k + 1)).clamp(min=1)).long()
             idx = (idx + off[:, None]).clamp(max=31)
@@ -188,19 +209,21 @@ def main():
             t[i, p0 - 1:len(q) - 1] = x[i, p0:len(q)]
         return x, t
 
-    def sp_evaluate(n, cnt=256, er=random.Random(4242)):
+    def sp_evaluate(n, er, cnt=256):
         xs, outs = [], []
         for _ in range(cnt):
             body, o = C.gen_add(er, n, er.choice([None] + list(range(1, n + 1))))
-            xs.append([PM] + body + [D.SEP]); outs.append([D.NUM0 + v for v in o])
-        x = torch.tensor(xs)
+            xs.append([PM] + body + [D.SEP]); outs.append(sp_answer(body, o))
+        x = torch.tensor(xs); na = W * (n + 1)
         m.eval()
         with torch.no_grad():
-            for _ in range(n + 1):
+            for _ in range(na):
                 x = torch.cat([x, sp_logits(x)[:, -1].argmax(-1, keepdim=True)], 1)
         m.train()
-        ok = (x[:, -(n + 1):] == torch.tensor(outs)).all(1).float().mean()
-        return round(float(ok), 4), None
+        gen, ref = x[:, -na:], torch.tensor(outs)
+        ok = (gen[:, W - 1::W] == ref[:, W - 1::W]).all(1).float().mean()
+        extra = {"trace": round(float((gen == ref).all(1).float().mean()), 4)} if sp_trace else {}
+        return round(float(ok), 4), None, extra
 
     PE = D.TASK_TOK[3]
 
@@ -228,31 +251,54 @@ def main():
         t = torch.where(x[:, :QS] != D.PAD, t[:, :QS], torch.full_like(t[:, :QS], D.IGNORE))
         return x, t
 
-    def expr_evaluate(d, cnt=256, er=random.Random(4242)):
-        xs, vals = [], []
+    def rollout(x, maxit, refs):
+        """Iterate the learned step (with the fixed compaction tape) until the state stops changing.
+        Returns final states, halting iteration, and whether every intermediate state matched `refs`
+        (refs[b] = reference states after step 1, 2, ...; compared on the body)."""
+        cnt = x.shape[0]
+        done = torch.zeros(cnt, dtype=torch.bool); iters = torch.zeros(cnt, dtype=torch.long)
+        traj_ok = torch.ones(cnt, dtype=torch.bool)
+        for i in range(maxit):
+            lg = step_logits(x)
+            nx = x.clone(); live = x[:, :QS] != D.PAD
+            nx[:, :QS] = torch.where(live, lg.argmax(-1), x[:, :QS])
+            nx = compact(nx)
+            same = (nx == x).all(1)
+            iters = torch.where(~done & same, torch.full_like(iters, i), iters)
+            done |= same; x = torch.where(done[:, None], x, nx)
+            for b in range(cnt):
+                if not bool(done[b]) or bool(same[b]):
+                    ref = refs[b][min(i, len(refs[b]) - 1)]
+                    if [int(v) for v in x[b, 1:QS] if v != D.PAD] != ref:
+                        traj_ok[b] = False
+            if done.all():
+                break
+        return x, done, iters, traj_ok
+
+    def expr_evaluate(d, er, cnt=256):
+        xs, vals, refs = [], [], []
         for _ in range(cnt):
             t, v = C.gen_expr(er, d)
-            xs.append(row(PE, t)); vals.append(D.NUM0 + v)
-        x = torch.tensor(xs); done = torch.zeros(cnt, dtype=torch.bool); iters = torch.zeros(cnt, dtype=torch.long)
+            xs.append(row(PE, t)); vals.append(D.NUM0 + v); refs.append(C.expr_traj(t)[1:])
+        x = torch.tensor(xs)
         m.eval()
         with torch.no_grad():
+            # oracle-state step metrics on the input state
             tg = torch.tensor([row(PE, expr_targets([int(v) for v in r[1:QS] if v != D.PAD])) for r in x])[:, :QS]
-            red = (x[:, :QS] < D.NUM0) & (x[:, :QS] > D.SEP) & (tg >= D.NUM0)      # op/NEG tokens that reduce
-            red[:, 0] = False
-            redex_acc = float((step_logits(x).argmax(-1) == tg)[red].float().mean())
-            for i in range(3 * d + 5):
-                lg = step_logits(x)
-                nx = x.clone(); live = x[:, :QS] != D.PAD
-                nx[:, :QS] = torch.where(live, lg.argmax(-1), x[:, :QS])
-                nx = compact(nx)
-                same = (nx == x).all(1)
-                iters = torch.where(~done & same, torch.full_like(iters, i), iters)
-                done |= same; x = torch.where(done[:, None], x, nx)
-                if done.all():
-                    break
+            live = x[:, :QS] != D.PAD; live[:, 0] = False
+            pr = step_logits(x).argmax(-1)
+            red = live & (x[:, :QS] < D.NUM0) & (tg >= D.NUM0)            # op/NEG tokens that reduce
+            redex_acc = float((pr == tg)[red].float().mean())                      # local arithmetic
+            struct = ((pr == D.PAD) == (tg == D.PAD)) & (red | (pr == tg) | (tg == D.PAD))
+            struct_ok = (struct | ~live).all(1)                                    # reduce/delete/copy pattern
+            step_ok = ((pr == tg) | ~live).all(1)                                  # whole next state
+            x, done, iters, traj_ok = rollout(x, 3 * d + 5, refs)
         m.train()
         ok = ((x[:, 1] == torch.tensor(vals)) & (x[:, 2] == D.PAD) & done).float().mean()
-        return round(float(ok), 4), round(float((iters == d).float().mean()), 4), round(redex_acc, 4)
+        mean = lambda v: round(float(v.float().mean()), 4)
+        return mean(ok), mean(iters == d), {"redex": round(redex_acc, 4), "struct": mean(struct_ok),
+                                            "step": mean(step_ok), "traj": mean(traj_ok),
+                                            "iters": mean(iters + 1)}
 
     def batch(bs=128):
         xs, ts = [], []
@@ -279,54 +325,204 @@ def main():
         t = torch.where(x[:, :QS] != D.PAD, t[:, :QS], torch.full_like(t[:, :QS], D.IGNORE))
         return x, t
 
-    def evaluate(n, cnt=256, er=random.Random(4242)):
-        ok = it_ok = 0
-        xs, outs, lens = [], [], []
+    def evaluate(n, er, cnt=256):
+        xs, outs, refs, ss, ts = [], [], [], [], []
         for _ in range(cnt):
-            ch = er.choice([None] + list(range(1, n + 1)))
-            body, o = C.gen_add(er, n, ch)
-            xs.append(row(PM, body)); outs.append(o); lens.append(len(C.ref_steps(body)))
-        x = torch.tensor(xs); done = torch.zeros(cnt, dtype=torch.bool); iters = torch.zeros(cnt, dtype=torch.long)
+            body, o = C.gen_add(er, n, er.choice([None] + list(range(1, n + 1))))
+            traj = C.ref_steps(body)
+            xs.append(row(PM, body)); outs.append(o); refs.append([[D.NUM0 + v for v in c] for c in traj])
+            s_, t_ = er.choice(transitions(body)); ss.append(s_); ts.append(t_)        # oracle state
+        x = torch.tensor(xs)
         m.eval()
         with torch.no_grad():
-            for i in range(3 * n + 6):
-                lg = step_logits(x)
-                nx = x.clone(); live = x[:, :QS] != D.PAD
-                nx[:, :QS] = torch.where(live, lg.argmax(-1), x[:, :QS])
-                nx = compact(nx)
-                same = (nx == x).all(1)
-                iters = torch.where(~done & same, torch.full_like(iters, i), iters)
-                done |= same; x = torch.where(done[:, None], x, nx)
-                if done.all():
-                    break
+            so, to = torch.tensor(ss), torch.tensor(ts)
+            pr = step_logits(so).argmax(-1); live = so[:, :QS] != D.PAD
+            step_ok = ((pr == to[:, :QS]) | ~live).all(1)
+            x, done, iters, traj_ok = rollout(x, 3 * n + 6, refs)
         m.train()
-        for b in range(cnt):
-            cells = [int(t) - D.NUM0 for t in x[b, 1:QS] if t != D.PAD]
-            ok += cells == outs[b] and int(x[b, 0]) == PC
-            it_ok += int(iters[b]) == lens[b]
-        return round(ok / cnt, 4), round(it_ok / cnt, 4)
+        ok = torch.tensor([[int(t) - D.NUM0 for t in x[b, 1:QS] if t != D.PAD] == outs[b] and int(x[b, 0]) == PC
+                           for b in range(cnt)]) & done
+        lens = torch.tensor([len(r) for r in refs])
+        mean = lambda v: round(float(v.float().mean()), 4)
+        return mean(ok), mean(iters == lens), {"step": mean(step_ok), "traj": mean(traj_ok), "iters": mean(iters + 1)}
+
+    # ---------- U on C-EXPR: answer read at the first body token ----------
+    def ue_batch(bs=128):
+        xs, ts = [], []
+        while len(xs) < bs:
+            t, v = C.gen_expr(rng, rng.randint(1, spec.get("dmax", 3)))
+            xs.append(row(PE, t)); tt = [D.IGNORE] * QS; tt[1] = D.NUM0 + v; ts.append(tt)
+        return torch.tensor(xs), torch.tensor(ts)
+
+    def ue_evaluate(d, er, cnt=256):
+        xs, vals = [], []
+        for _ in range(cnt):
+            t, v = C.gen_expr(er, d)
+            xs.append(row(PE, t)); vals.append(D.NUM0 + v)
+        m.eval()
+        with torch.no_grad():
+            p = u_logits(torch.tensor(xs))[:, 1].argmax(-1)
+        m.train()
+        return round(float((p == torch.tensor(vals)).float().mean()), 4), None, {}
+
+    # ---------- I-cont: continuous loop z <- R(z), in-place (uncompacted) per-iteration targets ----------
+    def add_inplace_traj(body):
+        """Targets (length-QS rows) per iteration for C-ADD, positions fixed: cell i lives at 1 + 3i + 1."""
+        traj, rows = C.ref_steps(body), []
+        for cells in traj:
+            r = [PC] + [D.PAD] * (QS - 1)
+            for i, c in enumerate(cells):
+                r[1 + 3 * i + 1] = D.NUM0 + c
+            rows.append(r)
+        return rows
+
+    def expr_inplace_traj(t, cap=40):
+        """Targets per iteration for C-EXPR with fixed positions (reduced op keeps its slot; children -> PAD);
+        iterates the reference rule until nothing changes (works for any token string)."""
+        live = [(1 + i, tok) for i, tok in enumerate(t)]
+        rows = []
+        for _ in range(cap):
+            toks = [tk for _, tk in live]
+            nxt = C.expr_step(toks)
+            if nxt == toks:
+                break
+            new, i = [], 0
+            while i < len(live):
+                tk = live[i][1]
+                k = 2 if tk == C.NEG and i + 1 < len(live) and live[i + 1][1] >= D.NUM0 else \
+                    3 if tk in C._BIN and i + 2 < len(live) and live[i + 1][1] >= D.NUM0 and live[i + 2][1] >= D.NUM0 else 1
+                new.append((live[i][0], nxt[len(new)])); i += k
+            live = new
+            r = [PE] + [D.PAD] * (QS - 1)
+            for pp, tk in live:
+                r[pp] = tk
+            rows.append(r)
+        return rows
+
+    def ic_iterate(x, T):
+        keep = x != D.PAD
+        mm = (keep[:, None, :] | eye[None])[:, None]
+        z = m.enc(m.emb(x), mm)
+        outs = []
+        for _ in range(T):
+            z = m.R(z, mm)
+            outs.append(m.rw_head(z[:, :QS]))
+        return outs
+
+    def ic_batch(bs=128):
+        xs, trs = [], []
+        while len(xs) < bs:
+            if task == "expr":
+                if rng.random() < randstr:
+                    body = [rng.choice([C.NEG, *C._BIN]) if rng.random() < 0.45 else D.NUM0 + rng.randrange(C.P_EXPR)
+                            for _ in range(rng.randint(3, 20))]
+                else:
+                    body = C.gen_expr(rng, rng.randint(1, spec.get("dmax", 3)))[0]
+                xs.append(row(PE, body)); tr = expr_inplace_traj(body)
+                if not tr:
+                    tr = [row(PE, body)]
+            else:
+                if rng.random() < randstr:
+                    k = rng.randint(1, nmax + 1)
+                    body = [t for _ in range(k) for t in (D.SEP, D.NUM0 + rng.randrange(10), D.NUM0 + rng.randrange(10))]
+                else:
+                    n = rng.randint(1, nmax)
+                    body, _ = C.gen_add(rng, n, rng.choice([None] + list(range(1, n + 1))))
+                xs.append(row(PM, body)); tr = add_inplace_traj(body)
+            trs.append(tr)
+        return torch.tensor(xs), trs
+
+    def ic_loss(x, trs):
+        T = max(map(len, trs)) + 1                              # one extra iteration: the fixed point is stable
+        outs = ic_iterate(x, T)
+        live = x[:, :QS] != D.PAD
+        tot = 0.0
+        for t_, lg in enumerate(outs):
+            tg = torch.tensor([tr[min(t_, len(tr) - 1)][:QS] for tr in trs])
+            tg = torch.where(live, tg, torch.full_like(tg, D.IGNORE))
+            tg[:, 0] = D.IGNORE
+            tot = tot + per_example_ce(lg, tg).mean()
+        return tot / T
+
+    def ic_evaluate(n, er, cnt=256):
+        xs, finals, lens, trs = [], [], [], []
+        for _ in range(cnt):
+            if task == "expr":
+                body, _ = C.gen_expr(er, n); tr = expr_inplace_traj(body); xs.append(row(PE, body))
+            else:
+                body, _ = C.gen_add(er, n, er.choice([None] + list(range(1, n + 1))))
+                tr = add_inplace_traj(body); xs.append(row(PM, body))
+            finals.append(tr[-1][:QS]); lens.append(len(tr)); trs.append(tr)
+        x = torch.tensor(xs); live = x[:, :QS] != D.PAD
+        Tmax = 3 * n + 6
+        m.eval()
+        with torch.no_grad():
+            outs = ic_iterate(x, Tmax)
+        m.train()
+        preds = [torch.where(live, lg.argmax(-1), torch.zeros_like(x[:, :QS])) for lg in outs]
+        halt = torch.full((cnt,), Tmax, dtype=torch.long); final = preds[-1].clone()
+        for t_ in range(1, Tmax):
+            hit = (preds[t_] == preds[t_ - 1]).all(1) & (halt == Tmax)
+            halt[hit] = t_; final[hit] = preds[t_][hit]
+        fin = torch.tensor(finals); fin[:, 0] = 0; final[:, 0] = 0
+        fin = torch.where(live, fin, torch.zeros_like(fin))
+        ok = (final == fin).all(1).float().mean()
+        it = (halt == torch.tensor(lens)).float().mean()          # stops one iteration after the last change
+        traj_ok = torch.ones(cnt, dtype=torch.bool)               # read-out at iteration t = reference state t
+        for t_ in range(Tmax):
+            ref = torch.tensor([trs[b][min(t_, lens[b] - 1)][:QS] for b in range(cnt)]); ref[:, 0] = 0
+            ref = torch.where(live, ref, torch.zeros_like(ref)); pt = preds[t_].clone(); pt[:, 0] = 0
+            traj_ok &= ((pt == ref).all(1) | (halt <= t_))
+        return round(float(ok), 4), round(float(it), 4), {"traj": round(float(traj_ok.float().mean()), 4),
+                                                          "iters": round(float((halt + 1).float().mean()), 4)}
+
+    def run_eval(mk_rng, cnt, tag):
+        """Dev (fixed seed 4242 + size, 256 items) or test (fixed at the freeze, N_TEST items) per size.
+        Per size: final EM, halting EM, extra metrics (step/traj/struct/redex/trace/iters) and wall-clock ms per
+        item (inference incl. the hand-coded compaction and halting check; 8 CPU threads)."""
+        r = {}
+        if task == "expr":
+            fn = {"U": ue_evaluate, "Icont": ic_evaluate}.get(arm, expr_evaluate)
+            sizes, key = (3, 4, 6, 8), "d"
+        else:
+            fn = {"U": u_evaluate, "SP": sp_evaluate, "Icont": ic_evaluate}.get(arm, evaluate)
+            sizes, key = (8, 12, 16, 20), "n"
+        for z in sizes:
+            t1 = time.time()
+            a, b, extra = fn(z, mk_rng(z), cnt)
+            r[f"{tag}_{key}{z}"], r[f"{tag}_{key}{z}_halt"] = a, b
+            for k_, v_ in extra.items():
+                r[f"{tag}_{key}{z}_{k_}"] = v_
+            r[f"{tag}_{key}{z}_ms_per_item"] = round(1000 * (time.time() - t1) / cnt, 3)
+        return r
 
     log = open(out / "log.jsonl", "a"); t0 = time.time()
     for st in range(1, steps + 1):
         for g in opt.param_groups:
             g["lr"] = 1e-3 * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * st / steps)))
-        bf, lf = {"U": (u_batch, u_logits), "SP": (sp_batch, sp_logits)}.get(arm, (batch, step_logits))
-        if task == "expr":
-            bf = expr_batch
-        x, t = bf()
-        loss = per_example_ce(lf(x), t).mean()
-        opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
-        if st % 250 == 0 or st == steps:
-            rec = {"step": st, "loss": round(float(loss.detach()), 4), "s": round(time.time() - t0)}
+        if arm == "Icont":
+            loss = ic_loss(*ic_batch())
+        else:
+            bf, lf = {"U": (u_batch, u_logits), "SP": (sp_batch, sp_logits)}.get(arm, (batch, step_logits))
             if task == "expr":
-                for dd in (3, 4, 6, 8):
-                    rec[f"d{dd}"], rec[f"d{dd}_iters_exact"], rec[f"d{dd}_redex"] = expr_evaluate(dd)
-            else:
-                for n in (8, 12, 16, 20):
-                    rec[f"n{n}"], rec[f"n{n}_iters_exact"] = {"U": u_evaluate, "SP": sp_evaluate}.get(arm, evaluate)(n)
+                bf = ue_batch if arm == "U" else expr_batch
+            x, t = bf()
+            loss = per_example_ce(lf(x), t).mean()
+        opt.zero_grad(); loss.backward()
+        if st == 1:      # learned parameters actually used by this arm (others, e.g. unused heads, are inactive)
+            n_active = sum(p.numel() for p in m.parameters() if p.grad is not None)
+        torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
+        if st % spec.get("eval_every", 500) == 0 or st == steps:
+            rec = {"step": st, "loss": round(float(loss.detach()), 4), "s": round(time.time() - t0)}
+            rec.update(run_eval(lambda size: random.Random(4242 + size), 256, "dev"))
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
     torch.save(m.state_dict(), out / "weights.pt")
-    (out / "result.json").write_text(json.dumps({"spec": spec, "final": rec}, indent=1))
+    test = run_eval(lambda size: random.Random(TEST_SEED * 100 + size), spec.get("n_test", N_TEST), "test")
+    print(json.dumps(test), flush=True)
+    (out / "result.json").write_text(json.dumps({"spec": spec, "final_dev": rec, "test": test,
+                                                 "n_params_total": sum(p.numel() for p in m.parameters()),
+                                                 "n_params_active": n_active,
+                                                 "train_s": round(time.time() - t0)}, indent=1))
 
 
 if __name__ == "__main__":
