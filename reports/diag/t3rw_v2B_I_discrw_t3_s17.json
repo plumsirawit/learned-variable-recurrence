@@ -1,0 +1,25 @@
+{
+ "run": "v2B_I_discrw_t3_s17",
+ "src": "ckpt@4500",
+ "dev_iid_d1": {
+  "answer_oracle_state": 1.0,
+  "answer_rollout": 1.0
+ },
+ "dev_iid_d2": {
+  "step1_rewrite_oracle_in": 0.998,
+  "step1_rewrite_own_in": 0.998,
+  "step1_own_state_correct": 0.998,
+  "answer_oracle_state": 1.0,
+  "answer_rollout": 0.998
+ },
+ "dev_ood_d3": {
+  "step1_rewrite_oracle_in": 0.0,
+  "step1_rewrite_own_in": 0.0,
+  "step1_own_state_correct": 0.0,
+  "step2_rewrite_oracle_in": 1.0,
+  "step2_rewrite_own_in": 0.0,
+  "step2_own_state_correct": null,
+  "answer_oracle_state": 1.0,
+  "answer_rollout": 0.2012
+ }
+}

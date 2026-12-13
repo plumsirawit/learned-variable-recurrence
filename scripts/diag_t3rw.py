@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Per-step diagnosis of T3 `rewrite` runs on dev_ood (depth 3) and dev_iid.
+For each iteration i: rewrite exact-match given the ORACLE state (teacher-forced) and given the model's
+own rollout; final answer EM from the oracle depth-1 state and from the model rollout.
+Usage: diag_t3rw.py <run_name> [n=512]"""
+import json, os, sys
+from pathlib import Path
+os.environ["CUDA_VISIBLE_DEVICES"] = ""
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import torch  # noqa: E402
+from lvr import bench_v2 as B, data as D  # noqa: E402
+from lvr.configs import MODEL_CFGS  # noqa: E402
+from lvr.models import build  # noqa: E402
+from lvr.resources import REPO, ROOT  # noqa: E402
+
+OPS = set(D.OP_TOK.values()); BSL = slice(1, D.QUERY_START)
+
+
+def reduce_once(xn, P=7):
+    out = xn.copy()
+    for b in range(len(xn)):
+        pos = [j for j in range(1, D.QUERY_START) if xn[b, j] != D.PAD]
+        t = [int(xn[b, j]) for j in pos]
+        for i in range(len(t) - 2):
+            if t[i] in OPS and t[i + 1] not in OPS and t[i + 2] not in OPS:
+                va, vb = t[i + 1] - D.NUM0, t[i + 2] - D.NUM0
+                op = [o for o, c in D.OP_TOK.items() if c == t[i]][0]
+                v = (va + vb) % P if op == "+" else (va - vb) % P if op == "-" else (va * vb) % P
+                out[b, pos[i]] = D.NUM0 + v; out[b, pos[i + 1]] = D.PAD; out[b, pos[i + 2]] = D.PAD
+    return out
+
+
+def main():
+    name = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 512
+    torch.set_num_threads(4)
+    run = ROOT / "runs_v2" / name
+    m = build(dict(MODEL_CFGS["I"], pos="rope"))
+    m.state_emb = torch.nn.Embedding(D.NUM_CLASSES + 1, MODEL_CFGS["I"]["d"])
+    m.rw_head = torch.nn.Linear(MODEL_CFGS["I"]["d"], D.VOCAB_SIZE)
+    if (run / "weights.pt").exists():
+        sd, src = torch.load(run / "weights.pt", weights_only=True), "weights.pt"
+    else:
+        st = torch.load(run / "ckpt.pt", weights_only=False); sd, src = st["model"], f"ckpt@{st['step']}"
+    m.load_state_dict(sd); m.eval()
+
+    def step(xc):
+        with torch.no_grad():
+            x = torch.from_numpy(xc); z, keep, mm = m.encode(x); zo = m.R(z, mm)
+            ans = m.decode(zo, mm)[:, 0].argmax(-1).numpy()
+            rl = m.rw_head(zo[:, BSL]).argmax(-1).numpy()
+        nx = xc.copy(); live = xc[:, BSL] != D.PAD
+        nx[:, BSL] = np.where(live, rl, D.PAD)
+        return nx, ans
+
+    res = {"run": name, "src": src}
+    for sp in ("dev_iid", "dev_ood"):
+        a = B.load(sp, 3); x, y, d = a["tokens"].astype(np.int64), a["labels"][:, 0], a["difficulty"]
+        for dd in np.unique(d):
+            idx = np.where(d == dd)[0][:n]; xo = x[idx]; xm = xo.copy(); r = {}
+            for i in range(int(dd)):
+                po, ao = step(xo)          # model step on oracle state
+                pm, am = step(xm)          # model step on own state
+                to = reduce_once(xo)
+                if i < dd - 1:
+                    r[f"step{i+1}_rewrite_oracle_in"] = round(float((po == to).all(1).mean()), 4)
+                    r[f"step{i+1}_rewrite_own_in"] = round(float((pm == reduce_once(xm)).all(1).mean()), 4)
+                    r[f"step{i+1}_own_state_correct"] = round(float((pm == to).all(1).mean()), 4) if i == 0 else None
+                else:
+                    r["answer_oracle_state"] = round(float((ao == y[idx]).mean()), 4)
+                    r["answer_rollout"] = round(float((am == y[idx]).mean()), 4)
+                xo, xm = to, pm
+            res[f"{sp}_d{int(dd)}"] = r
+    out = REPO / "reports" / "diag"; out.mkdir(parents=True, exist_ok=True)
+    (out / f"t3rw_{name}.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__":
+    main()

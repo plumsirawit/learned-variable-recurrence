@@ -214,3 +214,18 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
 - `discpf` (premark 4 + postfix 4 + word shift) finals, full dev: **s17, s18, s19 all 100 / 100** (each d = 5–8 at 100%). Fresh words (`diag_t2mark.py`): L = 10 / 12 / 16 = 98.8 / 81.4 / 3.8 (s17), **100 / 100 / 100** (s18), 98.2 / 91.2 / 1.8 (s19). Training now covers words up to 12 letters, and accuracy holds roughly up to that, then breaks (except s18, which also generalises to 16). Same coverage reading as at 12:10, with the bound pushed out.
 - `discan` (T3: per-operator value annotation as the state) finals: IID 100 / 99.75 / 100, **OOD (depth 3) 19.6 / 21.1 / 18.0** (chance ≈ 14%). Fails in every seed. Reading (not yet probed per step): at depth 3 an operator's second child starts after a first child of up to 7 tokens, while in depth ≤ 2 training it is at most 3 tokens. Finding the operands of an annotated operator is therefore a span-length problem that grows with depth, so the local state is again not covered (as in T2).
 - New option `rewrite` (+ `holes`): **the state is the expression itself**. Each iteration re-encodes the current expression and predicts its one-step reduction token by token: every operator with two number children becomes the number of its value, and its children become PAD (masked out of attention). k = depth; the final iteration reads the answer from the query slot. In training it is teacher-forced with true reductions; at eval the model's own argmax rewrite is used. The `holes` augmentation inserts random PAD runs (up to 6) in training expressions, so the "holey" expressions that arise when depth-3 trees are reduced are covered by depth ≤ 2 training data. A startup self-check verifies that d reductions leave exactly the label. This turns the loop into a learned term-rewriting system in the input alphabet, with bounded context and no growing scratchpad. Runs: `v2B_I_discrw_t3_s{17,18,19}` (holes 6) and the control `v2B_I_discrwnh_t3_s17` (no holes). Prediction: holes ≫ no-holes on depth 3. At 1k steps all are at IID 61–81 / OOD ≈ 20 (early).
+
+### Update 14:05: T3 rewrite fails at depth 3, located: a non-root height-2 operator is a new local state; forest augmentation
+
+- `discrw` at 4.5k steps: IID ≈ 100, OOD ≈ 19–22 in all seeds, and in the no-holes control too.
+- `scripts/diag_t3rw.py` (s17 @4.5k, dev_ood depth 3, 512 examples):
+  - Step-1 rewrite of the raw depth-3 expression: **0.0% exact**.
+  - Step-2 rewrite from the oracle state: **100%**.
+  - Answer from the oracle depth-1 state: **100%**.
+  - Holes (PAD gaps) are therefore handled perfectly. The whole failure is step 1.
+- Error pattern: the model collapses *every* non-root operator to a number, including the height-2 operators inside depth-3 trees. In depth ≤ 2 training, an operator with an operator child can only be the root, which is always the first body token, so "keep only the first operator" fits the training data perfectly.
+  - This is the same coverage failure as T2: the configuration "operator with an operator child, not at the first position" never occurs in depth ≤ 2 single trees.
+- Fix `forest` (0.5): half of the training rows become a concatenation of 1–3 trees of depth ≤ d (one with depth d; eval trees excluded by hash), so height-2 operators appear at non-first positions.
+  - Supervision: the rewrite targets are the same local rule; the answer loss is masked on forest rows.
+  - Depth trained stays ≤ 2, and each tree is still an in-distribution object.
+  - Runs: `v2B_I_discrwf_t3_s{17,18,19}` (lvr-jobs:v2Brwf).

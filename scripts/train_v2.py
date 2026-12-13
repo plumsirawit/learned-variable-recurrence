@@ -62,6 +62,7 @@ def main():
         assert task == 3
         dm = 1  # one tree level per iteration
     rewrite = spec.get("rewrite", False)  # v2-B option (T3, with disc): the state IS the expression, rewritten
+    forest = float(spec.get("forest", 0))  # v2-B option (rewrite): fraction of training rows that are 1-3 trees
     holes = int(spec.get("holes", 0))     # v2-B option (rewrite): random PAD runs up to this length in training
     if rewrite:
         assert task == 3 and disc
@@ -361,6 +362,21 @@ def main():
             yn = full[:, p0 + k - 1].copy()
         else:
             xn, yn = sample(d)
+        if forest:  # v2-B (T3 rewrite): some rows become a concatenation of 1-3 trees of depth <= d (one = d);
+            # rewrite targets are unchanged (local rule), answer loss is masked for those rows
+            for b in range(len(xn)):
+                if rng.random() < forest:
+                    ds = [d] + [rng.randint(1, d) for _ in range(rng.randint(0, 2))]
+                    rng.shuffle(ds)
+                    body = []
+                    for dd in ds:
+                        e_ = B.gen(rng, task, dd)
+                        while B.thash(e_.tokens) in excl:  # never put an eval tree in training
+                            e_ = B.gen(rng, task, dd)
+                        body += [int(t) for t in e_.tokens[1:D.QUERY_START] if t != D.PAD]
+                    xn[b, 1:D.QUERY_START] = D.PAD
+                    xn[b, 1:1 + len(body)] = body
+                    yn[b] = D.IGNORE
         if holes:
             xn = add_holes(xn)
         if wshift:  # v2-B (T2): shift each word right inside its 16-slot window, so letters occur at every slot
@@ -382,7 +398,12 @@ def main():
                 if arm == "trace" else None
         lg, aux, naux = run(x, k, tr, v0, p0)
         pce = per_example_ce(lg, y)
-        loss = pce.mean()
+        if forest:
+            vr = (y != D.IGNORE).any(1)
+            pce = torch.where(vr, pce, torch.zeros_like(pce))
+            loss = pce.sum() / vr.sum().clamp_min(1)
+        else:
+            loss = pce.mean()
         if disc_rl and tr is None:
             adv = -pce.detach(); adv = adv - adv.mean()
             loss = loss - (adv * RL["logp"]).mean()
