@@ -48,6 +48,71 @@ def ref_steps(body: list[int]) -> list[list[int]]:
     return traj
 
 
+# ---------------- C-EXPR: prefix expressions mod 97 ----------------
+P_EXPR = 97
+NEG = 15                     # unary negation token (free in the v2 vocabulary)
+V_EXPR = D.NUM0 + P_EXPR     # vocabulary size for C-EXPR (numbers 0..96 -> tokens 16..112)
+_BIN = {D.OP_TOK["+"]: lambda a, b: (a + b) % P_EXPR, D.OP_TOK["-"]: lambda a, b: (a - b) % P_EXPR,
+        D.OP_TOK["*"]: lambda a, b: (a * b) % P_EXPR}
+
+
+def gen_tree(rng: random.Random, depth: int, p_neg: float = 0.2, p_leaf: float = 0.35):
+    """Random prefix token list of exact depth `depth` (a spine reaches it; other children are random)."""
+    def node(d, spine):
+        if d == 0 or (not spine and rng.random() < p_leaf):
+            return [D.NUM0 + rng.randrange(P_EXPR)]
+        if rng.random() < p_neg:
+            return [NEG] + node(d - 1, spine)
+        op = rng.choice(list(_BIN))
+        side = rng.randrange(2)
+        return [op] + node(d - 1, spine and side == 0) + node(d - 1, spine and side == 1)
+    return node(depth, True)
+
+
+def gen_expr(rng: random.Random, depth: int, max_len: int = 70):
+    for _ in range(1000):
+        t = gen_tree(rng, depth)
+        if len(t) <= max_len:
+            return t, expr_value(t)
+    raise RuntimeError("no tree within max_len")
+
+
+def expr_value(t):
+    def ev(i):
+        tok = t[i]
+        if tok == NEG:
+            v, j = ev(i + 1); return (-v) % P_EXPR, j
+        if tok in _BIN:
+            a, j = ev(i + 1); b, k = ev(j); return _BIN[tok](a, b), k
+        return tok - D.NUM0, i + 1
+    v, j = ev(0)
+    assert j == len(t)
+    return v
+
+
+def expr_step(t):
+    """One local rewrite (all redexes at once): NEG n -> -n; op n m -> op(n, m). Output is compacted."""
+    isnum = [x >= D.NUM0 for x in t]
+    out, i = [], 0
+    while i < len(t):
+        x = t[i]
+        if x == NEG and i + 1 < len(t) and isnum[i + 1]:
+            out.append(D.NUM0 + (-(t[i + 1] - D.NUM0)) % P_EXPR); i += 2
+        elif x in _BIN and i + 2 < len(t) and isnum[i + 1] and isnum[i + 2]:
+            out.append(D.NUM0 + _BIN[x](t[i + 1] - D.NUM0, t[i + 2] - D.NUM0)); i += 3
+        else:
+            out.append(x); i += 1
+    return out
+
+
+def expr_traj(t):
+    traj = [list(t)]
+    while len(traj[-1]) > 1:
+        traj.append(expr_step(traj[-1]))
+        assert len(traj) < 200
+    return traj
+
+
 def self_check(trials: int = 2000, seed: int = 0) -> None:
     rng = random.Random(seed)
     for _ in range(trials):
@@ -58,6 +123,12 @@ def self_check(trials: int = 2000, seed: int = 0) -> None:
         assert traj[-1] == out, (body, traj[-1], out)
         assert max(max(s) for s in traj) <= 18
     print("C-ADD self-check ok")
+    for _ in range(trials):
+        d = rng.randint(1, 10)
+        t, v = gen_expr(rng, d)
+        tr = expr_traj(t)
+        assert tr[-1] == [D.NUM0 + v] and len(tr) - 1 <= d, (t, tr, v)
+    print("C-EXPR self-check ok")
 
 
 if __name__ == "__main__":
@@ -65,3 +136,7 @@ if __name__ == "__main__":
     rng = random.Random(1)
     lens = [len(ref_steps(gen_add(rng, 8)[0])) for _ in range(5000)]
     print("n=8 iterations histogram:", np.bincount(lens).tolist())
+    for d in (2, 3, 4, 6, 8):
+        ts = [gen_expr(rng, d)[0] for _ in range(2000)]
+        print(f"C-EXPR depth {d}: mean len {np.mean([len(t) for t in ts]):.1f}, steps",
+              np.bincount([len(expr_traj(t)) - 1 for t in ts]).tolist())

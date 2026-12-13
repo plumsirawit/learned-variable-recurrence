@@ -84,3 +84,25 @@ for a self-check (iterating the reference step to its fixed point equals the ans
   - 21:10: U = untied E + 2 blocks + D, full attention, sum digit i read at token a_i, no rewrite supervision.
     Still under-fit in distribution at 500 steps (92%), so this row only checks the pipeline; core runs
     match U to LR in FLOPs. Length extrapolation already looks like GR's (falls off past 12 digits).
+    | SP (autoregressive, reversed digits) | 10.9 | 0 | 0 | 0 |
+
+  - 22:15: SP = same untied stack, causal, `[PM] body SEP s_0..s_n`, loss on the answer, greedy decoding.
+    Not learning in 500 steps (loss 1.16). The output digit i must find pair i at a distance that depends
+    on n and i, an index lookup that is known to be slow. A full rewrite-trace scratchpad does not fit
+    (n × iterations tokens), so SP uses the digit-aligned reversed format. Open decision: SP training
+    budget and whether to add index hints (position coupling) as a stronger SP variant.
+- 2026-12-13 22:15, C-EXPR (mod 97, + − ×, unary NEG; train depth ≤ 3; random strings 0.3), 500 steps:
+
+    | Arm | depth 3 | 4 | 6 | 8 |
+    |---|---|---|---|---|
+    | LR value EM | 3.1 | 1.2 | 2.0 | 0.4 |
+    | LR iterations = depth | 100 | 100 | 100 | 100 |
+    | GR value EM | 2.3 | 1.2 | 2.3 | 0 |
+    | GR iterations = depth | 100 | 97.7 | 61.7 | 33.6 |
+
+  - The **structure** of the rewrite (which tokens reduce, when to halt) is learned in 500 steps and the
+    local arm extrapolates it exactly to depth 8. The **values** are not learned: the step must memorise
+    three 97 × 97 tables (28k entries). C-EXPR therefore separates two factors: structural
+    extrapolation (locality) and the value function (sample complexity). Proposed for the freeze:
+    report both, plus per-redex value accuracy, and give the value table its training budget (or a
+    smaller modulus, e.g. 23, as a second cell).
