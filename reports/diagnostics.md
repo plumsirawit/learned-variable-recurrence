@@ -200,3 +200,10 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
 - `discpm` (premark 4) at 3k steps (dev subset): s18 (shift) **100 / 100**; `discpmnows` s17 **100 / 98.2**; s17 (shift) 99.4 / 31.8.
 - diag_t2mark on the failing s17 (shift): words of ≥ 6 letters fail from **step 1**, with marks wrong from the start. In premark training the unconsumed count is always ≤ 4 (a long word always has a marked prefix), so "≥ 5 unconsumed letters" is still a new local state. Seed 18 happens to generalise over it; seed 17 does not.
 - Added `postfix`: q0 ∈ U{0..4} trailing unconsumed letters beyond the k processed ones, with the target set to the state after k steps (from the trace), not the final answer. With premark + postfix, training covers every (consumed prefix, unconsumed suffix) combination met at test, while iterations stay ≤ 4. Runs: `v2B_I_discpf_t2_s{17,18,19}` (lvr-jobs:v2Bpf).
+
+### Update 12:10: T2 premark finals; postfix fixes the remaining seed; coverage limit confirmed
+
+- `discpm` finals (dev, full): s18 **100 / 100** (each d = 5–8 at 100%); `discpmnows` s17 100 / 91.7 (d8 70.6); s17 with shift 100 / 31.5 (only d5 learned; ≥ 6 unconsumed letters never seen).
+- `discpf` (premark + postfix) at 2.5k: s17 99.8 / **91.8** (was 31.8 without postfix), s18 100 / 100, s19 99.8 / 99.8.
+- Beyond the splits (fresh words, `diag_t2mark.py`): `discpm` s18 scores L = 10: **100%**, L = 12: 1.4%, L = 16: 1.2%; `discpmnows` s17 scores 13 / 0.2 / 0. Training covered words of ≤ 8 letters, so the step extends a little past that (10) and then breaks.
+- **This confirms the coverage principle.** For T2, depth extrapolation is bounded by the input lengths covered by the local-state distribution in training, not by the number of training iterations. The loop with ≤ 4 iterations is exact up to the covered word length. In T1 and T4 the local state does not grow with depth, so depth extrapolation is unbounded there (31 hops; self-halting at 3× depth). The postfix runs (words up to 12, word positions up to 16) should push the T2 limit out; checking at their finals.

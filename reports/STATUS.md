@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-13 11:05 CET)
+# STATUS (updated 2026-12-13 12:10 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -27,6 +27,7 @@
 - **09:35: replication complete.** T4 disc 3/3 seeds: 100% on d = 1–8, and 100% with self-halting on fresh depth-10/12 graphs (3× training depth; halts at exactly d). T1 disc with hop token hidden (s19, s20): 100% on IID/OOD/far and on 20/24/31 hops. T2 with marks: OOD 22–23% (positions unseen in training suspected); word-shift variant launched (32–48% at 1k). Answer-only RL: no composition yet (42/30–35 at 4k).
 - 10:15: answer-only REINFORCE disc failed (only 1 hop learned, like ST). T2 failure located: words longer than 4 letters are new local states (diag_t2mark). Launched `discpm` (pre-consumed prefix augmentation; ≤ 4 iterations, words ≤ 8).
 - 11:05: T2 with premark at 3k: s18 100/100, no-shift s17 100/98, shift s17 99/32 (its failure: ≥ 5 unconsumed letters never seen in training). Added `postfix` (trailing unconsumed letters, target = state after k steps); launched `discpf` s17–s19.
+- 12:10: T2 solved on OOD 5–8 by state-coverage augmentation: `discpm` s18 100/100 (fresh L = 10: 100%, L = 12: 1%), `discpf` s17–19 at 2.5k: 92 / 100 / 100. T2 extrapolation is bounded by the word lengths covered in training (coverage principle), unlike T1/T4.
 
 ---
 

@@ -60,5 +60,12 @@ for dd in np.unique(d):
     res[f"d{dd}_marks_ok_by_step"] = [round(float(mks[i].mean()), 3) for i in range(int(dd))]
     arrs_o, _ = rollout(x[idx], int(dd), True)
     res[f"d{dd}_EM_oracle_marks"] = round(float((arrs_o[-1] == y[idx, :n]).all(1).mean()), 3)
+import random  # noqa: E402
+rng = random.Random(4242)
+for L in (10, 12, 16):  # fresh words longer than any split (MAX_WORD = 16)
+    ex = [B.gen(rng, 2, L) for _ in range(500)]
+    xs = np.array([e.tokens for e in ex], np.int64); ys = np.array([e.label for e in ex], np.int64)
+    arrs, _ = rollout(xs, L, False)
+    res[f"fresh_L{L}_EM"] = round(float((arrs[-1] == ys[:, :n]).all(1).mean()), 3)
 (REPO / "reports" / "diag" / f"t2mark_{name}.json").write_text(json.dumps(res, indent=1))
 print(json.dumps(res, indent=0))
