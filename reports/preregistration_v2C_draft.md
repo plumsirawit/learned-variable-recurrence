@@ -64,3 +64,18 @@ for a self-check (iterating the reference step to its fixed point equals the ans
    (histogram of trajectory lengths 1..5: 52 / 3480 / 1324 / 126 / 18 of 5000). Train and test therefore need
    **chain-balanced sampling** (the `chain` argument of `gen_add`), or the depth OOD is trivial.
    Generator and reference rewrite: `lvr/bench_v2c.py` (self-check passes on n ≤ 32).
+5. **C-ADD layout (decided in pilot):** self-delimiting pairs `SEP a_i b_i`, so operands fit n ≤ 22 in the
+   71-slot body (tests n = 12, 16, 20). Plain interleaving failed for the local step: a token's role
+   (a or b digit) is a position-parity property that no bounded window can see. This is a design rule
+   for local rewriting: **the input encoding must be locally parseable**.
+
+## Pilot log (pipeline checks, ≤ 500 steps, seed 1, not evidence for H3)
+
+- 2026-12-13 19:55, `scripts/train_v2c.py`, C-ADD, n ≤ 8 trained, randstr 0.3, 256 chain-balanced items per n.
+  - Interleaved layout: LR (local) does not learn (loss 0.14, n8 11%); GR n8 100%, n12 0%.
+  - Self-delimiting layout, 500 steps, EM (iteration count exactly as in the reference):
+
+    | Arm | n = 8 | n = 12 | n = 16 | n = 20 |
+    |---|---|---|---|---|
+    | LR | 100 (100) | 100 (100) | 100 (100) | 100 (100) |
+    | GR | 99.6 | 88.3 | 4.7 | 4.3 |
