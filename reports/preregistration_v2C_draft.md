@@ -79,3 +79,8 @@ for a self-check (iterating the reference step to its fixed point equals the ans
     |---|---|---|---|---|
     | LR | 100 (100) | 100 (100) | 100 (100) | 100 (100) |
     | GR | 99.6 | 88.3 | 4.7 | 4.3 |
+    | U (answer-only, 1 pass) | 92.2 | 40.2 | 9.4 | 1.2 |
+
+  - 21:10: U = untied E + 2 blocks + D, full attention, sum digit i read at token a_i, no rewrite supervision.
+    Still under-fit in distribution at 500 steps (92%), so this row only checks the pipeline; core runs
+    match U to LR in FLOPs. Length extrapolation already looks like GR's (falls off past 12 digits).

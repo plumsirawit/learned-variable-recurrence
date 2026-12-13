@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-13 20:00 CET)
+# STATUS (updated 2026-12-13 21:10 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -52,3 +52,4 @@ _Last update: 2026-12-12 03:40 CET (Claude)_
 - 18:55: T3 controls replicated (3 seeds each). Local + randstr: 100% with self-halting (no depth given) at depths 3–10, halting after exactly d steps. Global + randstr: rollout 100/40/16 at d4/6/10, but halting only 51–60% at d4 (state corrupted; the answer comes partly from a shortcut). Local with depth ≤ 2 data only: 97/90/67/38 (2 seeds), weaker seed 87/66/27/22.
 - 19:10: v2-C preregistration draft (reports/preregistration_v2C_draft.md: C-ADD, C-MUL, C-EXPR, C-NORM; arms LR/LR-tree/GR/U/I-cont/SP; H3a–d). Not frozen; generator work next (pilot only).
 - 20:00: v2-C pipeline pilot (C-ADD, 500 steps, 1 seed): local rewrite loop exact at 8/12/16/20 digits (trained ≤ 8); global 100/88/5/4. Pilot-only; it also gave a design rule (the input must be locally parseable: interleaved digits failed). The preregistration stays a draft until the owner sees it or Monday.
+- 21:10: v2-C pilot, answer-only baseline U (untied stack, one pass, 500 steps): 92/40/9/1 at 8/12/16/20 digits. Pipeline check only (under-fit in distribution). Next: SP scratchpad arm and the C-EXPR (mod 97) generator.

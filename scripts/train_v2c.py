@@ -6,7 +6,9 @@ State = token row: [phase] + body + PAD... + 8 x QUERY. Phase MERGE: body = inte
 phase CARRY: body = cells (values 0..19). One step: per position, predict the next token (PAD = deleted);
 then compaction (fixed tape op). Train: i.i.d. single transitions (teacher forcing), including the
 fixed point (identity). Eval: rollout from the input until the state stops changing.
-Usage: train_v2c.py '<json spec>'  spec: name, seed, [steps=500, local=1, randstr=0.3, nmax=8, threads]"""
+arm "U" (answer-only baseline): untied stack E + 2 blocks + D, full attention, one forward pass; the sum
+digit i is read at the 'a_i' token of triple i (same token interface, no rewrite supervision).
+Usage: train_v2c.py '<json spec>'  spec: name, seed, [arm=LR, steps=500, local=1, randstr=0.3, nmax=8, threads]"""
 import json
 import os
 import random
@@ -62,7 +64,10 @@ def main():
     torch.set_num_threads(spec.get("threads", 6)); torch.manual_seed(seed)
     rng = random.Random(seed)
     out = ROOT / "runs_v2c" / spec["name"]; out.mkdir(parents=True, exist_ok=True)
-    m = build(dict(MODEL_CFGS["I"], pos="rope"))
+    arm = spec.get("arm", "LR")
+    if arm == "U":
+        local = 0
+    m = build(dict(MODEL_CFGS["U" if arm == "U" else "I"], pos="rope"))
     m.rw_head = torch.nn.Linear(MODEL_CFGS["I"]["d"], D.VOCAB_SIZE)
     opt = torch.optim.AdamW(m.parameters(), lr=1e-3, betas=(0.9, 0.95), weight_decay=0.01)
     ar = torch.arange(L)
@@ -73,6 +78,48 @@ def main():
         keep = x != D.PAD
         mm = ((band[None] & keep[:, None, :]) | eye[None])[:, None]
         return m.rw_head(m.R(m.enc(m.emb(x), mm), mm)[:, :QS])
+
+    def u_logits(x):
+        keep = x != D.PAD
+        mm = (keep[:, None, :] | eye[None])[:, None]
+        z = m.enc(m.emb(x), mm)
+        for b in m.core.blocks if hasattr(m.core, "blocks") else m.core:
+            z = b(z, mm)
+        return m.rw_head(m.ln_f(m.dec(z, mm))[:, :QS])
+
+    def u_target(body, o):
+        t = [D.IGNORE] * QS
+        for i, dgt in enumerate(o):
+            t[1 + 3 * i + 1] = D.NUM0 + dgt
+        return t
+
+    def u_batch(bs=128):
+        xs, ts = [], []
+        while len(xs) < bs:
+            if rng.random() < randstr:
+                k = rng.randint(1, nmax + 1)
+                a = [rng.randrange(10) for _ in range(k)]; b = [rng.randrange(10) for _ in range(k)]
+                body = [t for x_, y_ in zip(a, b) for t in (D.SEP, D.NUM0 + x_, D.NUM0 + y_)]
+                tot = int("".join(map(str, a[::-1]))) + int("".join(map(str, b[::-1])))
+                o = [int(c) for c in str(tot).zfill(k)[::-1]][:k]   # top carry dropped (no slot)
+            else:
+                n = rng.randint(1, nmax)
+                body, o = C.gen_add(rng, n, rng.choice([None] + list(range(1, n + 1))))
+            xs.append(row(PM, body)); ts.append(u_target(body, o))
+        return torch.tensor(xs), torch.tensor(ts)
+
+    def u_evaluate(n, cnt=256, er=random.Random(4242)):
+        xs, ts = [], []
+        for _ in range(cnt):
+            body, o = C.gen_add(er, n, er.choice([None] + list(range(1, n + 1))))
+            xs.append(row(PM, body)); ts.append(u_target(body, o))
+        x, t = torch.tensor(xs), torch.tensor(ts)
+        m.eval()
+        with torch.no_grad():
+            p = u_logits(x).argmax(-1)
+        m.train()
+        ok = ((p == t) | (t == D.IGNORE)).all(1).float().mean()
+        return round(float(ok), 4), None
 
     def batch(bs=128):
         xs, ts = [], []
@@ -130,13 +177,13 @@ def main():
     for st in range(1, steps + 1):
         for g in opt.param_groups:
             g["lr"] = 1e-3 * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * st / steps)))
-        x, t = batch()
-        loss = per_example_ce(step_logits(x), t).mean()
+        x, t = (u_batch if arm == "U" else batch)()
+        loss = per_example_ce((u_logits if arm == "U" else step_logits)(x), t).mean()
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
         if st % 250 == 0 or st == steps:
             rec = {"step": st, "loss": round(float(loss.detach()), 4), "s": round(time.time() - t0)}
             for n in (8, 12, 16, 20):
-                rec[f"n{n}"], rec[f"n{n}_iters_exact"] = evaluate(n)
+                rec[f"n{n}"], rec[f"n{n}_iters_exact"] = (u_evaluate if arm == "U" else evaluate)(n)
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
     torch.save(m.state_dict(), out / "weights.pt")
     (out / "result.json").write_text(json.dumps({"spec": spec, "final": rec}, indent=1))
