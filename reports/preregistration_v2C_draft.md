@@ -1,0 +1,62 @@
+# Preregistration v2-C: DRAFT (not frozen)
+
+Status: draft 2026-12-13 19:10 CET. This file will be frozen by a commit titled "v2-C preregistration frozen"
+before the first core run. Pilots that only check pipelines (≤ 500 steps, dev only) may run before the
+freeze and are labelled `pilot`.
+
+## Motivation (from v2-B, reports/v2B_synthesis.md)
+
+A ~2M-parameter step that is (a) discrete at its interface, (b) local, with a fixed compaction tape, and
+(c) trained on its local-context domain, iterated to a fixed point, was exact and self-halting on T3 at
+5× the trained iteration count. Global-attention steps with the same data failed beyond 2×. v2-C tests
+whether this transfers to **harder, more math-like rewrite procedures**, and how it compares at matched
+parameters with standard architectures.
+
+## Tasks (new generator `lvr/bench_v2c.py`; longer layout, body up to 192 tokens)
+
+- **C-ADD**: a + b in base 10, n-digit operands, digits interleaved per position (least significant first).
+  - Rewrite state: per-position digit sums with carry marks.
+  - One iteration resolves all carries that are currently determined, so the iteration count equals the
+    longest carry chain, which depends on the input.
+  - Train n ≤ 8; test n = 12, 16, 32 (fresh, balanced on carry-chain length).
+- **C-MUL**: n-digit × 1-digit, then n × 2-digit via partial products plus C-ADD style carry rewriting.
+  Train n ≤ 6; test n = 9, 12.
+- **C-EXPR**: T3 generalised to mod 97, operators + − × and unary negation, depth ≤ 3 train, depth 4–8 test.
+  This tests value-vocabulary scaling of the local step.
+- *(Optional, if time allows)* **C-NORM**: boolean formula to negation normal form by local
+  De Morgan / double-negation rewrites. Train depth ≤ 3, test ≤ 8.
+
+Every task has a deterministic reference rewrite `step(state) -> state`, used both for per-step targets and
+for a self-check (iterating the reference step to its fixed point equals the answer).
+
+## Arms (≈ 2M parameters each)
+
+| Arm | Description |
+|---|---|
+| LR | Local rewrite loop: ±1 attention per layer, compaction tape, per-step targets, trained on short instances + random local strings (full step domain); halting at the fixed point |
+| LR-tree | As LR, but trained on short instances only (no random strings) |
+| GR | Global-attention rewrite loop, same data as LR (locality control) |
+| U | Untied stack (E + 2 blocks + D), answer only |
+| I-cont | Continuous looped Gate I with per-iteration trace supervision (v2-A best arm) |
+| SP | Decoder-only Transformer with a scratchpad (autoregressive rewrite trace), same params, greedy decoding |
+
+## Hypotheses (primary)
+
+- **H3a**: LR exact match ≥ 95% at 2× trained size on C-ADD and C-EXPR, in ≥ 2/3 seeds.
+- **H3b**: LR − GR ≥ 30 points EM at 4× trained size, on every task.
+- **H3c**: LR ≥ SP at 4× trained size, with fewer FLOPs per solved item (FLOPs measured analytically).
+- **H3d** (exploratory): LR-tree vs LR. The gap is predicted by the fraction of test windows not covered by
+  short-instance training (coverage count, as for T3 in v2-B).
+
+## Protocol
+
+- Seeds 17, 18, 19. Steps fixed per arm (6k for LR/GR/I-cont; SP and U matched in FLOPs to LR).
+- Dev for monitoring; fresh test sets generated once from a seed fixed at the freeze; reported once.
+- Resources from 14 Dec: GPU under the reservation, ≤ 75% by default, a per-job VRAM cap, and never
+  displacing other users. CPU jobs set `CUDA_VISIBLE_DEVICES=""`.
+
+## Open decisions before freeze
+
+1. C-MUL partial-product layout (keep the step local?).
+2. Whether SP gets the same random-string augmentation (fairness: yes).
+3. Exact body length / positional scheme (RoPE, positions ≤ 256).
