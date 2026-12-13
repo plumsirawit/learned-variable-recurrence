@@ -1,0 +1,2 @@
+{"name": "v2B_I_discst_t1_s17", "task": 1, "model": "I", "arm": "ans", "seed": 17, "disc": true, "disc_st": true, "threads": 6}
+{"name": "v2B_I_discst_t1_s18", "task": 1, "model": "I", "arm": "ans", "seed": 18, "disc": true, "disc_st": true, "threads": 6}

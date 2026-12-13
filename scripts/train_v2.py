@@ -47,6 +47,7 @@ def main():
     if loopln:
         m.loop_ln = torch.nn.LayerNorm(MODEL_CFGS[mname]["d"])
     kextra = int(spec.get("kextra", 0))  # v2-B option: train with k = d + U{0..kextra} (absorbing traces); off in v2-A
+    disc_st = spec.get("disc_st", False)  # v2-B option: answer-only disc training via straight-through state
     disc = spec.get("disc", False)  # v2-B option: discrete interface state, z_t = R(z0 + E[v_{t-1}]); off in v2-A
     NULL = D.NUM_CLASSES
     if disc:
@@ -93,10 +94,18 @@ def main():
             z0, QS = z, D.QUERY_START
             used = used_slots(x)
             v = torch.full((x.shape[0], D.N_QUERY), NULL, dtype=torch.long)
+            e = m.state_emb(v)
             for i in range(k):
                 zi = z0.clone()
-                zi[:, QS:QS + D.N_QUERY] = zi[:, QS:QS + D.N_QUERY] + m.state_emb(v)
+                zi[:, QS:QS + D.N_QUERY] = zi[:, QS:QS + D.N_QUERY] + e
                 lg = m.decode(m.R(zi, mm), mm)
+                if disc_st and trace is None and m.training:
+                    # answer-only: straight-through one-hot state (hard forward, softmax gradient)
+                    soft = torch.softmax(lg, -1)
+                    hard = torch.nn.functional.one_hot(lg.argmax(-1), D.NUM_CLASSES).to(soft.dtype)
+                    est = (hard - soft.detach() + soft) @ m.state_emb.weight[:D.NUM_CLASSES]
+                    e = torch.where(used[..., None], est, m.state_emb.weight[NULL].expand_as(est))
+                    continue
                 if trace is not None and m.training:
                     if i < k - 1:
                         aux = aux + per_example_ce(lg, trace[:, i]).mean(); naux += 1
@@ -104,6 +113,7 @@ def main():
                     v = torch.where(tv == D.IGNORE, torch.full_like(tv, NULL), tv)
                 else:
                     v = torch.where(used, lg.argmax(-1), torch.full_like(v, NULL))
+                e = m.state_emb(v)
             return lg, aux, naux
         if mname == "U":
             for j, blk in enumerate(m.core.blocks):

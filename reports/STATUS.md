@@ -19,6 +19,7 @@
 - **02:05 v2-B result: discrete interface state ⇒ near-exact length generalisation.** `v2B_I_disc_t1_s17` (trained on 1–4 hops) at 3k steps: OOD 100, far (9–16) 99.4, fresh 20/24/31 hops 99.6/100/99.8 (baseline far 32–66). Seeds 18 and 19 launched. loopln stopped (impaired). Details: reports/diagnostics.md.
 - 03:05: v2-A 42/46 (the last s19 T2/T3 runs are running). disc s17 at 5k steps: 100/99.4 (subset). disc s18 at 1.5k: 98.8/93.6; s19: 99.4/75.0 (s17 was 83/52 at 1.5k). Queued `v2B_I_disc_t4_s17` (lvr-jobs:v2Bt4, starts when a slot frees): disc on T4, trained with k = d + U{0..3} on absorbing traces, so that "the state stops changing" can serve as a learned halting signal with no depth given. eval_disc.py now reports fixed-point-halting EM for T4 and reads specs mid-run correctly.
 - **04:10 v2-B: disc solves T4 and halts on its own.** `v2B_I_disc_t4_s17` at 1k steps: about 97% on d = 1–8 (trained on 1–4), both with oracle depth and with fixed-point halting (no depth given; mean iterations ≈ d). All v2-A arms on T4 sat at 25%. disc T1 s17 final: 100 / 99.6 / far 99.2; fresh 20/24/31 hops 98.0/99.2/99.0. T4 seeds 18 and 19 launched. v2-A 45/46 (last run: I_ans_t3_s19).
+- 04:15: new probe `v2B_I_discst_t1_s{17,18}` (lvr-jobs:v2Bst): the discrete-state loop trained on **answers only** (no traces), with a straight-through one-hot state (hard symbol forward, softmax gradient). This tests whether the interface symbol's meaning can be learned without per-step supervision (H-learn).
 
 ---
 
