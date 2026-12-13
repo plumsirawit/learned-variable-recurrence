@@ -152,6 +152,21 @@ def main():
         m.train()
         return correct, d
 
+    if spec.get("eval_test"):  # final-table mode: evaluate saved weights on the sealed test splits once
+        assert os.environ.get("LVR_OPEN_TEST") == "1"
+        m.load_state_dict(torch.load(out / "weights.pt", weights_only=True))
+        res = {"name": spec["name"]}
+        for sp in ("test_iid", "test_ood") + (("test_far",) if T["far"] else ()):
+            c, d = evaluate(sp)
+            res[sp] = round(float(c.mean()), 4)
+            res[sp + "_by_d"] = {int(v): round(float(c[d == v].mean()), 4) for v in np.unique(d)}
+            np.save(out / f"{sp}_correct.npy", c)
+        (out / "test_result.json").write_text(json.dumps(res, indent=1))
+        rep = REPO / "reports" / "v2_test"
+        rep.mkdir(parents=True, exist_ok=True)
+        (rep / f"{spec['name']}.json").write_text(json.dumps(res, indent=1))
+        print(json.dumps(res))
+        return
     log = open(out / "log.jsonl", "a")
     t0 = time.time()
     m.train()

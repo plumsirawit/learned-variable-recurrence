@@ -1,0 +1,12 @@
+{
+ "name": "v2A_I_ans_t3_s17",
+ "test_iid": 0.6615,
+ "test_iid_by_d": {
+  "1": 1.0,
+  "2": 0.323
+ },
+ "test_ood": 0.184,
+ "test_ood_by_d": {
+  "3": 0.184
+ }
+}

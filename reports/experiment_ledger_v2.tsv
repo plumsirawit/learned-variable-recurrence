@@ -1,0 +1,51 @@
+run_id	task	model	arm	options	seed	params	updates	examples	dev_iid	dev_ood	dev_far	test_iid	test_ood	test_far	wall_s	artifacts	finished
+v2A_I_ans_t1_s17	1	I	ans		17	2006216	6000	768000	0.6055	0.321	0.274	0.5885	0.3215	0.288	12642	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t1_s17	2026-12-12T13:28:15+01:00
+v2A_I_ans_t1_s18	1	I	ans		18	2006216	6000	768000	0.838	0.4285	0.2355	0.8525	0.446	0.2615	11710	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t1_s18	2026-12-12T18:19:32+01:00
+v2A_I_ans_t1_s19	1	I	ans		19	2006216	6000	768000	0.581	0.301	0.264	0.5625	0.2995	0.2885	10287	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t1_s19	2026-12-12T23:34:38+01:00
+v2A_I_ans_t2_s17	2	I	ans		17	2006216	6000	768000	1.0	0.043		1.0	0.042		4947	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t2_s17	2026-12-12T16:01:07+01:00
+v2A_I_ans_t2_s18	2	I	ans		18	2006216	6000	768000	1.0	0.0405		1.0	0.036		11146	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t2_s18	2026-12-12T22:18:21+01:00
+v2A_I_ans_t2_s19	2	I	ans		19	2006216	6000	768000	1.0	0.1045		1.0	0.0985		10826	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t2_s19	2026-12-13T02:37:29+01:00
+v2A_I_ans_t3_s17	3	I	ans		17	2006216	6000	768000	0.653	0.1735		0.6615	0.184		10197	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t3_s17	2026-12-12T17:28:55+01:00
+v2A_I_ans_t3_s18	3	I	ans		18	2006216	6000	768000	0.672	0.222		0.6455	0.218		11827	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t3_s18	2026-12-12T23:29:06+01:00
+v2A_I_ans_t3_s19	3	I	ans		19	2006216	6000	768000	0.686	0.219		0.704	0.214		10182	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t3_s19	2026-12-13T04:38:56+01:00
+v2A_I_ans_t4_s17	4	I	ans		17	2006216	6000	768000	0.246	0.2515		0.253	0.248		12541	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t4_s17	2026-12-12T13:37:14+01:00
+v2A_I_ans_t4_s18	4	I	ans		18	2006216	6000	768000	0.261	0.244		0.253	0.266		11136	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t4_s18	2026-12-12T20:35:24+01:00
+v2A_I_ans_t4_s19	4	I	ans		19	2006216	6000	768000	0.2415	0.2295		0.2615	0.2585		10692	/tmp/lvr-spongn/runs_v2/v2A_I_ans_t4_s19	2026-12-13T02:25:03+01:00
+v2A_I_trace_t1_s17	1	I	trace		17	2006216	6000	768000	1.0	0.8995	0.318	1.0	0.897	0.3	15142	/tmp/lvr-spongn/runs_v2/v2A_I_trace_t1_s17	2026-12-12T14:09:49+01:00
+v2A_I_trace_t1_s18	1	I	trace		18	2006216	6000	768000	1.0	0.9475	0.587	1.0	0.9415	0.5675	13852	/tmp/lvr-spongn/runs_v2/v2A_I_trace_t1_s18	2026-12-12T18:51:06+01:00
+v2A_I_trace_t1_s19	1	I	trace		19	2006216	6000	768000	1.0	0.999	0.656	1.0	0.9975	0.657	12601	/tmp/lvr-spongn/runs_v2/v2A_I_trace_t1_s19	2026-12-13T00:06:54+01:00
+v2A_I_trace_t2_s17	2	I	trace		17	2006216	6000	768000	1.0	0.11		1.0	0.114		6014	/tmp/lvr-spongn/runs_v2/v2A_I_trace_t2_s17	2026-12-12T16:18:49+01:00
+v2A_I_trace_t2_s18	2	I	trace		18	2006216	6000	768000	1.0	0.1215		1.0	0.1065		13204	/tmp/lvr-spongn/runs_v2/v2A_I_trace_t2_s18	2026-12-12T22:34:30+01:00
+v2A_I_trace_t2_s19	2	I	trace		19	2006216	6000	768000	1.0	0.1855		1.0	0.1665		12948	/tmp/lvr-spongn/runs_v2/v2A_I_trace_t2_s19	2026-12-13T03:11:45+01:00
+v2A_I_trace_t4_s17	4	I	trace		17	2006216	6000	768000	0.3425	0.251		0.3305	0.242		14990	/tmp/lvr-spongn/runs_v2/v2A_I_trace_t4_s17	2026-12-12T14:16:55+01:00
+v2A_I_trace_t4_s18	4	I	trace		18	2006216	6000	768000	0.3035	0.244		0.299	0.239		13818	/tmp/lvr-spongn/runs_v2/v2A_I_trace_t4_s18	2026-12-12T20:10:40+01:00
+v2A_I_trace_t4_s19	4	I	trace		19	2006216	6000	768000	0.3305	0.202		0.331	0.208		12610	/tmp/lvr-spongn/runs_v2/v2A_I_trace_t4_s19	2026-12-13T02:05:41+01:00
+v2A_U_ans_t1_s17	1	U	ans		17	1992352	6000	768000	0.4915	0.2935	0.317	0.491	0.3085	0.317	7657	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t1_s17	2026-12-12T12:04:23+01:00
+v2A_U_ans_t1_s18	1	U	ans		18	1992352	6000	768000	0.5125	0.2955	0.278	0.4875	0.3145	0.275	7212	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t1_s18	2026-12-12T18:02:09+01:00
+v2A_U_ans_t1_s19	1	U	ans		19	1992352	6000	768000	0.5395	0.2835	0.2855	0.5265	0.279	0.2765	6260	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t1_s19	2026-12-12T23:25:14+01:00
+v2A_U_ans_t2_s17	2	U	ans		17	1992352	6000	768000	1.0	0.0435		1.0	0.0455		1216	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t2_s17	2026-12-12T14:58:44+01:00
+v2A_U_ans_t2_s18	2	U	ans		18	1992352	6000	768000	1.0	0.0155		1.0	0.0155		6560	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t2_s18	2026-12-12T21:23:59+01:00
+v2A_U_ans_t2_s19	2	U	ans		19	1992352	6000	768000	1.0	0.0595		1.0	0.0615		6014	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t2_s19	2026-12-13T03:15:56+01:00
+v2A_U_ans_t3_s17	3	U	ans		17	1992352	6000	768000	0.6615	0.191		0.6535	0.203		3621	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t3_s17	2026-12-12T15:39:04+01:00
+v2A_U_ans_t3_s18	3	U	ans		18	1992352	6000	768000	0.6445	0.2025		0.642	0.19		6682	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t3_s18	2026-12-12T22:20:27+01:00
+v2A_U_ans_t3_s19	3	U	ans		19	1992352	6000	768000	0.669	0.214		0.6755	0.222		4908	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t3_s19	2026-12-13T03:59:58+01:00
+v2A_U_ans_t4_s17	4	U	ans		17	1992352	6000	768000	0.255	0.2465		0.2675	0.249		7454	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t4_s17	2026-12-12T13:55:49+01:00
+v2A_U_ans_t4_s18	4	U	ans		18	1992352	6000	768000	0.2595	0.2405		0.2525	0.2555		6597	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t4_s18	2026-12-12T20:42:01+01:00
+v2A_U_ans_t4_s19	4	U	ans		19	1992352	6000	768000	0.237	0.2605		0.249	0.2465		6796	/tmp/lvr-spongn/runs_v2/v2A_U_ans_t4_s19	2026-12-13T01:22:55+01:00
+v2A_U_long_t1_s17	1	U	ans	{"steps": 15000}	17	1992352	15000	1920000	0.6465	0.273	0.2745	0.641	0.2625	0.271	15239	/tmp/lvr-spongn/runs_v2/v2A_U_long_t1_s17	2026-12-12T18:52:52+01:00
+v2A_U_long_t2_s17	2	U	ans	{"steps": 15000}	17	1992352	15000	1920000	1.0	0.017		1.0	0.0235		17666	/tmp/lvr-spongn/runs_v2/v2A_U_long_t2_s17	2026-12-12T19:33:23+01:00
+v2A_U_long_t3_s17	3	U	ans	{"steps": 15000}	17	1992352	15000	1920000	0.7485	0.2295		0.7455	0.232		17557	/tmp/lvr-spongn/runs_v2/v2A_U_long_t3_s17	2026-12-12T19:31:40+01:00
+v2A_U_long_t4_s17	4	U	ans	{"steps": 15000}	17	1992352	15000	1920000	0.2315	0.243		0.254	0.2425		16371	/tmp/lvr-spongn/runs_v2/v2A_U_long_t4_s17	2026-12-12T19:11:42+01:00
+v2A_U_trace_t1_s17	1	U	trace		17	1992352	6000	768000	0.6705	0.2785	0.3225	0.6655	0.302	0.3295	9003	/tmp/lvr-spongn/runs_v2/v2A_U_trace_t1_s17	2026-12-12T12:26:43+01:00
+v2A_U_trace_t1_s18	1	U	trace		18	1992352	6000	768000	0.6445	0.3175	0.3035	0.6285	0.311	0.298	7661	/tmp/lvr-spongn/runs_v2/v2A_U_trace_t1_s18	2026-12-12T17:47:26+01:00
+v2A_U_trace_t1_s19	1	U	trace		19	1992352	6000	768000	0.688	0.3135	0.292	0.671	0.3245	0.3085	7284	/tmp/lvr-spongn/runs_v2/v2A_U_trace_t1_s19	2026-12-12T23:26:03+01:00
+v2A_U_trace_t2_s17	2	U	trace		17	1992352	6000	768000	1.0	0.01		1.0	0.013		1430	/tmp/lvr-spongn/runs_v2/v2A_U_trace_t2_s17	2026-12-12T15:02:16+01:00
+v2A_U_trace_t2_s18	2	U	trace		18	1992352	6000	768000	1.0	0.0305		1.0	0.0255		7660	/tmp/lvr-spongn/runs_v2/v2A_U_trace_t2_s18	2026-12-12T21:40:10+01:00
+v2A_U_trace_t2_s19	2	U	trace		19	1992352	6000	768000	1.0	0.019		1.0	0.015		7838	/tmp/lvr-spongn/runs_v2/v2A_U_trace_t2_s19	2026-12-13T01:47:40+01:00
+v2A_U_trace_t4_s17	4	U	trace		17	1992352	6000	768000	0.2715	0.247		0.273	0.2335		9002	/tmp/lvr-spongn/runs_v2/v2A_U_trace_t4_s17	2026-12-12T12:56:04+01:00
+v2A_U_trace_t4_s18	4	U	trace		18	1992352	6000	768000	0.256	0.241		0.2615	0.2605		7667	/tmp/lvr-spongn/runs_v2/v2A_U_trace_t4_s18	2026-12-12T20:28:36+01:00
+v2A_U_trace_t4_s19	4	U	trace		19	1992352	6000	768000	0.2465	0.255		0.257	0.2495		7672	/tmp/lvr-spongn/runs_v2/v2A_U_trace_t4_s19	2026-12-13T01:34:27+01:00
+v2B_I_disc_t1_s17	1	I	trace	{"disc": true}	17	2012552	6000	768000	1.0	0.9955	0.992	n/a			12506	/tmp/lvr-spongn/runs_v2/v2B_I_disc_t1_s17	2026-12-13T03:21:49+01:00
+v2B_I_disc_t1_s18	1	I	trace	{"disc": true}	18	2012552	6000	768000	1.0	0.9835	1.0	n/a			10664	/tmp/lvr-spongn/runs_v2/v2B_I_disc_t1_s18	2026-12-13T04:56:10+01:00
+v2B_I_disc_t1_s19	1	I	trace	{"disc": true}	19	2012552	6000	768000	1.0	0.798	0.6775	n/a			10773	/tmp/lvr-spongn/runs_v2/v2B_I_disc_t1_s19	2026-12-13T04:58:15+01:00
+v2B_I_trace_renorm_t1_s17	1	I	trace	{"renorm": true}	17	2006216	6000	768000	0.527	0.2315	0.171	n/a			20987	/tmp/lvr-spongn/runs_v2/v2B_I_trace_renorm_t1_s17	2026-12-12T23:36:38+01:00
