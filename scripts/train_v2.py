@@ -63,6 +63,7 @@ def main():
         dm = 1  # one tree level per iteration
     rewrite = spec.get("rewrite", False)  # v2-B option (T3, with disc): the state IS the expression, rewritten
     forest = float(spec.get("forest", 0))  # v2-B option (rewrite): fraction of training rows that are 1-3 trees
+    stray = float(spec.get("stray", 0))   # v2-B option (forest): prob. of a stray operator token before each tree
     holes = int(spec.get("holes", 0))     # v2-B option (rewrite): random PAD runs up to this length in training
     if rewrite:
         assert task == 3 and disc
@@ -373,6 +374,8 @@ def main():
                         e_ = B.gen(rng, task, dd)
                         while B.thash(e_.tokens) in excl:  # never put an eval tree in training
                             e_ = B.gen(rng, task, dd)
+                        if stray and rng.random() < stray:  # context "operator, then a tree" at any position
+                            body.append(rng.choice(sorted(OPS)))
                         body += [int(t) for t in e_.tokens[1:D.QUERY_START] if t != D.PAD]
                     xn[b, 1:D.QUERY_START] = D.PAD
                     xn[b, 1:1 + len(body)] = body

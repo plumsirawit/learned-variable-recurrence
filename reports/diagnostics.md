@@ -229,3 +229,20 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
   - Supervision: the rewrite targets are the same local rule; the answer loss is masked on forest rows.
   - Depth trained stays ≤ 2, and each tree is still an in-distribution object.
   - Runs: `v2B_I_discrwf_t3_s{17,18,19}` (lvr-jobs:v2Brwf).
+
+### Update 14:40: rewrite finals; forest raises T3 depth 3 to 50–58% at 2.5k; the residual error is localised; stray-operator augmentation
+
+- `discrw` finals (holes, no forest): IID 100 / 99.95 / 100, OOD 19.2 / 19.1 / 20.1. No-holes control: 100 / 19.0. As diagnosed at 14:05, both fail OOD.
+- `discrwf` (forest 0.5) at 2.5k (dev subset): OOD **58.0 / 49.6 / 57.0** (was ≈ 20). diag_t3rw on s17: step 1 is 52% exact, step 2 from the oracle state 97%, and the answer from the oracle state 100%.
+- Token-level step-1 error on depth 3 (s17 @2.5k, 1024 trees), by (subtree height, preceding token):
+
+  | Height / context | After a number | After an operator |
+  |---|---|---|
+  | 0 | 4.3% | 6.1% |
+  | 1 | 3.5% | 6.4% |
+  | 2 | 0.4% | **29.3%** |
+
+  The root (height 3) has 0.1% error.
+- **Every remaining error class is a configuration the training never contains.** Forests put height-2 operators after a number (fixed: 0.4%), but never directly after an operator (the first child of the root in a depth-3 tree).
+- Fix `stray` 0.5: in forest rows, a random operator token is placed before each tree with probability 0.5. The target is still the same local rule (`reduce_once` on the string), so every "operator, then a subtree" context occurs at depth ≤ 2. Runs: `v2B_I_discrwfs_t3_s{17,18,19}` (lvr-jobs:v2Brwfs).
+- Methodological note: this is a constructive loop. Diagnose the uncovered local state, then cover it with in-distribution (depth ≤ 2) material. For a rewrite system the training distribution is over *contexts of the step*, not over whole problems, so data-coverage design is the main lever.
