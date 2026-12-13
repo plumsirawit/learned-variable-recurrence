@@ -1,0 +1,13 @@
+{
+ "run": "v2A_I_trace_t1_s19",
+ "dev_ood_hop=true": 0.999,
+ "dev_ood_hop=1": 0.9975,
+ "dev_ood_hop=2": 0.998,
+ "dev_ood_hop=3": 0.9975,
+ "dev_ood_hop=4": 0.9975,
+ "dev_far_hop=true": 0.656,
+ "dev_far_hop=1": 0.643,
+ "dev_far_hop=2": 0.654,
+ "dev_far_hop=3": 0.6405,
+ "dev_far_hop=4": 0.646
+}

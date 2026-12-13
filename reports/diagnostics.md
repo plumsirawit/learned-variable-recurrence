@@ -158,3 +158,13 @@ For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) 
 - `scripts/diag_hoptoken.py`: replacing the input's hop-count token num(h) with any value seen in training (1–4) gives **100.0% on dev_ood and dev_far** (oracle depth k = h). So s19's step is exact. Its errors come from num(h) for h ≥ 5. Those values never occur in T1 training (n = 8, h ≤ 4, so NUM tokens ≥ 8 are never seen), their embeddings are untrained, and they perturb z0. Seeds 17 and 18 happen to be insensitive to them.
 - Implication: all 3 disc seeds learned an exact successor step. The residual s19 failure is an input-OOD artifact of the benchmark encoding. The same artifact may contribute to the v2-A I-trace far-OOD failures (checking: `diag_hoptoken.py v2A_I_trace_t1_s{17,19}`).
 - New runs `v2B_I_discmh_t1_s{19,20}` (option `mask_hops`: num(h) replaced by PAD in training and evaluation; depth comes only from k), lvr-jobs:v2Bmh.
+- Hop-token check, all done:
+
+  | run | dev_ood, true h | dev_ood, h set to 1–4 | dev_far, true h | dev_far, h set to 1–4 |
+  |---|---|---|---|---|
+  | disc s17 | 99.6 | 100 | 99.2 | 100 |
+  | disc s19 | 79.8 | 100 | 67.8 | 100 |
+  | v2-A I-trace s17 | 90.0 | 92.0–94.7 | 31.8 | 29.6–33.1 |
+  | v2-A I-trace s19 | 99.9 | 99.8 | 65.6 | 64.1–65.4 |
+
+  For the continuous-state loop the hop token is **not** the cause: far OOD is unchanged with in-range tokens, which confirms the drift (norm-as-counter) diagnosis. For the discrete-state loop, once the token is neutralised, **all three seeds are exact (100%) on 9–16 hops.**
