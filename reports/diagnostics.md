@@ -138,3 +138,16 @@ Compare the trace-supervised baseline Gate I (continuous state): far 31.8 / 58.7
 Caveats: (1) per-iteration supervision (traces) defines what the interface symbol means; answer-only training of a discrete loop needs straight-through or RL and is untested. (2) Depth is still given by an oracle; learned halting is next. (3) One seed so far; s18 and s19 launched at 02:00. (4) The hop count appears in the input as a token (values ≥ 5 never seen in training); the model evidently ignores it.
 
 `loopln` stopped at 4k steps (21/15, still near chance): bounding the continuous state impairs learning.
+
+### Update 04:05: disc s17 final; disc on T4 with fixed-point halting
+
+- `v2B_I_disc_t1_s17` final (6k steps, weights.pt): dev IID 100 / OOD 99.6 / far 99.2 (each d from 9 to 16 between 98.8 and 99.6); fresh chains of 20 / 24 / 31 hops: 98.0 / 99.2 / 99.0. Slightly below the 3k checkpoint (99.6/100/99.8), within noise.
+- `v2B_I_disc_t4_s17` (T4: n = 16, 3 absorbing terminals; disc state; trained on d = 1–4 with k = d + U{0..3} iterations and absorbing traces). Evaluated mid-run at ckpt step 1000:
+
+| d | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| EM, oracle depth k = d | 98.0 | 97.2 | 96.6 | 97.4 | 97.4 | 96.6 | 98.2 | 96.6 |
+| EM, **halt at fixed point** (no depth given, kmax 40) | 98.2 | 97.2 | 97.2 | 98.0 | 97.8 | 96.8 | 98.2 | 96.8 |
+| mean R applications before halting (−1) | 1.11 | 2.15 | 3.19 | 4.16 | 5.05 | 6.17 | 7.09 | 8.08 |
+
+For comparison, every v2-A arm on T4 (U/I × answer/trace, 3 seeds, and U_long) sits at the 25% floor (IID 24–34, OOD 20–26). So the discrete state turns T4 from unlearnable into nearly solved at 1k steps. With absorbing over-run training, "the state stops changing" becomes a learned, counter-free halting rule: the number of iterations tracks the true depth (≈ d + 0.1) and the model generalises to 2× depth with no oracle. Interpretation: with z_t = R(z0 + E[v]), each iteration is a single "look up succ(v)" query, which is the step the continuous models never learned to isolate. Seeds 18 and 19 were launched at 04:04 (lvr-jobs:v2Bt4r).

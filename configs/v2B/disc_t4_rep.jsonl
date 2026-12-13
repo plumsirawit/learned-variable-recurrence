@@ -1,0 +1,2 @@
+{"name": "v2B_I_disc_t4_s18", "task": 4, "model": "I", "arm": "trace", "seed": 18, "disc": true, "kextra": 3, "threads": 6}
+{"name": "v2B_I_disc_t4_s19", "task": 4, "model": "I", "arm": "trace", "seed": 19, "disc": true, "kextra": 3, "threads": 6}
