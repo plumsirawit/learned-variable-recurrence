@@ -66,7 +66,7 @@ the owner's OK.
   reproducible.
 - **Action-set coverage:** a restricted tactic set solves only a slice. Report coverage honestly.
 
-## Update 2026-12-14 21:15: owner-forwarded review (Prover v1 approved)
+## Update 2026-12-14 20:40: owner-forwarded review (Prover v1 approved)
 
 - **Encoder:** local + global (graph or band + global tokens) is the initial choice. A conventional
   global-attention baseline is kept in every comparison. Continuous recurrence is an optional ablation.

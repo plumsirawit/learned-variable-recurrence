@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-RUNS = Path("/tmp/lvr-spongn/runs_v2d")
+RUNS = Path(os.environ.get("LVR_RUNS", "/tmp/lvr-spongn/runs_v2d"))
 PY = "/tmp/lvr-spongn/venv/bin/python"
 ME = pwd.getpwuid(os.getuid()).pw_name
 BLOCK = Path("/tmp/lvr-spongn/GPU_BLOCKED")
