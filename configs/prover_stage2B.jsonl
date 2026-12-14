@@ -1,0 +1,9 @@
+{"name": "s2B_EI0_s17", "seed": 17, "arm": "GR", "steps": 20000, "eval_every": 5000, "n_test": 500, "lean_check": 500, "demo_k": 0, "ei": {"every": 50, "goals": 256, "samples": 4, "frac": 0.5}}
+{"name": "s2B_EI64_s17", "seed": 17, "arm": "GR", "steps": 20000, "eval_every": 5000, "n_test": 500, "lean_check": 500, "demo_k": 64, "ei": {"every": 50, "goals": 256, "samples": 4, "frac": 0.5}}
+{"name": "s2B_SUP64_s17", "seed": 17, "arm": "GR", "steps": 20000, "eval_every": 5000, "n_test": 500, "lean_check": 500, "demo_k": 64}
+{"name": "s2B_EI0_s18", "seed": 18, "arm": "GR", "steps": 20000, "eval_every": 5000, "n_test": 500, "lean_check": 500, "demo_k": 0, "ei": {"every": 50, "goals": 256, "samples": 4, "frac": 0.5}}
+{"name": "s2B_EI64_s18", "seed": 18, "arm": "GR", "steps": 20000, "eval_every": 5000, "n_test": 500, "lean_check": 500, "demo_k": 64, "ei": {"every": 50, "goals": 256, "samples": 4, "frac": 0.5}}
+{"name": "s2B_SUP64_s18", "seed": 18, "arm": "GR", "steps": 20000, "eval_every": 5000, "n_test": 500, "lean_check": 500, "demo_k": 64}
+{"name": "s2B_EI0_s19", "seed": 19, "arm": "GR", "steps": 20000, "eval_every": 5000, "n_test": 500, "lean_check": 500, "demo_k": 0, "ei": {"every": 50, "goals": 256, "samples": 4, "frac": 0.5}}
+{"name": "s2B_EI64_s19", "seed": 19, "arm": "GR", "steps": 20000, "eval_every": 5000, "n_test": 500, "lean_check": 500, "demo_k": 64, "ei": {"every": 50, "goals": 256, "samples": 4, "frac": 0.5}}
+{"name": "s2B_SUP64_s19", "seed": 19, "arm": "GR", "steps": 20000, "eval_every": 5000, "n_test": 500, "lean_check": 500, "demo_k": 64}

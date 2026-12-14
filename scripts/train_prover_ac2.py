@@ -466,7 +466,7 @@ def main():
                     eist["proved"] += 1
                     cur_ok += g[4]
                     for w, a in tr:
-                        buf.setdefault(n_, collections.deque(maxlen=ei.get("buf", 40000) // 7)).append((w, g[3], a))
+                        buf.setdefault(n_, collections.deque(maxlen=ei.get("buf", 40000))).append((w, g[3], a))
                         eist["added"] += 1
             rate = cur_ok / max(cur_n, 1)
             eist["level_hist"].append((li, round(rate, 3)))
