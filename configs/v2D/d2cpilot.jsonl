@@ -1,0 +1,7 @@
+{"name": "d2cpilot_Grope", "seed": 1, "arm": "Grope", "steps": 6000, "eval_every": 1000, "pilot": true, "n_test": 200}
+{"name": "d2cpilot_Grb", "seed": 1, "arm": "Grb", "steps": 6000, "eval_every": 1000, "pilot": true, "n_test": 200}
+{"name": "d2cpilot_L4", "seed": 1, "arm": "L4", "steps": 6000, "eval_every": 1000, "pilot": true, "n_test": 200}
+{"name": "d2cpilot_L4g4", "seed": 1, "arm": "L4g4", "steps": 6000, "eval_every": 1000, "pilot": true, "n_test": 200}
+{"name": "d2cpilot_MPn", "seed": 1, "arm": "MPn", "steps": 6000, "eval_every": 1000, "pilot": true, "n_test": 200}
+{"name": "d2cpilot_MP12", "seed": 1, "arm": "MP12", "steps": 6000, "eval_every": 1000, "pilot": true, "n_test": 200}
+{"name": "d2cpilot_R0", "seed": 1, "arm": "Grope", "steps": 0, "pilot": true, "n_test": 200}
