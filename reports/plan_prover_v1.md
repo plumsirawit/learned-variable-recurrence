@@ -88,3 +88,34 @@ the owner's OK.
   (real Mathlib/miniF2F goals) is pulled forward.
 - **Next major hypothesis**, after a functioning small prover: automatically discovered variable-duration,
   hierarchical micro-strategies, i.e. learned macro-actions or options over the atomic action space.
+
+## Update 2026-12-14 20:55: training stages and evaluation tiers (owner-forwarded review)
+
+**Training stages:**
+
+| stage | content | status |
+|---|---|---|
+| 1 | Synthetic Lean theorems with exact demonstrations (BFS-optimal proofs), to establish the architecture and the proof-search pipeline | **now**: AC-monoid domain, simulator = Lean (384/384) |
+| 2 | Verified expert iteration with an increasing-difficulty curriculum (proof length, term size) | **next**: the D2b recipe, Lean-verified |
+| 3 | Broad training on existing Mathlib proof traces (REPL allTactics tracer, LeanDojo, LeanTree or Nazrin-style atomic actions), with premise selection | later; dataset + premise-selection plan to be written once the initial prover works |
+| 4 | Optional behavioural distillation from an open-weight prover (e.g. Kimina): every generated proof Lean-verified and converted to our structured actions; the teacher is never an inference dependency | optional |
+
+A note on stage 3 preparation already done. A first tracing pass of Mathlib (Algebra, Data/{Nat, Int, List,
+Finset}, Logic, Order, NumberTheory; about 2.3k files, a few CPU-minutes) was started before this review, to
+measure the tracer. Its output stays in `/tmp/lvr-spongn/traces` for the stage-3 plan. It is not used for
+training until stages 1–2 produce a working prover.
+
+**Evaluation tiers**, always split into atomic-only and +automation tracks, with parameter-matched neural
+baselines (text transformer, global attention) and non-neural baselines (BFS / best-first with a uniform or
+heuristic prior; Lean automation alone):
+1. Synthetic generalisation: larger terms and longer proofs than trained.
+2. Held-out Mathlib theorems: file-level split, no train/test overlap.
+3. A curated miniF2F slice.
+4. Full miniF2F.
+
+**Hygiene:**
+- Train/dev/test separation is fixed before training.
+- A leakage audit covers statements, names and normalised goal strings between the trace data and the
+  test theorems. miniF2F statements are checked against Mathlib and the training traces.
+- Every reported successful real-theorem proof is re-verified independently: the full proof is written to
+  a fresh `.lean` file and checked with `lake env lean`, outside the search REPL.
