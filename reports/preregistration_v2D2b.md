@@ -72,3 +72,11 @@ Pilot runs: 6000 steps for k > 0 and 8000 steps for k = 0. `opt` (%):
 The k = 0 writer found 3 proofs in 102,400 attempts and never trained. The k = 0 policy started training
 after 280 steps and proved 51% of its attempts overall. H7c's 50% threshold was set above the pilot's 37%
 on purpose: the pilot's 37% would not satisfy it.
+
+## Amendments
+
+- 18:25 (correction to the pilot log; no design change). The k > 0 rows of the pilot table are the final
+  **dev** evaluation (256 pairs per cell, dev generator), not the 200-pair pilot generator. The k = 0 rows
+  are the pilot generator. Neither touches the test generator. On the pilot generator, the k = 64 rows
+  read P T 41.5 / T+ST 97.0 and W T 21.0 / T+ST 88.5 at n12 d6. These are higher than the dev numbers but
+  in the same direction.
