@@ -47,3 +47,11 @@ cell: n6 d4 greedy `opt` 2 vs 16, beam 10 vs 62.
 
 The winner (accuracy per compute, with GR as default per the review) initialises stage 2 (verified expert
 iteration with a curriculum).
+
+## Diagnostic (added 23:44, outside the frozen grid)
+
+GR seed 17 failed: its test greedy solve is ≤ 3% in every cell after 30k steps, while seed 18 reaches 95% at n6 d6.
+The failure may be optimisation instability, since there is no LR warmup at lr 1e-3. Diagnostic runs, reported
+separately and not replacing any grid result (`configs/prover_diag_warmup.jsonl`, `scripts/train_prover_ac2.py`):
+- GR seed 17 with a 1k-step linear warmup;
+- GR seed 20 with and without warmup.

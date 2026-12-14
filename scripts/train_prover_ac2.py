@@ -499,7 +499,7 @@ def main():
     skipped = 0; exs = None
     for st in range(1, steps + 1):
         for g in opt.param_groups:
-            g["lr"] = lr0 * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * st / steps)))
+            g["lr"] = lr0 * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * st / steps))) * min(1.0, st / max(1, spec.get("warmup", 0)))
         exs = None
         if ei and st % ei.get("every", 50) == 1:
             ei_refresh()
