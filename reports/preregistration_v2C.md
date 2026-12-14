@@ -203,3 +203,7 @@ hypothesis** supported by T3, not an established result; H3d tests it further.
   coverage principle stated as a hypothesis, and the framing above. All were adopted in this file before
   the freeze; runner smoke-tested on every arm × task.
 
+## Amendments
+
+- 2026-12-14 01:40: concurrency raised from 4 to 12 jobs × 8 threads (owner raised the CPU allowance to 96
+  cores). Compute per run, seeds and all other commitments are unchanged.

@@ -9,6 +9,7 @@ while IFS= read -r s; do
   [ -z "$s" ] && continue
   name=$(echo "$s" | python3 -c 'import sys,json;print(json.load(sys.stdin)["name"])')
   [ -f /tmp/lvr-spongn/runs_v2c/$name/result.json ] && continue
+  pgrep -u "$USER" -f "\"name\": \"$name\"" > /dev/null && { echo "already running: $name"; continue; }
   while true; do
     [ -f STOP ] && { echo "STOP sentinel: no new launches"; wait; exit 0; }
     mine=$(pgrep -u "$USER" -fc "scripts/train_v2c.py")
