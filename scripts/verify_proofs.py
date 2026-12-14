@@ -69,7 +69,8 @@ def main():
             c["claimed"] += 1; c["verified"] += ok; c["repl_ok"] += bool(pr.get("repl_ok"))
         res = {"file": fpath, "claimed": len(prs), "verified": sum(oks),
                "repl_ok": sum(bool(p.get("repl_ok")) for p in prs),
-               "disagree_with_repl": sum(ok != bool(p.get("repl_ok")) for p, ok in zip(prs, oks)), "cells": cells}
+               "disagree_with_repl": sum(ok != bool(p["repl_ok"]) for p, ok in zip(prs, oks) if p.get("repl_ok") is not None),
+               "cells": cells}
         (Path(fpath).parent / "verify.json").write_text(json.dumps(res, indent=1))
         print(json.dumps({k: v for k, v in res.items() if k != "cells"}), flush=True)
 
