@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-14 21:05 CET)
+# STATUS (updated 2026-12-14 22:08 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -84,3 +84,17 @@ _Last update: 2026-12-12 03:40 CET (Claude)_
 - **14 Dec 20:05: v2-D2c COMPLETE (27/27, GPU; the 5M arms were rerun after a heads bug, amendment 19:54).** H8a PASS (local band + global tokens: 99.8% at 4× size vs global RoPE 40.5); H8b PASS (global tokens +5.8 on long proofs); H8c FAIL (message-passing rounds scaled to size break: 65.7 vs 99.0 at the trained rounds); H8d PASS (message passing = local stack at 6.5× compute); H8e FAIL (5M gives no gain; global-5M gets *worse* on size, 14.9). Depth (d = 16) remains ≤ 56% greedy, ~70% with beam 4. Conclusions: reports/v2D2c_conclusions.md. Next: LVR-Prover v1 feasibility. The system Lean is 4.0.0-m2 (2021, unusable); installing elan + Lean 4 into /tmp/lvr-spongn needs the owner's OK (blocked by the permission system).
 - **14 Dec 20:50: LVR-Prover v1 M0 complete.** Owner approved and was present for the installs: elan, Lean 4.37.0-rc2, Mathlib cache, REPL, all in /tmp/lvr-spongn (scripts/setup_lean.sh). Python bridge lvr/lean_repl.py. Throughput: 122 tactics/s per REPL process, linear to 32 processes (3.9k/s), 5.6 ms median latency, ~2 GB RSS each (reports/prover/m0_infrastructure.md). Backup v2-20261214b.tar.gz (2.2 GB, includes D2b + D2c). Next: M1, a synthetic Lean equational domain with a structured action space.
 - 14 Dec 21:05: **Prover stage 1 running** (protocol frozen 21:00, reports/prover/stage1_protocol.md; 15 runs on GPU, lvr-jobs:s1). AC-monoid Lean domain, atomic-only track: TXT (text baseline) vs GR (local + global graph) vs GRloop (recurrent core) vs GR14 (compute-matched stack) + R0 (untrained-prior search baseline). Pipeline pilot: every claimed proof Lean-verified (lean_ok 1.0); arms undertrained at 6k steps (in-distribution n6 d6 greedy: GRloop 24, GR 8, TXT 0); GR >> GRfull and TXT (locality again). Mathlib traced for later stage 3 (2,295 files in 255 s, /tmp/lvr-spongn/traces; not used for training yet). Roadmap: stages 1–4 and evaluation tiers in reports/plan_prover_v1.md.
+- 14 Dec 22:08: Stage 1 at about half way (ETA ~03:00; GRloop/GR14 are slowest). Interim dev results:
+  - TXT is strong in-distribution (n6 d6 greedy opt 50/89% on s17/s18) but 0 on larger terms.
+  - GR is bimodal by seed: s18 solves 90% at n6 d6 and 27–45% at n7–8; s17 is stuck at ~60% act.
+
+  New tools:
+  - independent checker `scripts/verify_proofs.py` (fresh .lean + `lake env lean`; 27/30 with 3 planted bad
+    proofs rejected);
+  - non-neural baselines `scripts/baseline_ac_search.py`: heuristic greedy best-first solves ~100% within
+    256 expansions but is often non-optimal; BFS fails at d ≥ 8;
+  - budget-matched neural best-first `scripts/eval_ac_search.py`.
+
+  **Stage 2 frozen 22:05** (reports/prover/stage2_protocol.md): verified EI with a curriculum. B (bootstrapping
+  from scratch) is running; A (extension from stage-1 GR) starts automatically when the GR runs finish. No Lean
+  rejects of EI rollouts so far.
