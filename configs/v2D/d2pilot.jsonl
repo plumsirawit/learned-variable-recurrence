@@ -1,0 +1,4 @@
+{"name": "d2pilot_P-S4", "seed": 1, "arm": "P-S4", "steps": 4000, "eval_every": 500, "n_test": 200, "T_test": [6]}
+{"name": "d2pilot_W-S4", "seed": 1, "arm": "W-S4", "steps": 4000, "eval_every": 500, "n_test": 200, "T_test": [6]}
+{"name": "d2pilot_P-L3", "seed": 1, "arm": "P-L3", "steps": 4000, "eval_every": 500, "n_test": 200, "T_test": [6]}
+{"name": "d2pilot_W-L3", "seed": 1, "arm": "W-L3", "steps": 4000, "eval_every": 500, "n_test": 200, "T_test": [6]}
