@@ -1,4 +1,4 @@
-# Preregistration v2-D1: does shared-weight recurrence help a small policy choose primitives? (FROZEN 2026-12-14 14:00 CET)
+# Preregistration v2-D1: does shared-weight recurrence help a small policy choose primitives? (FROZEN 2026-12-14 13:37 CET)
 
 First block of v2-D (`reports/v2D_proposal.md`). The direction was requested by the owner through the
 forwarded review. Environment: `lvr/bench_v2d.py`. Runner: `scripts/train_v2d.py`.
@@ -84,4 +84,4 @@ Training wall-clock for the pilot: S4 346 s, L3 1025 s, L6 1760 s, S14 1126 s.
 
 ## Amendments
 
-(none yet)
+- 2026-12-14 13:45: header time corrected to the commit time of the freeze (e346d36); no content change.
