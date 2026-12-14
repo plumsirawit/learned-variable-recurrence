@@ -1,0 +1,117 @@
+# LVR-Prover v1, stage 3 plan: Mathlib proof traces, splits, premise selection (draft, 14 Dec 22:45)
+
+Status: **plan only**. Stage 3 runs after stages 1–2 give a working prover (owner-forwarded review, 14 Dec 20:55).
+Nothing below has been used for training yet.
+
+## 1. What we already have
+
+`scripts/trace_mathlib.py` traces Mathlib files through our own pinned toolchain (REPL file mode, `allTactics`).
+The toolchain is Lean 4.37-rc2 with the matching Mathlib, so traces, evaluation and proof checking use one
+Lean version. A first pass over Algebra, Data/{Nat, Int, List, Finset}, Logic, Order and NumberTheory gave:
+
+| quantity | value |
+|---|---|
+| files / files with elaboration errors | 2,295 / 17 |
+| tactic records (goal-before, tactic, position, used constants) | 131,751 |
+| declarations with tactic proofs | 34,012 |
+| goal length (pretty-printed chars) | median 198, p90 515 |
+| tactics per declaration | median 2, p90 9 |
+
+Tactic heads:
+
+| tactic | share |
+|---|---|
+| `simp` | 17.9% |
+| `rw` | 16.6% |
+| `exact` | 9.9% |
+| `have` | 5.5% |
+| `simpa` | 4.1% |
+| `refine` | 3.8% |
+| `obtain` | 3.4% |
+| `apply` | 2.9% |
+| `ext` | 2.8% |
+| `intro` | 2.1% |
+| `grind` | 1.8% |
+| `lia` | 1.1% |
+| … | |
+
+By class: about 58% atomic, 28% automation (`simp`, `simpa`, `ring`, `omega`, `linarith`, `norm_num`, `aesop`,
+`grind`, `lia`, …), and 14% other (`let`, `classical`, `by_cases`, `suffices`, combinators). The full
+library (8,743 files) should trace in about 15 minutes on 32 processes.
+
+## 2. Dataset
+
+- **Source.** Our own tracer, not LeanDojo, LeanTree or Nazrin, so data, evaluation and checking share one
+  pinned toolchain. Ideas from those tools are adopted: LeanDojo's *novel-premises* split, LeanTree's
+  per-step state decomposition, and Nazrin's atomic-action vocabulary. If our tracer hits a limit
+  (term-mode proofs, `·` and `<;>` structure), LeanDojo-style data on a matching Mathlib commit is the
+  fallback.
+- **Unit.** One record is (goal state before, tactic, its local context, premises named in the tactic text).
+  `usedConstants` over-approximates the premises because it includes instances and notation. Premise labels
+  are therefore the constants that appear *syntactically* in the tactic text and resolve to theorems or
+  definitions.
+- **Tracks.**
+  - The atomic track trains and evaluates only on atomic-class tactics. Automation steps inside a training
+    proof are kept as context but are not targets.
+  - The +automation track adds automation heads as actions without arguments, or with a `simp` lemma list.
+- **Action representation, extending the stage-1 structured actions:** (tactic template) × (premise pointer(s)
+  into a retrieved candidate list) × (local-hypothesis pointers) × (direction or flags). A small text decoder is
+  a fallback for term arguments (`use 2 * n`, `refine ⟨_, _⟩`) and is counted separately in results. Stage 4
+  (verified distillation) and the "learned state proposal" action (review, 14 Dec 20:40) plug into the same
+  `propose`/`verify` interface.
+
+## 3. Splits and leakage audit (frozen before any training)
+
+- **Split by file**, using a hash of the module path: 90/5/5 train/dev/test. A whole file goes to one split, so
+  sibling lemmas with near-identical statements cannot straddle train and test.
+- **Second test set, novel premises.** Test theorems whose proofs use at least one premise that no training
+  proof uses (LeanDojo's idea).
+- **Premise availability at test time.** Only declarations that precede the theorem: earlier in the same file,
+  or in imported modules. The test theorem itself, and anything after it, is excluded from the retrieval
+  library.
+- **Leakage audit, reported:**
+  - exact and α-normalised statement matches between test theorems and all training goals (any step, not only
+    first goals);
+  - name matches;
+  - near-duplicates (normalised goal-string Jaccard ≥ 0.9 over tokens).
+
+  Flagged test items are removed, and the count is reported.
+- **miniF2F.** Statements are checked against Mathlib and the training traces with the same audit. The curated
+  slice (algebra and number-theory problems whose statements use only imported definitions) is frozen before
+  the first evaluation.
+
+## 4. Premise selection
+
+- **Library:** all theorem and lemma declarations of the imported Mathlib, about 200k.
+- **Retriever:** a dual encoder (goal encoder = the policy's state encoder; premise encoder over the pretty-printed
+  premise statement). It is trained contrastively on (goal, premise named in the tactic) pairs, with in-batch
+  negatives plus hard negatives from the same file and from BM25.
+- **Use:** the top-k (k = 64) candidates enter the policy as extra tokens or nodes. The policy *points* to a
+  candidate, a structured action as in stage 1, so it never generates a lemma name as free text.
+- **Metrics:** recall@{1, 10, 64} on dev; ablation of retrieved premises against an oracle premise.
+- **Non-neural premise baselines:** BM25 over statements, and Mathlib's `exact?`/`apply?` as an
+  automation-track reference.
+
+## 5. Evaluation (tiers 2–4)
+
+- **Held-out Mathlib test theorems:** proof search from the theorem's initial goal with a fixed expansion and
+  time budget, pass@1 search.
+- **Curated miniF2F slice, then full miniF2F.**
+- **Rules:**
+  - atomic and +automation tracks reported separately;
+  - Lean automation alone (`aesop`, `simp`, `omega`, `linarith`, `norm_num`, `decide`, singly and as a portfolio)
+    as a reference;
+  - parameter-matched neural baselines (text transformer) and non-neural ones (BFS with BM25 premises).
+- **Re-verification:** every reported success is checked again with `scripts/verify_proofs.py`: the proof is
+  written into a fresh `.lean` file and compiled with `lake env lean`.
+
+## 6. Open engineering items
+
+1. **Graph state for real goals.** The stage-1 GR encoder needs an expression tree. Plan: a small Lean
+   metaprogram, run through the REPL, that dumps each goal's `Expr` (after `instantiateMVars`) as an
+   S-expression with binder and local-hypothesis references. The text encoder works on pretty-printed goals
+   from day one.
+2. **Proof-structure tactics** (`·`, `<;>`, `case`, `next`). Search works on single goals and focuses the
+   first open goal automatically, so these are not actions.
+3. **REPL throughput for real goals.** About 120 tactics/s per process for cheap tactics, measured in M0.
+   Real `rw`/`exact` with elaboration will be slower; measure before choosing search budgets.
