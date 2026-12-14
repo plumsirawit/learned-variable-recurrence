@@ -14,6 +14,7 @@ extended to 128 positions. arm "SPpos": SP plus a learned pair-index embedding (
 tokens and answer digit i share index i + offset, with a random offset per row in training so that every
 index embedding up to 31 is trained (offset 0 at evaluation). A full rewrite-trace scratchpad does not fit (n x iterations tokens).
 Usage: train_v2c.py '<json spec>'  spec: name, seed, [arm=LR, steps=500, local=1, randstr=0.3, nmax=8, threads]"""
+import collections
 import json
 import os
 import random
@@ -513,6 +514,88 @@ def main():
         return round(float(ok), 4), round(float(it), 4), {"traj": round(float(traj_ok.float().mean()), 4),
                                                           "iters": round(float((halt + 1).float().mean()), 4)}
 
+    # ---- C2 (weak supervision), LR arms only. Inactive unless spec sets trace_k or st, so v2-C runs are unchanged.
+    # trace_k: number of distinct traced training instances (a fixed pool, drawn from a separate RNG); every
+    #   trace target in training comes from these k trajectories.
+    # st: fraction of each batch taken from verified self-training pairs: the model rolls out on fresh
+    #   answer-only instances (final answer known, no trace); rollouts whose final state is the correct answer
+    #   (and that halt) contribute their own (state, predicted rewrite) pairs. Sampling temperature st_temp
+    #   (0 = greedy). Refresh every st_every steps with st_n instances; FIFO buffer of st_buf pairs.
+    trace_k, st_q = spec.get("trace_k"), spec.get("st", 0.0)
+    c2 = arm == "LR" and (trace_k is not None or st_q > 0)
+    smax = spec.get("dmax", 3) if task == "expr" else nmax
+    st_info = {"answers_seen": 0, "verified": 0, "buf": 0}
+
+    def draw_instance(r):
+        if task == "expr":
+            t_, v_ = C.gen_expr(r, r.randint(1, smax))
+            return row(PE, t_), v_
+        n_ = r.randint(1, smax)
+        body_, o_ = C.gen_add(r, n_, r.choice([None] + list(range(1, n_ + 1))))
+        return row(PM, body_), o_
+
+    def inst_pairs(xrow):
+        if task == "expr":
+            t_ = [v for v in xrow[1:QS] if v != D.PAD]
+            return [(row(PE, s_), row(PE, expr_targets(s_))) for s_ in C.expr_traj(t_)]
+        return transitions([v for v in xrow[1:QS] if v != D.PAD])
+
+    pool = None
+    if c2 and trace_k:
+        prng = random.Random(seed * 1000 + 7919)
+        pool = [inst_pairs(draw_instance(prng)[0]) for _ in range(trace_k)]
+    buf = collections.deque(maxlen=spec.get("st_buf", 20000))
+
+    def answer_ok(x, ans):
+        if task == "expr":
+            return (x[:, 1] == torch.tensor([D.NUM0 + a for a in ans])) & (x[:, 2] == D.PAD)
+        xl = x.tolist()
+        return torch.tensor([xl[b][0] == PC and [t_ - D.NUM0 for t_ in xl[b][1:QS] if t_ != D.PAD] == ans[b]
+                             for b in range(len(ans))])
+
+    def st_refresh():
+        insts = [draw_instance(rng) for _ in range(spec.get("st_n", 256))]
+        x = torch.tensor([i_[0] for i_ in insts]); ans = [i_[1] for i_ in insts]
+        temp = spec.get("st_temp", 0.0)
+        recs, done = [], torch.zeros(len(insts), dtype=torch.bool)
+        m.eval()
+        with torch.no_grad():
+            for _ in range(3 * smax + 6):
+                lg = step_logits(x)
+                pr = lg.argmax(-1) if temp == 0 else torch.distributions.Categorical(logits=lg / temp).sample()
+                live = x[:, :QS] != D.PAD
+                nx = x.clone(); nx[:, :QS] = torch.where(live, pr, x[:, :QS]); nx = compact(nx)
+                same = (nx == x).all(1)
+                recs.append((x, torch.where(live, pr, torch.full_like(pr, D.IGNORE)), ~done))
+                done |= same; x = torch.where(done[:, None], x, nx)
+                if done.all():
+                    break
+        m.train()
+        ok = answer_ok(x, ans) & done
+        for xs_, ts_, act in recs:
+            for b in (ok & act).nonzero().flatten().tolist():
+                buf.append((xs_[b].clone(), ts_[b].clone()))
+        st_info["answers_seen"] += len(insts); st_info["verified"] += int(ok.sum()); st_info["buf"] = len(buf)
+
+    def c2_batch(bs=128):
+        nb = int(round(bs * st_q)) if len(buf) >= spec.get("st_min", 256) else 0
+        if pool is None:
+            nb = bs if nb else 0
+            if not nb:
+                return None
+        xs, ts = [], []
+        for _ in range(bs - nb):
+            s_, t_ = rng.choice(rng.choice(pool))
+            xs.append(s_); ts.append(t_)
+        x = torch.tensor(xs) if xs else torch.zeros(0, L, dtype=torch.long)
+        t = torch.tensor(ts)[:, :QS] if ts else torch.zeros(0, QS, dtype=torch.long)
+        t = torch.where(x[:, :QS] != D.PAD, t, torch.full_like(t, D.IGNORE))
+        if nb:
+            idx = [rng.randrange(len(buf)) for _ in range(nb)]
+            x = torch.cat([x, torch.stack([buf[i][0] for i in idx])])
+            t = torch.cat([t, torch.stack([buf[i][1] for i in idx])])
+        return x, t
+
     def run_eval(mk_rng, cnt, tag):
         """Dev (fixed seed 4242 + size, 256 items) or test (fixed at the freeze, N_TEST items) per size.
         Per size: final EM, halting EM, extra metrics (step/traj/struct/redex/trace/iters) and wall-clock ms per
@@ -557,7 +640,14 @@ def main():
             bf, lf = {"U": (u_batch, u_logits), "SP": (sp_batch, sp_logits)}.get(arm, (batch, step_logits))
             if task == "expr":
                 bf = ue_batch if arm == "U" else expr_batch
-            x, t = bf()
+            if c2:
+                if st_q > 0 and st % spec.get("st_every", 20) == 1:
+                    st_refresh()
+                bf = c2_batch
+            bt = bf()
+            if bt is None:                  # C2 with no traces and no verified pairs yet: nothing to learn from
+                continue
+            x, t = bt
             loss = per_example_ce(lf(x), t).mean()
         opt.zero_grad(); loss.backward()
         if n_active is None:      # learned parameters actually used by this arm (others, e.g. unused heads, are inactive)
@@ -565,6 +655,8 @@ def main():
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
         if st % spec.get("eval_every", 500) == 0 or st == steps:
             rec = {"step": st, "loss": round(float(loss.detach()), 6 if spec.get("notrim") is not None else 4), "s": round(time.time() - t0)}
+            if c2:
+                rec.update({f"st_{k_}": v_ for k_, v_ in st_info.items()})
             rec.update(run_eval(lambda size: random.Random(4242 + size), 256, "dev"))
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
             torch.save({"model": m.state_dict(), "opt": opt.state_dict(), "py_rng": rng.getstate(),
