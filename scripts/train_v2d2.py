@@ -292,14 +292,21 @@ def main():
             m.train()
 
         def c2_batch():
-            ns = [n for n in pool if pool[n]]
+            minb = spec.get("st_min", 256) // len(pool)
+            ns = [n for n in pool if pool[n] or (st_q > 0 and len(buf[n]) >= minb)]
+            if not ns:
+                return None                            # k = 0 and no verified proof yet: skip this step
             n = rng.choice(ns)
-            k_st = int(bs * st_q) if len(buf[n]) >= spec.get("st_min", 256) // len(pool) else 0
+            if not pool[n]:
+                k_st = bs                              # outcome-only (k = 0): the batch is all verified proofs
+            else:
+                k_st = int(bs * st_q) if len(buf[n]) >= minb else 0
             rows = [rng.choice(pool[n]) for _ in range(bs - k_st)] + [rng.choice(buf[n]) for _ in range(k_st)]
             us, ts, acts, nxt = zip(*rows)
             return n, enc(us, ts), torch.tensor(acts, device=dev), torch.tensor(nxt, device=dev) - 1
 
-    log = open(out / "log.jsonl", "w"); t0 = time.time(); t_data = 0.0
+    log = open(out / "log.jsonl", "w"); t0 = time.time(); t_data = 0.0; skipped = 0
+    loss = torch.tensor(float("nan"))
     for st in range(1, steps + 1):
         for g in opt.param_groups:
             g["lr"] = 1e-3 * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * st / steps)))
@@ -308,16 +315,21 @@ def main():
             st_refresh()
         bt = c2_batch() if c2 else batch()
         t_data += time.time() - td
-        loss = loss_fn(*bt)
-        opt.zero_grad(); loss.backward()
-        torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
+        if bt is None:
+            skipped += 1
+            if not (st % spec.get("eval_every", 500) == 0 or st == steps):
+                continue
+        if bt is not None:
+            loss = loss_fn(*bt)
+            opt.zero_grad(); loss.backward()
+            torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
         if st % spec.get("eval_every", 500) == 0 or st == steps:
             m.eval()
             rec = {"step": st, "loss": round(float(loss.detach()), 4), "s": round(time.time() - t0),
                    "data_s": round(t_data)}
             if c2:
                 rec.update({f"st_{k_}": v_ for k_, v_ in st_info.items()})
-                rec["st_buf"] = sum(len(b_) for b_ in buf.values())
+                rec["st_buf"] = sum(len(b_) for b_ in buf.values()); rec["skipped"] = skipped
             rec.update(run_eval(lambda n, d: 4242 + 100 * n + d, 256, "dev"))
             m.train()
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
