@@ -106,18 +106,41 @@ def main():
     band = (ar[:, None] - ar[None, :]).abs() <= local if local else torch.ones(L, L, dtype=torch.bool)
     eye = torch.eye(L, dtype=torch.bool)
 
+    blocks = [mod for mod in m.modules() if mod.__class__.__name__ == "Block"]
+
+    def trimmed(x, fn):
+        """Exact speed-up: drop the all-PAD columns between the longest body and the query slots. PAD keys
+        are masked and PAD outputs are never used, and the kept tokens keep their original RoPE positions,
+        so the logits at live positions are unchanged. fn(xt, band_t, eye_t) -> logits [B, Lt, V]."""
+        if spec.get("notrim"):                             # reference path (equivalence check only)
+            return fn(x, band, eye)[:, :QS]
+        nz = (x[:, :QS] != D.PAD).any(0).nonzero()
+        Lb = int(nz.max()) + 1 if nz.numel() else 1          # (an untrained step may delete every token)
+        pos = torch.cat([torch.arange(Lb), torch.arange(QS, L)])
+        for b_ in blocks:
+            b_.pos_ids = pos
+        try:
+            lg = fn(x[:, pos], band[pos][:, pos], torch.eye(len(pos), dtype=torch.bool))
+        finally:
+            for b_ in blocks:
+                b_.pos_ids = None
+        out = lg.new_zeros(x.shape[0], QS, lg.shape[-1])
+        out[:, :Lb] = lg[:, :Lb]
+        return out
+
     def step_logits(x):
-        keep = x != D.PAD
-        mm = ((band[None] & keep[:, None, :]) | eye[None])[:, None]
-        return m.rw_head(m.R(m.enc(m.emb(x), mm), mm)[:, :QS])
+        def f(xt, bd, ey):
+            keep = xt != D.PAD
+            mm = ((bd[None] & keep[:, None, :]) | ey[None])[:, None]
+            return m.rw_head(m.R(m.enc(m.emb(xt), mm), mm))
+        return trimmed(x, f)
 
     def u_logits(x):
-        keep = x != D.PAD
-        mm = (keep[:, None, :] | eye[None])[:, None]
-        z = m.enc(m.emb(x), mm)
-        for b in m.core.blocks if hasattr(m.core, "blocks") else m.core:
-            z = b(z, mm)
-        return m.rw_head(m.ln_f(m.dec(z, mm))[:, :QS])
+        def f(xt, bd, ey):
+            keep = xt != D.PAD
+            mm = (keep[:, None, :] | ey[None])[:, None]
+            return m.rw_head(m.ln_f(m.dec(m.core(m.enc(m.emb(xt), mm), mm), mm)))
+        return trimmed(x, f)
 
     def u_target(body, o):
         t = [D.IGNORE] * QS
@@ -400,14 +423,18 @@ def main():
         return rows
 
     def ic_iterate(x, T):
-        keep = x != D.PAD
-        mm = (keep[:, None, :] | eye[None])[:, None]
-        z = m.enc(m.emb(x), mm)
         outs = []
-        for _ in range(T):
-            z = m.R(z, mm)
-            outs.append(m.rw_head(z[:, :QS]))
-        return outs
+
+        def f(xt, bd, ey):
+            keep = xt != D.PAD
+            mm = (keep[:, None, :] | ey[None])[:, None]
+            z = m.enc(m.emb(xt), mm)
+            for _ in range(T):
+                z = m.R(z, mm)
+                outs.append(m.rw_head(z))
+            return torch.stack(outs, 0)                    # [T, B, Lt, V] -> trimmed() handles dim 1..
+        st = trimmed(x, lambda xt, bd, ey: f(xt, bd, ey).permute(1, 2, 0, 3).flatten(2))
+        return list(st.view(x.shape[0], QS, T, -1).permute(2, 0, 1, 3))
 
     def ic_batch(bs=128):
         xs, trs = [], []
@@ -496,8 +523,20 @@ def main():
             r[f"{tag}_{key}{z}_ms_per_item"] = round(1000 * (time.time() - t1) / cnt, 3)
         return r
 
-    log = open(out / "log.jsonl", "a"); t0 = time.time()
-    for st in range(1, steps + 1):
+    t0 = time.time(); start, n_active, t_prev = 1, None, 0.0
+    ck = out / "ckpt.pt"
+    if ck.exists():                     # resume: model, optimiser, RNG states, step; the log is truncated to match
+        c = torch.load(ck, weights_only=False)
+        m.load_state_dict(c["model"]); opt.load_state_dict(c["opt"])
+        rng.setstate(c["py_rng"]); torch.set_rng_state(c["torch_rng"])
+        start, n_active, t_prev = c["step"] + 1, c["n_active"], c["train_s"]
+        lines = [l for l in open(out / "log.jsonl") if json.loads(l)["step"] <= c["step"]]
+        open(out / "log.jsonl", "w").writelines(lines)
+        print(f"resumed at step {c['step']}", flush=True)
+    else:
+        open(out / "log.jsonl", "w").close()
+    log = open(out / "log.jsonl", "a"); t0 -= t_prev
+    for st in range(start, steps + 1):
         for g in opt.param_groups:
             g["lr"] = 1e-3 * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * st / steps)))
         if arm == "Icont":
@@ -509,14 +548,19 @@ def main():
             x, t = bf()
             loss = per_example_ce(lf(x), t).mean()
         opt.zero_grad(); loss.backward()
-        if st == 1:      # learned parameters actually used by this arm (others, e.g. unused heads, are inactive)
+        if n_active is None:      # learned parameters actually used by this arm (others, e.g. unused heads, are inactive)
             n_active = sum(p.numel() for p in m.parameters() if p.grad is not None)
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
         if st % spec.get("eval_every", 500) == 0 or st == steps:
-            rec = {"step": st, "loss": round(float(loss.detach()), 4), "s": round(time.time() - t0)}
+            rec = {"step": st, "loss": round(float(loss.detach()), 6 if spec.get("notrim") is not None else 4), "s": round(time.time() - t0)}
             rec.update(run_eval(lambda size: random.Random(4242 + size), 256, "dev"))
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
+            torch.save({"model": m.state_dict(), "opt": opt.state_dict(), "py_rng": rng.getstate(),
+                        "torch_rng": torch.get_rng_state(), "step": st, "n_active": n_active,
+                        "train_s": time.time() - t0}, ck.with_suffix(".tmp"))
+            ck.with_suffix(".tmp").replace(ck)
     torch.save(m.state_dict(), out / "weights.pt")
+    ck.unlink(missing_ok=True)
     test = run_eval(lambda size: random.Random(TEST_SEED * 100 + size), spec.get("n_test", N_TEST), "test")
     print(json.dumps(test), flush=True)
     (out / "result.json").write_text(json.dumps({"spec": spec, "final_dev": rec, "test": test,

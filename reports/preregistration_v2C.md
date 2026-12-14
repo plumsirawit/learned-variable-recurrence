@@ -207,3 +207,11 @@ hypothesis** supported by T3, not an established result; H3d tests it further.
 
 - 2026-12-14 01:40: concurrency raised from 4 to 12 jobs × 8 threads (owner raised the CPU allowance to 96
   cores). Compute per run, seeds and all other commitments are unchanged.
+- 2026-12-14 02:13: **speed-up without changing results.** Profiling showed ~100% of time in the network's
+  matrix multiplies (PyTorch/MKL; data generation negligible, so a C/C++ port would not help). The runner now
+  drops the all-PAD columns between the longest body in a batch and the query slots, keeping every
+  remaining token's original RoPE position (`Block.pos_ids`). PAD keys are masked and PAD outputs unused, so
+  this is exact: losses agree with the untrimmed path to 6 decimals for LR, GR and U (I-cont: 1e-6). Speed-up
+  2.3× (C-ADD) to 3.5× (C-EXPR) per step. Checkpoint/resume added (every eval; verified exact). The runs in
+  progress were restarted from scratch with the new code; the three finished runs (C-ADD LR, LR-tree, GR, seed 17)
+  are kept. The queue was reordered longest-first. Nothing else changed.

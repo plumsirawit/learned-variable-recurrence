@@ -62,7 +62,11 @@ class Block(nn.Module):
         B, L, d = z.shape
         q, k, v = self.qkv(self.ln1(z)).view(B, L, 3, self.h, d // self.h).permute(2, 0, 3, 1, 4)
         if self.rope:
-            c, s_ = self.rcos[:L].to(q.dtype), self.rsin[:L].to(q.dtype)
+            pos = getattr(self, "pos_ids", None)     # optional explicit positions (trimmed sequences, v2-C)
+            if pos is None:
+                c, s_ = self.rcos[:L].to(q.dtype), self.rsin[:L].to(q.dtype)
+            else:
+                c, s_ = self.rcos[pos].to(q.dtype), self.rsin[pos].to(q.dtype)
             q, k = apply_rope(q, c, s_), apply_rope(k, c, s_)
         a = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
         z = z + self.proj(a.transpose(1, 2).reshape(B, L, d))
