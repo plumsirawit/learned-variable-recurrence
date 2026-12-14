@@ -176,7 +176,7 @@ def main():
         torch.cuda.set_per_process_memory_fraction(spec.get("vram_frac", 0.10), 0)
     torch.manual_seed(seed); rng = random.Random(seed)
     out = ROOT / "runs_v2d" / spec["name"]; out.mkdir(parents=True, exist_ok=True)
-    m = Net(arm, d=spec.get("d", 192), ffn=spec.get("ffn", 880)).to(dev)
+    m = Net(arm, d=spec.get("d", 192), h=spec.get("h", 6), ffn=spec.get("ffn", 880)).to(dev)
     opt = torch.optim.AdamW(m.parameters(), lr=1e-3, betas=(0.9, 0.95), weight_decay=0.01)
     n_params = sum(p.numel() for p in m.parameters())
 

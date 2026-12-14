@@ -76,3 +76,10 @@ The pilot already suggests the following. H8a holds. H8c fails strongly: with 48
 collapses to 0% while beam still finds proofs, the same pattern as D1/D2a where extra iterations hurt.
 H8d holds. These hypotheses are preregistered as stated anyway, so the confirmatory runs with new seeds
 and the test generator decide.
+
+## Amendments
+
+- 19:54 (bug fix, no design change). The six ≈ 5M runs (L4g4-5M, Grope-5M) crashed at step 1, because
+  d = 320 is not divisible by 6 heads. They are rerun with 8 heads (head dim 40) and otherwise unchanged
+  (configs/v2D/d2c_5m_rerun.jsonl). The 21 runs at ≈ 2M were complete and their test numbers seen before
+  the rerun. The 5M hypothesis (H8e) and its thresholds are unchanged.

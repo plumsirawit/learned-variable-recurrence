@@ -1,0 +1,6 @@
+{"name": "d2c_L4g4-5M_s17", "seed": 17, "arm": "L4g4", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
+{"name": "d2c_Grope-5M_s17", "seed": 17, "arm": "Grope", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
+{"name": "d2c_L4g4-5M_s18", "seed": 18, "arm": "L4g4", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
+{"name": "d2c_Grope-5M_s18", "seed": 18, "arm": "Grope", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
+{"name": "d2c_L4g4-5M_s19", "seed": 19, "arm": "L4g4", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
+{"name": "d2c_Grope-5M_s19", "seed": 19, "arm": "Grope", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}

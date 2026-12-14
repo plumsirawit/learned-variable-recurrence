@@ -4,8 +4,8 @@
 {"name": "d2c_L4g4_s17", "seed": 17, "arm": "L4g4", "steps": 6000, "eval_every": 1000, "n_test": 500}
 {"name": "d2c_MPn_s17", "seed": 17, "arm": "MPn", "steps": 6000, "eval_every": 1000, "n_test": 500}
 {"name": "d2c_MP12_s17", "seed": 17, "arm": "MP12", "steps": 6000, "eval_every": 1000, "n_test": 500}
-{"name": "d2c_L4g4-5M_s17", "seed": 17, "arm": "L4g4", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500}
-{"name": "d2c_Grope-5M_s17", "seed": 17, "arm": "Grope", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500}
+{"name": "d2c_L4g4-5M_s17", "seed": 17, "arm": "L4g4", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
+{"name": "d2c_Grope-5M_s17", "seed": 17, "arm": "Grope", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
 {"name": "d2c_R0_s17", "seed": 17, "arm": "Grope", "steps": 0, "n_test": 500}
 {"name": "d2c_Grope_s18", "seed": 18, "arm": "Grope", "steps": 6000, "eval_every": 1000, "n_test": 500}
 {"name": "d2c_Grb_s18", "seed": 18, "arm": "Grb", "steps": 6000, "eval_every": 1000, "n_test": 500}
@@ -13,8 +13,8 @@
 {"name": "d2c_L4g4_s18", "seed": 18, "arm": "L4g4", "steps": 6000, "eval_every": 1000, "n_test": 500}
 {"name": "d2c_MPn_s18", "seed": 18, "arm": "MPn", "steps": 6000, "eval_every": 1000, "n_test": 500}
 {"name": "d2c_MP12_s18", "seed": 18, "arm": "MP12", "steps": 6000, "eval_every": 1000, "n_test": 500}
-{"name": "d2c_L4g4-5M_s18", "seed": 18, "arm": "L4g4", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500}
-{"name": "d2c_Grope-5M_s18", "seed": 18, "arm": "Grope", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500}
+{"name": "d2c_L4g4-5M_s18", "seed": 18, "arm": "L4g4", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
+{"name": "d2c_Grope-5M_s18", "seed": 18, "arm": "Grope", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
 {"name": "d2c_R0_s18", "seed": 18, "arm": "Grope", "steps": 0, "n_test": 500}
 {"name": "d2c_Grope_s19", "seed": 19, "arm": "Grope", "steps": 6000, "eval_every": 1000, "n_test": 500}
 {"name": "d2c_Grb_s19", "seed": 19, "arm": "Grb", "steps": 6000, "eval_every": 1000, "n_test": 500}
@@ -22,6 +22,6 @@
 {"name": "d2c_L4g4_s19", "seed": 19, "arm": "L4g4", "steps": 6000, "eval_every": 1000, "n_test": 500}
 {"name": "d2c_MPn_s19", "seed": 19, "arm": "MPn", "steps": 6000, "eval_every": 1000, "n_test": 500}
 {"name": "d2c_MP12_s19", "seed": 19, "arm": "MP12", "steps": 6000, "eval_every": 1000, "n_test": 500}
-{"name": "d2c_L4g4-5M_s19", "seed": 19, "arm": "L4g4", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500}
-{"name": "d2c_Grope-5M_s19", "seed": 19, "arm": "Grope", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500}
+{"name": "d2c_L4g4-5M_s19", "seed": 19, "arm": "L4g4", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
+{"name": "d2c_Grope-5M_s19", "seed": 19, "arm": "Grope", "d": 320, "ffn": 1280, "steps": 6000, "eval_every": 1000, "n_test": 500, "h": 8}
 {"name": "d2c_R0_s19", "seed": 19, "arm": "Grope", "steps": 0, "n_test": 500}
