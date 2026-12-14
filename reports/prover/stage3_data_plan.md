@@ -37,7 +37,9 @@ Tactic heads:
 
 By class: about 58% atomic, 28% automation (`simp`, `simpa`, `ring`, `omega`, `linarith`, `norm_num`, `aesop`,
 `grind`, `lia`, …), and 14% other (`let`, `classical`, `by_cases`, `suffices`, combinators). The full
-library (8,743 files) should trace in about 15 minutes on 32 processes.
+library has since been traced (14 Dec 23:05, 48 processes, 11 minutes): 8,743 files, 124 with elaboration
+errors, 581,874 tactic records from 126,682 declarations. Goal length is median 260 and p90 683 characters;
+tactics per declaration are median 2 and p90 10. The traces are 67 MB in `/tmp/lvr-spongn/traces`.
 
 ## 2. Dataset
 
