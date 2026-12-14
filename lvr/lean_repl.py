@@ -19,7 +19,7 @@ ENV = dict(os.environ, ELAN_HOME="/tmp/lvr-spongn/elan", XDG_CACHE_HOME="/tmp/lv
 
 
 class Repl:
-    def __init__(self, imports="import Mathlib", timeout=30.0, nice=15):
+    def __init__(self, imports="import Mathlib", timeout=30.0, nice=0):
         self.imports, self.timeout, self.nice = imports, timeout, nice
         self.p = None
         self.n_restarts = -1
