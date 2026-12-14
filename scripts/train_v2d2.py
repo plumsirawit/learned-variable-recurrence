@@ -12,8 +12,13 @@ Supervision (imitation): u at exact distance d ~ U{0..dmax} from t; target = the
 action index); d = 0 -> HALT. Both heads get the same target information.
 Evaluation per (n, d): act (first decision optimal), solve (halts at t within 2d + 4 steps), opt (halts at t in
 exactly d steps). Dev: Random(4242 + 100 n + d), 256 items; test: Random(TEST_SEED * 1000 + 100 n + d), n_test.
+D2b (spec trace_k [, st]): training pairs come only from k traced instances (full canonical trace each); with
+st > 0, that fraction of each batch comes from expert iteration: every st_every steps, st_n outcome-only (u, t)
+pairs get st_samples rollouts (1 greedy + sampled at st_temp); the shortest rollout that HALTs at t through
+legal steps (a checked proof) adds its (state, decision) pairs to a FIFO buffer.
 Usage: train_v2d2.py '<json spec>' spec: name, seed, arm, steps, [nmin=8, nmax=12, dmax=6, device=cpu|cuda,
        vram_frac=0.45, threads=8, bs=256, eval=[[n, d], ...], T_test, n_test, eval_every]"""
+import collections
 import json
 import os
 import random
@@ -205,11 +210,104 @@ def main():
                 res[f"{tag}_n{n}d{d}{sfx}_ms_per_item"] = round(1000 * (time.time() - t1) / cnt, 3)
         return res
 
+    # ---- D2b supervision ladder (inactive unless spec has trace_k) ----
+    trace_k, st_q = spec.get("trace_k"), spec.get("st", 0.0)
+    c2 = trace_k is not None
+    st_info = {"refreshes": 0, "tried": 0, "proved": 0, "proved_opt": 0, "added": 0}
+    if c2:
+        prng = random.Random(seed * 1000 + 7919)
+        pool = {n: [] for n in range(nmin, nmax + 1)}
+        for _ in range(trace_k):                       # k traced instances: full canonical optimal trace each
+            n = prng.randint(nmin, nmax)
+            u, t, dist = B.sample_pair(prng, n, prng.randint(1, dmax))
+            w = u
+            while w != t:
+                a, v = B.optimal(w, dist)[0]
+                pool[n].append((w, t, a, v)); w = v
+            pool[n].append((t, t, 2 * n, t))
+        buf = {n: collections.deque(maxlen=spec.get("st_buf", 20000) // (nmax - nmin + 1)) for n in pool}
+        orng = random.Random(seed * 1000 + 31)         # outcome-only instances: only (u, t) is used
+
+        @torch.no_grad()
+        def rollout(us, ts, n, temp):
+            """Trajectories [(w, a, v), ...] ending in HALT at t, or None (failure)."""
+            cnt = len(us); cur = list(us); traj = [[] for _ in us]; res = [None] * cnt
+            live = list(range(cnt))
+            for _ in range(3 * dmax + 6):
+                if not live:
+                    break
+                x = enc([cur[i] for i in live], [ts[i] for i in live])
+                if P:
+                    lg = m(x, n)
+                    a = (lg.argmax(-1) if temp == 0 else torch.multinomial(torch.softmax(lg / temp, -1), 1)[:, 0]).tolist()
+                    props = [(ai, "HALT" if ai == 2 * n else B.apply(cur[i], ai)) for i, ai in zip(live, a)]
+                else:
+                    tok, halt = m(x, n)
+                    if temp == 0:
+                        words, hs = (tok.argmax(-1) + 1).tolist(), (halt > 0).tolist()
+                    else:
+                        pr = torch.softmax(tok / temp, -1)
+                        words = (torch.multinomial(pr.reshape(-1, G), 1).reshape(len(live), n) + 1).tolist()
+                        hs = (torch.rand_like(halt) < torch.sigmoid(halt / temp)).tolist()
+                    props = []
+                    for i, w, h in zip(live, words, hs):
+                        if h:
+                            props.append((2 * n, "HALT"))
+                        else:
+                            w = tuple(w)
+                            mv = [b for b, v in B.moves(cur[i]) if v == w]
+                            props.append((mv[0], w) if mv else (None, None))
+                nl = []
+                for i, (a_, v_) in zip(live, props):
+                    if v_ == "HALT":
+                        if cur[i] == ts[i]:
+                            traj[i].append((cur[i], 2 * n, cur[i])); res[i] = traj[i]
+                    elif v_ is not None:
+                        traj[i].append((cur[i], a_, v_)); cur[i] = v_; nl.append(i)
+                live = nl
+            return res
+
+        def st_refresh():
+            st_info["refreshes"] += 1
+            m.eval()
+            groups = {}
+            for _ in range(spec.get("st_n", 256)):
+                n = orng.randint(nmin, nmax); d = orng.randint(1, dmax)
+                u, t, _ = B.sample_pair(orng, n, d)
+                groups.setdefault(n, []).append((u, t, d))
+            for n, items in groups.items():
+                us = [u for u, _, _ in items]; ts = [t for _, t, _ in items]
+                best = [None] * len(items)
+                for r in range(spec.get("st_samples", 4)):
+                    for i, tr in enumerate(rollout(us, ts, n, 0 if r == 0 else spec.get("st_temp", 1.0))):
+                        if tr is not None and (best[i] is None or len(tr) < len(best[i])):
+                            best[i] = tr
+                for (u, t, d), tr in zip(items, best):
+                    st_info["tried"] += 1
+                    if tr is None:
+                        continue
+                    st_info["proved"] += 1; st_info["proved_opt"] += len(tr) - 1 == d   # d: logging only
+                    for w, a_, v_ in tr:
+                        buf[n].append((w, t, a_, v_)); st_info["added"] += 1
+            m.train()
+
+        def c2_batch():
+            ns = [n for n in pool if pool[n]]
+            n = rng.choice(ns)
+            k_st = int(bs * st_q) if len(buf[n]) >= spec.get("st_min", 256) // len(pool) else 0
+            rows = [rng.choice(pool[n]) for _ in range(bs - k_st)] + [rng.choice(buf[n]) for _ in range(k_st)]
+            us, ts, acts, nxt = zip(*rows)
+            return n, enc(us, ts), torch.tensor(acts, device=dev), torch.tensor(nxt, device=dev) - 1
+
     log = open(out / "log.jsonl", "w"); t0 = time.time(); t_data = 0.0
     for st in range(1, steps + 1):
         for g in opt.param_groups:
             g["lr"] = 1e-3 * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * st / steps)))
-        td = time.time(); bt = batch(); t_data += time.time() - td
+        td = time.time()
+        if c2 and st_q > 0 and st % spec.get("st_every", 20) == 1:
+            st_refresh()
+        bt = c2_batch() if c2 else batch()
+        t_data += time.time() - td
         loss = loss_fn(*bt)
         opt.zero_grad(); loss.backward()
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
@@ -217,16 +315,24 @@ def main():
             m.eval()
             rec = {"step": st, "loss": round(float(loss.detach()), 4), "s": round(time.time() - t0),
                    "data_s": round(t_data)}
+            if c2:
+                rec.update({f"st_{k_}": v_ for k_, v_ in st_info.items()})
+                rec["st_buf"] = sum(len(b_) for b_ in buf.values())
             rec.update(run_eval(lambda n, d: 4242 + 100 * n + d, 256, "dev"))
             m.train()
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
     train_s = round(time.time() - t0)
     torch.save(m.state_dict(), out / "weights.pt")
     m.eval()
-    test = run_eval(lambda n, d: TEST_SEED * 1000 + 100 * n + d, spec.get("n_test", N_TEST), "test")
+    if spec.get("pilot"):                            # pilots never touch the test generator
+        test = run_eval(lambda n, d: 777 + 100 * n + d, spec.get("n_test", N_TEST), "pilot")
+    else:
+        test = run_eval(lambda n, d: TEST_SEED * 1000 + 100 * n + d, spec.get("n_test", N_TEST), "test")
     (out / "result.json").write_text(json.dumps({"spec": spec, "final_dev": rec, "test": test, "n_params": n_params,
                                                  "block_apps": m.block_apps(), "train_s": train_s,
-                                                 "device": str(dev)}, indent=1))
+                                                 "device": str(dev),
+                                                 "pool_pairs": sum(len(v) for v in pool.values()) if c2 else None,
+                                                 "st_info": st_info if c2 else None}, indent=1))
     print(json.dumps(test), flush=True)
 
 
