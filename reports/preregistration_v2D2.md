@@ -86,3 +86,7 @@ steps is a checked proof, so its steps become targets. Unlike C2, the intermedia
   the first 200 of the 500 test pairs. No design choice was tuned on them: the arms, steps and evaluation
   grid were fixed before the pilot finished, except that the number of steps was doubled to 8000. The D1
   pilot did the same. Future pilots use the dev generator only.
+- 17:05 (disclosure, no design change). Each run writes its test numbers when it finishes, and the
+  analysis script reads them as they arrive (10/24 at 17:00), as in C2 and D1. The grid, arms and
+  hypotheses are frozen, so this cannot change the design. "Opened once" means no run is re-trained or
+  re-selected after its test numbers are seen.
