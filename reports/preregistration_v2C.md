@@ -215,3 +215,4 @@ hypothesis** supported by T3, not an established result; H3d tests it further.
   2.3× (C-ADD) to 3.5× (C-EXPR) per step. Checkpoint/resume added (every eval; verified exact). The runs in
   progress were restarted from scratch with the new code; the three finished runs (C-ADD LR, LR-tree, GR, seed 17)
   are kept. The queue was reordered longest-first. Nothing else changed.
+- 2026-12-14 09:05 (post-completion, exploratory): `configs/v2C/x97long.jsonl`, p97 LR and LR-tree at 48k steps (4× budget), seeds 17 and 18, to separate budget from capacity on the mod-97 table. Not part of any preregistered verdict.

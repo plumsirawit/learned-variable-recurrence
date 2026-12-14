@@ -1,0 +1,4 @@
+{"name": "x97long_LR_s17", "seed": 17, "task": "expr", "mod": 97, "arm": "LR", "steps": 48000}
+{"name": "x97long_LRtree_s17", "seed": 17, "task": "expr", "mod": 97, "arm": "LR", "steps": 48000, "randstr": 0}
+{"name": "x97long_LR_s18", "seed": 18, "task": "expr", "mod": 97, "arm": "LR", "steps": 48000}
+{"name": "x97long_LRtree_s18", "seed": 18, "task": "expr", "mod": 97, "arm": "LR", "steps": 48000, "randstr": 0}

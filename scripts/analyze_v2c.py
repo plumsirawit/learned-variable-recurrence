@@ -55,7 +55,7 @@ def cell(rs, key):
     if not v:
         return "-", None
     m = st.mean(v)
-    s = f"{100 * m:.1f}" + (f" [{100 * min(v):.0f}–{100 * max(v):.0f}]" if len(v) > 1 else "")
+    s = f"{100 * m:.1f}" + (f" [{100 * min(v):.1f}–{100 * max(v):.1f}]" if len(v) > 1 else "")
     return s + ("" if len(v) == 3 else f" (n={len(v)})"), m
 
 
