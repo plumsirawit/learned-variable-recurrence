@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-14 22:08 CET)
+# STATUS (updated 2026-12-15 00:20 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -98,3 +98,4 @@ _Last update: 2026-12-12 03:40 CET (Claude)_
   **Stage 2 frozen 22:05** (reports/prover/stage2_protocol.md): verified EI with a curriculum. B (bootstrapping
   from scratch) is running; A (extension from stage-1 GR) starts automatically when the GR runs finish. No Lean
   rejects of EI rollouts so far.
+- 15 Dec 00:20: Daily summary sent; backup /tmp/lvr-spongn/backups/prover-20261214.tar.gz (sha256 ad0ccb7d…). Stage 1 test so far: TXT 98–100% at n6 / 0–13% at n ≥ 7; GR s18 95% / 26–67%; GR s17 fails (GR14 s17 stuck too; GRloop s17 fine). Independent re-verification: 13,268/13,268 best-first proofs. Warmup diagnostic (dW_*) running outside the frozen grid; stage 2A/2B running.
