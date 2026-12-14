@@ -1,4 +1,4 @@
-# Preregistration v2-C2: how much trace supervision does the local rewrite loop need? (FROZEN 2026-12-14 10:00 CET)
+# Preregistration v2-C2: how much trace supervision does the local rewrite loop need? (FROZEN 2026-12-14 09:19 CET)
 
 Direction approved by the owner on 14 Dec ("C1 then C2"). v2-C showed that the trace-supervised local rewrite
 loop (LR) extrapolates exactly on C-ADD and on C-EXPR mod 23. Every exact arm was trace-supervised with an
@@ -99,4 +99,4 @@ Greedy rollouts were kept (temperature 0).
 
 ## Amendments
 
-(none yet)
+- 2026-12-14 13:05: header time corrected from 10:00 to 09:19, the actual commit time of the freeze (e0f94ff); no content change.

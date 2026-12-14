@@ -146,3 +146,5 @@ is learnable and extrapolates, not whether running it this way is efficient.
 
 - `x97long`: C-EXPR p97 LR and LR-tree at 4× the step budget (48k), seeds 17 and 18. The question is whether
   the operation table is learnable at all at this size, or just slow.
+
+**Result (14 Dec 12:31):** at 48k steps, every p97 run learns the operation table (per-redex ≥ 99.5%). LR s18 is exact to d = 8 (100/100/99.9/99.7); LR s17 97.6/95.0/89.9/87.8; LR-tree s17/s18 extrapolate structurally worse (d8 79.9/72.1). The p97 failure was a step-budget effect; the preregistered H3a verdict at 12k is unchanged. Details: reports/v2C2_conclusions.md (addendum).
