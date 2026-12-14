@@ -13,6 +13,7 @@ Arms (spec "arm"), all 4 distinct blocks, d 192, 6 heads, FFN 880 (~1.95M) unles
           (self, parent->l/r child, child->parent, cross-atom, 2-hop), plus 4 global tokens.
   GRfull  as GR but every pair may attend (pairs beyond 2 hops share one 'far' bias): isolates locality.
   GRloop  as GR but encoder + 2-block shared core x r (spec "r", default 6) + decoder: recurrence ablation.
+  (spec "nb": number of untied blocks for TXT/GR/GRfull, default 4; nb = 14 matches GRloop's 14 applications.)
 Evaluation (Python simulator, exact; legal moves only): act, opt (greedy closes in exactly d), solve (<= 2d + 4),
 beam4_opt. Test greedy proofs are replayed in Lean (`lean_ok` = fraction of claimed solves that Lean accepts).
 Usage: train_prover_ac.py '<json spec>'  spec: name, seed, arm, steps, [nmin 4, nmax 6, dmax 6, device, eval, ...]"""
@@ -190,16 +191,18 @@ class RBlock(nn.Module):
 
 
 class Net(nn.Module):
-    def __init__(self, arm, d=192, h=6, ffn=880, r=6):
+    def __init__(self, arm, d=192, h=6, ffn=880, r=6, nb=4):
         super().__init__()
         self.arm, self.h, self.r = arm, h, r
+        nb = 4 if arm == "GRloop" else nb
+        self.nb = nb
         self.txt = arm == "TXT"
         self.emb = nn.Embedding(TXT_V if self.txt else 5, d)
         nn.init.trunc_normal_(self.emb.weight, std=0.02)
         if not self.txt:
             self.glob = nn.Parameter(torch.randn(4, d) * 0.02)
-            self.relb = nn.Parameter(torch.zeros(4, h, 12))
-        self.blocks = nn.ModuleList(RBlock(d, h, ffn, rope=self.txt) for _ in range(4))
+            self.relb = nn.Parameter(torch.zeros(nb, h, 12))
+        self.blocks = nn.ModuleList(RBlock(d, h, ffn, rope=self.txt) for _ in range(nb))
         self.ln = nn.LayerNorm(d)
         self.head = nn.Linear(d, 3)
 
@@ -208,13 +211,13 @@ class Net(nn.Module):
             x, pad = batch["toks"], batch["pad"]
             z = self.emb(x)
             bias = torch.zeros(x.shape[0], 1, 1, x.shape[1], device=x.device).masked_fill(pad[:, None, None, :], float("-inf"))
-            biases = [bias] * 4
+            biases = [bias] * self.nb
         else:
             ty, rel = batch["types"], batch["rel"]
             z = self.emb(ty)
             z = torch.cat([z[:, :-4], z[:, -4:] + self.glob[None]], 1)    # last 4 nodes are the global tokens
             biases = []
-            for bi in range(4):
+            for bi in range(self.nb):
                 b = self.relb[bi][:, rel].permute(1, 0, 2, 3)               # [B, h, N, N]
                 biases.append(b.masked_fill((rel == R_MASK)[:, None], float("-inf")))
         if self.arm == "GRloop":
@@ -275,7 +278,7 @@ def main():
         torch.cuda.set_per_process_memory_fraction(spec.get("vram_frac", 0.10), 0)
     torch.manual_seed(seed); rng = random.Random(seed)
     out = ROOT / "runs_prover" / spec["name"]; out.mkdir(parents=True, exist_ok=True)
-    m = Net(arm, d=spec.get("d", 192), h=spec.get("h", 6), ffn=spec.get("ffn", 880), r=spec.get("r", 6)).to(dev)
+    m = Net(arm, d=spec.get("d", 192), h=spec.get("h", 6), ffn=spec.get("ffn", 880), r=spec.get("r", 6), nb=spec.get("nb", 4)).to(dev)
     opt = torch.optim.AdamW(m.parameters(), lr=1e-3, betas=(0.9, 0.95), weight_decay=0.01)
     n_params = sum(p.numel() for p in m.parameters())
     erng = random.Random(seed + 99)

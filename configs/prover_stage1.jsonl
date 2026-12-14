@@ -1,0 +1,15 @@
+{"name": "s1_TXT_s17", "seed": 17, "arm": "TXT", "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_GR_s17", "seed": 17, "arm": "GR", "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_GRloop_s17", "seed": 17, "arm": "GRloop", "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_GR14_s17", "seed": 17, "arm": "GR", "nb": 14, "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_R0_s17", "seed": 17, "arm": "GR", "steps": 0, "n_test": 500, "lean_check": 100}
+{"name": "s1_TXT_s18", "seed": 18, "arm": "TXT", "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_GR_s18", "seed": 18, "arm": "GR", "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_GRloop_s18", "seed": 18, "arm": "GRloop", "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_GR14_s18", "seed": 18, "arm": "GR", "nb": 14, "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_R0_s18", "seed": 18, "arm": "GR", "steps": 0, "n_test": 500, "lean_check": 100}
+{"name": "s1_TXT_s19", "seed": 19, "arm": "TXT", "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_GR_s19", "seed": 19, "arm": "GR", "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_GRloop_s19", "seed": 19, "arm": "GRloop", "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_GR14_s19", "seed": 19, "arm": "GR", "nb": 14, "steps": 30000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "s1_R0_s19", "seed": 19, "arm": "GR", "steps": 0, "n_test": 500, "lean_check": 100}
