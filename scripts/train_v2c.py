@@ -21,7 +21,9 @@ import sys
 import time
 from pathlib import Path
 
-os.environ["CUDA_VISIBLE_DEVICES"] = ""
+DEVICE = json.loads(sys.argv[1]).get("device", "cpu") if len(sys.argv) > 1 else "cpu"
+if DEVICE == "cpu":
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""      # CPU jobs must not create a CUDA context
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -67,7 +69,13 @@ def main():
     spec = json.loads(sys.argv[1])
     seed, steps, local = spec["seed"], spec.get("steps", 500), spec.get("local", 1)
     randstr, nmax = spec.get("randstr", 0.3), spec.get("nmax", 8)
-    torch.set_num_threads(spec.get("threads", 6)); torch.manual_seed(seed)
+    torch.set_num_threads(spec.get("threads", 6))
+    if DEVICE == "cuda":
+        # GPU only when no other user has a GPU process (owner rule); explicit per-job VRAM cap
+        tot = torch.cuda.get_device_properties(0).total_memory
+        torch.cuda.set_per_process_memory_fraction(min(1.0, spec.get("vram_gb", 2) * 2**30 / tot))
+        torch.set_default_device("cuda")
+    torch.manual_seed(seed)
     rng = random.Random(seed)
     out = ROOT / "runs_v2c" / spec["name"]; out.mkdir(parents=True, exist_ok=True)
     arm = spec.get("arm", "LR")
@@ -289,10 +297,11 @@ def main():
             same = (nx == x).all(1)
             iters = torch.where(~done & same, torch.full_like(iters, i), iters)
             done |= same; x = torch.where(done[:, None], x, nx)
+            xl, dl, sl = x[:, 1:QS].tolist(), done.tolist(), same.tolist()
             for b in range(cnt):
-                if not bool(done[b]) or bool(same[b]):
+                if not dl[b] or sl[b]:
                     ref = refs[b][min(i, len(refs[b]) - 1)]
-                    if [int(v) for v in x[b, 1:QS] if v != D.PAD] != ref:
+                    if [v for v in xl[b] if v != D.PAD] != ref:
                         traj_ok[b] = False
             if done.all():
                 break
@@ -307,7 +316,7 @@ def main():
         m.eval()
         with torch.no_grad():
             # oracle-state step metrics on the input state
-            tg = torch.tensor([row(PE, expr_targets([int(v) for v in r[1:QS] if v != D.PAD])) for r in x])[:, :QS]
+            tg = torch.tensor([row(PE, expr_targets([v for v in r[1:QS] if v != D.PAD])) for r in x.tolist()])[:, :QS]
             live = x[:, :QS] != D.PAD; live[:, 0] = False
             pr = step_logits(x).argmax(-1)
             red = live & (x[:, :QS] < D.NUM0) & (tg >= D.NUM0)            # op/NEG tokens that reduce
@@ -363,7 +372,8 @@ def main():
             step_ok = ((pr == to[:, :QS]) | ~live).all(1)
             x, done, iters, traj_ok = rollout(x, 3 * n + 6, refs)
         m.train()
-        ok = torch.tensor([[int(t) - D.NUM0 for t in x[b, 1:QS] if t != D.PAD] == outs[b] and int(x[b, 0]) == PC
+        xl = x.tolist()
+        ok = torch.tensor([[t - D.NUM0 for t in xl[b][1:QS] if t != D.PAD] == outs[b] and xl[b][0] == PC
                            for b in range(cnt)]) & done
         lens = torch.tensor([len(r) for r in refs])
         mean = lambda v: round(float(v.float().mean()), 4)
@@ -526,9 +536,11 @@ def main():
     t0 = time.time(); start, n_active, t_prev = 1, None, 0.0
     ck = out / "ckpt.pt"
     if ck.exists():                     # resume: model, optimiser, RNG states, step; the log is truncated to match
-        c = torch.load(ck, weights_only=False)
+        c = torch.load(ck, weights_only=False, map_location=DEVICE)
         m.load_state_dict(c["model"]); opt.load_state_dict(c["opt"])
-        rng.setstate(c["py_rng"]); torch.set_rng_state(c["torch_rng"])
+        rng.setstate(c["py_rng"]); torch.set_rng_state(c["torch_rng"].cpu())
+        if DEVICE == "cuda" and c.get("cuda_rng") is not None:
+            torch.cuda.set_rng_state(c["cuda_rng"].cpu())
         start, n_active, t_prev = c["step"] + 1, c["n_active"], c["train_s"]
         lines = [l for l in open(out / "log.jsonl") if json.loads(l)["step"] <= c["step"]]
         open(out / "log.jsonl", "w").writelines(lines)
@@ -556,7 +568,8 @@ def main():
             rec.update(run_eval(lambda size: random.Random(4242 + size), 256, "dev"))
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
             torch.save({"model": m.state_dict(), "opt": opt.state_dict(), "py_rng": rng.getstate(),
-                        "torch_rng": torch.get_rng_state(), "step": st, "n_active": n_active,
+                        "torch_rng": torch.get_rng_state(), "step": st,
+                        "cuda_rng": torch.cuda.get_rng_state() if DEVICE == "cuda" else None, "n_active": n_active,
                         "train_s": time.time() - t0}, ck.with_suffix(".tmp"))
             ck.with_suffix(".tmp").replace(ck)
     torch.save(m.state_dict(), out / "weights.pt")
