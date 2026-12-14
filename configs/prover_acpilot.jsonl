@@ -1,0 +1,4 @@
+{"name": "acpilot_TXT", "seed": 1, "arm": "TXT", "steps": 6000, "eval_every": 2000, "pilot": true, "n_test": 200, "lean_check": 100}
+{"name": "acpilot_GR", "seed": 1, "arm": "GR", "steps": 6000, "eval_every": 2000, "pilot": true, "n_test": 200, "lean_check": 100}
+{"name": "acpilot_GRfull", "seed": 1, "arm": "GRfull", "steps": 6000, "eval_every": 2000, "pilot": true, "n_test": 200, "lean_check": 100}
+{"name": "acpilot_GRloop", "seed": 1, "arm": "GRloop", "steps": 6000, "eval_every": 2000, "pilot": true, "n_test": 200, "lean_check": 100}
