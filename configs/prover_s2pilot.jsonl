@@ -1,0 +1,3 @@
+{"name": "s2p_EI0", "seed": 1, "arm": "GR", "steps": 4000, "eval_every": 1000, "pilot": true, "n_test": 200, "lean_check": 100, "demo_k": 0, "ei": {"every": 50, "goals": 256}}
+{"name": "s2p_EI64", "seed": 1, "arm": "GR", "steps": 4000, "eval_every": 1000, "pilot": true, "n_test": 200, "lean_check": 100, "demo_k": 64, "ei": {"every": 50, "goals": 256}}
+{"name": "s2p_SUP64", "seed": 1, "arm": "GR", "steps": 4000, "eval_every": 1000, "pilot": true, "n_test": 200, "lean_check": 100, "demo_k": 64}
