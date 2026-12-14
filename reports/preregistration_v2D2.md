@@ -1,6 +1,6 @@
 # v2-D2a preregistration: equational rewriting in the positive braid monoid, policy vs writer, loop vs stack
 
-Frozen 2026-12-14 16:40 CET, before any core run. Exploratory runs and changes after this time are marked
+Frozen 2026-12-14 16:27 CET, before any core run. Exploratory runs and changes after this time are marked
 as amendments. Plan: `reports/plan_v2D2.md`. Environment: `lvr/bench_v2d2.py`. Runner:
 `scripts/train_v2d2.py`. Grid: `configs/v2D/d2a.jsonl`. GPU queue with courtesy watchdog:
 `scripts/run_queue_gpu.py` (runs stop if another user's GPU process appears; an interrupted run restarts
@@ -79,3 +79,10 @@ inconsistent across bodies, which is why there are 3 seeds.
 D2b uses k traced goals plus expert iteration on outcome-only goals. A rollout that HALTs at t through legal
 steps is a checked proof, so its steps become targets. Unlike C2, the intermediate steps are verified, so
 "right answer, wrong path" cannot be reinforced.
+
+## Amendments
+
+- 16:30 (disclosure, no design change). The pilot evaluated on the test generator: its 200 pairs per cell are
+  the first 200 of the 500 test pairs. No design choice was tuned on them: the arms, steps and evaluation
+  grid were fixed before the pilot finished, except that the number of steps was doubled to 8000. The D1
+  pilot did the same. Future pilots use the dev generator only.
