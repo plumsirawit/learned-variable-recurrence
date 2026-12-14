@@ -93,7 +93,7 @@ def main():
                     kstar[stt] = k
                     break
         num = lambda x: float("inf") if x == "∞" else x
-        L.append(f"- **H4c** {t}: k*(T) = {kstar['']}, k*(T+ST) = {kstar['st']} → "
+        L.append(f"- **H4c** {t}: k*(T) = {kstar['']}, k*(T+ST) = {kstar['st']} → " +
                  ("**INCONCLUSIVE** (neither arm reaches 95% at any k in the grid)" if kstar[''] == kstar['st'] == "∞" else
                   f"**{'PASS' if num(kstar['st']) <= num(kstar['']) else 'FAIL'}**"))
     L.append("- **H4d** (exploratory) C-EXPR: change from T to T+ST in struct vs redex at d = 3 and 6:")

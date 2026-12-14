@@ -109,7 +109,7 @@ self-training on answer-only instances. All arms: LR step, local band, no random
 - **H4b** add k=1024, n=16: T+ST 100.0 vs T 99.9 (≥ T − 2) → **PASS**
 - **H4b** expr23 k=8192, d=6: T+ST 80.9 vs T 77.4 (≥ T − 2) → **PASS**
 - **H4c** add: k*(T) = 1024, k*(T+ST) = 1024 → **PASS**
-- **H4c** expr23: k*(T) = ∞, k*(T+ST) = ∞ → **PASS**
+- **H4c** expr23: k*(T) = ∞, k*(T+ST) = ∞ → **INCONCLUSIVE** (neither arm reaches 95% at any k in the grid)
 - **H4d** (exploratory) C-EXPR: change from T to T+ST in struct vs redex at d = 3 and 6:
   - k=128: d=3: Δstruct -8.2, Δredex +4.0; d=6: Δstruct -0.8, Δredex +3.9
   - k=1024: d=3: Δstruct +6.7, Δredex +12.1; d=6: Δstruct +24.4, Δredex +11.6
