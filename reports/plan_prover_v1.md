@@ -65,3 +65,26 @@ the owner's OK.
 - **Disk:** Mathlib oleans are about 5–6 GB in `/tmp`, which is ephemeral. The install script must be
   reproducible.
 - **Action-set coverage:** a restricted tactic set solves only a slice. Report coverage honestly.
+
+## Update 2026-12-14 21:15: owner-forwarded review (Prover v1 approved)
+
+- **Encoder:** local + global (graph or band + global tokens) is the initial choice. A conventional
+  global-attention baseline is kept in every comparison. Continuous recurrence is an optional ablation.
+- **Extensible action interface.** The policy emits either:
+  - (a) an environment-executed structured action (tactic template + pointers), as now; or
+  - (b) a learned state-transition proposal: the next goal state (or a `have`/`show` step) that Lean must
+    verify, as in the D2 writer.
+
+  Both go through one `propose(state) -> [candidate]` / `verify(state, candidate)` interface, so (b) can be
+  added later without changing search or expert iteration.
+- **Evaluation separates atomic reasoning from automation.** Every result table reports two tracks:
+  - **atomic:** the agent may use only atomic tactics, i.e. single rewrites with explicit arguments,
+    `intro`, `apply`/`exact` with a named lemma, `constructor`, `cases`;
+  - **+automation:** `simp`, `ring`, `omega`, `aesop`, `linarith`, `decide`, ... allowed as actions.
+
+  Lean's own automation alone is also reported as a reference.
+- **Scope:** no further synthetic research phases. The AC-monoid domain (M1) is only the pipeline check of
+  the Lean loop: simulator = Lean, verified 384/384. It is reported as such, not as a research block. M4
+  (real Mathlib/miniF2F goals) is pulled forward.
+- **Next major hypothesis**, after a functioning small prover: automatically discovered variable-duration,
+  hierarchical micro-strategies, i.e. learned macro-actions or options over the atomic action space.
