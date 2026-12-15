@@ -54,7 +54,14 @@ def file_states(R, rel):
             out[key] = [t["proofState"], pos, end]
         else:
             out[key][2] = max(out[key][2], end)
-    return out, lines
+    # keep only declarations whose whole proof is one top-level `:= by` block starting at the first tactic;
+    # otherwise the first tactic's state is a subgoal (pattern-matching equations, `fun x => by ...`, `have` terms)
+    top = {}
+    for key, (ps, pos, end) in out.items():
+        head = "\n".join(lines[key - 1:pos[0] - 1] + [lines[pos[0] - 1][:pos[1]]])
+        if re.search(r":=\s*by\s*$", head) and not re.search(r"\|\s*[^|]*=>", head):
+            top[key] = (ps, pos, end)
+    return top, lines
 
 
 class Policy:
