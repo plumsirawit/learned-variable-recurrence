@@ -55,3 +55,17 @@ The failure may be optimisation instability, since there is no LR warmup at lr 1
 separately and not replacing any grid result (`configs/prover_diag_warmup.jsonl`, `scripts/train_prover_ac2.py`):
 - GR seed 17 with a 1k-step linear warmup;
 - GR seed 20 with and without warmup.
+
+Diagnostic result (dev, 30k steps; test numbers and the report to follow), greedy `solve` at n6 d4 / n6 d8 / n8 d6 /
+n10 d4:
+
+| run | n6 d4 | n6 d8 | n8 d6 | n10 d4 |
+|---|---|---|---|---|
+| GR s20, no warmup | 5 | 0 | 0 | 0 |
+| GR s20, warmup | 98 | 90 | 14 | 13 |
+| GR s17, warmup | 48 | 14 | 5 | 5 |
+| (grid) GR s17, no warmup | 4 | 0 | 0 | 1 |
+
+Warmup rescued the failing seed in 2 of 2 cases: fully for s20, partly for s17. Decision: from here on, every
+new run uses a 1k-step linear warmup. The frozen stage-1 and stage-2 grids are not rerun. Their seed failures are
+reported as observed, with this diagnostic alongside.
