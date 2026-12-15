@@ -1,0 +1,88 @@
+# Proposal: learned variable-duration micro-strategies (macro-actions) for LVR-Prover
+
+Draft, 15 Dec 17:45. It will be finalised with the M4 v1 numbers; nothing here is run yet. Per the week plan,
+this is the proposal after the v1 baseline. The scale-up to 20M/50M stays deferred.
+
+## 1. What the v1 evidence says
+
+1. **Long atomic proofs are learnable, and EI extends them** (stages 1–2, AC domain).
+   - Verified EI lifts n ≥ 7 greedy solve from 9–66% to 48–93% on competent seeds, with 0 Lean rejects in
+     583k proofs.
+   - Every decision is still one primitive rewrite, so proofs at n10 take about 20 decisions. Most failures are
+     long-horizon drift: the opt-length gap grows with n.
+2. **On Mathlib, hand-written macros carry almost all success.**
+   - The one-shot automation portfolio solves 148/4,680; `aesop` alone accounts for 102. The atomic one-shot
+     solves 10.
+   - Our atomic-track policy reaches 22 (v0), and its search ends after ~2–3 expansions because almost every
+     sampled atomic step fails.
+   - Automation tactics are human-designed, variable-duration programs. Under the review's framing, a learned
+     system gets no credit for them.
+3. **Premise access and step validity are the immediate bottleneck.** This is the v1 question. Macros do not
+   replace premise selection; they change the unit of decision.
+
+## 2. Hypothesis
+
+A policy that can choose, as one decision, a *learned* macro, i.e. a parameterised sequence of atomic steps with
+learned slots and termination, will:
+
+- **H1:** solve more theorems than the atomic-only policy, at equal Lean-call budget, on the atomic track. Macros
+  are built only from atomic tactics, so the track stays automation-free.
+- **H2:** need fewer decisions per proof. Effective horizon goes down; credit assignment is easier.
+- **H3:** improve across rounds of library learning (mine → train → verified EI → re-mine) more than a
+  no-re-mining control.
+
+## 3. Method
+
+1. **Macro discovery by compression, not hand design.**
+   - Atomic tactic sequences from verified proofs: Mathlib traces (train split), EI proofs and AC proofs.
+   - Arguments are abstracted to slots: premise names, hypotheses, positions.
+   - Sub-sequences are chosen by an MDL / BPE-style criterion (cf. DreamCoder, Stitch, LILO), keeping templates
+     that most shorten the corpus.
+   - Variable duration comes from two kinds of template:
+     - fixed-length sequences, e.g. `ext; rw [_]; rfl`;
+     - **loop templates**, i.e. a step repeated until the goal stops changing, e.g. "re-associate right until
+       normal form".
+     For loops, termination is learned: a stop head, or the environment signal "no progress".
+2. **Policy.**
+   - Same encoder and decoding as v1.
+   - The action vocabulary is extended with macro tokens; slots are filled by the decoder, pointing to retrieved
+     premises and local hypotheses.
+   - Execution happens in the REPL step by step, so every primitive step is checked by Lean and counted against
+     the budget.
+   - A macro that fails mid-way returns its failure point as a new search node; no work is lost.
+3. **Training.**
+   - Supervised on the traces rewritten with the macro library (segmentation by the compressor).
+   - Then verified EI, as in stage 2.
+   - Library re-mining every EI round (H3).
+
+## 4. Evaluation (matched and preregistered before runs)
+
+- **Tracks:** atomic (primary; macros of atomic steps only) and +automation (macros may be chosen alongside
+  `simp` etc.).
+- **Budget:** equal primitive Lean calls and wall time. Macro steps count individually.
+- **Controls:**
+  - atomic-only policy, same data and compute;
+  - **random macros** with the same length distribution, which tests whether the compression matters;
+  - **frequency-only n-grams** without MDL;
+  - **no re-mining** (fixed library), for H3.
+- **Benchmarks:** the Mathlib held-out test (4,680) and miniF2F Test (242 elaborated). The AC domain serves only
+  as a fast pipeline check of loop templates.
+- **Report:**
+  - verified counts with file-level verification;
+  - decisions and primitive calls per proof;
+  - library size and the macros actually used, with examples. This keeps the result interpretable.
+
+## 5. Risks and the honest prior
+
+- Atomic-track signal on Mathlib is tiny (≈ 0.5%), so EI there has little to bootstrap from. Mining from human
+  traces is the main source at first.
+- If v1 premises do not raise atomic validity, macros alone are unlikely to help. Then the next step is premise
+  selection and argument filling, and this proposal waits.
+- Loop templates can hide search inside the environment. Every primitive call is counted to keep the comparison
+  fair.
+
+## 6. Cost
+
+- About 1–1.5 days of engineering: miner, segmentation, REPL macro executor, policy vocabulary.
+- 5M models, GPU hours as for v1.
+- No new external models or teachers.
