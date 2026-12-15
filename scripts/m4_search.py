@@ -73,6 +73,11 @@ class Policy:
         self.vocab = json.loads((Path(run) / "vocab.json").read_text())
         self.inv = {i: ch for ch, i in self.vocab.items()}
         self.dev = torch.device(device)
+        TG.GOAL_MAX = sp.get("goal_max", TG.GOAL_MAX)
+        self.ret, self.prem_k, self.ctx = None, sp.get("prem_k", 16), (None, None)
+        if sp.get("retriever"):
+            import retrieve_premises as RP
+            self.ret = RP.Retriever(sp["retriever"], device)
         self.m = TG.TacGen(len(self.vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8),
                            ffn=sp.get("ffn", 1280)).to(self.dev)
         self.m.load_state_dict(torch.load(Path(run) / "weights.pt", map_location=self.dev)); self.m.eval()
@@ -80,6 +85,10 @@ class Policy:
     def sample(self, goal, k, temp=1.0, maxt=160):
         """k sampled tactics (row 0 greedy) with their total log-probabilities."""
         torch, TG = self.torch, self.TG
+        if self.ret is not None:
+            f, d = self.ctx
+            names = self.ret.topk([goal], self.prem_k, [f] if f else None, [d] if d else None)[0]
+            goal = TG.with_premises(goal, names)
         with torch.no_grad():
             s, _ = TG.encode(goal, "", self.vocab)
             ids = torch.tensor([s[:-1]] * k, device=self.dev)
@@ -189,6 +198,8 @@ def main():
             if (rel, t["decl_line"]) in done_keys or t["decl_line"] not in states:
                 continue
             ps, pos, end = states[t["decl_line"]]
+            if pol is not None:
+                pol.ctx = (rel, t["decl"])
             proof, exp, secs = search(R, ps, t["goal"], pol, sp)
             rec = {"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], "solved": proof is not None,
                    "proof": proof, "exp": exp, "s": round(secs, 1)}

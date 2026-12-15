@@ -28,16 +28,36 @@ GOAL_MAX, TAC_MAX = 768, 192
 PAD, SEP, EOS, UNK = 0, 1, 2, 3
 
 
-def load(split, track):
+PREM_SEP = "\n⊣ "                                     # goal + PREM_SEP + space-separated retrieved premise names
+
+
+def with_premises(goal, names):
+    return goal + PREM_SEP + " ".join(names) if names else goal
+
+
+def strict_atomic(tac):
+    """No automation tactic name anywhere in the tactic text (catches `exact fun _ => by grind`)."""
+    import re
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import mathlib_dataset as MD
+    return not (set(re.findall(r"[A-Za-z_][\w?!']*", tac)) & MD.AUTO)
+
+
+def load(split, track, premises=None, k=16, strict=False):
+    """premises: path pattern of retrieval files ({split} placeholder), one JSON list of names per record line."""
     out = []
+    pf = gzip.open(str(premises).format(split=split), "rt") if premises else None
     with gzip.open(DS / f"{split}.jsonl.gz", "rt") as f:
         for line in f:
             r = json.loads(line)
+            names = json.loads(next(pf))[:k] if pf else None
             if track == "atomic" and r["cls"] != "atomic":
                 continue
             if not r["tactic"].strip() or len(r["tactic"]) > TAC_MAX or not r["goal"].strip():
                 continue
-            out.append((r["goal"], r["tactic"].strip()))
+            if track == "atomic" and strict and not strict_atomic(r["tactic"]):
+                continue
+            out.append((with_premises(r["goal"], names), r["tactic"].strip()))
     return out
 
 
@@ -74,7 +94,8 @@ class Block(nn.Module):
 
 
 class TacGen(nn.Module):
-    def __init__(self, nv, d=320, L=4, h=8, ffn=1280, maxlen=GOAL_MAX + TAC_MAX + 2):
+    def __init__(self, nv, d=320, L=4, h=8, ffn=1280, maxlen=None):
+        maxlen = maxlen or GOAL_MAX + TAC_MAX + 2
         super().__init__()
         self.emb = nn.Embedding(nv, d)
         self.blocks = nn.ModuleList(Block(d, h, ffn) for _ in range(L))
@@ -153,7 +174,10 @@ def main():
     if dev.type == "cuda":
         torch.cuda.set_per_process_memory_fraction(sp.get("vram_frac", 0.2), 0)
     out = ROOT / sp["name"]; out.mkdir(parents=True, exist_ok=True)
-    tr = load("train", sp["track"]); dv = load("dev", sp["track"])
+    global GOAL_MAX
+    GOAL_MAX = sp.get("goal_max", GOAL_MAX)
+    pk = dict(premises=sp.get("premises"), k=sp.get("prem_k", 16), strict=sp.get("strict", False))
+    tr = load("train", sp["track"], **pk); dv = load("dev", sp["track"], **pk)
     vpath = ROOT / "vocab.json"
     if vpath.exists():
         vocab = json.loads(vpath.read_text())
