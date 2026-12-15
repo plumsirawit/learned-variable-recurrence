@@ -56,3 +56,19 @@ Same as stage 1:
 - **Q3 (B).** Does B-EI0 bootstrap, i.e. reach ≥ 50% greedy `solve` at n6 d4 in any seed? Is B-EI64 better than
   B-SUP64? D2b precedent: bootstrapping in 1 of 3 seeds.
 - **Q4.** Lean rejects of rollouts: any nonzero count is a simulator-Lean mismatch and is reported as a bug.
+
+## Amendment, 15 Dec 01:58: Lean REPL memory leak; EI runs restarted
+
+The Lean REPL keeps every environment and proof state it creates. In each EI run its RSS grew to 25–28 GB after
+about 3 h. That is about 157 GB across the runs, and machine-available memory fell to 89 GB. EI refreshes slowed
+down sharply: some runs logged nothing for 1.5 h.
+- All runs whose REPL or queue was affected were stopped: every EI run, plus s2A_SUP_s19 and s2B_SUP64_s19,
+  whose queue windows were closed with them.
+- `lvr/lean_repl.py` now restarts the REPL after 20k requests, only between proofs.
+- The stopped runs were relaunched from scratch with identical specs.
+- Completed runs (s2A_SUP_s17/s18, s2B_SUP64_s17/s18) do not use Lean during training. They are unaffected and
+  are kept.
+- Partial logs of the killed runs (up to 15k steps) are discarded: their log.jsonl is overwritten.
+
+The dev numbers seen before the restart are quoted in STATUS and email only as interim observations. Notably,
+B-EI64 vs B-SUP64 at 10k steps on n6 d4: 23/40 vs 2/8.

@@ -19,8 +19,11 @@ ENV = dict(os.environ, ELAN_HOME="/tmp/lvr-spongn/elan", XDG_CACHE_HOME="/tmp/lv
 
 
 class Repl:
-    def __init__(self, imports="import Mathlib", timeout=30.0, nice=0):
-        self.imports, self.timeout, self.nice = imports, timeout, nice
+    def __init__(self, imports="import Mathlib", timeout=30.0, nice=0, max_calls=20000):
+        # The REPL keeps every environment and proof state it creates (RSS grew to ~27 GB after ~3 h of expert
+        # iteration, 15 Dec 01:57), so it is restarted after max_calls requests, only between proofs (start_goal).
+        self.imports, self.timeout, self.nice, self.max_calls = imports, timeout, nice, max_calls
+        self.calls = 0
         self.p = None
         self.n_restarts = -1
         self._start()
@@ -32,6 +35,7 @@ class Repl:
                                   cwd=f"{LEAN}/prover", env=ENV, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=subprocess.DEVNULL, bufsize=0)
         self.buf = b""
+        self.calls = 0
         self.n_restarts += 1
         r = self._send({"cmd": self.imports}, timeout=300)
         if "env" not in r:
@@ -40,6 +44,7 @@ class Repl:
 
     def _send(self, obj, timeout=None):
         timeout = timeout or self.timeout
+        self.calls += 1
         self.p.stdin.write((json.dumps(obj) + "\n\n").encode())
         self.p.stdin.flush()
         deadline = time.time() + timeout
@@ -63,6 +68,8 @@ class Repl:
 
     def start_goal(self, statement):
         """statement: a `theorem`/`example` header without proof. Returns (proofState, goals) or (None, error)."""
+        if self.max_calls and self.calls > self.max_calls:
+            self._start()
         r = self.command(statement + " := by sorry")
         if "sorries" not in r or not r["sorries"]:
             return None, r
