@@ -37,7 +37,7 @@ Mean wall time is 1.1 s per theorem.
   - at most 32 expansions and 120 s per theorem;
   - 10 s per tactic.
 - **Atomic track:** candidates whose head is not atomic-class are discarded before being run.
-- **Evaluation set:** all 4,680 top-level test theorems; 32 shards; same verification as above.
+- **Evaluation set:** all 4,680 top-level test theorems; 12 shards per track (memory); same verification as above.
 - **Reported:**
   - verified %, per track, alongside the automation-alone reference;
   - the union with the portfolio;
