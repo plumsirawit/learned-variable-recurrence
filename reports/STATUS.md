@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-15 10:55 CET)
+# STATUS (updated 2026-12-15 11:45 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -118,3 +118,10 @@ _Last update: 2026-12-12 03:40 CET (Claude)_
 
   M4: automation-alone reference 148/4,680 held-out Mathlib theorems (3.2%). Char-level 5M tactic generators are
   training; the neural search auto-starts when they finish (~13:40).
+- 15 Dec 11:45: **Stage 1b/1c complete** (reports/prover/stage1bc_results.md).
+  - 2M vs 5M at matched lr: 5M does not help GR (one plateau seed; the good seeds are no better than 2M).
+  - TXT-5M improves n7 via one seed. The GR > TXT gap persists at n ≥ 8 (n10 d4: 12 vs 0).
+  - lr 1e-3 fails at 5M. The synthetic prover stays at ~2M.
+
+  M4: tactic generators finished at 30k steps (dev nll 0.68 / 0.63 per char). Neural search over all 4,680 test
+  theorems is running (12 shards per track).
