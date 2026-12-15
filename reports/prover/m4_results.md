@@ -87,3 +87,7 @@ Mean wall time is 1.1 s per theorem.
 - **More candidates per expansion while the queue is shallow**, e.g. k = 32. This is cheap, since searches end
   after ~4 s.
 - **Strict atomic filtering** in both training data and search.
+
+**Untrained-prior baseline (protocol item).** Same search with a randomly initialised policy, on the first 30 test
+files of the seed-0 shuffle. The protocol said 500 theorems; these files contain 316 test theorems, of which 294
+are top-level. Result: **0/294** on both tracks.
