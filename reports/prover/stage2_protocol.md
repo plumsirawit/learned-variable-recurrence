@@ -72,3 +72,7 @@ down sharply: some runs logged nothing for 1.5 h.
 
 The dev numbers seen before the restart are quoted in STATUS and email only as interim observations. Notably,
 B-EI64 vs B-SUP64 at 10k steps on n6 d4: 23/40 vs 2/8.
+- Follow-up (02:30): the first version of the restart killed only the `lake` wrapper, which orphaned the `repl`
+  child (~4 GB per restart). The bridge now starts the REPL in its own process group and kills the whole group.
+  For the runs started at 01:58, which still use the old bridge, a reaper (`lvr-jobs:reaper`) kills my own
+  orphaned REPL processes (owner = me, parent = init) every 60 s. Training is unaffected.

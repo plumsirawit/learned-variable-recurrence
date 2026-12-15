@@ -9,6 +9,7 @@ Environment: see reports/environment.md (Lean toolchain and Mathlib live in /tmp
 import json
 import os
 import select
+import signal
 import subprocess
 import time
 
@@ -33,7 +34,8 @@ class Repl:
             self.close()
         self.p = subprocess.Popen(["nice", "-n", str(self.nice), "lake", "env", f"{LEAN}/repl/.lake/build/bin/repl"],
                                   cwd=f"{LEAN}/prover", env=ENV, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                  stderr=subprocess.DEVNULL, bufsize=0)
+                                  stderr=subprocess.DEVNULL, bufsize=0,
+                                  start_new_session=True)       # own process group: close() kills lake AND repl
         self.buf = b""
         self.calls = 0
         self.n_restarts += 1
@@ -90,7 +92,11 @@ class Repl:
 
     def close(self):
         try:
-            self.p.kill(); self.p.wait(5)
+            os.killpg(self.p.pid, signal.SIGKILL)               # killing only `lake` orphaned the repl child
+        except Exception:
+            pass
+        try:
+            self.p.wait(5)
         except Exception:
             pass
 
