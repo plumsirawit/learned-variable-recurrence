@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""M4 v0: best-first proof search on held-out Mathlib theorems, plus independent file-level verification.
+
+For each selected test file:
+1. One Lean REPL runs the file in file mode with allTactics. Each test theorem's initial proof state is the
+   proof state of its first tactic, in the right file context; the session stays open.
+2. Best-first search per theorem. An expansion samples k tactics from the policy (temperature T, plus greedy) for
+   the state's goals. On the atomic track, tactics whose head is not atomic-class are discarded. Each candidate
+   runs in the REPL with a timeout. The priority is the cumulative tactic log-probability. Budget: max_exp
+   expansions or max_s seconds per theorem.
+3. Verification: the original proof (span from the first tactic's pos to the maximal endPos of the
+   declaration's tactics) is replaced by the found tactics in a fresh copy of the file. The copy is compiled with
+   `lake env lean`. Success requires exit code 0, no error, and no `sorry` warning anywhere in the file.
+   (Axiom audit via #print axioms: TODO.)
+Policy "none" = untrained baseline over the fixed automation list (portfolio); spec "policy" = run dir of
+train_tacgen.py.
+Usage: m4_search.py '{"policy": "/tmp/lvr-spongn/runs_m4/tg_atomic_s1", "track": "atomic", "files": 20, ...}'"""
+import json
+import math
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO)); sys.path.insert(0, str(REPO / "scripts"))
+from lvr.lean_repl import ENV, LEAN, Repl  # noqa: E402
+import mathlib_dataset as MD  # noqa: E402
+import trace_mathlib as TM  # noqa: E402
+
+SPEC = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
+MATHLIB = TM.MATHLIB
+DS = Path("/tmp/lvr-spongn/mathlib_ds")
+PORTFOLIO = ["rfl", "simp", "aesop", "omega", "linarith", "norm_num", "decide", "ring", "exact?", "tauto",
+             "positivity", "simp_all", "trivial", "assumption", "exact le_rfl"]
+
+
+def file_states(R, rel):
+    """Run the file in the REPL (allTactics); return ({decl_line: (proofState, first_pos, max_endpos)}, lines)."""
+    src = MATHLIB / rel
+    r = R._send({"path": str(src), "allTactics": True}, timeout=1800)
+    lines = src.read_text().splitlines()
+    di = TM.decl_index(lines)
+    out = {}
+    for t in r.get("tactics", []):
+        ln = t["pos"]["line"]
+        if ln >= len(di) or di[ln] is None:
+            continue
+        key = di[ln][2]
+        pos, end = (t["pos"]["line"], t["pos"]["column"]), (t["endPos"]["line"], t["endPos"]["column"])
+        if key not in out:
+            out[key] = [t["proofState"], pos, end]
+        else:
+            out[key][2] = max(out[key][2], end)
+    return out, lines
+
+
+class Policy:
+    def __init__(self, run, device="cuda"):
+        import torch
+        import train_tacgen as TG
+        self.torch, self.TG = torch, TG
+        sp = json.loads((Path(run) / "result.json").read_text())["spec"]
+        self.vocab = json.loads((Path(run) / "vocab.json").read_text())
+        self.inv = {i: ch for ch, i in self.vocab.items()}
+        self.dev = torch.device(device)
+        self.m = TG.TacGen(len(self.vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8),
+                           ffn=sp.get("ffn", 1280)).to(self.dev)
+        self.m.load_state_dict(torch.load(Path(run) / "weights.pt", map_location=self.dev)); self.m.eval()
+
+    def sample(self, goal, k, temp=1.0, maxt=160):
+        """k sampled tactics (row 0 greedy) with their total log-probabilities."""
+        torch, TG = self.torch, self.TG
+        with torch.no_grad():
+            s, _ = TG.encode(goal, "", self.vocab)
+            ids = torch.tensor([s[:-1]] * k, device=self.dev)
+            lp = torch.zeros(k, device=self.dev); done = torch.zeros(k, dtype=torch.bool, device=self.dev); outs = []
+            for _ in range(maxt):
+                with torch.autocast(self.dev.type, dtype=torch.bfloat16, enabled=self.dev.type == "cuda"):
+                    logits = self.m(ids)[:, -1].float()
+                logp = torch.log_softmax(logits, -1)
+                nxt = torch.multinomial(torch.softmax(logits / temp, -1), 1)[:, 0]
+                nxt[0] = logp[0].argmax()
+                nxt = torch.where(done, torch.full_like(nxt, TG.EOS), nxt)
+                lp += torch.where(done, torch.zeros_like(lp), logp.gather(1, nxt[:, None])[:, 0])
+                outs.append(nxt); done |= nxt == TG.EOS
+                ids = torch.cat([ids, nxt[:, None]], 1)
+                if bool(done.all()):
+                    break
+            res = {}
+            for row, l in zip(torch.stack(outs, 1).tolist(), lp.tolist()):
+                t = "".join(self.inv.get(i, "?") for i in row[:row.index(TG.EOS)] if True) if TG.EOS in row else None
+                if t and t.strip() and (t not in res or res[t] < l):
+                    res[t] = l
+            return sorted(res.items(), key=lambda x: -x[1])
+
+
+def search(R, ps0, goal0, pol, sp):
+    import heapq
+    t0 = time.time(); exp = 0; ctr = 0
+    pq = [(0.0, 0, ps0, goal0, [])]
+    seen = {goal0}
+    while pq and exp < sp.get("max_exp", 32) and time.time() - t0 < sp.get("max_s", 60):
+        negl, _, ps, goal, tr = heapq.heappop(pq); exp += 1
+        if pol is None:
+            cands = [(t, 0.0) for t in PORTFOLIO] if not tr else []
+        else:
+            cands = pol.sample(goal, sp.get("k", 8), sp.get("temp", 1.0))
+        for tac, l in cands:
+            if sp["track"] == "atomic" and MD.cls_of(MD.head_of(tac)) != "atomic":
+                continue
+            if any(w in tac for w in ("sorry", "admit", "native_decide")):
+                continue
+            r = R.tactic(ps, tac)
+            if "error" in r:
+                continue
+            if r.get("proofStatus") == "Completed" or not r.get("goals"):
+                if r.get("proofStatus", "Completed").startswith("Completed"):
+                    return tr + [tac], exp, time.time() - t0
+                continue
+            g = "\n\n".join(r["goals"])
+            if g in seen:
+                continue
+            seen.add(g); ctr += 1
+            heapq.heappush(pq, (negl - l, ctr, r["proofState"], g, tr + [tac]))
+    return None, exp, time.time() - t0
+
+
+def verify(rel, lines, pos, end, tactics):
+    """Replace the original proof span with `tactics` in a fresh copy of the file; compile with lake env lean."""
+    (l1, c1), (l2, c2) = pos, end
+    L = list(lines)
+    pre, post = L[l1 - 1][:c1], L[l2 - 1][c2:]
+    body = ("\n" + " " * c1).join(tactics)
+    new = L[:l1 - 1] + [pre + body + post] + L[l2:]
+    with tempfile.NamedTemporaryFile("w", suffix=".lean", dir="/tmp/lvr-spongn", delete=False) as f:
+        f.write("\n".join(new) + "\n"); fn = f.name
+    p = subprocess.run(["lake", "env", "lean", fn], capture_output=True, text=True, cwd=f"{LEAN}/prover", env=ENV,
+                       timeout=3600)
+    Path(fn).unlink()
+    out = p.stdout + p.stderr
+    region_err = False
+    for m in re.finditer(r"\.lean:(\d+):\d+: (error|warning)([^\n]*)", out):
+        ln, sev, msg = int(m.group(1)), m.group(2), m.group(3)
+        if sev == "error" or "sorry" in msg:               # Mathlib files contain no sorry: any sorry warning rejects
+            region_err = True
+    return p.returncode == 0 and not region_err, out[:2000]
+
+
+def main():
+    sp = SPEC
+    thms = [json.loads(l) for l in open(DS / "test_theorems.jsonl")]
+    by_file = {}
+    for t in thms:
+        by_file.setdefault(t["file"], []).append(t)
+    files = sorted(by_file)
+    import random
+    random.Random(sp.get("seed", 0)).shuffle(files)
+    files = files[:sp.get("files", 20)]
+    files = files[sp.get("shard", 0)::sp.get("nshards", 1)]
+    pol = Policy(sp["policy"], sp.get("device", "cuda")) if sp.get("policy") else None
+    out = Path(sp.get("out", "/tmp/lvr-spongn/runs_m4/search_" + sp.get("name", "x"))); out.mkdir(parents=True, exist_ok=True)
+    rpath = out / f"results_{sp.get('shard', 0)}.jsonl"
+    res_f = open(rpath, "a")
+    done_keys = set()
+    for l in open(rpath):
+        try:
+            d = json.loads(l); done_keys.add((d["file"], d["decl_line"]))
+        except Exception:
+            pass
+    R = Repl(timeout=sp.get("tac_timeout", 10))
+    n = solved = verified = 0
+    for rel in files:
+        R._start()                                         # fresh process per file
+        try:
+            states, lines = file_states(R, rel)
+        except Exception as e:
+            print(rel, "file error", e, flush=True); continue
+        for t in by_file[rel]:
+            if (rel, t["decl_line"]) in done_keys or t["decl_line"] not in states:
+                continue
+            ps, pos, end = states[t["decl_line"]]
+            proof, exp, secs = search(R, ps, t["goal"], pol, sp)
+            rec = {"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], "solved": proof is not None,
+                   "proof": proof, "exp": exp, "s": round(secs, 1)}
+            if proof is not None:
+                ok, log = verify(rel, lines, pos, end, proof)
+                rec["verified"] = ok
+                if not ok:
+                    rec["verify_log"] = log[:500]
+            n += 1; solved += proof is not None; verified += bool(rec.get("verified"))
+            res_f.write(json.dumps(rec) + "\n"); res_f.flush()
+        print(f"{rel}: {n} thms, solved {solved}, verified {verified}", flush=True)
+    R.close()
+
+
+if __name__ == "__main__":
+    main()
