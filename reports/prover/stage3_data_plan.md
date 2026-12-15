@@ -117,3 +117,23 @@ tactics per declaration are median 2 and p90 10. The traces are 67 MB in `/tmp/l
    first open goal automatically, so these are not actions.
 3. **REPL throughput for real goals.** About 120 tactics/s per process for cheap tactics, measured in M0.
    Real `rw`/`exact` with elaboration will be slower; measure before choosing search budgets.
+
+## Update 15 Dec 08:30: dataset, split and leakage audit built (`scripts/mathlib_dataset.py`; no training yet)
+
+**Split rule** (frozen): `sha1(module path) % 100`, with < 90 train, < 95 dev, the rest test.
+
+| split | files with tactic proofs | tactic steps | atomic / automation / other |
+|---|---|---|---|
+| train | 6,999 | 524,110 | 66.5% / 27.2% / 6.3% |
+| dev | 376 | 29,862 | 66.0% / 27.6% / 6.4% |
+| test | 347 | 27,902 | 66.9% / 26.7% / 6.4% |
+
+The class mix now counts `by_cases`, `suffices`, `simp_rw`, `split_ifs`, `set`/`let` and similar tactics as atomic,
+so it differs from the earlier head-count table.
+
+**Test theorems** (initial goals of `theorem`/`lemma` declarations in test files): 5,298. The leakage audit
+compared their normalised initial goals with *all* training goals at any step, and flagged 56 (1.1%): 11 exact
+matches and 45 near-duplicates (token-set Jaccard ≥ 0.9). Those 56 are excluded, leaving **5,242** proof-search
+targets in `test_theorems.jsonl`; the flagged ones are listed in `test_flagged.jsonl`.
+
+The audit does not yet check the novel-premises test set or miniF2F; both are to follow.
