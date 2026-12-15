@@ -137,3 +137,27 @@ matches and 45 near-duplicates (token-set Jaccard ≥ 0.9). Those 56 are exclude
 targets in `test_theorems.jsonl`; the flagged ones are listed in `test_flagged.jsonl`.
 
 The audit does not yet check the novel-premises test set or miniF2F; both are to follow.
+
+## M4 v0 design (15 Dec 08:35): the first real-goal prover, deliberately minimal
+
+1. **Policy v0.** A decoder-only transformer over characters that generates tactic text from the pretty-printed
+   goal: sequence = goal ⟂ tactic ⟂ EOS, with loss on the tactic only.
+   - ~5M parameters (d 320, 6 layers), matching the week target.
+   - Two training sets: the **atomic track** (atomic-class targets only) and the **+automation track** (all targets).
+   - This is the conventional text baseline that the structured-action and graph policy (with premise pointers
+     and an Expr export) must beat later. It is not the end design.
+2. **Proof states without re-elaborating statements.** Each test file is run in the REPL in file mode with
+   `allTactics`, and the session is kept open. The proof state of a test theorem's *first* tactic is its initial
+   goal in the correct file context (namespaces, variables, opens, and only earlier declarations in scope).
+   Search runs `{"tactic": …, "proofState": id}` from there. The original proof's tactics are never shown to the
+   model.
+3. **Search.** Best-first over proof states, with k = 8 sampled tactics per expansion. Priority is the cumulative
+   log-probability. Budgets: a fixed number of expansions and a wall-clock limit per theorem. Results report
+   pass@budget.
+4. **Independent verification.** The found proof replaces the original proof (text span of the first to the last
+   tactic, from the trace's `pos`/`endPos`) in a fresh copy of the file, which is compiled with `lake env lean`.
+   Only compiled proofs count. A proof that uses `sorry`, `admit` or a new axiom is rejected.
+5. **Baselines on the same test theorems:**
+   - each automation tactic alone, and a portfolio of them;
+   - a parameter-matched model trained on the +automation track;
+   - search with an untrained prior.
