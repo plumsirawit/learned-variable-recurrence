@@ -1,0 +1,1 @@
+{"name": "tg_atomic_v1np", "seed": 1, "track": "atomic", "strict": true, "steps": 30000, "bs": 64, "lr": 3e-4, "warmup": 1000, "eval_every": 5000, "vram_frac": 0.3}
