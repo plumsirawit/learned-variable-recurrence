@@ -68,6 +68,37 @@ def file_states(R, rel):
     return top, lines
 
 
+class PtrPolicy:
+    """Pointer-generator policy (scripts/train_ptrgen.py): candidates are the top-K retrieved names for the
+    current goal plus the goal's local hypotheses."""
+
+    def __init__(self, run, device="cuda"):
+        import torch
+        import train_ptrgen as P
+        import retrieve_premises as RP
+        self.torch, self.P = torch, P
+        self.sp = json.loads((Path(run) / "result.json").read_text())["spec"]
+        self.vocab = json.loads((Path(run) / "vocab.json").read_text())
+        self.inv = {i: ch for ch, i in self.vocab.items()}; self.nv = len(self.vocab) + 4
+        self.dev = torch.device(device)
+        s = self.sp
+        self.m = P.PtrGen(self.nv, d=s.get("d", 320), L=s.get("L", 4), h=s.get("h", 8), ffn=s.get("ffn", 1280),
+                          maxlen=s.get("goal_max", 1000) + 32 * 60 + P.TAC_MAX + 8).to(self.dev)
+        self.m.load_state_dict(torch.load(Path(run) / "weights.pt", map_location=self.dev)); self.m.eval()
+        self.ret = RP.Retriever(s.get("retriever", "ret_v0"), device)
+        self.ctx = (None, None)
+        self.oracle = None                     # optional {(file, decl): [gold names]} for the oracle diagnostic
+
+    def sample(self, goal, k, temp=1.0, maxt=160):
+        f, d = self.ctx
+        names = self.ret.topk([goal], self.sp.get("K", 32), [f] if f else None, [d] if d else None)[0]
+        if self.oracle is not None:
+            gold = self.oracle.get((f, d), [])
+            names = list(dict.fromkeys(gold + names))[:self.sp.get("K", 32)]
+        ex = self.P.encode_example(goal, None, names, self.vocab, self.sp)
+        return self.P.sample(self.m, ex, self.vocab, self.inv, self.nv, self.dev, k=k, temp=temp, maxt=maxt)
+
+
 class Policy:
     def __init__(self, run, device="cuda"):
         import torch
@@ -92,6 +123,10 @@ class Policy:
         if self.ret is not None:
             f, d = self.ctx
             names = self.ret.topk([goal], self.prem_k, [f] if f else None, [d] if d else None)[0]
+            if getattr(self, "oracle", None) is not None:      # diagnostic: gold premises first, shuffled
+                import random as _r
+                names = list(dict.fromkeys(self.oracle.get((f, d), []) + names))[:self.prem_k]
+                _r.Random(0).shuffle(names)
             goal = TG.with_premises(goal, names)
         with torch.no_grad():
             s, _ = TG.encode(goal, "", self.vocab)
@@ -182,7 +217,19 @@ def main():
     random.Random(sp.get("seed", 0)).shuffle(files)
     files = files[:sp.get("files", 20)]
     files = files[sp.get("shard", 0)::sp.get("nshards", 1)]
-    pol = Policy(sp["policy"], sp.get("device", "cuda")) if sp.get("policy") else None
+    pol = None
+    if sp.get("policy"):
+        rspec = json.loads((Path(sp["policy"]) / "result.json").read_text())["spec"]
+        pol = (PtrPolicy if rspec.get("ptr") else Policy)(sp["policy"], sp.get("device", "cuda"))
+        if sp.get("oracle"):                   # diagnostic only: gold premises of the human proof put first
+            import gzip
+            orc = {}
+            recs = gzip.open(DS / "test.jsonl.gz", "rt"); labs = gzip.open(DS / "test_premises.jsonl.gz", "rt")
+            for r, L in zip(recs, labs):
+                r, L = json.loads(r), json.loads(L)
+                orc.setdefault((r["file"], r["decl"]), []).extend(n for n in L["thms"])
+            orc = {k: list(dict.fromkeys(v)) for k, v in orc.items()}
+            pol.oracle = orc
     out = Path(sp.get("out", "/tmp/lvr-spongn/runs_m4/search_" + sp.get("name", "x"))); out.mkdir(parents=True, exist_ok=True)
     rpath = out / f"results_{sp.get('shard', 0)}.jsonl"
     res_f = open(rpath, "a")

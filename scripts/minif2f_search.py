@@ -55,7 +55,10 @@ def main():
     rpath = out / f"results_{sp.get('shard', 0)}.jsonl"
     done = {json.loads(l)["name"] for l in open(rpath)} if rpath.exists() else set()
     res = open(rpath, "a")
-    pol = S.Policy(sp["policy"], sp.get("device", "cuda")) if sp.get("policy") else None
+    pol = None
+    if sp.get("policy"):
+        rspec = json.loads((Path(sp["policy"]) / "result.json").read_text())["spec"]
+        pol = (S.PtrPolicy if rspec.get("ptr") else S.Policy)(sp["policy"], sp.get("device", "cuda"))
     R = Repl(timeout=sp.get("tac_timeout", 10))
     for f in files:
         if f.stem in done:
