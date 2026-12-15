@@ -30,6 +30,10 @@ from lvr.lean_repl import ENV, LEAN, Repl  # noqa: E402
 import mathlib_dataset as MD  # noqa: E402
 import trace_mathlib as TM  # noqa: E402
 
+
+def strict_atomic(tac):
+    return not (set(re.findall(r"[A-Za-z_][\w?!']*", tac)) & MD.AUTO)
+
 SPEC = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
 MATHLIB = TM.MATHLIB
 DS = Path("/tmp/lvr-spongn/mathlib_ds")
@@ -126,6 +130,8 @@ def search(R, ps0, goal0, pol, sp):
             cands = pol.sample(goal, sp.get("k", 8), sp.get("temp", 1.0))
         for tac, l in cands:
             if sp["track"] == "atomic" and MD.cls_of(MD.head_of(tac)) != "atomic":
+                continue
+            if sp["track"] == "atomic" and sp.get("strict") and not strict_atomic(tac):
                 continue
             if any(w in tac for w in ("sorry", "admit", "native_decide")):
                 continue
