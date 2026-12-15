@@ -5,7 +5,7 @@ Frozen 15 Dec 13:11 CET, before any v1 training or search.
 ## Why
 
 In v0, 97% of searches ended with an empty queue: every sampled tactic failed. The char-level policy cannot name
-Mathlib premises. v0 also defined the atomic track by the tactic head only, which let  through.
+Mathlib premises. v0 also defined the atomic track by the tactic head only, which let `by grind` through.
 
 ## Components
 
