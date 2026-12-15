@@ -33,3 +33,12 @@ As in stage 1:
 1. With warmup, are all 3 GR-2M-w seeds successful (n6 d6 greedy solve ≥ 80%)?
 2. Size generalisation: GR vs TXT at n ∈ {7, 8, 10}, at both sizes.
 3. Does 5M help either encoder, in distribution or out of distribution? D2c precedent: no gain at 5M.
+
+## Diagnostic (added 15 Dec 05:46, outside the grid)
+
+At the shared lr 1e-3, both 4.94M models learn much more slowly than the 2M ones:
+- TXT-5M-w finished at n6 d4 dev solve 66% (s17) and 7% (s18), against 100% for TXT-2M-w;
+- GR-5M-w is at 1% after 15k steps.
+
+This may be an LR confound rather than a property of scale. Diagnostic: both 5M encoders, seed 17, lr 3e-4
+(`configs/prover_diag_lr5m.jsonl`). It is reported alongside the frozen grid and does not replace it.
