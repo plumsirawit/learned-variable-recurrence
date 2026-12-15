@@ -91,3 +91,47 @@ Mean wall time is 1.1 s per theorem.
 **Untrained-prior baseline (protocol item).** Same search with a randomly initialised policy, on the first 30 test
 files of the seed-0 shuffle. The protocol said 500 theorems; these files contain 316 test theorems, of which 294
 are top-level. Result: **0/294** on both tracks.
+
+## 15 Dec 18:40: M4 v1 results, primary k = 8 (protocol `m4_v1_protocol.md`; all 4,680 top-level test theorems)
+
+| arm | verified | strict atomic | search ended with empty queue | REPL-closed but rejected by file check |
+|---|---|---|---|---|
+| v0 atomic (head-only filter) | 22 | 21 | 98.1% | 2 |
+| **v1 atomic + retrieved premises** (strict) | **18** | 18 | 98.5% | 1 |
+| **v1 atomic, no premises** (strict) | **17** | 17 | 98.3% | 0 |
+| v0 +automation | 145 | – | 96.6% | 4 |
+| **v1 +automation + retrieved premises** | **143** | – | 96.3% | 7 |
+
+**Findings**
+
+1. **Retrieved premises in context do not improve search.**
+   - Atomic: 18 with premises vs 17 without, and 21 for strict v0.
+   - +automation: 143 vs 145 for v0.
+   - The differences are within noise, and the solved sets differ: only 6 overlap between the two v1 atomic arms;
+     the union of all atomic arms is 37.
+2. **The search bottleneck is unchanged.**
+   - 96–98.5% of searches still end with an empty queue after ~2–3 expansions.
+   - Retrieved premises did not make sampled tactics valid more often.
+3. **Premise names do appear in solved proofs, about equally with and without retrieval**, so the gain from
+   premises is not being realised. This counts verified proofs that name at least one Mathlib constant
+   (approximate):
+
+   | arm | proofs naming a Mathlib constant |
+   |---|---|
+   | v1 atomic, premises | 10 / 18 |
+   | v1 atomic, no premises | 11 / 17 |
+   | v1 +automation | 48 / 143 |
+   | v0 +automation | 47 / 145 |
+4. **Union with automation:** v1-auto ∪ portfolio = 181; v0-auto ∪ v1-auto ∪ portfolio = 205 (4.4%).
+5. **Mishap disclosed.** The no-premise control (`tg_atomic_v1np`) was killed at 13:44 when its tmux window was
+   replaced, and was restarted from scratch at 14:32 with the identical spec. Its result is unaffected.
+
+**Prioritisation rule (`plan_review3.md`, fixed before these numbers): fires "premises ≤ no-premises" → order
+Q3 → Q2 → Q1.** The next diagnostic, oracle premises (Q3a), separates "retrieval is poor" (dev R@10 is only 19%)
+from "the char-level generator cannot use names it is given".
+- A 64-record smoke test suggests the latter: oracle premises halve the premise-char NLL (0.57 → 0.30), but
+  greedy decoding copies a gold name in only 1.6% of records.
+- The full run (2,000 records) is queued after the k = 32 and miniF2F searches. It was started earlier, then
+  stopped by me because GPU memory reached 45/46 GB next to the frozen k = 32 searches.
+
+k = 32 (secondary) and miniF2F neural searches are running.
