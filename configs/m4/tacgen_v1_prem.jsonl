@@ -1,0 +1,2 @@
+{"name": "tg_atomic_v1", "seed": 1, "track": "atomic", "strict": true, "premises": "/tmp/lvr-spongn/mathlib_ds/{split}_ret_v0.jsonl.gz", "retriever": "ret_v0", "prem_k": 16, "goal_max": 1200, "steps": 30000, "bs": 64, "lr": 3e-4, "warmup": 1000, "eval_every": 5000, "vram_frac": 0.3}
+{"name": "tg_auto_v1", "seed": 1, "track": "auto", "premises": "/tmp/lvr-spongn/mathlib_ds/{split}_ret_v0.jsonl.gz", "retriever": "ret_v0", "prem_k": 16, "goal_max": 1200, "steps": 30000, "bs": 64, "lr": 3e-4, "warmup": 1000, "eval_every": 5000, "vram_frac": 0.3}

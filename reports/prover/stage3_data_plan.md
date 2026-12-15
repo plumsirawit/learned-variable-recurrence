@@ -161,3 +161,23 @@ The audit does not yet check the novel-premises test set or miniF2F; both are to
    - each automation tactic alone, and a portfolio of them;
    - a parameter-matched model trained on the +automation track;
    - search with an untrained prior.
+
+## Update 15 Dec 13:50: premise-selection data and retrievers
+
+- **Premise corpus.** `scripts/export_premises.lean` exports every non-internal Mathlib constant with its
+  pretty-printed type: 364,838 in all (278,318 theorems, 77,291 definitions, ctor/induct), in 11 minutes.
+- **Labels.** `scripts/premise_labels.py` resolves identifiers in the tactic text to exported names: exact
+  name, otherwise a unique suffix match. Tactic names, local-context names, binder names and hypothesis-like
+  names are filtered out. 49% of train records name at least one theorem (1.08 labels per record), and 53% of
+  atomic records do. Spot-checked; the remaining noise is small.
+- **Retrieval, dev, 3,000 labelled records (seed 0), over all 278k theorems:**
+
+  | retriever | R@1 | R@10 | R@64 | any@10 | any@64 |
+  |---|---|---|---|---|---|
+  | BM25 (name + type sub-tokens) | 2.8 | 17.1 | 29.0 | 24.4 | 39.1 |
+  | dense `ret_v0`, 4.8M, 20k steps, bs 512 (final) | 3.2 | 19.2 | 38.8 | 27.2 | 50.8 |
+  | (`ret_v0` at 10k steps, for reference only, not selected) | 3.7 | 21.0 | 39.9 | 29.2 | 52.3 |
+
+  The dense retriever beats BM25, clearly at R@64. Its absolute recall is modest: there is no pretraining, the
+  vocabulary is sub-tokens, and it is small. The final checkpoint, not the 10k one, is used, as the v1 protocol
+  specifies.

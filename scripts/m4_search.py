@@ -34,7 +34,7 @@ import trace_mathlib as TM  # noqa: E402
 def strict_atomic(tac):
     return not (set(re.findall(r"[A-Za-z_][\w?!']*", tac)) & MD.AUTO)
 
-SPEC = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
+SPEC = json.loads(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].startswith("{") else {}
 MATHLIB = TM.MATHLIB
 DS = Path("/tmp/lvr-spongn/mathlib_ds")
 PORTFOLIO = ["rfl", "simp", "aesop", "omega", "linarith", "norm_num", "decide", "ring", "exact?", "tauto",

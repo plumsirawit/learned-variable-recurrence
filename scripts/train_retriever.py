@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from premise_bm25 import toks  # noqa: E402
 from train_tacgen import Block  # noqa: E402
 
-SPEC = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
+SPEC = json.loads(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].startswith("{") else {}
 P = Path("/tmp/lvr-spongn/premises"); DS = Path("/tmp/lvr-spongn/mathlib_ds")
 PAD, UNK, GOAL, PREM = 0, 1, 2, 3
 GMAX, PMAX = 256, 96

@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-SPEC = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
+SPEC = json.loads(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].startswith("{") else {}
 if SPEC.get("device", "cuda") == "cpu":
     os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import torch  # noqa: E402

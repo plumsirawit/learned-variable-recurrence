@@ -44,7 +44,7 @@ class Retriever:
             names = []
             for i in row:
                 n = self.names[i]
-                if files and decls:
+                if files and decls and decls[j]:
                     mod = files[j][:-5].replace("/", ".")
                     if self.mod[i] == mod and (n == decls[j] or n.endswith("." + decls[j])):
                         continue
