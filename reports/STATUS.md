@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-15 07:50 CET)
+# STATUS (updated 2026-12-15 10:55 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -110,3 +110,11 @@ _Last update: 2026-12-12 03:40 CET (Claude)_
   - Warmup diagnostic: 2/2 failing seeds rescued.
   - 5M lr diagnostic: at 3e-4 both 5M encoders train (TXT 100%; GR 97/95/27/19).
   - Running: stage 2 (EI), stage 1b (warmup, 2M/5M at lr 1e-3), stage 1c (lr 3e-4, frozen 07:28).
+- 15 Dec 10:55: **Stage 2 complete** (reports/prover/stage2_results.md).
+  - Verified EI extends competent stage-1 models far beyond the supervised range, with no in-distribution cost:
+    seeds 18/19, n ≥ 7 greedy solve 64–93 / 47–85 vs supervision 27–66 / 9–52.
+  - k = 64: EI beats imitation in 3/3 seeds. k = 0 partly bootstraps in 1/3 seeds.
+  - 0 Lean rejects of 583k self-found proofs; 20,360/20,360 test proofs independently verified.
+
+  M4: automation-alone reference 148/4,680 held-out Mathlib theorems (3.2%). Char-level 5M tactic generators are
+  training; the neural search auto-starts when they finish (~13:40).
