@@ -125,3 +125,29 @@ premise-name characters inside the tactic, with no / retrieved / oracle (gold fi
      heavy GPU contention, with 3 shards crashing and resuming.
   2. Only 57% of gold premises are among the 32 candidates.
 - Matched-time comparisons are not possible here. The atomic pointer arm and its oracle variant follow.
+
+**Q3 result 3, 16 Dec 19:40: pointer generator, atomic track** (ptr_atomic, k = 8, all 4,680; plain retrieved context and oracle context).
+
+| policy, atomic track | retrieved | oracle |
+|---|---|---|
+| char-level, trained without premises (tg_atomic_v1np) | 17 (no context) | – |
+| char-level (tg_atomic_v1) | 18 | 21 |
+| **pointer generator (ptr_atomic)** | **19** | **24** |
+
+Paired comparisons, exact McNemar on the theorems gained and lost:
+
+| comparison | gained / lost | p |
+|---|---|---|
+| ptr vs char-level, retrieved | 10 / 9 | 1.00 |
+| ptr oracle vs ptr retrieved | 13 / 8 | 0.38 |
+| ptr oracle vs char-level oracle | 17 / 14 | 0.72 |
+
+- 8 ptr_atomic proofs are found by neither char-level atomic arm. 2 ptr_atomic proofs (6 with oracle context) are outside portfolio + grind.
+- Clock-cut theorems (contention audit definition, m4_results.md): 83 retrieved and 105 oracle, against 26 for v1_atomic_k8. At this solve rate (~0.4%) that is worth fewer than 1 proof.
+- The verified proofs are short structural scripts (`rfl`, `ext`/`cases`/`rintro`, occasionally `exact ⟨_, rfl⟩`); premise-using steps are rare even with oracle context.
+
+## Q3 conclusion (answers the owner's Q3)
+
+1. **Oracle premises:** the gap to perfect retrieval is real in likelihood (premise-character NLL 0.54 → 0.29) but small in proofs. Oracle context gives +3 (char-level) and +5 (pointer) theorems out of 4,680, and neither difference is significant.
+2. **Pointer-based argument filling:** at ~5M parameters it matches character-level generation (19 vs 18 atomic, 137 vs 143 +auto); it does not beat it. Copying names solves the spelling problem but not the problem of choosing a useful step.
+3. **Bottleneck:** at this scale the atomic Mathlib bottleneck is choosing the step (tactic structure and which goal decomposition to apply), not naming premises. Better retrieval (Q2) helps the likelihood, but by these numbers it cannot move proof counts by more than a few theorems on its own. This supports moving to learned micro-strategies (proposal_micro_strategies.md) and keeping Q2 as a supporting track rather than the main lever.
