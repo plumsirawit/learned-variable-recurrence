@@ -198,3 +198,18 @@ The k=32 secondary results are clock-limited (20-32% clock-cut) and must be read
 These runs have the GPU to themselves: the training jobs and their queue runners are paused with SIGSTOP, which is safe because training uses step budgets.
 The estimate is corrected k=32 = reported verified + (sample verified / 200) × clock-cut count, with a binomial interval.
 The search script gained an optional `only` subset filter for this; all other code is unchanged.
+
+**Quiet-GPU check result (16 Dec 19:34–21:11).** The GPU ran only these 12 search processes, with training paused.
+
+| run | reported | sample verified (of 200 clock-cut) | clock-cut in the original run | corrected estimate (95% CI) |
+|---|---|---|---|---|
+| v1_atomic_k32 | 29 | 0 | 1,477 | 29 (29–56) |
+| v1np_atomic_k32 | 40 | 0 | 958 | 40 (40–58) |
+| v1_auto_k32 | 169 | 4 | 1,465 | ~198 (177–243) |
+
+- **Atomic k=32:** unchanged. No sampled clock-cut theorem was solved with a quiet GPU.
+- **+auto k=32:** likely understated by about 30 proofs; the 4 sampled proofs are `grind`/`simp`/`rw` scripts. The interval is wide.
+  - The rerun also draws new samples (temperature 1.0), so part of the gain may be resampling rather than speed. The correction is therefore an upper bound on the contention effect.
+  - If it holds, +auto k=32 (~198) would exceed portfolio + grind (176). This is not claimed until a full quiet rerun.
+- **Contention is not the main reason k=32 hits the clock.** Quiet, the cost per expansion fell from ~25–28 s to ~13–15 s (from 12.9 s to 5.9 s for np). Still, 56–60% of the sampled theorems were cut by the clock again. At k=32, the 120 s budget is binding by design.
+- k=8, the primary protocol, is unaffected, as established in the audit.
