@@ -193,3 +193,8 @@ Each result record stores `exp` and `s`, which splits unsolved theorems into: cl
 Conclusion: the primary k=8 results and the Q3 comparisons are essentially unaffected; their failures are the policy running out of valid tactics, not the clock.
 At the solve rates involved, the clock-cut theorems could account for at most ~1-2 proofs per run, which does not change any Q3 conclusion.
 The k=32 secondary results are clock-limited (20-32% clock-cut) and must be read as lower bounds under load; a quiet-GPU rerun of their clock-cut subset would be needed for an exact k=32 number.
+
+**Planned quiet-GPU check (fixed before it runs, 16 Dec 17:40).** For each k=32 run, a random sample (seed 0) of 200 of its clock-cut theorems (1,477 / 958 / 1,465 for v1_atomic / v1np_atomic / v1_auto) is rerun with the identical search spec (k 32, temp 1.0, 32 expansions, 120 s, 10 s tactic timeout).
+These runs have the GPU to themselves: the training jobs and their queue runners are paused with SIGSTOP, which is safe because training uses step budgets.
+The estimate is corrected k=32 = reported verified + (sample verified / 200) × clock-cut count, with a binomial interval.
+The search script gained an optional `only` subset filter for this; all other code is unchanged.

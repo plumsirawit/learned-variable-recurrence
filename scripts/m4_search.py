@@ -209,6 +209,9 @@ def verify(rel, lines, pos, end, tactics):
 def main():
     sp = SPEC
     thms = [json.loads(l) for l in open(DS / "test_theorems.jsonl")]
+    if sp.get("only"):                         # optional subset: jsonl of {"file", "decl_line"} (contention rerun)
+        keep = {(d["file"], d["decl_line"]) for d in map(json.loads, open(sp["only"]))}
+        thms = [t for t in thms if (t["file"], t["decl_line"]) in keep]
     by_file = {}
     for t in thms:
         by_file.setdefault(t["file"], []).append(t)
