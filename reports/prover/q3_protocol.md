@@ -52,3 +52,8 @@ prioritisation rule fired on the v1 k = 8 results (premises did not help).
 
 Pointer-model training starts while the v1 k = 32 secondary searches finish (GPU shared). This does not affect
 v1 k = 8, the primary result, which finished before.
+
+**Amendment, 16 Dec 03:25 (implementation, before any result).** The first launch crashed: contexts reach
+~3,300 tokens, which exceeds the RoPE position buffer. The buffer now has a proven upper bound (`ctx_maxlen`).
+Candidate names longer than 160 chars (premises) or 40 chars (locals) are dropped; such names are rare. Nothing
+else changed.

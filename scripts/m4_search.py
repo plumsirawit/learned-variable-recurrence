@@ -83,7 +83,7 @@ class PtrPolicy:
         self.dev = torch.device(device)
         s = self.sp
         self.m = P.PtrGen(self.nv, d=s.get("d", 320), L=s.get("L", 4), h=s.get("h", 8), ffn=s.get("ffn", 1280),
-                          maxlen=s.get("goal_max", 1000) + 32 * 60 + P.TAC_MAX + 8).to(self.dev)
+                          maxlen=P.ctx_maxlen(s)).to(self.dev)
         self.m.load_state_dict(torch.load(Path(run) / "weights.pt", map_location=self.dev)); self.m.eval()
         self.ret = RP.Retriever(s.get("retriever", "ret_v0"), device)
         self.ctx = (None, None)

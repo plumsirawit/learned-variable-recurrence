@@ -42,6 +42,11 @@ IDENT = re.compile(r"(?<![\w.'])([A-Za-z_][\w'!?₀-₉]*(?:\.[A-Za-z_][\w'!?₀
 TAC_MAX = 256                                    # target length after expanding copied names
 
 
+def ctx_maxlen(sp):
+    """Upper bound on sequence length: goal + K premise names (<=160 chars) + local names (<=40) + target."""
+    return sp.get("goal_max", 1000) + 4 + sp.get("K", 32) * 161 + sp.get("n_local", 24) * 41 + TAC_MAX + 8
+
+
 def build_context(goal, cands, goal_max):
     """Context string and, per candidate, the char index of its last character."""
     tail = "\n⊣ " + " ".join(cands)
@@ -54,8 +59,8 @@ def build_context(goal, cands, goal_max):
 
 
 def candidates(goal, ret_names, K, n_local):
-    loc = [n for n in dict.fromkeys(local_names(goal)) if re.fullmatch(r"[A-Za-z_][\w'₀-₉]*", n)][:n_local]
-    prem = [n for n in ret_names[:K] if n not in loc]
+    loc = [n for n in dict.fromkeys(local_names(goal)) if re.fullmatch(r"[A-Za-z_][\w'₀-₉]*", n) and len(n) <= 40][:n_local]
+    prem = [n for n in ret_names[:K] if n not in loc and len(n) <= 160]
     return prem + loc, len(prem)
 
 
@@ -252,7 +257,7 @@ def main():
     random.Random(0).shuffle(dv)
     dev_ex = [encode_example(g, t, r, vocab, sp, gd) for g, t, r, gd in dv[:512]]
     m = PtrGen(nv, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8), ffn=sp.get("ffn", 1280),
-               maxlen=sp.get("goal_max", 1000) + 32 * 60 + TAC_MAX + 8).to(dev)
+               maxlen=ctx_maxlen(sp)).to(dev)
     n_params = sum(p.numel() for p in m.parameters())
     cov = sum(any(isinstance(y, tuple) for _, y in e["tgt"]) for e in dev_ex) / len(dev_ex)
     print(f"train {len(tr)} dev {len(dv)} params {n_params} dev records with >=1 pointer target {cov:.3f}", flush=True)
