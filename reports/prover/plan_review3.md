@@ -104,3 +104,18 @@ At lr 1e-3, 5 of 6 5M runs failed.
 2. Q3a teacher-forced diagnostic: ~1 h, GPU-light. Q3a search diagnostic after the v1 k = 32 and miniF2F runs.
 3. Q1 lr sweep and longer-training arms launched in parallel on spare GPU (small jobs).
 4. Q3b (pointer-based structured tactics): engineering ~1 day. Then Q2 encoders and variants.
+
+## Q2 preparation notes (16 Dec 04:40)
+
+- **Import graph exported** (`scripts/export_imports.lean`, 11,220 modules). Accessibility helper:
+  `scripts/accessible.py`, transitive closure as bitsets. Same-module declaration order is not checked.
+- **Test records with labels (9,642):**
+  - **27.3% of the retrieved top-32 premises are not accessible** from the record's file, i.e. not in its import
+    closure. Filtering frees roughly a quarter of the candidate slots for free.
+  - **Only 93.0% of the gold labels are accessible.** The remaining 7% are almost certainly label noise from
+    suffix resolution: an ambiguous short name resolved to the wrong namespace. Accessibility can therefore also
+    clean labels: resolve ambiguous suffixes to the accessible candidate.
+- **Corpus gap:** `export_premises.lean` exported only `Mathlib.*` modules. Lemmas from Lean core, Std and
+  Batteries (e.g. many `Nat.*`/`List.*` basics) are missing from the corpus and the labels. Q2 will re-export
+  with all modules in the environment and re-label. This is a known limitation of `ret_v0` and of every v1/Q3
+  result that uses it.
