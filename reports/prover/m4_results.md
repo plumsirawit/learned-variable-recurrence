@@ -152,3 +152,19 @@ k = 32 (secondary) and miniF2F neural searches are running.
    with other jobs (disclosed in plan_review3.md). Absolute k = 32 numbers are therefore a lower bound under
    contention.
 4. **Union of every Mathlib method so far** (portfolio, v0, v1 at k = 8 and k = 32): **236 / 4,680 (5.0%).**
+
+## 16 Dec 09:15: additional baseline, portfolio + `grind` (disclosed extra; the frozen portfolio is unchanged)
+
+`grind` is a Lean core automation tactic. It was missing from the frozen one-shot portfolio, and the miniF2F neural
+results showed that it matters. It is now run as an extra baseline under the same search harness.
+
+| Mathlib test (4,680) | verified |
+|---|---|
+| frozen portfolio | 148 |
+| **portfolio + grind** | **176** (+28, all solved by `grind`) |
+| best neural, v1 +auto k = 32 | 169 |
+| neural-only proofs not found by portfolio + grind | 62 |
+| union of all methods | 238 (5.1%) |
+
+Against the stronger baseline, the best neural search (169) is **slightly below** portfolio + grind (176). The
+methods are complementary: 62 neural-only proofs.

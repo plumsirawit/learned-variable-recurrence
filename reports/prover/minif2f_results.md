@@ -53,3 +53,16 @@ Mathlib searches.
   now as an *additional* baseline, disclosed; the frozen reference stays as it is.
 - **The atomic tracks are far below the atomic one-shot reference (24).** Many miniF2F problems are closed
   numerals that `decide`/`rfl` settle in one step, and the learned policies rarely propose these bare tactics.
+
+## 16 Dec 09:15: portfolio + `grind` (extra baseline, disclosed)
+
+| split | frozen portfolio | **portfolio + grind** | best neural (v1 +auto) |
+|---|---|---|---|
+| Test | 63 | **93** | 64 |
+| Valid | 60 | **91** | – |
+
+- Of v1's 64 Test proofs, only 1 is outside portfolio + grind; across all neural arms, only 2.
+- Union of all methods on Test: 95 / 244 (38.9%).
+- **Conclusion:** on miniF2F, the earlier "neural beats portfolio" result came entirely from `grind` proposals.
+  Against a portfolio that includes `grind`, the 5M policy adds almost nothing. The honest miniF2F headline is
+  portfolio + grind = 93, with +2 from neural search.
