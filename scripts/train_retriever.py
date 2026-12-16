@@ -89,6 +89,8 @@ def pad(batch):
 
 
 def main():
+    if (P / "HOLD_Q2").exists():                         # GPU priority hold (Q3 > Q2): exit before touching the run dir
+        print("HOLD_Q2 present: not starting"); sys.exit(3)
     sp = SPEC; name = sp.get("name", "ret_v0"); out = P / name; out.mkdir(parents=True, exist_ok=True)
     dev = torch.device(sp.get("device", "cuda")); torch.manual_seed(sp.get("seed", 0))
     C = [d for d in map(json.loads, open(P / sp.get("corpus", "premises.jsonl"))) if d["kind"] == "thm"]

@@ -64,3 +64,10 @@ tokens, mean ~1,140) made training take ~1.2 s per step under GPU sharing, i.e. 
 batches, and the batches are shuffled. The data distribution and the number of examples are unchanged; only
 batch composition changes. The first `ptr_auto` run (~2 h, no evaluation reached) was stopped by me and
 restarted from scratch.
+
+**Scheduling note, 16 Dec 10:20 (no protocol change).** ptr_auto trained 30k steps (final dev pointer accuracy
+0.364; 57% of labelled gold premises are in its candidate set). Q3 searches start when the running Q2 pair finishes
+(~12:15), with 8 shards per arm. The pairs run concurrently:
+1. ptr_auto + oracle tg_atomic_v1;
+2. ptr_atomic + oracle ptr_atomic, after ptr_atomic finishes training.
+The GPU is shared with ptr_atomic training and Q1 runs, as in v1 k = 32. Timeouts are reported per arm.

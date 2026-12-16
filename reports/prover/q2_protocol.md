@@ -38,3 +38,7 @@ Each arm changes one factor against B0.
 
 Mean ± range over the 2 seeds, dev for choices and test for the report. A difference counts only if it exceeds
 both seeds' spread. Downstream use (prover search) is evaluated only with the arm chosen on dev.
+
+**Scheduling note, 16 Dec 10:20 (no protocol change).** Q3 has priority. After the seed-0 B0/B1 pair, the remaining
+six runs are held (`HOLD_Q2`: a new process exits before creating its run directory). They are relaunched one at a
+time after the first Q3 search pair. Same specs.
