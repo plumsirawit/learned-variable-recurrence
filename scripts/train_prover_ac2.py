@@ -208,6 +208,7 @@ class Net(nn.Module):
         self.blocks = nn.ModuleList(RBlock(d, h, ffn, rope=self.txt) for _ in range(nb))
         self.ln = nn.LayerNorm(d)
         self.head = nn.Linear(d, 3)
+        self.out_mult = 1.0                                     # muP readout multiplier (Q1 wave 2)
 
     def forward(self, batch, rounds=None):
         if self.txt:
@@ -235,7 +236,7 @@ class Net(nn.Module):
         z = self.ln(z)
         ptr = batch["ptr"]                                                   # [B, n-1] token/node index per lhs node
         zz = torch.gather(z, 1, ptr[..., None].expand(-1, -1, z.shape[-1]))
-        lg = self.head(zz).reshape(len(ptr), -1)                             # [B, 3 (n-1)]
+        lg = (self.head(zz) * self.out_mult).reshape(len(ptr), -1)                             # [B, 3 (n-1)]
         return lg.masked_fill(~batch["legal"], float("-inf"))
 
 
@@ -271,6 +272,32 @@ def eval_set(tag, n, d, cnt, seed):
     return items
 
 
+def grow_depth(m, old, pattern):
+    """Load a trained shallower Net into m: pattern[j] = index of the old block placed at new position j, or -1 for
+    a new identity block (attention-output and FFN-output projections zeroed: with pre-LN residual blocks the
+    network function is unchanged exactly)."""
+    sd = m.state_dict()
+    for k, v in old.items():
+        if k.startswith("blocks."):
+            continue
+        if k == "relb":
+            for j, o in enumerate(pattern):
+                sd["relb"][j] = v[o] if o >= 0 else 0.0
+        else:
+            sd[k] = v
+    for j, o in enumerate(pattern):
+        if o >= 0:
+            for k, v in old.items():
+                if k.startswith(f"blocks.{o}."):
+                    sd[f"blocks.{j}." + k[len(f"blocks.{o}."):]] = v
+    m.load_state_dict(sd)
+    with torch.no_grad():
+        for j, o in enumerate(pattern):
+            if o < 0:
+                for lin in (m.blocks[j].proj, m.blocks[j].fc2):
+                    lin.weight.zero_(); lin.bias.zero_()
+
+
 def main():
     spec = SPEC
     seed, steps, arm = spec["seed"], spec.get("steps", 6000), spec["arm"]
@@ -284,8 +311,19 @@ def main():
     m = Net(arm, d=spec.get("d", 192), h=spec.get("h", 6), ffn=spec.get("ffn", 880), r=spec.get("r", 6), nb=spec.get("nb", 4)).to(dev)
     if spec.get("init"):
         m.load_state_dict(torch.load(spec["init"], map_location=dev))
+    if spec.get("grow_from"):                               # Q1 wave 2: function-preserving depth growth
+        grow_depth(m, torch.load(Path(spec["grow_from"]) / "weights.pt", map_location=dev), spec["grow_pattern"])
     lr0 = spec.get("lr", 1e-3)
-    opt = torch.optim.AdamW(m.parameters(), lr=lr0, betas=(0.9, 0.95), weight_decay=0.01)
+    groups = [{"params": list(m.parameters()), "mult": 1.0}]
+    if spec.get("mup_base"):                                # Q1 wave 2: muP-style width scaling (Adam)
+        ratio = spec.get("d", 192) / spec["mup_base"]
+        hidden = [p for n, p in m.named_parameters() if n.startswith("blocks.") and p.dim() == 2]
+        hid = {id(p) for p in hidden}
+        groups = [{"params": hidden, "mult": 1.0 / ratio},
+                  {"params": [p for p in m.parameters() if id(p) not in hid], "mult": 1.0}]
+        nn.init.zeros_(m.head.weight); nn.init.zeros_(m.head.bias)
+        m.out_mult = 1.0 / ratio
+    opt = torch.optim.AdamW(groups, lr=lr0, betas=(0.9, 0.95), weight_decay=0.01)
     n_params = sum(p.numel() for p in m.parameters())
     erng = random.Random(seed + 99)
     PROOFS = []
@@ -499,7 +537,7 @@ def main():
     skipped = 0; exs = None
     for st in range(1, steps + 1):
         for g in opt.param_groups:
-            g["lr"] = lr0 * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * st / steps))) * min(1.0, st / max(1, spec.get("warmup", 0)))
+            g["lr"] = lr0 * g.get("mult", 1.0) * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * st / steps))) * min(1.0, st / max(1, spec.get("warmup", 0)))
         exs = None
         if ei and st % ei.get("every", 50) == 1:
             ei_refresh()
