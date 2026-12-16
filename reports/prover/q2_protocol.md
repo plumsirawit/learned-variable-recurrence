@@ -1,0 +1,40 @@
+# Q2 protocol: LVR-Retriever wave 1 (encoders and multi-positive loss)
+
+Frozen 16 Dec 07:35 CET, before any Q2 neural run. Plan: `plan_review3.md`. Trainer:
+`scripts/train_retriever.py`.
+
+## Benchmark (v2 data)
+
+- **Corpus:** all 332,634 theorems of Init, Std, Batteries and Mathlib (`premises_all.jsonl`).
+- **Labels:** `premises2` (accessibility-aware resolution).
+- **Selection set:** a fixed seed-0 sample of 3,000 labelled dev records.
+- **Final report:** a fixed seed-0 sample of 3,000 labelled test records, never used for choices.
+- **Metrics:**
+  - R@{1,10,64} (fraction of gold found), any@{1,10,64}, MRR@64;
+  - all repeated with **accessibility filtering** at evaluation (`acc_*`): the retrieved list is restricted to
+    premises importable from the record's file, re-ranked from the top 512.
+- **Non-neural baseline:** BM25 on the same v2 dev sample: R@10 15.8, R@64 26.8, any@64 37.2.
+
+## Wave 1 arms (`configs/q2_wave1.jsonl`; seeds 0 and 1; 20k steps; bs 512; lr 5e-4; warmup 1000)
+
+Each arm changes one factor against B0.
+
+| arm | encoder | loss | params |
+|---|---|---|---|
+| B0bi | bidirectional transformer, mean pool (= ret_v0 recipe) | single-positive InfoNCE | 4.80M |
+| B1bimp | same | **multi-positive** InfoNCE (all gold of a record are positives; never negatives) | 4.80M |
+| B2gpt | **causal (GPT-style)**, last-token pool | single-positive | 4.80M |
+| B3tied | **weight-tied recurrent**: 1 block × 4 applications at d416 | single-positive | 4.75M |
+
+## Wave 2 (separately frozen later)
+
+- Graph encoder over Lean Expr trees (needs a structured Expr export).
+- Hard negatives (BM25 and self).
+- Accessibility filtering at training time.
+- Cross-encoder reranker over the top 64.
+- Tactic-conditioned retrieval (query = goal + tactic head/template).
+
+## Reading
+
+Mean ± range over the 2 seeds, dev for choices and test for the report. A difference counts only if it exceeds
+both seeds' spread. Downstream use (prover search) is evaluated only with the arm chosen on dev.

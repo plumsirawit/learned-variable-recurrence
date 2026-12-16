@@ -1,0 +1,8 @@
+{"name": "q2_B0bi_s0", "seed": 0, "corpus": "premises_all.jsonl", "labels": "premises2", "steps": 20000, "bs": 512, "eval_every": 5000}
+{"name": "q2_B1bimp_s0", "seed": 0, "corpus": "premises_all.jsonl", "labels": "premises2", "steps": 20000, "bs": 512, "eval_every": 5000, "multipos": true}
+{"name": "q2_B2gpt_s0", "seed": 0, "corpus": "premises_all.jsonl", "labels": "premises2", "steps": 20000, "bs": 512, "eval_every": 5000, "causal": true}
+{"name": "q2_B3tied_s0", "seed": 0, "corpus": "premises_all.jsonl", "labels": "premises2", "steps": 20000, "bs": 512, "eval_every": 5000, "tied": 4, "d": 416, "ffn": 1664}
+{"name": "q2_B0bi_s1", "seed": 1, "corpus": "premises_all.jsonl", "labels": "premises2", "steps": 20000, "bs": 512, "eval_every": 5000}
+{"name": "q2_B1bimp_s1", "seed": 1, "corpus": "premises_all.jsonl", "labels": "premises2", "steps": 20000, "bs": 512, "eval_every": 5000, "multipos": true}
+{"name": "q2_B2gpt_s1", "seed": 1, "corpus": "premises_all.jsonl", "labels": "premises2", "steps": 20000, "bs": 512, "eval_every": 5000, "causal": true}
+{"name": "q2_B3tied_s1", "seed": 1, "corpus": "premises_all.jsonl", "labels": "premises2", "steps": 20000, "bs": 512, "eval_every": 5000, "tied": 4, "d": 416, "ffn": 1664}

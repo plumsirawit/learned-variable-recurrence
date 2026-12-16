@@ -34,10 +34,13 @@ GMAX, PMAX = 256, 96
 
 
 class Enc(nn.Module):
-    def __init__(self, nv, d=256, L=4, h=8, ffn=1024, maxlen=GMAX + 1):
+    def __init__(self, nv, d=256, L=4, h=8, ffn=1024, maxlen=GMAX + 1, causal=False, tied=0):
+        """causal: GPT-style causal attention with last-token pooling; tied=R: one block applied R times
+        (weight-tied / recurrent encoder), L ignored."""
         super().__init__()
+        self.causal, self.tied = causal, tied
         self.emb = nn.Embedding(nv, d)
-        self.blocks = nn.ModuleList(Block(d, h, ffn) for _ in range(L))
+        self.blocks = nn.ModuleList(Block(d, h, ffn) for _ in range(1 if tied else L))
         self.ln = nn.LayerNorm(d)
         hd = d // h
         inv = 1.0 / (10000 ** (torch.arange(0, hd, 2).float() / hd))
@@ -60,10 +63,17 @@ class Enc(nn.Module):
     def forward(self, ids):
         keep = ids != PAD
         mask = keep[:, None, None, :]
+        if self.causal:
+            T = ids.shape[1]
+            mask = mask & torch.ones(T, T, dtype=torch.bool, device=ids.device).tril()[None, None]
         x = self.emb(ids)
-        for b in self.blocks:
+        for b in (list(self.blocks) * self.tied if self.tied else self.blocks):
             x = b(x, self.rope, mask=mask)
-        x = self.ln(x) * keep[..., None]
+        x = self.ln(x)
+        if self.causal:                                  # last real token (right padding)
+            last = keep.sum(1) - 1
+            return F.normalize(x[torch.arange(x.shape[0], device=x.device), last], dim=-1)
+        x = x * keep[..., None]
         return F.normalize(x.sum(1) / keep.sum(1, keepdim=True).clamp(min=1), dim=-1)
 
 
@@ -81,12 +91,15 @@ def pad(batch):
 def main():
     sp = SPEC; name = sp.get("name", "ret_v0"); out = P / name; out.mkdir(parents=True, exist_ok=True)
     dev = torch.device(sp.get("device", "cuda")); torch.manual_seed(sp.get("seed", 0))
-    C = [d for d in map(json.loads, open(P / "premises.jsonl")) if d["kind"] == "thm"]
+    C = [d for d in map(json.loads, open(P / sp.get("corpus", "premises.jsonl"))) if d["kind"] == "thm"]
+    LS = sp.get("labels", "premises")                    # label files {split}_{LS}.jsonl.gz
     names = [d["name"] for d in C]; idx = {n: i for i, n in enumerate(names)}
     docs = [d["name"] + " " + d["type"] for d in C]
     recs = [json.loads(l) for l in gzip.open(DS / "train.jsonl.gz", "rt")]
-    labs = [json.loads(l) for l in gzip.open(DS / "train_premises.jsonl.gz", "rt")]
+    labs = [json.loads(l) for l in gzip.open(DS / f"train_{LS}.jsonl.gz", "rt")]
     pairs = [(r["goal"], idx[n]) for r, L in zip(recs, labs) for n in L["thms"] if n in idx]
+    grecs = [(r["goal"], [idx[n] for n in L["thms"] if n in idx]) for r, L in zip(recs, labs)]
+    grecs = [x for x in grecs if x[1]]                   # multi-positive sampling unit: one record, all its gold
     # vocabulary
     from collections import Counter
     cnt = Counter()
@@ -105,7 +118,10 @@ def main():
             goal_cache[g] = enc_text(g, vocab, GOAL, GMAX, True)
         return goal_cache[g]
 
-    m = Enc(len(vocab) + 4, d=sp.get("d", 256), L=sp.get("L", 4), h=sp.get("h", 8), ffn=sp.get("ffn", 1024)).to(dev)
+    m = Enc(len(vocab) + 4, d=sp.get("d", 256), L=sp.get("L", 4), h=sp.get("h", 8), ffn=sp.get("ffn", 1024),
+            causal=sp.get("causal", False), tied=sp.get("tied", 0)).to(dev)
+    import accessible
+    ACC = accessible.Access(sp.get("corpus", "premises.jsonl"))
     nparams = sum(p.numel() for p in m.parameters())
     print("params", nparams, flush=True)
     opt = torch.optim.AdamW(m.parameters(), lr=sp.get("lr", 5e-4), weight_decay=0.01)
@@ -114,50 +130,76 @@ def main():
         opt, lambda s: min(1, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1, s / steps))))
     rng = np.random.default_rng(sp.get("seed", 0))
 
-    def evaluate(n_eval=3000):
+    def evaluate(n_eval=3000, split="dev", full=False):
+        """R@k / any@k / MRR@64 on a fixed seed-0 sample; full=True adds accessibility-filtered metrics."""
         m.eval()
         with torch.no_grad(), torch.autocast(dev.type, dtype=torch.bfloat16):
             E = torch.cat([m(pad(doc_ids[i:i + 2048]).to(dev)).float() for i in range(0, len(doc_ids), 2048)])
-            drecs = [json.loads(l) for l in gzip.open(DS / "dev.jsonl.gz", "rt")]
-            dlabs = [json.loads(l) for l in gzip.open(DS / "dev_premises.jsonl.gz", "rt")]
+            drecs = [json.loads(l) for l in gzip.open(DS / f"{split}.jsonl.gz", "rt")]
+            dlabs = [json.loads(l) for l in gzip.open(DS / f"{split}_{LS}.jsonl.gz", "rt")]
             items = [(r, [idx[n] for n in L["thms"] if n in idx]) for r, L in zip(drecs, dlabs)]
             items = [x for x in items if x[1]]
             sel = np.random.default_rng(0).choice(len(items), min(n_eval, len(items)), replace=False)
-            K = (1, 10, 64); rec = {k: [] for k in K}; anyr = {k: [] for k in K}
-            for i in range(0, len(sel), 256):
-                chunk = [items[s] for s in sel[i:i + 256]]
-                Q = m(pad([genc(r["goal"]) for r, _ in chunk]).to(dev)).float()
-                top = (Q @ E.T).topk(64, dim=1).indices.cpu().tolist()
-                for (r, gold), t in zip(chunk, top):
-                    for k in K:
-                        hit = len(set(gold) & set(t[:k])); rec[k].append(hit / len(gold)); anyr[k].append(hit > 0)
+            K = (1, 10, 64); res = {}
+            for tag in (("", "acc_") if full else ("",)):
+                rec = {k: [] for k in K}; anyr = {k: [] for k in K}; mrr = []
+                for i in range(0, len(sel), 256):
+                    chunk = [items[s] for s in sel[i:i + 256]]
+                    Q = m(pad([genc(r["goal"]) for r, _ in chunk]).to(dev)).float()
+                    top = (Q @ E.T).topk(512 if tag else 64, dim=1).indices.cpu().tolist()
+                    for (r, gold), t in zip(chunk, top):
+                        if tag:
+                            t = [j for j in t if ACC.accessible(r["file"], names[j])]
+                        t = t[:64]
+                        for k in K:
+                            hit = len(set(gold) & set(t[:k])); rec[k].append(hit / len(gold)); anyr[k].append(hit > 0)
+                        rk = [p for p, j in enumerate(t) if j in set(gold)]
+                        mrr.append(1 / (rk[0] + 1) if rk else 0.0)
+                res.update({**{f"{tag}R@{k}": float(np.mean(rec[k])) for k in K},
+                            **{f"{tag}Rany@{k}": float(np.mean(anyr[k])) for k in K}, f"{tag}MRR@64": float(np.mean(mrr))})
         m.train()
-        return {**{f"R@{k}": float(np.mean(rec[k])) for k in K}, **{f"Rany@{k}": float(np.mean(anyr[k])) for k in K}}, E
+        return res, E
 
     log = open(out / "log.jsonl", "a"); t0 = time.time()
     for st in range(1, steps + 1):
-        b = rng.integers(0, len(pairs), bs)
-        G = pad([genc(pairs[i][0]) for i in b]).to(dev)
-        pid = [pairs[i][1] for i in b]
-        D = pad([doc_ids[p] for p in pid]).to(dev)
-        with torch.autocast(dev.type, dtype=torch.bfloat16):
-            q, k = m(G).float(), m(D).float()
-        logits = m.logit_scale.exp().clamp(max=100) * q @ k.T
-        same = torch.tensor(pid, device=dev)
-        dup = (same[:, None] == same[None, :]) & ~torch.eye(bs, dtype=torch.bool, device=dev)
-        logits = logits.masked_fill(dup, -1e4)
-        lab = torch.arange(bs, device=dev)
-        loss = (F.cross_entropy(logits, lab) + F.cross_entropy(logits.T, lab)) / 2
+        if sp.get("multipos"):
+            # multi-positive InfoNCE: sample records; one gold doc per record enters the batch; every in-batch doc
+            # that is gold for query i is a positive for i (soft target), never a negative
+            b = rng.integers(0, len(grecs), bs)
+            G = pad([genc(grecs[i][0]) for i in b]).to(dev)
+            pid = [grecs[i][1][rng.integers(len(grecs[i][1]))] for i in b]
+            D = pad([doc_ids[p] for p in pid]).to(dev)
+            with torch.autocast(dev.type, dtype=torch.bfloat16):
+                q, k = m(G).float(), m(D).float()
+            logits = m.logit_scale.exp().clamp(max=100) * q @ k.T
+            gs = [set(grecs[i][1]) for i in b]
+            Pm = torch.tensor([[p in g for p in pid] for g in gs], dtype=torch.float32, device=dev)
+            loss = (-(Pm / Pm.sum(1, keepdim=True) * F.log_softmax(logits, 1)).sum(1).mean()
+                    - (Pm.T / Pm.T.sum(1, keepdim=True) * F.log_softmax(logits.T, 1)).sum(1).mean()) / 2
+        else:
+            b = rng.integers(0, len(pairs), bs)
+            G = pad([genc(pairs[i][0]) for i in b]).to(dev)
+            pid = [pairs[i][1] for i in b]
+            D = pad([doc_ids[p] for p in pid]).to(dev)
+            with torch.autocast(dev.type, dtype=torch.bfloat16):
+                q, k = m(G).float(), m(D).float()
+            logits = m.logit_scale.exp().clamp(max=100) * q @ k.T
+            same = torch.tensor(pid, device=dev)
+            dup = (same[:, None] == same[None, :]) & ~torch.eye(bs, dtype=torch.bool, device=dev)
+            logits = logits.masked_fill(dup, -1e4)
+            lab = torch.arange(bs, device=dev)
+            loss = (F.cross_entropy(logits, lab) + F.cross_entropy(logits.T, lab)) / 2
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step(); sched.step()
         if st % 500 == 0 or st == steps:
             rec = {"step": st, "loss": round(loss.item(), 4), "s": round(time.time() - t0)}
             if st % sp.get("eval_every", 5000) == 0 or st == steps:
                 rec.update(evaluate()[0])
             log.write(json.dumps(rec) + "\n"); log.flush(); print(rec, flush=True)
-    res, E = evaluate()
+    res, E = evaluate(full=True)
+    test, _ = evaluate(split="test", full=True)
     torch.save(m.state_dict(), out / "weights.pt"); torch.save(E.half().cpu(), out / "corpus_emb.pt")
     (out / "corpus_names.json").write_text(json.dumps(names))
-    (out / "result.json").write_text(json.dumps({"spec": sp, "dev": res, "n_params": nparams,
+    (out / "result.json").write_text(json.dumps({"spec": sp, "dev": res, "test": test, "n_params": nparams,
                                                  "train_s": round(time.time() - t0)}, indent=1))
     print("final", res)
 

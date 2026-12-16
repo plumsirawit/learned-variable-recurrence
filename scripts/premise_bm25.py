@@ -47,14 +47,15 @@ def build(names, docs, k1=1.2, b=0.75):
 
 def main():
     n_eval = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
-    C = [json.loads(l) for l in open(P / "premises.jsonl")]
+    corpus = sys.argv[2] if len(sys.argv) > 2 else "premises.jsonl"; LS = sys.argv[3] if len(sys.argv) > 3 else "premises"
+    C = [json.loads(l) for l in open(P / corpus)]
     C = [d for d in C if d["kind"] == "thm"]
     names = [d["name"] for d in C]; idx = {n: i for i, n in enumerate(names)}
     t0 = time.time()
     vocab, W = build(names, [d["name"] + " " + d["type"] for d in C])
     print(f"corpus {len(C)} thms, vocab {len(vocab)}, build {time.time()-t0:.0f}s", flush=True)
     recs = [json.loads(l) for l in gzip.open(DS / "dev.jsonl.gz", "rt")]
-    labs = [json.loads(l) for l in gzip.open(DS / "dev_premises.jsonl.gz", "rt")]
+    labs = [json.loads(l) for l in gzip.open(DS / f"dev_{LS}.jsonl.gz", "rt")]
     items = [(r, [idx[n] for n in L["thms"] if n in idx]) for r, L in zip(recs, labs)]
     items = [x for x in items if x[1]]
     rng = np.random.default_rng(0); sel = rng.choice(len(items), min(n_eval, len(items)), replace=False)
@@ -77,7 +78,7 @@ def main():
     res = {"n_eval": len(sel), "corpus": len(C),
            **{f"R@{k}": float(np.mean(rec[k])) for k in K}, **{f"Rany@{k}": float(np.mean(anyr[k])) for k in K}}
     print(json.dumps(res))
-    (P / "bm25_dev.json").write_text(json.dumps(res, indent=1))
+    (P / ("bm25_dev.json" if LS == "premises" else f"bm25_dev_{LS}.json")).write_text(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":
