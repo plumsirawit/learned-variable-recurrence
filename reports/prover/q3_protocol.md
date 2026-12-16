@@ -71,3 +71,28 @@ restarted from scratch.
 1. ptr_auto + oracle tg_atomic_v1;
 2. ptr_atomic + oracle ptr_atomic, after ptr_atomic finishes training.
 The GPU is shared with ptr_atomic training and Q1 runs, as in v1 k = 32. Timeouts are reported per arm.
+
+**Bug fix, 16 Dec 11:25 (Q3a diagnostic).** `train_tacgen.greedy_batch` left-pads prompts, but TacGen had no padding
+mask, so batched greedy decoding attended to PAD tokens. After the fix, batched and single-example decoding agree
+on 15/16 examples (one bf16 tie).
+- **Unaffected:** search (`Policy.sample` decodes k copies of one goal, so there is no padding), training, and all
+  teacher-forced NLL numbers.
+- **Affected:** the diagnostic's greedy columns (`em`, `greedy_uses_gold`) and the logged `dev_em100` in training
+  logs. Neither is used for selection or in any report.
+- The NLL columns of the first run stand. The greedy columns are rerun after ptr_atomic training. The first file
+  is kept as `diag_oracle_premises_v0_greedybug.json`.
+
+**Q3a teacher-forced result (valid; 2,000 dev steps with ≥ 1 gold premise).** Mean NLL per character on the
+premise-name characters inside the tactic, with no / retrieved / oracle (gold first, shuffled) premises in context:
+
+| policy | none | retrieved | oracle |
+|---|---|---|---|
+| tg_atomic_v1 | 0.848 | 0.536 | **0.294** |
+| tg_auto_v1 | 0.798 | 0.525 | **0.291** |
+| tg_atomic_v1np (trained without premises) | 0.559 | 0.693 | 0.538 |
+
+- The premise-trained models use the context strongly when it contains the right names: oracle roughly halves
+  the NLL against retrieved.
+- tg_atomic_v1np, without context, is about as good on premise characters as v1 with retrieved context (0.559 vs
+  0.536). Retrieval as currently done adds nothing to what the model already memorised. The headroom is in
+  retrieval quality (oracle 0.29), which supports Q2.

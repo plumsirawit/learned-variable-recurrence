@@ -122,10 +122,18 @@ class TacGen(nn.Module):
         x1, x2 = x[..., ::2], x[..., 1::2]
         return torch.stack((x1 * c - x2 * s, x1 * s + x2 * c), -1).flatten(-2)
 
-    def forward(self, ids):
+    def forward(self, ids, keep=None):
+        """keep: optional (B, T) bool of real tokens; masks left padding (bug fix 16 Dec: greedy_batch padding was
+        attended to). Each position may attend to itself so pad rows stay finite."""
         x = self.emb(ids)
+        mask = None
+        if keep is not None:
+            T = ids.shape[1]
+            cau = torch.ones(T, T, dtype=torch.bool, device=ids.device).tril()
+            mask = (cau[None] & keep[:, None, :]) | torch.eye(T, dtype=torch.bool, device=ids.device)[None]
+            mask = mask[:, None]
         for b in self.blocks:
-            x = b(x, self.rope)
+            x = b(x, self.rope, mask=mask) if mask is not None else b(x, self.rope)
         return self.head(self.ln(x))
 
 
@@ -150,7 +158,7 @@ def greedy_batch(m, goals, vocab, inv, dev, maxt=TAC_MAX):
     ids = ids.to(dev); done = torch.zeros(len(pr), dtype=torch.bool, device=dev); outs = []
     for _ in range(maxt):
         with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
-            nxt = m(ids)[:, -1].argmax(-1)
+            nxt = m(ids, keep=ids != PAD)[:, -1].argmax(-1)
         nxt = torch.where(done, torch.full_like(nxt, EOS), nxt)
         outs.append(nxt); done |= nxt == EOS
         ids = torch.cat([ids, nxt[:, None]], 1)
