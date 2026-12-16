@@ -96,3 +96,16 @@ premise-name characters inside the tactic, with no / retrieved / oracle (gold fi
 - tg_atomic_v1np, without context, is about as good on premise characters as v1 with retrieved context (0.559 vs
   0.536). Retrieval as currently done adds nothing to what the model already memorised. The headroom is in
   retrieval quality (oracle 0.29), which supports Q2.
+
+**Q3 result 1, 16 Dec 13:45: oracle-premise search, tg_atomic_v1** (k = 8, all 4,680, same protocol as v1 k = 8).
+
+| context | verified |
+|---|---|
+| none (tg_atomic_v1np) | 17 |
+| retrieved (v1 primary) | 18 |
+| **oracle (gold premises first among 16)** | **21** |
+
+- Oracle vs retrieved: 13 theorems gained, 10 lost (search noise is of the same order). 120 s timeouts: 14 vs 22.
+- **Reading:** even perfect premises lift the char-level atomic policy by only about 3 theorems. This is consistent
+  with the teacher-forced diagnostic: the model's lemma-name likelihood improves, but its proposals rarely become
+  premise-using tactics that close goals. The pointer model (copying names) is the next test.
