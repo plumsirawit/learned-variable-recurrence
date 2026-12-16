@@ -1,4 +1,34 @@
-# STATUS (updated 2026-12-16 03:40 CET)
+# STATUS (updated 2026-12-16 12:05 CET)
+
+## Review-3 programme (owner, 15 Dec): Q3 → Q2 → Q1 (the M4 v1 rule fired: premises did not help)
+
+**Done today:**
+- **M4 v1 k = 32 (secondary):** atomic 29 with premises / 40 without; +auto 169.
+- **Extra baseline portfolio + grind:** Mathlib 176 / 4,680, miniF2F Test 93 / Valid 91.
+  - Best neural: Mathlib 169, miniF2F 64.
+  - Union of all methods: Mathlib 238, miniF2F 95.
+- **Q3a oracle diagnostic (teacher-forced):** oracle premises halve premise-character NLL vs retrieved
+  (0.29 vs 0.53). The no-premise model is as good as retrieved context (0.56), so the headroom is in retrieval.
+- **Bug fixed:** greedy_batch padding mask (diagnostic greedy columns only; rerun queued).
+- **Q2 data v2:** full-library corpus (445k constants incl. core); 99.2% of labels accessible.
+- **Q2 seed 0, dev:** B0 R@10 17.7 / R@64 35.4; multi-positive B1 17.9 / 37.0. Accessibility filtering adds
+  about +2 R@10 and +4 R@64. BM25 v2: 15.8 / 26.8.
+
+**Running (tmux lvr-jobs):**
+- ptr_atomic training (10k/30k; ETA ~14:15).
+- Q3 searches: q3_ptr_auto (2 OOM-crashed shards resume when the GPU frees: window q3re) and
+  q3_oracle_tg_atomic_v1.
+- Q1 wave 1, maxj 3.
+
+**Next:**
+1. ptr_atomic searches (plain + oracle) → Q3 report.
+2. Q2 remaining 6 runs (after the first Q3 search pair).
+3. Q1 wave 2 (μP / Net2Net) protocol.
+4. Micro-strategy proposal after Q3.
+
+---
+
+## Earlier status
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
