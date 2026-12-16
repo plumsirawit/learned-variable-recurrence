@@ -119,3 +119,19 @@ At lr 1e-3, 5 of 6 5M runs failed.
   Batteries (e.g. many `Nat.*`/`List.*` basics) are missing from the corpus and the labels. Q2 will re-export
   with all modules in the environment and re-label. This is a known limitation of `ret_v0` and of every v1/Q3
   result that uses it.
+
+## Q2 data v2 (16 Dec 07:45)
+
+- **Full-library corpus:** `scripts/export_premises_all.lean` exports Init, Std, Batteries and Mathlib: 445,230
+  constants, 332,634 theorems. The v1 corpus had 364,838 constants and 278,318 theorems.
+- **Labels v2:** `premise_labels.py v2`. Ambiguous suffix resolutions keep only candidates importable from the
+  record's file.
+
+  | | v1 labels | v2 labels |
+  |---|---|---|
+  | test labels accessible | 93.0% | **99.2%** |
+  | test labels from Lean core (`Init`) | – (missing) | 8.6% |
+  | train records with ≥ 1 label | 256k | 267k |
+  | labels per record | 1.08 | 1.15 |
+- v1 labels and `ret_v0` stay unchanged for the frozen v1/Q3 protocols. Q2 retrievers use the v2 corpus and
+  labels, and are always reported with BM25 on the same v2 benchmark.

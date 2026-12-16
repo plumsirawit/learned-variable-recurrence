@@ -10,6 +10,7 @@ An identifier in the tactic text is resolved against the exported Mathlib consta
 Theorems only. Definitions are reported separately as `defs`, for unfold/simp.
 Writes {split}_premises.jsonl.gz with the record index and its labels, plus label_stats.json."""
 import gzip
+import sys
 import json
 import re
 import collections
@@ -22,9 +23,14 @@ KEYWORDS = {"at", "with", "only", "using", "fun", "by", "in", "this", "if", "the
             "from", "rfl", "_", "generalizing", "says"}
 
 
+V2 = len(sys.argv) > 1 and sys.argv[1] == "v2"   # v2: all libraries (Init/Std/Batteries/Mathlib) + accessibility
+CORPUS = "premises_all.jsonl" if V2 else "premises.jsonl"
+ACC = None
+
+
 def load():
     full, suff = {}, collections.defaultdict(list)
-    for l in open(P / "premises.jsonl"):
+    for l in open(P / CORPUS):
         d = json.loads(l)
         full[d["name"]] = d
         parts = d["name"].split(".")
@@ -33,10 +39,13 @@ def load():
     return full, suff
 
 
-def resolve(ident, goal, full, suff):
+def resolve(ident, goal, full, suff, file=None):
     if ident in full:
         return [ident]
     c = suff.get(ident, [])
+    if ACC is not None and file and len(c) > 1:           # v2: keep only candidates importable from the file
+        acc = [n for n in c if ACC.accessible(file, n)]
+        c = acc if acc else c
     if len(c) <= 1:
         return c
     pref = [n for n in c if n.rsplit(".", len(ident.split(".")))[0].split(".")[-1] in goal]
@@ -55,7 +64,7 @@ def local_names(goal):
     return out
 
 
-def labels(tactic, goal, full, suff):
+def labels(tactic, goal, full, suff, file=None):
     global TACTICS
     if TACTICS is None:
         import sys
@@ -73,25 +82,30 @@ def labels(tactic, goal, full, suff):
             continue
         if tok not in full and re.fullmatch(r"h[\w']{0,5}", tok):   # hypothesis-like names introduced by the tactic
             continue
-        for n in resolve(tok, goal, full, suff):
+        for n in resolve(tok, goal, full, suff, file):
             (thms if full[n]["kind"] == "thm" else defs).add(n)
     return sorted(thms), sorted(defs)
 
 
 def main():
+    global ACC
     full, suff = load()
+    if V2:
+        import accessible
+        ACC = accessible.Access(CORPUS)
+    sfx = "2" if V2 else ""
     stats = {"n_constants": len(full), "n_thm": sum(d["kind"] == "thm" for d in full.values())}
     for split in ("train", "dev", "test"):
         cnt = collections.Counter(); n = 0
-        with gzip.open(DS / f"{split}_premises.jsonl.gz", "wt") as out:
+        with gzip.open(DS / f"{split}_premises{sfx}.jsonl.gz", "wt") as out:
             for i, l in enumerate(gzip.open(DS / f"{split}.jsonl.gz", "rt")):
                 r = json.loads(l)
-                t, d = labels(r["tactic"], r["goal"], full, suff)
+                t, d = labels(r["tactic"], r["goal"], full, suff, r["file"])
                 out.write(json.dumps({"i": i, "thms": t, "defs": d}) + "\n")
                 n += 1; cnt["with_thm"] += bool(t); cnt["n_thm_labels"] += len(t)
                 cnt[f"with_thm_{r['cls']}"] += bool(t); cnt[f"n_{r['cls']}"] += 1
         stats[split] = dict(cnt, records=n)
-    (DS / "premise_label_stats.json").write_text(json.dumps(stats, indent=1))
+    (DS / f"premise_label_stats{sfx}.json").write_text(json.dumps(stats, indent=1))
     print(json.dumps(stats, indent=1))
 
 

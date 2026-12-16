@@ -11,13 +11,13 @@ P = Path("/tmp/lvr-spongn/premises")
 
 
 class Access:
-    def __init__(self):
+    def __init__(self, corpus="premises.jsonl"):
         rows = [json.loads(l) for l in open(P / "imports.jsonl")]
         self.idx = {r["module"]: i for i, r in enumerate(rows)}
         self.imp = [[self.idx[m] for m in r["imports"] if m in self.idx] for r in rows]
         sys.setrecursionlimit(100000)
         self._clos = {}
-        mods = {d["name"]: d["module"] for d in map(json.loads, open(P / "premises.jsonl"))}
+        mods = {d["name"]: d["module"] for d in map(json.loads, open(P / corpus))}
         self.pmod = {n: self.idx.get(m, -1) for n, m in mods.items()}
 
     def closure(self, i):
