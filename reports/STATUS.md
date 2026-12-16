@@ -1,4 +1,4 @@
-# STATUS (updated 2026-12-15 18:40 CET)
+# STATUS (updated 2026-12-16 03:40 CET)
 
 - **Incident (fixed 14:37):** the CPU-only v2 jobs were each creating a 426 MiB CUDA context on the shared GPU. Since PyTorch 2.x, Adam.step calls torch.accelerator.current_stream(), which initialises CUDA. That made 9 contexts, about 3.8 GiB. From 14:20, newly launched runs crashed with CUDA OOM, and the queue logged them as rc=0 because of a `$?` bug. The other user's job (41 GiB) was unaffected and kept running. Fix: train_v2.py and probe_v2.py set CUDA_VISIBLE_DEVICES="" before importing torch, the runner scripts also set it, and the rc logging is fixed. All my jobs were killed and the queue relaunched in `lvr-jobs:v2Aq`. Runs resume from ckpt.pt (RNG state restored; at most 500 steps redone). The v1 GPU orchestrator `lvr-jobs:matrix` was stopped for good (owner asked for no GPU use; v2 is the primary track).
 - **v2-A (13/46 done at 16:40; seed 17 complete for T1, T2, T4), full dev:**
@@ -132,3 +132,12 @@ _Last update: 2026-12-12 03:40 CET (Claude)_
     (GR-5M scaling); plan in reports/prover/plan_review3.md.
   - miniF2F automation reference: 63/244 Test.
   - Retriever ret_v0: R@10 19.2 vs BM25 17.1.
+- 15 Dec 18:00: owner request → plan_review3.md (Q1/Q2/Q3; the rule fired → Q3 first).
+- 16 Dec 03:40: **Q3 underway** (q3_protocol.md frozen 03:17).
+  - Pre-analysis: closed templates cover too little (top 1,000 → 40%), so a pointer/copy mechanism is used.
+    Gold premises are in retrieved top-16 for only 36% of records, top-32 for 52%.
+  - `ptr_auto` is training. `ptr_atomic` starts after the v1 k = 32 searches (it ran out of GPU memory next to
+    them).
+  - Then come miniF2F neural searches (2 shards per arm) and the teacher-forced oracle diagnostic.
+  - The v1 k = 32 secondary searches finished one arm (v1np); the other two are ~80% done. They run to
+    completion; the subset amendment is not needed.
