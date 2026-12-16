@@ -266,8 +266,18 @@ def main():
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1, s / steps))))
     log = open(out / "log.jsonl", "a"); t0 = time.time()
+    pool = []
     for st in range(1, steps + 1):
-        exs = [(lambda g, t, r, gd: encode_example(g, t, r, vocab, sp, gd))(*random.choice(tr)) for _ in range(bs)]
+        if sp.get("bucket"):                       # length bucketing: 16 batches drawn at once, sorted by length
+            if not pool:
+                big = [(lambda g, t, r, gd: encode_example(g, t, r, vocab, sp, gd))(*random.choice(tr)) for _ in range(bs * 16)]
+                big.sort(key=lambda e: len(e["ids"]) + len(e["tgt"]))
+                pool = [big[i:i + bs] for i in range(0, len(big), bs)]; random.shuffle(pool)
+            exs = pool.pop()
+        else:
+            exs = [(lambda g, t, r, gd: encode_example(g, t, r, vocab, sp, gd))(*random.choice(tr)) for _ in range(bs)]
+        if st == 50:
+            print(f"timing: 50 steps in {time.time() - t0:.1f}s", flush=True)
         loss, _, _ = loss_fn(m, collate(exs, dev, nv), nv)
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step(); sched.step()
         if st % sp.get("eval_every", 5000) == 0 or st == steps:
