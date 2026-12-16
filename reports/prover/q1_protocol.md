@@ -60,3 +60,31 @@ It is deferred, and this is disclosed.
 plateaus ⇒ "optimisation, not architecture". grow-GRdeep is also compared with cont-GR2M at matched extra steps.
 
 **Scheduling:** starts when the Q3 searches finish (lowest priority), maxj 2, alongside wave 1.
+
+## Interim result, 17 Dec 01:00 (seeds 17 and 18; seed 19 pending)
+
+Dev greedy solve (%), cells n6d4 / n7d4 / n8d4 / n10d4.
+
+| run | seed 17 | seed 18 |
+|---|---|---|
+| GR2M, stage 1c (lr 3e-4) | 98 / 65 / 42 / 24 | 98 / 66 / 39 / 22 |
+| GR5M, stage 1c (lr 3e-4) | 99 / 66 / 32 / 18 | **13 / 4 / 6 / 4 (plateau)** |
+| GR5M lr 5e-4 | 95 / 52 / 31 / 20 | **4 / 2 / 1 / 0 (plateau)** |
+| GR5M lr 2e-4 | **100 / 74 / 53 / 35** | **100 / 77 / 52 / 35** |
+| GR5M lr 1e-4 | 100 / 68 / 41 / 20 | 100 / 77 / 54 / 30 |
+| GR5M lr 5e-5 | 100 / 68 / 47 / 27 | 100 / 67 / 42 / 30 |
+| GR5M, 60k steps at 3e-4 | 100 / 75 / 38 / 27 | running |
+| GR2M, 60k steps at 3e-4 | 100 / 77 / 47 / 28 | running |
+| GR 10 blocks (d192), lr 3e-4 | 100 / 77 / 47 / 29 | running |
+| wave 2: μP GR5M (base 192, lr 3e-4) | 99 / 60 / 32 / 23 | running |
+| wave 2: μP GR2M (base check) | 96 / 56 / 34 / 19 | running |
+| wave 2: depth growth GR2M → 10 blocks, +15k | 100 / 70 / 46 / 24 | queued |
+| wave 2: GR2M continuation control, +15k | 100 / 65 / 44 / 23 | queued |
+
+**Reading (two seeds):**
+- The GR-5M "scaling failure" is an optimisation failure caused by the learning rate.
+- At lr ≥ 3e-4, GR5M can fall into a plateau: seed 18 failed at both 3e-4 and 5e-4.
+- At lr 1e-4 to 2e-4, both seeds train normally, and GR5M beats GR2M at the larger sizes: n10d4 35 vs 22–24 at lr 2e-4.
+- Our μP-style variant (hidden lr × 192/d, zero readout, logit multiplier), run at the base lr 3e-4, does not reproduce this gain; it is worse than plain GR5M at a lower lr. The width-scaled learning rate alone (lr 2e-4 ≈ 3e-4 × 192/320 = 1.8e-4) is what matters here.
+- Depth growth vs continuation (seed 17): 70 / 46 / 24 vs 65 / 44 / 23, a small edge that needs seeds 18 and 19.
+- The verdict waits for seed 19, per the protocol.
