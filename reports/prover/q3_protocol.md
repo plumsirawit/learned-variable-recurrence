@@ -151,3 +151,13 @@ Paired comparisons, exact McNemar on the theorems gained and lost:
 1. **Oracle premises:** the gap to perfect retrieval is real in likelihood (premise-character NLL 0.54 → 0.29) but small in proofs. Oracle context gives +3 (char-level) and +5 (pointer) theorems out of 4,680, and neither difference is significant.
 2. **Pointer-based argument filling:** at ~5M parameters it matches character-level generation (19 vs 18 atomic, 137 vs 143 +auto); it does not beat it. Copying names solves the spelling problem but not the problem of choosing a useful step.
 3. **Bottleneck:** at this scale the atomic Mathlib bottleneck is choosing the step (tactic structure and which goal decomposition to apply), not naming premises. Better retrieval (Q2) helps the likelihood, but by these numbers it cannot move proof counts by more than a few theorems on its own. This supports moving to learned micro-strategies (proposal_micro_strategies.md) and keeping Q2 as a supporting track rather than the main lever.
+
+**Q3a greedy columns, rerun with the fixed greedy_batch (16 Dec 22:25; n 2,000 dev records).** Each cell gives greedy uses a gold premise / exact match:
+
+| policy | none | retrieved | oracle |
+|---|---|---|---|
+| tg_atomic_v1 | 0.7% / 0.05% | 7.2% / 0.2% | 13.3% / 0.4% |
+| tg_auto_v1 | 1.4% / 0.05% | 6.3% / 0.15% | 13.9% / 0.1% |
+| tg_atomic_v1np | 6.1% / 0.65% | 1.7% / 0.05% | 1.9% / 0.05% |
+
+Oracle context doubles how often the greedy tactic names a gold premise (7% → 13–14%). Exact-match tactics stay below 0.5% in every setting. This matches the search result: the premise is named more often, but the rest of the tactic is rarely right.

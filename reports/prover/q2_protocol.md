@@ -42,3 +42,14 @@ both seeds' spread. Downstream use (prover search) is evaluated only with the ar
 **Scheduling note, 16 Dec 10:20 (no protocol change).** Q3 has priority. After the seed-0 B0/B1 pair, the remaining
 six runs are held (`HOLD_Q2`: a new process exits before creating its run directory). They are relaunched one at a
 time after the first Q3 search pair. Same specs.
+
+**Seed 0 progress (16 Dec 23:15), dev split.** Columns are R@10 / R@64 / MRR@64 / accessible-filtered R@10 / accessible-filtered R@64:
+
+| arm | R@10 | R@64 | MRR@64 | acc R@10 | acc R@64 |
+|---|---|---|---|---|---|
+| BM25 v2 | 15.8 | 26.8 | – | – | – |
+| B0 bidirectional | 17.7 | 35.4 | 11.2 | 19.4 | 39.5 |
+| B1 bidirectional + multi-positive | 17.9 | 37.0 | 11.8 | 20.0 | 40.6 |
+| B2 GPT-style (causal, last-token pool) | 16.1 | 34.8 | 10.6 | 18.0 | 38.4 |
+
+B3 (tied recurrent) s0 is running, followed by all seed-1 runs. Choices are made on dev; test is reported only in the final table.
