@@ -34,3 +34,22 @@
 
 The neural search (v0 and v1 policies, same search as the Mathlib protocol) starts automatically after the v1
 Mathlib searches.
+
+## 16 Dec 08:40: neural search on miniF2F Test (v0/v1 policies; Mathlib protocol search: k = 8, 32 expansions, 120 s, 10 s per tactic)
+
+| policy | track | verified / 244 | strict atomic | not solved by portfolio |
+|---|---|---|---|---|
+| automation portfolio (reference) | +auto | 63 | 24 (`rfl`/`decide`/`trivial` one-shot) | – |
+| v0 | atomic | 2 | 2 | 0 |
+| v1 + premises | atomic | 9 | 9 | 0 |
+| v1 no premises | atomic | 15 | 15 | 0 |
+| v0 | +auto | 57 | 6 | 16 |
+| v1 + premises | +auto | 64 | 5 | 19 |
+| **union portfolio ∪ all neural** | | **88 (36.1%)** | | |
+
+- No proof was REPL-closed but rejected by the file check.
+- **Portfolio gap found.** Most neural-only solves use `grind`. `grind` is a strong Lean automation tactic, and it
+  is not in the frozen one-shot portfolio. The fair comparison needs a portfolio that includes `grind`. It is run
+  now as an *additional* baseline, disclosed; the frozen reference stays as it is.
+- **The atomic tracks are far below the atomic one-shot reference (24).** Many miniF2F problems are closed
+  numerals that `decide`/`rfl` settle in one step, and the learned policies rarely propose these bare tactics.

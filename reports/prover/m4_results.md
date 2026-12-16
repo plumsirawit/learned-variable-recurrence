@@ -135,3 +135,20 @@ from "the char-level generator cannot use names it is given".
   stopped by me because GPU memory reached 45/46 GB next to the frozen k = 32 searches.
 
 k = 32 (secondary) and miniF2F neural searches are running.
+
+## 16 Dec 08:40: M4 v1 secondary result, k = 32 (same protocol, all 4,680)
+
+| arm | k = 8 verified | **k = 32 verified** | k = 32: queue exhausted / 120 s timeout |
+|---|---|---|---|
+| v1 atomic + premises | 18 | **29** | 68.1% / 31.1% |
+| v1 atomic, no premises | 17 | **40** | 78.9% / 20.3% |
+| v1 +automation + premises | 143 | **169** | 65.6% / 30.8% |
+
+1. **Wider sampling helps a lot.** +11, +23 and +26 theorems. The k = 8 searches were starved for valid
+   candidates.
+2. **Premises still do not help; at k = 32 they hurt the atomic track (29 vs 40).** This is consistent with the
+   Q3a smoke test: the char-level model does not use names it is given.
+3. **At k = 32 the 120 s budget starts to bind** (20–31% timeouts). The k = 32 runs shared the GPU overnight
+   with other jobs (disclosed in plan_review3.md). Absolute k = 32 numbers are therefore a lower bound under
+   contention.
+4. **Union of every Mathlib method so far** (portfolio, v0, v1 at k = 8 and k = 32): **236 / 4,680 (5.0%).**
