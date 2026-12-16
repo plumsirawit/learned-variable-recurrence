@@ -1,6 +1,6 @@
 # Proposal: learned variable-duration micro-strategies (macro-actions) for LVR-Prover
 
-Draft, 15 Dec 17:45. It will be finalised with the M4 v1 numbers; nothing here is run yet. Per the week plan,
+Draft 15 Dec 17:45; section 1 updated 16 Dec 19:45 with the M4 v1 and Q3 results. Nothing here is run yet. Per the week plan,
 this is the proposal after the v1 baseline. The scale-up to 20M/50M stays deferred.
 
 ## 1. What the v1 evidence says
@@ -17,8 +17,11 @@ this is the proposal after the v1 baseline. The scale-up to 20M/50M stays deferr
      sampled atomic step fails.
    - Automation tactics are human-designed, variable-duration programs. Under the review's framing, a learned
      system gets no credit for them.
-3. **Premise access and step validity are the immediate bottleneck.** This is the v1 question. Macros do not
-   replace premise selection; they change the unit of decision.
+3. **Premise naming is not the main bottleneck; step choice is** (M4 v1 + Q3, q3_protocol.md).
+   - v1 atomic k8: 18 with retrieved premises, 17 without premises.
+   - Oracle (gold) premises: 21 char-level, 24 pointer. Pointer copying of names: 19, against char-level 18. No difference is significant (McNemar p ≥ 0.38).
+   - Oracle premises halve the premise-name NLL, but the policy still rarely proposes a premise-using step that closes a goal.
+   - Macros do not replace premise selection, but they target the part that actually limits the atomic track: choosing a productive multi-step decomposition.
 
 ## 2. Hypothesis
 
