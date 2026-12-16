@@ -160,7 +160,7 @@ def search(R, ps0, goal0, pol, sp):
     while pq and exp < sp.get("max_exp", 32) and time.time() - t0 < sp.get("max_s", 60):
         negl, _, ps, goal, tr = heapq.heappop(pq); exp += 1
         if pol is None:
-            cands = [(t, 0.0) for t in PORTFOLIO] if not tr else []
+            cands = [(t, 0.0) for t in PORTFOLIO + sp.get("extra", [])] if not tr else []
         else:
             cands = pol.sample(goal, sp.get("k", 8), sp.get("temp", 1.0))
         for tac, l in cands:
