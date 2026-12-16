@@ -109,3 +109,19 @@ premise-name characters inside the tactic, with no / retrieved / oracle (gold fi
 - **Reading:** even perfect premises lift the char-level atomic policy by only about 3 theorems. This is consistent
   with the teacher-forced diagnostic: the model's lemma-name likelihood improves, but its proposals rarely become
   premise-using tactics that close goals. The pointer model (copying names) is the next test.
+
+**Q3 result 2, 16 Dec 14:35: pointer generator, +automation track** (ptr_auto, k = 8, all 4,680).
+
+| policy | verified | strict atomic | 120 s timeouts |
+|---|---|---|---|
+| char-level v1 + premises (tg_auto_v1, k = 8 primary) | 143 | 7 | 16 |
+| **pointer generator (ptr_auto)** | **137** | 7 | 51 |
+
+- ptr vs v1: 35 theorems gained, 41 lost. 17 ptr proofs are outside portfolio + grind. 3 were REPL-solved but
+  rejected by the file check.
+- **No gain from pointer copying at this scale.**
+- Caveats:
+  1. 3× more timeouts. The 32-name candidate context makes each policy call slower, and the search ran under
+     heavy GPU contention, with 3 shards crashing and resuming.
+  2. Only 57% of gold premises are among the 32 candidates.
+- Matched-time comparisons are not possible here. The atomic pointer arm and its oracle variant follow.
