@@ -1,4 +1,41 @@
-# STATUS (updated 2026-12-16 12:05 CET)
+# STATUS (updated 2026-12-16 21:20 CET)
+
+## Review-3 programme: Q3 done; Q2 and Q1 running
+
+**Q3 (finished 19:35)** — q3_protocol.md, conclusion section.
+
+| atomic, M4 k8 | retrieved | oracle |
+|---|---|---|
+| char-level | 18 | 21 |
+| pointer generator | 19 | 24 |
+
+- +auto: pointer 137 vs char-level 143. No difference is significant.
+- Bottleneck = step choice, not premise naming. Micro-strategy proposal section 1 updated.
+
+**Contention audit** (m4_results.md; owner question 16:20):
+- k8 and Q3 results are unaffected (≤3% clock-cut).
+- The quiet-GPU k32 check found atomic k32 unchanged; auto k32 is likely ~198 (177–243) vs reported 169.
+- k32 is clock-bound even on a quiet GPU.
+- Rule from now on: searches get the GPU to themselves.
+
+**Q1, seed 17** (dev n7d4 / n8d4 / n10d4):
+
+| GR5M lr | n7d4 | n8d4 | n10d4 |
+|---|---|---|---|
+| 5e-4 | 52 | 31 | 20 |
+| 2e-4 (best) | 74 | 53 | 35 |
+| 1e-4 | 68 | 41 | 20 |
+| 5e-5 | 68 | 47 | 27 |
+
+Stage-1c references: GR5M at 3e-4 66 / 32 / 18; GR2M 65 / 42 / 24. Seeds 18/19 are queued; the long and deep runs are in progress. Wave 2 (μP, depth growth, continuation) started 21:11 (maxj 2).
+
+**Q2:** B0bi / B1bimp s0 done (R@10 17.7 / 17.9); B2gpt s0 at ~13k/20k; then B3tied s0 and all of seed 1.
+
+**Next:** the Q2 analysis when seed 1 is done; Q1 verdict when seeds 18/19 are done; daily summary + backup at midnight.
+
+---
+
+## Status 16 Dec 12:05
 
 ## Review-3 programme (owner, 15 Dec): Q3 → Q2 → Q1 (the M4 v1 rule fired: premises did not help)
 
