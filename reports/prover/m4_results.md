@@ -168,3 +168,28 @@ results showed that it matters. It is now run as an extra baseline under the sam
 
 Against the stronger baseline, the best neural search (169) is **slightly below** portfolio + grind (176). The
 methods are complementary: 62 neural-only proofs.
+
+## Contention audit (16 Dec 16:30)
+
+All GPU processes during the M4/Q3 searches were our own (21 on the L40S at the time of the audit; CPU load ~22/128).
+Training runs (Q1, Q2, policies) use step budgets, so their accuracy/solve metrics do not depend on contention; only timing fields (`ms_per_item`, `train_s`) do.
+Searches use a 32-expansion budget *and* a 120 s wall clock per theorem, so contention can only hurt through the clock.
+Each result record stores `exp` and `s`, which splits unsolved theorems into: clock-cut (exp < 32, s >= 115), budget-used (exp = 32) and no-moves-left (every candidate failed in Lean before the budget ran out).
+
+| run | verified | clock-cut | budget-used | no-moves-left |
+|---|---|---|---|---|
+| v1_atomic_k8 | 18 | 0.6% | 0.6% | 98.4% |
+| v1np_atomic_k8 | 17 | 0.0% | 1.3% | 98.3% |
+| v1_auto_k8 | 143 | 0.3% | 0.2% | 96.2% |
+| q3_oracle_tg_atomic_v1 | 21 | 0.3% | 0.7% | 98.5% |
+| q3_ptr_auto | 137 | 1.1% | 0.2% | 95.7% |
+| q3_ptr_atomic (partial, 602) | 1 | 1.7% | 1.0% | 97.2% |
+| q3_oracle_ptr_atomic (partial, 546) | 1 | 2.6% | 1.3% | 96.0% |
+| v1_atomic_k32 | 29 | 31.6% | 0.1% | 67.6% |
+| v1np_atomic_k32 | 40 | 20.5% | 0.0% | 78.7% |
+| v1_auto_k32 | 169 | 31.3% | 0.0% | 65.0% |
+| portfolio (+grind) | 148 (176) | 0.0% | 0.0% | ~96% |
+
+Conclusion: the primary k=8 results and the Q3 comparisons are essentially unaffected; their failures are the policy running out of valid tactics, not the clock.
+At the solve rates involved, the clock-cut theorems could account for at most ~1-2 proofs per run, which does not change any Q3 conclusion.
+The k=32 secondary results are clock-limited (20-32% clock-cut) and must be read as lower bounds under load; a quiet-GPU rerun of their clock-cut subset would be needed for an exact k=32 number.
