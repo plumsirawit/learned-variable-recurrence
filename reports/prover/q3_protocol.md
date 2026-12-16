@@ -1,0 +1,54 @@
+# Q3 protocol: oracle-premise diagnostics and the pointer-generator tactic model
+
+Frozen 16 Dec 03:17 CET, before any Q3 training or search. Plan: `plan_review3.md`. The
+prioritisation rule fired on the v1 k = 8 results (premises did not help).
+
+## Pre-analysis that shaped the design (train split, 1/4 sample of atomic records)
+
+- **Closed templates cover too little.** After abstracting premise and hypothesis slots, the top 1,000 templates
+  cover only 39.6% of atomic tactics (49k distinct templates). A closed template set is therefore replaced by a
+  copy mechanism: the char decoder may emit a whole name in one pointer step.
+- **The v1 context usually lacked the needed premise.** For records with labels, all gold premises are in the
+  retrieved top-8 for 23.5% of records, top-16 for 35.9% (the v1 context) and top-32 for 51.5%. The pointer model
+  therefore uses K = 32.
+
+## Q3b model, `scripts/train_ptrgen.py`
+
+- **Context:** goal, tail-truncated to 800 chars, then `⊣`, then the top-32 retrieved names (`ret_v0`, the
+  declaration itself excluded), then up to 24 local hypothesis names.
+- **Targets:**
+  - A labelled premise that is among the candidates and written unambiguously is copied as its full name, which
+    is valid Lean regardless of open namespaces.
+  - Ambiguous resolutions are spelled.
+  - Local hypothesis roots are copied.
+  - Everything else is spelled char by char.
+  - Copied-name chars after the pointer step carry no loss.
+- **Model:** `train_tacgen` backbone (d320, L4, h8, ffn1280) plus two d×d/2 pointer projections. 5.07M + 0.20M
+  parameters (disclosed, +4%).
+- **Arms:** `ptr_atomic` (strict atomic) and `ptr_auto`. Seed 1; 30k steps; bs 64; lr 3e-4; warmup 1000. All
+  identical to v1.
+
+## Searches (identical to the v1 primary protocol)
+
+- All 4,680 top-level test theorems; best-first; k = 8; temperature 1.0; 32 expansions; 120 s; 10 s per tactic.
+- File-level verification; strict atomic filter on the atomic track.
+- **Compared with:** v1 atomic + premises 18, v1 no-premises 17, v0 atomic 21 strict; v1 auto 143, v0 auto 145.
+
+## Q3a oracle-premise diagnostics (upper bounds; never reported as prover results)
+
+1. **Teacher-forced** (`scripts/diag_oracle_premises.py`, 2,000 dev records with labels): contexts none /
+   retrieved / oracle (gold first, then retrieved fill, shuffled), for tg_atomic_v1, tg_atomic_v1np and tg_auto_v1.
+2. **Search with oracle premises,** all 4,680 test theorems, k = 8:
+   - `tg_atomic_v1`;
+   - `ptr_atomic` (gold premises put first among its 32 candidates).
+
+   Gold = the union of labelled theorems over all tactics of the human proof of the declaration.
+3. **Reading:**
+   - oracle ≫ retrieved: retrieval-limited, then Q2 is next;
+   - ptr ≫ char-level at equal context: generation-limited, and pointer filling is the fix;
+   - both small: the bottleneck is elsewhere (tactic structure, search).
+
+## Overlap disclosure
+
+Pointer-model training starts while the v1 k = 32 secondary searches finish (GPU shared). This does not affect
+v1 k = 8, the primary result, which finished before.
