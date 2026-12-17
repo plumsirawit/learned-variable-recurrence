@@ -152,13 +152,19 @@ class Policy:
             return sorted(res.items(), key=lambda x: -x[1])
 
 
-def search(R, ps0, goal0, pol, sp):
+def search(R, ps0, goal0, pol, sp, tree=None):
     import heapq
     t0 = time.time(); exp = 0; ctr = 0
     pq = [(0.0, 0, ps0, goal0, [])]
     seen = {goal0}
+    nodes = [] if tree is not None else None    # optional tree dump (P1): node id == heap counter
+    if nodes is not None:
+        nodes.append({"id": 0, "parent": None, "tac": None, "logp": 0.0, "cum": 0.0, "depth": 0, "goal": goal0,
+                      "expanded": False})
     while pq and exp < sp.get("max_exp", 32) and time.time() - t0 < sp.get("max_s", 60):
-        negl, _, ps, goal, tr = heapq.heappop(pq); exp += 1
+        negl, nid, ps, goal, tr = heapq.heappop(pq); exp += 1
+        if nodes is not None:
+            nodes[nid]["expanded"] = True; nodes[nid]["exp_order"] = exp
         if pol is None:
             cands = [(t, 0.0) for t in PORTFOLIO + sp.get("extra", [])] if not tr else []
         else:
@@ -175,6 +181,8 @@ def search(R, ps0, goal0, pol, sp):
                 continue
             if r.get("proofStatus") == "Completed" or not r.get("goals"):
                 if r.get("proofStatus", "Completed").startswith("Completed"):
+                    if nodes is not None:
+                        tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l})
                     return tr + [tac], exp, time.time() - t0
                 continue
             g = "\n\n".join(r["goals"])
@@ -182,6 +190,11 @@ def search(R, ps0, goal0, pol, sp):
                 continue
             seen.add(g); ctr += 1
             heapq.heappush(pq, (negl - l, ctr, r["proofState"], g, tr + [tac]))
+            if nodes is not None:
+                nodes.append({"id": ctr, "parent": nid, "tac": tac, "logp": l, "cum": -(negl - l),
+                              "depth": len(tr) + 1, "goal": g, "ngoals": len(r["goals"]), "expanded": False})
+    if nodes is not None:
+        tree.update(nodes=nodes, closer=None)
     return None, exp, time.time() - t0
 
 
@@ -208,7 +221,7 @@ def verify(rel, lines, pos, end, tactics):
 
 def main():
     sp = SPEC
-    thms = [json.loads(l) for l in open(DS / "test_theorems.jsonl")]
+    thms = [json.loads(l) for l in open(DS / sp.get("thms", "test_theorems.jsonl"))]   # P1: train/dev lists
     if sp.get("only"):                         # optional subset: jsonl of {"file", "decl_line"} (contention rerun)
         keep = {(d["file"], d["decl_line"]) for d in map(json.loads, open(sp["only"]))}
         thms = [t for t in thms if (t["file"], t["decl_line"]) in keep]
@@ -242,6 +255,9 @@ def main():
             d = json.loads(l); done_keys.add((d["file"], d["decl_line"]))
         except Exception:
             pass
+    if sp.get("dump"):
+        import gzip
+        tree_f = gzip.open(out / f"trees_{sp.get('shard', 0)}.jsonl.gz", "at")   # multi-member gzip, append-safe
     R = Repl(timeout=sp.get("tac_timeout", 10))
     n = solved = verified = 0
     for rel in files:
@@ -256,7 +272,11 @@ def main():
             ps, pos, end = states[t["decl_line"]]
             if pol is not None:
                 pol.ctx = (rel, t["decl"])
-            proof, exp, secs = search(R, ps, t["goal"], pol, sp)
+            tree = {} if sp.get("dump") else None
+            proof, exp, secs = search(R, ps, t["goal"], pol, sp, tree)
+            if tree is not None:
+                tree_f.write(json.dumps({"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], **tree}) + "\n")
+                tree_f.flush()
             rec = {"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], "solved": proof is not None,
                    "proof": proof, "exp": exp, "s": round(secs, 1)}
             if proof is not None:

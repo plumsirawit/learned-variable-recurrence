@@ -78,3 +78,41 @@ reported separately.
 - Dev search: 2 tracks × 6 variants × 800 theorems, about 6 h.
 - Test search: 2 × 3 × 4,680, about 24 h.
 - Total about 1.5 days of mostly exclusive GPU time. P2 (verified EI) is scheduled after P1's dev stage.
+
+## Pre-freeze headroom check (17 Dec 18:40) — P1 not frozen; reordered behind P2
+
+**Smoke tests** (train split, frozen M4 v1 settings, k 8, tree dump on):
+- Atomic: 3 files, 7 theorems, 0 solved.
+- +auto: 15 files, 409 theorems, 7 solved (1.7%), 6 verified. Mean 1.7 expansions per theorem, 0 clock-cut.
+- Labels: 686 expanded nodes give 677 negatives and 9 positives. One of the 9 positives comes from a proof that
+  failed file-level verification; labels must therefore use verified proofs only (fix before any use).
+- The infrastructure works: theorem lists, the `thms` option, tree dump and label extraction.
+
+**Why the search ends** (existing M4 v1 test results, 4,680 theorems per run, unsolved theorems only):
+
+| Run | Solved | Frontier empty | 32 expansions | Clock 120 s | Mean expansions (unsolved) |
+|---|---|---|---|---|---|
+| v1_atomic_k8 | 19 | 4,612 (98.9%) | 28 | 21 | 2.5 |
+| v1_auto_k8 | 150 | 4,505 (99.4%) | 10 | 15 | 2.1 |
+| v1_atomic_k32 | 31 | 3,186 | 6 | 1,457 | 3.1 |
+| v1_auto_k32 | 172 | 3,064 | 1 | 1,443 | 3.0 |
+
+**What this means.**
+- A value function changes only the order of the frontier. It cannot help a search whose frontier becomes empty:
+  there every generated state has already been expanded.
+- At k 8 the frontier is still non-empty at budget end on only 49 (atomic) and 25 (+auto) of the 4,680 test
+  theorems. That is an upper bound of about 1% of theorems that ordering could even affect, before any value error.
+- At k 32 the clock-cut share is about 31%, but with ~3 expansions per theorem the time goes to executing sampled
+  tactics, not to choosing among states. Most clock cuts were also inflated by GPU contention (m4_results.md).
+- Label sparsity confirms it: about 1 positive per 75 expanded nodes; trees have depth ≤ 4.
+- So the binding constraint of v1 is **candidate generation** (the policy rarely proposes a tactic that applies and
+  makes progress), not search ordering. P1 as drafted would almost surely return "not shown" for a structural
+  reason we can already state.
+
+**Decision** (optimisation order within the approved P1/P2 programme; not a scope change):
+1. P2 (verified expert iteration) goes first: it trains the policy on its own verified proofs and targets the
+   binding constraint.
+2. P1 is kept as a draft and revisited on the post-EI policy. Before freezing, the same headroom check is rerun;
+   P1 is run only if the non-empty-frontier share at budget end is at least 10% of theorems.
+3. This check is recorded as a result in its own right: on this testbed, a learned value for best-first ordering
+   (the HTPS/AlphaProof component) has at most ~1% headroom at k 8.
