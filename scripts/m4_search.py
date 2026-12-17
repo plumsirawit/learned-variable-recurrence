@@ -162,6 +162,7 @@ def search(R, ps0, goal0, pol, sp, tree=None):
     seen = {goal0}
     STATS.clear(); STATS.update(cand=0, run=0, err=0, dup=0)    # instrumentation only; search unchanged
     nodes = [] if tree is not None else None    # optional tree dump (P1): node id == heap counter
+    fails = []
     if nodes is not None:
         nodes.append({"id": 0, "parent": None, "tac": None, "logp": 0.0, "cum": 0.0, "depth": 0, "goal": goal0,
                       "expanded": False})
@@ -184,11 +185,13 @@ def search(R, ps0, goal0, pol, sp, tree=None):
             r = R.tactic(ps, tac); STATS["run"] += 1
             if "error" in r:
                 STATS["err"] += 1
+                if nodes is not None and sp.get("log_fail"):      # track C data: failed attempt + Lean message
+                    fails.append({"node": nid, "tac": tac, "logp": l, "msg": str(r["error"])[:600]})
                 continue
             if r.get("proofStatus") == "Completed" or not r.get("goals"):
                 if r.get("proofStatus", "Completed").startswith("Completed"):
                     if nodes is not None:
-                        tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l})
+                        tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l}, fails=fails)
                     return tr + [tac], exp, time.time() - t0
                 continue
             g = "\n\n".join(r["goals"])
@@ -201,7 +204,7 @@ def search(R, ps0, goal0, pol, sp, tree=None):
                 nodes.append({"id": ctr, "parent": nid, "tac": tac, "logp": l, "cum": -(negl - l),
                               "depth": len(tr) + 1, "goal": g, "ngoals": len(r["goals"]), "expanded": False})
     if nodes is not None:
-        tree.update(nodes=nodes, closer=None)
+        tree.update(nodes=nodes, closer=None, fails=fails)
     STATS["frontier"] = len(pq)                # >0: stopped by budget with states left (ordering headroom)
     return None, exp, time.time() - t0
 
