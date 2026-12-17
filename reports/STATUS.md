@@ -1,4 +1,24 @@
-# STATUS (updated 2026-12-17 14:50 CET)
+# STATUS (updated 2026-12-17 18:35 CET)
+
+## P1 parked after headroom check; P2 (verified EI) first; Q2 seed 1 finishing
+
+**Positioning (owner, 16:30).** Value-guided search (P1) and verified expert iteration (P2) are established techniques (HTPS, AlphaProof, Polu et al.). They complete the v1 **baseline**. Candidate contributions are R1–R3 in `prover/positioning.md`; none is scheduled yet.
+
+**P1 headroom check (p1_protocol.md).**
+- At k 8, 99% of unsolved M4 v1 test searches end with an **empty frontier** after ~2 expansions.
+- Only 49 (atomic) and 25 (+auto) of the 4,680 theorems still have states left at budget end. That is ≤ ~1% headroom for any value-based reordering.
+- Only **7.6% of sampled tactics apply** (+auto, 46 train theorems).
+- The bottleneck is candidate generation, so P1 is parked. It is rerun on the post-EI policy if at least 10% of searches have a non-empty frontier.
+
+**P2 (p2_protocol.md, DRAFT).**
+- EI on a 20k train-theorem pool per track, 2 rounds, verified proofs only.
+- Fine-tune from v1, compared with a **step-matched human-data control**. Dev for choices, locked test, McNemar.
+- Infrastructure is committed and smoke-tested: train/dev theorem lists, search `thms`/`only`/tree dump/stats, `ei_extract.py`, and `init`/`extra` in train_tacgen.
+- Round-0 pool search starts when B3tied_s1 frees the GPU (~21:00).
+
+**Q2.** B3tied_s1 at step 15.5k of 30k; then the seed 0+1 analysis.
+
+# Earlier status (2026-12-17 14:50 CET)
 
 ## Q1 + Q1c done: negative scaling result; Q2 seed 1 running
 
