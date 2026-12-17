@@ -74,3 +74,19 @@ Per-cell test values and the per-lr dev table (with plateau counts) are reported
 5. Runs `report`.
 
 These are training jobs only, so no wall-clock-sensitive searches share the GPU.
+
+## Stage A result and dev selection (17 Dec 12:05, automatic; `q1c_selection.json`)
+
+Dev n≥7 score (mean over seeds 17/18/19, %):
+
+| lr | GR-2M | GR-5M |
+|---|---|---|
+| 5e-5 | **51.2** | 46.8 |
+| 1e-4 | 50.2 | 47.6 |
+| 2e-4 | 44.4 | **49.9** |
+| 3e-4 | 42.4 | 25.3 (1 plateau) |
+| 5e-4 | 37.5 | 24.8 (1 plateau) |
+
+Selected: GR-2M lr 5e-5, GR-5M lr 2e-4. Stage B (GR-2M, lr 5e-5, 75k steps, 3 seeds) started at 12:05.
+Note, written before any test number was read: GR-2M's best lr is at the lower edge of the grid, so a lower lr
+might be better still. This would only strengthen GR-2M, and the frozen grid is not extended.
