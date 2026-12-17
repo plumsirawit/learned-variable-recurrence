@@ -143,3 +143,40 @@ Deep-narrow GR10b at lr 3e-4 did not plateau on s18 but is the weakest non-plate
 | deep GR10b | 97/82/59/37 (at 5k, running) |
 
 The lr-5e-4 plateau is seed-dependent: s18 stuck (4/2/1/0), s17 and s19 trained.
+
+## Final Q1 verdict, 17 Dec 08:00 (all 3 seeds; `scripts/q1_verdict.py`, dev only)
+
+n≥7 = mean final dev greedy solve (%) over n7d4, n7d6, n8d4, n8d6, n10d4; in brackets dev n6d4; * = plateau.
+
+| run | s17 n≥7 (n6d4) | s18 n≥7 (n6d4) | s19 n≥7 (n6d4) | mean n≥7 | plateaus | ≥ GR2M seeds | passes |
+|---|---|---|---|---|---|---|---|
+| s1c_GR2M | 41.9 (98) | 38.0 (98) | 47.3 (100) | 42.4 | 0/3 | -/3 | - |
+| s1c_GR5M | 36.4 (99) | 3.1 (13)* | 36.4 (99) | 25.3 | 1/3 | 0/3 | no |
+| q1_lr_GR5M_5e-05 | 46.4 (100) | 46.1 (100) | 47.8 (100) | 46.8 | 0/3 | 3/3 | yes |
+| q1_lr_GR5M_0.0001 | 42.5 (100) | 53.3 (100) | 46.9 (100) | 47.6 | 0/3 | 2/3 | yes |
+| q1_lr_GR5M_0.0002 | 52.5 (100) | 55.5 (100) | 41.7 (98) | 49.9 | 0/3 | 2/3 | yes |
+| q1_lr_GR5M_0.0005 | 32.2 (95) | 0.6 (4)* | 41.7 (98) | 24.8 | 1/3 | 0/3 | no |
+| q1_long_GR5M | 48.4 (100) | 54.4 (100) | 53.9 (100) | 52.2 | 0/3 | 3/3 | yes |
+| q1_deep_GR10b | 53.4 (100) | 40.6 (100) | 62.7 (100) | 52.2 | 0/3 | 3/3 | yes |
+| q1b_mup_GR5M | 35.9 (99) | 37.8 (98) | 32.7 (98) | 35.5 | 0/3 | 0/3 | no |
+| q1b_grow_GRdeep | 48.1 (100) | 47.0 (100) | 55.0 (100) | 50.0 | 0/3 | 3/3 | yes |
+| q1_long_GR2M | 53.9 (100) | 54.5 (100) | 47.8 (100) | 52.1 | 0/3 | 3/3 | - |
+| q1b_mup_GR2M | 33.4 (96) | 28.7 (98) | 21.9 (98) | 28.0 | 0/3 | 0/3 | - |
+| q1b_cont_GR2M | 44.5 (100) | 47.3 (98) | 54.7 (100) | 48.8 | 0/3 | 3/3 | - |
+
+Paired comparisons (n≥7 dev, per seed):
+- q1_long_GR5M − q1_long_GR2M: s17 -5.5, s18 -0.1, s19 +6.1; mean +0.2
+- q1b_grow_GRdeep − q1b_cont_GR2M: s17 +3.6, s18 -0.3, s19 +0.3; mean +1.2
+
+**Verdict (A):** optimisation, not architecture — passing recipes: q1_lr_GR5M_5e-05, q1_lr_GR5M_0.0001, q1_lr_GR5M_0.0002, q1_long_GR5M, q1_deep_GR10b, q1b_grow_GRdeep
+
+**Reading.**
+- Hypothesis A holds: the stage-1c GR-5M failure was an optimisation problem. At lr ≤ 2e-4, with a longer
+  schedule, in a deep-narrow shape, or grown from a trained GR-2M, a ~5M GR is at least as good as GR-2M
+  (stage 1c) on ≥ 2/3 seeds with no plateau. The plateau appears only at lr ≥ 3e-4, and only on some seeds.
+- μP did not help: it removed the plateau but trained worse at both widths. Its 2M→5M transfer is not a fix.
+- Depth vs width at ~5M: deep GR10b (52.2) ≈ wide GR5M-long (52.2); per-seed variance is larger than the gap.
+- **This does not show that 5M beats 2M** (hypothesis B). With matched schedules the gap vanishes:
+  long GR5M − long GR2M = +0.2 points (−5.5/−0.1/+6.1), and grow − cont = +1.2. B is tested in Q1c.
+- Test numbers are reported after Q1c's dev-only selection has run, so that the locked test stays untouched
+  until then.
