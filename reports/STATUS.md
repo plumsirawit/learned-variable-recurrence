@@ -1,4 +1,30 @@
-# STATUS (updated 2026-12-17 18:35 CET)
+# STATUS (updated 2026-12-17 21:10 CET)
+
+## Programme reorganised into three tracks (owner, ~21:00); P2 running
+
+**Direction.**
+- The objective is a scalable math-reasoning system that beats existing architectures. LVR is one hypothesis, not a requirement.
+- Tracks: A literature (~20%), B competitive baselines (~40%), C original architecture (~40%).
+- Frozen experiments are preserved, and P2 will be completed.
+
+**A (reports/lit/).**
+- `papers.jsonl` has 31 entries, each with a verification status. `review.md` is generated from it; `gaps.md` holds the novelty audit.
+- First reading of the audit:
+  - our measured bottleneck (tactic errors) is known;
+  - track C at the text level is crowded and has a negative result (Repair/Retry);
+  - open gaps: a learned latent search memory, multi-step learned transitions, and macros over Nazrin-style atomic tactics (R3 now has a testbed).
+
+**B (reports/baselines/plan.md).**
+- First up is E-reproduction of BFS-Prover-V2-7B (step-level, Apache-2.0) in our best-first harness on miniF2F. `VLLMPolicy` is written, and vLLM plus the checkpoint are installing in `/tmp/lvr-spongn/venv_vllm`.
+- Public checkpoints have seen Mathlib, so our Mathlib split is not held out for them.
+
+**C (reports/prover/trackC_feasibility.md).** Feasibility and novelty draft with a falsification design: latent memory vs text-history vs resampling at matched compute. `m4_search` `log_fail` now records failed tactics and Lean errors (train split; off by default).
+
+**P2.** Round 1 is about 30% done (finishes around 01:00). The control fine-tunes run one at a time after an OOM relaunch.
+
+**Q2 final (19:20).** The dev-chosen multi-positive loss shows no test gain; tied-recurrent = untied.
+
+# Earlier status (2026-12-17 18:35 CET)
 
 ## P1 parked after headroom check; P2 (verified EI) first; Q2 seed 1 finishing
 
