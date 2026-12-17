@@ -52,3 +52,7 @@ number.
 - E-reproduction needs a separate Lean v4.27 + Mathlib environment, which is CPU work and can be done while the GPU
   is busy.
 - T-reproduction (pretraining from scratch) is **not justified** now.
+- HF Hub search (author kripner; query "nanoproof"): **no weights found** (17 Dec 21:50). E-reproduction is blocked until
+  weights appear. T-reproduction (20B-token pretraining + RL, ~45 h × 8 GPUs per the paper) is out of budget without
+  a specific reason.
+- Next small-scale candidate: Braun's 4B policy + 2B value (code + HF models public); and BFS-Prover-V2-7B first.
