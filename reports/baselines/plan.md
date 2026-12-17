@@ -40,3 +40,15 @@ number.
   tokens).
 - Matched inference compute is used when comparing with our models.
 - Every entry carries its E/T/I label and its contamination status.
+
+## Note 17 Dec 21:45: NanoProof repository inspected (github.com/kripner/nanoproof, cloned to /tmp/lvr-spongn/ext)
+
+- Pipeline: nanochat-based model, pretraining on Nemotron-CC-Math (~20B tokens), midtraining on Lean GitHub (~65M
+  tokens), SFT on LeanTree (~260k Mathlib transitions), then MCTS RL with a policy and value head (AlphaProof
+  pseudocode).
+- README best: 52.7% MiniF2F-Valid at 512 simulations.
+- Lean v4.27.0 via its own LeanTree server. Evaluation script: `scripts/prover_eval.py`.
+- No weights download link in the README yet; to locate before E-reproduction.
+- E-reproduction needs a separate Lean v4.27 + Mathlib environment, which is CPU work and can be done while the GPU
+  is busy.
+- T-reproduction (pretraining from scratch) is **not justified** now.
