@@ -126,3 +126,20 @@ Step at which n6d4 dev solve first exceeds 50%; every run starts on the same pla
 | GR5M lr 5e-5 | (see above) | 100/74/51/15 |
 
 Deep-narrow GR10b at lr 3e-4 did not plateau on s18 but is the weakest non-plateau 5M-class run so far. Seed-19 runs continue; verdict waits for all three seeds.
+
+### Interim update 17 Dec 06:15 (seed 19, dev n6d4/n7d4/n8d4/n10d4 %)
+
+| run | s19 |
+|---|---|
+| GR5M lr 1e-4 | 100/75/46/16 |
+| GR5M lr 2e-4 | 98/65/44/19 |
+| GR5M lr 5e-4 | 98/64/45/22 (no plateau on s19) |
+| μP GR5M | 98/59/28/12 |
+| μP GR2M | 98/40/23/11 |
+| cont GR2M (+15k) | 100/77/53/30 |
+| grow GRdeep | 100/82/52/27 (at 10k, running) |
+| long GR5M 60k | 98/70/48/27 (at 25k, running) |
+| long GR2M 60k | 98/73/52/27 (at 20k, running) |
+| deep GR10b | 97/82/59/37 (at 5k, running) |
+
+The lr-5e-4 plateau is seed-dependent: s18 stuck (4/2/1/0), s17 and s19 trained.
