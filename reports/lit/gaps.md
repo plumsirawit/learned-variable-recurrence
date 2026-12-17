@@ -80,3 +80,16 @@ Many 2026 preprints are `snippet` for now. Each of them is read in full before a
   the priority track-B entry at our scale, after BFS-Prover-V2.
 - **Nazrin:** the abstract gives no numbers. The earlier "57%" came from a search snippet and is unverified until we
   read the full text.
+
+## 7. Update 17 Dec 22:25: 8 more abstracts verified (22 of 32 entries now checked beyond a snippet)
+
+- **Correction:** Lean Graph Search is a premise-**retrieval** method (a graph over Mathlib dependencies), not a
+  failure memory. It is removed from the track-C prior-art list and becomes prior art for a graph retriever
+  (Q2 wave 2).
+- **VERITAS** feeds Lean errors back into search, repairs steps, and uses a **Critic that allocates budget**. It is
+  zero-shot with API models. So the combination "feedback + repair + learned allocation" exists at API scale. Our
+  gap stays narrow: a small, trained, latent-memory model at matched compute.
+- **BFS-Prover-V2**'s 95% uses a reasoning-model planner and multi-agent search. The 7B checkpoint alone reports
+  82.4% (model card). We compare against the 7B in our harness and budget, not against 95%.
+- **Braun's models** are LoRA adapters on Qwen3.5-4B (licence "other"), and the value model is not on HF. A full
+  E-reproduction of that system is therefore incomplete; the policy alone is evaluable.
