@@ -1,4 +1,18 @@
-# STATUS (updated 2026-12-16 21:20 CET)
+# STATUS (updated 2026-12-17 08:05 CET)
+
+## Q1 done (verdict A); Q1c running; Q2 running
+
+**Q1 final (q1_protocol.md, dev only).**
+- The GR-5M failure is optimisation, not architecture. Six ~5M recipes pass the frozen criterion: lr 5e-5/1e-4/2e-4, long 60k, deep GR10b, grow.
+- Failing: lr 5e-4 (s18 plateau) and μP (no plateau, but worse at both widths).
+- n≥7 dev mean: stage-1c GR2M 42.4; best ~5M 52.2 (long GR5M, deep GR10b); but long GR2M 52.1.
+- Matched schedule: 5M ≈ 2M, so hypothesis B is open.
+
+**Q1c (owner follow-up, q1c_protocol.md).** Stage A started 07:54: 12 GR-2M lr-sweep runs, maxj 3. Then dev selection, 75k-step matched-FLOPs GR-2M runs, and the locked-test report.
+
+**Q2.** B3tied_s0 training since 22:27; seed-1 runs follow.
+
+# Earlier status (2026-12-16 21:20 CET)
 
 ## Review-3 programme: Q3 done; Q2 and Q1 running
 
