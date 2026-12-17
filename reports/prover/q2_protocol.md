@@ -66,7 +66,7 @@ B3 (tied recurrent) s0 is running, followed by all seed-1 runs. Choices are made
 B3tied ≈ B0bi on seed 0 (tied recurrence neither helps nor hurts at matched parameters; it costs ~1.6× the
 training wall-clock: 12.3 h vs ~8 h). Seed-1 runs started 10:46 (B0bi_s1 first, maxj 1). Choices wait for seed 1.
 
-## Final wave-1 result (17 Dec 19:30; all 8 runs done)
+## Final wave-1 result (17 Dec 19:20; all 8 runs done)
 
 The cell format is mean over seeds 0 and 1, with (s0 / s1) in brackets. Values are in %.
 

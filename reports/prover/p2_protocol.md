@@ -81,3 +81,7 @@ number of steps on human data only? The atomic and +auto tracks are separate exp
   budget end). Instrumentation only; search order and budget are unchanged.
 - First candidate statistics (+auto, v1 policy, 46 train theorems): **7.6% of sampled tactics apply**
   (572 / 619 Lean calls error) and 8 give duplicate states. This is the number EI should move.
+
+**Note (17 Dec 19:20).** The step-matched control C does not depend on EI data. Its 6 runs (2 tracks × lr
+{5e-5, 1e-4, 3e-4}; `configs/p2_ctrl.jsonl`) therefore started at 19:21, while the round-1 pool search runs.
+Fine-tunes share the GPU with the data-generation search. Dev and test searches keep isolation.
