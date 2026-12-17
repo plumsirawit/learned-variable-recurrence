@@ -58,3 +58,25 @@ Many 2026 preprints are `snippet` for now. Each of them is read in full before a
 - Add: Lean-STaR; Seed-Prover; HunyuanProver; LeanAgent; Leanabell; Kimina-72B; Leanstral; Lean Copilot; LeanTree;
   miniF2F error audits; PutnamBench; ProofNet; post-cutoff benchmarks.
 - For each released checkpoint, record its Lean/Mathlib version, licence and memory footprint.
+
+## 6. Update 17 Dec 21:40: abstracts verified (7 papers; full texts still to read)
+
+- **R2 (learned transitions):** JEPA-Lean (EMNLP-W 2026) is a **negative prior**.
+  - A latent transition model ranks one-step successors much better than InfoNCE (Top-1 50% vs 32%).
+  - Used as a search value, it solves fewer theorems than plain proposer ordering (282 vs 308 of 987) and makes
+    more Lean calls.
+  - So any R2 claim must show multi-step benefit at matched Lean calls. One-step accuracy is not evidence.
+- **C (failure conditioning):**
+  - Repair/Retry (NeurIPS-W 2026): showing the failed attempt **hurts** and induces copying. Correct diagnostics are
+    no better than wrong ones without the failed proof. Nothing beats instruction-only resampling at equal tokens.
+  - Fix-Not-Resample: bounded repair helps at every K (up to +32% relative), but mostly on shallow execution
+    errors, and the first repair carries 84–96% of the gain.
+  - Reading: feedback helps as **targeted local repair** and hurts as **history conditioning in an LLM prompt**.
+    A learned latent memory (our gap) must beat both a 1-shot repair arm and resampling.
+- **P2 / training recipe:** Braun (Dec 2026) finds EI ≈ step-level GRPO at full budget, and that cheap training-time
+  evals mis-rank recipes. That supports EI as the baseline recipe and full dev evaluation for choices.
+  Code and models are public: a **track-B candidate at 4B** (E-reproduction possible).
+- **Small-scale comparator:** NanoProof's code is at github.com/kripner/nanoproof (weights claimed released). This is
+  the priority track-B entry at our scale, after BFS-Prover-V2.
+- **Nazrin:** the abstract gives no numbers. The earlier "57%" came from a search snippet and is unverified until we
+  read the full text.
