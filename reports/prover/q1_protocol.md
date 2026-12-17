@@ -111,3 +111,5 @@ Step at which n6d4 dev solve first exceeds 50%; every run starts on the same pla
 - At 5e-4 the run stays stuck.
 - **Updated reading:** the GR-5M failure is an optimisation phenomenon, plateau escape that is sensitive to lr, not an architectural limit. Once escaped, GR5M matches or beats GR2M: 60k at 3e-4 gives n10d4 34; lr 2e-4 gives 35.
 - "Insufficient training" alone is not the cause: the stage-1c run at 3e-4 was still stuck at 30k, and the 5e-4 run never escaped. The robust fix is the lower, width-scaled lr. μP-style parametrisation also escapes, but more slowly and to a lower final value.
+
+**Note (17 Dec 04:30, owner review):** the interim readings above that say "GR5M beats GR2M" compare a tuned GR-5M against GR-2M fixed at lr 3e-4. They bear on hypothesis A (the failure is optimisation instability) only. Whether an independently tuned GR-5M beats an independently tuned GR-2M (hypothesis B) is tested separately in q1c_protocol.md, with a symmetric lr sweep, dev selection, locked test, and matched-steps and matched-FLOPs comparisons. No claim about B is made from Q1.
