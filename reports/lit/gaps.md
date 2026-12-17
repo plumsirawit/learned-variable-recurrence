@@ -1,0 +1,60 @@
+# Research gaps and novelty audit (living document)
+
+Started 17 Dec 2026 21:05 CET (track A). Database: `papers.jsonl` (31 entries). Each entry has a `verified` field:
+- `known`: the paper is well established;
+- `partial`: some details are confirmed;
+- `snippet`: details come from search-result summaries and **must be checked against the paper before citing**.
+
+Many 2026 preprints are `snippet` for now. Each of them is read in full before any claim depends on it.
+
+## 1. What the literature says about our measured bottleneck
+
+- Our v1 policy (5M parameters, char-level) gives 7.6% applicable tactics. 99% of failed searches end with an empty
+  frontier (p1_protocol.md).
+- The same failure mode is the stated motivation of 3D-Prover: "high error rate and tactic similarity".
+- Compiler-guided repair (Fix-Not-Resample, Goedel-V2 self-correction) attacks it directly.
+- So candidate generation is the **known** bottleneck of step-level provers. Fixing it in our system is baseline
+  work, not a contribution.
+
+## 2. Novelty audit of our candidate contributions
+
+| Candidate | Closest prior work | What is already done | Remaining gap (if any) | Verdict |
+|---|---|---|---|---|
+| R1 learned allocation of compute (recurrence, sampling, retrieval, search) | LEVER; BudgetPV; Learning How Hard to Think; AlphaProof TTRL | Learned allocation across subgoals and across solvers; per-input budget prediction; per-problem test-time RL | One learned controller that trades **mechanism types** (internal depth vs sampling width vs retrieval vs expansion) at matched total FLOPs, in a small model | Partly open; must beat a tuned fixed allocation at matched compute |
+| R2 learned transitions for cheap hypothetical reasoning | 3D-Prover (tactic-effect model for filtering); JEPA-Lean; Delta tokens; 3D-Prover's transition model | Predicting the effect or success of a tactic to **filter or rank**; latent transition representations | **Multi-step lookahead in the learned model** (plan k steps without Lean, then verify), with Lean-call savings measured at equal solve rate | Partly open; a 1-step filter alone is not new (3D-Prover) |
+| R3 hierarchical micro-strategies on long primitive trajectories | Nazrin (atomic tactics, transposing atomization); DreamCoder/LILO (library learning) | Nazrin makes long atomic tactic sequences, a domain with **genuinely long primitive trajectories** | Learned macros/options over Nazrin-style atomic tactics; scaling of decisions per proof | Open, and the testbed now exists (see §4) |
+| C failure-conditioned recurrent reasoning with Lean feedback, persistent memory, adaptive compute | COPRA; VERITAS; Lean Graph Search; Goedel-V2 self-correction; Fix-Not-Resample; Kim & Yun process rewards; **Repair/Retry (negative)** | Conditioning on failed tactics and error **text in context**; bounded repair; errors as RL reward. One controlled study finds no gain over matched resampling | A **learned latent memory** carried across the search tree (recurrent state updated by Lean outcomes, not a text history), trained end-to-end in a small model and compared with text-history conditioning and with matched resampling at equal inference compute | Crowded at the text level; a narrow open gap at the architectural (latent, learned) level |
+| LVR weight-tied recurrence as such | Looped / recurrent-depth LMs (Geiping; Saunshi; Ouro) | General looped transformers with test-time depth | No Lean or step-prover application found. Our own Q2 result: tied = untied at matched parameters for retrieval | Weak; our evidence is so far null |
+
+## 3. Implications for track B (baselines)
+
+- **We are far below the state of the art.** Open step-level 7B checkpoints (BFS-Prover-V2-7B, reported 82.4%
+  miniF2F-test; InternLM2.5-StepProver) and whole-proof 8B (Goedel-Prover-V2-8B, 84.6% pass@32) dominate. The
+  small-model regime has NanoProof (1B from scratch, 50.8% pass@16) and Nazrin (GNN).
+- **Contamination.** Every public checkpoint was trained on Mathlib. Our Mathlib file-level test split is
+  therefore **not held out** for them. Checkpoint comparisons must use miniF2F/ProofNet/PutnamBench, plus a
+  post-cutoff set where possible. Each set's contamination status is stated.
+- **Toolchain.** Our Lean is v4.37.0-rc2. The checkpoints target older Mathlib, so name drift will cost some
+  accuracy. Report this, and where cheap, evaluate in the checkpoint's own toolchain as well.
+- **Priority order:**
+  1. BFS-Prover-V2-7B (step-level; plugs into our best-first search and REPL);
+  2. Goedel-Prover-V2-8B or Kimina-Distill (whole-proof);
+  3. ReProver (small, retrieval);
+  4. NanoProof (small-scale comparator; repo still to be found).
+
+## 4. Opportunities found
+
+- **Nazrin's atomization gives R3 a real testbed.** Atomic-tactic proofs are long primitive trajectories. This
+  matches the owner's condition that R3 is not refuted by short Mathlib traces.
+- **Repair/Retry's negative result defines the falsifier for C:** any failure-conditioning method must beat
+  matched-budget resampling.
+- **The EI-vs-GRPO matched-budget study (2612.08936) found a tie.** EI (our P2) is a sufficient training-recipe
+  baseline; GRPO is not needed for track B.
+
+## 5. To do (track A)
+
+- Read in full and verify: NanoProof, Nazrin, 3D-Prover, Fix-Not-Resample, Repair/Retry, JEPA-Lean, LEVER,
+  BudgetPV, EI-vs-GRPO, BFS-Prover-V2, Goedel-V2.
+- Add: Lean-STaR; Seed-Prover; HunyuanProver; LeanAgent; Leanabell; Kimina-72B; Leanstral; Lean Copilot; LeanTree;
+  miniF2F error audits; PutnamBench; ProofNet; post-cutoff benchmarks.
+- For each released checkpoint, record its Lean/Mathlib version, licence and memory footprint.
