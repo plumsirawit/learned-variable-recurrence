@@ -89,3 +89,23 @@ learned slots and termination, will:
 - About 1–1.5 days of engineering: miner, segmentation, REPL macro executor, policy vocabulary.
 - 5M models, GPU hours as for v1.
 - No new external models or teachers.
+
+## 7. AC feasibility check (17 Dec 15:00, `scripts/macro_mine_ac.py`, CPU, 6.5 min)
+
+Question: do BFS-optimal AC proofs contain reusable multi-step patterns that a macro library could compress?
+6,000 training-distribution proofs (n 4–6, d 2–6), random tie-breaking among optimal moves. Steps are encoded
+relative to the previous step's node (up k, then down path). 32 BPE merges.
+
+| | steps | decisions with library | decisions/step | steps inside macros |
+|---|---|---|---|---|
+| train distribution | 24,000 | 18,309 | 0.76 | 47% |
+| n≥7 eval cells (1,000 proofs) | 4,800 | 4,182 | **0.87** | 26% |
+
+- The library is almost all **length-2 pairs**, e.g. `comm ; assocR@parent`, `assocR ; comm@same`. There are
+  **no loop-like templates**. Proofs here are short (d ≤ 10), so there is nothing to iterate.
+- At best, the library saves 13% of decisions on the harder cells. Our failures there are wrong choices among
+  ~3(n−1) moves, not long horizons.
+- **Decision:** the AC domain is too short-horizon to test H2 or loop templates. A macro pilot here would at most
+  give a small pipeline check, so the full AC pilot is **not run**. The micro-strategy test should use domains with
+  long, repetitive proofs (e.g. Mathlib `rw`/`simp only` chains, or a synthetic normalisation domain with
+  n ≫ 10, where right-combing is a real loop). This will be a separate frozen proposal.
