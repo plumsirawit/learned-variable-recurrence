@@ -53,3 +53,15 @@ time after the first Q3 search pair. Same specs.
 | B2 GPT-style (causal, last-token pool) | 16.1 | 34.8 | 10.6 | 18.0 | 38.4 |
 
 B3 (tied recurrent) s0 is running, followed by all seed-1 runs. Choices are made on dev; test is reported only in the final table.
+
+### Seed-0 dev, B3tied added (17 Dec 11:00)
+
+| arm | R@10 | R@64 | MRR@64 | acc R@10 | acc R@64 |
+|---|---|---|---|---|---|
+| B0bi | 17.7 | 35.4 | 11.2 | 19.4 | 39.5 |
+| B1bimp | 17.9 | 37.0 | 11.8 | 20.0 | 40.6 |
+| B2gpt | 16.1 | 34.8 | 10.6 | 18.0 | 38.4 |
+| B3tied (weight-tied ×4, d416) | 17.6 | 35.3 | 11.4 | 19.5 | 39.1 |
+
+B3tied ≈ B0bi on seed 0 (tied recurrence neither helps nor hurts at matched parameters; it costs ~1.6× the
+training wall-clock: 12.3 h vs ~8 h). Seed-1 runs started 10:46 (B0bi_s1 first, maxj 1). Choices wait for seed 1.
