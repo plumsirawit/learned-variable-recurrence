@@ -216,6 +216,8 @@ def main():
             g["lr"] = lr0 * min(1.0, st / wu) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * st / steps)))
         if extra:
             ef = sp.get("extra_frac", 0.5)
+            if sp.get("extra_epochs"):           # P2: each found pair seen ~extra_epochs times, capped at ef
+                ef = min(ef, sp["extra_epochs"] * len(extra) / (steps * bs))
             exs = [encode(*random.choice(extra if random.random() < ef else tr), vocab) for _ in range(bs)]
         else:                                    # unchanged RNG stream for runs without extra data
             exs = [encode(*random.choice(tr), vocab) for _ in range(bs)]

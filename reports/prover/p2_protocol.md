@@ -85,3 +85,10 @@ number of steps on human data only? The atomic and +auto tracks are separate exp
 **Note (17 Dec 19:20).** The step-matched control C does not depend on EI data. Its 6 runs (2 tracks × lr
 {5e-5, 1e-4, 3e-4}; `configs/p2_ctrl.jsonl`) therefore started at 19:21, while the round-1 pool search runs.
 Fine-tunes share the GPU with the data-generation search. Dev and test searches keep isolation.
+
+**Pre-freeze revision (18 Dec 00:25): data mix.** Round 1 will yield only ~70 atomic and ~450 +auto verified proofs.
+A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,000 steps and invite memorisation.
+- The mix is set so that each found pair is seen about **20 times**: `extra_frac = min(0.5, 20·n_found_pairs /
+  (5,000·64))`.
+- Expected fraction: ~0.6% for atomic and ~4% for +auto.
+- The control C is unchanged (human data only, same steps and lr grid), so EI − C isolates the found proofs.
