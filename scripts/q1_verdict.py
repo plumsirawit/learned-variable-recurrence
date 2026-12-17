@@ -67,5 +67,18 @@ def main():
     json.dump(dict(table=tab, verdict=verdict, passing=passing), open("/tmp/lvr-spongn/q1c/q1_verdict.json", "w"), indent=1)
 
 
+
+def test_table():
+    """Test n>=7 per run (released after Q1c's dev-only selection, 17 Dec)."""
+    out = ["| run | s17 | s18 | s19 | mean |", "|---|---|---|---|---|"]
+    for fam in [REF] + RECIPES + CONTROLS:
+        v = []
+        for s in SEEDS:
+            t = json.load(open(os.path.join(RUNS, f"{fam}_s{s}", "result.json")))["test"]
+            v.append(100 * sum(t[f"test_{c}_solve"] for c in SEL) / len(SEL))
+        out.append(f"| {fam} | " + " | ".join(f"{x:.1f}" for x in v) + f" | {sum(v)/3:.1f} |")
+    print("\n".join(out))
+
+
 if __name__ == "__main__":
-    main()
+    test_table() if "--test" in sys.argv else main()
