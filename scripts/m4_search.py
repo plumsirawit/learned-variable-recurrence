@@ -99,6 +99,33 @@ class PtrPolicy:
         return self.P.sample(self.m, ex, self.vocab, self.inv, self.nv, self.dev, k=k, temp=temp, maxt=maxt)
 
 
+class VLLMPolicy:
+    """Track B: an open step-level checkpoint served by vLLM (e.g. BFS-Prover-V2-7B, prompt "{state}:::").
+    Same interface as Policy: sample(goal, k, temp) -> [(tactic, total log-prob)], deduplicated, best first.
+    Runs in /tmp/lvr-spongn/venv_vllm. The checkpoint's training data includes Mathlib: never evaluate it on our
+    Mathlib split as if held out (reports/lit/gaps.md section 3)."""
+
+    def __init__(self, path, sep=":::", gpu_mem=0.35, max_tokens=256, max_len=8192):
+        from vllm import LLM, SamplingParams
+        self.SP, self.sep, self.max_tokens, self.ctx = SamplingParams, sep, max_tokens, (None, None)
+        self.llm = LLM(model=path, gpu_memory_utilization=gpu_mem, max_model_len=max_len, enable_prefix_caching=True)
+        self.tok = self.llm.get_tokenizer(); self.max_len = max_len
+
+    def sample(self, goal, k, temp=1.0, maxt=None):
+        ids = self.tok(goal + self.sep)["input_ids"]
+        if len(ids) > self.max_len - self.max_tokens:          # over-long state: no candidates (counted as failure)
+            return []
+        outs = self.llm.generate([goal + self.sep], self.SP(n=k, temperature=temp, max_tokens=self.max_tokens, logprobs=0),
+                                 use_tqdm=False)[0].outputs
+        res = {}
+        for o in outs:
+            t, l = o.text.strip(), o.cumulative_logprob
+            l = float(l) if l is not None else 0.0
+            if t and (t not in res or res[t] < l):
+                res[t] = l
+        return sorted(res.items(), key=lambda x: -x[1])
+
+
 class Policy:
     def __init__(self, run, device="cuda"):
         import torch

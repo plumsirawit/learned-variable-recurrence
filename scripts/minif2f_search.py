@@ -56,7 +56,9 @@ def main():
     done = {json.loads(l)["name"] for l in open(rpath)} if rpath.exists() else set()
     res = open(rpath, "a")
     pol = None
-    if sp.get("policy"):
+    if sp.get("hf_policy"):                      # track B: open checkpoint via vLLM (venv_vllm)
+        pol = S.VLLMPolicy(sp["hf_policy"], sp.get("sep", ":::"), sp.get("gpu_mem", 0.35))
+    elif sp.get("policy"):
         rspec = json.loads((Path(sp["policy"]) / "result.json").read_text())["spec"]
         pol = (S.PtrPolicy if rspec.get("ptr") else S.Policy)(sp["policy"], sp.get("device", "cuda"))
     R = Repl(timeout=sp.get("tac_timeout", 10))
