@@ -113,3 +113,16 @@ Step at which n6d4 dev solve first exceeds 50%; every run starts on the same pla
 - "Insufficient training" alone is not the cause: the stage-1c run at 3e-4 was still stuck at 30k, and the 5e-4 run never escaped. The robust fix is the lower, width-scaled lr. μP-style parametrisation also escapes, but more slowly and to a lower final value.
 
 **Note (17 Dec 04:30, owner review):** the interim readings above that say "GR5M beats GR2M" compare a tuned GR-5M against GR-2M fixed at lr 3e-4. They bear on hypothesis A (the failure is optimisation instability) only. Whether an independently tuned GR-5M beats an independently tuned GR-2M (hypothesis B) is tested separately in q1c_protocol.md, with a symmetric lr sweep, dev selection, locked test, and matched-steps and matched-FLOPs comparisons. No claim about B is made from Q1.
+
+### Interim update 17 Dec 04:15 (dev n6d4/n7d4/n8d4/n10d4, %; appended, design unchanged)
+
+| run | s18 | s19 |
+|---|---|---|
+| deep GR10b (lr 3e-4, 30k) | 100/59/38/17 | queued |
+| long GR2M 60k | 100/78/51/37 | — |
+| μP GR2M | 98/50/34/12 | running |
+| cont GR2M (+15k) | 98/75/46/24 | queued |
+| grow GRdeep (+15k) | 100/71/46/23 | queued |
+| GR5M lr 5e-5 | (see above) | 100/74/51/15 |
+
+Deep-narrow GR10b at lr 3e-4 did not plateau on s18 but is the weakest non-plateau 5M-class run so far. Seed-19 runs continue; verdict waits for all three seeds.
