@@ -56,3 +56,17 @@ number.
   weights appear. T-reproduction (20B-token pretraining + RL, ~45 h × 8 GPUs per the paper) is out of budget without
   a specific reason.
 - Next small-scale candidate: Braun's 4B policy + 2B value (code + HF models public); and BFS-Prover-V2-7B first.
+
+## Note 17 Dec 23:25: whole-proof harness
+
+- `scripts/wholeproof_eval.py`: vLLM pass@n on miniF2F in our toolchain.
+- A proof is rejected if:
+  - the theorem statement is changed;
+  - it uses sorry, admit, native_decide or a new axiom;
+  - the REPL check fails; or
+  - the full-file `lake env lean` check fails.
+- Generated tokens are recorded per problem as the inference budget.
+- Goedel-Prover-V2-8B (Apache-2.0, Qwen3-8B base) is downloading.
+  - Its card states Lean **4.9** (DeepSeek-Prover-V1.5 setup); we run 4.37-rc2.
+  - Expect version-drift losses. They are reported as such, and the card's own number is not claimed as reproduced.
+  - Card generation limit: 32k tokens. Our first run uses 16k, and truncations are counted.
