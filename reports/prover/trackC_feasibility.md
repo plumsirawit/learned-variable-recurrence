@@ -1,4 +1,4 @@
-# Track C: feasibility and novelty of failure-conditioned recurrent reasoning (draft, 17 Dec 2026 21:15 CET)
+# Track C: feasibility and novelty of failure-conditioned recurrent reasoning (draft, 17 Dec 2026 21:05 CET)
 
 **Hypothesis (owner, 17 Dec).** Recurrent reasoning conditioned on failed and successful mathematical actions,
 using Lean feedback, persistent working memory and adaptive computation allocation. It is a candidate, alongside

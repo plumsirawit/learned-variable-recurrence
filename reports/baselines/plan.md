@@ -1,4 +1,4 @@
-# Track B: competitive baselines (plan, 17 Dec 2026 21:15 CET)
+# Track B: competitive baselines (plan, 17 Dec 2026 21:05 CET)
 
 The goal is the strongest practical baseline on one L40S (46 GB), with each baseline labelled by reproduction type:
 - **E (evaluation reproduction):** run a released checkpoint in our harness.
