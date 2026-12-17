@@ -105,7 +105,7 @@ relative to the previous step's node (up k, then down path). 32 BPE merges.
   **no loop-like templates**. Proofs here are short (d ≤ 10), so there is nothing to iterate.
 - At best, the library saves 13% of decisions on the harder cells. Our failures there are wrong choices among
   ~3(n−1) moves, not long horizons.
-- **Decision:** the AC domain is too short-horizon to test H2 or loop templates. A macro pilot here would at most
+- **Decision:** the current AC distribution (d ≤ 10) is too short-horizon to test H2 or loop templates. A macro pilot here would at most
   give a small pipeline check, so the full AC pilot is **not run**. The micro-strategy test should use domains with
   long, repetitive proofs (e.g. Mathlib `rw`/`simp only` chains, or a synthetic normalisation domain with
   n ≫ 10, where right-combing is a real loop). This will be a separate frozen proposal.
@@ -125,7 +125,14 @@ abstracted. 64 BPE merges are learned on train and applied to dev.
   Q3 found that this is the hard part.
 - Loop-like structure is rare: 3–6% of steps are in runs of ≥ 3 equal heads. Atomic-only proofs are short
   (median 2, p90 5).
-- **Conclusion (negative, preserved):** in both the AC domain and Mathlib, proofs are short at the level our
-  prover operates. Horizon is not the bottleneck; step and argument choice is. Learned macros of the kind
-  proposed here are **deprioritised**: H2 has little room, and H1 would need macros that also fix arguments,
-  which is the premise or argument problem again. The proposal stays on file for long-proof domains.
+- **Conclusion (domain-scoped):** in the AC domain and in Mathlib *tactic* traces, proofs are short at the level
+  our prover operates, so these two testbeds cannot exercise the hypothesis. This is a statement about the
+  testbeds, **not evidence against hierarchical micro-strategies**. In these domains, step and argument choice
+  limits the prover, not horizon.
+
+**Status note (17 Dec 16:40, after owner review).** H1–H3 are **untested, not disproven**. Tactic-level Mathlib
+traces are short because human tactics are already macro-steps: `simp`, `rw [a, b, c]` and `omega` each hide many
+primitive rewrites. A fair test needs domains whose *primitive* proof trajectories are genuinely long, for example
+term-rewriting normalisation at n ≫ 10, kernel-level or `rw`-only proofs with each rewrite a primitive, or
+long-horizon synthetic algebra. It is listed as candidate direction R3 in `positioning.md` and is not scheduled
+until the current experiments finish.

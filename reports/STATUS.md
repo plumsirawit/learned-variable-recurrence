@@ -9,7 +9,7 @@
 - 1/3 seeds favour 5M in both comparisons, so B is not supported. The "GR-5M > GR-2M" claim is withdrawn.
 - Q1 (A) stands: the original failure was an lr-induced plateau.
 
-**Micro-strategies (16:00).** Feasibility was checked on AC and on Mathlib (proposal sections 7–8). Proofs are short and loops are rare; macros save head decisions but not argument decisions. The proposal is **deprioritised** (negative result preserved).
+**Micro-strategies (16:00).** Feasibility was checked on AC and on Mathlib (proposal sections 7–8). Both testbeds have short horizons, so they cannot test the hypothesis. This does not disprove it (owner, 16:40): it needs domains with long primitive trajectories, listed as R3 in `prover/positioning.md`.
 
 **Proposed next (emailed to the owner; default unless they object):** a learned value function for best-first search, plus verified expert iteration on Mathlib. Both target step choice, the measured bottleneck, and they spend compute on data and search rather than width. Q2 wave 2 is reduced to cheap items.
 
