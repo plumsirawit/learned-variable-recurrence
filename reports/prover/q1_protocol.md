@@ -73,8 +73,8 @@ Dev greedy solve (%), cells n6d4 / n7d4 / n8d4 / n10d4.
 | GR5M lr 2e-4 | **100 / 74 / 53 / 35** | **100 / 77 / 52 / 35** |
 | GR5M lr 1e-4 | 100 / 68 / 41 / 20 | 100 / 77 / 54 / 30 |
 | GR5M lr 5e-5 | 100 / 68 / 47 / 27 | 100 / 67 / 42 / 30 |
-| GR5M, 60k steps at 3e-4 | 100 / 75 / 38 / 27 | running |
-| GR2M, 60k steps at 3e-4 | 100 / 77 / 47 / 28 | running |
+| GR5M, 60k steps at 3e-4 | 100 / 75 / 38 / 27 | **100 / 77 / 49 / 34** (escaped plateau by 10k) |
+| GR2M, 60k steps at 3e-4 | 100 / 77 / 47 / 28 | 100 / 72 / 45 / 34 (55k) |
 | GR 10 blocks (d192), lr 3e-4 | 100 / 77 / 47 / 29 | running |
 | wave 2: μP GR5M (base 192, lr 3e-4) | 99 / 60 / 32 / 23 | **98 / 52 / 44 / 21** (no plateau) |
 | wave 2: μP GR2M (base check) | 96 / 56 / 34 / 19 | running |
@@ -89,3 +89,25 @@ Dev greedy solve (%), cells n6d4 / n7d4 / n8d4 / n10d4.
 - Update 02:00: on seed 18, μP GR5M at lr 3e-4 does not plateau (98 / 52 / 44 / 21), whereas plain GR5M at the same lr does (13 / 4 / 6 / 4). The parametrisation removes the instability but does not reach the tuned-lr result (77 / 52 / 35).
 - Depth growth vs continuation (seed 17): 70 / 46 / 24 vs 65 / 44 / 23, a small edge that needs seeds 18 and 19.
 - The verdict waits for seed 19, per the protocol.
+
+### Plateau dynamics on seed 18 (update 17 Dec 03:00)
+
+Step at which n6d4 dev solve first exceeds 50%; every run starts on the same plateau (~5% at 5k steps):
+
+| run (seed 18) | escape step |
+|---|---|
+| GR5M lr 5e-5 | ≤ 5k (60% at 5k) |
+| GR5M lr 1e-4 | ≤ 10k |
+| GR5M lr 2e-4 | ≤ 10k |
+| GR5M lr 3e-4, 60k cosine | ≤ 10k |
+| μP GR5M lr 3e-4 | ≤ 15k |
+| GR5M lr 3e-4, 30k cosine (stage 1c) | never (13% at 30k) |
+| GR5M lr 5e-4 | never (4% at 30k) |
+
+- The plateau is an early saddle that every run visits. What differs is whether, and when, a run escapes it.
+- At lr ≤ 2e-4, escape is fast and reliable.
+- At lr 3e-4, it depends on run details: the 60k-schedule run escaped and the 30k-schedule run did not.
+  - Same seed and data order; the 60k schedule even keeps lr *higher* early on. GPU nondeterminism is a plausible reason.
+- At 5e-4 the run stays stuck.
+- **Updated reading:** the GR-5M failure is an optimisation phenomenon, plateau escape that is sensitive to lr, not an architectural limit. Once escaped, GR5M matches or beats GR2M: 60k at 3e-4 gives n10d4 34; lr 2e-4 gives 35.
+- "Insufficient training" alone is not the cause: the stage-1c run at 3e-4 was still stuck at 30k, and the 5e-4 run never escaped. The robust fix is the lower, width-scaled lr. μP-style parametrisation also escapes, but more slowly and to a lower final value.
