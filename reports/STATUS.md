@@ -9,6 +9,10 @@
 - 1/3 seeds favour 5M in both comparisons, so B is not supported. The "GR-5M > GR-2M" claim is withdrawn.
 - Q1 (A) stands: the original failure was an lr-induced plateau.
 
+**Micro-strategies (16:00).** Feasibility was checked on AC and on Mathlib (proposal sections 7–8). Proofs are short and loops are rare; macros save head decisions but not argument decisions. The proposal is **deprioritised** (negative result preserved).
+
+**Proposed next (emailed to the owner; default unless they object):** a learned value function for best-first search, plus verified expert iteration on Mathlib. Both target step choice, the measured bottleneck, and they spend compute on data and search rather than width. Q2 wave 2 is reduced to cheap items.
+
 **Q2.** Seed 0 is done for all four arms: B1bimp is best, and B3tied ≈ B0bi. Seed 1 is running (B1bimp_s1 since 14:00).
 
 # Earlier status (2026-12-17 08:05 CET)
