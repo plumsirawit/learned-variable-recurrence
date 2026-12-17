@@ -109,3 +109,23 @@ relative to the previous step's node (up k, then down path). 32 BPE merges.
   give a small pipeline check, so the full AC pilot is **not run**. The micro-strategy test should use domains with
   long, repetitive proofs (e.g. Mathlib `rw`/`simp only` chains, or a synthetic normalisation domain with
   n ≫ 10, where right-combing is a real loop). This will be a separate frozen proposal.
+
+## 8. Mathlib feasibility check (17 Dec 16:00, `scripts/macro_mine_mathlib.py`, CPU, 40 s; `macro_mathlib.json`)
+
+Proof = the ordered tactic records of one declaration. Token = tactic head plus its class, with arguments
+abstracted. 64 BPE merges are learned on train and applied to dev.
+
+| split | proofs | median length | p90 length | decisions/step | steps in macros | steps in runs of ≥3 equal heads |
+|---|---|---|---|---|---|---|
+| dev, all | 6,801 | 2 | 10 | 0.75 | 48% | 6.3% |
+| dev, atomic-only proofs | 2,229 | 2 | 5 | 0.67 | 62% | 3.3% |
+
+- The top macros are generic head pairs (`rw ; exact`, `simp ; simp`, `ext ; simp`, `have ; have`). They save
+  head decisions, but **not the argument decisions**: which lemma to rewrite with, which term to supply.
+  Q3 found that this is the hard part.
+- Loop-like structure is rare: 3–6% of steps are in runs of ≥ 3 equal heads. Atomic-only proofs are short
+  (median 2, p90 5).
+- **Conclusion (negative, preserved):** in both the AC domain and Mathlib, proofs are short at the level our
+  prover operates. Horizon is not the bottleneck; step and argument choice is. Learned macros of the kind
+  proposed here are **deprioritised**: H2 has little room, and H1 would need macros that also fix arguments,
+  which is the premise or argument problem again. The proposal stays on file for long-proof domains.
