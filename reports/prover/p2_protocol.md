@@ -64,7 +64,7 @@ number of steps on human data only? The atomic and +auto tracks are separate exp
 
 ## Cost estimate
 
-- Pool search: 20k theorems per track per round, 12 shards, about 1.5–2 h each (REPL file loading dominates).
+- Pool search: 20k theorems per track per round, 8 shards per track with both tracks concurrent (scripts/p2_round.sh), about 2–3 h per round (REPL file loading dominates). This is data generation, not a measurement, so it shares the GPU across tracks; dev and test searches keep search isolation.
   2 tracks × 2 rounds ≈ 8 h.
 - Fine-tunes: 3 lrs × (EI + C) × 2 tracks, 5k steps each, ≈ 0.5 h each → about 6 h; they can share the GPU.
 - Dev searches: about 1 h each. Test: 3 policies × 2 tracks × 4,680, about 18 h of exclusive GPU.

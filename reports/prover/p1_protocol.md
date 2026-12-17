@@ -79,7 +79,7 @@ reported separately.
 - Test search: 2 × 3 × 4,680, about 24 h.
 - Total about 1.5 days of mostly exclusive GPU time. P2 (verified EI) is scheduled after P1's dev stage.
 
-## Pre-freeze headroom check (17 Dec 18:40) — P1 not frozen; reordered behind P2
+## Pre-freeze headroom check (17 Dec 18:30) — P1 not frozen; reordered behind P2
 
 **Smoke tests** (train split, frozen M4 v1 settings, k 8, tree dump on):
 - Atomic: 3 files, 7 theorems, 0 solved.
