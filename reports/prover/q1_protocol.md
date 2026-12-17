@@ -76,7 +76,7 @@ Dev greedy solve (%), cells n6d4 / n7d4 / n8d4 / n10d4.
 | GR5M, 60k steps at 3e-4 | 100 / 75 / 38 / 27 | running |
 | GR2M, 60k steps at 3e-4 | 100 / 77 / 47 / 28 | running |
 | GR 10 blocks (d192), lr 3e-4 | 100 / 77 / 47 / 29 | running |
-| wave 2: μP GR5M (base 192, lr 3e-4) | 99 / 60 / 32 / 23 | running |
+| wave 2: μP GR5M (base 192, lr 3e-4) | 99 / 60 / 32 / 23 | **98 / 52 / 44 / 21** (no plateau) |
 | wave 2: μP GR2M (base check) | 96 / 56 / 34 / 19 | running |
 | wave 2: depth growth GR2M → 10 blocks, +15k | 100 / 70 / 46 / 24 | queued |
 | wave 2: GR2M continuation control, +15k | 100 / 65 / 44 / 23 | queued |
@@ -86,5 +86,6 @@ Dev greedy solve (%), cells n6d4 / n7d4 / n8d4 / n10d4.
 - At lr ≥ 3e-4, GR5M can fall into a plateau: seed 18 failed at both 3e-4 and 5e-4.
 - At lr 1e-4 to 2e-4, both seeds train normally, and GR5M beats GR2M at the larger sizes: n10d4 35 vs 22–24 at lr 2e-4.
 - Our μP-style variant (hidden lr × 192/d, zero readout, logit multiplier), run at the base lr 3e-4, does not reproduce this gain; it is worse than plain GR5M at a lower lr. The width-scaled learning rate alone (lr 2e-4 ≈ 3e-4 × 192/320 = 1.8e-4) is what matters here.
+- Update 02:00: on seed 18, μP GR5M at lr 3e-4 does not plateau (98 / 52 / 44 / 21), whereas plain GR5M at the same lr does (13 / 4 / 6 / 4). The parametrisation removes the instability but does not reach the tuned-lr result (77 / 52 / 35).
 - Depth growth vs continuation (seed 17): 70 / 46 / 24 vs 65 / 44 / 23, a small edge that needs seeds 18 and 19.
 - The verdict waits for seed 19, per the protocol.
