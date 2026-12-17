@@ -1,4 +1,17 @@
-# STATUS (updated 2026-12-17 08:05 CET)
+# STATUS (updated 2026-12-17 14:50 CET)
+
+## Q1 + Q1c done: negative scaling result; Q2 seed 1 running
+
+**Q1c (owner follow-up; q1c_results.md).** Symmetric lr sweep, dev selection, locked test.
+- Selected lr: GR-2M 5e-5, GR-5M 2e-4.
+- Test n≥7, matched steps: 5M − 2M = −1.9.
+- Test n≥7, matched FLOPs (2M at 75k steps): 5M − 2M = −5.8.
+- 1/3 seeds favour 5M in both comparisons, so B is not supported. The "GR-5M > GR-2M" claim is withdrawn.
+- Q1 (A) stands: the original failure was an lr-induced plateau.
+
+**Q2.** Seed 0 is done for all four arms: B1bimp is best, and B3tied ≈ B0bi. Seed 1 is running (B1bimp_s1 since 14:00).
+
+# Earlier status (2026-12-17 08:05 CET)
 
 ## Q1 done (verdict A); Q1c running; Q2 running
 

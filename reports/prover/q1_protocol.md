@@ -180,3 +180,6 @@ Paired comparisons (n≥7 dev, per seed):
   long GR5M − long GR2M = +0.2 points (−5.5/−0.1/+6.1), and grow − cont = +1.2. B is tested in Q1c.
 - Test numbers are reported after Q1c's dev-only selection has run, so that the locked test stays untouched
   until then.
+
+**Pointer (17 Dec 14:50):** hypothesis B was tested in Q1c (`q1c_results.md`) and was not supported. On the
+locked test, the tuned GR-2M is at least as good as the tuned GR-5M. This is a negative scaling result.
