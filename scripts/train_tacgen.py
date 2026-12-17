@@ -186,6 +186,10 @@ def main():
     GOAL_MAX = sp.get("goal_max", GOAL_MAX)
     pk = dict(premises=sp.get("premises"), k=sp.get("prem_k", 16), strict=sp.get("strict", False))
     tr = load("train", sp["track"], **pk); dv = load("dev", sp["track"], **pk)
+    extra = []                                   # P2: verified found-proof pairs (scripts/ei_extract.py)
+    if sp.get("extra"):
+        extra = [(d["goal"], d["tactic"]) for d in map(json.loads, gzip.open(sp["extra"], "rt"))
+                 if len(d["tactic"]) <= TAC_MAX]
     vpath = ROOT / "vocab.json"
     if vpath.exists():
         vocab = json.loads(vpath.read_text())
@@ -194,6 +198,10 @@ def main():
     (out / "vocab.json").write_text(json.dumps(vocab))
     inv = {i: ch for ch, i in vocab.items()}
     m = TacGen(len(vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8), ffn=sp.get("ffn", 1280)).to(dev)
+    if sp.get("init"):                           # P2: fine-tune from an existing run's weights
+        m.load_state_dict(torch.load(Path(sp["init"]) / "weights.pt", map_location=dev))
+        vocab_init = json.loads((Path(sp["init"]) / "vocab.json").read_text())
+        assert vocab_init == vocab, "init run has a different vocabulary"
     n_params = sum(p.numel() for p in m.parameters())
     lr0, steps, bs, wu = sp.get("lr", 3e-4), sp.get("steps", 50000), sp.get("bs", 64), sp.get("warmup", 1000)
     opt = torch.optim.AdamW(m.parameters(), lr=lr0, betas=(0.9, 0.95), weight_decay=0.01)
@@ -206,7 +214,11 @@ def main():
     for st in range(1, steps + 1):
         for g in opt.param_groups:
             g["lr"] = lr0 * min(1.0, st / wu) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * st / steps)))
-        exs = [encode(*random.choice(tr), vocab) for _ in range(bs)]
+        if extra:
+            ef = sp.get("extra_frac", 0.5)
+            exs = [encode(*random.choice(extra if random.random() < ef else tr), vocab) for _ in range(bs)]
+        else:                                    # unchanged RNG stream for runs without extra data
+            exs = [encode(*random.choice(tr), vocab) for _ in range(bs)]
         ids, tgt = batchify(exs, dev)
         with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
             loss = F.cross_entropy(m(ids).float().view(-1, len(vocab) + 4), tgt.view(-1), ignore_index=-100)
@@ -229,7 +241,7 @@ def main():
                    "s": round(time.time() - t0)}
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
     torch.save(m.state_dict(), out / "weights.pt")
-    (out / "result.json").write_text(json.dumps({"spec": sp, "n_params": n_params, "final": rec, "n_train": len(tr),
+    (out / "result.json").write_text(json.dumps({"spec": sp, "n_params": n_params, "final": rec, "n_train": len(tr), "n_extra": len(extra),
                                                  "train_s": round(time.time() - t0)}, indent=1))
 
 

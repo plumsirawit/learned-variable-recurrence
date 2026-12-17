@@ -152,11 +152,15 @@ class Policy:
             return sorted(res.items(), key=lambda x: -x[1])
 
 
+STATS = {}
+
+
 def search(R, ps0, goal0, pol, sp, tree=None):
     import heapq
     t0 = time.time(); exp = 0; ctr = 0
     pq = [(0.0, 0, ps0, goal0, [])]
     seen = {goal0}
+    STATS.clear(); STATS.update(cand=0, run=0, err=0, dup=0)    # instrumentation only; search unchanged
     nodes = [] if tree is not None else None    # optional tree dump (P1): node id == heap counter
     if nodes is not None:
         nodes.append({"id": 0, "parent": None, "tac": None, "logp": 0.0, "cum": 0.0, "depth": 0, "goal": goal0,
@@ -170,14 +174,16 @@ def search(R, ps0, goal0, pol, sp, tree=None):
         else:
             cands = pol.sample(goal, sp.get("k", 8), sp.get("temp", 1.0))
         for tac, l in cands:
+            STATS["cand"] += 1
             if sp["track"] == "atomic" and MD.cls_of(MD.head_of(tac)) != "atomic":
                 continue
             if sp["track"] == "atomic" and sp.get("strict") and not strict_atomic(tac):
                 continue
             if any(w in tac for w in ("sorry", "admit", "native_decide")):
                 continue
-            r = R.tactic(ps, tac)
+            r = R.tactic(ps, tac); STATS["run"] += 1
             if "error" in r:
+                STATS["err"] += 1
                 continue
             if r.get("proofStatus") == "Completed" or not r.get("goals"):
                 if r.get("proofStatus", "Completed").startswith("Completed"):
@@ -187,6 +193,7 @@ def search(R, ps0, goal0, pol, sp, tree=None):
                 continue
             g = "\n\n".join(r["goals"])
             if g in seen:
+                STATS["dup"] += 1
                 continue
             seen.add(g); ctr += 1
             heapq.heappush(pq, (negl - l, ctr, r["proofState"], g, tr + [tac]))
@@ -195,6 +202,7 @@ def search(R, ps0, goal0, pol, sp, tree=None):
                               "depth": len(tr) + 1, "goal": g, "ngoals": len(r["goals"]), "expanded": False})
     if nodes is not None:
         tree.update(nodes=nodes, closer=None)
+    STATS["frontier"] = len(pq)                # >0: stopped by budget with states left (ordering headroom)
     return None, exp, time.time() - t0
 
 
@@ -278,7 +286,7 @@ def main():
                 tree_f.write(json.dumps({"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], **tree}) + "\n")
                 tree_f.flush()
             rec = {"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], "solved": proof is not None,
-                   "proof": proof, "exp": exp, "s": round(secs, 1)}
+                   "proof": proof, "exp": exp, "s": round(secs, 1), "stats": dict(STATS)}
             if proof is not None:
                 ok, log = verify(rel, lines, pos, end, proof)
                 rec["verified"] = ok

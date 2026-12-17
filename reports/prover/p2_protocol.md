@@ -1,0 +1,83 @@
+# P2 protocol: verified expert iteration on Mathlib (baseline component)
+
+Drafted 17 Dec 2026 18:35 CET. **Status: DRAFT.** Frozen after the round-0 search on the train pool has been
+smoke-tested and the fine-tune script exists, before any dev or test search with an EI policy.
+
+**Positioning.** Expert iteration on prover-found, kernel-verified proofs is established (Polu & Sutskever 2020;
+Polu et al. 2022; DeepSeek-Prover; AlphaProof). This is a **baseline component** of LVR-Prover v1, not a
+contribution claim (reports/prover/positioning.md).
+
+**Why it comes before P1.** The P1 headroom check (p1_protocol.md, 17 Dec 18:30) found that about 99% of
+unsolved M4 v1 searches at k 8 end with an empty frontier. The binding constraint is candidate generation, which
+EI trains directly. P1 ordering has at most ~1% headroom on the v1 policy.
+
+## Question
+
+Does fine-tuning the v1 policy on its own verified proofs of train-split theorems solve more held-out test
+theorems at the same search budget than (a) the v1 policy and (b) a **step-matched control** fine-tuned for the same
+number of steps on human data only? The atomic and +auto tracks are separate experiments and are never pooled.
+
+## Data and split hygiene
+
+- **Search pool:** 20,000 train-split theorems per track, random with seed 0, from `train_theorems.jsonl`
+  (scripts/theorem_lists.py). It is the same pool in every round, so unsolved theorems are retried.
+- **Dev:** 800 dev theorems (seed 0) from `dev_theorems.jsonl` (leakage-filtered). Used for every choice.
+- **Test:** the 4,680 M4 test theorems. Locked; read once at the end.
+- **Caveat:** the policies were trained on the pool theorems' human proofs. Found proofs are therefore biased to
+  easy theorems and to alternatives of known proofs. This is the standard regime and is disclosed.
+
+## Procedure (per track)
+
+- **Round 0 policy:** tg_{atomic,auto}_v1 (seed 1, retrieval ret_v0 K 16).
+- **Round r** (r = 1, 2):
+  1. Search the pool with policy r−1 at the frozen M4 v1 settings: k 8, temp 1.0, 32 expansions, 120 s,
+     10 s per tactic, tree dump on.
+  2. Keep only proofs that pass file-level verification (`lake env lean`, no error, no sorry).
+  3. Extract (goal state, tactic) pairs along each verified proof path from the tree dump. Retrieval premises are
+     recomputed with ret_v0 as in training. If a theorem has several verified proofs across rounds, keep the
+     shortest.
+  4. Fine-tune from the round-0 weights (not from round r−1), 5,000 steps, bs 64, lr 1e-4 with 500 warmup steps
+     and cosine decay. Each batch is a 50/50 mix of human train pairs and found-proof pairs (found pairs
+     resampled).
+- **Step-matched control C:** the same fine-tune (5,000 steps, same lr schedule, same seed) on human pairs only.
+  It controls for the extra optimisation steps (symmetric-tuning rule).
+- **Hyperparameters:**
+  - The fine-tune lr is chosen once, by dev solved count after round 1, from {5e-5, 1e-4, 3e-4}.
+  - The control C gets the same lr grid and its own dev-best lr.
+
+## Measures
+
+- **Dev, every round:**
+  - solved and verified count;
+  - candidate statistics from the search records (`stats`): applicable-tactic rate 1 − err/run, duplicate rate,
+    mean expansions;
+  - the share of unsolved searches with a non-empty frontier at budget end (this is P1's gate: P1 runs only if it
+    reaches 10%).
+- **Test (locked):** v1, C and EI-round-2 per track, with the same settings and search isolation (GPU alone).
+  - Report verified solved counts with Wilson 95% CIs.
+  - Paired McNemar for EI vs v1 and EI vs C.
+- **Verdict:** "EI helps" on a track if EI-round-2 > C with McNemar p < 0.05 on test. Otherwise "not shown", with
+  the effect size and CI. The headline is EI vs C, not EI vs v1.
+- **Also reported:**
+  - per round, the number of new verified proofs and the share that are one-liners;
+  - whether found proofs differ from the human proof.
+
+## Cost estimate
+
+- Pool search: 20k theorems per track per round, 12 shards, about 1.5–2 h each (REPL file loading dominates).
+  2 tracks × 2 rounds ≈ 8 h.
+- Fine-tunes: 3 lrs × (EI + C) × 2 tracks, 5k steps each, ≈ 0.5 h each → about 6 h; they can share the GPU.
+- Dev searches: about 1 h each. Test: 3 policies × 2 tracks × 4,680, about 18 h of exclusive GPU.
+- Total about 1.5–2 days. Starts after Q2 seed 1 (B3tied_s1) finishes.
+
+## Infrastructure status (17 Dec 18:35)
+
+- `scripts/ei_extract.py`: verified proofs → (goal + ret_v0 premises, tactic) pairs. Smoke on 6 verified train
+  proofs gives 8 pairs, 4 one-liners. Proof paths match the recorded proofs. REPL goal text has the same format as
+  the trace goals the policy was trained on.
+- `scripts/train_tacgen.py`: `init` (fine-tune from a run's weights, vocab checked), `extra` and `extra_frac`
+  options. Without `extra` the RNG stream is unchanged.
+- `scripts/m4_search.py`: per-theorem `stats` (candidates, Lean calls, errors, duplicate states, frontier left at
+  budget end). Instrumentation only; search order and budget are unchanged.
+- First candidate statistics (+auto, v1 policy, 46 train theorems): **7.6% of sampled tactics apply**
+  (572 / 619 Lean calls error) and 8 give duplicate states. This is the number EI should move.
