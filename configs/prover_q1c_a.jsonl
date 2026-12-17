@@ -1,0 +1,12 @@
+{"name": "q1c_lr_GR2M_5e-05_s17", "seed": 17, "lr": 5e-05, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_0.0001_s17", "seed": 17, "lr": 0.0001, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_0.0002_s17", "seed": 17, "lr": 0.0002, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_0.0005_s17", "seed": 17, "lr": 0.0005, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_5e-05_s18", "seed": 18, "lr": 5e-05, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_0.0001_s18", "seed": 18, "lr": 0.0001, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_0.0002_s18", "seed": 18, "lr": 0.0002, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_0.0005_s18", "seed": 18, "lr": 0.0005, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_5e-05_s19", "seed": 19, "lr": 5e-05, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_0.0001_s19", "seed": 19, "lr": 0.0001, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_0.0002_s19", "seed": 19, "lr": 0.0002, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
+{"name": "q1c_lr_GR2M_0.0005_s19", "seed": 19, "lr": 0.0005, "steps": 30000, "arm": "GR", "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100}
