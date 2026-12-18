@@ -80,9 +80,12 @@ def case(base,path,records,name):
         assert len({q["decl"] for q in records})==len(records)
         items = [c for c in calls if c["file"]==REL and c["decl"]==r["decl"]]
         assert sorted(c["seq"] for c in items)==list(range(1,r["stats"]["run"]+1))
-        assert sum(c["kind"]=="closer" for c in items)==int(r["solved"])
+        assert all("kind" in c or c["ok"] is False for c in items)
+        assert sum(c.get("kind")=="closer" for c in items)==int(r["solved"])
         results[key] = dict(verified=r.get("verified",False),prefix=r["prefix"],stats=r["stats"],
-                            seconds=r["s"],extracted=len(items))
+                            seconds=r["s"],extracted=len(items),
+                            missing_kind=sum("kind" not in c for c in items),
+                            timeouts=[c["tac"] for c in items if c.get("msg")=="timeout"])
     assert set(results)==set(LINES)
     return dict(elapsed=time.monotonic()-start,rows=results,missing_lines=sum("decl_line" not in c for c in calls))
 
