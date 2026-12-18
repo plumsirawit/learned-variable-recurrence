@@ -44,3 +44,22 @@ the alternatives found in the literature review (reports/lit/gaps.md).
   also test on a stronger open step-level checkpoint (track B) with a small memory adapter.
 - The data volume of failure sequences from P2 is unknown until round 2.
 - The full roadmap follows the literature audit (to be completed in track A).
+
+## Failure-log data check (18 Dec 2026 05:20 CET; partial P2 round-2 dump, +auto shard 0, 519 train theorems)
+
+- scripts/fail_extract.py turns a tree dump into one record per tactic attempt: goal, tactic, log-prob, ok/failed,
+  Lean message or child goal, on-proof-path flag. It reads dumps that are still being written.
+- 519 theorems → 626 applicable and 7,218 failed attempts (8% applicable, as in the search stats).
+- Error mix: unknown identifier/constant 30%; `internal exception abortTactic` 24%; `simp` made no progress 6%;
+  parse/unknown tactic 11%; rewrite pattern not found 3%; type mismatch 5%; long tail.
+- **Data-quality caveat:** `abortTactic` mostly comes from `rw [...]` / `all_goals` / `have` whose term failed
+  to elaborate. The REPL's tactic mode then returns only the abort and **drops the real diagnostic** (checked
+  directly: `rw [h']` with unknown `h'` gives only "internal exception abortTactic"). For about a quarter of the
+  failures the message carries no information beyond "failed". If H1/H2 need the diagnostic, re-elaborate those
+  attempts offline in command mode (theorem + tactic), on CPU, after the search. This changes no search result.
+- "Unknown proof state" (1.4%) is a REPL state loss after a restart; these attempts are infrastructure noise and
+  are excluded from training data.
+- Hallucinated names dominate (30% + most of the 24%). This is direct evidence for H2 (an applicability or
+  name-existence check before calling Lean) and suggests that a large share of the failure "signal" H1 would
+  learn from is "this premise name does not exist", which retrieval-constrained decoding could remove more cheaply.
+  H1's falsification arms must include that cheaper alternative.
