@@ -1,0 +1,57 @@
+# Independent novelty audit · 18 December 2026
+
+This register complements [Ribeiro's catalogue](../../lit/papers.jsonl). Each row links to a primary source checked for this cycle. **A** means abstract, **P** means targeted sections of the full paper, **I** means repository documentation inspected. No paper is marked read end to end, and external results were not independently reproduced. Counts, model releases and claims of priority in abstracts require further verification.
+
+## What changes the ranking
+
+The question “can a prover learn from its mistakes?” is already well populated. PropLogic trains on failed paths. OProver trains on trajectories with retrieval and compiler feedback. A Lean cost router explicitly uses failed attempts to choose continuation or restart. Even stopping and resuming solver processes under learned control predates LLMs. Together these narrow the opportunity to identifying **what information changes which decision**, using verified outcomes for both continuations from the same initial state. Replaying a deterministic closed menu allows that comparison. Extrapolating it to an open generator requires a new test.
+
+A successful tactic can leave a useless subgoal. A valid proof can cost more than the alternative portfolio. A low average cost per attempt can arise simply by dropping valuable long attempts. Track C should compare whole success-versus-resource curves and charge the work that produced each observation. With a fixed menu the probability of solving with any member is a coverage objective. Estimating individual success probabilities can fill the top positions with equivalent actions. Greedy marginal coverage is a necessary control. At one choice it agrees with greedy success ranking.
+
+## Feedback and allocation
+
+| Work | Check | What matters for the experiment |
+|---|---|---|
+| [Dynamic Strategy Priority](https://ceur-ws.org/Vol-2162/paper-06.pdf) | P, scheduler algorithm | Vampire strategies can be suspended and resumed based on predicted promise. Learned scheduling alone is old. |
+| [Contextual submodular prediction](https://proceedings.mlr.press/v28/ross13b.html) | A | Learn ordered lists with diminishing returns. The C01 static list is a strong alternative explanation to sequential memory. |
+| [TacticToe](https://arxiv.org/abs/1804.00596) | A | Learns tactic choice from HOL4 proofs and combines it with search. This motivates learned retrieval over past proof situations. |
+| [COPRA](https://arxiv.org/pdf/2310.04353) | P, example prompts and A | Explicit wrong steps, error messages and backtracking belong in a full generator comparison. |
+| [Learn from Failure](https://arxiv.org/abs/2404.07382) | A | Lean intuitionistic propositional trial-and-error data directly precedes learning from failed branches. Generalization to library proofs remains separate. |
+| [3D-Prover](https://arxiv.org/pdf/2410.11133) · [code](https://github.com/sean-lamont/3D-Prover) | P, Tables 6–7 and I | Learns predicted responses, diversity, applicability and runtime. The repo separates ReProver and InternLM environments. A cheaper applicability filter alone would replicate an established premise. |
+| [OProver](https://arxiv.org/pdf/2605.17283) | P, Table 3 and A | The paper ablates compiler feedback and retrieval in an iteratively trained workflow. Compares bundled repair contexts, leaving room for a fixed-candidate test of residual reuse. |
+| [Optimizing the Cost-Quality Tradeoff](https://arxiv.org/pdf/2606.04883) | P, Figure 5 and Table 3 | Failed proofs inform whether to keep a breakdown. The authors report 24.1% mean cost-AUC reduction against fixed steps, 95% CI 19.0–29.2%, and compare repeated-error and cost limits. Match those controls before claiming learned routing. |
+| [VERITAS](https://arxiv.org/abs/2606.19399) | A | Reuses checked partial proofs and routes search with a critic. Treat partial progress and text feedback as separate channels. |
+| [JEPA for Lean](https://arxiv.org/abs/2609.32908) | A | Ranking valid successors better can still lead to fewer finished proofs. Test completion before investing in a transition model. |
+| [Repair, Retry](https://arxiv.org/pdf/2610.22698) | P, copying cases and A | Failed code can anchor further attempts. Wrong-problem controls separate harmful self-copying from useful diagnosis. Text conditioning on frozen models does not decide the latent-memory question. |
+| [Fix, Not Just Resample](https://arxiv.org/pdf/2610.26942) | P, Figure 4, Table for transfer | Bounded repair can help at fixed elapsed budgets. A trained repair model consuming a diagnostic differs from repeatedly prompting a frozen prover. Reproduce the one-repair baseline. |
+| [LEVER](https://arxiv.org/abs/2610.11862) | A | Predicted remaining costs enter AND/OR proof search. Completion cost depends on the entire open frontier. |
+| [BudgetPV](https://arxiv.org/abs/2611.26906) | A | Heterogeneous solver choice with feedback overlaps any claim about deploying costly solvers only when useful. |
+| [Learning How Hard to Think](https://arxiv.org/abs/2410.04707) | A | Estimate marginal benefit for each input. Compare against a static goal-only budget allocator. |
+
+## Search, supervision and representation
+
+| Work | Check | Implication |
+|---|---|---|
+| [AlphaZero](https://arxiv.org/abs/1712.01815) · [Lean statement curriculum](https://arxiv.org/abs/2202.01344) | A | Search as a teacher precedes our EI results. A theorem has potentially many sufficient proofs and branching obligations. |
+| [HTPS](https://arxiv.org/pdf/2205.11491) | P, critic target ablation | Internal nodes labelled via search values beat some hard labels. Censoring by a budget is not a proof of impossibility. |
+| [LeanDojo](https://arxiv.org/pdf/2306.15626) | P, split and retrieval design | Premises absent from training make a stronger shift than a random file. Separate inaccessible names from weak ranking. |
+| [Graph2Tac](https://arxiv.org/abs/2401.02949) | A | Both online nearest neighbours and definition embeddings exploit Coq library locality. Freeze online adaptation and measure file leakage. |
+| [Kimina](https://arxiv.org/abs/2504.11354) · [DeepSeek-Prover-V2](https://arxiv.org/abs/2504.21801) | A | Formal reasoning patterns and recursively assembled subgoal solutions provide different training signals. Their inference tokens and initialization prevent a clean comparison with short tactics. |
+| [Goedel-Prover-V2](https://arxiv.org/abs/2508.03613) | A | Scaffolding, self-correction and model averaging change simultaneously. Separate these from architecture. |
+| [BFS-Prover-V2](https://arxiv.org/pdf/2509.06493) | P, §2.4.3 | Multi-agent inference shares subgoal solutions. The step checkpoint in another harness omits planner and cache. |
+| [AlphaProof](https://www.nature.com/articles/s41586-025-09833-y) · [paper copy](https://rupak.pages.mpi-sws.org/sv2025/assets/pdfs/AlphaProof.pdf) | P, extended data on variants | Problem-specific training uses related statements. Adaptation data and generation cost must be charged separately from a single search. |
+| [Nazrin](https://arxiv.org/pdf/2602.18767) | P, atomization and evaluation | Only about 58% atomized under the 3,000-step cap. Conditioning on successful decomposition can remove the hardest examples. Report all eligible goals. |
+| [NanoProof](https://arxiv.org/pdf/2610.11605) · [repo](https://github.com/Kripner/nanoproof) | P, evaluation and limitations, I | 50.8% miniF2F-test pass@16 is a system figure. The authors flag limited ablations. The repo documents checkpoint evaluation and sweeps. A compatible downloadable checkpoint was not verified here. |
+| [Matched-budget EI and GRPO](https://arxiv.org/abs/2612.08936) | A | Similar full-budget results under matched search tokens motivate a plain verified-imitation control. Token matching alone leaves verifier cost open. |
+
+## Computation and reusable programs
+
+| Work | Check | Implication |
+|---|---|---|
+| [ACT](https://arxiv.org/abs/1603.08983) · [Universal Transformers](https://arxiv.org/abs/1807.03819) · [recurrent depth](https://arxiv.org/abs/2502.05171) | A | Halting, parameter sharing and extra test depth are distinct interventions. Include fixed, random and oracle depth, plus an untied compute control. |
+| [Neural Turing Machines](https://arxiv.org/abs/1410.5401) · [Mamba](https://arxiv.org/abs/2312.00752) | A | External addressing and selective recurrent summaries are candidate memory mechanisms. Compare each to storing exact discrete events. Short logs offer little reason to expect sequence-efficiency gains. |
+| [Option-Critic](https://arxiv.org/abs/1609.05140) · [DreamCoder](https://arxiv.org/abs/2006.08381) | A | Learning termination and compressing programs are established. Measure transfer of learned slots and termination under changed argument bindings. |
+| [CLRS](https://arxiv.org/abs/2205.15659) | A | Structure intermediate supervision and test size separately. Local reasoning over aligned objects may fail when matching is latent. |
+| [Compute-optimal training](https://arxiv.org/abs/2203.15556) | A | Vary training data with capacity at matched computation. Language-model exponents do not give an ATP scaling law. |
+
+Priority for deeper review is the routing paper's counterfactual assumptions, OProver's exact training controls and 3D-Prover's timing harness. No exhaustive novelty search or theorem of independence is implied.

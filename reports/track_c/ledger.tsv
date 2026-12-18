@@ -2,3 +2,6 @@ id	commit	phase	status	notes
 build1	pre-d7b7a0b	compile	failed	Lean syntax, exception tag and lift corrected before evaluation
 build2	pre-d7b7a0b	train smoke	ok	32 train declarations, original type hash replaced before main run
 submit1	d7b7a0b	C01	rejected	Euler requires mem-per-cpu, no job created
+C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search calls produced 0 attempt rows
+25306025	12c3b6c	C01 collection	running	Lean 4.35.0, 1 CPU 6G 45m cap
+25306155	767d2b2	C01 analysis	dependency	1 CPU 3G 30m cap, afterok 25306025
