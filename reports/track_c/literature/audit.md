@@ -87,3 +87,11 @@ Further targeted PDF inspection, still no full replication.
 | [SATzilla2012](https://ml.informatik.uni-freiburg.de/wp-content/uploads/papers/12-SATzilla-solver-description.pdf) | Opening description | Explicit cost-sensitive selection predates this project. |
 | [Hydra-MIP](https://www.cs.ubc.ca/~kevinlb/papers/2011-MIP-HYDRA.pdf) | P, §2.1 | Pairwise forest classifiers can penalize errors according to their actual cost. C15 tests a different factorization of a single solver's incremental yield. |
 | [Spider](https://arxiv.org/pdf/2403.12869) | P, §5 | Solver outcome matrices permit offline schedule construction. Conditional selection can fragment scarce training data. |
+
+## C16 follow-up
+
+| Source | Check | Constraint on interpretation |
+|---|---|---|
+| [Autord and Dehornoy](https://dehornoy.lmno.cnrs.fr/Papers/Dhx.pdf) | P, pp. 6 and 11 | Crossing names and the geometry of local braid relations underlie combinatorial distance bounds. Reduced expressions do not cover arbitrary repeated crossings. |
+| [The subword reversing method](https://dehornoy.lmno.cnrs.fr/Papers/Dia.pdf) | P, pp. 33–36 | Repeated occurrences and sparse families support selected optimality certificates. This does not supply a general greedy solver. |
+| [NeuRewriter](https://proceedings.neurips.cc/paper/2019/hash/131f383b434fdf48079bff1e44e2d9a5-Abstract.html) | A | Learned local rewriting with region and rule policies already exists. |
