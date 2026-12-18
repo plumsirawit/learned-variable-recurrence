@@ -161,3 +161,5 @@ sbatch --dependency=afterok:$id14 --kill-on-invalid-dep=yes --job-name=lvr-c15 t
 ```
 
 The test population is the same as C14. Only the C12 group supplies labels for fitting. The final array in the output holds exclusive solves, raw heartbeats and nanoseconds. Add early costs to any interpolated tail point. The time control uses the observed grind heartbeat count. Model feature timing includes both train and test vectorization from precomputed tags. The script checks for STOP or PAUSE between epochs and during neighbour queries.
+
+After fetching b2396a5, run `python3 track_c/setup_check.py` to verify the second C00 patch and reproduce the disappearing file setup counters. The test reads the pinned Git blobs and uses a temporary directory.

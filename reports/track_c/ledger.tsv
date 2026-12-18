@@ -77,3 +77,7 @@ toy-C12	pre-C12-report	analysis	fixed	Toy K/R loss requires a live residual beca
 25314596	8a2ea23	C12 policies	negative	F 309.67 vs root2 447. K vs R gains 28 loses 0 below discordance floor
 25314595	8a2ea23	C13 transfer	failed	47.03% saved, 386/405 exclusive retained, recall lower 89.63%
 25316757	9dfdde1	C14 collection	submitted	4 CPU 28G 60G temporary, verify prior manifests before proceeding
+25316948	bc90088	C14 policies	dependency	afterok 25316757, 1 CPU 6G 1h cap
+25317073	1241982	C15 yield	dependency	afterok 25316757, 1 CPU 6G 1h cap, training on C12 only
+smoke-C14	88efb6c	C14 integration	success	4/4 files 114 sites, 975 remaining eligible files with 23289 planned sites
+mock-b2396a5	b2396a5	C00 accounting	reproduced	Current guards passed simulations. Per-search reset drops initial setup counters

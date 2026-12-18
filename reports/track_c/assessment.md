@@ -24,3 +24,7 @@ Upstream a7bc63b moved toward segmented names after observing high spelling fall
 ## Upstream update · cccd8da
 
 [Harness v2 dev](https://github.com/plumsirawit/learned-variable-recurrence/blob/cccd8da/reports/STATUS.md) gives +auto v1 81, control 88, EI2 92. The EI2 vs control discordance is 24/20. This small unresolved difference does not reproduce the earlier large absolute gap on this dev run. It also cannot establish equivalence. Atomic runs are still being rerun. Use actual source prefixes and preserve failed file counts in the next Track C comparison.
+
+## Upstream update · b2396a5
+
+The [accepted follow-up](https://github.com/plumsirawit/learned-variable-recurrence/blob/b2396a5/reports/handoff/reviews/2026-12-18_c00_followup.md) addresses the original mock mixed-epoch case, sequence and identity issues. The pinned [regression](../../track_c/setup_check.py) passes those checks and reproduces a setup accounting issue documented for [Ribeiro](../handoff/proposals/2026-12-18_c00_accounting.md). Setup retries and setup failure exclusions must be measured outside the per-search counters.

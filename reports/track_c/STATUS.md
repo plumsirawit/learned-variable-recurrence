@@ -26,3 +26,5 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track
 ## Current work
 
 [C14](hypotheses/C14.md) replicates these two signals on the next disjoint train files, Slurm 25316757. No threshold changes or pooling. No GPU recommendation.
+
+All four smoke files passed. 975 main files remain in the eligible population. C14 analysis 25316948 and [C15](hypotheses/C15.md) yield ranking 25317073 depend on the same collection. The latter estimates expected success per unit cost on C12 survivors of rfl and grind. Treat these reports as correlated. [Setup accounting note](../handoff/proposals/2026-12-18_c00_accounting.md) sent via Git.
