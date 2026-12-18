@@ -124,3 +124,16 @@ names, or does it occur in the goal text?
   - "Exact name exists" (2–5%) is probably mostly the same artifact: same-file lemmas named directly.
   - **H2 is weakened further.** Cheap checks catch ≤ ~12% of failed calls. A learned applicability filter must find its savings in semantic failures, which are the large majority.
   - **Harness v2 (prefix-environment states)** is a prerequisite for any new Mathlib-split evaluation (track C), but not for frozen results. Plan: implement it as an opt-in `states: "prefix"` spec option, then measure portfolio solve rate on dev with v1 vs v2 states (CPU).
+
+### Harness v2 pilot result (18 Dec 2026 17:13 CET; CPU; scripts/harness_v2_pilot.sh)
+Setup: portfolio+grind, frozen M4 settings, the fixed 710 searchable dev theorems; arms differ only in where start states come from.
+
+| start states | verified | gained | lost | prefix state built |
+|---|---|---|---|---|
+| v1 (allTactics) | 18 (2.5%) | – | – | – |
+| v2 (file prefix) | **79 (11.1%)** | 61 | 0 | 687 / 710 |
+
+- **No new false positives.** The one solved-but-unverified case, Countable.lean:135, a `calc` step, is the same in both arms.
+- **Speed.** Search speed is unchanged: 0.95 vs 1.01 expansions per second.
+- **What the gains are.** First tactics: aesop 29, simp 10, rfl 8, grind 7, exact? 6. These are one-liners that need same-file definitions and lemmas, which human proofs may use too.
+- **Verdict.** Harness v1 under-measured Mathlib provability by about 4× for this baseline. **Harness v2 becomes the default for every new Mathlib-split experiment.** The P2 locked test stays as frozen. A v2 re-evaluation of the six frozen P2 policies on dev is queued after Goedel (scripts/hv2_dev_chain.sh).

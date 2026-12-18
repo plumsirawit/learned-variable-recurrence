@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-18 17:13 CET Harness v2 pilot: portfolio+grind on dev, 18 verified (v1 states) vs **79** (prefix states); +61 / −0;
+  no new false positives. v2 is now the default for new Mathlib experiments. Queued after Goedel: six frozen P2
+  policies on dev with v2 (lvr-jobs:hv2dev). Goedel pass@8: 30/64 so far.
+
 - 2026-12-18 16:11 CET NEW: harness artifact found. allTactics proof states lack the file's own declarations; 7–13% of failures,
   40–57% of Mathlib theorems affected. P2 verdict unaffected (arms share the harness). Fix (prefix-environment
   states, `states: "prefix"` in m4_search) running as a CPU pilot: portfolio+grind on dev800, v1 vs v2 states
