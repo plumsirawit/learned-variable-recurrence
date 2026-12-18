@@ -1,4 +1,4 @@
-# Research roadmap after the literature audit (DRAFT v0, 18 Dec 2026 01:05 CET)
+# Research roadmap after the literature audit (DRAFT v1, revised 18 Dec 2026 15:06 CET; v0 18 Dec 2026 01:05 CET)
 
 Based on reports/lit/ (32 entries; 26 checked against an abstract, card or partial full text) and our own measurements.
 Status: a draft for the owner. It is revised when the remaining entries are verified and when P2 dev results arrive.
@@ -13,6 +13,27 @@ Programme shares (owner, 17 Dec): A literature 20%, B baselines 40%, C original 
 - **Consequence:** a weak candidate generator dominates every measurement. Architectural claims made only on top of
   v1 risk being invisible or unrepresentative. Every C hypothesis is therefore tested on **two base policies**:
   our own small policy and the strongest practical open step-level checkpoint (track B).
+
+## 0b. Revision v1 (18 Dec 2026 15:06 CET): what P2 and B1 changed
+
+- **P2 (locked test, 4,680 Mathlib test theorems):** verified EI round 2 beats the step-matched human-only control
+  on +auto (182 vs 149; 51/18 discordant; exact McNemar p = 1e-4). Atomic: 15 vs 15, not shown.
+- **Mechanism:** the gain is mostly *when to call automation* (first-tactic `grind` 26 to 58; 21 of the 51 EI-only
+  proofs are one-liners; 28 of 51 are also solved by the portfolio+grind baseline, which gets 176). So P2 is a
+  training-recipe result, not an architecture result, and candidate generation remains the bottleneck.
+- **B1:** BFS-Prover-V2-7B in our harness solves 127/244 miniF2F-test (52.0%) at 32 expansions, vs 93 for
+  portfolio+grind and 64 for our own neural policy. It is the strongest practical step-level baseline so far.
+- **Consequences for track C:**
+  1. H2 (applicability / allocation) is re-scoped by the failure-dataset name check: a lexical name filter catches
+     only 9.1% / 7.8% of failures, namespace misses are 12.7% / 21.0%. H2 must beat a name-resolution arm and a
+     lexical-filter arm at matched Lean calls before any learned predictor is claimed.
+  2. "Call automation at the right time" is now an established in-house effect (P2). Any H1/H2 gain on the +auto
+     track must be reported against the EI-r2 policy, not v1, so the automation-timing effect is not re-counted.
+  3. H1 is piloted on both bases as planned; the 7B checkpoint is the primary base because its applicability rate
+     makes failure memory measurable.
+- **Order of work, revised:** B2 Goedel pass@8 (running, ~8 h, KV-cache bound) -> B1 budget curve (128 expansions on
+  the 117 unsolved) -> H2 pilot design and the three baseline arms on CPU/Lean -> H1 data pipeline from the
+  round-2 failure dataset.
 
 ## 1. Prioritised hypotheses (track C)
 

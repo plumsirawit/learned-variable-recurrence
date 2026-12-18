@@ -1,4 +1,4 @@
-STATUS (updated 2026-12-18 13:55 CET) — P2 COMPLETE (locked test)
+STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
 - +auto: EI-r2 182 vs control 149 vs v1 149 / 4,680 test; EI vs C McNemar p = 0.0001 → "EI helps". Atomic: EI 15 = C 15 (< v1 21, n.s.) → "not shown".
 - EI mostly teaches when to call automation (grind 26→58 first tactics). Portfolio+grind (no learning) = 176; union with EI-r2 = 210.
@@ -6,14 +6,14 @@ STATUS (updated 2026-12-18 13:55 CET) — P2 COMPLETE (locked test)
 - Track B: BFS-Prover-V2-7B miniF2F run resumed after the test. Track C data ready (563k failed attempts).
 - Next: P2 write-up → track B budget curve + Goedel whole-proof → track C H2 pilot (name resolution / applicability) per roadmap.
 
-STATUS (updated 2026-12-18 10:19 CET) — P2 locked test running
+STATUS (updated 2026-12-18 15:06 CET) — P2 locked test running
 
 - P2 round 2 done: train pool verified atomic 88 / +auto 432 (round 1: 66 / 362). Dev: +auto v1 21, C 17, EI-r1 20, EI-r2 21; atomic 1–3 (noise).
 - Locked test (tmux lvr-jobs:p2test) since 10:06: v1, C, EI-r2 × 2 tracks, GPU alone; ~37 min per policy. Analysis: scripts/p2_test_analysis.py.
 - Track C: 563k failed + 57k applicable train-split attempts with Lean messages in /tmp/lvr-spongn/trackC.
 - Track B: BFS-Prover-V2-7B miniF2F Test 30/101 at 32 expansions (paused for the test; resumes after).
 
-STATUS (updated 2026-12-18 03:51 CET) — P2 round-1 dev done; round 2 running
+STATUS (updated 2026-12-18 15:06 CET) — P2 round-1 dev done; round 2 running
 
 - Dev (710 searchable): +auto v1 21, C (best lr 3e-4) 17, EI-r1 (best lr 5e-5) 20; atomic 1–3 everywhere (noise). No fine-tune beats v1 on dev yet.
 - P1 gate failed (frontier>0 share ≤1.3% everywhere): P1 stays parked.
