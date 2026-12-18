@@ -36,3 +36,7 @@ C03 writes disjoint JSON files for every seed, data count and width into track_c
 STOP or PAUSE in the repo root interrupts at safe checks. For emergency cancellation use scancel with the specific Track C job number. Do not cancel unrelated account jobs. Never stage raw files, mail addresses from the environment, or model artifacts.
 
 Optionally export TRACK_C_RECIPIENT to the authorized owner address before full submission for an aggregate host-mail report. No recipient is stored in Git. If the job reports mail failure, check for an already delivered report and use the authorized Gmail fallback.
+
+## Failed-attempt telemetry
+
+C04 needs the same NumPy environment as C03. Use the original collection job ID for id and submit `sbatch --dependency=afterok:$id --kill-on-invalid-dep=yes track_c/route.sh track_c/runs/$id.raw`. The script runs a synthetic test first. The output arrays survivors and exclusive are ordered fit, calibration, held out. The primary arrays compare F with a named arm using point estimate, lower and upper interval in percent of total raw heartbeats saved. Arm names ending in prob use probability alone.
