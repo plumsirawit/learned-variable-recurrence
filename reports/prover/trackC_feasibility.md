@@ -137,3 +137,28 @@ Setup: portfolio+grind, frozen M4 settings, the fixed 710 searchable dev theorem
 - **Speed.** Search speed is unchanged: 0.95 vs 1.01 expansions per second.
 - **What the gains are.** First tactics: aesop 29, simp 10, rfl 8, grind 7, exact? 6. These are one-liners that need same-file definitions and lemmas, which human proofs may use too.
 - **Verdict.** Harness v1 under-measured Mathlib provability by about 4× for this baseline. **Harness v2 becomes the default for every new Mathlib-split experiment.** The P2 locked test stays as frozen. A v2 re-evaluation of the six frozen P2 policies on dev is queued after Goedel (scripts/hv2_dev_chain.sh).
+
+## H2 offline pilot: can a cheap pre-filter skip failing Lean calls? (18 Dec 2026 18:15 CET; CPU; scripts/h2_offline.py)
+**Setup.**
+- **Data:** P2 round-2 attempt records, with the harness-v1 phantom failures removed (atomic 313k records, +auto 251k; about 10% applicable).
+- **Split:** held-out by file, 80/20.
+- **Metric:** share of *failing* calls skipped, at a threshold that keeps 95% or 99% of the applicable tactics.
+
+| filter | atomic AUC | atomic skip @95 | atomic skip @99 | +auto AUC | +auto skip @95 | +auto skip @99 |
+|---|---|---|---|---|---|---|
+| lexical (term arguments naming no known/local name) | – | 30% at recall 99.8% | – | – | 23% at recall 99.7% | – |
+| policy log-probability (free) | 0.858 | 59% | 43% | 0.854 | 57% | 35% |
+| learned (linear, hashed tactic/goal features + logp) | **0.934** | **71%** | **52%** | **0.934** | **71%** | **45%** |
+
+**Reading.**
+- A linear model already beats the policy's own log-probability by about 12 points of skipped failures at 95% recall.
+- A conservative lexical filter alone skips 23–30% of failures at almost no recall cost. That is more than the error-message estimate above, because it also catches misnamed hypotheses.
+- So the cheap baselines are strong, and H2's learned arm must beat **logp + lexical combined**, not either one alone.
+
+**Caveats.**
+1. "Applicable" is not "useful". Losing 5% of applicable tactics may cost proofs, so only an online search at matched wall-clock decides this.
+2. Lean time per call is not uniform: failing `aesop`/`grind` calls hit the 10 s timeout. Savings must be weighted by time, which the current records do not carry.
+3. The records come from v1 policies and v1 states, so the v2 failure data must be regenerated before any online claim.
+4. Near-duplicate (goal, tactic) pairs across nodes may inflate the scores somewhat. Files are disjoint across the split, but theorems within a file are not.
+
+**Novelty.** This is a 3D-Prover-style filter (established). The H2 contribution would only be allocation of the saved calls across mechanisms at matched compute. Next step: add per-call Lean time to the harness logs (cheap), then run an online pilot on dev with v2 states.
