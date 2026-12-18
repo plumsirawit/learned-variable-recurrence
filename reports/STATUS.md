@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-18 19:59 CET REORGANIZATION (owner): Track C → Codex (ETH Euler, branch track-c-euler); handoff
+  reports/handoff/track_c_to_codex.md. Ribeiro: practical prover, baselines, harness v2, new priority R-tok
+  (math-native tokenization). R-tok audit done (reports/prover/rtok_audit.md; lvr/leanlex.py lossless lexer:
+  tactics 4.5× / goals 2.9× shorter than chars). Roadmap 0c.
+
 - 2026-12-18 17:13 CET Harness v2 pilot: portfolio+grind on dev, 18 verified (v1 states) vs **79** (prefix states); +61 / −0;
   no new false positives. v2 is now the default for new Mathlib experiments. Queued after Goedel: six frozen P2
   policies on dev with v2 (lvr-jobs:hv2dev). Goedel pass@8: 30/64 so far.
