@@ -1,6 +1,6 @@
 # Independent architecture review · first Track C cycle
 
-**Audit note.** Read the historical Mathlib site counts alongside [C00P](hypotheses/C00P.md). Nested proofs and structure fields can be counted as the first goal of a declaration. Conservative exclusions are being evaluated.
+**Audit note.** Read the historical Mathlib site counts alongside [C00P](experiments/C00P.md). Nested proofs and structure fields can be counted as the first goal of a declaration. After conservative exclusion, C14b retains 402 of 415 exclusive proofs at 43.91% savings. C19 retains only 49 of 54 and misses recall.
 
 **Recommendation.** Keep exact execution and search as the reference system. There is evidence that representing conserved objects makes a small local policy much better on one family of synthetic rewrites. There is also evidence that a cheap structural rule can reduce the average cost of Lean automation at some loss of coverage. Neither finding establishes that learned recurrence replaces model scale. No GPU request is justified by these results.
 
