@@ -14,7 +14,7 @@ from track_c.retry import C03_HASH
 
 
 def names(w,weak=False):
-    strands = [0,1,2,3]
+    strands = list(range(max(4,max(w,default=0)+1)))
     count = {}
     for i in w:
         a,b = strands[i-1:i+1]
