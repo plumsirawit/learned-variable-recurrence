@@ -150,3 +150,14 @@ sbatch --dependency=afterok:$id14 --kill-on-invalid-dep=yes --job-name=lvr-c14-r
 ```
 
 The optional fourth argument after replicate in the collector resumes a previous C14 directory subject to unchanged checksums. Use its original ID for analysis. In the output AK and AR prepend aesop to keep and reset, AG uses aesop then grind. The static envelope at AK uses up to three different root calls, including early stop and randomized mixtures. When work exceeds the maximum useful fixed-list budget the comparator saturates at maximal coverage.
+
+## C15 · direct and factorized proof yield
+
+Run after the three collections, with the same original collection IDs as C14. The toy check includes central differences of every gradient, file-pair weighting against explicit comparisons, ties, missing survivors in a resampled file and a small end-to-end example.
+
+```sh
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_yield.py
+sbatch --dependency=afterok:$id14 --kill-on-invalid-dep=yes --job-name=lvr-c15 track_c/chain_report.sh yield_rank "$id" "$id12" "$id14"
+```
+
+The test population is the same as C14. Only the C12 group supplies labels for fitting. The final array in the output holds exclusive solves, raw heartbeats and nanoseconds. Add early costs to any interpolated tail point. The time control uses the observed grind heartbeat count. Model feature timing includes both train and test vectorization from precomputed tags. The script checks for STOP or PAUSE between epochs and during neighbour queries.

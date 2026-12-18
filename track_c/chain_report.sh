@@ -12,6 +12,13 @@ base="/cluster/scratch/${USER:?}/lvr-track-c-437rc2"
 out=track_c/runs/$SLURM_JOB_ID
 git rev-parse HEAD
 track_c/runs/venv/bin/python track_c/test_chain.py
+if [[ $1 == yield_rank ]]; then
+  sha256sum track_c/{yield_rank,replicate,count,chain_report,prefix_report,route,pairs,frontier}.py
+  track_c/runs/venv/bin/python track_c/test_yield.py
+  time track_c/runs/venv/bin/python track_c/yield_rank.py "$base/c08-$2" "$base/c12-$3" "$base/c14-$4" > "$out.partial"
+  mv "$out.partial" "$out.json"
+  exit 0
+fi
 if [[ $1 == replicate ]]; then
   sha256sum track_c/{replicate,count,chain_report,prefix_report,route,pairs,frontier}.py
   time track_c/runs/venv/bin/python track_c/replicate.py "$base/c08-$2" "$base/c12-$3" "$base/c14-$4" > "$out.partial"
