@@ -2,7 +2,7 @@
 #SBATCH --job-name=lvr-c01
 #SBATCH --time=00:45:00
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=6G
+#SBATCH --mem-per-cpu=6G
 #SBATCH --output=track_c/runs/%j.log
 set -euo pipefail
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LEAN_NUM_THREADS=1

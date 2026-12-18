@@ -1,0 +1,4 @@
+id	commit	phase	status	notes
+build1	pre-d7b7a0b	compile	failed	Lean syntax, exception tag and lift corrected before evaluation
+build2	pre-d7b7a0b	train smoke	ok	32 train declarations, original type hash replaced before main run
+submit1	d7b7a0b	C01	rejected	Euler requires mem-per-cpu, no job created
