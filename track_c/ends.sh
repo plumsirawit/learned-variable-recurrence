@@ -30,3 +30,10 @@ done
 test "$fail" -eq 0
 "$python" -m track_c.summarize "$out" > "$out/summary.partial"
 mv "$out/summary.partial" "$out/summary.json"
+if [[ -n ${TRACK_C_RECIPIENT:-} ]]; then
+  if python3 track_c/mail_result.py "$out/summary.json"; then
+    echo 'Host mail accepted'
+  else
+    echo 'Mail failed, send milestone via Gmail' >&2
+  fi
+fi
