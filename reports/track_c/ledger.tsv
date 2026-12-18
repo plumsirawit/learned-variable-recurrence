@@ -135,3 +135,6 @@ toy-C00P	post-1b64be3	scanner	corrected	Removal initially left an extra space. R
 25320522	43b7b30	C21 original	failed	823/832 clean checks below 99%. 301 verified. Both cost advantages survive, original decision fails
 25321893	43b7b30	C00P late	complete	3661 retained sites, 806/806 clean checks. 293 verified vs 233.10 expected at matched policy heartbeats and 270.47 at combined time. Unrestricted aesop 326
 25324834	43b7b30	C21 diagnosis	complete	Nine missing-field errors across four where declarations flagged by source-only scan
+25325109	fb74fea	C00S fixture	complete	Lean positions distinguish direct, nested and structure syntax. Fixture launched from worktree before first commit
+25325226	47f000e	C00S Mathlib	submitted	Five known and forty stratified old files. No policy calls
+25325227	47f000e	regression	passed	Includes UTF-8 offset, absent and ambiguous declaration and wrong body tests

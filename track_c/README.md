@@ -259,3 +259,14 @@ sbatch --dependency=afterok:$c21report --kill-on-invalid-dep=yes track_c/sensiti
 ```
 
 Here c21report is the original C21 analysis ID. Primary recomputes C13, C14, C17 and C19. Early refits C08, C09 and C11. Fit retrains the C12, C15 and C20 models. Late replays C21. Filtering occurs after original fingerprint deduplication and overlap removal, preserving the original cohort apart from flagged sites. The earlier calibration is retained for C13 and C14. Full file timing cannot be reconstructed for filtered C19 and C21. Report only the tactic and verification time comparisons from the sensitivity analysis.
+
+## C00S · proof span cross-check on already observed files
+
+Use the same Lean release and scratch preparation as C19 and C21. Set id19 and id21 to the two collection job IDs with their original manifests. The fixture alone needs only the installed Lean release. The Mathlib check includes the fixture and tests.
+
+```sh
+sbatch track_c/span_check.sh
+sbatch --job-name=lvr-c00s --cpus-per-task=1 --mem-per-cpu=8G --time=00:45:00 track_c/local_prefix.sh span "$id19" "$id21"
+```
+
+The second command stages the pinned source tree and dependencies. It reads the known failures and a fixed sample of old files, never the uninstrumented reserve. It recompiles their original proofs after adding one observer import. The observer reads outer theorem positions and delegates to ordinary elaboration. It never runs a tactic portfolio. The job writes an aggregate to track_c/runs/JOBID.json and per-file labels in scratch under c00s-JOBID. Check known_detected, compilation status, missing positions and unflagged differences before interpreting. This is a diagnostic for the placement of an observation. It supplies no certificate of a replacement proof.
