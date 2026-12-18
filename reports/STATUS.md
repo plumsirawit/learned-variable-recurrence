@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-18 23:33: Codex C00 accounting accepted (per-shard setup log). R-tok: S16 lr1e-4 final dev_nll_char 0.772, B16 0.763 (30k); C lr1e-4 0.702 at 20k — char control leads per char so far. Daily backup /tmp/lvr-spongn/backups/lvr-20261218.tar.gz (194 MB).
 - 2026-12-18 22:32: Codex C00 follow-up accepted (decl_line join key, kind=error, seq-order check; transactional file setup under restart_guard; goal check after replay). R-tok stage 1 at 22:31: B16 lr1e-4 step 20k dev_nll_char 0.794, S16 0.803 @20k, C 0.788 @10k (C runs ~2x slower per step in wall time).
 - 2026-12-18 20:45 CET B2 DONE: Goedel-Prover-V2-8B pass@8 miniF2F Test 152/244 (62.3%); BFS 127; union 163.
   Harness-v2 dev (+auto): v1 81 / C 88 / EI2 92 (v1-harness dev: 21/17/21); EI2 vs C n.s. on dev (24/20).
