@@ -53,3 +53,7 @@ toy-C10	pre-C10	C10 rounding	fixed	First j with round(j/20*2)=2 is 15, corrected
 25309994	cd5877b	C08 local smoke	submitted	Corrected package staging, 2 CPU 14G 60G temporary
 25309996	cd5877b	C10	negative	41.8% gap recovery at 1.64x scored rows on length 15. 15s elapsed 6.56 CPU-s
 25309994	cd5877b	C08 local smoke	failed	Observer regression passed but generated Mathlib directory shadowed dependency .oleans. No outcomes. Frozen manifest hash 04513b8bd82f35c3fe0e686ea21b0ad38e0dc5c29879c9ea4e0ae53e92cfffd0
+25308737	b585103	Mathlib unpack	partial	9164 unpacked, 1 already present. Cancelled redundant full-library cold import after four actual files passed
+25310842	fd55016	C08 guarded	running	4/4 smoke files passed 47 sites, 1024 main files 23121 planned sites 4 CPU 28G 60G temporary
+25311760	fd55016	C08 routing	dependency	afterok 25310842, 1 CPU 8G 90min cap
+25311779	fd55016	C09 Mathlib	dependency	afterok 25310842, 1 CPU 5G 90min cap
