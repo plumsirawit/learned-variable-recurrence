@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-18 16:11 CET NEW: harness artifact found. allTactics proof states lack the file's own declarations; 7–13% of failures,
+  40–57% of Mathlib theorems affected. P2 verdict unaffected (arms share the harness). Fix (prefix-environment
+  states, `states: "prefix"` in m4_search) running as a CPU pilot: portfolio+grind on dev800, v1 vs v2 states
+  (tmux lvr-jobs:hv2, /tmp/lvr-spongn/runs_hv2). Goedel pass@8 running on GPU (ETA ~23:30).
+
 - +auto: EI-r2 182 vs control 149 vs v1 149 / 4,680 test; EI vs C McNemar p = 0.0001 → "EI helps". Atomic: EI 15 = C 15 (< v1 21, n.s.) → "not shown".
 - EI mostly teaches when to call automation (grind 26→58 first tactics). Portfolio+grind (no learning) = 176; union with EI-r2 = 210.
 - Candidate generation remains the bottleneck (applicable ~10%, frontier < 1%). P1 parked.

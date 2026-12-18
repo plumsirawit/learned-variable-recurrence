@@ -65,7 +65,43 @@ def file_states(R, rel):
         head = "\n".join(lines[key - 1:pos[0] - 1] + [lines[pos[0] - 1][:pos[1]]])
         if re.search(r":=\s*by\s*$", head) and not re.search(r"\|\s*[^|]*=>", head):
             top[key] = (ps, pos, end)
+    if SPEC.get("states") == "prefix":
+        top = prefix_states(R, lines, top)
     return top, lines
+
+
+PREFIX_OK = set()
+
+
+def prefix_states(R, lines, top):
+    """Harness v2 (18 Dec): allTactics proof states lack the file's own earlier declarations (track C finding).
+    Re-create each start state in an environment built from the file prefix: elaborate the file chunk by chunk
+    (cut at the blank line before each target declaration, so attributes/docstrings stay with their decl), then
+    open the declaration header with `:= by sorry` in that environment. Falls back to the v1 state on failure."""
+    PREFIX_OK.clear()
+    env, prev, out = None, 0, {}
+    for key in sorted(top):
+        ps1, pos, end = top[key]
+        cut = key - 1                                   # 0-based index of the decl line
+        while cut > prev and lines[cut - 1].strip() != "":
+            cut -= 1
+        chunk = "\n".join(lines[prev:cut])
+        if chunk.strip():
+            req = {"cmd": chunk} if env is None else {"cmd": chunk, "env": env}
+            r = R._send(req, timeout=1800)
+            if "env" in r:
+                env, prev = r["env"], cut
+        if env is None:
+            out[key] = top[key]; continue
+        head = "\n".join(lines[cut:pos[0] - 1] + [lines[pos[0] - 1][:pos[1]]])
+        r = R._send({"cmd": head + "\n  sorry", "env": env}, timeout=600)
+        sor = r.get("sorries") or []
+        errs = [m for m in r.get("messages", []) if m.get("severity") == "error"]
+        if sor and not errs:
+            out[key] = (sor[0]["proofState"], pos, end); PREFIX_OK.add(key)
+        else:
+            out[key] = top[key]
+    return out
 
 
 class PtrPolicy:
@@ -317,6 +353,8 @@ def main():
                 tree_f.flush()
             rec = {"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], "solved": proof is not None,
                    "proof": proof, "exp": exp, "s": round(secs, 1), "stats": dict(STATS)}
+            if SPEC.get("states") == "prefix":
+                rec["prefix"] = t["decl_line"] in PREFIX_OK
             if proof is not None:
                 ok, log = verify(rel, lines, pos, end, proof)
                 rec["verified"] = ok
