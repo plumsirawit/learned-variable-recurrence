@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-18 20:45 CET B2 DONE: Goedel-Prover-V2-8B pass@8 miniF2F Test 152/244 (62.3%); BFS 127; union 163.
+  Harness-v2 dev (+auto): v1 81 / C 88 / EI2 92 (v1-harness dev: 21/17/21); EI2 vs C n.s. on dev (24/20).
+  Atomic v2 dev: EI2 running; v1 + C crashed (my m4_search edit, fixed 20:44) → rerun queued (lvr-jobs:hv2rr).
+  R-tok: seg16 (deterministic segmentation) = BPE16 compression; closed-ID lexing dropped. Stage-1 training
+  (C/S16/B16 × lr grid) chained after the dev searches (lvr-jobs:rtok1).
+
 - 2026-12-18 19:59 CET REORGANIZATION (owner): Track C → Codex (ETH Euler, branch track-c-euler); handoff
   reports/handoff/track_c_to_codex.md. Ribeiro: practical prover, baselines, harness v2, new priority R-tok
   (math-native tokenization). R-tok audit done (reports/prover/rtok_audit.md; lvr/leanlex.py lossless lexer:
