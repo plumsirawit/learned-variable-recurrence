@@ -135,3 +135,16 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
 - P1 gate: the non-empty-frontier share of unsolved searches is ≤ 1.3% for every policy, far below 10%. **P1 stays parked.**
 
 **Round 2** launched 18 Dec 03:50 with p2EI1_atomic_lr0.0003 and p2EI1_auto_lr5e-05 on the same 20k pool, LOG_FAIL=true (failed tactics + Lean messages kept in the tree dump for track C; search behaviour unchanged). Fine-tune round 2 then uses the dev-chosen lrs above on cumulative pairs (rounds 1+2, shortest proof per theorem), from round-0 weights; the locked test compares v1, C (chosen lr) and EI-r2.
+
+## Round-2 pool search result (18 Dec 2026 09:31 CET; EI-r1 policies, same train pool, failure logging on)
+
+| track | searched | solved | verified | applicable | unsolved with non-empty frontier | new vs r1 / lost vs r1 | cumulative theorems → pairs (one-liners) |
+|---|---|---|---|---|---|---|---|
+| atomic | 17,692 | 89 | 88 (0.50%) | 10.3% | 182 (1.0%) | +26 / −4 | 92 → 223 (26) |
+| +auto | 17,692 | 460 | 432 (2.44%) | 10.7% | 128 (0.7%) | +123 / −53 | 485 → 897 (258) |
+
+- On the train pool, EI-r1 finds more proofs than v1 did (atomic 66 → 88, +auto 362 → 432). This is the in-distribution
+  number: these policies were trained on round-1 proofs of the same pool, so it is not evidence of held-out gain
+  (dev round 1 showed none).
+- Frontier share stays ≤ 1%: P1 remains parked.
+- EI-r2 fine-tunes (`configs/p2_ei_r2.jsonl`) started 09:31; then BFS pause and isolated dev r2 (scripts/p2_after_r2.sh).
