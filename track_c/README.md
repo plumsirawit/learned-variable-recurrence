@@ -179,3 +179,18 @@ Each mode generates common evaluation pairs once, then launches three single-thr
 ## C16V · certificates and stronger symbolic control
 
 Use `sbatch track_c/certify_identity.sh 25317329` replacing the numeric ID by that of the full C16 grid. The saved C16 summary includes timings. For an independent reproduction with a new C16 grid, replace the exact summary equality check with equality after dropping timing fields or point it to a local copy of that grid's aggregate. The primary per-problem equality checks and evaluation SHA must still pass. The same Lean executable and proof templates are used as in C05.
+
+## C17 · source-prefix rewrite transfer
+
+Use the same release as C08. The inventory examines syntax only and precedes the protocol freeze. No target or action information leaves scratch except the aggregates.
+
+```sh
+python3 track_c/test_rewrite.py
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_rewrite_report.py
+sbatch track_c/rewrite_plan.sh
+check=$(sbatch --parsable track_c/rewrite_check.sh)
+rw=$(sbatch --parsable --dependency=afterok:$check --kill-on-invalid-dep=yes --job-name=lvr-c17 --cpus-per-task=3 --mem-per-cpu=6G track_c/local_prefix.sh rewrite)
+sbatch --dependency=afterok:$rw --kill-on-invalid-dep=yes track_c/rewrite_report.sh "$rw"
+```
+
+An optional collection ID after rewrite resumes the same directory with matching checksums. The toy regression checks both orders, successful direct closure, an unknown name and an ineligible non-equation. The scorer gets only the two post-rewrite expression tapes. Training reuses the optimizer from pairs.py with one sigmoid output and a dense 32-column feature matrix. No learned tactic generation or raw term text enters network inputs.

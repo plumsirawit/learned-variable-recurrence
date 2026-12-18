@@ -32,3 +32,5 @@ All four smoke files passed. 975 main files remain in the eligible population. C
 [C16](hypotheses/C16.md) tests whether transporting persistent crossing identities improves proof policy extrapolation over position-based features and an explicit inversion rule. Smoke 25317306 and conditional grid 25317329. The length-five transport, parity and bound checks passed locally.
 
 [C16 results](experiments/C16.md) passed on B+4. Transported crossing identity gives 89.63% vs position 45.53% and symbolic 75.00% at n15 d20. The cheap symbolic rule merits a stronger search control. No direct evidence yet for transfer or learned alignment.
+
+[C16V](hypotheses/C16V.md) job 25317928 compares a conventional A* solver and checks primary E certificates. [C17](hypotheses/C17.md) tests the alignment principle on Mathlib equations with oracle rewrite terms. Toy Lean test passed. Collection 25318113.
