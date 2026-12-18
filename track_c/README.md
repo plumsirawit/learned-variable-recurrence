@@ -88,14 +88,16 @@ python3 track_c/test_prefix.py
 OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_route.py
 sbatch --time=00:30:00 --cpus-per-task=2 track_c/prefix.sh smoke
 # After reviewing smoke coverage and the regression tests
-id=$(sbatch --parsable track_c/prefix.sh full)
+id=$(sbatch --parsable track_c/local_prefix.sh full)
 sbatch --dependency=afterok:$id --kill-on-invalid-dep=yes track_c/prefix_report.sh "$id"
 ```
 
-The same optional TRACK_C_RECIPIENT applies to the reporting job. All raw files stay under /cluster/scratch/$USER/lvr-track-c-437rc2/c08-JOBID. The job saves one JSON per file atomically, with a source digest and planned count. Successful files require every observer to report exactly once. Inspect failed file logs locally. Resume a timed-out batch with `sbatch track_c/prefix.sh full ORIGINAL_JOBID` on identical code after the previous allocation exits. For the report, depend on the new job and still pass ORIGINAL_JOBID. Never reuse a smoke folder as a full run.
+The same optional TRACK_C_RECIPIENT applies to the reporting job. All raw files stay under /cluster/scratch/$USER/lvr-track-c-437rc2/c08-JOBID. The job saves one JSON per file atomically, with a source digest and planned count. Successful files require every observer to report exactly once. Inspect failed file logs locally. Resume a timed-out batch with `sbatch track_c/local_prefix.sh full ORIGINAL_JOBID` on identical code after the previous allocation exits. For the report, depend on the new job and still pass ORIGINAL_JOBID. Never reuse a smoke folder as a full run.
 
 The three shadow actions after the first six entries in the observer vector are solve_by_elim only, the simp probe and full grind. Entry 5 (one-based) is restricted grind. Both reports try the same seven early actions and stop at first closure. The two final tactics are counterfactual alternatives, each measured on the original goal. Disabling asynchronous elaboration makes the preceding file available. The observer adds a meta import. Compilation failure, timeouts, observer coverage failures and declaration mismatches are excluded by whole file. Use the aggregate attrition counts when interpreting results.
 
 ## C09 · selecting two tactics
 
 Use the same NumPy environment. Submit `sbatch track_c/pairs.sh source track_c/runs/$source_id.raw` with the corrected C01S source-matched collection, and `sbatch track_c/pairs.sh mathlib "$id"` with the completed C08 collection ID. Either run writes track_c/runs/JOBID.json. Use an afterok dependency if collection is unfinished. Run the toy checks with `OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_pairs.py`. Array slots are zero-based in C01 menu order, followed by the probe. In Mathlib only, slot 4 is full grind. When controls tie on total solves the cheaper one sets the resource comparison.
+
+The full-batch wrapper requests 60 GiB temporary space. It stages dependencies once on each allocated node. Generated source copies and per-file results remain in global scratch. The smaller smoke job can also run via local_prefix.sh when cold import latency dominates. LEAN_PATH is rewritten to point to the local release and packages. Source comes from the pinned Git tree. Keep the original scratch release for regeneration until analysis is complete.

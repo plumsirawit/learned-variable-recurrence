@@ -11,8 +11,10 @@ umask 077
 base="/cluster/scratch/${USER:?}/lvr-track-c-437rc2"
 out="$base/c08-${2:-$SLURM_JOB_ID}"
 export LEAN_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-export PATH="$base/lean-4.37.0-rc2-linux/bin:$PATH"
-export LEAN_PATH="$out:$(cat "$base/lean-path")"
+tree="${C08_LOCAL:-$base}"
+export PATH="$tree/lean-4.37.0-rc2-linux/bin:$PATH"
+libs=$(cat "$base/lean-path")
+export LEAN_PATH="$out:${libs//"$base"/"$tree"}"
 test "$(git -C "$base/mathlib4" rev-parse HEAD)" = 0c200c9b54fe785fbaeea52be8f47c60245788bc
 date -Is
 lean --version
@@ -27,5 +29,5 @@ fi
 cp track_c/{TrackCProbe,Regression}.lean "$out/"
 (cd "$out" && lean -j1 -o TrackCProbe.olean TrackCProbe.lean && lean -j1 -DElab.async=false Regression.lean > regression.log)
 python3 track_c/test_prefix.py "$out/regression.log"
-python3 track_c/prefix.py "$base/mathlib4" "$out" "$1"
+python3 track_c/prefix.py "$tree/mathlib4" "$out" "$1"
 date -Is

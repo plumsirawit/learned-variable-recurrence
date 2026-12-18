@@ -17,3 +17,7 @@ lfs quota -u "$USER" "/cluster/scratch/$USER"
 ```
 
 [ETH login node policy](https://docs.hpc.ethz.ch/hardware/login_nodes/) permits code preparation and debugging. Keep substantive jobs on compute nodes. See also [public share](https://docs.hpc.ethz.ch/users/shareholders/).
+
+## Mathlib storage
+
+[ETH storage rules](https://docs.hpc.ethz.ch/hardware/storage/) cover automatic scratch expiry, quota and job-local temporary storage. Toolchains, prebuilt files and raw checkpoints on global scratch are ephemeral. Retain only while needed. A fresh stage and the pinned scripts replace expired artifacts. For repeated imports, request job-local space with --tmp and use TMPDIR, which Slurm removes at job end. A compute node rejected direct GitHub access. Separate file transfer from substantial preparation and execution. No external service is needed for inference.

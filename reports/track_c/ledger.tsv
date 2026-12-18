@@ -45,3 +45,4 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25308485	bb975e3 + staged script	Mathlib build	success	114s elapsed 81.447 CPU-s 3050752 KiB peak. Script in 0e5636f
 25308737	0e5636f	Mathlib unpack	submitted	Official download-only transfer 9165/9165. Test import required
 25308770	b585103	C08 smoke	dependency	afterok 25308737, 2 CPU 14G 30min cap
+25308889	144fc7f	C09S	negative	86s elapsed 70.065 CPU-s 239724 KiB peak. Joint 1049.7, fixed 1108, exhaustive 1157
