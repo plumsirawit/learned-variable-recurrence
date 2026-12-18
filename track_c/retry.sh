@@ -15,3 +15,10 @@ sha256sum track_c/ends.py track_c/retry.py lvr/bench_v2d2.py
 "$LEAN_BIN" --version
 [[ $1 == full || $1 == smoke ]]
 time track_c/runs/venv/bin/python -m track_c.retry "$out" "$1"
+if [[ $1 == full && -n ${TRACK_C_RECIPIENT:-} ]]; then
+  if python3 track_c/mail_result.py "$out/summary.json" c05; then
+    echo 'Host mail accepted'
+  else
+    echo 'Mail failed, send milestone via Gmail' >&2
+  fi
+fi

@@ -31,9 +31,30 @@ def render(path):
     return "\n".join(body)
 
 
+def render_retry(path):
+    result = json.loads(path.read_text())
+    body = ["The follow-up ran on fresh braid equations with a second attempt only "
+            "after a failed forward proof. Each setting used 1,000 pairs and three models.", ""]
+    for cell in ("13-16", "14-20"):
+        data = result[cell]
+        t = data["table"]
+        alt = data["best"]
+        body.append(f"Length and distance {cell}. Forward solved {t['first']['pct']:.2f}%. "
+                    f"Swapping endpoints on retry reached {t['swap']['pct']:.2f}%. "
+                    f"The strongest other single-model retry ({alt}) reached {t[alt]['pct']:.2f}%. "
+                    f"Lean checked {data['verified']} distinct batch witnesses.")
+    body.extend(["", "The primary comparison met all criteria." if result["13-16"]["passed"]
+                 else "The primary comparison did not meet all criteria.",
+                 "These are controlled rewrite problems certified in Lean. General library "
+                 "proof search requires a separate evaluation.", f"Results saved in {path}.", "", "Codex"])
+    return "\n".join(body)
+
+
 if __name__ == "__main__":
     msg = EmailMessage()
     msg["To"] = os.environ["TRACK_C_RECIPIENT"]
-    msg["Subject"] = "[LVR-Euler-Codex] Two-ended rewriting results"
-    msg.set_content(render(Path(sys.argv[1])))
+    retry = sys.argv[2:] == ["c05"]
+    title = "Lean-certified retry study" if retry else "Two-ended rewriting results"
+    msg["Subject"] = "[LVR-Euler-Codex] " + title
+    msg.set_content((render_retry if retry else render)(Path(sys.argv[1])))
     subprocess.run(["/usr/sbin/sendmail", "-i", "-t"], input=msg.as_bytes(), check=True, timeout=60)
