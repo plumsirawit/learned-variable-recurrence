@@ -248,3 +248,14 @@ sbatch track_c/site_guard.sh "$id" "$id12" "$id14" "$rw" "$id19" "$id21"
 ```
 
 This reads the six manifest files and a fresh pinned source archive. The only logged summary counts are from source syntax. An ignored job-local JSON identifies the flagged sites for sensitivity analysis.
+
+The C00P sensitivity jobs use the same six IDs, audit being the ID of the source-only scan.
+
+```sh
+for mode in primary early fit; do
+  sbatch track_c/sensitivity.sh "$mode" "$audit" "$id" "$id12" "$id14" "$rw" "$id19" "$id21"
+done
+sbatch --dependency=afterok:$c21report --kill-on-invalid-dep=yes track_c/sensitivity.sh late "$audit" "$id" "$id12" "$id14" "$rw" "$id19" "$id21"
+```
+
+Here c21report is the original C21 analysis ID. Primary recomputes C13, C14, C17 and C19. Early refits C08, C09 and C11. Fit retrains the C12, C15 and C20 models. Late replays C21. Filtering occurs after original fingerprint deduplication and overlap removal, preserving the original cohort apart from flagged sites. The earlier calibration is retained for C13 and C14. Full file timing cannot be reconstructed for filtered C19 and C21. Report only the tactic and verification time comparisons from the sensitivity analysis.

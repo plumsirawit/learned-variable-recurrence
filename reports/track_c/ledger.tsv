@@ -122,3 +122,8 @@ mock-b692988	b692988	C00 per-file logging	success	Guarded setup retry, persisten
 25321549	f1da119	C19 diagnostics	confirmed	Two unexpected-EOF failures on nested haveI assignments in OverAdjunction
 25321715	1b64be3	C00P audit	submitted	Six source manifests, no outcome access
 toy-C00P	post-1b64be3	scanner	corrected	Removal initially left an extra space. Restored exact original whitespace for inline and multiline cases. Flags unchanged
+25321715	1b64be3	C00P syntax	complete	C08 559, C12 503, C14 554, C17 94, C19 159, C21 144 flagged before exclusions. Broad filter includes incidental if/by
+25321880	78173a4	C00P primary	submitted	Recheck C13 C14 C17 C19. C17 refit. Preserve cutoff 40
+25321891	78173a4	C00P early	submitted	C08 C09 C11 refits
+25321892	78173a4	C00P fit	submitted	C12 C15 C20 refits
+25321893	78173a4	C00P late	dependency	afterok 25320522, same C21 outcomes excluding flagged source starts
