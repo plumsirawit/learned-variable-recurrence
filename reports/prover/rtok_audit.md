@@ -62,3 +62,39 @@ Owner priority (18 Dec, evening): a deterministic, mathematically native tokeniz
 - Rare identifiers in a closed vocabulary could be harder than spelling them. The compositional fallback and pointers address this, and it is measured by OOV rate on dev.
 - Pretty-printed goals are not the elaborated term. Syntax-tree or Expr representations need a Lean-side export; this is deferred until the lexical result is known.
 - The comparison is confounded by harness v1 → v2. All arms, including the char-level reference, are re-evaluated under v2.
+
+## 5. Tokenizer build results on the real training strings (18 Dec 2026 20:33 CET; scripts/build_rtok.py, lvr/rtok.py)
+Strings are as the model sees them: goal + "⊣" + 16 retrieved premise names, and the tactic. Measured on 20k dev pairs.
+
+| tokenizer | vocab | tactic tokens (mean / p90) | chars per tactic token | goal tokens (mean) | goals > 416 tokens | exact round trip (tactic / goal) | enc+dec time per pair |
+|---|---|---|---|---|---|---|---|
+| char (v1) | ~1k | 41.5 | 1.0 | 887 (16.8% > 1,200 chars) | – | – | – |
+| lex16 (closed top-16k IDs, B<…> char spelling) | 19.1k | 18.9 / 45 | 2.20 | 412 | 39% | 99.96% / 99.6% | 0.53 ms |
+| lex4 | 7.1k | 20.6 / 48 | 2.02 | 440 | 44% | 99.96% / 99.6% | 0.54 ms |
+| **seg16** (top-8k IDs + 8k deterministic segments) | 17.8k | **14.8 / 34** | **2.81** | 294 | 13% | 99.96% / 99.6% | 0.51 ms |
+| seg4 (2k IDs + 3k segments) | 6.8k | 17.0 / 39 | 2.44 | 327 | 20% | 99.96% / 99.6% | 0.58 ms |
+| bpe16 (learned byte-level BPE) | 16k | 14.6 / 33 | 2.84 | 278 | 11% | 100% / 100% | 0.60 ms |
+| bpe4 | 4k | 16.1 / 36 | 2.59 | 306 | 15% | 100% / 100% | 0.60 ms |
+
+**Finding: a closed vocabulary of whole identifiers does not work for tactics.**
+- In lex16, 57% of tactic tokens are spelling: segment and character fallback plus B</B> markers.
+- Lemma names in tactics are long-tail and file-specific; for example, `degree_eq_natDegree` and `mem_affineSpan` are out of vocabulary on dev.
+- The 4.5× compression measured in section 2 counted each identifier as one token, which is only possible with an open vocabulary.
+
+**Fix: deterministic segmentation (seg mode).**
+- Every out-of-vocabulary identifier splits at fixed boundaries: `.`, `_`, CamelCase words, lowercase runs, digits, sub/superscripts and primes. Pieces are glued with a continuation marker, and characters are the last resort.
+- seg16 then matches learned BPE16 on length (14.8 vs 14.6 tactic tokens; 294 vs 278 goal tokens) with **zero** character spelling.
+- So a learned merge procedure buys essentially no extra compression over Lean-aware deterministic segmentation. Whether the *boundaries* help learning is what stage 1 tests.
+
+**Lossless status.**
+- 99.96% of tactics and 99.6% of goals round-trip exactly. The residue is rare characters below the min-count cutoff (mapped to UNK) and runs of several spaces.
+- Before training, we will add a byte fallback for UNK so the round trip is 100%; the space-run loss stays and is reported.
+- Our own bug, fixed: a first-character fallback was decoded as a symbol, which broke spacing.
+
+**Revised stage-1 arms** (rtok_protocol.md is updated accordingly):
+- C (char);
+- **S16 (seg16), the native arm**;
+- B16 (bpe16), the learned-subword control;
+- S4 and B4, the near-total-parameter-matched pair.
+
+lex16 and lex4 are dropped and kept as a negative result: a closed identifier vocabulary costs more tokens than BPE.

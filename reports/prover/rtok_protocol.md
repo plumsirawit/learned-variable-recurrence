@@ -8,9 +8,10 @@
 | arm | tokenization | vocab | goal window |
 |---|---|---|---|
 | C | characters (v1: chars with count ≥ 20, about 1k) | ~1k | 1,200 chars (as v1) |
-| L16 | leanlex: SYM table + top-16k IDs + NUM/HYG/FIELD/NL-indent tokens. OOV IDs fall back to `.`/`_` pieces from a 2k piece vocab, then characters. Spaces by the deterministic rule plus an explicit flip token where the rule is wrong (lossless). | ~19k | 416 tokens (≈ 1,200 chars at 2.88 chars/token) |
-| L4 | as L16 with top-4k IDs (parameter-matched secondary) | ~7k | 416 tokens |
+| S16 | leanlex + deterministic identifier segmentation (seg16; top-8k IDs + 8k segments; spacing rule + SPF; see rtok_audit.md section 5). lex16 (closed IDs) dropped: 57% spelling overhead. | ~17.8k | 416 tokens |
+| S4 | seg4 (2k IDs + 3k segments), the parameter-matched secondary | ~6.8k | 416 tokens |
 | B16 | byte-level BPE trained on the same train text (`tokenizers`), 16k merges plus the same special tokens | ~16k | 416 tokens |
+| B4 | bpe4, the parameter-matched secondary control | 4k | 416 tokens |
 
 - **Backbone.** The v1 TacGen (d320 L4 h8 ffn1280, RoPE, tied input/output embeddings) is identical in every arm. Non-embedding parameters (~4.9M) are matched exactly.
 - **Embedding parameters** (V×320) are reported per arm: C ≈ 0.3M, L4 ≈ 2.2M, L16/B16 ≈ 5–6M. L4 is the near-total-parameter-matched check.
