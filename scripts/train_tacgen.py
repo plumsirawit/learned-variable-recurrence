@@ -26,6 +26,7 @@ DS = Path("/tmp/lvr-spongn/mathlib_ds")
 ROOT = Path("/tmp/lvr-spongn/runs_m4")
 GOAL_MAX, TAC_MAX = 768, 192
 PAD, SEP, EOS, UNK = 0, 1, 2, 3
+TOK = None          # R-tok: optional tokenizer (lvr/rtok.py; spec "tok" = its directory). None = characters (v1).
 
 
 PREM_SEP = "\n⊣ "                                     # goal + PREM_SEP + space-separated retrieved premise names
@@ -71,6 +72,10 @@ def build_vocab(pairs, min_count=20):
 
 
 def encode(goal, tac, vocab):
+    if TOK is not None:                                    # GOAL_MAX / TAC_MAX count tokens here
+        g = TOK.encode(goal)[-GOAL_MAX:] if goal else []
+        t = TOK.encode(tac)[:TAC_MAX] + [EOS]
+        return g + [SEP] + t, len(g) + 1
     g = [vocab.get(ch, UNK) for ch in goal[-GOAL_MAX:]]
     t = [vocab.get(ch, UNK) for ch in tac] + [EOS]
     return g + [SEP] + t, len(g) + 1
@@ -166,6 +171,8 @@ def greedy_batch(m, goals, vocab, inv, dev, maxt=TAC_MAX):
             break
     res = []
     for row in torch.stack(outs, 1).tolist():
+        if TOK is not None:
+            res.append(TOK.decode(row[:row.index(EOS)] if EOS in row else row)); continue
         t = []
         for i in row:
             if i == EOS:
@@ -191,7 +198,16 @@ def main():
         extra = [(d["goal"], d["tactic"]) for d in map(json.loads, gzip.open(sp["extra"], "rt"))
                  if len(d["tactic"]) <= TAC_MAX]
     vpath = ROOT / "vocab.json"
-    if vpath.exists():
+    if sp.get("tok"):
+        global TOK
+        import shutil
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from lvr import rtok
+        TOK = rtok.load(sp["tok"]); vocab = TOK.vocab
+        for fn in ("tok.json", "bpe.json"):
+            if (Path(sp["tok"]) / fn).exists():
+                shutil.copy(Path(sp["tok"]) / fn, out / fn)
+    elif vpath.exists():
         vocab = json.loads(vpath.read_text())
     else:
         vocab = build_vocab(load("train", "auto")); vpath.write_text(json.dumps(vocab))
@@ -208,6 +224,7 @@ def main():
     enc_tr = None
     drng = random.Random(7); dsub = drng.sample(dv, min(2000, len(dv)))
     dev_b = [encode(g, t, vocab) for g, t in dsub]
+    dev_chars = sum(len(t) + 1 for _, t in dsub)          # tactic chars + EOS: NLL per char is comparable across tokenizers
     em_sub = drng.sample(dv, min(100, len(dv)))
     log = open(out / "log.jsonl", "w"); t0 = time.time()
     print(f"train {len(tr)} dev {len(dv)} vocab {len(vocab)} params {n_params}", flush=True)
@@ -239,7 +256,8 @@ def main():
                 outs = greedy_batch(m, [g for g, _ in em_sub], vocab, inv, dev)
                 em = sum(o == t for o, (_, t) in zip(outs, em_sub)) / len(em_sub)
             m.train()
-            rec = {"step": st, "loss": round(float(loss.detach()), 4), "dev_nll_char": round(tot / n, 4), "dev_em100": em,
+            rec = {"step": st, "loss": round(float(loss.detach()), 4), "dev_nll_char": round(tot / dev_chars, 4),
+                   "dev_nll_tok": round(tot / n, 4), "dev_tok_per_tac": round(n / len(dsub), 2), "dev_em100": em,
                    "s": round(time.time() - t0)}
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
     torch.save(m.state_dict(), out / "weights.pt")

@@ -169,6 +169,10 @@ class Policy:
         self.torch, self.TG = torch, TG
         sp = json.loads((Path(run) / "result.json").read_text())["spec"]
         self.vocab = json.loads((Path(run) / "vocab.json").read_text())
+        self.tok = None
+        if (Path(run) / "tok.json").exists():               # R-tok runs: tokenizer saved with the weights
+            from lvr import rtok
+            self.tok = TG.TOK = rtok.load(run); self.vocab = self.tok.vocab
         self.inv = {i: ch for ch, i in self.vocab.items()}
         self.dev = torch.device(device)
         TG.GOAL_MAX = sp.get("goal_max", TG.GOAL_MAX)
@@ -209,7 +213,10 @@ class Policy:
                     break
             res = {}
             for row, l in zip(torch.stack(outs, 1).tolist(), lp.tolist()):
-                t = "".join(self.inv.get(i, "?") for i in row[:row.index(TG.EOS)] if True) if TG.EOS in row else None
+                if self.tok is not None:
+                    t = self.tok.decode(row[:row.index(TG.EOS)]) if TG.EOS in row else None
+                else:
+                    t = "".join(self.inv.get(i, "?") for i in row[:row.index(TG.EOS)] if True) if TG.EOS in row else None
                 if t and t.strip() and (t not in res or res[t] < l):
                     res[t] = l
             return sorted(res.items(), key=lambda x: -x[1])
