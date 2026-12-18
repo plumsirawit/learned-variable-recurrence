@@ -106,3 +106,6 @@ toy-C19	3fde056	C19 cost checks	corrected	First fixture shared its action list b
 25319231	3fde056	C19 analysis	dependency	1 CPU 3G 20m afterok 25319112
 25319340	2b993f5	regression	success	All shell syntax checks, toy Python scripts, pinned reproductions and report format checks passed
 25319112	2b993f5	C19 smoke	success	4/4 files 20 sites. 1024 main files 5408 sites, alternating first arm
+25318113	6d30a31	C17 collection	complete	1081/1115, 4778 equations retained, 1762s elapsed 4631 CPU-s
+25318200	2aaa567	C17 transfer	negative	784.67 exact vs 784.33 masked, 788 shuffled, 85 mixed. 18s elapsed 10.39 CPU-s
+25319882	2aaa567	C20 conditional	negative	1336.81 net proofs, surpasses own diagonal by 0.280/100 but loses to linear and bin controls
