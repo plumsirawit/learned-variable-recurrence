@@ -14,6 +14,36 @@ Programme shares (owner, 17 Dec): A literature 20%, B baselines 40%, C original 
   v1 risk being invisible or unrepresentative. Every C hypothesis is therefore tested on **two base policies**:
   our own small policy and the strongest practical open step-level checkpoint (track B).
 
+## 0c. Reorganization (18 Dec 2026 19:57 CET, owner): two concurrent programmes
+
+- **Track C → Codex.** Novel and scalable reasoning architectures (H1–H4) are now owned by a separate Codex agent on
+  ETH Euler, branch `track-c-euler`. Handoff: reports/handoff/track_c_to_codex.md. Ribeiro reviews its GPU
+  proposals each cycle and gives them up to ~20% of GPU time.
+- **Ribeiro (this agent).** Practical end-to-end prover, Track B baselines, harness v2, literature as relevant, and
+  the new priority:
+- **R-tok: mathematically native representation.**
+  - **Question.** Does a deterministic, non-learned Lean-native tokenization, with explicit locals, constants,
+    numerals and pointers, let a prover spend its capacity on mathematical decisions rather than spelling? The
+    measure is verified theorem success at matched parameters and compute.
+  - **Interventions**, tested separately, each against the char-level v1 and a learned-subword (BPE) control:
+    1. lexical tokenization;
+    2. explicit identifier classes (local, bound, constant, namespace, numeral) with compositional fallback;
+    3. pointers into the local context and retrieved premises;
+    4. syntactic structure (tactic/argument decoding);
+    5. grammar-constrained decoding.
+  - **Reference architecture.** The plain Transformer. Recurrent, tied or graph variants come only after the
+    representation effect is established.
+  - **Reporting.** Embedding parameters, sequence length and context coverage, training FLOPs, inference cost,
+    Lean calls and wall time. Symmetric lr search. Harness v2. Dev selection, locked test. Atomic and +auto kept
+    separate.
+  - **Effect attribution.** Gains are attributed to tokenization, retrieval, architecture, optimization, data,
+    search, compute or automation reliance.
+  - **First step.** Audit the existing tokenizer, lexer, pointer and retrieval code (reports/prover/rtok_audit.md).
+- **Scale.** No commitment to 5M. A scaling curve over parameters, data and compute comes before any jump to
+  hundreds of millions of parameters.
+- **Order on ribeiro.** Goedel pass@8 (finishing) → v2 dev re-evaluation of the P2 policies (queued) → R-tok audit
+  and representation pilot (CPU first, then GPU) → BFS budget curve as GPU filler → Codex proposals as they arrive.
+
 ## 0b. Revision v1 (18 Dec 2026 15:06 CET): what P2 and B1 changed
 
 - **P2 (locked test, 4,680 Mathlib test theorems):** verified EI round 2 beats the step-matched human-only control
