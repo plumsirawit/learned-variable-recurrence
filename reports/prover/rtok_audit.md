@@ -1,0 +1,64 @@
+# R-tok audit: what representation infrastructure exists, and what a Lean-native lexer buys (18 Dec 2026 19:59 CET)
+
+Owner priority (18 Dec, evening): a deterministic, mathematically native tokenization and representation protocol for Lean proving. This file is step 1, the audit plus first measurements. The experiment protocol comes next (rtok_protocol.md).
+
+## 1. What is implemented (code audit)
+| component | file | what it does | reusable? |
+|---|---|---|---|
+| char-level policy (v1, P2) | scripts/train_tacgen.py | Decoder-only Transformer (d320 L4 h8, RoPE, ~5M). Sequence = last 768 goal chars + SEP + tactic chars (≤192) + EOS. Vocab = chars with count ≥20 (global vocab.json); loss on the tactic only. Optional retrieved premise names appended after "⊣". | Yes: the reference backbone and training loop. The tokenizer is the only part to swap. |
+| pointer generator (Q3b) | scripts/train_ptrgen.py | Same backbone plus pointer head over [chars ∪ K=32 retrieved premise names ∪ local hypothesis names]. A copied name is forced character by character. | Partly: candidate construction and pointer loss are reusable. Its result: atomic 19 vs 18 (char), +auto 137 vs 143, **no significant difference** (harness v1). |
+| retrieval | scripts/train_retriever.py, retrieve_premises.py, premise_bm25.py | Dense goal→premise retriever over 445k constants (dev R@10 ≈ 18, R@64 ≈ 37); BM25 baseline; accessibility filter. | Yes: candidate set for pointers. |
+| premise labels / local names | scripts/premise_labels.py (local_names) | Parses hypothesis names from pretty-printed goals; labels premises used by human tactics. | Yes. |
+| tactic classes | scripts/mathlib_dataset.py (MD.AUTO, cls_of, head_of) | Atomic / automation / other classes by tactic head. | Yes: atomic vs +auto tracks. |
+| macro mining | scripts/macro_mine_mathlib.py | Tactic n-gram templates. Closed templates cover too little (top 1,000 → 40%). | Diagnostic only. |
+| Lean-side parsing | — | **None.** No Lean lexer, parser, syntax tree or elaborated-expression export existed before this audit. Goals and tactics are pretty-printed strings. | — |
+| open-checkpoint tokenizers | /tmp/lvr-spongn/models/* | Qwen-family BPE (BFS-Prover-V2-7B, Goedel-Prover-V2-8B); `tokenizers` is present in venv_vllm only. | Learned-subword control can be trained with `tokenizers`. |
+
+**New:** `lvr/leanlex.py`, a deterministic, total, lossless Lean lexer.
+- **Token classes:**
+  - ID: dotted identifiers, «guillemets», Greek, math-alphanumerics;
+  - NUM;
+  - STR;
+  - FIELD (`.1`);
+  - HYG (hygiene marker `✝¹`, split from `inst`);
+  - NL with indentation;
+  - SP;
+  - SYM: a longest match from a fixed table of Lean/Mathlib operators, otherwise one codepoint.
+- **Not yet handled:** notation that is extensible per file. It falls back to single-codepoint SYM, which is lossless but not "native".
+
+## 2. First measurements (train split, 200k (goal, tactic) records; CPU)
+| | chars: median / p90 / p99 | lexer tokens (no SP): median / p90 / p99 | chars per token |
+|---|---|---|---|
+| goal | 273 / 711 / 1,621 | 97 / 244 / 534 | 2.88 |
+| tactic | 32 / 105 / 392 | **6 / 23 / 103** | **4.45** |
+
+- **Round trip.** Lossless on all 400k strings.
+- **Context coverage.** 8.4% of goals exceed the v1 768-char window. 8.9% exceed 256 lexer tokens and 1.2% exceed 512.
+- **Decoding cost.** Tactics need about 4.5× fewer autoregressive steps. This is the main inference-cost lever, since generation dominates GPU time in search.
+- **Token mix.** ID 13.1M, SYM 10.5M, NL 2.6M, HYG 0.9M, NUM 0.4M. There are 224 distinct SYM.
+- **Identifier vocabulary.** 101,837 distinct IDs. A top-V closed vocabulary covers this share of ID tokens:
+
+| V | 1k | 4k | 16k | 32k | 64k |
+|---|---|---|---|---|---|
+| coverage | 84.7% | 92.7% | 97.6% | 98.9% | 99.7% |
+
+  The rest needs a compositional fallback: split on `.` and `_` into known pieces, then characters. Pointers to local and retrieved names are a third route.
+- **Spacing.** Model streams drop SP tokens, so detokenization needs a deterministic spacing rule or a 1-bit "space before" attribute. This is to be measured (exact round-trip rate of the rule) before training.
+- **Embedding parameters.** A 16k-ID + 1k-piece vocabulary at d=320 is about 5.8M embedding parameters, comparable to the whole v1 model (~5M). Matched-parameter comparisons must count them, or tie input and output embeddings and factorize; this is reported both ways.
+
+## 3. Proposed intervention ladder (each vs char-level v1 and a learned-BPE control; transformer backbone fixed)
+1. **L (lexical):** leanlex tokens; identifiers from a closed top-V vocabulary plus compositional pieces as fallback; no pointers.
+2. **L+C (identifier classes):** explicit local / bound / hygienic / constant / numeral classes. Local names are canonicalized to slots (h₁…) and mapped back at decode time.
+3. **L+P (pointers):** copy of local hypotheses and retrieved premises as single tokens (reuses Q3b candidates).
+4. **L+S (structure):** tactic head, then arguments decoded as fields.
+5. **L+G (grammar-constrained decoding):** forbid syntactically impossible continuations at inference only (no retraining).
+
+- **Shared settings.** Same data, steps, and lr grid (symmetric). Dev = v2 harness on dev800. Primary outcome = verified proofs.
+- **Diagnostics.** Applicability, NLL per character (comparable across tokenizations), throughput, Lean calls, wall time. Matched-parameter and matched-FLOP versions are reported.
+- **Order.** L and BPE first, because the cost argument is strongest there. P and C only if L ≥ char. G is cheap and can be tested on any model.
+
+## 4. Risks and caveats
+- Shorter sequences do not guarantee better decisions. Q3b already showed that copying names alone did not help on v1.
+- Rare identifiers in a closed vocabulary could be harder than spelling them. The compositional fallback and pointers address this, and it is measured by OOV rate on dev.
+- Pretty-printed goals are not the elaborated term. Syntax-tree or Expr representations need a Lean-side export; this is deferred until the lexical result is known.
+- The comparison is confounded by harness v1 → v2. All arms, including the char-level reference, are re-evaluated under v2.
