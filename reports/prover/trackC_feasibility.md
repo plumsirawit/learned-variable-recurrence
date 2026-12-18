@@ -45,7 +45,7 @@ the alternatives found in the literature review (reports/lit/gaps.md).
 - The data volume of failure sequences from P2 is unknown until round 2.
 - The full roadmap follows the literature audit (to be completed in track A).
 
-## Failure-log data check (18 Dec 2026 05:20 CET; partial P2 round-2 dump, +auto shard 0, 519 train theorems)
+## Failure-log data check (18 Dec 2026 05:04 CET; partial P2 round-2 dump, +auto shard 0, 519 train theorems)
 
 - scripts/fail_extract.py turns a tree dump into one record per tactic attempt: goal, tactic, log-prob, ok/failed,
   Lean message or child goal, on-proof-path flag. It reads dumps that are still being written.
