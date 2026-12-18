@@ -75,3 +75,22 @@ number.
 - Adapter smoke (4 miniF2F Test problems, shared GPU): loads via vLLM (model max length 4096, read from config), best-first search runs, 1/4 solved and file-verified (mathd_numbertheory_185, one `simp` step). Fixes: max_len now taken from the model; spec needs "track": "full" (no tactic-class filter).
 - Run `bfs_v2_7b_e32` launched: all 244 Test, k 8, temp 1.0, **32 expansions** (same as M4 v1), max_s 900 so the budget is expansion-bound, not clock-bound; one process (one vLLM instance fits). Wall-clock is recorded but not comparable while the GPU is shared with the P2 round-2 data search. Resumable; it is paused for the locked P2 test (GPU alone) and resumed afterwards.
 - This is an **E (evaluation)** reproduction at a much smaller budget than the paper (paper: planner + large search). It gives the strongest available tactic-level policy under our search, at our budget. Budget curve (128/512 expansions) after.
+
+## B1 result: BFS-Prover-V2-7B on miniF2F Test (recorded 18 Dec 2026 13:56 CET; run finished 18 Dec 09:31)
+
+| method (miniF2F Test, 244, our Lean 4.37-rc2 toolchain, file-level verification) | verified | % |
+|---|---|---|
+| **BFS-Prover-V2-7B, best-first, k 8, 32 expansions** (E reproduction, reduced budget) | **127** | **52.0** |
+| portfolio + grind (one shot, no learning; M4 16 Dec) | 93 | 38.1 |
+| best own neural (5M char policy, M4) | 64 | 26.2 |
+| paper: BFS-Prover-V2-7B alone, large tree-search budget | – | 82.4 |
+| paper: with planner | – | 95.1 |
+
+- All 127 solved proofs verified. Median time for solved problems 5.2 s; no clock cuts (max_s 900 was never
+  reached); 18 unsolved searches ended early with an empty frontier, the rest used all 32 expansions.
+- Timing is not comparable (GPU shared with P2 round-2 data search and fine-tunes; the run finished before the
+  locked P2 test started at 10:06, so that test's isolation was not affected).
+- Gap to the paper (52.0 vs 82.4) is expected from the budget (32 expansions × 8 samples here vs a much larger search)
+  and possibly the Lean/Mathlib version difference. It is the **strongest practical baseline so far** under our harness.
+- Next for B1: budget curve (128 expansions) on the 117 unsolved; needs ~15–20 h single-process, so it is scheduled
+  around track-C GPU needs rather than run now.
