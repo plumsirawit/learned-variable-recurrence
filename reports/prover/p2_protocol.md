@@ -109,7 +109,7 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
 - EI round-1 fine-tunes (`configs/p2_ei_r1.jsonl`, 20-epoch cap on found pairs) started 01:00 and run beside the
   control queue.
 
-### Dev tie-break note (18 Dec 02:55, before any +auto dev result was seen)
+### Dev tie-break note (18 Dec 02:49, before any +auto dev result was seen)
 - Atomic dev counts are tiny (1–3 solved of 710 searchable for the first 4 policies), so the atomic lr choice is mostly noise; it is reported as such.
 - Tie-break for the lr choice (both EI and C): higher verified count, then higher applicable-tactic rate, then the lower lr.
 - Summary script: scripts/p2_dev_summary.py.
@@ -125,7 +125,7 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
 | +auto C lr 5e-5 / 1e-4 / 3e-4 | 13 / 16 / 18 | 13 / 15 / 17 | 8.7 / 9.9 / 9.0 | 0.3 / 0.6 / 0.1 |
 | +auto EI-r1 lr 5e-5 / 1e-4 / 3e-4 | 20 / 20 / 18 | 20 / 20 / 18 | 10.6 / 9.9 / 10.9 | 1.0 / 0.3 / 0.6 |
 
-**Choices (by dev verified count, tie-break rule of 02:55):**
+**Choices (by dev verified count, tie-break rule of 02:49):**
 - atomic: C lr 1e-4 (3-way tie, highest applicable rate); EI lr 3e-4 (3-way tie, highest applicable rate). Atomic counts are too small to separate anything; reported as noise.
 - +auto: C lr 3e-4 (17); EI lr 5e-5 (tie with 1e-4 at 20, higher applicable rate).
 
