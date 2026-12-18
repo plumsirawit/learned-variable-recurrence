@@ -64,7 +64,7 @@ the alternatives found in the literature review (reports/lit/gaps.md).
   learn from is "this premise name does not exist", which retrieval-constrained decoding could remove more cheaply.
   H1's falsification arms must include that cheaper alternative.
 
-## Round-2 failure dataset (18 Dec 2026 09:40 CET)
+## Round-2 failure dataset (18 Dec 2026 09:32 CET)
 - /tmp/lvr-spongn/trackC/r2_{atomic,auto}_attempts.jsonl.gz (scripts/fail_extract.py over the full P2 round-2 dumps;
   train split only, 17,692 theorem searches per track).
 - atomic: 31,908 applicable / 303,173 failed attempts; +auto: 25,116 applicable / 260,024 failed.
