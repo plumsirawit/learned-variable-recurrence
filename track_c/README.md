@@ -48,3 +48,14 @@ C01S runs on the same release with `sbatch track_c/source.sh track_c/runs/$id.ra
 Use the C03 NumPy environment plus the same Lean release as C01. Run `OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python -m track_c.test_retry`, then `sbatch --time=00:10:00 track_c/retry.sh smoke` and after the smoke check `sbatch track_c/retry.sh full`. Pass the same optional mail environment variable as for C03. Successful batches of 25 pairs are checkpointed after Lean checks the proof terms. The current Lean file is reused. The witness hashes and deterministic regeneration provide an audit trail. Resume only with the identical code and interpreter, by copying completed per-batch JSONs to a fresh job directory before running `-m track_c.retry DIR full` with the script's environment inside Slurm. Completed batches are matched by ordered pair hash.
 
 **Corrected full collection (C01R)**. The single-worker collector now includes the checker fix too. For the audited rerun use `id=$(sbatch --parsable track_c/parallel.sh)` instead of collect.sh full. Optionally supply the initial raw path to parallel.sh to assert equal row identities. Follow the same four downstream analysis commands, each with an afterok dependency on that ID. Original uncorrected collection commit 12c3b6c is retained for historical diagnostics only.
+
+## Library endpoint search
+
+Use the matched C01S raw file for metadata. Only declaration names, modules, type keys and original feature names enter the slate. Verify the smoke log before full submission.
+
+```sh
+sbatch --time=00:10:00 track_c/equations.sh smoke track_c/runs/$source_id.raw
+sbatch track_c/equations.sh full track_c/runs/$source_id.raw
+```
+
+The runner builds its Lean source under the ignored job folder. It prepends the kernel-validation functions from Collect.lean to Equations.lean.in. Keep both files at the same recorded revision. Inspect the generated summary and the job log. File results.jsonl contains every attempted rewrite cost and closure depth, without proof bodies. Regenerate the summary with `python3 track_c/equations.py track_c/runs/JOBID`.

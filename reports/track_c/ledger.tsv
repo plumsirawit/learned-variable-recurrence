@@ -19,3 +19,10 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25306974	6de4df2	C04	oom	3 GiB exceeded after 84s, same checker defect
 25307177	428549a	C05 smoke	success	15 small goals compiled
 25307261	6de4df2	C05 full	running	One CPU 4G 235m cap, per-batch certificates
+25307261	6de4df2	C05 full	positive	351s elapsed 313.573 CPU-s 826172 KiB peak, 4345 Lean witnesses, experiments/C05.json
+25307581	dae786e	C01R	running	4 CPUs 20G 45m cap, matched manifest required
+25307621	dae786e	C01R analysis	dependency	1 CPU 3G 30m
+25307631	dae786e	C02R	dependency	1 CPU 3G 30m
+25307634	dae786e	C01SR	dependency	1 CPU 4G 45m
+25307636	dae786e	C04R	dependency	1 CPU 10G 30m
+25307753	pre-C06	C06 smoke	submitted	1 CPU 6G 10m cap. Toy transitivity checked on left and right
