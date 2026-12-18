@@ -70,3 +70,5 @@ C00b	1fc45e4	guard audit	reproduced	Prefix construction across epochs and missin
 25311760	2c45eb7	C08 routing	negative	315s elapsed 300.627 CPU-s 284808 KiB. Size misses recall, count retains 61/63. Host mail accepted
 25314300	9839821	C12 collection	submitted	4 CPU 28G 60G temporary, disjoint C08 manifest suffix, composed-term tests before smoke
 toy-C12	pre-C12-report	analysis	fixed	Toy K/R loss requires a live residual because K falls back to R otherwise. Corrected fixture, all checks passed
+25314595	b304750	C13 transfer	dependency	afterok 25314300, 1 CPU 6G 1h cap
+25314596	b304750	C12 policies	dependency	afterok 25314300, 1 CPU 6G 1h cap
