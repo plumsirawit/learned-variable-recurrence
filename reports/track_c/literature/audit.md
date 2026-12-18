@@ -55,3 +55,12 @@ A successful tactic can leave a useless subgoal. A valid proof can cost more tha
 | [Compute-optimal training](https://arxiv.org/abs/2203.15556) | A | Vary training data with capacity at matched computation. Language-model exponents do not give an ATP scaling law. |
 
 Priority for deeper review is the routing paper's counterfactual assumptions, OProver's exact training controls and 3D-Prover's timing harness. No exhaustive novelty search or theorem of independence is implied.
+
+## Later searches in the same cycle
+
+| Work | Check | Implication |
+|---|---|---|
+| [Neural-guided bidirectional program search](https://arxiv.org/pdf/2110.11536) | P, discussion and A | Exploiting inverse semantics for program synthesis precedes C03. The comparison concerns direction selection in a shared classifier with strictly reversible actions. |
+| [Learning Equational Theorem Proving](https://arxiv.org/pdf/2102.05547) | P, action appendix and A | 3SIL and environment-supplied legal actions are precedents. Masking invalid actions cannot itself count as a learned algorithm. |
+| [INT](https://arxiv.org/abs/2007.02924) | A | Vary distribution shift explicitly. An unseen length with familiar operators differs from a new axiom system. |
+| [Reap](https://arxiv.org/pdf/2611.02678) | P, replay and scoring sections | Replay verification before producing training examples is an important precedent for C00's proposed join. |

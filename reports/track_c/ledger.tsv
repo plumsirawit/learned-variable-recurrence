@@ -8,3 +8,4 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25306521	850157a	C02 schedule	dependency	1 CPU 3G 30m cap, afterok 25306025, 50 brute-force checks passed
 25306689	working tree pre-C03	C03 smoke	submitted	1 CPU 2G 8m cap seed 101, 200 pairs, 5/cell, no test metrics reviewed
 25306689	1b52b85	C03 smoke	success	777 training action rows, both sizes saved, digests checked, no outcome read
+25306853	f08211f	C03 grid	submitted	3 CPUs 6G 235m cap, 3 seeds, 2 widths, 3 data sizes
