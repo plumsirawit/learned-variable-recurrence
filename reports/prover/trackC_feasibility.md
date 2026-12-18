@@ -63,3 +63,11 @@ the alternatives found in the literature review (reports/lit/gaps.md).
   name-existence check before calling Lean) and suggests that a large share of the failure "signal" H1 would
   learn from is "this premise name does not exist", which retrieval-constrained decoding could remove more cheaply.
   H1's falsification arms must include that cheaper alternative.
+
+## Round-2 failure dataset (18 Dec 2026 09:40 CET)
+- /tmp/lvr-spongn/trackC/r2_{atomic,auto}_attempts.jsonl.gz (scripts/fail_extract.py over the full P2 round-2 dumps;
+  train split only, 17,692 theorem searches per track).
+- atomic: 31,908 applicable / 303,173 failed attempts; +auto: 25,116 applicable / 260,024 failed.
+- Error mix as in the shard-0 look: unknown identifier ~22–29%, abortTactic-style (no diagnostic) inside "other",
+  parse ~10%, type mismatch ~5–6%.
+- This is the H1/H2 training pool. Dev/test theorems never enter it.
