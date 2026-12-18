@@ -113,3 +113,9 @@ toy-C19	3fde056	C19 cost checks	corrected	First fixture shared its action list b
 25320421	6d1dd1e	C21 toy	success	Eight actions, parser fallback, complementary schedule, early closure and high-count control
 25320458	6d1dd1e	C21 real	submitted	3 CPUs 18G 60G temporary. Balance six orders. Reserve 501 sparse train files
 25320522	97f799a	C21 report	dependency	1 CPU 5G 20m afterok 25320458, fresh compilation charged in second envelope
+25319112	2b993f5	C19 collection	complete	1013 paired files, 5352 starts, 228 clean compiles. 2008s elapsed 5222 CPU-s
+25319231	cec7b83	C19 readout	failed	Lean product count metadata nested, not flat. No result. C19 and C21 readers and tests fixed in 0641e78
+25321485	0641e78	C19 readout	underpowered	59 exclusive positives, 54 retained, two shared clean replay failures. Saved 54.97% of policy heartbeats
+25321549	working-tree	C19 diagnostics	submitted	Inspect only failed clean compiler logs
+mock-b692988	b692988	C00 per-file logging	success	Guarded setup retry, persistent restart and exception retained across simulated search reset
+25320458	cec7b83	C21 smoke	success	4/4 files, 11 sites, 1536 main files with 3855 sites

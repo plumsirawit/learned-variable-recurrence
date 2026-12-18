@@ -28,3 +28,7 @@ Upstream a7bc63b moved toward segmented names after observing high spelling fall
 ## Upstream update · b2396a5
 
 The [accepted follow-up](https://github.com/plumsirawit/learned-variable-recurrence/blob/b2396a5/reports/handoff/reviews/2026-12-18_c00_followup.md) addresses the original mock mixed-epoch case, sequence and identity issues. The pinned [regression](../../track_c/setup_check.py) passes those checks and reproduces a setup accounting issue documented for [Ribeiro](../handoff/proposals/2026-12-18_c00_accounting.md). Setup retries and setup failure exclusions must be measured outside the per-search counters.
+
+## Upstream update · 1c84b99
+
+Ribeiro [accepted the setup proposal](https://github.com/plumsirawit/learned-variable-recurrence/blob/b692988/reports/handoff/reviews/2026-12-18_c00_accounting.md) in b692988. [Isolated regression](../../track_c/test_setup_log.py) reproduced the expected retained attempt record, retry count and handle count after search reset, two consecutive restarts and an exception. This tests the guarded builder with a mock process. Within-search setups already contribute to search wall time. The latest R-tok note reports per-character dev NLL 0.772 and 0.763 for S16 and B16 at 30k vs 0.702 for C at 20k. Different schedules, per-step execution speed and proof outcomes remain separate. No representation choice follows for Track C.

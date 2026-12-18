@@ -1,6 +1,6 @@
 # Track C · Euler · 18 December 2026
 
-Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track C experiments, reports and handoff requests changed.
+Branch track-c-euler from 8053b2c. Upstream reviewed through 1c84b99. Only Track C experiments, reports and handoff requests changed.
 
 [First cycle](first_cycle.md) · [Assessment](assessment.md) · [literature audit](literature/audit.md) · [ranked roadmap](ROADMAP.md) · [ledger](ledger.tsv) · [run instructions](../../track_c/README.md)
 
@@ -34,11 +34,13 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track
 - [C17](experiments/C17.md) matching variables on Mathlib adds 0.013 pp vs masking. No transfer on this representation.
 - [C20](experiments/C20.md) conditional head beats its own marginal predictions, loses to the simple count rule and to a larger linear model. Exploratory reuse of C14.
 
+- [C19](experiments/C19.md) 54.97% policy heartbeat savings, but only 54/59 verified exclusive proofs retained and two clean prefix failures. Underpowered. No production filter.
+- Main accepted per-file setup logging in b692988. Guarded retry and exception records survived the independent mock tests.
+
 ## Current work
 
 | Study | Euler jobs | Decision pending |
 |---|---|---|
-| [C19](hypotheses/C19.md) | 25319112 → 25319231 | Live count control, all successes recompiled from clean prefixes. |
 | [C21](hypotheses/C21.md) | 25320458 → 25320522 | Separate live allocation and eight-action census. Reserve 501 files. |
 
-C19 toy and four-file smoke passed. Check Slurm completion and verify aggregate manifests before readout. No GPU recommendation.
+C21 four-file smoke passed, 3,855 planned starts. Check Slurm completion and verify aggregate manifests before readout. No GPU recommendation.

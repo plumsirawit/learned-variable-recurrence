@@ -235,3 +235,5 @@ sbatch --dependency=afterok:$id21 --kill-on-invalid-dep=yes track_c/dispatch_rep
 ```
 
 To resume append the original C21 directory ID to the dispatch command. Use that ID as id21 in the analysis. The census menu is reported in index order. The report compares B to the best mixture of fixed lists with all orderings and earlier stops allowed. For each file the two live processes and census share clean replays of identical claimed successes. Each comparator pays independently for the checks implied by its own sequence of actions. Independent prefix compilations have the original Lean settings. Compiler startup and earlier declarations can dominate verification time. No prefix cache is simulated.
+
+Run `sbatch track_c/check_clean.sh c19 "$id19"` or `sbatch track_c/check_clean.sh c21 "$id21"` for a bounded diagnostic of unsuccessful clean checks. The output stays in the ignored job folder. The per-file setup acceptance test `python3 track_c/test_setup_log.py` needs the upstream b692988 Git object. It uses no production checkout or source records.
