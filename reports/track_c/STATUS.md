@@ -41,8 +41,10 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through 1c84b99. Only Track
 
 - [C21](experiments/C21.md) failed its original gate at 823/832. Nine missing-field errors came from four structure declarations. Under C00P all 806 retained claims recompiled. The table solved 293/3,661 versus 233.10 expected at equal policy heartbeats, 270.47 at equal combined time and 326 for more expensive unrestricted aesop.
 
+- [C00S](experiments/C00S.md) checked outer theorem syntax on 45 old files. It caught all six known wrong starts. All 150 observed sites retained by the broad screen matched. Ten additional direct sites were conservatively excluded.
+
 ## Continuation
 
-All cycle-one Slurm jobs finished. Regression job 25322758 passed. [CPU control handoff](../handoff/proposals/2026-12-19_c21_control.md) is ready for Ribeiro. No GPU request, owner decision or pending job. No architecture demonstrated a scalable recurrence advantage.
+All cycle-one Slurm jobs finished. Regression jobs 25322758 and 25325227 passed. [CPU control handoff](../handoff/proposals/2026-12-19_c21_control.md) is ready for Ribeiro. No GPU request, owner decision or pending job. No architecture demonstrated a scalable recurrence advantage.
 
-The [C21 stop](hypotheses/C21.md) closes allocation experiments this cycle. Leave 501 files untouched. Next validate proof spans on previously observed files and audit any future harness-v2 train slates for complete outcomes. The [roadmap](ROADMAP.md) gives the controls and graduation criteria. Recheck resources and the pinned scratch installation before resuming.
+The [C21 stop](hypotheses/C21.md) closes allocation experiments this cycle. Leave 501 files untouched. Next apply C00S to future source collection and audit any harness-v2 train slates for complete outcomes. Keep clean checking independent. The [roadmap](ROADMAP.md) gives the controls and graduation criteria. Recheck resources and the pinned scratch installation before resuming.

@@ -1,0 +1,26 @@
+{
+  "files": 45,
+  "compiled": 44,
+  "sites": {
+    "retained": {
+      "direct": 150,
+      "compile": 3
+    },
+    "flagged": {
+      "different_assignment": 2,
+      "compile": 2,
+      "direct": 10,
+      "structure": 23
+    }
+  },
+  "known": {
+    "Mathlib/CategoryTheory/MorphismProperty/OverAdjunction.lean:149": "different_assignment",
+    "Mathlib/CategoryTheory/MorphismProperty/OverAdjunction.lean:323": "different_assignment",
+    "Mathlib/Analysis/Analytic/Linear.lean:40": "structure",
+    "Mathlib/RingTheory/Bialgebra/GroupLike.lean:35": "structure",
+    "Mathlib/Order/Nucleus.lean:239": "structure",
+    "Mathlib/Algebra/Order/Hom/Monoid.lean:185": "structure"
+  },
+  "elapsed_s": 110.87310553601128,
+  "known_detected": true
+}

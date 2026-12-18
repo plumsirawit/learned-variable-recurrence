@@ -138,3 +138,4 @@ toy-C00P	post-1b64be3	scanner	corrected	Removal initially left an extra space. R
 25325109	fb74fea	C00S fixture	complete	Lean positions distinguish direct, nested and structure syntax. Fixture launched from worktree before first commit
 25325226	47f000e	C00S Mathlib	submitted	Five known and forty stratified old files. No policy calls
 25325227	47f000e	regression	passed	Includes UTF-8 offset, absent and ambiguous declaration and wrong body tests
+25325226	8f02db8	C00S Mathlib	complete	44/45 compiled. 6/6 known bad placements detected. 150 direct retained, 10 direct excluded, 25 displaced excluded, 5 unavailable
