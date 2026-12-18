@@ -84,7 +84,7 @@ number.
 | portfolio + grind (one shot, no learning; M4 16 Dec) | 93 | 38.1 |
 | best own neural (5M char policy, M4) | 64 | 26.2 |
 | paper: BFS-Prover-V2-7B alone, large tree-search budget | – | 82.4 |
-| paper: with planner | – | 95.1 |
+| paper: with planner | – | ~95 |
 
 - All 127 solved proofs verified. Median time for solved problems 5.2 s; no clock cuts (max_s 900 was never
   reached); 18 unsolved searches ended early with an empty frontier, the rest used all 32 expansions.
