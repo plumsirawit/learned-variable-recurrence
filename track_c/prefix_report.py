@@ -37,7 +37,7 @@ def load(folder):
                    test_modules=len({r["module"] for r in test}),seconds=seconds,
                    complete=status["ok"]/len(jobs),test=len(test))
     if test:
-        results["actions"] = [Counter(r["actions"][a][0] for r in test) for a in range(9)]
+        results["actions"] = [Counter(r["actions"][a][0] for r in test) for a in range(len(test[0]["actions"]))]
     return results,rows
 
 

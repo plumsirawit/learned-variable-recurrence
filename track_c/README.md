@@ -124,3 +124,17 @@ sbatch --cpus-per-task=2 --mem-per-cpu=10G --time=01:00:00 --job-name=lvr-c00-re
 ```
 
 Use the same release preparation as for C08. This job archives the five relevant upstream files and relocates only the paths and Lake environment launchers in a disposable job directory. It imports no GPU stack. The Finset file hashes to the official dev pool. It is solely a reproduction of a published instrumentation fixture with no learned policy. The separate replay case uses a distinct root display on line 113 so skip deliberately yields a new child. No fixture outcome enters architecture selection.
+
+## C12 and C13 · actual continuations and zero-refit count transfer
+
+Use the same pinned Mathlib release and the complete C08 folder. The second batch verifies the first manifest hash before advancing to the next group of eligible files. Its regression first checks a composition that closes a previously inapplicable goal, a failed attempt, an early closure and unavailable syntax. Require at least three complete files among the four new integration files. Smoke and main records have distinct filename hashes. The analysis loader explicitly discards the first four manifest entries.
+
+```sh
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_chain.py
+id12=$(sbatch --parsable --job-name=lvr-c12 track_c/local_prefix.sh chain "$id")
+for task in count chain_report; do
+  sbatch --dependency=afterok:$id12 --kill-on-invalid-dep=yes --job-name=lvr-$task track_c/chain_report.sh "$task" "$id" "$id12"
+done
+```
+
+Here id is the C08 collection ID. The optional second ID after it in the chain collection invocation resumes the original C12 directory on identical code. Use the original directory ID in the analyses. C12 uses zero-based menu indices in protocol order. K means keep, R means reset. Continuation labels are concatenated K then R. The final root action index 7 is the probe. Raw C12 records are in scratch. Both dependent jobs write aggregate JSONs in the ignored track_c/runs directory. No tally from the new files affects C13 calibration.

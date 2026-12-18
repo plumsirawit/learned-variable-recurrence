@@ -30,13 +30,14 @@ def model(x,tr,te,y,seed,mode):
     start = perf_counter()
     rng = np.random.default_rng(seed)
     # Same initial values and same stream of batches for both targets.
-    labels = target(y[tr],mode)
+    labels = y[tr] if mode=="chain" else target(y[tr],mode)
+    outputs = labels.shape[1]
     n = len(tr)
     mean = np.mean([len(x.indices[i]) for i in tr])
     w = rng.normal(0,(2/max(1,mean))**.5,(x.shape[1],32)).astype("f")
     b = np.zeros(32,"f")
-    v = rng.normal(0,32**-.5,(32,36)).astype("f")
-    c = np.zeros(36,"f")
+    v = rng.normal(0,32**-.5,(32,outputs)).astype("f")
+    c = np.zeros(outputs,"f")
     pars = (w,b,v,c)
     ms,vs = [[np.zeros_like(p) for p in pars] for _ in range(2)]
     step = 0
@@ -48,7 +49,7 @@ def model(x,tr,te,y,seed,mode):
             ids = order[j:j+128]
             a = x[tr[ids]]
             h = np.maximum(0,a@w+b)
-            err = (sigmoid(h@v+c)-labels[ids])/(len(ids)*36)
+            err = (sigmoid(h@v+c)-labels[ids])/(len(ids)*outputs)
             dh = (err@v.T)*(h>0)
             step += 1
             for p,m,s,g in zip(pars,ms,vs,(a.T@dh,dh.sum(0),h.T@err,err.sum(0))):
@@ -61,8 +62,8 @@ def model(x,tr,te,y,seed,mode):
     logits = np.vstack([np.maximum(0,x[te[j:j+256]]@w+b)@v+c for j in range(0,len(te),256)])
     assert np.isfinite(logits).all()
     cost = dict(train_s=mid-start,infer_s=perf_counter()-mid,params=sum(p.size for p in pars),
-                train_matmul_flops=25*n*32*(4*x.shape[1]+6*36),
-                inference_matmul_flops_per_goal=2*32*(x.shape[1]+36))
+                train_matmul_flops=25*n*32*(4*x.shape[1]+6*outputs),
+                inference_matmul_flops_per_goal=2*32*(x.shape[1]+outputs))
     return logits,cost
 
 

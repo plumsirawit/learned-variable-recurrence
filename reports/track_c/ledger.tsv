@@ -67,3 +67,6 @@ C00b	1fc45e4	guard audit	reproduced	Prefix construction across epochs and missin
 25311779	2c45eb7	C09 Mathlib	negative	60s elapsed 50.875 CPU-s 253836 KiB peak. 154/155 reachable with fixed pair
 25311957	2c45eb7	C11 Mathlib	negative	All C09 totals reproduced. I1 minus envelope −0.374 pp, no learned point above envelope
 25313956	9add547	C00 upstream fixture	retry	Explicit accounting of missing failure kinds
+25311760	2c45eb7	C08 routing	negative	315s elapsed 300.627 CPU-s 284808 KiB. Size misses recall, count retains 61/63. Host mail accepted
+25314300	9839821	C12 collection	submitted	4 CPU 28G 60G temporary, disjoint C08 manifest suffix, composed-term tests before smoke
+toy-C12	pre-C12-report	analysis	fixed	Toy K/R loss requires a live residual because K falls back to R otherwise. Corrected fixture, all checks passed
