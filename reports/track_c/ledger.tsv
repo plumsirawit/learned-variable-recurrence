@@ -11,3 +11,5 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25306853	f08211f	C03 grid	submitted	3 CPUs 6G 235m cap, 3 seeds, 2 widths, 3 data sizes
 25306974	949b1eb	C04 router	dependency	1 CPU 3G 30m cap, afterok 25306025, toy test passed as script after import invocation fixed
 25306853	df9bafa	C03 grid	negative	171s elapsed 489.435 CPU-s 408908 KiB peak. High 46.6 vs union 56.6, beam 47.4. experiments/C03.json
+25306025	12c3b6c	C01 collection	success	44852 declarations, 1286s elapsed 1268.874 CPU-s 3086024 KiB peak
+25307177	pre-C05	C05 smoke	submitted	1 CPU 4G 10m cap, tiny disjoint kernel certificate test

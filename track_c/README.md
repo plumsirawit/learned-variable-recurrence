@@ -40,3 +40,5 @@ Optionally export TRACK_C_RECIPIENT to the authorized owner address before full 
 ## Failed-attempt telemetry
 
 C04 needs the same NumPy environment as C03. Use the original collection job ID for id and submit `sbatch --dependency=afterok:$id --kill-on-invalid-dep=yes track_c/route.sh track_c/runs/$id.raw`. The script runs a synthetic test first. The output arrays survivors and exclusive are ordered fit, calibration, held out. The primary arrays compare F with a named arm using point estimate, lower and upper interval in percent of total raw heartbeats saved. Arm names ending in prob use probability alone.
+
+C01S runs on the same release with `sbatch track_c/source.sh track_c/runs/$id.raw`. It writes attrition counts in the job log, a new raw file and two summaries for the subset.
