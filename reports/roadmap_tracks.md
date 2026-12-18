@@ -1,0 +1,115 @@
+# Research roadmap after the literature audit (DRAFT v0, 18 Dec 2026 01:10 CET)
+
+Based on reports/lit/ (32 entries; 26 checked against an abstract, card or partial full text) and our own measurements.
+Status: a draft for the owner. It is revised when the remaining entries are verified and when P2 dev results arrive.
+Programme shares (owner, 17 Dec): A literature 20%, B baselines 40%, C original architecture 40%.
+
+## 0. What our own data says (constraints on every hypothesis)
+
+- Our v1 step policy (5M parameters, char-level) applies 7.6–11% of sampled tactics.
+- About 99% of failed searches end with an empty frontier. Search ordering has ~1% headroom.
+- Found proofs on train theorems: 0.37% (atomic) and 2.0% (+auto).
+- Retrieval, scaling width (Q1c) and weight-tied recurrence (Q2) all gave null or negative results at our scale.
+- **Consequence:** a weak candidate generator dominates every measurement. Architectural claims made only on top of
+  v1 risk being invisible or unrepresentative. Every C hypothesis is therefore tested on **two base policies**:
+  our own small policy and the strongest practical open step-level checkpoint (track B).
+
+## 1. Prioritised hypotheses (track C)
+
+### H1 (priority 1): a failure-aware latent search memory
+
+- **Claim:** a step-level prover with a learned recurrent memory, carried across the nodes of one search and
+  updated by Lean outcomes (success, error class, new goals), solves more held-out theorems than independent
+  resampling at matched Lean calls and model FLOPs. It also avoids the "copy your own failure" effect that text
+  histories show.
+- **Closest prior:**
+  - VERITAS (feedback + repair + budget critic, API LLMs, zero-shot);
+  - Fix-Not-Resample (bounded 1-shot repair; iso-runtime);
+  - COPRA (failure dictionary);
+  - Repair/Retry (negative: history conditioning 24.5% vs resampling 75.3%, DeepSeek-Prover-V2-7B at k 64).
+- **Expected contribution:** the first architecture-level (latent, trained) failure memory for step provers,
+  compared under matched compute with text-history and repair arms. If it fails, a clean negative result that
+  extends Repair/Retry to learned memories.
+- **Arms** (same base policy, same search, same Lean-call and FLOP budget):
+  - R: independent resampling;
+  - T: text history of failed tactics and errors;
+  - F: 1-shot repair;
+  - M: latent memory;
+  - M-other: memory fed another theorem's failures.
+- **Data:** train-split failure logs (`m4_search` `log_fail`; P2 round 2) plus failures from the track-B checkpoint.
+- **Falsified if** M does not beat R and F at matched Lean calls and FLOPs on miniF2F-test plus our Mathlib test
+  (McNemar p < 0.05), or if the gain vanishes when R gets M's extra FLOPs as extra samples, or if M ≈ M-other.
+- **Scalability:** two base-policy sizes and a budget curve (Lean calls 64 → 1,024). A single-point gain is not
+  claimed.
+- **Compute:**
+  - memory module on the 5M policy: ~0.5 GPU-day;
+  - adapter on the 7B checkpoint: ~1–2 GPU-days;
+  - evaluations: ~2 GPU-days;
+  - total ~4 GPU-days.
+
+### H2 (priority 2): learned applicability prediction and allocation (R1 + R2, narrowed)
+
+- **Claim:** a cheap model that predicts, before any Lean call, whether a sampled tactic will apply and how it
+  will change the state saves Lean calls at an equal solve rate. Re-investing the saved calls in more samples
+  raises the solve rate at matched wall-clock.
+- **Why here:** ~90% of our Lean calls are wasted on failing tactics.
+- **Closest prior:**
+  - 3D-Prover (learned tactic-effect and success model + DPP filter);
+  - JEPA-Lean (negative: accurate one-step ranking does not help as a search value);
+  - LEVER and BudgetPV (allocation across subgoals or solvers);
+  - Learning How Hard to Think.
+- **Expected contribution:** modest; an efficiency result. It is novel only if the allocation spans mechanism
+  types (sampling width vs Lean checks vs internal compute) at matched total compute.
+- **Falsified if** there are no Lean-call savings at equal solve rate against a 3D-Prover-style filter, or no
+  solve-rate gain at matched wall-clock.
+- **Compute:** ~1–2 GPU-days. It reuses H1's failure data.
+
+### H3 (priority 3, kept open): hierarchical micro-strategies on long primitive trajectories (R3)
+
+- **Status:** untested, not disproven (owner, 17 Dec). Mathlib tactic traces and AC are short-horizon.
+- **Nazrin** gives the right regime: atomic tactics, proofs up to its 3,000-step limit, and a 1.5M/11M GNN. Its code
+  is not released.
+- **Plan:** no experiment until a long-trajectory testbed exists. Options are Nazrin's code release, our own
+  atomization of a Mathlib slice (estimated 1–2 weeks of engineering), or a synthetic long-horizon domain.
+- **Falsified if,** on such a domain, learned macros or options do not reduce decisions per proof and improve
+  the solve rate at matched compute against flat atomic search.
+
+### H4 (folded in): learned variable recurrence
+
+- **Evidence so far:** null (Q2: tied = untied at matched parameters; Q1c: width not the lever). We found no
+  prior Lean application of looped models.
+- **Plan:** no standalone experiment. Recurrence is tested only as **the memory-update mechanism inside H1**
+  (recurrent cell vs attention over a failure buffer, matched parameters).
+
+## 2. Track B milestones (strongest practical baseline)
+
+- **B1 (E):** BFS-Prover-V2-7B in our best-first harness on miniF2F-valid and test.
+  - At our frozen budget, then a budget curve.
+  - Contamination: miniF2F only; it has seen Mathlib.
+  - ~0.5 GPU-day.
+- **B2 (E):** Goedel-Prover-V2-8B whole-proof pass@8, then pass@32 if affordable. ~0.5–1 GPU-day.
+- **B3:** choose the strongest practical baseline per evaluation regime: step-level, which H1 and H2 need, and
+  whole-proof.
+- **B4 (I):** our P2 (verified EI) result as the in-house recipe baseline. The literature (Braun, Dec 2026) finds
+  EI ≈ GRPO at matched budget, so GRPO is not reproduced.
+- **Not reproduced (no scientific reason):** NanoProof training (~44 L40S-days), Kimina 72B, AlphaProof-scale RL.
+
+## 3. Evaluation standards
+
+- **Held out:**
+  - miniF2F-valid for all choices;
+  - miniF2F-test for reports;
+  - our Mathlib file-level test split for our own models only (public checkpoints saw Mathlib);
+  - ProofNet-test to be added.
+- **Matching:** data, training FLOPs and inference compute (Lean calls, model FLOPs, wall-clock reported
+  separately).
+- **Tuning:** symmetric across arms; dev selection; locked test.
+- **Scope:** architecture, training-recipe and search effects are kept apart. Negative results are kept.
+
+## 4. Order of work (next ~10 days, GPU-bound)
+
+1. Finish P2: dev (18 Dec, ~03:00–06:00), round 2 with failure logging, locked test.
+2. B1, then B2.
+3. H1 data pipeline and the M vs R/T/F pilot on the 5M policy (dev only).
+4. H1 on the 7B checkpoint (adapter); then H2.
+5. Freeze H1's protocol before any test evaluation.
