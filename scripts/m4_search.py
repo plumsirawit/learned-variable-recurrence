@@ -225,19 +225,41 @@ class Policy:
 STATS = {}
 
 
-def search(R, ps0, goal0, pol, sp, tree=None):
+def replay(R, rebuild, tr):
+    """Restart guard (18 Dec, Codex C00): re-materialize a node's proof state in the current REPL epoch by
+    rebuilding the root state and replaying its tactic path. Returns the proof state or None."""
+    ep = R.n_restarts
+    ps = rebuild()
+    for tac in tr:
+        if ps is None or R.n_restarts != ep:
+            return None
+        r = R.tactic(ps, tac); STATS["replay_calls"] += 1
+        if "error" in r or "proofState" not in r:
+            return None
+        ps = r["proofState"]
+    return ps if R.n_restarts == ep else None
+
+
+def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
     import heapq
     t0 = time.time(); exp = 0; ctr = 0
     pq = [(0.0, 0, ps0, goal0, [])]
     seen = {goal0}
     STATS.clear(); STATS.update(cand=0, run=0, err=0, dup=0)    # instrumentation only; search unchanged
+    STATS.update(restarts=0, replay_calls=0, replay_fail=0)
+    ep = {0: R.n_restarts}                       # REPL epoch in which each node's proof state was created
     nodes = [] if tree is not None else None    # optional tree dump (P1): node id == heap counter
-    fails = []
+    fails, others = [], []                        # others: executed calls that are neither new nodes nor errors
     if nodes is not None:
         nodes.append({"id": 0, "parent": None, "tac": None, "logp": 0.0, "cum": 0.0, "depth": 0, "goal": goal0,
                       "expanded": False})
     while pq and exp < sp.get("max_exp", 32) and time.time() - t0 < sp.get("max_s", 60):
         negl, nid, ps, goal, tr = heapq.heappop(pq); exp += 1
+        if rebuild is not None and ep.get(nid) != R.n_restarts:      # stale handle after a REPL restart
+            ps = replay(R, rebuild, tr)
+            if ps is None:
+                STATS["replay_fail"] += 1; exp -= 1; continue
+            ep[nid] = R.n_restarts
         if nodes is not None:
             nodes[nid]["expanded"] = True; nodes[nid]["exp_order"] = exp
         if pol is None:
@@ -252,30 +274,46 @@ def search(R, ps0, goal0, pol, sp, tree=None):
                 continue
             if any(w in tac for w in ("sorry", "admit", "native_decide")):
                 continue
+            if rebuild is not None and ep.get(nid) != R.n_restarts:  # previous candidate restarted the REPL
+                ps = replay(R, rebuild, tr)
+                if ps is None:
+                    STATS["replay_fail"] += 1; break
+                ep[nid] = R.n_restarts
+            e0 = R.n_restarts
             tl = time.time(); r = R.tactic(ps, tac); tl = round(time.time() - tl, 3); STATS["run"] += 1
+            if R.n_restarts != e0:
+                STATS["restarts"] += 1
             STATS["lean_s"] = round(STATS.get("lean_s", 0.0) + tl, 3)
             if "error" in r:
                 STATS["err"] += 1
                 if nodes is not None and sp.get("log_fail"):      # track C data: failed attempt + Lean message
-                    fails.append({"node": nid, "tac": tac, "logp": l, "msg": str(r["error"])[:600], "t": tl})
+                    fails.append({"node": nid, "tac": tac, "logp": l, "msg": str(r["error"])[:600], "t": tl,
+                                  "seq": STATS["run"]})
                 continue
             if r.get("proofStatus") == "Completed" or not r.get("goals"):
                 if r.get("proofStatus", "Completed").startswith("Completed"):
                     if nodes is not None:
-                        tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l, "t": tl}, fails=fails)
+                        tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l, "t": tl, "seq": STATS["run"]},
+                                    fails=fails, others=others)
                     return tr + [tac], exp, time.time() - t0
+                if nodes is not None:
+                    others.append({"node": nid, "tac": tac, "logp": l, "kind": "no_goals_incomplete",
+                                   "status": str(r.get("proofStatus"))[:200], "t": tl, "seq": STATS["run"]})
                 continue
             g = "\n\n".join(r["goals"])
             if g in seen:
                 STATS["dup"] += 1
+                if nodes is not None:                 # executed call whose result duplicates a seen goal
+                    others.append({"node": nid, "tac": tac, "logp": l, "kind": "dup", "goal": g, "t": tl, "seq": STATS["run"]})
                 continue
             seen.add(g); ctr += 1
-            heapq.heappush(pq, (negl - l, ctr, r["proofState"], g, tr + [tac]))
+            heapq.heappush(pq, (negl - l, ctr, r["proofState"], g, tr + [tac])); ep[ctr] = R.n_restarts
             if nodes is not None:
                 nodes.append({"id": ctr, "parent": nid, "tac": tac, "logp": l, "cum": -(negl - l),
-                              "depth": len(tr) + 1, "goal": g, "ngoals": len(r["goals"]), "expanded": False, "t": tl})
+                              "depth": len(tr) + 1, "goal": g, "ngoals": len(r["goals"]), "expanded": False, "t": tl,
+                              "seq": STATS["run"]})
     if nodes is not None:
-        tree.update(nodes=nodes, closer=None, fails=fails)
+        tree.update(nodes=nodes, closer=None, fails=fails, others=others)
     STATS["frontier"] = len(pq)                # >0: stopped by budget with states left (ordering headroom)
     return None, exp, time.time() - t0
 
@@ -348,14 +386,32 @@ def main():
             states, lines = file_states(R, rel)
         except Exception as e:
             print(rel, "file error", e, flush=True); continue
+        cache = {"epoch": R.n_restarts, "states": states}
+        guard = sp.get("restart_guard", True)
+
+        def fresh_states(rel=rel, cache=cache):
+            if cache["epoch"] != R.n_restarts:
+                try:
+                    cache["states"] = file_states(R, rel)[0]
+                except Exception:
+                    cache["states"] = {}
+                cache["epoch"] = R.n_restarts
+                STATS["rebuilds"] = STATS.get("rebuilds", 0) + 1
+            return cache["states"]
         for t in by_file[rel]:
             if (rel, t["decl_line"]) in done_keys or t["decl_line"] not in states:
                 continue
-            ps, pos, end = states[t["decl_line"]]
+            if guard and cache["epoch"] != R.n_restarts:            # REPL restarted during an earlier theorem
+                fresh_states()
+            cur = cache["states"] if guard else states
+            if t["decl_line"] not in cur:
+                continue
+            ps, pos, end = cur[t["decl_line"]]
+            rebuild = (lambda dl=t["decl_line"]: (fresh_states().get(dl) or (None,))[0]) if guard else None
             if pol is not None:
                 pol.ctx = (rel, t["decl"])
             tree = {} if sp.get("dump") else None
-            proof, exp, secs = search(R, ps, t["goal"], pol, sp, tree)
+            proof, exp, secs = search(R, ps, t["goal"], pol, sp, tree, rebuild)
             if tree is not None:
                 tree_f.write(json.dumps({"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], **tree}) + "\n")
                 tree_f.flush()
