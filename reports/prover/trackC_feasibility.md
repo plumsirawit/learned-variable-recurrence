@@ -71,3 +71,22 @@ the alternatives found in the literature review (reports/lit/gaps.md).
 - Error mix as in the shard-0 look: unknown identifier ~22–29%, abortTactic-style (no diagnostic) inside "other",
   parse ~10%, type mismatch ~5–6%.
 - This is the H1/H2 training pool. Dev/test theorems never enter it.
+
+## How much would a cheap name check catch? (18 Dec 2026 11:19 CET; CPU, round-2 failure dataset)
+For failures with "Unknown identifier/constant `X`": is X a dotted suffix of any of the 445k exported Mathlib/core
+names, or does it occur in the goal text?
+
+| track | failed attempts | unknown-name failures | X exists under some namespace | X occurs in goal | X nowhere (a lexical filter could drop it) |
+|---|---|---|---|---|---|
+| atomic | 303,173 | 66,280 | 38,475 (12.7%) | 277 (0.1%) | 27,528 (9.1%) |
+| +auto | 260,024 | 75,131 | 54,605 (21.0%) | 177 (0.1%) | 20,349 (7.8%) |
+
+- A pure name-existence filter would remove only ~8–9% of failed Lean calls. Most "unknown" names do exist, but
+  under a namespace that is not open (or with a different prefix): a **name-resolution** step (qualify against the
+  export) could turn some 13–21% of failures into well-formed calls; whether they then apply is unknown.
+- Implication for H2: the cheap baselines are (a) lexical filter (≤ 9% saved calls) and (b) name resolution. A
+  learned applicability predictor must beat both at matched Lean calls. Implication for H1: much of the failure
+  signal is "wrong namespace", which a memory could learn but resolution handles directly; H1 needs the resolution
+  baseline arm too.
+- Caveat: suffix matching is permissive (a short name like `foo` may match an unrelated `Bar.foo`), so "exists"
+  is an upper bound and "nowhere" a lower bound on what a filter catches.
