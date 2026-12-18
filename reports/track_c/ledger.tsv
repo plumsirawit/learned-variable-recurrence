@@ -86,3 +86,6 @@ toy-C16	2ebb430	identity	local pass	All length-five words and reachable equivale
 25317329	2ebb430	C16 grid	dependency	afterok 25317306, 3 CPU 6G 235m, 3 seeds and 3 size/data settings
 25317306	2ebb430	C16 smoke	success	All worker and summary files present
 25317329	2ebb430	C16 grid	passed	E 89.63 R 45.53 W 29.63 H 75.00. E scored 74% of R rows. H 4.71x faster. 272s elapsed 638.87 CPU-s
+25317928	296d2d7	C16V verification	submitted	Single CPU replay, Lean 4.35.0 kernel certificates and matched-time A-star control
+25317979	pre-C17	C17 inventory	success	2673 files 10118 sites, 1119 files with at least three. No outcomes
+25318022	pre-C17	C17 regression	submitted	Lean 4.37.0-rc2 toy two-step order checks before collection

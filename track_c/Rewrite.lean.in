@@ -1,0 +1,56 @@
+-- Append after the C12 certification and step definitions.
+partial def tape (e : Expr) (xs : Array String := #[]) : Array String := Id.run do
+  if xs.size >= 384 then return xs
+  match e with
+  | .app f a => return tape a (tape f (xs.push "@"))
+  | .lam _ a b _ => return tape b (tape a (xs.push "fun"))
+  | .forallE _ a b _ => return tape b (tape a (xs.push "all"))
+  | .letE _ a b c _ => return tape c (tape b (tape a (xs.push "let")))
+  | .mdata _ a => return tape a xs
+  | .proj n i a => return tape a (xs.push s!"p{hash (n,i)}")
+  | .const n _ => return xs.push s!"c{hash n}"
+  | .fvar v => return xs.push s!"v{hash v.name}"
+  | .bvar i => return xs.push s!"b{i}"
+  | .lit l => return xs.push s!"l{hash l}"
+  | .sort _ => return xs.push "sort"
+  | .mvar _ => return xs.push "?"
+
+def sides (g : MVarId) : MetaM Json := g.withContext do
+  let t ← instantiateMVars (← g.getType)
+  match t.eq? with
+  | some (_,a,b) => return toJson #[tape a,tape b]
+  | none => return Json.null
+
+def probeRewrites (g : MVarId) (key : Nat) (l r : String) : TermElabM Unit := do
+  let env ← getEnv
+  let (_,ty) ← attrs g
+  let root ← sides g
+  let mut tacs := #[]
+  for arg in [l,r] do
+    for dir in ["","← "] do
+      let s := "rw [" ++ dir ++ arg ++ "]"
+      tacs := tacs.push ((Parser.runParserCategory env `tactic s).toOption.getD Syntax.missing)
+  let mut actions := #[]
+  for tac in tacs do
+    let st ← Term.saveState
+    let (first,next) ← step env g ty g tac
+    let mut children := #[]
+    let mut state := Json.null
+    if let some h := next then
+      state ← sides h
+      for tac2 in tacs do
+        let st2 ← Term.saveState
+        let (result,_) ← step env g ty h tac2
+        children := children.push result
+        st2.restore true
+    actions := actions.push <| Json.mkObj [("a",first),("s",state),("y",toJson children)]
+    st.restore true
+  let decl ← Term.getDeclName?
+  let row := Json.mkObj [("line",toJson key),("name",toJson (toString decl)),
+       ("type",toJson (fingerprint ty)),("root",root),("actions",toJson actions)]
+  IO.println s!"PROBE {row.compress}"
+
+elab "trackCProbe " key:num l:str r:str : tactic => do
+  let g ← Tactic.getMainGoal
+  let _ ← liftM (probeRewrites g key.getNat l.getString r.getString)
+end TrackCProbe

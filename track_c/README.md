@@ -175,3 +175,7 @@ sbatch --dependency=afterok:$smoke --kill-on-invalid-dep=yes track_c/identity.sh
 ```
 
 Each mode generates common evaluation pairs once, then launches three single-thread seed workers. The script saves only the aggregate summary.json to be copied from track_c/runs/JOBID. Other JSONs there are local checkpoints. Means are per problem. Both means solved by the first pass or the fallback. Calls count nonempty decision points, scored counts neural rows, candidates includes symbolic comparisons. HR and HE reuse R and E without training again. The same training generation time is listed for each configuration, once per seed. Smoke uses 12 disjoint small problems and a width-eight model. It checks transport by recomputing the entire matching after every E and H step. The full grid instead verifies paths by replay and relies on the tested local update.
+
+## C16V · certificates and stronger symbolic control
+
+Use `sbatch track_c/certify_identity.sh 25317329` replacing the numeric ID by that of the full C16 grid. The saved C16 summary includes timings. For an independent reproduction with a new C16 grid, replace the exact summary equality check with equality after dropping timing fields or point it to a local copy of that grid's aggregate. The primary per-problem equality checks and evaluation SHA must still pass. The same Lean executable and proof templates are used as in C05.
