@@ -4,7 +4,7 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through 1c84b99. Only Track
 
 [First cycle](first_cycle.md) · [Assessment](assessment.md) · [literature audit](literature/audit.md) · [ranked roadmap](ROADMAP.md) · [ledger](ledger.tsv) · [run instructions](../../track_c/README.md)
 
-**Source audit in progress.** [C00P](experiments/C00P.md) found that a name match and a locally certified goal can include a nested proof in a statement or structure. C14b survives conservative exclusions. C13 is sensitive to exclusions. C19 still misses recall.
+**Source audit complete.** [C00P](experiments/C00P.md) found that a name match and a locally certified goal can include a nested proof in a statement or structure. C14b survives conservative exclusions. C13 is sensitive to exclusions. C19 still misses recall.
 
 ## Results
 
@@ -39,11 +39,10 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through 1c84b99. Only Track
 - [C19](experiments/C19.md) 54.97% policy heartbeat savings, but only 54/59 verified exclusive proofs retained and two clean prefix failures. Underpowered. No production filter.
 - Main accepted per-file setup logging in b692988. Guarded retry and exception records survived the independent mock tests.
 
-## Current work
+- [C21](experiments/C21.md) failed its original gate at 823/832. Nine missing-field errors came from four structure declarations. Under C00P all 806 retained claims recompiled. The table solved 293/3,661 versus 233.10 expected at equal policy heartbeats, 270.47 at equal combined time and 326 for more expensive unrestricted aesop.
 
-| Study | Euler jobs | Decision pending |
-|---|---|---|
-| [C21](hypotheses/C21.md) | 25320458 → 25320522 | Separate live allocation and eight-action census. Reserve 501 files. |
-| [C00P](experiments/C00P.md) | 25321893 | All earlier refits complete. Final sensitivity after C21 readout. |
+## Continuation
 
-C21 four-file smoke passed, 3,855 planned starts. Check Slurm completion and verify aggregate manifests before readout. No GPU recommendation.
+All cycle-one Slurm jobs finished. Regression job 25322758 passed. [CPU control handoff](../handoff/proposals/2026-12-19_c21_control.md) is ready for Ribeiro. No GPU request, owner decision or pending job. No architecture demonstrated a scalable recurrence advantage.
+
+The [C21 stop](hypotheses/C21.md) closes allocation experiments this cycle. Leave 501 files untouched. Next validate proof spans on previously observed files and audit any future harness-v2 train slates for complete outcomes. The [roadmap](ROADMAP.md) gives the controls and graduation criteria. Recheck resources and the pinned scratch installation before resuming.

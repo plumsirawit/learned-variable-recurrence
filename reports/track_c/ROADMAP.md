@@ -50,3 +50,7 @@ The confidence controller failed in [C03](experiments/C03.md), but [C05](experim
 ## Resource allocation after C20
 
 The conditional head helps relative to its own diagonal. Its negative against the simplest cost bins and the failure of exact variable matching on short Mathlib rewrites argue against a neural deployment. Finish [C19](hypotheses/C19.md) and [C21](hypotheses/C21.md) as independent checks of practical baseline quality. C19 measures dropping calls. C21 measures changing which tactic gets the budget. Keep the 501 remaining uninstrumented sparse files untouched. Do not tune against negative replication outcomes.
+
+## Cycle decision after C21
+
+Close the allocation series under the [original stopping rule](hypotheses/C21.md). [C19](experiments/C19.md) missed exclusive recall and [C21](experiments/C21.md) missed clean acceptance. Preserve the cheap table as a comparator under [C00P](experiments/C00P.md) sensitivity. No GPU graduation. Next validate top-level proof spans on old files with nested assignments, structural fields and ordinary declarations. Preserve all 501 files. Then compare an open generator with matched-budget controls in a separate preregistered train pilot if complete candidate logs become available. [Ribeiro handoff](../handoff/proposals/2026-12-19_c21_control.md)

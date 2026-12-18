@@ -130,3 +130,8 @@ toy-C00P	post-1b64be3	scanner	corrected	Removal initially left an extra space. R
 25321880	78173a4	C00P primary	complete	C13 threshold sensitive, original failure stands. C14b survives 402/415. C17 negative. C19 49/54 and no remaining replay failures
 25321891	78173a4	C00P early	complete	C08 cutoff 40 unchanged. C08 learned, C09, C11 remain negative
 25321892	78173a4	C00P refits	complete	C12, C15 and C20 learned decisions remain negative. All C20 count bins unchanged
+25322758	43b7b30	regression	passed	All Track C smoke tests, shell syntax and existing report formats
+25320458	cec7b83	C21 collection	complete	1518/1536 paired files, 3805 starts. Launched from 6d1dd1e
+25320522	43b7b30	C21 original	failed	823/832 clean checks below 99%. 301 verified. Both cost advantages survive, original decision fails
+25321893	43b7b30	C00P late	complete	3661 retained sites, 806/806 clean checks. 293 verified vs 233.10 expected at matched policy heartbeats and 270.47 at combined time. Unrestricted aesop 326
+25324834	43b7b30	C21 diagnosis	complete	Nine missing-field errors across four where declarations flagged by source-only scan
