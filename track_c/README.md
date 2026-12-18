@@ -59,3 +59,16 @@ sbatch track_c/equations.sh full track_c/runs/$source_id.raw
 ```
 
 The runner builds its Lean source under the ignored job folder. It prepends the kernel-validation functions from Collect.lean to Equations.lean.in. Keep both files at the same recorded revision. Inspect the generated summary and the job log. File results.jsonl contains every attempted rewrite cost and closure depth, without proof bodies. Regenerate the summary with `python3 track_c/equations.py track_c/runs/JOBID`.
+
+## C07 · failed-path checkpoint selection
+
+Use the same pinned NumPy environment. Smoke exercises both rollout directions, inverse replay, exact meetings, control networks and two model widths on tiny separate instances.
+
+```sh
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python -m track_c.test_memory
+sbatch --time=00:05:00 --cpus-per-task=1 track_c/memory.sh smoke
+# Then use the optional notification environment variable as for C03.
+sbatch track_c/memory.sh full
+```
+
+Under runs/JOBID the three seed folders hold compressed local tables. Resume on the same revision with the same interpreter and inputs. Reuse the JOBID directory when invoking each worker via `python -m track_c.memory DIR/SEED SEED full` under Slurm with BLAS thread caps. Never mix smoke and full folders. Each missing chunk is regenerated. Aggregation `python -m track_c.memory_report DIR` checks pair hashes across workers. Unset TRACK_C_RECIPIENT to avoid a repeat email. The hindsight selector's tabulated compute omits discovering the successful target and is not deployable.

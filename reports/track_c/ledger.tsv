@@ -26,3 +26,6 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25307634	dae786e	C01SR	dependency	1 CPU 4G 45m
 25307636	dae786e	C04R	dependency	1 CPU 10G 30m
 25307753	pre-C06	C06 smoke	submitted	1 CPU 6G 10m cap. Toy transitivity checked on left and right
+25307753	dae786e	C06 smoke	success	16 named goals, 13 eligible, 24 changes, no closures
+25307835	25aee76	C06 full	running	1 CPU 6G 235m cap, source metadata 25307234.raw
+25307951	pre-C07	C07 smoke	submitted	1 CPU 4G 5m cap. Join tests passed

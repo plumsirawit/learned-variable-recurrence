@@ -20,3 +20,7 @@ Initial ranking on 18 December 2026. This ranks information gained per experimen
 ## Update before C01 readout
 
 [C02](hypotheses/C02.md) isolates a ceiling for ranking at fixed portfolio coverage. [C03](hypotheses/C03.md) opens an independent direction under H4. It asks if a shared local policy can avoid compounding errors by choosing which endpoint to update. The screen is cheap enough to run alongside the Lean analysis. A failure against two independent attempts stops the direction at this scale.
+
+## Pivot after two-ended rewriting
+
+The confidence controller failed in [C03](experiments/C03.md), but [C05](experiments/C05.md) isolated a significant benefit from preserving one trajectory per direction compared with a retry under input symmetries. Keep the endpoint change as a search baseline. [C06](hypotheses/C06.md) tests the paired effect with real Lean imports and [C07](hypotheses/C07.md) asks whether learned selection of a reusable prefix adds anything to exact intersection checking. These are distinct claims. The oracle ceiling in C02 concerns reordering at full coverage, while a failed-path read may change which trajectories exist at all.
