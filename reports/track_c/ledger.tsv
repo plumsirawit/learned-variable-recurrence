@@ -43,3 +43,5 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25308485	pre-C08	Mathlib build	submitted	Pinned rc2 and manifest staged on scratch, 4 CPU 16G 90m cap
 25308064	371c0f7	C07 full	negative	M 43.17%, root 43.60%, oracle 59.87%. 534s elapsed 1557.425 CPU-s 579904 KiB peak
 25308485	bb975e3 + staged script	Mathlib build	success	114s elapsed 81.447 CPU-s 3050752 KiB peak. Script in 0e5636f
+25308737	0e5636f	Mathlib unpack	submitted	Official download-only transfer 9165/9165. Test import required
+25308770	b585103	C08 smoke	dependency	afterok 25308737, 2 CPU 14G 30min cap
