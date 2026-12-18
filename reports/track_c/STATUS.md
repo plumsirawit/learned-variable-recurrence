@@ -34,3 +34,5 @@ All four smoke files passed. 975 main files remain in the eligible population. C
 [C16 results](experiments/C16.md) passed on B+4. Transported crossing identity gives 89.63% vs position 45.53% and symbolic 75.00% at n15 d20. The cheap symbolic rule merits a stronger search control. No direct evidence yet for transfer or learned alignment.
 
 [C16V](hypotheses/C16V.md) job 25317928 compares a conventional A* solver and checks primary E certificates. [C17](hypotheses/C17.md) tests the alignment principle on Mathlib equations with oracle rewrite terms. Toy Lean test passed. Collection 25318113.
+
+[C16V audit](experiments/C16V.md) compiled 2,373 distinct Lean paths. A* reaches 955 vs 896.3 in less CPU wall time. Preserve C16 only as a representation result. C17 smoke 4/4 successful, 7,943 planned sites, analysis 25318200.

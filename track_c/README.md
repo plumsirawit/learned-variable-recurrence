@@ -178,7 +178,7 @@ Each mode generates common evaluation pairs once, then launches three single-thr
 
 ## C16V · certificates and stronger symbolic control
 
-Use `sbatch track_c/certify_identity.sh 25317329` replacing the numeric ID by that of the full C16 grid. The saved C16 summary includes timings. For an independent reproduction with a new C16 grid, replace the exact summary equality check with equality after dropping timing fields or point it to a local copy of that grid's aggregate. The primary per-problem equality checks and evaluation SHA must still pass. The same Lean executable and proof templates are used as in C05.
+Use `sbatch track_c/certify_identity.sh 25317329` replacing the numeric ID by that of the full C16 grid. The evaluation SHA, primary E outcomes and per-problem equality checks must pass. Timing differences from a fresh C16 grid are allowed. The same Lean executable and proof templates are used as in C05.
 
 ## C17 · source-prefix rewrite transfer
 

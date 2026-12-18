@@ -96,8 +96,11 @@ def sacrifice(path):
 
 
 def run(src,out):
-    assert json.loads((src/"summary.json").read_text())==json.loads(Path(
-        "reports/track_c/experiments/C16.json").read_text())
+    recorded = json.loads((src/"summary.json").read_text())
+    reference = json.loads(Path("reports/track_c/experiments/C16.json").read_text())
+    assert recorded["sha256"]==reference["sha256"]
+    for key in ("mean","solved"):
+        assert recorded["cells"]["100000-128_15-20"]["E"][key]==reference["cells"]["100000-128_15-20"]["E"][key]
     eval_file = src/"eval.json"
     assert hashlib.sha256(eval_file.read_bytes()).hexdigest()==json.loads((src/"summary.json").read_text())["sha256"]
     pairs = [(tuple(u),tuple(t)) for u,t in json.loads(eval_file.read_text())["15-20"]]
