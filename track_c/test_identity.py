@@ -35,3 +35,9 @@ def test():
 
 if __name__=="__main__":
     test()
+
+from track_c.certify_identity import astar,lower,potential as weighted
+for t in product((1,2,3),repeat=4):
+    for u,d in bfs(t).items():
+        p,_,_ = astar(u,t,100)
+        assert p and len(p)==d+1 and lower(weighted(u,align(u,t)))<=d
