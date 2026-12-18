@@ -1,6 +1,6 @@
 # P2 protocol: verified expert iteration on Mathlib (baseline component)
 
-Drafted 17 Dec 2026 18:35 CET. **Status: FROZEN 18 Dec 2026 04:00 CET** (round-1 dev done, round 2 launched; earlier revisions listed below were made before any EI dev result).
+Drafted 17 Dec 2026 18:35 CET. **Status: FROZEN 18 Dec 2026 03:51 CET** (round-1 dev done, round 2 launched; earlier revisions listed below were made before any EI dev result).
 Original note: Frozen after the round-0 search on the train pool has been
 smoke-tested and the fine-tune script exists, before any dev or test search with an EI policy.
 
@@ -114,7 +114,7 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
 - Tie-break for the lr choice (both EI and C): higher verified count, then higher applicable-tactic rate, then the lower lr.
 - Summary script: scripts/p2_dev_summary.py.
 
-## Round-1 dev results (18 Dec 2026 ~03:55 CET; 800 dev theorems, 710 searchable; GPU alone, 16 shards)
+## Round-1 dev results (18 Dec 2026 ~03:48 CET; 800 dev theorems, 710 searchable; GPU alone, 16 shards)
 
 | policy | solved | verified | applicable % | frontier>0 of unsolved % |
 |---|---|---|---|---|
@@ -134,4 +134,4 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
 - The applicable-tactic rate barely moves (8.7–10.9%). One round of ~700 found pairs does not change candidate quality much.
 - P1 gate: the non-empty-frontier share of unsolved searches is ≤ 1.3% for every policy, far below 10%. **P1 stays parked.**
 
-**Round 2** launched 18 Dec ~03:58 with p2EI1_atomic_lr0.0003 and p2EI1_auto_lr5e-05 on the same 20k pool, LOG_FAIL=true (failed tactics + Lean messages kept in the tree dump for track C; search behaviour unchanged). Fine-tune round 2 then uses the dev-chosen lrs above on cumulative pairs (rounds 1+2, shortest proof per theorem), from round-0 weights; the locked test compares v1, C (chosen lr) and EI-r2.
+**Round 2** launched 18 Dec 03:50 with p2EI1_atomic_lr0.0003 and p2EI1_auto_lr5e-05 on the same 20k pool, LOG_FAIL=true (failed tactics + Lean messages kept in the tree dump for track C; search behaviour unchanged). Fine-tune round 2 then uses the dev-chosen lrs above on cumulative pairs (rounds 1+2, shortest proof per theorem), from round-0 weights; the locked test compares v1, C (chosen lr) and EI-r2.

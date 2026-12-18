@@ -1,8 +1,8 @@
-STATUS (updated 2026-12-18 04:02 CET) — P2 round-1 dev done; round 2 running
+STATUS (updated 2026-12-18 03:51 CET) — P2 round-1 dev done; round 2 running
 
 - Dev (710 searchable): +auto v1 21, C (best lr 3e-4) 17, EI-r1 (best lr 5e-5) 20; atomic 1–3 everywhere (noise). No fine-tune beats v1 on dev yet.
 - P1 gate failed (frontier>0 share ≤1.3% everywhere): P1 stays parked.
-- P2 protocol frozen 04:00. Round-2 pool search running (tmux lvr-jobs:p2r2), with failed-tactic + Lean-message logging for track C.
+- P2 protocol frozen 03:51. Round-2 pool search running (tmux lvr-jobs:p2r2), with failed-tactic + Lean-message logging for track C.
 - Next: round-2 pairs → EI-r2 fine-tune → locked test (v1, C, EI-r2), GPU alone. Track B smoke tests meanwhile.
 
 # STATUS (updated 2026-12-17 21:10 CET)
