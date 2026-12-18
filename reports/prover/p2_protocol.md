@@ -148,3 +148,15 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
   (dev round 1 showed none).
 - Frontier share stays ≤ 1%: P1 remains parked.
 - EI-r2 fine-tunes (`configs/p2_ei_r2.jsonl`) started 09:31; then BFS pause and isolated dev r2 (scripts/p2_after_r2.sh).
+
+## Round-2 dev results (18 Dec 2026, dev r2 done before the locked test started; same 710 searchable dev theorems)
+
+| policy | solved | verified | applicable % | frontier>0 of unsolved % |
+|---|---|---|---|---|
+| atomic EI-r2 (lr 3e-4) | 2 | 2 | 10.6 | 1.6 |
+| +auto EI-r2 (lr 5e-5) | 22 | 21 | 10.0 | 0.7 |
+
+- Compare round 1 (same dev set): +auto v1 21, C 17, EI-r1 20; atomic v1 1, C 3, EI-r1 2.
+- EI-r2 equals v1 on +auto dev (21 vs 21). Two rounds of verified EI at this scale give no held-out gain on dev.
+- Locked test (scripts/p2_test_chain.sh → p2_test.sh, tag `final`) started automatically after dev r2: v1, C, EI-r2
+  per track, one policy at a time, 16 shards, GPU alone. BFS-Prover miniF2F run paused, resumes after the test.
