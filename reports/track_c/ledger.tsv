@@ -96,3 +96,5 @@ toy-C16	2ebb430	identity	local pass	All length-five words and reachable equivale
 25317928	296d2d7	C16V audit	success	2373 distinct Lean proofs compiled. A-star 955/1000 1.088s vs E 896.3/1000 1.282s. No solver advantage
 toy-C18	c603385	projection	success	Exhaustive length 5 B+4 and length 4 B+5. Bound dominance, consistency, incremental updates and optimal replay
 25318591	c603385	C18 grid	submitted	One CPU 5G 235m cap. Frozen sibling ranking on unseen strand count. P and H conventional search controls
+25316757	88efb6c	C14 collection	complete	948/975 files, 22549 fresh roots, 2080s elapsed 7337 CPU-s
+25316948	74c3406	C14 replication	mixed	K-R +0.426pp below 0.5. Count passed 44.16% saved, 431/446 exclusive recall

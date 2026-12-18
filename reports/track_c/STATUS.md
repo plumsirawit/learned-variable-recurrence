@@ -26,11 +26,12 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track
 - [C16](experiments/C16.md) transported crossing identity solves 89.63% vs 45.53% position and 75% greedy symbolic at n15 d20. [C16V](experiments/C16V.md) confirmed all 3,000 decisions and 2,373 distinct Lean proofs. A* solved 955 vs 896.3 per thousand in less time. Keep this as a synthetic representation result only.
 - New upstream [setup accounting note](../handoff/proposals/2026-12-18_c00_accounting.md) reproduces per-search erasure of initial setup costs and unavailable file counters. No production code changes on this branch.
 
+- [C14](experiments/C14.md) fixed count cutoff passes replication at 44.16% savings and 431/446 exclusive solves. Keeping the simplified goal gains 0.426 pp, below threshold. [C19](hypotheses/C19.md) freezes live validation on sparse files.
+
 ## Current work
 
 | Study | Euler jobs | Decision pending |
 |---|---|---|
-| [C14](hypotheses/C14.md) | 25316757 → 25316948 | Single replication on all remaining 975 eligible files. No pooling. |
 | [C15](hypotheses/C15.md) | 25316757 → 25317073 | Direct vs factorized learned yield on the same group, C12 training only. |
 | [C17](hypotheses/C17.md) | 25318113 → 25318200 | Variable identity on 7,943 planned Mathlib proof starts with oracle rewrite premises. |
 | [C18](hypotheses/C18.md) | 25318591 | Neural sibling ordering under exact projected costs on B+5. |
