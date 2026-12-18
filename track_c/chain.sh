@@ -3,7 +3,13 @@
 set -euo pipefail
 base="/cluster/scratch/${USER:?}/lvr-track-c-437rc2"
 tree="${C08_LOCAL:?}"
-out="$base/c12-${2:-$SLURM_JOB_ID}"
+group=c12
+extra=()
+if [[ -n ${3:-} ]]; then
+  group=c14
+  extra=("$base/c12-$3")
+fi
+out="$base/$group-${2:-$SLURM_JOB_ID}"
 old="$base/c08-$1"
 export LEAN_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PATH="$tree/lean-4.37.0-rc2-linux/bin:$PATH"
@@ -22,5 +28,5 @@ fi
 ( sed '/^def test /,$d' track_c/TrackCProbe.lean; cat track_c/Chain.lean.in ) > "$out/TrackCProbe.lean"
 cp track_c/ChainRegression.lean "$out/"
 (cd "$out" && lean -j1 -o TrackCProbe.olean TrackCProbe.lean && lean -j1 -DElab.async=false ChainRegression.lean > reg.log)
-python3 track_c/chain.py "$tree/mathlib4" "$out" "$old"
+python3 track_c/chain.py "$tree/mathlib4" "$out" "$old" "${extra[@]}"
 date -Is

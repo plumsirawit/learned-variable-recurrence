@@ -31,6 +31,9 @@ tr ':' '\n' < "$base/lean-path" | while read -r lib; do
   fi
 done
 date -Is
+if [[ $1 == replicate ]]; then
+  exec bash track_c/chain.sh "$2" "${4:-}" "$3"
+fi
 if [[ $1 == chain ]]; then
   exec bash track_c/chain.sh "${@:2}"
 fi

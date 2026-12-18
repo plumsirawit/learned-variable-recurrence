@@ -46,22 +46,27 @@ def batch(root,out,tasks,smoke):
     print("DONE",tally,flush=True)
 
 
-def main(root,out,old):
+def main(root,out,old,prior=None):
     regression(out/"reg.log")
     old_text = (old/"manifest.json").read_text()
     assert sha(old_text)=="04513b8bd82f35c3fe0e686ea21b0ad38e0dc5c29879c9ea4e0ae53e92cfffd0"
     previous = json.loads(old_text)
     assert len(previous)==1028
-    files = plan(root,2056)
-    assert previous==files[:1028]
-    tasks = files[1028:]
+    if prior is not None:
+        prior_text = (prior/"manifest.json").read_text()
+        assert sha(prior_text)=="4fd5f348533803c94e689464a09ffad9478002f1129471742affd4399cacd379"
+        previous.extend(json.loads(prior_text))
+        assert len(previous)==2056
+    files = plan(root,len(previous)+1028)
+    assert previous==files[:len(previous)]
+    tasks = files[len(previous):]
     assert len(tasks)>4 and len({r[0] for r in files})==len(files)
     manifest = out/"manifest.json"
     if manifest.exists():
         assert json.loads(manifest.read_text())==tasks
     else:
         dump(manifest,tasks)
-    print("C12 manifest",sha(manifest.read_text()),flush=True)
+    print("C14 manifest" if prior else "C12 manifest",sha(manifest.read_text()),flush=True)
     batch(root,out,tasks[:4],True)
     if stopped():
         raise InterruptedError
