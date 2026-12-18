@@ -160,3 +160,31 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
 - EI-r2 equals v1 on +auto dev (21 vs 21). Two rounds of verified EI at this scale give no held-out gain on dev.
 - Locked test (scripts/p2_test_chain.sh → p2_test.sh, tag `final`) started automatically after dev r2: v1, C, EI-r2
   per track, one policy at a time, 16 shards, GPU alone. BFS-Prover miniF2F run paused, resumes after the test.
+
+## LOCKED TEST RESULT (18 Dec 2026 13:55 CET; 4,680 M4 test theorems, frozen settings, GPU alone, 16 shards, one policy at a time)
+
+| track | v1 | C (human-only, dev-best lr) | EI-r2 (dev-best lr) | EI-r2 vs C (only EI / only C, exact McNemar) | EI-r2 vs v1 |
+|---|---|---|---|---|---|
+| atomic | 21 (0.45%, CI 0.29–0.69) | 15 (0.32%, 0.19–0.53) | 15 (0.32%, 0.19–0.53) | 7 / 7, p = 1.00 | 7 / 13, p = 0.26 |
+| +auto | 149 (3.18%, 2.72–3.73) | 149 (3.18%, 2.72–3.73) | **182 (3.89%, 3.37–4.48)** | **51 / 18, p = 0.0001** | 50 / 17, p = 0.0001 |
+
+**Verdict (pre-registered rule):** +auto: **"EI helps"** (EI-r2 > C, p < 0.05; +33 theorems, +0.71 pp). Atomic:
+**"not shown"** (EI-r2 = C = 15; both below v1 21, n.s.).
+
+**Readings and caveats**
+- Dev (710 theorems) did not show this (+auto EI-r2 21 vs C 17 vs v1 21). Dev was underpowered for a ~0.7 pp effect;
+  the test is 6.6× larger. The verdict rests on the locked test as planned; dev was only used for lr choice.
+- The step-matched control equals v1 exactly (149 vs 149, 31/31 discordant): extra human-data steps do nothing, so
+  the gain is attributable to the found-proof data.
+- **What EI learned:** first tactics of verified test proofs shift toward automation: Please ask your administrator. 26 → 58, 
+  48 → 60,  38 → 27. Of the 51 EI-only proofs, 21 are one-liners (10 bare Please ask your administrator.) and 30 are multi-step.
+  The found-pair data has the same tilt ( 316, Please ask your administrator. 148 of 897 pairs). EI mostly teaches the policy *when to
+  call the checker's automation*.
+- **Against the non-learned baseline:** portfolio + grind (M4, 16 Dec) solves 176. EI-r2 182 is +6 over it (not
+  tested for significance; different harness run), and 28 of EI's 51 gains over C are theorems portfolio + grind
+  also solves. EI-r2 adds more proofs outside the portfolio than C (34 vs 23); union EI-r2 ∪ portfolio+grind = 210
+  (C ∪ portfolio+grind = 199).
+- The applicable-tactic rate moves little (9.5% → 10.3%), and the frontier share stays < 1%: candidate generation
+  is still the bottleneck. P1 stays parked.
+- **Positioning:** verified EI is an established technique; this is a baseline-component result at 5M parameters
+  and ~900 found pairs, not a contribution claim.

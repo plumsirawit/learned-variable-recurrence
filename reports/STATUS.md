@@ -1,3 +1,11 @@
+STATUS (updated 2026-12-18 13:55 CET) — P2 COMPLETE (locked test)
+
+- +auto: EI-r2 182 vs control 149 vs v1 149 / 4,680 test; EI vs C McNemar p = 0.0001 → "EI helps". Atomic: EI 15 = C 15 (< v1 21, n.s.) → "not shown".
+- EI mostly teaches when to call automation (grind 26→58 first tactics). Portfolio+grind (no learning) = 176; union with EI-r2 = 210.
+- Candidate generation remains the bottleneck (applicable ~10%, frontier < 1%). P1 parked.
+- Track B: BFS-Prover-V2-7B miniF2F run resumed after the test. Track C data ready (563k failed attempts).
+- Next: P2 write-up → track B budget curve + Goedel whole-proof → track C H2 pilot (name resolution / applicability) per roadmap.
+
 STATUS (updated 2026-12-18 10:19 CET) — P2 locked test running
 
 - P2 round 2 done: train pool verified atomic 88 / +auto 432 (round 1: 66 / 362). Dev: +auto v1 21, C 17, EI-r1 20, EI-r2 21; atomic 1–3 (noise).
