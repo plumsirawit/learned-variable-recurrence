@@ -70,3 +70,8 @@ number.
   - Its card states Lean **4.9** (DeepSeek-Prover-V1.5 setup); we run 4.37-rc2.
   - Expect version-drift losses. They are reported as such, and the card's own number is not claimed as reproduced.
   - Card generation limit: 32k tokens. Our first run uses 16k, and truncations are counted.
+
+## B1 progress (18 Dec 2026 ~04:40 CET)
+- Adapter smoke (4 miniF2F Test problems, shared GPU): loads via vLLM (model max length 4096, read from config), best-first search runs, 1/4 solved and file-verified (mathd_numbertheory_185, one `simp` step). Fixes: max_len now taken from the model; spec needs "track": "full" (no tactic-class filter).
+- Run `bfs_v2_7b_e32` launched: all 244 Test, k 8, temp 1.0, **32 expansions** (same as M4 v1), max_s 900 so the budget is expansion-bound, not clock-bound; one process (one vLLM instance fits). Wall-clock is recorded but not comparable while the GPU is shared with the P2 round-2 data search. Resumable; it is paused for the locked P2 test (GPU alone) and resumed afterwards.
+- This is an **E (evaluation)** reproduction at a much smaller budget than the paper (paper: planner + large search). It gives the strongest available tactic-level policy under our search, at our budget. Budget curve (128/512 expansions) after.

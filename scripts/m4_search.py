@@ -105,11 +105,11 @@ class VLLMPolicy:
     Runs in /tmp/lvr-spongn/venv_vllm. The checkpoint's training data includes Mathlib: never evaluate it on our
     Mathlib split as if held out (reports/lit/gaps.md section 3)."""
 
-    def __init__(self, path, sep=":::", gpu_mem=0.35, max_tokens=256, max_len=8192):
+    def __init__(self, path, sep=":::", gpu_mem=0.35, max_tokens=256, max_len=None):
         from vllm import LLM, SamplingParams
         self.SP, self.sep, self.max_tokens, self.ctx = SamplingParams, sep, max_tokens, (None, None)
         self.llm = LLM(model=path, gpu_memory_utilization=gpu_mem, max_model_len=max_len, enable_prefix_caching=True)
-        self.tok = self.llm.get_tokenizer(); self.max_len = max_len
+        self.tok = self.llm.get_tokenizer(); self.max_len = self.llm.llm_engine.model_config.max_model_len  # model's own limit if None
 
     def sample(self, goal, k, temp=1.0, maxt=None):
         ids = self.tok(goal + self.sep)["input_ids"]
