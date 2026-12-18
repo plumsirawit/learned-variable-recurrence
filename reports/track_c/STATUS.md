@@ -36,6 +36,6 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track
 | Study | Euler jobs | Decision pending |
 |---|---|---|
 | [C17](hypotheses/C17.md) | 25318113 → 25318200 | Variable identity on 7,943 planned Mathlib proof starts with oracle rewrite premises. |
-| [C19](hypotheses/C19.md) | 25319112 | Live count control, all successes recompiled from clean prefixes. |
+| [C19](hypotheses/C19.md) | 25319112 → 25319231 | Live count control, all successes recompiled from clean prefixes. |
 
 C17 four-file smoke and C19 toy gate passed. Check Slurm completion and verify aggregate manifests before readout. No GPU recommendation.

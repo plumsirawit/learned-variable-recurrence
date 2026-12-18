@@ -212,3 +212,7 @@ sbatch --dependency=afterok:$id19 --kill-on-invalid-dep=yes track_c/gate_report.
 ```
 
 An optional argument after gate resumes that collection by ID if the observer and sources match. Use the original directory ID for reporting. The clean process for an identical success is run once and charged to each policy. Gate feature work includes generating all C08 tags, including repeated hypothesis constants, and discarding the two metadata tags for the decision.
+
+## Regression suite
+
+After setting up the numpy environment and fetching the upstream revisions used for the C00 tests, run `sbatch track_c/check.sh`. It checks all shell scripts, the Python toy tests, pinned extractor and epoch reproductions and report formats. Actual Lean process tests are included in the study-specific launchers. Tests in this suite need no experiment data or logged outcomes.
