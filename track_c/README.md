@@ -237,3 +237,14 @@ sbatch --dependency=afterok:$id21 --kill-on-invalid-dep=yes track_c/dispatch_rep
 To resume append the original C21 directory ID to the dispatch command. Use that ID as id21 in the analysis. The census menu is reported in index order. The report compares B to the best mixture of fixed lists with all orderings and earlier stops allowed. For each file the two live processes and census share clean replays of identical claimed successes. Each comparator pays independently for the checks implied by its own sequence of actions. Independent prefix compilations have the original Lean settings. Compiler startup and earlier declarations can dominate verification time. No prefix cache is simulated.
 
 Run `sbatch track_c/check_clean.sh c19 "$id19"` or `sbatch track_c/check_clean.sh c21 "$id21"` for a bounded diagnostic of unsuccessful clean checks. The output stays in the ignored job folder. The per-file setup acceptance test `python3 track_c/test_setup_log.py` needs the upstream b692988 Git object. It uses no production checkout or source records.
+
+## C00P · source placement audit
+
+Use `site_guard.patch_safe` for future source experiments and validate the complete declaration separately. The old `prefix.patch` is preserved for reproduction. A nested haveI proof can pass the name and local kernel checks. The newer token filter is conservative and does not replace syntax-aware parsing.
+
+```sh
+python3 track_c/test_site_guard.py
+sbatch track_c/site_guard.sh "$id" "$id12" "$id14" "$rw" "$id19" "$id21"
+```
+
+This reads the six manifest files and a fresh pinned source archive. The only logged summary counts are from source syntax. An ignored job-local JSON identifies the flagged sites for sensitivity analysis.

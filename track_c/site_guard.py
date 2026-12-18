@@ -31,7 +31,9 @@ def patch_safe(text):
         return code,sites
     if len(bad)==len(sites):
         return text,{}
-    code = re.sub(r"trackCProbe (\d+);?",lambda m:"" if int(m[1]) in bad else m[0],code)
+    def remove(m):
+        return "" if int(m[1] or m[2]) in bad else m[0]
+    code = re.sub(r" trackCProbe (\d+);|\n +trackCProbe (\d+)",remove,code)
     return code,{i:n for i,n in sites.items() if i not in bad}
 
 

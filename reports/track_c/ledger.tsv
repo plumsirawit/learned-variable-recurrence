@@ -119,3 +119,6 @@ toy-C19	3fde056	C19 cost checks	corrected	First fixture shared its action list b
 25321549	working-tree	C19 diagnostics	submitted	Inspect only failed clean compiler logs
 mock-b692988	b692988	C00 per-file logging	success	Guarded setup retry, persistent restart and exception retained across simulated search reset
 25320458	cec7b83	C21 smoke	success	4/4 files, 11 sites, 1536 main files with 3855 sites
+25321549	f1da119	C19 diagnostics	confirmed	Two unexpected-EOF failures on nested haveI assignments in OverAdjunction
+25321715	1b64be3	C00P audit	submitted	Six source manifests, no outcome access
+toy-C00P	post-1b64be3	scanner	corrected	Removal initially left an extra space. Restored exact original whitespace for inline and multiline cases. Flags unchanged
