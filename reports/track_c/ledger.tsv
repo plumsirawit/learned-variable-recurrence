@@ -57,3 +57,6 @@ toy-C10	pre-C10	C10 rounding	fixed	First j with round(j/20*2)=2 is 15, corrected
 25310842	fd55016	C08 guarded	running	4/4 smoke files passed 47 sites, 1024 main files 23121 planned sites 4 CPU 28G 60G temporary
 25311760	fd55016	C08 routing	dependency	afterok 25310842, 1 CPU 8G 90min cap
 25311779	fd55016	C09 Mathlib	dependency	afterok 25310842, 1 CPU 5G 90min cap
+25311955	dcf92cc	C11S	submitted	Exact static envelope and C09 replay, 1 CPU 4G 30min
+25311957	dcf92cc	C11 Mathlib	dependency	afterok 25311779, 1 CPU 4G 30min
+25311955	dcf92cc	C11S	negative	I1 minus envelope −0.186 pp. All C09S arm totals reproduced. J +0.641 secondary
