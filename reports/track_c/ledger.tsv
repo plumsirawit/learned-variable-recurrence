@@ -98,3 +98,7 @@ toy-C18	c603385	projection	success	Exhaustive length 5 B+4 and length 4 B+5. Bou
 25318591	c603385	C18 grid	submitted	One CPU 5G 235m cap. Frozen sibling ranking on unseen strand count. P and H conventional search controls
 25316757	88efb6c	C14 collection	complete	948/975 files, 22549 fresh roots, 2080s elapsed 7337 CPU-s
 25316948	74c3406	C14 replication	mixed	K-R +0.426pp below 0.5. Count passed 44.16% saved, 431/446 exclusive recall
+25317073	74c3406	C15 learning	negative	D 0.7561 vs L 0.7635, trails static by 113.22 solves at half tail. 195s elapsed 182.37 CPU-s
+25318591	74c3406	C18 search	negative	PE beats P by 0.8 pp but costs 3.12x. P tight 462/500 B+5, 371/500 B+4
+25319005	26ef100	C19 toy	success	Real Lean early, keep and skip decisions passed
+25319112	26ef100	C19 live	submitted	After toy success, three CPUs 18G temporary 60G, separate clean replays for claimed successes

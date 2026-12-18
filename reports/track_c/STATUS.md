@@ -28,12 +28,14 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track
 
 - [C14](experiments/C14.md) fixed count cutoff passes replication at 44.16% savings and 431/446 exclusive solves. Keeping the simplified goal gains 0.426 pp, below threshold. [C19](hypotheses/C19.md) freezes live validation on sparse files.
 
+- [C15](experiments/C15.md) cost supervision improves area over success alone but a linear head leads and the static portfolio beats both at half of final work.
+- [C18](experiments/C18.md) three-strand projections solve 500/500 B+5 and 489/500 B+4 at 320 expansions. Neural sibling ordering costs ~3× with little extra coverage.
+
 ## Current work
 
 | Study | Euler jobs | Decision pending |
 |---|---|---|
-| [C15](hypotheses/C15.md) | 25316757 → 25317073 | Direct vs factorized learned yield on the same group, C12 training only. |
 | [C17](hypotheses/C17.md) | 25318113 → 25318200 | Variable identity on 7,943 planned Mathlib proof starts with oracle rewrite premises. |
-| [C18](hypotheses/C18.md) | 25318591 | Neural sibling ordering under exact projected costs on B+5. |
+| [C19](hypotheses/C19.md) | 25319112 | Live count control, all successes recompiled from clean prefixes. |
 
-Both four-file smoke pools passed. Check Slurm completion and verify aggregate manifests before readout. No GPU recommendation.
+C17 four-file smoke and C19 toy gate passed. Check Slurm completion and verify aggregate manifests before readout. No GPU recommendation.
