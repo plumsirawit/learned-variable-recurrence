@@ -100,7 +100,7 @@ def analyze(rows,draws=2000):
             secs.append([a[2]*1e-9+t for a,(_,t) in zip(base["actions"],paid)])
             for k,arm in zip(ARMS[1:],records[1:]):
                 live_rows[k].append(live(r,arm,counts,base))
-            n,h,t = route["count"]
+            n,(h,t) = route["count"]
             counts["feature_hb"] += h
             counts["feature_s"] += t*1e-9
             counts["small" if n<=10 else "medium" if n<=40 else "large"] += 1

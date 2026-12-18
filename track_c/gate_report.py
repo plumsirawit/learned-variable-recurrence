@@ -23,8 +23,9 @@ def stats(row,arm):
         x["grind"] += len(r["actions"])==3
         if r["count"]:
             x["counted"] += 1
-            x["count_hb"] += r["count"][1]
-            x["count_s"] += r["count"][2]*1e-9
+            _,(count_hb,count_ns) = r["count"]
+            x["count_hb"] += count_hb
+            x["count_s"] += count_ns*1e-9
         if r["solved"] is not None:
             code,seconds = row["clean"][str(r["line"])+"-"+str(r["solved"])]
             x["clean_s"] += seconds
