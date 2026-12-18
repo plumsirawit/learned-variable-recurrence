@@ -111,3 +111,16 @@ Use `sbatch track_c/local_prefix.sh guarded` for one allocation that automatical
 ## C11 · exact static cost envelope
 
 Run `OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_frontier.py` to compare the subset recurrence and convex interpolation with brute force. After C09 submit `sbatch track_c/frontier.sh source track_c/runs/$source_id.raw $pair_source_id` or `sbatch track_c/frontier.sh mathlib $prefix_id $pair_mathlib_id`. The last argument is the corresponding C09 job ID. This refits the same networks to reconstruct per-file predictions. Any discrepancy in seed solve counts or mean work totals prevents a positive decision. The output stores both the oracle schedules and the model operating points. The static control is privileged and uses the evaluation outcomes.
+
+## Upstream C00 follow-up at 1fc45e4
+
+After fetching origin/main, run `python3 track_c/epoch_check.py` for two simulated regression checks on isolated extracts. For the four published functional cases only, stage the REPL next to mathlib4 in the pinned scratch tree.
+
+```sh
+base="/cluster/scratch/$USER/lvr-track-c-437rc2"
+git clone https://github.com/leanprover-community/repl.git "$base/repl"
+git -C "$base/repl" checkout --detach 7cd717a51e67c03a812db605c9a3478b3c1d6bce
+sbatch --cpus-per-task=2 --mem-per-cpu=10G --time=01:00:00 --job-name=lvr-c00-repl track_c/local_prefix.sh c00
+```
+
+Use the same release preparation as for C08. This job archives the five relevant upstream files and relocates only the paths and Lake environment launchers in a disposable job directory. It imports no GPU stack. The Finset file hashes to the official dev pool. It is solely a reproduction of a published instrumentation fixture with no learned policy. The separate replay case uses a distinct root display on line 113 so skip deliberately yields a new child. No fixture outcome enters architecture selection.

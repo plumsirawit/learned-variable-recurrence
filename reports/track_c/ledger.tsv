@@ -60,3 +60,5 @@ toy-C10	pre-C10	C10 rounding	fixed	First j with round(j/20*2)=2 is 15, corrected
 25311955	dcf92cc	C11S	submitted	Exact static envelope and C09 replay, 1 CPU 4G 30min
 25311957	dcf92cc	C11 Mathlib	dependency	afterok 25311779, 1 CPU 4G 30min
 25311955	dcf92cc	C11S	negative	I1 minus envelope −0.186 pp. All C09S arm totals reproduced. J +0.641 secondary
+25313622	4100cd1	C00 upstream fixture	submitted	2 CPUs 20G 60G temporary 1h cap. Public four-line functional reproduction only
+C00b	1fc45e4	guard audit	reproduced	Prefix construction across epochs and missing line in extracted record. See handoff proposal
