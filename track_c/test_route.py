@@ -13,3 +13,12 @@ assert result["arms"]["always"][2] >= result["arms"]["never"][2]
 assert result["underpowered"]
 assert result["costs"]["F-17"]["params"] > result["costs"]["X-17"]["params"]
 json.dumps(result)
+
+from route import Features, train, scores
+ids = np.arange(125)
+extra = np.arange(125,dtype="f")[:,None]/100
+lazy = Features([[i%3] for i in ids], 3, extra)
+dense = np.column_stack([np.eye(3,dtype="f")[ids%3],extra])
+assert np.array_equal(lazy[ids],dense)
+predictions = [scores(train(arr,ids,ids%2==0,extra[:,0],17),arr) for arr in (lazy,dense)]
+assert np.allclose(*predictions)

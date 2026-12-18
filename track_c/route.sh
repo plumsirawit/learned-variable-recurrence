@@ -2,7 +2,7 @@
 #SBATCH --job-name=lvr-c04-route
 #SBATCH --time=00:30:00
 #SBATCH --cpus-per-task=1
-#SBATCH --mem-per-cpu=3G
+#SBATCH --mem-per-cpu=10G
 #SBATCH --output=track_c/runs/%j.log
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"

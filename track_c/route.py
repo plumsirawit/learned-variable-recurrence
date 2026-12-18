@@ -27,12 +27,30 @@ def threshold(scores, positives):
     return s[len(s)//20] if len(s) else -np.inf
 
 
-def train(x, y, log_cost, seed):
-    n, dim = x.shape
+class Features:
+    """Materialize binary goal features only for the indexed minibatch."""
+    def __init__(self, indices, dim, extra=None):
+        self.indices = indices
+        self.dim = dim
+        self.extra = extra
+        self.shape = len(indices), dim + (0 if extra is None else extra.shape[1])
+
+    def __getitem__(self, ids):
+        batch = np.zeros((len(ids), self.shape[1]), "f")
+        for i,j in enumerate(ids):
+            batch[i,self.indices[j]] = 1
+        if self.extra is not None:
+            batch[:,self.dim:] = self.extra[ids]
+        return batch
+
+
+def train(x, ids, y, log_cost, seed):
+    n, dim = len(ids), x.shape[1]
+    norms = np.concatenate([(x[g]**2).sum(1) for g in np.array_split(ids, 100)])
     center, spread = log_cost.mean(), max(log_cost.std(), 1e-5)
     z = (log_cost-center)/spread
     rng = np.random.default_rng(seed)
-    w = rng.normal(0, (2/max(1, np.mean((x*x).sum(1))))**.5, (dim, 32)).astype("f")
+    w = rng.normal(0, (2/max(1, np.mean(norms)))**.5, (dim, 32)).astype("f")
     b = np.zeros(32, "f")
     v = rng.normal(0, 32**-.5, (32, 2)).astype("f")
     c = np.zeros(2, "f")
@@ -46,7 +64,7 @@ def train(x, y, log_cost, seed):
         perm = perm_rng.permutation(n)
         for j in range(0, n, 128):
             idx = perm[j:j+128]
-            a = x[idx]
+            a = x[ids[idx]]
             h = np.maximum(0, a @ w + b)
             out = h @ v + c
             e = np.column_stack([sigmoid(out[:,0])-y[idx], out[:,1]-z[idx]]) / len(idx)
@@ -67,7 +85,8 @@ def sigmoid(x):
 
 def scores(model, a):
     (w,b,v,c), center, spread = model
-    pred = np.maximum(0, a @ w + b) @ v + c
+    pred = np.concatenate([np.maximum(0, a[g] @ w + b) @ v + c
+                           for g in np.array_split(np.arange(a.shape[0]), 100)])
     p = sigmoid(pred[:,0])
     return p / np.exp((center + spread*pred[:,1]).clip(-30, 30)), p
 
@@ -94,11 +113,8 @@ def evaluate(rows):
         raise ValueError("Empty partition")
     tags = [set(r["x"]) for r in survivors]
     vocab = {k:i for i,k in enumerate(sorted(set.union(*(s for s,b in zip(tags,tr) if b))))}
-    x = np.zeros((len(tags),len(vocab)), "f")
-    for i,s in enumerate(tags):
-        for tag in s:
-            if tag in vocab:
-                x[i,vocab[tag]] = 1
+    indices = [[vocab[tag] for tag in s if tag in vocab] for s in tags]
+    x = Features(indices, len(vocab))
     def scaled(a):
         return (a-a[tr].mean(0))/np.maximum(a[tr].std(0), 1e-4)
     size = scaled(np.array([[len(set(r["x"])), len(r["x"]), int(r["x"][-2][2:]),
@@ -110,7 +126,7 @@ def evaluate(rows):
     ns = np.array([a[2] for a in final], float)
     mods = [r["module"] for r,b in zip(rows,bucket) if b==0]
     baseline = np.array([p[:3] for p,b in zip(pre,bucket) if b==0], float)
-    config = {"X":x,"T":t,"F":np.column_stack([x,t]),"size":size}
+    config = {"X":x,"T":t,"F":Features(indices,len(vocab),t),"size":size}
     result = dict(test=len(mods), survivors=[int(m.sum()) for m in (tr,ca,te)],
                   exclusive=[int(y[m].sum()) for m in (tr,ca,te)],
                   underpowered=bool(y[ca].sum()<20 or y[te].sum()<30),
@@ -128,6 +144,9 @@ def evaluate(rows):
                               int(hb[te][take].sum())]
     record("always", np.ones_like(y))
     record("never", np.zeros_like(y))
+    if not all(result["exclusive"]):
+        result["blocked"] = "No exclusive positives in at least one partition"
+        return result
     start = time.perf_counter()
     ids = np.flatnonzero(tr)
     index = Index(tags[i] for i in ids)
@@ -140,7 +159,7 @@ def evaluate(rows):
     for seed in SEEDS:
         for name, a in config.items():
             start = time.perf_counter()
-            model = train(a[tr], y[tr], np.log(np.maximum(hb[tr],1)).astype("f"), seed)
+            model = train(a, ids, y[tr], np.log(np.maximum(hb[tr],1)).astype("f"), seed)
             mid = time.perf_counter()
             ratio, prob = scores(model,a)
             result["costs"][f"{name}-{seed}"] = dict(params=sum(p.size for p in model[0]),
@@ -151,7 +170,7 @@ def evaluate(rows):
             record(f"{name}prob-{seed}", prob >= threshold(prob, ca & y))
             if name=="F":
                 rng = np.random.default_rng(seed)
-                other = np.column_stack([x,t[rng.choice(ids,len(t))]])
+                other = Features(indices,len(vocab),t[rng.choice(ids,len(t))])
                 record(f"U-{seed}", scores(model,other)[0]>=cut)
                 record(f"random-{seed}", rng.random(len(y)) < (ratio[ca]>=cut).mean())
     for b in ("X", "U", "size", "always"):
