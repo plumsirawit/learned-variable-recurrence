@@ -14,3 +14,7 @@ Base 8053b2c, 18 Dec 2026. These are inferences from existing reports, code and 
 8. **External baseline.** [Track B](../baselines/plan.md) at handoff has 127/244 miniF2F for the BFS step checkpoint at 32 expansions versus 93 for portfolio plus grind. Planner, pass counts, budgets, possible training overlap and independent statements differ from Mathlib. These scores cannot be transferred to the small policy. Upstream 6accb62 later drafted separate lexical/BPE trials. Hold representation fixed during feedback tests.
 
 The highest-value next measurement is how often an observed transition changes which proof can be obtained for a given cost. It can be made on real theorem types before training another policy. Distinguish retrievable evidence, active transformation of the state, and a stronger first guess. All three may look like an intelligent recurrent policy.
+
+## Upstream update · f63ae30
+
+The [B2 report](https://github.com/plumsirawit/learned-variable-recurrence/blob/f63ae30/reports/baselines/plan.md) now gives Goedel-v2-8B 152/244 at pass@8 with 107/133/141 at 1/2/4 samples. Union with BFS is 163, adding the CPU portfolio reaches 164. This leaves only one portfolio-exclusive success in this union, but order still matters for cost. Roughly six GPU-hours versus one for BFS prevents a clean model-quality comparison. A step intervention should keep the interactive BFS base and log both token and verifier use.

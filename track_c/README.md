@@ -1,0 +1,36 @@
+# Euler Track C
+
+Run from the repository root. See the [status](../reports/track_c/STATUS.md), [hypotheses](../reports/track_c/hypotheses/) and [environment](../reports/track_c/OPERATIONS.md). Nothing in this directory trains or modifies the production prover. Run Slurm jobs from a clean checkout of the recorded revision and leave their code unchanged until completion. The ignored directory holds job logs and local artifacts.
+
+## Diagnostics and Lean
+
+Python 3.10.12 standard library and installed Lean 4.35.0 release eb6cafb7. C00 is a diagnostic for the original search implementation. Its reproduction assertions should fail after the defects are corrected.
+
+```sh
+mkdir -p track_c/runs
+python3 track_c/audit_search.py
+python3 track_c/test_analyze.py
+python3 track_c/schedule.py
+sbatch --time=00:05:00 track_c/collect.sh smoke
+# After the smoke result, submit one full collection and two downstream jobs.
+id=$(sbatch --parsable track_c/collect.sh full)
+sbatch --dependency=afterok:$id --kill-on-invalid-dep=yes track_c/analyze.sh track_c/runs/$id.raw
+sbatch --dependency=afterok:$id --kill-on-invalid-dep=yes track_c/schedule.sh track_c/runs/$id.raw
+```
+
+The collector uses the elan release path directly. Lean command output can be buffered until elaboration ends. Each successful collection ends in DONE with the exact row count. Partial logs are never input. Each policy analysis writes track_c/runs/JOBID.json. C01 arms are K (keep), R (return to root), J (joint) and N (no probe). The suffix is the follow-up budget, with one extra root action for N up to menu exhaustion. J at 7 is still a seven-action budget. X uses the original features and F adds observed effect. U uses unrelated feedback. cov uses marginal coverage. Times are replayed action times, with index overhead reported separately.
+
+## Two-ended rewriting
+
+```sh
+uv venv --offline --no-cache --python /usr/bin/python3 track_c/runs/venv
+uv pip install --no-cache --python track_c/runs/venv/bin/python --only-binary :all: numpy==2.2.6
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python -m track_c.test_ends
+sbatch --cpus-per-task=1 --time=00:08:00 track_c/ends.sh smoke
+# After smoke
+sbatch track_c/ends.sh full
+```
+
+C03 writes disjoint JSON files for every seed, data count and width into track_c/runs/JOBID/. Each contains one solved bit and actual calls and rows per input per arm. The Slurm script aggregates after all workers succeed. Regenerate with `track_c/runs/venv/bin/python -m track_c.summarize track_c/runs/JOBID`. For a restart copy only complete seed-size-width JSONs into a fresh directory, then run the same three `-m track_c.ends DIR SEED full` commands inside a Slurm allocation on the identical revision. Existing cells are skipped after evaluation hash verification. Train data and weights are deterministic regenerations, subject to BLAS variation across hosts.
+
+STOP or PAUSE in the repo root interrupts at safe checks. For emergency cancellation use scancel with the specific Track C job number. Do not cancel unrelated account jobs. Never stage raw files, mail addresses from the environment, or model artifacts.
