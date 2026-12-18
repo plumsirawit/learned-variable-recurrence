@@ -31,6 +31,9 @@ tr ':' '\n' < "$base/lean-path" | while read -r lib; do
   fi
 done
 date -Is
+if [[ $1 == gate ]]; then
+  exec bash track_c/gate.sh "${@:2}"
+fi
 if [[ $1 == rewrite ]]; then
   exec bash track_c/rewrite.sh "${@:2}"
 fi
