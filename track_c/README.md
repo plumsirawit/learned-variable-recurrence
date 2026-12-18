@@ -105,3 +105,5 @@ The full-batch wrapper requests 60 GiB temporary space. It stages dependencies o
 ## C10 · counterfactual replay
 
 Use `sbatch track_c/diagnose.sh track_c/runs/$memory_id` on a completed C07 job. The script verifies all recalled 2k-controller decisions on both original out-of-distribution cells by outcome, checks root and exhaustive counts, and writes a new aggregate in track_c/runs. The training schedule uses twenty nonroot fractions. For the exhaustive point only, append any indices missed by rounding in increasing order. The other budgets never require those additional indices.
+
+Use `sbatch track_c/local_prefix.sh guarded` for one allocation that automatically runs the four-file smoke first, asserts the manifest digest and 47 successful observer sites, then starts full collection under the same allocation ID. Smoke outputs have a separate -smoke suffix. The generated source folder must come after the Mathlib compiled library in LEAN_PATH. On shared storage, importing all of Mathlib can take many minutes. The instrumented files import only their own dependencies plus the observer.

@@ -1,0 +1,491 @@
+{
+  "orders": {
+    "17": [
+      6,
+      3,
+      9,
+      1,
+      10,
+      4,
+      2,
+      7,
+      5,
+      11,
+      14,
+      8,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "29": [
+      4,
+      7,
+      2,
+      9,
+      6,
+      5,
+      10,
+      3,
+      11,
+      1,
+      13,
+      14,
+      19,
+      8,
+      12,
+      15,
+      16,
+      17,
+      18,
+      20
+    ],
+    "43": [
+      4,
+      7,
+      2,
+      10,
+      5,
+      9,
+      3,
+      6,
+      1,
+      16,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "controls": {
+    "holdout": [
+      {
+        "M": 76.8722,
+        "G": 77.3,
+        "U": 76.8111,
+        "root": 77.3,
+        "oracle": 85.4778
+      },
+      {
+        "M": 77.1889,
+        "G": 77.6389,
+        "U": 77.1222,
+        "root": 77.6389,
+        "oracle": 85.7667
+      },
+      {
+        "M": 78.9222,
+        "G": 79.2667,
+        "U": 78.7056,
+        "root": 79.2667,
+        "oracle": 87.9778
+      }
+    ],
+    "15-20": [
+      {
+        "M": 43.3,
+        "G": 42.3,
+        "U": 43.5,
+        "root": 42.3,
+        "oracle": 58.2
+      },
+      {
+        "M": 42.1,
+        "G": 43.1,
+        "U": 42.1,
+        "root": 43.1,
+        "oracle": 57.5
+      },
+      {
+        "M": 44.9,
+        "G": 45.4,
+        "U": 45.0,
+        "root": 45.4,
+        "oracle": 63.9
+      }
+    ],
+    "16-24": [
+      {
+        "M": 27.3,
+        "G": 26.8,
+        "U": 26.4,
+        "root": 26.8,
+        "oracle": 40.8
+      },
+      {
+        "M": 27.1,
+        "G": 27.3,
+        "U": 27.3,
+        "root": 27.3,
+        "oracle": 41.6
+      },
+      {
+        "M": 30.0,
+        "G": 30.5,
+        "U": 30.5,
+        "root": 30.5,
+        "oracle": 46.7
+      }
+    ]
+  },
+  "curves": {
+    "holdout": {
+      "fixed": {
+        "0": {
+          "solved_pct": 78.069,
+          "rows": 71.899,
+          "extra": 0.0,
+          "recovered_pct": 0.0
+        },
+        "1": {
+          "solved_pct": 80.937,
+          "rows": 84.127,
+          "extra": 0.219,
+          "recovered_pct": 34.399
+        },
+        "2": {
+          "solved_pct": 82.707,
+          "rows": 94.692,
+          "extra": 0.41,
+          "recovered_pct": 55.63
+        },
+        "4": {
+          "solved_pct": 84.454,
+          "rows": 113.412,
+          "extra": 0.744,
+          "recovered_pct": 76.571
+        },
+        "8": {
+          "solved_pct": 86.078,
+          "rows": 145.758,
+          "extra": 1.333,
+          "recovered_pct": 96.047
+        },
+        "all": {
+          "solved_pct": 86.407,
+          "rows": 186.384,
+          "extra": 2.168,
+          "recovered_pct": 100.0
+        }
+      },
+      "early": {
+        "0": {
+          "solved_pct": 78.069,
+          "rows": 71.899,
+          "extra": 0.0,
+          "recovered_pct": 0.0
+        },
+        "1": {
+          "solved_pct": 80.459,
+          "rows": 84.544,
+          "extra": 0.219,
+          "recovered_pct": 28.67
+        },
+        "2": {
+          "solved_pct": 82.217,
+          "rows": 95.803,
+          "extra": 0.415,
+          "recovered_pct": 49.745
+        },
+        "4": {
+          "solved_pct": 84.557,
+          "rows": 115.228,
+          "extra": 0.756,
+          "recovered_pct": 77.815
+        },
+        "8": {
+          "solved_pct": 86.159,
+          "rows": 146.626,
+          "extra": 1.337,
+          "recovered_pct": 97.024
+        },
+        "all": {
+          "solved_pct": 86.407,
+          "rows": 186.941,
+          "extra": 2.171,
+          "recovered_pct": 100.0
+        }
+      },
+      "random": {
+        "0": {
+          "solved_pct": 78.069,
+          "rows": 71.899,
+          "extra": 0.0,
+          "recovered_pct": 0.0
+        },
+        "1": {
+          "solved_pct": 79.524,
+          "rows": 82.83,
+          "extra": 0.219,
+          "recovered_pct": 17.455
+        },
+        "2": {
+          "solved_pct": 80.635,
+          "rows": 93.072,
+          "extra": 0.424,
+          "recovered_pct": 30.779
+        },
+        "4": {
+          "solved_pct": 82.335,
+          "rows": 112.154,
+          "extra": 0.802,
+          "recovered_pct": 51.166
+        },
+        "8": {
+          "solved_pct": 84.535,
+          "rows": 146.22,
+          "extra": 1.469,
+          "recovered_pct": 77.548
+        },
+        "all": {
+          "solved_pct": 86.407,
+          "rows": 194.194,
+          "extra": 2.361,
+          "recovered_pct": 100.0
+        }
+      }
+    },
+    "15-20": {
+      "fixed": {
+        "0": {
+          "solved_pct": 43.6,
+          "rows": 154.102,
+          "extra": 0.0,
+          "recovered_pct": 0.0
+        },
+        "1": {
+          "solved_pct": 47.767,
+          "rows": 205.559,
+          "extra": 0.564,
+          "recovered_pct": 25.615
+        },
+        "2": {
+          "solved_pct": 50.4,
+          "rows": 252.887,
+          "extra": 1.085,
+          "recovered_pct": 41.803
+        },
+        "4": {
+          "solved_pct": 54.167,
+          "rows": 340.875,
+          "extra": 2.052,
+          "recovered_pct": 64.959
+        },
+        "8": {
+          "solved_pct": 57.567,
+          "rows": 503.727,
+          "extra": 3.82,
+          "recovered_pct": 85.861
+        },
+        "all": {
+          "solved_pct": 59.867,
+          "rows": 903.928,
+          "extra": 8.641,
+          "recovered_pct": 100.0
+        }
+      },
+      "early": {
+        "0": {
+          "solved_pct": 43.6,
+          "rows": 154.102,
+          "extra": 0.0,
+          "recovered_pct": 0.0
+        },
+        "1": {
+          "solved_pct": 47.467,
+          "rows": 207.077,
+          "extra": 0.564,
+          "recovered_pct": 23.77
+        },
+        "2": {
+          "solved_pct": 49.633,
+          "rows": 256.287,
+          "extra": 1.088,
+          "recovered_pct": 37.09
+        },
+        "4": {
+          "solved_pct": 53.7,
+          "rows": 347.665,
+          "extra": 2.068,
+          "recovered_pct": 62.09
+        },
+        "8": {
+          "solved_pct": 57.7,
+          "rows": 509.451,
+          "extra": 3.841,
+          "recovered_pct": 86.68
+        },
+        "all": {
+          "solved_pct": 59.867,
+          "rows": 905.602,
+          "extra": 8.643,
+          "recovered_pct": 100.0
+        }
+      },
+      "random": {
+        "0": {
+          "solved_pct": 43.6,
+          "rows": 154.102,
+          "extra": 0.0,
+          "recovered_pct": 0.0
+        },
+        "1": {
+          "solved_pct": 46.167,
+          "rows": 200.894,
+          "extra": 0.564,
+          "recovered_pct": 15.779
+        },
+        "2": {
+          "solved_pct": 48.067,
+          "rows": 245.81,
+          "extra": 1.101,
+          "recovered_pct": 27.459
+        },
+        "4": {
+          "solved_pct": 50.9,
+          "rows": 332.114,
+          "extra": 2.122,
+          "recovered_pct": 44.877
+        },
+        "8": {
+          "solved_pct": 54.033,
+          "rows": 495.507,
+          "extra": 4.019,
+          "recovered_pct": 64.139
+        },
+        "all": {
+          "solved_pct": 59.867,
+          "rows": 934.972,
+          "extra": 9.1,
+          "recovered_pct": 100.0
+        }
+      }
+    },
+    "16-24": {
+      "fixed": {
+        "0": {
+          "solved_pct": 28.2,
+          "rows": 207.456,
+          "extra": 0.0,
+          "recovered_pct": 0.0
+        },
+        "1": {
+          "solved_pct": 31.5,
+          "rows": 290.351,
+          "extra": 0.718,
+          "recovered_pct": 22.247
+        },
+        "2": {
+          "solved_pct": 33.467,
+          "rows": 368.903,
+          "extra": 1.401,
+          "recovered_pct": 35.506
+        },
+        "4": {
+          "solved_pct": 37.0,
+          "rows": 518.094,
+          "extra": 2.706,
+          "recovered_pct": 59.326
+        },
+        "8": {
+          "solved_pct": 39.833,
+          "rows": 801.791,
+          "extra": 5.163,
+          "recovered_pct": 78.427
+        },
+        "all": {
+          "solved_pct": 43.033,
+          "rows": 1780.975,
+          "extra": 14.283,
+          "recovered_pct": 100.0
+        }
+      },
+      "early": {
+        "0": {
+          "solved_pct": 28.2,
+          "rows": 207.456,
+          "extra": 0.0,
+          "recovered_pct": 0.0
+        },
+        "1": {
+          "solved_pct": 30.733,
+          "rows": 291.293,
+          "extra": 0.718,
+          "recovered_pct": 17.079
+        },
+        "2": {
+          "solved_pct": 32.867,
+          "rows": 372.657,
+          "extra": 1.409,
+          "recovered_pct": 31.461
+        },
+        "4": {
+          "solved_pct": 35.833,
+          "rows": 528.336,
+          "extra": 2.732,
+          "recovered_pct": 51.461
+        },
+        "8": {
+          "solved_pct": 39.6,
+          "rows": 816.145,
+          "extra": 5.214,
+          "recovered_pct": 76.854
+        },
+        "all": {
+          "solved_pct": 43.033,
+          "rows": 1784.207,
+          "extra": 14.27,
+          "recovered_pct": 100.0
+        }
+      },
+      "random": {
+        "0": {
+          "solved_pct": 28.2,
+          "rows": 207.456,
+          "extra": 0.0,
+          "recovered_pct": 0.0
+        },
+        "1": {
+          "solved_pct": 30.133,
+          "rows": 283.656,
+          "extra": 0.718,
+          "recovered_pct": 13.034
+        },
+        "2": {
+          "solved_pct": 31.333,
+          "rows": 358.154,
+          "extra": 1.415,
+          "recovered_pct": 21.124
+        },
+        "4": {
+          "solved_pct": 33.467,
+          "rows": 505.342,
+          "extra": 2.771,
+          "recovered_pct": 35.506
+        },
+        "8": {
+          "solved_pct": 37.1,
+          "rows": 784.83,
+          "extra": 5.349,
+          "recovered_pct": 60.0
+        },
+        "all": {
+          "solved_pct": 43.033,
+          "rows": 1813.041,
+          "extra": 14.705,
+          "recovered_pct": 100.0
+        }
+      }
+    }
+  }
+}

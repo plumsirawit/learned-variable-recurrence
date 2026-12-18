@@ -50,3 +50,6 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25309700	8bab7c1	C08 local smoke	submitted	2 CPUs, 14G, 60G temporary, 1h cap
 25309700	8bab7c1	C08 local smoke	failed	Lake lists an unused Cli path absent on disk. Skip only that path if absent
 toy-C10	pre-C10	C10 rounding	fixed	First j with round(j/20*2)=2 is 15, corrected toy assertion before readout
+25309994	cd5877b	C08 local smoke	submitted	Corrected package staging, 2 CPU 14G 60G temporary
+25309996	cd5877b	C10	negative	41.8% gap recovery at 1.64x scored rows on length 15. 15s elapsed 6.56 CPU-s
+25309994	cd5877b	C08 local smoke	failed	Observer regression passed but generated Mathlib directory shadowed dependency .oleans. No outcomes. Frozen manifest hash 04513b8bd82f35c3fe0e686ea21b0ad38e0dc5c29879c9ea4e0ae53e92cfffd0

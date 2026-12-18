@@ -28,3 +28,7 @@ The confidence controller failed in [C03](experiments/C03.md), but [C05](experim
 ## Pivot after the corrected library readouts
 
 [C01](experiments/C01.md) fails its effect-size gate and reverses on the named source subset. [C02](experiments/C02.md) rules out the targeted exhaustive sorting benefit on this menu. [C04](experiments/C04.md) gives little support for timing memory. [C06](experiments/C06.md) finds complementary short rewrites but fails the cost gate. Stop promoting these mechanisms. [C08](hypotheses/C08.md) tests the much simpler size control on prefix Mathlib in the official train split. An early-call comparison still needs an optimal fixed subset chosen for that exact budget.
+
+## Cost and diversity
+
+[C09S](experiments/C09S.md) finds that direct pairwise prediction does improve the choice from a single fitted model, but the fixed pair rfl and grind only already approaches saturation. Transfer [C09](hypotheses/C09.md) to the C08 prefix slate, where full grind is available. [C10](experiments/C10.md) also weakens the case for a new memory controller on the braid task. Preserve plain reversal as a control. Avoid a new grid without a mechanism for predicting productive prefixes.
