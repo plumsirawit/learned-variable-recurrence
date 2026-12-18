@@ -109,3 +109,4 @@ toy-C19	3fde056	C19 cost checks	corrected	First fixture shared its action list b
 25318113	6d30a31	C17 collection	complete	1081/1115, 4778 equations retained, 1762s elapsed 4631 CPU-s
 25318200	2aaa567	C17 transfer	negative	784.67 exact vs 784.33 masked, 788 shuffled, 85 mixed. 18s elapsed 10.39 CPU-s
 25319882	2aaa567	C20 conditional	negative	1336.81 net proofs, surpasses own diagonal by 0.280/100 but loses to linear and bin controls
+25320323	277c8ff	C21 inventory	complete	2041 project-train files with 5050 eligible starts outside prior collection manifests
