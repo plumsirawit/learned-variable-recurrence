@@ -2,7 +2,7 @@ module
 public meta import ProofSpan
 
 theorem α_direct : True := by trivial
-theorem nested : have h : True := by trivial
+theorem nested : have _h : True := by trivial
                  True := by trivial
 theorem fields : True ∧ True where
   left := by trivial

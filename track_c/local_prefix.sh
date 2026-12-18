@@ -31,6 +31,9 @@ tr ':' '\n' < "$base/lean-path" | while read -r lib; do
   fi
 done
 date -Is
+if [[ $1 == span ]]; then
+  exec bash track_c/span.sh "${@:2}"
+fi
 if [[ $1 == dispatch ]]; then
   exec bash track_c/dispatch.sh "${@:2}"
 fi

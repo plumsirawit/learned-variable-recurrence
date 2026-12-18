@@ -15,3 +15,4 @@ cp track_c/{ProofSpan,SpanFixture}.lean "$TMPDIR/"
 cd "$TMPDIR"
 lean -j1 -o ProofSpan.olean ProofSpan.lean
 lean -j1 -DElab.async=false SpanFixture.lean | tee fixture.log
+python3 "$SLURM_SUBMIT_DIR/track_c/span.py" fixture
