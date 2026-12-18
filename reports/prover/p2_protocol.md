@@ -92,3 +92,18 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
   (5,000·64))`.
 - Expected fraction: ~0.6% for atomic and ~4% for +auto.
 - The control C is unchanged (human data only, same steps and lr grid), so EI − C isolates the found proofs.
+
+## Round-1 pool search result (18 Dec 01:00; v1 policies, train pool)
+
+| track | searched | solved | verified | applicable tactics | unsolved with non-empty frontier | pairs (verified, shortest per theorem) | one-liners |
+|---|---|---|---|---|---|---|---|
+| atomic | 17,692 | 67 | 66 (0.37%) | 10.8% | 211 (1.2%) | 178 | 13 / 66 |
+| +auto | 17,692 | 389 | 362 (2.0%) | 9.9% | 101 (0.6%) | 687 | 193 / 362 |
+
+- 2,308 of the 20,000 pool theorems were not searched: their declaration has no initial proof state in the file
+  run (as in M4).
+- The headroom result from P1 holds on train theorems too. Only 0.6–1.2% of unsolved searches stop with states left.
+- Atomic proofs are mostly multi-step: 178 pairs from 66 theorems. +auto proofs are mostly one-liners
+  (193 of 362).
+- EI round-1 fine-tunes (`configs/p2_ei_r1.jsonl`, 20-epoch cap on found pairs) started 01:00 and run beside the
+  control queue.
