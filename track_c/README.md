@@ -220,3 +220,18 @@ After setting up the numpy environment and fetching the upstream revisions used 
 ## C20 · conditional two-call allocation
 
 Use `OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_utility.py` then `sbatch track_c/utility.sh "$id" "$id12" "$id14"` with the C08, C12 and C14 original collection IDs. The test checks numerical loss derivatives, direct enumeration of 65 permitted policies, charging only executed calls, and a small complete training and bootstrap run. The report's first-action frequencies use stop followed by C12 menu order. A minus-one in a list means no action. Prices are in proofs per single raw heartbeat. The reported overhead includes the entire feature pass for learned arms. The policy changes no underlying tactic output.
+
+## C21 · new-file dispatch and verification-aware static envelope
+
+Use the pinned Mathlib release. Only the manifest from C19 is needed to exclude all its files. The inventory command reports the full count before reserving the last 501 files.
+
+```sh
+sbatch track_c/inventory.sh "$id19"
+python3 track_c/test_dispatch.py
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_dispatch_report.py
+check=$(sbatch --parsable track_c/dispatch_check.sh)
+id21=$(sbatch --parsable --dependency=afterok:$check --kill-on-invalid-dep=yes --job-name=lvr-c21 --cpus-per-task=3 --mem-per-cpu=6G track_c/local_prefix.sh dispatch "$id19")
+sbatch --dependency=afterok:$id21 --kill-on-invalid-dep=yes track_c/dispatch_report.sh "$id21"
+```
+
+To resume append the original C21 directory ID to the dispatch command. Use that ID as id21 in the analysis. The census menu is reported in index order. The report compares B to the best mixture of fixed lists with all orderings and earlier stops allowed. For each file the two live processes and census share clean replays of identical claimed successes. Each comparator pays independently for the checks implied by its own sequence of actions. Independent prefix compilations have the original Lean settings. Compiler startup and earlier declarations can dominate verification time. No prefix cache is simulated.
