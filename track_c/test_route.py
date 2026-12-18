@@ -22,3 +22,11 @@ dense = np.column_stack([np.eye(3,dtype="f")[ids%3],extra])
 assert np.array_equal(lazy[ids],dense)
 predictions = [scores(train(arr,ids,ids%2==0,extra[:,0],17),arr) for arr in (lazy,dense)]
 assert np.allclose(*predictions)
+
+from prefix_report import assess
+result = evaluate(list(fixture()),size_study=True)
+assess(result,1.)
+assert result["verdict"]["decision"]=="underpowered"
+assert result["arms"]["count"]==result["arms"]["always"]
+assert result["count_vs_always"]==[0.,0.,0.]
+json.dumps(result)

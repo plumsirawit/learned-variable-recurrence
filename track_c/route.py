@@ -102,7 +102,7 @@ def paired(mods, a, b):
     return [100*(1-a.sum()/b.sum()), *np.percentile(100*(1-values[:,0]/values[:,1]), [2.5,97.5])]
 
 
-def evaluate(rows):
+def evaluate(rows, *, size_study=False):
     start = time.perf_counter()
     bucket = np.array([int(hashlib.sha256(r["module"].encode()).hexdigest(), 16)%5 for r in rows])
     pre = [prefix(r) for r in rows]
@@ -147,6 +147,10 @@ def evaluate(rows):
     if not all(result["exclusive"]):
         result["blocked"] = "No exclusive positives in at least one partition"
         return result
+    if size_study:
+        # Last two entries are depth and binder-count tags, not constants.
+        count = np.array([2-len(r["x"]) for r in survivors])
+        record("count", count >= threshold(count, ca & y))
     start = time.perf_counter()
     ids = np.flatnonzero(tr)
     index = Index(tags[i] for i in ids)
@@ -175,6 +179,9 @@ def evaluate(rows):
                 record(f"random-{seed}", rng.random(len(y)) < (ratio[ca]>=cut).mean())
     for b in ("X", "U", "size", "always"):
         result["primary"][b] = paired(mods, np.mean(saved["F"],0), np.mean(saved[b],0))
+    if size_study:
+        result["size_vs_always"] = paired(mods, np.mean(saved["size"],0), saved["always"][0])
+        result["count_vs_always"] = paired(mods, saved["count"][0], saved["always"][0])
     return result
 
 

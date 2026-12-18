@@ -1,11 +1,19 @@
 # Track C · Euler · 18 December 2026
 
-Branch track-c-euler from 8053b2c. Upstream reviewed through a7bc63b. No production or shared infrastructure changes.
+Branch track-c-euler from 8053b2c. Upstream reviewed through cccd8da. Only Track C experiments, reports and a handoff request changed.
 
 [Assessment](assessment.md) · [literature audit](literature/audit.md) · [ranked roadmap](ROADMAP.md) · [ledger](ledger.tsv) · [run instructions](../../track_c/README.md)
 
-- [C03](experiments/C03.md) negative. Moving whichever side looks more confident loses 10.0 points to two independent directions on exact distance-16 braids.
-- [C05](experiments/C05.md) positive for synthetic search. After one failure, exchange endpoints. 61.37 vs 55.43% for the best other single-model retry at length 13, 42.60 vs 37.93% at length 14. Lean checked 4,345 path certificates. No recurrent architecture or scaling claim.
-- [C06](hypotheses/C06.md) library transfer smoke submitted. No GPU proposal yet.
-- [C01R](hypotheses/C01R.md) corrects a private-helper rejection bug in the first 44,852-row Lean run. Initial C01, C01S, C02 outcomes invalid. C04 ran out of memory. Jobs 25307581 and its four downstream analyses are the corrected series. Review aggregate files only, report cost and outcomes. No prior locked suite used.
-- [C00](experiments/C00.md) reproduced omitted closing actions and a restart hazard in a controlled simulation. [Ribeiro request](../handoff/proposals/2026-12-18_c00_repl.md) asks for cheap instrumentation before another training set.
+## Results
+
+- [C00](experiments/C00.md) reproduced omitted closing actions and a restart hazard in a simulated REPL. [Ribeiro request](../handoff/proposals/2026-12-18_c00_repl.md) asks for cheap instrumentation before another training set.
+- [C01](experiments/C01.md) simplification feedback gains 0.24 points on imported Lean declarations, loses 0.14 on named source matches and loses to two complementary root actions. Initial run invalidated by [private helper rejection](hypotheses/C01R.md). Corrected data only in reports.
+- [C02](experiments/C02.md) even perfect sorting saves ≤1.38% on the full menu if every failure exhausts it. [C04](experiments/C04.md) adding failed-call costs saves 0.25% vs goal alone, at lower recall. The size control warrants replication.
+- [C03](experiments/C03.md) confidence switching loses 10 points to two independent directions on distance-16 braids.
+- [C05](experiments/C05.md) exchanging endpoints after a failure beats other single-model retries 61.37 to 55.43% at length 13 and 42.60 to 37.93% at length 14. Lean checked 4,345 synthetic paths. This is a search result.
+- [C06](experiments/C06.md) the library transfer probe solves 45 vs 31 of 3,093 equations but spends 2.68× the verifier work, missing both gates.
+- [C07](experiments/C07.md) learned checkpoint selection on a failed path solves 43.17% vs 43.60% for a reverse attempt with exact joins. The nondeployable oracle reaches 59.87%. No evidence yet of a scalable learned memory advantage.
+
+## Current work
+
+[C08](hypotheses/C08.md) tests size-based final-solver routing in the source prefixes of Mathlib training files. Pinned release staged, cache utility built on Slurm. Check the cache transfer, unpack, smoke and the latest ledger entries before any new submission. Use only the authorized CPU share. No GPU recommendation. No production dev or locked test used.

@@ -41,3 +41,5 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25307634	25aee76	C01SR	negative	F−X −0.143 pp, 334s elapsed, 327.154 CPU-s, 288240 KiB peak
 25308248	pre-C08	Mathlib preparation	failed	Compute node cannot reach GitHub, split staging and build
 25308485	pre-C08	Mathlib build	submitted	Pinned rc2 and manifest staged on scratch, 4 CPU 16G 90m cap
+25308064	371c0f7	C07 full	negative	M 43.17%, root 43.60%, oracle 59.87%. 534s elapsed 1557.425 CPU-s 579904 KiB peak
+25308485	bb975e3 + staged script	Mathlib build	success	114s elapsed 81.447 CPU-s 3050752 KiB peak. Script in 0e5636f

@@ -72,3 +72,26 @@ sbatch track_c/memory.sh full
 ```
 
 Under runs/JOBID the three seed folders hold compressed local tables. Resume on the same revision with the same interpreter and inputs. Reuse the JOBID directory when invoking each worker via `python -m track_c.memory DIR/SEED SEED full` under Slurm with BLAS thread caps. Never mix smoke and full folders. Each missing chunk is regenerated. Aggregation `python -m track_c.memory_report DIR` checks pair hashes across workers. Unset TRACK_C_RECIPIENT to avoid a repeat email. The hindsight selector's tabulated compute omits discovering the successful target and is not deployable.
+
+## C08 · source-prefix Mathlib
+
+On Euler set up a dedicated scratch folder, using a network-enabled transfer node or login node for downloads. The release archive and all eight Mathlib dependency revisions are pinned. The cache is the official release cache. Build and unpack jobs must succeed before proceeding. No REPL installation or access to the other team's local data is required.
+
+```sh
+bash track_c/stage.sh
+sbatch track_c/mathlib.sh build
+# Once the cache utility build completes
+bash track_c/cache_transfer.sh
+sbatch track_c/mathlib.sh unpack
+# Once the test import passes
+python3 track_c/test_prefix.py
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_route.py
+sbatch --time=00:30:00 --cpus-per-task=2 track_c/prefix.sh smoke
+# After reviewing smoke coverage and the regression tests
+id=$(sbatch --parsable track_c/prefix.sh full)
+sbatch --dependency=afterok:$id --kill-on-invalid-dep=yes track_c/prefix_report.sh "$id"
+```
+
+The same optional TRACK_C_RECIPIENT applies to the reporting job. All raw files stay under /cluster/scratch/$USER/lvr-track-c-437rc2/c08-JOBID. The job saves one JSON per file atomically, with a source digest and planned count. Successful files require every observer to report exactly once. Inspect failed file logs locally. Resume a timed-out batch with `sbatch track_c/prefix.sh full ORIGINAL_JOBID` on identical code after the previous allocation exits. For the report, depend on the new job and still pass ORIGINAL_JOBID. Never reuse a smoke folder as a full run.
+
+The three shadow actions after the first six entries in the observer vector are solve_by_elim only, the simp probe and full grind. Entry 5 (one-based) is restricted grind. Both reports try the same seven early actions and stop at first closure. The two final tactics are counterfactual alternatives, each measured on the original goal. Disabling asynchronous elaboration makes the preceding file available. The observer adds a meta import. Compilation failure, timeouts, observer coverage failures and declaration mismatches are excluded by whole file. Use the aggregate attrition counts when interpreting results.
