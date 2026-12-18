@@ -1,6 +1,6 @@
 # Track C · Euler · 18 December 2026
 
-Branch track-c-euler from 8053b2c. Upstream reviewed through 1fc45e4. Only Track C experiments, reports and a handoff request changed.
+Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track C experiments, reports and handoff requests changed.
 
 [Assessment](assessment.md) · [literature audit](literature/audit.md) · [ranked roadmap](ROADMAP.md) · [ledger](ledger.tsv) · [run instructions](../../track_c/README.md)
 
@@ -19,6 +19,10 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through 1fc45e4. Only Track
 - [C09](experiments/C09.md) rfl then grind captures 154/155 reachable internal holdout proofs. [C11](experiments/C11.md) none of five neural operating points beat the randomized static envelope at matched work. [Source comparison](experiments/C11S.md).
 - Ribeiro accepted C00 in 1fc45e4. [Additional checks](../handoff/proposals/2026-12-18_c00_followup.md) identify a possible mixed-epoch prefix builder and missing extraction fields. A four-line public dev fixture is used only for harness diagnosis. No locked test or project dev results used in architectural comparisons.
 
+- Main accepted the follow-up in b2396a5. Guarded setup now retries an interrupted file transaction. Failure extraction carries declaration line, kind and sequence checks. Older unguarded runs remain separate.
+- [C12](experiments/C12.md) observed effects lose to status alone. Keeping simp before grind gains 28 and loses zero, short of the 30 discordances required.
+- [C13](experiments/C13.md) the count rule saves 47.03% of raw heartbeats at 95.31% exclusive recall. The lower bound 89.63% fails the 90% floor.
+
 ## Current work
 
-[C12](hypotheses/C12.md) tests actual global simplification and learned continuation on the next disjoint training file block. [C13](hypotheses/C13.md) freezes the count threshold from C08 and transfers to a shorter solver portfolio. Collection 25314300, afterok jobs 25314595 (count) and 25314596 (chain). Confirm the disjoint manifest, inspect job status and check aggregate JSONs only. C00 functional regression 25313956. No GPU recommendation.
+[C14](hypotheses/C14.md) replicates these two signals on the next disjoint train files, Slurm 25316757. No threshold changes or pooling. No GPU recommendation.

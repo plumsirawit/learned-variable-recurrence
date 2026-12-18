@@ -32,3 +32,7 @@ The confidence controller failed in [C03](experiments/C03.md), but [C05](experim
 ## Cost and diversity
 
 [C09S](experiments/C09S.md) finds that direct pairwise prediction does improve the choice from a single fitted model, but the fixed pair rfl and grind only already approaches saturation. Transfer [C09](hypotheses/C09.md) to the C08 prefix slate, where full grind is available. [C10](experiments/C10.md) also weakens the case for a new memory controller on the braid task. Preserve plain reversal as a control. Avoid a new grid without a mechanism for predicting productive prefixes.
+
+## After the portfolio studies
+
+[C11](experiments/C11.md) shows the importance of mixing fixed policies at the same cost. [C12](experiments/C12.md) changes the reachable outcomes, but its small classifier loses even to the fixed probe continuation. Stop investing in this feedback representation. [C13](experiments/C13.md) suggests that verifier cost control may merit study with explicit per-goal fallbacks. Replicate the two execution signals in [C14](hypotheses/C14.md) before considering online deployment work. Include aesop as a strong root solver in any follow-up. Keep the hard goals in the denominator.
