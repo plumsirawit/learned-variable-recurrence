@@ -24,3 +24,7 @@ Initial ranking on 18 December 2026. This ranks information gained per experimen
 ## Pivot after two-ended rewriting
 
 The confidence controller failed in [C03](experiments/C03.md), but [C05](experiments/C05.md) isolated a significant benefit from preserving one trajectory per direction compared with a retry under input symmetries. Keep the endpoint change as a search baseline. [C06](hypotheses/C06.md) tests the paired effect with real Lean imports and [C07](hypotheses/C07.md) asks whether learned selection of a reusable prefix adds anything to exact intersection checking. These are distinct claims. The oracle ceiling in C02 concerns reordering at full coverage, while a failed-path read may change which trajectories exist at all.
+
+## Pivot after the corrected library readouts
+
+[C01](experiments/C01.md) fails its effect-size gate and reverses on the named source subset. [C02](experiments/C02.md) rules out the targeted exhaustive sorting benefit on this menu. [C04](experiments/C04.md) gives little support for timing memory. [C06](experiments/C06.md) finds complementary short rewrites but fails the cost gate. Stop promoting these mechanisms. [C08](hypotheses/C08.md) tests the much simpler size control on prefix Mathlib in the official train split. An early-call comparison still needs an optimal fixed subset chosen for that exact budget.

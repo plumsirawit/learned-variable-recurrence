@@ -37,3 +37,7 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25308064	371c0f7	C07 full	submitted	3 CPUs 12G 11h45 cap. Three seeds
 25308112	pre-C06-CI	C06 intervals	submitted	Recompute with protocol seed 20261220
 25308112	pre-C06-CI	C06 intervals	success	Only interval endpoints changed, registered seed 20261220
+25307621	25aee76	C01R analysis	negative	F−X +0.237 pp, less than 1 pp
+25307634	25aee76	C01SR	negative	F−X −0.143 pp, 334s elapsed, 327.154 CPU-s, 288240 KiB peak
+25308248	pre-C08	Mathlib preparation	failed	Compute node cannot reach GitHub, split staging and build
+25308485	pre-C08	Mathlib build	submitted	Pinned rc2 and manifest staged on scratch, 4 CPU 16G 90m cap

@@ -20,3 +20,7 @@ The highest-value next measurement is how often an observed transition changes w
 The [B2 report](https://github.com/plumsirawit/learned-variable-recurrence/blob/f63ae30/reports/baselines/plan.md) now gives Goedel-v2-8B 152/244 at pass@8 with 107/133/141 at 1/2/4 samples. Union with BFS is 163, adding the CPU portfolio reaches 164. This leaves only one portfolio-exclusive success in this union, but order still matters for cost. Roughly six GPU-hours versus one for BFS prevents a clean model-quality comparison. A step intervention should keep the interactive BFS base and log both token and verifier use.
 
 Upstream a7bc63b moved toward segmented names after observing high spelling fallback. Tactic token counts around 14.8 for seg16 versus 14.6 for BPE16 suggest useful length matching for future transfer comparisons. Those measurements do not establish equal effective coverage or proof quality.
+
+## Upstream update · cccd8da
+
+[Harness v2 dev](https://github.com/plumsirawit/learned-variable-recurrence/blob/cccd8da/reports/STATUS.md) gives +auto v1 81, control 88, EI2 92. The EI2 vs control discordance is 24/20. This small unresolved difference does not reproduce the earlier large absolute gap on this dev run. It also cannot establish equivalence. Atomic runs are still being rerun. Use actual source prefixes and preserve failed file counts in the next Track C comparison.
