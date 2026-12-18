@@ -30,3 +30,5 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track
 All four smoke files passed. 975 main files remain in the eligible population. C14 analysis 25316948 and [C15](hypotheses/C15.md) yield ranking 25317073 depend on the same collection. The latter estimates expected success per unit cost on C12 survivors of rfl and grind. Treat these reports as correlated. [Setup accounting note](../handoff/proposals/2026-12-18_c00_accounting.md) sent via Git.
 
 [C16](hypotheses/C16.md) tests whether transporting persistent crossing identities improves proof policy extrapolation over position-based features and an explicit inversion rule. Smoke 25317306 and conditional grid 25317329. The length-five transport, parity and bound checks passed locally.
+
+[C16 results](experiments/C16.md) passed on B+4. Transported crossing identity gives 89.63% vs position 45.53% and symbolic 75.00% at n15 d20. The cheap symbolic rule merits a stronger search control. No direct evidence yet for transfer or learned alignment.
