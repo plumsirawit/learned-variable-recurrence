@@ -17,9 +17,23 @@ partial def safeDeps (env : Environment) (target : Name) (idx : ModuleIdx)
   let some c := env.find? n | return false
   return safeDeps env target idx (c.getUsedConstantsAsSet.toList ++ ns) (seen.insert n)
 
+-- Some tactics synthesize private helper theorems. Inline only new constants
+-- with bodies. Check the resulting closed proof in the original environment.
+-- Missing, recursive or axiom-only helpers still fail closed.
+def inlineAux (env current : Environment) (p : Expr) (fuel : Nat) : Expr :=
+  match fuel with
+  | 0 => p
+  | fuel+1 => p.replace fun e => do
+    let .const n us := e | none
+    if env.contains n then none else
+      let info ← current.find? n
+      let body ← info.value? (allowOpaque := true)
+      let instantiated := body.instantiateLevelParams info.levelParams us
+      some (inlineAux env current instantiated fuel)
+
 def validate (env : Environment) (v : TheoremVal) (idx : ModuleIdx)
     (root : Expr) : TermElabM String := do
-  let p ← instantiateMVars root
+  let p := inlineAux env (← getEnv) (← instantiateMVars root) 32
   if p.hasMVar || p.hasSorry || p.hasFVar then return "open"
   if !safeDeps env v.name idx p.getUsedConstants.toList then return "deps"
   let d := Declaration.thmDecl { name := `TrackCCandidate, type := v.type, levelParams := v.levelParams, value := p }
@@ -98,6 +112,8 @@ set_option maxHeartbeats 0 in
 run_cmd Command.liftTermElabM do
   let env ← getEnv
   let mode := (← IO.getEnv "MODE").getD "smoke"
+  let shard := ((← IO.getEnv "SHARD").getD "0").toNat!
+  let shards := ((← IO.getEnv "SHARDS").getD "1").toNat!
   let probe ← `(tactic| simp only [*, true_and, and_true, false_or, or_false, not_false_eq_true,
     if_true, if_false, Nat.add_zero, Nat.zero_add, Nat.mul_one, Nat.one_mul, List.append_nil])
   let tacs : Array Syntax := #[← `(tactic| rfl), ← `(tactic| assumption),
@@ -111,6 +127,7 @@ run_cmd Command.liftTermElabM do
     let mod := env.header.moduleNames[idx.toNat]!
     if !( (`Init.Data).isPrefixOf mod || (`Std.Data).isPrefixOf mod) then continue
     if mode == "smoke" && mod != `Init.Data.Nat.Div.Basic then continue
+    if hash name % shards.toUInt64 != shard.toUInt64 then continue
     todo := todo.push (v, idx, mod)
   let mut count := 0
   for (v, idx, mod) in todo.qsort (fun a b => Name.lt a.1.name b.1.name) do

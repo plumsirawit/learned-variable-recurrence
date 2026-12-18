@@ -13,3 +13,9 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25306853	df9bafa	C03 grid	negative	171s elapsed 489.435 CPU-s 408908 KiB peak. High 46.6 vs union 56.6, beam 47.4. experiments/C03.json
 25306025	12c3b6c	C01 collection	success	44852 declarations, 1286s elapsed 1268.874 CPU-s 3086024 KiB peak
 25307177	pre-C05	C05 smoke	submitted	1 CPU 4G 10m cap, tiny disjoint kernel certificate test
+25306155	6de4df2	C01 analysis	invalid	Private helper rejection in collection, retain output locally
+25306521	6de4df2	C02 schedule	invalid	Private helper rejection, uncorrected oracle 0.1442%, invalid for inference
+25307234	6de4df2	C01S	invalid	28759 source matches before deduplication, same defect
+25306974	6de4df2	C04	oom	3 GiB exceeded after 84s, same checker defect
+25307177	428549a	C05 smoke	success	15 small goals compiled
+25307261	6de4df2	C05 full	running	One CPU 4G 235m cap, per-batch certificates
