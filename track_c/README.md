@@ -216,3 +216,7 @@ An optional argument after gate resumes that collection by ID if the observer an
 ## Regression suite
 
 After setting up the numpy environment and fetching the upstream revisions used for the C00 tests, run `sbatch track_c/check.sh`. It checks all shell scripts, the Python toy tests, pinned extractor and epoch reproductions and report formats. Actual Lean process tests are included in the study-specific launchers. Tests in this suite need no experiment data or logged outcomes.
+
+## C20 · conditional two-call allocation
+
+Use `OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_utility.py` then `sbatch track_c/utility.sh "$id" "$id12" "$id14"` with the C08, C12 and C14 original collection IDs. The test checks numerical loss derivatives, direct enumeration of 65 permitted policies, charging only executed calls, and a small complete training and bootstrap run. The report's first-action frequencies use stop followed by C12 menu order. A minus-one in a list means no action. Prices are in proofs per single raw heartbeat. The reported overhead includes the entire feature pass for learned arms. The policy changes no underlying tactic output.
