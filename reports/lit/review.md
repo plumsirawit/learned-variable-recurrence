@@ -36,3 +36,12 @@ Updated 18 Dec 2026 01:05 CET. `verified`: known / fulltext-partial / abstract /
 | looped | Looped / recurrent-depth LMs (Geiping et al. 2025; Saunshi et al. ICLR 2025; Ouro 2510.25741) | 2025 | arXiv:2502.05171; 2502.17416; 2510.25741 | recurrent depth, adaptive compute | Weight-tied looped transformers, test-time depth | weights (Huginn, Ouro) | General precedent for LVR; no Lean-specific application found (gap) | snippet |
 | learn_hard | Learning How Hard to Think (Damani et al.) | 2025 | ICLR 2025, arXiv:2410.04707 | adaptive compute | Predict per-input marginal benefit of compute; allocate budget | ? | General precedent for adaptive allocation | snippet |
 | leanstar | Lean-STaR: Learning to Interleave Thinking and Proving | 2024 | arXiv:2407.10040 (Lin, Sun, Welleck et al.) | informal thoughts, expert iteration | Retrospective informal thoughts before each tactic + EI on verified proofs; miniF2F-test 43.4->46.3% pass@64 | not stated | Step-level 'thinking' (internal compute) precedent for R1/LVR | abstract |
+
+## Update (18 Dec 2026 19:15 CET): verification complete; four entries added
+- All 36 entries in papers.jsonl are now checked against at least an abstract. ABEL (NeurIPS 2024 MATH-AI) and the looped-LM line (Ouro, arXiv:2510.25741) were the last snippet-only ones.
+- **Added:**
+  - **Seed-Prover** (lemma-style whole proofs refined from Lean feedback; frontier, closed weights; 78.1% of formalized IMO, >50% PutnamBench). This is the closest frontier analogue of track C's feedback conditioning, but at an unmatched scale, with text-level feedback and no latent memory.
+  - **HunyuanProver** (7B step prover with critic-guided best-first search and MCTS; 68.4% miniF2F-test).
+  - **LeanAgent** (lifelong retrieval learning).
+  - **PutnamBench** (640 problems; a candidate hard held-out set).
+- **Novelty audit unchanged.** No entry trains a latent failure memory for a step prover at matched compute (H1). Applicability filtering (H2) remains an established technique (3D-Prover). Our offline pilot reproduces its premise: a linear filter skips 71% of failing calls at 95% recall.
