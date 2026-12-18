@@ -1,4 +1,4 @@
-# Research roadmap after the literature audit (DRAFT v0, 18 Dec 2026 01:10 CET)
+# Research roadmap after the literature audit (DRAFT v0, 18 Dec 2026 01:05 CET)
 
 Based on reports/lit/ (32 entries; 26 checked against an abstract, card or partial full text) and our own measurements.
 Status: a draft for the owner. It is revised when the remaining entries are verified and when P2 dev results arrive.
