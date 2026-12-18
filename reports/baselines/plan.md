@@ -94,3 +94,10 @@ number.
   and possibly the Lean/Mathlib version difference. It is the **strongest practical baseline so far** under our harness.
 - Next for B1: budget curve (128 expansions) on the 117 unsolved; needs ~15–20 h single-process, so it is scheduled
   around track-C GPU needs rather than run now.
+
+## B2 progress: Goedel-Prover-V2-8B whole-proof (recorded 18 Dec 2026 14:06 CET)
+- Smoke (4 miniF2F Test problems, n 4): 3/4 verified at the first sample (aime_1983_p1, mathd_algebra_170,
+  mathd_numbertheory_185); amc12a_2021_p8 failed with Lean errors. aime_1983_p1 is not solved by BFS-Prover at 32
+  expansions: the two baselines are complementary.
+- Full run `goedel8b_p8`: all 244 Test, pass@8, temp 1.0, top_p 0.95, max 16,384 new tokens, model-card prompt,
+  file-level verification. E reproduction (paper: 84.6% pass@32 for the 8B). Budget recorded as generated tokens.
