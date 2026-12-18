@@ -46,7 +46,8 @@ def calibrate(rows):
     return cut
 
 
-def transfer(rows,cut):
+def transfer(rows,cut,draws=5000,seed=20261226,alpha=.05):
+    assert draws>0 and draws%100==0 and 0<alpha<1
     actions = [[r["actions"][i] for i in (0,1,3)] for r in rows]
     mods = [r["module"] for r in rows]
     y = np.array([[a[0]=="ok" for a in r] for r in actions])
@@ -55,7 +56,7 @@ def transfer(rows,cut):
     accept = np.array([len(r["x"])-2<=cut for r in rows])
     overhead = time.perf_counter_ns()-start
     survive = ~y[:,:2].any(1)
-    rng = np.random.default_rng(20261226)
+    rng = np.random.default_rng(seed)
     q = float(accept[survive].mean())
     def record(take):
         mask = np.column_stack((np.ones(len(y)),~y[:,0],take*survive))
@@ -77,8 +78,8 @@ def transfer(rows,cut):
                   out=np.zeros_like(kept),where=exclusive>0),100*(hits-base)/n))
     point = metrics(np.ones((1,len(tab))))[0]
     sims = np.vstack([metrics(rng.multinomial(len(tab),np.full(len(tab),1/len(tab)),size=100))
-                      for _ in range(50)])
-    lo,hi = np.percentile(sims,[2.5,97.5],axis=0)
+                      for _ in range(draws//100)])
+    lo,hi = np.percentile(sims,[alpha*50,100-alpha*50],axis=0)
     values = {k:v.sum(0).tolist() for k,v in raw.items()}
     net_s = (values["always"][4]-values["count"][4]-overhead)/1e9
     return dict(cut=cut,modules=len(tab),n=len(y),columns=["last_calls","exclusive","solved","hb","ns"],

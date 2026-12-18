@@ -138,3 +138,15 @@ done
 ```
 
 Here id is the C08 collection ID. The optional second ID after it in the chain collection invocation resumes the original C12 directory on identical code. Use the original directory ID in the analyses. C12 uses zero-based menu indices in protocol order. K means keep, R means reset. Continuation labels are concatenated K then R. The final root action index 7 is the probe. Raw C12 records are in scratch. Both dependent jobs write aggregate JSONs in the ignored track_c/runs directory. No tally from the new files affects C13 calibration.
+
+## C14 · single fresh replication
+
+Use the C08 and C12 collection IDs for id and id12. On the same release the collector checks both original manifests before selecting the next eligible files. No classifier is fitted.
+
+```sh
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_chain.py
+id14=$(sbatch --parsable --job-name=lvr-c14 track_c/local_prefix.sh replicate "$id" "$id12")
+sbatch --dependency=afterok:$id14 --kill-on-invalid-dep=yes --job-name=lvr-c14-report track_c/chain_report.sh replicate "$id" "$id12" "$id14"
+```
+
+The optional fourth argument after replicate in the collector resumes a previous C14 directory subject to unchanged checksums. Use its original ID for analysis. In the output AK and AR prepend aesop to keep and reset, AG uses aesop then grind. The static envelope at AK uses up to three different root calls, including early stop and randomized mixtures. When work exceeds the maximum useful fixed-list budget the comparator saturates at maximal coverage.

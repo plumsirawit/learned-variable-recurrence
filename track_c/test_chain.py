@@ -36,3 +36,11 @@ assert sum(s["probe"].values())==s["test"]
 assert s["arms"]["K3"]["solved"]==[s["test"]//2]
 assert s["underpowered"]["execution"] and not s["learned_pass"]
 json.dumps(s)
+
+from replicate import execution
+v = execution(rows,1.)
+assert v["switches"]==[30,30] and v["with_aesop"]==[30,30]
+assert v["results"]["K"]==[60,210,210,630]
+assert v["static_at_AK"]["max_solved"]==90
+assert not v["passed"] and v["underpowered"]
+json.dumps(v)
