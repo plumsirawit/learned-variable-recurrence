@@ -2,7 +2,7 @@
 
 Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track C experiments, reports and handoff requests changed.
 
-[Assessment](assessment.md) · [literature audit](literature/audit.md) · [ranked roadmap](ROADMAP.md) · [ledger](ledger.tsv) · [run instructions](../../track_c/README.md)
+[First cycle](first_cycle.md) · [Assessment](assessment.md) · [literature audit](literature/audit.md) · [ranked roadmap](ROADMAP.md) · [ledger](ledger.tsv) · [run instructions](../../track_c/README.md)
 
 ## Results
 
