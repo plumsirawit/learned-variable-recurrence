@@ -116,12 +116,12 @@ def replay(r, state, ranking, budget):
     return 0, calls, hb, ns
 
 
-def interval(modules, deltas):
+def interval(modules, deltas, seed=20261211):
     sums = defaultdict(float)
     counts = Counter(modules)
     for m, d in zip(modules, deltas, strict=True):
         sums[m] += d
-    rng = random.Random(20261211)
+    rng = random.Random(seed)
     groups = list(counts)
     vals = []
     for _ in range(2000):

@@ -29,3 +29,11 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25307753	dae786e	C06 smoke	success	16 named goals, 13 eligible, 24 changes, no closures
 25307835	25aee76	C06 full	running	1 CPU 6G 235m cap, source metadata 25307234.raw
 25307951	pre-C07	C07 smoke	submitted	1 CPU 4G 5m cap. Join tests passed
+25307581	dae786e	C01R	success	44852 names, same type keys. 310s elapsed, 1145.073 CPU-s, 3746368 KiB peak
+25307631	25aee76	C02R	negative	1.38% oracle ceiling, corrected sensitivity 1.80%
+25307636	25aee76	C04R	negative	0.25% F saving vs X at lower recall, 336576 KiB peak
+25307835	25aee76	C06	negative	45 vs 31 in 3093, misses cost and magnitude. Bootstrap seed differs, replay registered seed
+25307951	371c0f7	C07 smoke	success	Two widths both readout sizes on toy paths
+25308064	371c0f7	C07 full	submitted	3 CPUs 12G 11h45 cap. Three seeds
+25308112	pre-C06-CI	C06 intervals	submitted	Recompute with protocol seed 20261220
+25308112	pre-C06-CI	C06 intervals	success	Only interval endpoints changed, registered seed 20261220

@@ -42,7 +42,7 @@ def summarize(data):
     for b in (16,32,64):
         delta = [x-y for x,y in zip(scores[f"lr{b}"], scores[f"l{2*b}"])]
         contrasts[str(b)] = dict(gains=delta.count(1), losses=delta.count(-1),
-                                  pp_and_ci=interval(mods,delta))
+                                  pp_and_ci=interval(mods,delta,seed=20261220))
     return dict(targets=len(data), eligible=len(rows), modules=len(set(mods)),
                 excluded=Counter(r["result"] for r in data if isinstance(r["result"],str)),
                 empty=sum(r["n"]==0 for r in rows),
