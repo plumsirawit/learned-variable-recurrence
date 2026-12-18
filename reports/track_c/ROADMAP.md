@@ -46,3 +46,7 @@ The confidence controller failed in [C03](experiments/C03.md), but [C05](experim
 1. [C16V](experiments/C16V.md) found that a simple admissible search already beat the successful network at similar elapsed cost. Prefer testing a learned decision *inside* conventional search. [C18](hypotheses/C18.md) tests that decision with a stronger decomposition and a new number of strands.
 2. [C17](hypotheses/C17.md) tests variable correspondence in real Mathlib branches. Explicit premise access is part of the intervention. Transfer requires a subsequent problem with no oracle slate and a fixed retrieval control.
 3. If these fail, avoid scaling the braid model. On real proofs prioritize state tracking under changed scopes, per-file setup measurement, and making more useful actions reachable per unit verifier time. Supplying exact correspondence may be impractical in open search. Measure the cost and error of producing the correspondence itself.
+
+## Resource allocation after C20
+
+The conditional head helps relative to its own diagonal. Its negative against the simplest cost bins and the failure of exact variable matching on short Mathlib rewrites argue against a neural deployment. Finish [C19](hypotheses/C19.md) and [C21](hypotheses/C21.md) as independent checks of practical baseline quality. C19 measures dropping calls. C21 measures changing which tactic gets the budget. Keep the 501 remaining uninstrumented sparse files untouched. Do not tune against negative replication outcomes.

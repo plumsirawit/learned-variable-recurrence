@@ -39,5 +39,6 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track
 | Study | Euler jobs | Decision pending |
 |---|---|---|
 | [C19](hypotheses/C19.md) | 25319112 → 25319231 | Live count control, all successes recompiled from clean prefixes. |
+| [C21](hypotheses/C21.md) | 25320458 → 25320522 | Separate live allocation and eight-action census. Reserve 501 files. |
 
 C19 toy and four-file smoke passed. Check Slurm completion and verify aggregate manifests before readout. No GPU recommendation.
