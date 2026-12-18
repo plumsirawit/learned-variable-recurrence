@@ -176,9 +176,9 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
   the test is 6.6× larger. The verdict rests on the locked test as planned; dev was only used for lr choice.
 - The step-matched control equals v1 exactly (149 vs 149, 31/31 discordant): extra human-data steps do nothing, so
   the gain is attributable to the found-proof data.
-- **What EI learned:** first tactics of verified test proofs shift toward automation: Please ask your administrator. 26 → 58, 
-  48 → 60,  38 → 27. Of the 51 EI-only proofs, 21 are one-liners (10 bare Please ask your administrator.) and 30 are multi-step.
-  The found-pair data has the same tilt ( 316, Please ask your administrator. 148 of 897 pairs). EI mostly teaches the policy *when to
+- **What EI learned:** first tactics of verified test proofs shift toward automation: `grind` 26 → 58,
+  `simp` 48 → 60, `ext` 38 → 27. Of the 51 EI-only proofs, 21 are one-liners (10 bare `grind`) and 30 are multi-step.
+  The found-pair data has the same tilt (`simp` 316, `grind` 148 of 897 pairs). EI mostly teaches the policy *when to
   call the checker's automation*.
 - **Against the non-learned baseline:** portfolio + grind (M4, 16 Dec) solves 176. EI-r2 182 is +6 over it (not
   tested for significance; different harness run), and 28 of EI's 51 gains over C are theorems portfolio + grind
