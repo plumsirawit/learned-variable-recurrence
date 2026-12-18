@@ -72,3 +72,4 @@ C00b	1fc45e4	guard audit	reproduced	Prefix construction across epochs and missin
 toy-C12	pre-C12-report	analysis	fixed	Toy K/R loss requires a live residual because K falls back to R otherwise. Corrected fixture, all checks passed
 25314595	b304750	C13 transfer	dependency	afterok 25314300, 1 CPU 6G 1h cap
 25314596	b304750	C12 policies	dependency	afterok 25314300, 1 CPU 6G 1h cap
+25313956	9add547	C00 functional reproduction	success	3/0/3/3 verified, 186 candidate logs. 423s elapsed 298.638 CPU-s 16051236 KiB peak
