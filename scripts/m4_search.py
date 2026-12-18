@@ -245,18 +245,22 @@ class Policy:
 STATS = {}
 
 
-def replay(R, rebuild, tr):
+def replay(R, rebuild, tr, goal=None):
     """Restart guard (18 Dec, Codex C00): re-materialize a node's proof state in the current REPL epoch by
-    rebuilding the root state and replaying its tactic path. Returns the proof state or None."""
+    rebuilding the root state and replaying its tactic path. Returns the proof state or None. If `goal` is given and
+    the path is non-empty, the reconstructed goal must equal it (C00 follow-up); a mismatch counts replay_mismatch."""
     ep = R.n_restarts
-    ps = rebuild()
+    ps = rebuild(); g = None
     for tac in tr:
         if ps is None or R.n_restarts != ep:
             return None
         r = R.tactic(ps, tac); STATS["replay_calls"] += 1
         if "error" in r or "proofState" not in r:
             return None
-        ps = r["proofState"]
+        ps = r["proofState"]; g = "\n\n".join(r.get("goals") or [])
+    if goal is not None and tr and g != goal:
+        STATS["replay_mismatch"] = STATS.get("replay_mismatch", 0) + 1
+        return None
     return ps if R.n_restarts == ep else None
 
 
@@ -276,7 +280,7 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
     while pq and exp < sp.get("max_exp", 32) and time.time() - t0 < sp.get("max_s", 60):
         negl, nid, ps, goal, tr = heapq.heappop(pq); exp += 1
         if rebuild is not None and ep.get(nid) != R.n_restarts:      # stale handle after a REPL restart
-            ps = replay(R, rebuild, tr)
+            ps = replay(R, rebuild, tr, goal)
             if ps is None:
                 STATS["replay_fail"] += 1; exp -= 1; continue
             ep[nid] = R.n_restarts
@@ -295,7 +299,7 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
             if any(w in tac for w in ("sorry", "admit", "native_decide")):
                 continue
             if rebuild is not None and ep.get(nid) != R.n_restarts:  # previous candidate restarted the REPL
-                ps = replay(R, rebuild, tr)
+                ps = replay(R, rebuild, tr, goal)
                 if ps is None:
                     STATS["replay_fail"] += 1; break
                 ep[nid] = R.n_restarts
