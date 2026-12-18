@@ -93,3 +93,34 @@ Many 2026 preprints are `snippet` for now. Each of them is read in full before a
   82.4% (model card). We compare against the 7B in our harness and budget, not against 95%.
 - **Braun's models** are LoRA adapters on Qwen3.5-4B (licence "other"), and the value model is not on HF. A full
   E-reproduction of that system is therefore incomplete; the policy alone is evaluable.
+
+## 8. Update 18 Dec 01:05: full texts read in part (NanoProof, Repair/Retry, Fix-Not-Resample, Nazrin)
+
+**Track C, consequences for the design:**
+- **Repair/Retry quantifies how much history conditioning hurts.**
+  - DeepSeek-Prover-V2-7B, 64 sequential attempts on 11 hard problems: memoryless instruction-only resampling
+    75.3% vs failed-proof + diagnostic history 24.5%.
+  - One step (pass@4): 34 vs 12 problems.
+  - Replacing the theorem's own failed proof by another theorem's failed proof removes most of the loss, so the
+    harm is **copying of the own failure**, not long context.
+  - Their budgets are matched by attempts. A repair prompt costs 66–80× the input tokens, so a token-matched
+    comparison would hurt history conditioning even more.
+- **Fix-Not-Resample: repair helps on top of a weak generator** (ReProver ByT5-small; K 8: 34.8 → 38.7%). The
+  cost is runtime (200 → 367 s per theorem). The comparison is iso-runtime, not matched on Lean calls.
+- **Design implications for the latent-memory hypothesis:**
+  1. The memory must not let the policy reproduce the failed action. It should condition a *distribution shift
+     away* from failures, not a continuation of them.
+  2. Compare at matched Lean calls **and** matched model FLOPs. Prior work matches attempts or runtime only.
+  3. Include an "other theorem's failure" control, to separate memory content from context effects.
+
+**R3 / Nazrin:**
+- Atomization gives proofs up to the 3,000-step limit and succeeds on ~58% of 170k theorems. GNN of 1.5M/11M
+  parameters; 15 s limit: 57% on a stdlib slice, 34% on a Mathlib slice. Lean 4.25.2.
+- **Code not released.** An R3 testbed needs our own atomization (substantial) or waiting for the release.
+  Cheaper long-trajectory alternatives are recorded for the roadmap.
+
+**Track B / NanoProof:**
+- 1B parameters, ~3.8×10^8 TFLOP total, mostly RL. Our L40S at a realistic ~100 TFLOP/s needs ~44 GPU-days.
+  T-reproduction is out of budget.
+- E-reproduction needs weights, which are not found. LeanTree data is public (HF ufal/leantree, Lean 4.27): a
+  possible SFT corpus for a small-model baseline (I-reproduction of the SFT stage only).
