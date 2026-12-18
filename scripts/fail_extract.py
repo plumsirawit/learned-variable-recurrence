@@ -58,12 +58,12 @@ def main():
                         continue
                     par = nodes[n["parent"]]
                     fo.write(json.dumps({**base, "node": n["parent"], "depth": par["depth"], "goal": par["goal"],
-                                         "tac": n["tac"], "logp": n["logp"], "ok": True, "child_goal": n["goal"],
+                                         "tac": n["tac"], "logp": n["logp"], "ok": True, "child_goal": n["goal"], "t": n.get("t"),
                                          "on_path": n["id"] in path}) + "\n"); n_ok += 1
                 for fl in t.get("fails", []):
                     par = nodes[fl["node"]]
                     fo.write(json.dumps({**base, "node": fl["node"], "depth": par["depth"], "goal": par["goal"],
-                                         "tac": fl["tac"], "logp": fl["logp"], "ok": False, "msg": fl["msg"],
+                                         "tac": fl["tac"], "logp": fl["logp"], "ok": False, "msg": fl["msg"], "t": fl.get("t"),
                                          "on_path": False}) + "\n"); n_fail += 1
                     C[cat(fl["msg"])] += 1
     print(f"theorems {n_thm}, applicable {n_ok}, failed {n_fail}")

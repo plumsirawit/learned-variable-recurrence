@@ -245,16 +245,17 @@ def search(R, ps0, goal0, pol, sp, tree=None):
                 continue
             if any(w in tac for w in ("sorry", "admit", "native_decide")):
                 continue
-            r = R.tactic(ps, tac); STATS["run"] += 1
+            tl = time.time(); r = R.tactic(ps, tac); tl = round(time.time() - tl, 3); STATS["run"] += 1
+            STATS["lean_s"] = round(STATS.get("lean_s", 0.0) + tl, 3)
             if "error" in r:
                 STATS["err"] += 1
                 if nodes is not None and sp.get("log_fail"):      # track C data: failed attempt + Lean message
-                    fails.append({"node": nid, "tac": tac, "logp": l, "msg": str(r["error"])[:600]})
+                    fails.append({"node": nid, "tac": tac, "logp": l, "msg": str(r["error"])[:600], "t": tl})
                 continue
             if r.get("proofStatus") == "Completed" or not r.get("goals"):
                 if r.get("proofStatus", "Completed").startswith("Completed"):
                     if nodes is not None:
-                        tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l}, fails=fails)
+                        tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l, "t": tl}, fails=fails)
                     return tr + [tac], exp, time.time() - t0
                 continue
             g = "\n\n".join(r["goals"])
@@ -265,7 +266,7 @@ def search(R, ps0, goal0, pol, sp, tree=None):
             heapq.heappush(pq, (negl - l, ctr, r["proofState"], g, tr + [tac]))
             if nodes is not None:
                 nodes.append({"id": ctr, "parent": nid, "tac": tac, "logp": l, "cum": -(negl - l),
-                              "depth": len(tr) + 1, "goal": g, "ngoals": len(r["goals"]), "expanded": False})
+                              "depth": len(tr) + 1, "goal": g, "ngoals": len(r["goals"]), "expanded": False, "t": tl})
     if nodes is not None:
         tree.update(nodes=nodes, closer=None, fails=fails)
     STATS["frontier"] = len(pq)                # >0: stopped by budget with states left (ordering headroom)
