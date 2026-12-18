@@ -188,3 +188,10 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
   is still the bottleneck. P1 stays parked.
 - **Positioning:** verified EI is an established technique; this is a baseline-component result at 5M parameters
   and ~900 found pairs, not a contribution claim.
+
+## Post-hoc caveat (18 Dec 2026 16:10 CET; does not change the verdict)
+Track C found a harness artifact: the REPL's `allTactics` proof states lack the file's own earlier declarations (reports/prover/trackC_feasibility.md, "Harness artifact").
+
+- All P2 arms use the same states and theorems, so the comparisons and McNemar tests are unaffected.
+- Absolute solve rates are lower bounds.
+- A re-run with fixed states would be a new experiment, not a revision of this locked test.

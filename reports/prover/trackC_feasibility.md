@@ -90,3 +90,37 @@ names, or does it occur in the goal text?
   baseline arm too.
 - Caveat: suffix matching is permissive (a short name like `foo` may match an unrelated `Bar.foo`), so "exists"
   is an upper bound and "nowhere" a lower bound on what a filter catches.
+
+## Harness artifact: proof states lack the file's own declarations (18 Dec 2026 16:10 CET; CPU)
+**Correction to the name-check section above.**
+
+- **Symptom.** Many "Unknown identifier/constant" failures name a constant the tactic never mentions. For example, `simp` fails with "Unknown constant `logDeriv`".
+  - These are 22,068 / 34,540 failed attempts (atomic / +auto), i.e. 7.3% / 13.3% of all failures.
+  - In 91% / 89% of them, the constant is declared in the theorem's own file.
+- **Cause (reproduced on `Mathlib/Analysis/Calculus/LogDeriv.lean`, `logDeriv_id`).** The proof states the REPL returns for `allTactics` live in an environment without the file's own earlier declarations.
+  - Even `unfold logDeriv` fails with "Unknown identifier".
+  - Turning off `Elab.async`, or removing `module` / `public import`, does not change this.
+- **Fix (verified on that theorem).** Elaborate the file prefix up to the declaration as a REPL command, giving an environment. Then open the theorem header with `:= by sorry` in that environment.
+  - In the resulting proof state, `simp` and `unfold logDeriv` make progress.
+  - `simp [logDeriv_apply]` closes the goal.
+- **Extent.** On the round-2 pool:
+  - 7,210 / 17,619 (atomic) and 9,934 / 17,450 (+auto) searched theorems hit at least one such failure.
+  - Only 0 and 1 of those theorems were solved.
+  - So the harness makes roughly 40–57% of Mathlib theorems nearly unprovable whenever the proof needs same-file definitions or lemmas.
+- **Effect on frozen results.**
+  - P2 arms (v1, C, EI) share the harness and the theorem set, so the P2 comparisons stay valid.
+  - Absolute Mathlib solve rates (all of M4/P2) are lower bounds for "provable with the full environment".
+  - Verification compiles the whole file, so there are no false positives.
+  - miniF2F (track B) is unaffected: its statements are standalone.
+- **Corrected name-check table** (share of all failed attempts):
+
+| track | phantom (harness) | named, exact name exists | named, exists under a namespace | named, in goal | named, nowhere (lexical filter) |
+|---|---|---|---|---|---|
+| atomic | 7.3% | 2.3% | 3.2% | 0.1% | 9.0% |
+| +auto | 13.3% | 5.0% | 2.9% | 0.1% | 7.6% |
+
+- **Consequences.**
+  - Name resolution has at most ~3% headroom, not the 13–21% reported above.
+  - "Exact name exists" (2–5%) is probably mostly the same artifact: same-file lemmas named directly.
+  - **H2 is weakened further.** Cheap checks catch ≤ ~12% of failed calls. A learned applicability filter must find its savings in semantic failures, which are the large majority.
+  - **Harness v2 (prefix-environment states)** is a prerequisite for any new Mathlib-split evaluation (track C), but not for frozen results. Plan: implement it as an opt-in `states: "prefix"` spec option, then measure portfolio solve rate on dev with v1 vs v2 states (CPU).
