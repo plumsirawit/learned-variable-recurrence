@@ -79,3 +79,11 @@ Further targeted PDF inspection, still no full replication.
 - [Spider schedules, Algorithm 1](https://arxiv.org/pdf/2403.12869) treats additional time for an existing strategy as an available action, scoring extra coverage per extra time. This full-paper section upgrades the abstract check above. A menu with one fixed timeout per tactic rules out that adaptive action, so the C02 ceiling does not extend to the more general schedule.
 
 - [FrugalML](https://people.eecs.berkeley.edu/~matei/papers/2020/neurips_frugalml.pdf), introduction and selection examples (P). Cost-constrained adaptive predictor selection is established. C11 asks whether a learned policy exceeds all goal-independent mixtures of fixed lists using paired Lean outcomes.
+
+## C15 follow-up
+
+| Source | Check | Constraint on interpretation |
+|---|---|---|
+| [SATzilla2012](https://ml.informatik.uni-freiburg.de/wp-content/uploads/papers/12-SATzilla-solver-description.pdf) | Opening description | Explicit cost-sensitive selection predates this project. |
+| [Hydra-MIP](https://www.cs.ubc.ca/~kevinlb/papers/2011-MIP-HYDRA.pdf) | P, §2.1 | Pairwise forest classifiers can penalize errors according to their actual cost. C15 tests a different factorization of a single solver's incremental yield. |
+| [Spider](https://arxiv.org/pdf/2403.12869) | P, §5 | Solver outcome matrices permit offline schedule construction. Conditional selection can fragment scarce training data. |
