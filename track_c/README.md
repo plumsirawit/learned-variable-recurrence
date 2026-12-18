@@ -198,3 +198,17 @@ An optional collection ID after rewrite resumes the same directory with matching
 ## C18 · projected braid costs and cross-group testing
 
 Run `OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python -m track_c.test_project` and `sbatch track_c/project.sh 25317329`, substituting the full C16 output directory ID. This reuses the earlier evaluation manifest for B+4 pair exclusions only. The job generates new pairs once, rebuilds the three frozen E models and times all six methods per seed. P and H denote A* with projection and weighted crossing bounds, respectively. Greedy denotes C16 H. A suffix E on an A* arm orders newly generated siblings before insertion. The two greedy baselines have depth caps per direction and the same overall maximum of 320 never binds. Their 40-expansion counts exclude successes after 40 combined steps. All times use full rollouts. Raw checkpoints stay in the ignored job folder.
+
+## C19 · live extraction, dispatch and clean Lean prefix verification
+
+Use the C08 release. The two arms run in separate Lean processes on exactly the same source. The clean verification path removes the instrumentation import and its directory from the Lean path, uses the original prefix and replaces the proof with the one claimed action. It uses the standard heartbeat settings. Wall estimates are summed process times, excluding SHA checks and coordinator work.
+
+```sh
+python3 track_c/test_gate.py
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python track_c/test_gate_report.py
+check=$(sbatch --parsable track_c/gate_check.sh)
+id19=$(sbatch --parsable --dependency=afterok:$check --kill-on-invalid-dep=yes --job-name=lvr-c19 --cpus-per-task=3 --mem-per-cpu=6G track_c/local_prefix.sh gate)
+sbatch --dependency=afterok:$id19 --kill-on-invalid-dep=yes track_c/gate_report.sh "$id19"
+```
+
+An optional argument after gate resumes that collection by ID if the observer and sources match. Use the original directory ID for reporting. The clean process for an identical success is run once and charged to each policy. Gate feature work includes generating all C08 tags, including repeated hypothesis constants, and discarding the two metadata tags for the decision.
