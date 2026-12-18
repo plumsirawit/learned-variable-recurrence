@@ -64,7 +64,7 @@ def patch(code):
     return code,planned
 
 
-def plan(root):
+def plan(root, limit=1028):
     rels = [str(p.relative_to(root)) for p in (root/"Mathlib").rglob("*.lean")]
     files = []
     for rel in sorted(filter(training,rels),key=lambda s:sha("C08"+s)):
@@ -72,7 +72,7 @@ def plan(root):
         _,sites = patch(src)
         if len(sites)>=8:
             files.append([rel,len(sites),sha(src)])
-        if len(files)==1028:
+        if len(files)==limit:
             break
     return files
 
@@ -87,7 +87,7 @@ def dump(path,data):
     tmp.replace(path)
 
 
-def one(job):
+def one(job, *, action_count=9):
     root,out,(rel,count,digest) = job
     dest = out/(sha(rel)+".json")
     if dest.exists():
@@ -118,7 +118,7 @@ def one(job):
         if len(rows)!=count or set(sites)!={r["line"] for r in rows}:
             status = "coverage"
         elif any(not r["name"].rstrip(")").split(".")[-1].split()[-1]==sites[r["line"]].split(".")[-1]
-                 or len(r["actions"])!=9 for r in rows):
+                 or len(r["actions"])!=action_count for r in rows):
             status = "identity"
     dump(dest,dict(file=rel,source=digest,planned=count,status=status,rc=rc,
                    seconds=time.monotonic()-start,rows=rows if status=="ok" else []))
