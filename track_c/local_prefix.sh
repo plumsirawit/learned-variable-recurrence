@@ -21,6 +21,10 @@ git -C "$base/mathlib4" archive HEAD Mathlib | tar -C "$C08_LOCAL/mathlib4" -xf 
 # One pass over global scratch amortizes the imports across all source files.
 tr ':' '\n' < "$base/lean-path" | while read -r lib; do
   if [[ $lib == "$base/mathlib4/"* ]]; then
+    # Lake also lists Cli, which has no built modules in this release cache.
+    if [[ $lib == "$base/mathlib4/.lake/packages/Cli/.lake/build/lib/lean" && ! -d $lib ]]; then
+      continue
+    fi
     dest="$C08_LOCAL/${lib#"$base/"}"
     mkdir -p "$dest"
     rsync -a --exclude='*.hash' --exclude='*.trace' --exclude='*.ilean' "$lib/" "$dest/"

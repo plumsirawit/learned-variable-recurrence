@@ -48,3 +48,5 @@ C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search c
 25308889	144fc7f	C09S	negative	86s elapsed 70.065 CPU-s 239724 KiB peak. Joint 1049.7, fixed 1108, exhaustive 1157
 25308770	b585103	C08 smoke	replaced	Pending dependency cancelled after cache decompression, use local disk to avoid cold imports
 25309700	8bab7c1	C08 local smoke	submitted	2 CPUs, 14G, 60G temporary, 1h cap
+25309700	8bab7c1	C08 local smoke	failed	Lake lists an unused Cli path absent on disk. Skip only that path if absent
+toy-C10	pre-C10	C10 rounding	fixed	First j with round(j/20*2)=2 is 15, corrected toy assertion before readout
