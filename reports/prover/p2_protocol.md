@@ -1,6 +1,7 @@
 # P2 protocol: verified expert iteration on Mathlib (baseline component)
 
-Drafted 17 Dec 2026 18:35 CET. **Status: DRAFT.** Frozen after the round-0 search on the train pool has been
+Drafted 17 Dec 2026 18:35 CET. **Status: FROZEN 18 Dec 2026 04:00 CET** (round-1 dev done, round 2 launched; earlier revisions listed below were made before any EI dev result).
+Original note: Frozen after the round-0 search on the train pool has been
 smoke-tested and the fine-tune script exists, before any dev or test search with an EI policy.
 
 **Positioning.** Expert iteration on prover-found, kernel-verified proofs is established (Polu & Sutskever 2020;
@@ -112,3 +113,25 @@ A fixed 50/50 batch mix would repeat each found pair ~1,600× (atomic) over 5,00
 - Atomic dev counts are tiny (1–3 solved of 710 searchable for the first 4 policies), so the atomic lr choice is mostly noise; it is reported as such.
 - Tie-break for the lr choice (both EI and C): higher verified count, then higher applicable-tactic rate, then the lower lr.
 - Summary script: scripts/p2_dev_summary.py.
+
+## Round-1 dev results (18 Dec 2026 ~03:55 CET; 800 dev theorems, 710 searchable; GPU alone, 16 shards)
+
+| policy | solved | verified | applicable % | frontier>0 of unsolved % |
+|---|---|---|---|---|
+| atomic v1 | 1 | 1 | 8.9 | 0.7 |
+| atomic C lr 5e-5 / 1e-4 / 3e-4 | 3 / 3 / 3 | 3 / 3 / 3 | 9.1 / 9.7 / 9.1 | 0.4 / 0.8 / 0.6 |
+| atomic EI-r1 lr 5e-5 / 1e-4 / 3e-4 | 2 / 2 / 2 | 2 / 2 / 2 | 9.9 / 9.5 / 10.5 | 1.3 / 0.6 / 1.0 |
+| +auto v1 | 21 | 21 | 9.6 | 0.6 |
+| +auto C lr 5e-5 / 1e-4 / 3e-4 | 13 / 16 / 18 | 13 / 15 / 17 | 8.7 / 9.9 / 9.0 | 0.3 / 0.6 / 0.1 |
+| +auto EI-r1 lr 5e-5 / 1e-4 / 3e-4 | 20 / 20 / 18 | 20 / 20 / 18 | 10.6 / 9.9 / 10.9 | 1.0 / 0.3 / 0.6 |
+
+**Choices (by dev verified count, tie-break rule of 02:55):**
+- atomic: C lr 1e-4 (3-way tie, highest applicable rate); EI lr 3e-4 (3-way tie, highest applicable rate). Atomic counts are too small to separate anything; reported as noise.
+- +auto: C lr 3e-4 (17); EI lr 5e-5 (tie with 1e-4 at 20, higher applicable rate).
+
+**Readings (dev, not test; n = 710, differences of a few theorems are within noise):**
+- No fine-tune beats v1 on dev (+auto v1 21). Human-only continuation (C) is at or below v1 (13–17); EI-r1 recovers to about v1 (18–20). EI vs C on +auto at the chosen lrs: 20 vs 17.
+- The applicable-tactic rate barely moves (8.7–10.9%). One round of ~700 found pairs does not change candidate quality much.
+- P1 gate: the non-empty-frontier share of unsolved searches is ≤ 1.3% for every policy, far below 10%. **P1 stays parked.**
+
+**Round 2** launched 18 Dec ~03:58 with p2EI1_atomic_lr0.0003 and p2EI1_auto_lr5e-05 on the same 20k pool, LOG_FAIL=true (failed tactics + Lean messages kept in the tree dump for track C; search behaviour unchanged). Fine-tune round 2 then uses the dev-chosen lrs above on cumulative pairs (rounds 1+2, shortest proof per theorem), from round-0 weights; the locked test compares v1, C (chosen lr) and EI-r2.
