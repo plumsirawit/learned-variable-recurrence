@@ -73,24 +73,35 @@ def file_states(R, rel):
 PREFIX_OK = set()
 
 
-def file_states_tx(R, rel):
+SETUP_F = None                                    # append-only setup log (Codex C00 accounting), set in main
+
+
+def file_states_tx(R, rel, stage="initial", n_sel=None):
     """Codex C00 follow-up (18 Dec): file_states may itself span a REPL restart (e.g. a slow header times out), which
     would mix handles from a dead process with live ones. Build transactionally: if the epoch changes during the
     build, discard everything (incl. PREFIX_OK) and retry once from scratch; on a second failure the file is
-    reported unavailable (counted). Setup time is accounted in STATS["setup_s"]."""
-    t0 = time.time()
+    reported unavailable. Every attempt is logged to SETUP_F (one JSON line per setup/rebuild, also on failure);
+    STATS is cleared by search(), so it is not the place for setup accounting. Stage "within" is already inside the
+    search wall time (do not add it twice)."""
+    t0 = time.monotonic(); e_start = R.n_restarts; status, states, lines, err, n_try = "unavailable", {}, [], None, 0
     try:
         for attempt in range(2):
-            e0 = R.n_restarts
+            n_try += 1; e0 = R.n_restarts
             states, lines = file_states(R, rel)
             if R.n_restarts == e0:
-                return states, lines
-            PREFIX_OK.clear()
-            STATS["setup_restart"] = STATS.get("setup_restart", 0) + 1
-        STATS["setup_unavailable"] = STATS.get("setup_unavailable", 0) + 1
-        return {}, lines
+                status = "ok"; break
+            PREFIX_OK.clear(); states = {}
+        return states, lines
+    except Exception as e:
+        status, err = "error", repr(e)[:300]; PREFIX_OK.clear()
+        raise
     finally:
-        STATS["setup_s"] = round(STATS.get("setup_s", 0) + time.time() - t0, 1)
+        if SETUP_F is not None:
+            SETUP_F.write(json.dumps({"file": rel, "stage": stage, "s": round(time.monotonic() - t0, 2),
+                                      "attempts": n_try, "epoch_changes": R.n_restarts - e_start, "selected": n_sel,
+                                      "handles": len(states), "prefix": len(PREFIX_OK) if status == "ok" else 0,
+                                      "status": status, "error": err}) + "\n")
+            SETUP_F.flush()
 
 
 def prefix_states(R, lines, top):
@@ -402,21 +413,23 @@ def main():
     if sp.get("dump"):
         import gzip
         tree_f = gzip.open(out / f"trees_{sp.get('shard', 0)}.jsonl.gz", "at")   # multi-member gzip, append-safe
+    global SETUP_F
+    SETUP_F = open(out / f"setup_{sp.get('shard', 0)}.jsonl", "a")
     R = Repl(timeout=sp.get("tac_timeout", 10))
     n = solved = verified = 0
     for rel in files:
         R._start()                                         # fresh process per file
         guard = sp.get("restart_guard", True)
         try:
-            states, lines = (file_states_tx if guard else file_states)(R, rel)
+            states, lines = (file_states_tx(R, rel, "initial", len(by_file[rel])) if guard else file_states(R, rel))
         except Exception as e:
             print(rel, "file error", e, flush=True); continue
         cache = {"epoch": R.n_restarts, "states": states}
 
-        def fresh_states(rel=rel, cache=cache):
+        def fresh_states(rel=rel, cache=cache, stage="within"):
             if cache["epoch"] != R.n_restarts:
                 try:
-                    cache["states"] = file_states_tx(R, rel)[0]
+                    cache["states"] = file_states_tx(R, rel, stage, len(by_file[rel]))[0]
                 except Exception:
                     cache["states"] = {}
                 cache["epoch"] = R.n_restarts
@@ -426,7 +439,7 @@ def main():
             if (rel, t["decl_line"]) in done_keys or t["decl_line"] not in states:
                 continue
             if guard and cache["epoch"] != R.n_restarts:            # REPL restarted during an earlier theorem
-                fresh_states()
+                fresh_states(stage="between")
             cur = cache["states"] if guard else states
             if t["decl_line"] not in cur:
                 continue
