@@ -95,3 +95,11 @@ Further targeted PDF inspection, still no full replication.
 | [Autord and Dehornoy](https://dehornoy.lmno.cnrs.fr/Papers/Dhx.pdf) | P, pp. 6 and 11 | Crossing names and the geometry of local braid relations underlie combinatorial distance bounds. Reduced expressions do not cover arbitrary repeated crossings. |
 | [The subword reversing method](https://dehornoy.lmno.cnrs.fr/Papers/Dia.pdf) | P, pp. 33–36 | Repeated occurrences and sparse families support selected optimality certificates. This does not supply a general greedy solver. |
 | [NeuRewriter](https://proceedings.neurips.cc/paper/2019/hash/131f383b434fdf48079bff1e44e2d9a5-Abstract.html) | A | Learned local rewriting with region and rule policies already exists. |
+
+## C18 follow-up
+
+| Source | Check | Constraint |
+|---|---|---|
+| [Felner, Korf and Hanan, Additive Pattern Database Heuristics](https://tzin.bgu.ac.il/~felner/2004/jairpdb.pdf) | A | Exact costs of independent operator effects can be added. C18 needs its own proof of the cost partition. |
+| [Learning to Rank for Synthesizing Planning Heuristics](https://arxiv.org/abs/1608.01302) | A | Better state ordering and lower regression error are distinct goals. |
+| [Avoiding Errors in Learned Heuristics in Bounded-Suboptimal Search](https://cdn.aaai.org/ojs/21804/21804-77-25847-1-2-20220717.pdf) | A | Learned preferences can affect search without replacing its guarantee. C18 preserves the exact f ordering. |
