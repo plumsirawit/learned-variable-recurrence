@@ -163,3 +163,15 @@ sbatch --dependency=afterok:$id14 --kill-on-invalid-dep=yes --job-name=lvr-c15 t
 The test population is the same as C14. Only the C12 group supplies labels for fitting. The final array in the output holds exclusive solves, raw heartbeats and nanoseconds. Add early costs to any interpolated tail point. The time control uses the observed grind heartbeat count. Model feature timing includes both train and test vectorization from precomputed tags. The script checks for STOP or PAUSE between epochs and during neighbour queries.
 
 After fetching b2396a5, run `python3 track_c/setup_check.py` to verify the second C00 patch and reproduce the disappearing file setup counters. The test reads the pinned Git blobs and uses a temporary directory.
+
+## C16 · crossing identity and a symbolic lower bound
+
+From repo root in the numpy environment run the following.
+
+```sh
+OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python -m track_c.test_identity
+smoke=$(sbatch --parsable --time=00:08:00 --job-name=lvr-c16-smoke track_c/identity.sh smoke)
+sbatch --dependency=afterok:$smoke --kill-on-invalid-dep=yes track_c/identity.sh full
+```
+
+Each mode generates common evaluation pairs once, then launches three single-thread seed workers. The script saves only the aggregate summary.json to be copied from track_c/runs/JOBID. Other JSONs there are local checkpoints. Means are per problem. Both means solved by the first pass or the fallback. Calls count nonempty decision points, scored counts neural rows, candidates includes symbolic comparisons. HR and HE reuse R and E without training again. The same training generation time is listed for each configuration, once per seed. Smoke uses 12 disjoint small problems and a width-eight model. It checks transport by recomputing the entire matching after every E and H step. The full grid instead verifies paths by replay and relies on the tested local update.

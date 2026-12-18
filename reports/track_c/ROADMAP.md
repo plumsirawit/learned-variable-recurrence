@@ -36,3 +36,7 @@ The confidence controller failed in [C03](experiments/C03.md), but [C05](experim
 ## After the portfolio studies
 
 [C11](experiments/C11.md) shows the importance of mixing fixed policies at the same cost. [C12](experiments/C12.md) changes the reachable outcomes, but its small classifier loses even to the fixed probe continuation. Stop investing in this feedback representation. [C13](experiments/C13.md) suggests that verifier cost control may merit study with explicit per-goal fallbacks. Replicate the two execution signals in [C14](hypotheses/C14.md) before considering online deployment work. Include aesop as a strong root solver in any follow-up. Keep the hard goals in the denominator.
+
+## Two new discriminators
+
+[C15](hypotheses/C15.md) holds the hidden network fixed and changes how it estimates marginal yield on real project-train goals. The strongest discriminator is against separate estimates of successes and heartbeats with the same population optimum. [C16](hypotheses/C16.md) probes a different possible source of effective recurrence, preserving object identity during exact rewrites. A non-neural solver gets the very same tracking mechanism. Pay attention to performance when scaling the number of actions independently of the word length.
