@@ -73,6 +73,26 @@ def file_states(R, rel):
 PREFIX_OK = set()
 
 
+def file_states_tx(R, rel):
+    """Codex C00 follow-up (18 Dec): file_states may itself span a REPL restart (e.g. a slow header times out), which
+    would mix handles from a dead process with live ones. Build transactionally: if the epoch changes during the
+    build, discard everything (incl. PREFIX_OK) and retry once from scratch; on a second failure the file is
+    reported unavailable (counted). Setup time is accounted in STATS["setup_s"]."""
+    t0 = time.time()
+    try:
+        for attempt in range(2):
+            e0 = R.n_restarts
+            states, lines = file_states(R, rel)
+            if R.n_restarts == e0:
+                return states, lines
+            PREFIX_OK.clear()
+            STATS["setup_restart"] = STATS.get("setup_restart", 0) + 1
+        STATS["setup_unavailable"] = STATS.get("setup_unavailable", 0) + 1
+        return {}, lines
+    finally:
+        STATS["setup_s"] = round(STATS.get("setup_s", 0) + time.time() - t0, 1)
+
+
 def prefix_states(R, lines, top):
     """Harness v2 (18 Dec): allTactics proof states lack the file's own earlier declarations (track C finding).
     Re-create each start state in an environment built from the file prefix: elaborate the file chunk by chunk
@@ -382,17 +402,17 @@ def main():
     n = solved = verified = 0
     for rel in files:
         R._start()                                         # fresh process per file
+        guard = sp.get("restart_guard", True)
         try:
-            states, lines = file_states(R, rel)
+            states, lines = (file_states_tx if guard else file_states)(R, rel)
         except Exception as e:
             print(rel, "file error", e, flush=True); continue
         cache = {"epoch": R.n_restarts, "states": states}
-        guard = sp.get("restart_guard", True)
 
         def fresh_states(rel=rel, cache=cache):
             if cache["epoch"] != R.n_restarts:
                 try:
-                    cache["states"] = file_states(R, rel)[0]
+                    cache["states"] = file_states_tx(R, rel)[0]
                 except Exception:
                     cache["states"] = {}
                 cache["epoch"] = R.n_restarts
