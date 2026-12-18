@@ -129,3 +129,4 @@ toy-C00P	post-1b64be3	scanner	corrected	Removal initially left an extra space. R
 25321893	78173a4	C00P late	dependency	afterok 25320522, same C21 outcomes excluding flagged source starts
 25321880	78173a4	C00P primary	complete	C13 threshold sensitive, original failure stands. C14b survives 402/415. C17 negative. C19 49/54 and no remaining replay failures
 25321891	78173a4	C00P early	complete	C08 cutoff 40 unchanged. C08 learned, C09, C11 remain negative
+25321892	78173a4	C00P refits	complete	C12, C15 and C20 learned decisions remain negative. All C20 count bins unchanged

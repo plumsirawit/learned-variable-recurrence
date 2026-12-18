@@ -44,6 +44,6 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through 1c84b99. Only Track
 | Study | Euler jobs | Decision pending |
 |---|---|---|
 | [C21](hypotheses/C21.md) | 25320458 → 25320522 | Separate live allocation and eight-action census. Reserve 501 files. |
-| [C00P](experiments/C00P.md) | 25321880, 25321891, 25321892 and 25321893 | Source placement sensitivity. Last job waits for C21 readout. |
+| [C00P](experiments/C00P.md) | 25321893 | All earlier refits complete. Final sensitivity after C21 readout. |
 
 C21 four-file smoke passed, 3,855 planned starts. Check Slurm completion and verify aggregate manifests before readout. No GPU recommendation.
