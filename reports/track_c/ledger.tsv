@@ -63,3 +63,7 @@ toy-C10	pre-C10	C10 rounding	fixed	First j with round(j/20*2)=2 is 15, corrected
 25313622	4100cd1	C00 upstream fixture	submitted	2 CPUs 20G 60G temporary 1h cap. Public four-line functional reproduction only
 C00b	1fc45e4	guard audit	reproduced	Prefix construction across epochs and missing line in extracted record. See handoff proposal
 25313622	4100cd1	C00 upstream fixture	failed	3/4 verified on control, failed attempts have no kind. Record missing fields explicitly in repetition
+25310842	fd55016	C08 collection	success	1698s elapsed 5892 CPU-s 12282916 KiB peak. 990/1024 files complete
+25311779	2c45eb7	C09 Mathlib	negative	60s elapsed 50.875 CPU-s 253836 KiB peak. 154/155 reachable with fixed pair
+25311957	2c45eb7	C11 Mathlib	negative	All C09 totals reproduced. I1 minus envelope −0.374 pp, no learned point above envelope
+25313956	9add547	C00 upstream fixture	retry	Explicit accounting of missing failure kinds
