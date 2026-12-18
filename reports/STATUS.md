@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-18 22:32: Codex C00 follow-up accepted (decl_line join key, kind=error, seq-order check; transactional file setup under restart_guard; goal check after replay). R-tok stage 1 at 22:31: B16 lr1e-4 step 20k dev_nll_char 0.794, S16 0.803 @20k, C 0.788 @10k (C runs ~2x slower per step in wall time).
 - 2026-12-18 20:45 CET B2 DONE: Goedel-Prover-V2-8B pass@8 miniF2F Test 152/244 (62.3%); BFS 127; union 163.
   Harness-v2 dev (+auto): v1 81 / C 88 / EI2 92 (v1-harness dev: 21/17/21); EI2 vs C n.s. on dev (24/20).
   Atomic v2 dev: EI2 running; v1 + C crashed (my m4_search edit, fixed 20:44) → rerun queued (lvr-jobs:hv2rr).
