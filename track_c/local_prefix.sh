@@ -31,6 +31,9 @@ tr ':' '\n' < "$base/lean-path" | while read -r lib; do
   fi
 done
 date -Is
+if [[ $1 == c00 ]]; then
+  exec bash track_c/repl_check.sh
+fi
 if [[ $1 == guarded ]]; then
   bash track_c/prefix.sh smoke
   exec bash track_c/prefix.sh full
