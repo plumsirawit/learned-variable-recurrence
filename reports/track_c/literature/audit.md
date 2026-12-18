@@ -103,3 +103,5 @@ Further targeted PDF inspection, still no full replication.
 | [Felner, Korf and Hanan, Additive Pattern Database Heuristics](https://tzin.bgu.ac.il/~felner/2004/jairpdb.pdf) | A | Exact costs of independent operator effects can be added. C18 needs its own proof of the cost partition. |
 | [Learning to Rank for Synthesizing Planning Heuristics](https://arxiv.org/abs/1608.01302) | A | Better state ordering and lower regression error are distinct goals. |
 | [Avoiding Errors in Learned Heuristics in Bounded-Suboptimal Search](https://cdn.aaai.org/ojs/21804/21804-77-25847-1-2-20220717.pdf) | A | Learned preferences can affect search without replacing its guarantee. C18 preserves the exact f ordering. |
+
+[Gagliolo and Schmidhuber](https://sferics.idsia.ch/pub/juergen/gagliolo-amai837.pdf) (A) already learn online shares in dynamic algorithm portfolios. C20 asks about first-action complementarity with complete offline feedback and a two-call cap.

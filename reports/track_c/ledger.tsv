@@ -104,3 +104,5 @@ toy-C18	c603385	projection	success	Exhaustive length 5 B+4 and length 4 B+5. Bou
 25319112	26ef100	C19 live	submitted	After toy success, three CPUs 18G temporary 60G, separate clean replays for claimed successes
 toy-C19	3fde056	C19 cost checks	corrected	First fixture shared its action list between arms. Isolated the lists and asserted reported labels independently. Failure and mismatch tests pass
 25319231	3fde056	C19 analysis	dependency	1 CPU 3G 20m afterok 25319112
+25319340	2b993f5	regression	success	All shell syntax checks, toy Python scripts, pinned reproductions and report format checks passed
+25319112	2b993f5	C19 smoke	success	4/4 files 20 sites. 1024 main files 5408 sites, alternating first arm
