@@ -194,3 +194,7 @@ sbatch --dependency=afterok:$rw --kill-on-invalid-dep=yes track_c/rewrite_report
 ```
 
 An optional collection ID after rewrite resumes the same directory with matching checksums. The toy regression checks both orders, successful direct closure, an unknown name and an ineligible non-equation. The scorer gets only the two post-rewrite expression tapes. Training reuses the optimizer from pairs.py with one sigmoid output and a dense 32-column feature matrix. No learned tactic generation or raw term text enters network inputs.
+
+## C18 · projected braid costs and cross-group testing
+
+Run `OPENBLAS_NUM_THREADS=1 track_c/runs/venv/bin/python -m track_c.test_project` and `sbatch track_c/project.sh 25317329`, substituting the full C16 output directory ID. This reuses the earlier evaluation manifest for B+4 pair exclusions only. The job generates new pairs once, rebuilds the three frozen E models and times all six methods per seed. P and H denote A* with projection and weighted crossing bounds, respectively. Greedy denotes C16 H. A suffix E on an A* arm orders newly generated siblings before insertion. The two greedy baselines have depth caps per direction and the same overall maximum of 320 never binds. Their 40-expansion counts exclude successes after 40 combined steps. All times use full rollouts. Raw checkpoints stay in the ignored job folder.

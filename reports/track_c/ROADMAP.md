@@ -40,3 +40,9 @@ The confidence controller failed in [C03](experiments/C03.md), but [C05](experim
 ## Two new discriminators
 
 [C15](hypotheses/C15.md) holds the hidden network fixed and changes how it estimates marginal yield on real project-train goals. The strongest discriminator is against separate estimates of successes and heartbeats with the same population optimum. [C16](hypotheses/C16.md) probes a different possible source of effective recurrence, preserving object identity during exact rewrites. A non-neural solver gets the very same tracking mechanism. Pay attention to performance when scaling the number of actions independently of the word length.
+
+## Stronger counterfactuals after C16
+
+1. [C16V](experiments/C16V.md) found that a simple admissible search already beat the successful network at similar elapsed cost. Prefer testing a learned decision *inside* conventional search. [C18](hypotheses/C18.md) tests that decision with a stronger decomposition and a new number of strands.
+2. [C17](hypotheses/C17.md) tests variable correspondence in real Mathlib branches. Explicit premise access is part of the intervention. Transfer requires a subsequent problem with no oracle slate and a fixed retrieval control.
+3. If these fail, avoid scaling the braid model. On real proofs prioritize state tracking under changed scopes, per-file setup measurement, and making more useful actions reachable per unit verifier time. Supplying exact correspondence may be impractical in open search. Measure the cost and error of producing the correspondence itself.

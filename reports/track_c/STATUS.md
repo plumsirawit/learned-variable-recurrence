@@ -23,16 +23,16 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through b2396a5. Only Track
 - [C12](experiments/C12.md) observed effects lose to status alone. Keeping simp before grind gains 28 and loses zero, short of the 30 discordances required.
 - [C13](experiments/C13.md) the count rule saves 47.03% of raw heartbeats at 95.31% exclusive recall. The lower bound 89.63% fails the 90% floor.
 
+- [C16](experiments/C16.md) transported crossing identity solves 89.63% vs 45.53% position and 75% greedy symbolic at n15 d20. [C16V](experiments/C16V.md) confirmed all 3,000 decisions and 2,373 distinct Lean proofs. A* solved 955 vs 896.3 per thousand in less time. Keep this as a synthetic representation result only.
+- New upstream [setup accounting note](../handoff/proposals/2026-12-18_c00_accounting.md) reproduces per-search erasure of initial setup costs and unavailable file counters. No production code changes on this branch.
+
 ## Current work
 
-[C14](hypotheses/C14.md) replicates these two signals on the next disjoint train files, Slurm 25316757. No threshold changes or pooling. No GPU recommendation.
+| Study | Euler jobs | Decision pending |
+|---|---|---|
+| [C14](hypotheses/C14.md) | 25316757 → 25316948 | Single replication on all remaining 975 eligible files. No pooling. |
+| [C15](hypotheses/C15.md) | 25316757 → 25317073 | Direct vs factorized learned yield on the same group, C12 training only. |
+| [C17](hypotheses/C17.md) | 25318113 → 25318200 | Variable identity on 7,943 planned Mathlib proof starts with oracle rewrite premises. |
+| [C18](hypotheses/C18.md) | 25318591 | Neural sibling ordering under exact projected costs on B+5. |
 
-All four smoke files passed. 975 main files remain in the eligible population. C14 analysis 25316948 and [C15](hypotheses/C15.md) yield ranking 25317073 depend on the same collection. The latter estimates expected success per unit cost on C12 survivors of rfl and grind. Treat these reports as correlated. [Setup accounting note](../handoff/proposals/2026-12-18_c00_accounting.md) sent via Git.
-
-[C16](hypotheses/C16.md) tests whether transporting persistent crossing identities improves proof policy extrapolation over position-based features and an explicit inversion rule. Smoke 25317306 and conditional grid 25317329. The length-five transport, parity and bound checks passed locally.
-
-[C16 results](experiments/C16.md) passed on B+4. Transported crossing identity gives 89.63% vs position 45.53% and symbolic 75.00% at n15 d20. The cheap symbolic rule merits a stronger search control. No direct evidence yet for transfer or learned alignment.
-
-[C16V](hypotheses/C16V.md) job 25317928 compares a conventional A* solver and checks primary E certificates. [C17](hypotheses/C17.md) tests the alignment principle on Mathlib equations with oracle rewrite terms. Toy Lean test passed. Collection 25318113.
-
-[C16V audit](experiments/C16V.md) compiled 2,373 distinct Lean paths. A* reaches 955 vs 896.3 in less CPU wall time. Preserve C16 only as a representation result. C17 smoke 4/4 successful, 7,943 planned sites, analysis 25318200.
+Both four-file smoke pools passed. Check Slurm completion and verify aggregate manifests before readout. No GPU recommendation.
