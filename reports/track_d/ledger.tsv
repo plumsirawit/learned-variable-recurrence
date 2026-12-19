@@ -199,3 +199,11 @@ D1-E22-leaf	a10a90e	complete	0.21	0	5.16	-	12_of_12_twice_client_cpu_only	tau-po
 D1-E21-coordinates	09a2436	complete	409.02	0	112.15	17,29	112_clipped_updates	coordinates.log
 D1-E17-38M-eval	d4b76a9	complete	8202.42	0	1580.80	17	512x3	recipe-large-eval.log
 D1-E17-38M-audit	d4b76a9	complete	81.87	0	23.62	17	512x3	recipe-large-audit.log
+D1-E23-data	4afc8b6	complete	67.18	0	32.22	29,41	initial_exposure_only	joint-data.log
+D1-E23-audit	4afc8b6	complete	11.64	0	10.53	29,41	goal_reuse_detected	joint-audit.log
+D1-E15-S17-check	bc84982	complete	14636.42	0	3716	17	86_of_8192_7_extra	novel-S17-check.log
+D1-E17-11M-stage1-eval	95963c3	complete	4657.64	0	865.16	17	512x3	recipe-pilot-stage1-eval.log
+D1-E17-11M-stage1-audit	95963c3	complete	45.90	0	14.86	17	512x3	recipe-pilot-stage1-audit.log
+D1-E23-filter1	75166d7	aborted	14.22	0	8.09	29	seed_mismatch	disjoint.log
+D1-E23-filter2	75166d7	complete	60.18	0	29.15	29,41	exact_C_and_disjoint_H	disjoint-v2.log
+D1-E23-filter-audit	75166d7	complete	11.84	0	11.45	29,41	0_prompt_collisions	disjoint-audit.log
