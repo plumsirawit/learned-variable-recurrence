@@ -14,6 +14,15 @@ Status: concluded on dev (NLL + proof search). One seed. S16P is post hoc. No lo
 
 **Noise note (19 Dec 10:35).** A re-run of the same C model proved 92, against 84 for the first run (46 discordant theorems; union 111). Single dev runs are noisy at about ±5 proofs. Pooled C (R = 2) vs S16P: +15, p = 0.035. The recommendation stands and is now firmer. Practical corollary for engineering: independent re-sampling of the same policy is a strong, cheap baseline (84 → 111 at 2× budget). Compare any representation or architecture change against a budget-matched repeated search.
 
+**Final R = 3 result (19 Dec 16:20, rtok_protocol Amendments 2–3; reports/prover/rtok_rep.json).** Verified proofs per
+run on 710 dev theorems: C 84 / 92 / 87 (mean 87.7, pass@3 125); CP (chars + pointer) 81 / 83 / 86 (83.3, 118);
+S16P 73 / 68 / 69 (70.0, 100). Sign-flip permutation tests: C − S16P +17.7, p = 0.004; C − CP +4.3, p = 0.46;
+CP − S16P +13.3, p = 0.036. Consequences for the recommendations:
+- (1) holds, now at R = 3: chars beat seg16 + pointer significantly.
+- (3) is narrowed: **the pointer is a repair for subword vocabularies, not an addition to chars.** On chars it gives
+  no gain in NLL (0.612 vs 0.609) or search (−4.3, n.s.); the char model already spells context names.
+- Do not add the pointer to a char decoder for the sake of accuracy.
+
 ## Search evidence (710 dev theorems, +auto, M4 settings, GPU alone)
 
 | arm | verified | vs C (only arm / only C, McNemar p) | search wall (sum over theorems) |

@@ -275,3 +275,13 @@ Char model plus the identifier pointer (CP; 5.28M params; same data, steps and l
   conservative for CP.
 - Pick: CP lr1e-3 (lower NLL). The pre-registered decision is by search (Amendment 2/3: CP vs C, R = 3, sign-flip
   permutation test); the search runs are queued.
+
+## 12. Final R = 3 search comparison (2026-12-19 16:20 CET)
+See rtok_protocol "Result of Amendments 2–3" for the table and tests. In short: C 87.7 ≥ CP 83.3 (n.s.) > S16P 70.0 (C − S16P p = 0.004).
+- **Incidents during this block (fixed; affected runs redone with identical settings):**
+  - The CP search crashed at load. m4_search routed every `ptr` run without a `tok` key to the Q3 PtrGen class. It
+    now dispatches by checkpoint keys.
+  - S16P rep3 hit GPU OOM. Sixteen shards' caching allocators held up to 6 GB each. m4_search now empties the cache
+    after each sampling call and retries on OOM.
+- **What stopped searches:** the frontier emptied (mean 3 expansions on unsolved theorems). The clock budget never bound.
+  The bottleneck is candidate validity, not search time.

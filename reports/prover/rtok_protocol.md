@@ -108,3 +108,25 @@ therefore dominated by search sampling noise (run-to-run SD of at least ~5 proof
 - Also reported: pass@3, i.e. the union over the R runs. This is a 3× search-budget number and is labelled as such.
 - Already available: C × 2, S16P × 1, the portfolio × 1. Queued: C × 1, S16P × 2, and CP × 2 after its first search.
 - Earlier single-run readings (rtok_audit §8–9) are kept as recorded but superseded by the R = 3 analysis.
+
+## Result of Amendments 2–3 (2026-12-19 16:20 CET; scripts/rtok_rep_analysis.py → reports/prover/rtok_rep.json)
+| arm | runs (verified / 710) | mean | pass@3 |
+|---|---|---|---|
+| C lr1e-3 | 84, 92, 87 | 87.7 | 125 |
+| CP lr1e-3 | 81, 83, 86 | 83.3 | 118 |
+| S16P lr1e-3 | 73, 68, 69 | 70.0 | 100 |
+
+Sign-flip permutation (100k, two-sided): C − S16P +17.7 p = 0.0036; C − CP +4.3 p = 0.46; CP − S16P +13.3 p = 0.036;
+C − mix (R 3/1) +0.7 p = 0.96; C − S16 +28.7 p = 0.0001; C − B16 +24.7 p = 0.0002.
+
+- **S2b decision rule (CP > C, p < 0.05): not met.** The pointer does not help the char model (NLL 0.612 vs 0.609;
+  search −4.3, n.s.).
+- **Stage-1 S16P vs C:** now significant in favour of chars (it was n.s. on single runs).
+- **S2a portfolio:** no gain over C.
+- Search was not clock-limited in any arm: mean expansions on unsolved theorems 2.8–3.9 of 32, and no theorem hit
+  max_s. Unsolved searches end because the frontier empties: every candidate fails in Lean.
+- Deviations: the CP search crashed once at load and S16P rep3 once on GPU OOM. Both were fixed and the runs redone
+  with identical settings; the crashed outputs are kept aside (rtok_audit §11–12).
+
+**R-tok stage 2 is closed for S2a/S2b.** S2c (constrained decoding) stays a design item. §10 notes that its ceiling is
+small, at about 15% (parse) + 18% (names) of real failures.
