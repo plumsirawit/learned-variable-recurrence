@@ -39,3 +39,7 @@ Total completed Track D usage 4.3190 exclusive GPU hours across all work. Scalin
 ## 16:04 UTC · doubled exposure and shared intermediate goals
 
 The [24,000-step comparison](scaling/capacity.md) yielded 28 and 26 proofs for 11M and 38M. The latter had no gain beyond controls. The [second-step check](scaling/second_step.md) found four distinct neural wins across all eight checkpoints. A smaller-corpus contrast remains. [E9](training/diversity.md) and [E11](training/teacher.md) generation completed. Lean replay and the E12 replication are in progress.
+
+## 16:09 UTC · supply and optimization sensitivity
+
+The rate sensitivity checks the unselected three fits on CPU. The E12 repeat ticket cost 0.1899 hours, now included in the cumulative scaling charge of 2.1213 hours. The E11 scratch model reached 64 of 1,024 training sites and copied 48 of those actions verbatim. [E15](training/novel.md) targets 8,192 additional training goals outside the E7 file pool. The screened rollout queue waits for the completion of the intervening work. There is no teacher or self-training update yet.

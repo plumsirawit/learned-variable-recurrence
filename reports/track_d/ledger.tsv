@@ -119,3 +119,7 @@ D1-E9-wide-J	46b866c	complete	654.41	0.1915	689	17	in_loop_CPU	wide-J.log
 D1-E9-cal	cdad98b	complete	283.76	0	80.39	17	wide-T10_J10	wide-calibrate.log
 D1-E9-decode	cdad98b	complete	139.31	0.0421	151	20261220	14496_slots_gen_CPU	decode.log
 D1-E11-rollout	2749aa3	complete	134.04	0.0461	166	-	2048_slots_gen_CPU	supply.log
+D1-E14-alternate	9b22699	running	NA	0	NA	17	pending	capacity-alternate-eval.log
+D1-E12-repeat	dde5fc9	complete	657.96	0.1899	684	29	T_and_J_in_loop_CPU	repeat.log
+D1-E15-pre	bc84982	complete	9.79	0	9.79	-	8192_pinned	novel-pre.log
+D1-E15-H	bc84982	complete	5.46	0	4.59	-	1875_reused	novel-H.log
