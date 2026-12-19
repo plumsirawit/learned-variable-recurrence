@@ -26,6 +26,9 @@ if test -e "$DROOT/priority-pretrain"; then
     cutoff-Distill-draw3) bash track_d/pretrain_series.sh confirm >> "$DROOT/pretrain-series.log" 2>&1 ;;
   esac
 fi
+if test -e "$DROOT/priority-transfer" && [ "${1:-}" = cutoff-Distill-draw4 ]; then
+  bash track_d/transfer_series.sh >> "$DROOT/transfer-series.log" 2>&1
+fi
 # Optional E14 priority interleave. The preceding reference ticket has returned.
 if [ "${1:-}" = wide-J ] && [ -e "$DROOT/priority-capacity" ] && ! test -e "$DROOT/capacity/started"; then
   mkdir -p "$DROOT/capacity"
@@ -72,6 +75,7 @@ case "${1:-mixed}" in
   cutoff-Distill-draw[234]|cutoff-RL-draw[234]) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   cutoff-Distill-restart|cutoff-Distill-continue|cutoff-RL-continue|cutoff-RL-restart) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   terminal) hours=0.5; module=track_d.terminal_fit; job=d1-e13-fit ;;
+  transfer-tune|transfer-confirm) hours=0.5; module=track_d.transfer; job="d1-medium-$1" ;;
   pretrain-tune[36]|pretrain-confirm29|pretrain-confirm41|pretrain-reference) hours=0.5; module=track_d.pretrain; job="d1-medium-$1" ;;
   density-17|density-29) hours=0.5; module=track_d.density_fit; job="d1-e19-$1" ;;
   recipe-pilot|recipe-large) hours=0.5; module=track_d.recipe_fit; job="d1-e14-$1" ;;

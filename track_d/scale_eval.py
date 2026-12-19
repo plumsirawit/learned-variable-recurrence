@@ -23,6 +23,9 @@ def load(run):
         raise ValueError('training incomplete')
     model = Decoder(Config(**z['spec']['config']))
     model.load_state_dict(z['model'])
+    if 'width_mode' in z['spec']:
+        from .width import configure
+        configure(model,z['spec']['width_mode'],initialize=False)
     model.eval()
     return model
 

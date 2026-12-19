@@ -17,11 +17,14 @@ from .mixed import check_lock, pids
 from .model import Decoder
 from .recipe_data import ARMS, BATCH, OUT, PHASE, SEED, STEPS
 from .train import PAD
+from .width import configure, groups, set_rate
 
 
 def rate(step, phase=PHASE, steps=STEPS, peak=.001):
     i, length = (step, phase) if step <= phase else (step-phase, steps-phase)
-    warm = round(.05*length)
+    if length<2:
+        raise ValueError("stage requires warmup and decay")
+    warm = max(1, round(.05*length))
     return peak*min(i/warm, .55+.45*math.cos(math.pi*max(0, i-warm)/(length-warm)))
 
 
@@ -80,7 +83,7 @@ def panels(model, inputs):
     return result
 
 
-def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak=.001):
+def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak=.001, mode='standard'):
     test = toy is not None
     if test:
         cfg, phase, steps, folder = toy
@@ -94,6 +97,7 @@ def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak
     data = bundle['data']
     device = data.device
     model = Decoder(cfg).to(device)
+    ratios = configure(model,mode,initialize=True) if mode!='standard' else {}
     ids = bundle['draws'][arm]
     if ids.shape != (steps, BATCH):
         raise ValueError('incompatible schedule')
@@ -104,8 +108,12 @@ def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak
                 lr=peak, batch=BATCH, window=384, objective=arm, alphabet=meta['alphabet'],
                 data_sha256=meta['sha256'], precision='fp32' if test else 'bf16')
 
+    if mode!='standard':
+        spec['width_mode'] = mode
+
     def optimizer():
-        return torch.optim.AdamW(model.parameters(), betas=(.9,.95), weight_decay=.1, fused=not test)
+        parameters = groups(model,ratios) if ratios else model.parameters()
+        return torch.optim.AdamW(parameters, betas=(.9,.95), weight_decay=.1, fused=not test)
 
     opt = optimizer()
     stats = dict(step=0, wall_s=0., cpu_s=0., targets=0, nonpad=0, positions=0, contended=False,
@@ -133,8 +141,7 @@ def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak
         i = j+1
         if j == phase:
             opt = optimizer()
-        for group in opt.param_groups:
-            group['lr'] = rate(i, phase, steps, peak)
+        set_rate(opt,rate(i, phase, steps, peak))
         x, y = data[ids[j]].long().unbind(1)
         opt.zero_grad(set_to_none=True)
         mark = i in (1, phase, phase+1, steps) or i%400 == 0
