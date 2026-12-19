@@ -42,3 +42,5 @@ E8a. `THREADS=1 CORES=1-5 bash track_d/cpu.sh unittest track_d.test_cleanup trac
 After D0-E3 replay, `THREADS=1 CORES=11 bash track_d/cpu.sh track_d.valid_report` emits aggregates. Use argument `Distill` for the checkpoint-specific interim result. The output excludes scripts, prompts and statement identifiers.
 
 Data v2. Run `THREADS=1 CORES=11 bash track_d/cpu.sh unittest track_d.test_expanded` and `THREADS=1 CORES=11 bash track_d/cpu.sh track_d.expanded` after v1. The selector verifies the pinned site counter. Never open additional sources beyond the computed bound.
+
+E5 resource audit via `THREADS=1 CORES=11 bash track_d/cpu.sh track_d.memory_check`. For E9, use the same CPU wrapper for `unittest track_d.test_cache` and `track_d.diversity` to measure both training schedules. Launch separate locked GPU jobs via `bash track_d/queue.sh wide-T` and `bash track_d/queue.sh wide-J`. These names denote the larger data pool. Parameter counts match E7.

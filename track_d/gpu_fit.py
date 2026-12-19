@@ -56,7 +56,7 @@ def losses(logits,x,y,joint):
     return objective,total.detach(),n
 
 
-def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None):
+def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROOT):
     begin = time.monotonic()
     folder = ROOT/name
     folder.mkdir(exist_ok=True)
@@ -68,7 +68,7 @@ def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None):
     peak = int(name.rsplit('-',1)[1])*1e-4
     spec = dict(seed=17,config=asdict(cfg),params=sum(p.numel() for p in model.parameters()),
                 batch=batch,lr=peak,steps=steps,window=cfg.context-64,precision='bf16',
-                data_sha256=json.loads((ROOT/'data_summary.json').read_text())['pairs_sha256'])
+                data_sha256=json.loads((dataset/'data_summary.json').read_text())['pairs_sha256'])
     if curriculum:
         spec.update(objective=curriculum,window=384,alphabet=sha((ROOT/'alphabet.json').read_bytes()))
     stats = dict(step=0,wall_s=0.,cpu_s=0.,targets=0,nonpad=0,positions=0,attention_cells=0,
@@ -149,6 +149,10 @@ def main(mode="fit"):
     if torch.cuda.device_count()!=1 or not torch.cuda.is_bf16_supported():
         raise SystemExit('require one BF16 GPU')
     torch.cuda.set_per_process_memory_fraction(.65)
+    if mode in ('wide-T','wide-J'):
+        from .diversity import train
+        train(mode,guard)
+        return
     raw=(ROOT/'pairs.json').read_bytes()
     if sha(raw)!=json.loads((ROOT/'data_summary.json').read_text())['pairs_sha256']:
         raise ValueError('input mismatch')
