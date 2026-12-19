@@ -72,6 +72,10 @@ def axiom_ok(log, name, returncode):
 def certify(prefix, name, tac):
     if not SAFE.fullmatch(tac) or BAD.search(tac) or name in tac.split():
         return dict(why='unsupported', seconds=0.)
+    return _compile(prefix,name,tac)
+
+
+def _compile(prefix,name,tac):
     code = prefix+tac+'\n#print axioms '+name+'\n'
     begin = time.monotonic()
     with tempfile.NamedTemporaryFile('w',dir=ROOT,suffix='.lean') as f:

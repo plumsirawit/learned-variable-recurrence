@@ -1,0 +1,9 @@
+# D1-E8a · Can a first tactic help a fixed finisher?
+
+Frozen before checking. D1-E6 found zero residual solves in 453 one-step attempts per arm. The data are human next tactics, many of which open further goals. The E5 grammar accepts only 139 of the 453 corresponding first human actions. Separate poor coverage, intermediate progress and the ability to finish.
+
+Reuse E5's 453 development misses. For each try a single first action, then on every remaining goal take the first closing tactic of simp_all, aesop or grind in that order. Check the original source prefix and the named declaration's axioms. Replay every positive with a fresh compiler. Count unsupported, failed and timed-out scripts as misses. No recycling slots. No locked sources. Preserve the earlier measurements unchanged.
+
+Compare skip (finisher alone), simp, ext, the top lexical proposal, and one greedy action each from T and J. Include the actual first human action as a separate, privileged diagnostic only. Never train on it, use it to choose proposals or combine it with deployable results. Report each arm, paired differences, gains over the union of the four cheap controls and time. This measures one proposal slot per arm with a common fixed postlude. Compiler effort can differ.
+
+Expand syntax only for common simple human actions with identifier or placeholder arguments, introductions, and rewrite lists. No user-supplied tactic sequences. Lean checks remain in original source prefixes with no arbitrary generated commands. Treat the grammar as part of this pipeline. A successful first human action is an opportunity diagnostic, not a mathematical upper bound. A zero result would motivate investigating richer proof trajectories and a broader action space. Any neural gain must survive a second panel with multiple seeds before scale-up.
