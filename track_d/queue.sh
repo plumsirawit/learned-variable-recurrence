@@ -10,6 +10,16 @@ export HF_HUB_OFFLINE=1 HF_HOME="$DROOT/hf" XDG_CACHE_HOME="$DROOT/cache" TORCH_
 export PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 python3 -c 'from track_d.control import start; start()'
+# E19 priority. Submit only after draw 2's first turn has fully released the lock.
+if [ "${1:-}" = cutoff-RL-draw2 ] && test -e "$DROOT/priority-density"; then
+  for seed in 17 29; do
+    if ! test -s "$DROOT/density/$seed.done"; then
+      bash track_d/queue.sh "density-$seed" >> "$DROOT/density-$seed.log" 2>&1
+      test -s "$DROOT/density/$seed.done"
+    fi
+  done
+  python3 -c 'from track_d.control import start; start()'
+fi
 # Optional E14 priority interleave. The preceding reference ticket has returned.
 if [ "${1:-}" = wide-J ] && [ -e "$DROOT/priority-capacity" ] && ! test -e "$DROOT/capacity/started"; then
   mkdir -p "$DROOT/capacity"
@@ -66,5 +76,10 @@ case "${1:-mixed}" in
   decode) hours=0.5; module=track_d.decode; job=d1-e9-decode ;;
   fit) hours=1.0; module=track_d.gpu_fit; job=d1-context ;;
   *) exit 1 ;;
+esac
+case "$job" in
+  d1-e19-*|d1-medium-*)
+    left=$(THREADS=1 CORES=30 bash track_d/cpu.sh track_d.capacity remaining)
+    if test "$left" -lt 180; then echo "Insufficient medium-scale budget" >&2; exit 2; fi ;;
 esac
 exec taskset -c 30-33 python3 "$LVR_COORD/gpucoord.py" run --agent codex --name "$job" --hours "$hours" --isolated --sentinel-dir "$PWD" -- "$DROOT/env/bin/python" -u -m "$module" "${1:-mixed}"

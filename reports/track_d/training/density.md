@@ -20,3 +20,7 @@ Estimate 10 × 145 seconds on the L40S plus overhead, split into two coordinated
 ## Schedule audit
 
 The CPU audit checked all 3,200 first-stage batches across the two seeds. T and S have exactly 1,924,100 and 1,913,261 labels at seeds 17 and 29 respectively. G has 14,639,904 and 14,701,992. C, R and H each have 26,214,400. C and S use 31,884 distinct blocks, R uses 7,971. H samples 56,610 and 56,623 distinct action rows from the v2 pool before cutting to the same 31,884-block limit. T and G have 45,771 and 45,803 distinct rows. G changes labels only. S leaves all C inputs intact. The audit confirmed the exact same tail within seed. Identifier exposure in evaluation counts explicit supervised action rows only. The H stream still contains action text and can expose identifiers.
+
+### Amendment before launch
+
+At 21:12 UTC the cumulative budget changed to twelve hours and reopened paired width comparisons. All E19 GPU costs now count toward that limit, including reused E17 runs counted once. No change to E19 arms, selection or evaluation. The live D0 chain calls the two seed tickets after Distill draw 2, with a post-series fallback that skips completed work.

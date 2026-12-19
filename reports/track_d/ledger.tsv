@@ -192,3 +192,5 @@ D1-E17-38M	d4b76a9	complete	982.19	0.2793	1006	17	3_complete_fits	recipe-large.l
 D1-E17-11M-eval	d4b76a9	complete	6242.39	0	1148.70	17	512x3	recipe-pilot-eval.log
 D1-E17-11M-audit	d4b76a9	complete	97.30	0	27.18	17	512x3	recipe-pilot-audit.log
 D1-E17-init	b14e6db+probe	complete	990.60	0	302.49	17,29,41	15_initial_states_no_fit	initialization.log
+D1-E19-data	096448e	complete	102.16	0	44.67	17,29	paired_schedules	density-data.log
+D1-E19-audit	096448e	complete	7.49	0	6.55	17,29	3200_exact_counts	density-audit.log

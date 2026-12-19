@@ -60,3 +60,11 @@ The owner decision supersedes item 4 above. Run the [11.33M versus 38.24M invest
 ## Following the curriculum screen
 
 Finish the 38M and intermediate checkpoint readouts. Preserve the reference family and keep the size investigation within its existing charge. Use the [single-size label and diversity controls](training/density.md) to separate prompt supervision, repeated source blocks and packed action streams before considering a much larger corpus. Keep new downloads quarantined. Inspect E15 verification yield before choosing any teacher or self-improvement continuation.
+
+## Cumulative budget amendment · 19 December 21:12 UTC
+
+The [owner amendment](README.md) supersedes the four-hour ceiling and earlier closure of size experiments. Charge E19 in full. The common usage log currently records 3.7879 hours for this investigation. The new guard leaves 29,413 usable seconds after teardown and rounding reserves. This is a ceiling, with no target consumption. Give E19 the next two Track D turns after the currently queued D0 draw. Maintain one FIFO ticket at a time and let the baseline series resume after both release. The original post-E5 waiter skips completed arms.
+
+1. Complete E17 and E19. Repeat formal pretraining at both sizes with equal learning-rate grids, within-size calibration and fresh paired seeds. Audit held-out performance, proof transitions and cost per extra proof against cheap controls.
+2. Check whether width affects the optimizer and tied readout beyond the observed first-batch scale difference. Couple a small diagnostic to a principled control. Measure the effect against the best conventional AdamW reference.
+3. Separate additional unique source from extra passes on identical examples, using the existing screen before opening more sources. Keep the external corpus quarantined until eligible. Compare fixed exposure with matched padded compute and account for actual time. Include a conditional later-pilot recommendation at 24 hours.

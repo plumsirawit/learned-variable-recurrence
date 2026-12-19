@@ -130,3 +130,5 @@ THREADS=2 CORES=6-8 bash track_d/cpu.sh track_d.density_audit
 ```
 
 Launch `bash track_d/density_series.sh` once in the Track D tmux namespace. It waits for the last D0-E5 report and submits serial, isolated GPU tickets. The companion `bash track_d/density_watch.sh` waits for E17 CPU completion and the matching training receipt before evaluating. Run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.density_report 17` or use 29 to rebuild each result from cached verification. Preserve the data files for resume.
+
+The 21:12 UTC amendment gives E19 priority after Distill draw 2 when `priority-density` exists under the Track D artifact root. Its normal post-E5 waiter skips completed seeds. The amended 12-hour cap includes the original tickets, E19 and all new tickets prefixed `d1-medium-`. Check remaining guarded seconds with `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.capacity remaining`. Use one serial queue only.

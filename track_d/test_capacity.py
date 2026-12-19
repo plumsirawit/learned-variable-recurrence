@@ -10,7 +10,17 @@ class Capacity(unittest.TestCase):
     def test_billing(self):
         with patch('track_d.capacity.usage',return_value=[
                 dict(name='d1-char-wide-T',rc=0,gpu_h=.2),dict(name='d1-e14-x',rc=1,gpu_h=.3)]):
-            self.assertEqual(remaining(),14400-1800-124)
+            self.assertEqual(remaining(),43200-1800-124)
+
+    def test_amended_scope(self):
+        import json
+        from .capacity import usage
+        data = [dict(agent='codex',name=n,rc=0,gpu_h=.2) for n in
+                ('d1-e19-density-17','d1-medium-tune','d0-cutoff','d1-e14-recipe-large')]
+        data.append(dict(agent='claude',name='d1-medium-other',rc=0,gpu_h=.3))
+        with patch('track_d.capacity.COORD') as coord:
+            (coord/'usage.jsonl').read_text.return_value='\n'.join(map(json.dumps,data))
+            self.assertEqual(usage(),[data[i] for i in (0,1,3)])
 
     def test_identifier_counts(self):
         m=measure_ids('simp [x, x, y]','simp only [x, z]',{'x'},{'x','y'})

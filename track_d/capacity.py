@@ -14,6 +14,7 @@ from .gpu_fit import Guard, fit, pack
 from .mixed import check_lock, pids
 
 OUT=ROOT/'capacity'
+BUDGET_SECONDS=12*3600  # Section 0, 19 December 21:12 UTC. Includes prior charges.
 ARMS={'reference':('pilot',12000),'large':('large',12000),'compute':('large',3556),
       'more-large':('large',24000),'more-reference':('pilot',24000),
       'v1-large':('large',12000),'v1-reference':('pilot',12000)}
@@ -31,7 +32,7 @@ def name(arm,seed,rate):
 def usage():
     records=[json.loads(line) for line in (COORD/'usage.jsonl').read_text().splitlines()]
     return [r for r in records if r['agent']=='codex' and
-            (r['name'] in ('d1-char-wide-T','d1-char-T','d1-e12-repeat','d1-e9-decode') or r['name'].startswith('d1-e14-'))]
+            (r['name'] in ('d1-char-wide-T','d1-char-T','d1-e12-repeat','d1-e9-decode') or r['name'].startswith(('d1-e14-','d1-e19-','d1-medium-')))]
 
 
 def remaining():
@@ -39,7 +40,7 @@ def remaining():
     if not any(r['name']=='d1-char-wide-T' and r['rc']==0 for r in past):
         raise ValueError('reference not completed')
     # Cover rounded usage, interpreter import and teardown, and a final checkpoint.
-    return 14400-sum(3600*r['gpu_h']+2 for r in past)-120
+    return BUDGET_SECONDS-sum(3600*r['gpu_h']+2 for r in past)-120
 
 
 def expected(lengths,targets,seed,steps):

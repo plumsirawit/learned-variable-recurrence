@@ -2,6 +2,7 @@
 import json
 import sys
 import torch
+from .capacity import remaining
 from .control import ROOT, start, atomic
 from .data import sha
 from .density_data import ARMS, OUT, SEEDS, run_name
@@ -33,7 +34,7 @@ def main(scenario):
     if scenario not in ('density-17','density-29') or pids():
         raise SystemExit('unknown or occupied')
     seed = int(scenario.split('-')[1])
-    guard = Guard(1550)
+    guard = Guard(min(remaining(),1550))
     if guard.stop() or torch.cuda.device_count()!=1 or not torch.cuda.is_bf16_supported():
         raise SystemExit('coordination or GPU')
     torch.cuda.set_per_process_memory_fraction(.65)
