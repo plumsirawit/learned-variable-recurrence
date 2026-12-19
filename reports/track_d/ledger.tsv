@@ -168,3 +168,6 @@ D1-E16-port-v2	d7f8e3e	complete	1.24	0	217.16	-	6_agree_client_cpu_only	docker-p
 D1-E16-worker-test1	08c5ae1	address_limit	1.06	0	19.54	-	8GiB_client_cpu_only	docker-worker-test.log
 D1-E16-worker-test2	08c5ae1	complete	1.06	0	30.47	-	32GiB_client_cpu_only	docker-worker-test2.log
 D1-E16-worker6	08c5ae1	complete	0.39	0	14.22	-	6_agree_client_cpu_only	docker-worker-port.log
+D1-E16-worker323a	897ff0f	parser_guard	0.43	0	21.28	-	client_cpu_only	docker-worker-full.log
+D1-E16-worker323b	897ff0f	complete	1.77	0	133.74	-	182_valid_136_invalid_5_unsupported	docker-worker-full2.log
+D1-E18-prepare	897ff0f	complete	28.49	0	110.92	-	256_stratified	pilot-prep.log

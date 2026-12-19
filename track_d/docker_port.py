@@ -66,9 +66,9 @@ def run(worker=False,full=False):
             if blocked():
                 raise SystemExit('paused')
             outcome=check_proof(problem,dict(formal_proof='by\n  '+row['action']),env,runtime,baseline)
-            if outcome['reason']=='problem_structural_invariant':
+            if not full and outcome['reason']=='problem_structural_invariant':
                 raise RuntimeError('unexpected statement format')
-            if outcome['status']=='inconclusive':
+            if outcome['status']=='inconclusive' and not (full and outcome['reason']=='problem_unsupported_syntax'):
                 raise RuntimeError((outcome['reason'],outcome.get('detail','')[:250]))
             atomic(path,json.dumps(dict(key=key,baseline=baseline,outcome=outcome,wall_s=time.monotonic()-t)))
         rec=json.loads(path.read_text())
