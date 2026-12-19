@@ -10,6 +10,15 @@ export HF_HUB_OFFLINE=1 HF_HOME="$DROOT/hf" XDG_CACHE_HOME="$DROOT/cache" TORCH_
 export PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 python3 -c 'from track_d.control import start; start()'
+# Optional E14 priority interleave. The preceding reference ticket has returned.
+if [ "${1:-}" = wide-J ] && [ -e "$DROOT/priority-capacity" ] && ! test -e "$DROOT/capacity/started"; then
+  mkdir -p "$DROOT/capacity"
+  touch "$DROOT/capacity/started"
+  if ! bash track_d/capacity_series.sh >> "$DROOT/capacity-series.log" 2>&1; then
+    echo 'E14 interrupted. Preserve checkpoints and inspect its logs.' >> "$DROOT/capacity-series.log"
+  fi
+  python3 -c 'from track_d.control import start; start()'
+fi
 module=track_d.mixed
 job="d0-${1:-mixed}"
 case "${1:-mixed}" in
@@ -18,6 +27,7 @@ case "${1:-mixed}" in
   T|J|wide-T|wide-J) hours=1.5; module=track_d.gpu_fit; job="d1-char-$1" ;;
   cutoff-Distill-restart|cutoff-Distill-continue|cutoff-RL-continue|cutoff-RL-restart) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   terminal) hours=0.5; module=track_d.terminal_fit; job=d1-e13-fit ;;
+  capacity-large|capacity-compute|capacity-paired|capacity-more-large|capacity-more-reference) hours=1.0; module=track_d.capacity; job="d1-e14-$1" ;;
   repeat) hours=0.5; module=track_d.repeat_fit; job=d1-e12-repeat ;;
   supply) hours=1.0; module=track_d.supply_generate; job=d1-e11-supply ;;
   decode) hours=0.5; module=track_d.decode; job=d1-e9-decode ;;

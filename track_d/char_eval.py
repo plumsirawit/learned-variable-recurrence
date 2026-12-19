@@ -12,7 +12,7 @@ from .scale_generate import main as greedy
 from .scale_panel import roots, OUT
 
 
-def calibration(arms=('T','J'),family='char'):
+def calibration_rows():
     alphabet = read()
     refs = {(r['file'],r['decl_line']):r for line in gzip.open(SHARED/'mathlib_ds/dev.jsonl.gz')
             if (r:=json.loads(line))['first']}
@@ -25,6 +25,11 @@ def calibration(arms=('T','J'),family='char'):
             records.append(alphabet.example(r['goal'],ref['tactic']))
     if len(records)!=362:
         raise ValueError('target drift')
+    return records
+
+
+def calibration(arms=('T','J'),family='char'):
+    records = calibration_rows()
     scores = {}
     for arm in arms:
         for rate in (3,10):
