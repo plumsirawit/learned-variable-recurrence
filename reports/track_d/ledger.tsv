@@ -186,3 +186,9 @@ D1-E15-S29-generate	bc84982	complete	257.92	0.0766	276	29	8192_greedy	novel-S29.
 D1-E18b-native	86dbe01	complete	5.27	0	643.76	-	146_of_151_client_cpu_only	port-native.log
 D1-E18b-fullnames	86dbe01	complete	0.62	0	19.94	-	5_of_5_client_cpu_only	port-fullnames.log
 D1-E18b-audit	37b0bf1	complete	9.39	0	9.39	-	0_visible_short_choice	axiom-audit.log
+D1-E15-B-generate	bc84982	complete	784.89	0.2289	824	-	8192_greedy	novel-B.log
+D1-E17-11M	d4b76a9	complete	427.32	0.1221	439	17	3_complete_fits	recipe-pilot.log
+D1-E17-38M	d4b76a9	complete	982.19	0.2793	1006	17	3_complete_fits	recipe-large.log
+D1-E17-11M-eval	d4b76a9	complete	6242.39	0	1148.70	17	512x3	recipe-pilot-eval.log
+D1-E17-11M-audit	d4b76a9	complete	97.30	0	27.18	17	512x3	recipe-pilot-audit.log
+D1-E17-init	b14e6db+probe	complete	990.60	0	302.49	17,29,41	15_initial_states_no_fit	initialization.log

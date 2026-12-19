@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<title>Action calibration loss and gradient clipping by training curriculum</title>
+<desc>Matched padded positions with optimizer reset after 1600 steps. Seed 17.</desc>
+<rect width="1000" height="620" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="14" fill="#202a39">
+<text x="28" y="35" text-anchor="start" font-weight="bold" font-size="23">What transfers to tactic prediction?</text>
+<text x="28" y="61" text-anchor="start" >Seed 17   ·   32 × 512 positions per update   ·   All arms switch to identical action batches after step 1,600</text>
+<line x1="32" y1="90" x2="57" y2="90" stroke="#556070" stroke-width="4" stroke-dasharray="none"/>
+<text x="68" y="95" text-anchor="start" fill="#556070">Tactic imitation</text>
+<line x1="292" y1="90" x2="317" y2="90" stroke="#ab4a12" stroke-width="4" stroke-dasharray="none"/>
+<text x="328" y="95" text-anchor="start" fill="#ab4a12">Mixed proof supervision</text>
+<line x1="630" y1="90" x2="655" y2="90" stroke="#006e71" stroke-width="4" stroke-dasharray="none"/>
+<text x="666" y="95" text-anchor="start" fill="#006e71">Formal pretraining</text>
+<text x="78" y="134" text-anchor="start" font-weight="bold" font-size="18">11.33M parameters</text>
+<text x="78" y="161" text-anchor="start" fill="#445264">Calibration NLL per action token</text>
+<text x="78" y="423" text-anchor="start" fill="#445264">Updates clipped in the previous 400 steps</text>
+<rect x="78" y="182" width="130.0" height="200" fill="#f3f5f8"/>
+<line x1="78" y1="382.0" x2="468" y2="382.0" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="387.0" text-anchor="end" >0.5</text>
+<line x1="78" y1="315.33333333333337" x2="468" y2="315.33333333333337" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="320.33333333333337" text-anchor="end" >1.0</text>
+<line x1="78" y1="248.66666666666669" x2="468" y2="248.66666666666669" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="253.66666666666669" text-anchor="end" >1.5</text>
+<line x1="78" y1="182.0" x2="468" y2="182.0" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="187.0" text-anchor="end" >2.0</text>
+<line x1="208.0" y1="182" x2="208.0" y2="382" stroke="#718096" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="110.5,228.2 143.0,270.2 175.5,299.1 208.0,310.8 240.5,298.9 273.0,313.1 305.5,324.2 338.0,331.1 370.5,337.7 403.0,342.6 435.5,345.9 468.0,348.3" fill="none" stroke="#556070" stroke-width="2.6"/>
+<circle cx="110.5" cy="228.2" r="3" fill="#556070"><title>T step 400 · 1.6535</title></circle>
+<circle cx="143.0" cy="270.2" r="3" fill="#556070"><title>T step 800 · 1.3388</title></circle>
+<circle cx="175.5" cy="299.1" r="3" fill="#556070"><title>T step 1200 · 1.1217</title></circle>
+<circle cx="208.0" cy="310.8" r="3" fill="#556070"><title>T step 1600 · 1.0337</title></circle>
+<circle cx="240.5" cy="298.9" r="3" fill="#556070"><title>T step 2000 · 1.1234</title></circle>
+<circle cx="273.0" cy="313.1" r="3" fill="#556070"><title>T step 2400 · 1.0164</title></circle>
+<circle cx="305.5" cy="324.2" r="3" fill="#556070"><title>T step 2800 · 0.9332</title></circle>
+<circle cx="338.0" cy="331.1" r="3" fill="#556070"><title>T step 3200 · 0.8816</title></circle>
+<circle cx="370.5" cy="337.7" r="3" fill="#556070"><title>T step 3600 · 0.8322</title></circle>
+<circle cx="403.0" cy="342.6" r="3" fill="#556070"><title>T step 4000 · 0.7954</title></circle>
+<circle cx="435.5" cy="345.9" r="3" fill="#556070"><title>T step 4400 · 0.7709</title></circle>
+<circle cx="468.0" cy="348.3" r="3" fill="#556070"><title>T step 4800 · 0.7527</title></circle>
+<polyline points="110.5,241.9 143.0,282.9 175.5,306.0 208.0,317.4 240.5,298.7 273.0,313.8 305.5,325.9 338.0,332.5 370.5,339.6 403.0,344.2 435.5,347.2 468.0,349.3" fill="none" stroke="#ab4a12" stroke-width="2.6"/>
+<circle cx="110.5" cy="241.9" r="3" fill="#ab4a12"><title>B step 400 · 1.5510</title></circle>
+<circle cx="143.0" cy="282.9" r="3" fill="#ab4a12"><title>B step 800 · 1.2433</title></circle>
+<circle cx="175.5" cy="306.0" r="3" fill="#ab4a12"><title>B step 1200 · 1.0701</title></circle>
+<circle cx="208.0" cy="317.4" r="3" fill="#ab4a12"><title>B step 1600 · 0.9848</title></circle>
+<circle cx="240.5" cy="298.7" r="3" fill="#ab4a12"><title>B step 2000 · 1.1249</title></circle>
+<circle cx="273.0" cy="313.8" r="3" fill="#ab4a12"><title>B step 2400 · 1.0114</title></circle>
+<circle cx="305.5" cy="325.9" r="3" fill="#ab4a12"><title>B step 2800 · 0.9206</title></circle>
+<circle cx="338.0" cy="332.5" r="3" fill="#ab4a12"><title>B step 3200 · 0.8713</title></circle>
+<circle cx="370.5" cy="339.6" r="3" fill="#ab4a12"><title>B step 3600 · 0.8177</title></circle>
+<circle cx="403.0" cy="344.2" r="3" fill="#ab4a12"><title>B step 4000 · 0.7837</title></circle>
+<circle cx="435.5" cy="347.2" r="3" fill="#ab4a12"><title>B step 4400 · 0.7612</title></circle>
+<circle cx="468.0" cy="349.3" r="3" fill="#ab4a12"><title>B step 4800 · 0.7453</title></circle>
+<polyline points="110.5,211.2 143.0,224.4 175.5,228.4 208.0,233.4 240.5,315.4 273.0,327.2 305.5,335.3 338.0,341.7 370.5,348.8 403.0,353.4 435.5,356.5 468.0,358.3" fill="none" stroke="#006e71" stroke-width="2.6"/>
+<circle cx="110.5" cy="211.2" r="3" fill="#006e71"><title>C step 400 · 1.7809</title></circle>
+<circle cx="143.0" cy="224.4" r="3" fill="#006e71"><title>C step 800 · 1.6817</title></circle>
+<circle cx="175.5" cy="228.4" r="3" fill="#006e71"><title>C step 1200 · 1.6518</title></circle>
+<circle cx="208.0" cy="233.4" r="3" fill="#006e71"><title>C step 1600 · 1.6141</title></circle>
+<circle cx="240.5" cy="315.4" r="3" fill="#006e71"><title>C step 2000 · 0.9998</title></circle>
+<circle cx="273.0" cy="327.2" r="3" fill="#006e71"><title>C step 2400 · 0.9110</title></circle>
+<circle cx="305.5" cy="335.3" r="3" fill="#006e71"><title>C step 2800 · 0.8503</title></circle>
+<circle cx="338.0" cy="341.7" r="3" fill="#006e71"><title>C step 3200 · 0.8026</title></circle>
+<circle cx="370.5" cy="348.8" r="3" fill="#006e71"><title>C step 3600 · 0.7492</title></circle>
+<circle cx="403.0" cy="353.4" r="3" fill="#006e71"><title>C step 4000 · 0.7144</title></circle>
+<circle cx="435.5" cy="356.5" r="3" fill="#006e71"><title>C step 4400 · 0.6916</title></circle>
+<circle cx="468.0" cy="358.3" r="3" fill="#006e71"><title>C step 4800 · 0.6777</title></circle>
+<rect x="78" y="442" width="130.0" height="95" fill="#f3f5f8"/>
+<line x1="78" y1="537.0" x2="468" y2="537.0" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="542.0" text-anchor="end" >0%</text>
+<line x1="78" y1="489.5" x2="468" y2="489.5" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="494.5" text-anchor="end" >50%</text>
+<line x1="78" y1="442.0" x2="468" y2="442.0" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="447.0" text-anchor="end" >100%</text>
+<line x1="208.0" y1="442" x2="208.0" y2="537" stroke="#718096" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="110.5,469.3 143.0,522.0 175.5,536.0 208.0,536.8 240.5,530.6 273.0,536.5 305.5,537.0 338.0,537.0 370.5,537.0 403.0,537.0 435.5,537.0 468.0,537.0" fill="none" stroke="#556070" stroke-width="2.6"/>
+<circle cx="110.5" cy="469.3" r="3" fill="#556070"><title>T step 400 · 0.7125</title></circle>
+<circle cx="143.0" cy="522.0" r="3" fill="#556070"><title>T step 800 · 0.1575</title></circle>
+<circle cx="175.5" cy="536.0" r="3" fill="#556070"><title>T step 1200 · 0.0100</title></circle>
+<circle cx="208.0" cy="536.8" r="3" fill="#556070"><title>T step 1600 · 0.0025</title></circle>
+<circle cx="240.5" cy="530.6" r="3" fill="#556070"><title>T step 2000 · 0.0675</title></circle>
+<circle cx="273.0" cy="536.5" r="3" fill="#556070"><title>T step 2400 · 0.0050</title></circle>
+<circle cx="305.5" cy="537.0" r="3" fill="#556070"><title>T step 2800 · 0.0000</title></circle>
+<circle cx="338.0" cy="537.0" r="3" fill="#556070"><title>T step 3200 · 0.0000</title></circle>
+<circle cx="370.5" cy="537.0" r="3" fill="#556070"><title>T step 3600 · 0.0000</title></circle>
+<circle cx="403.0" cy="537.0" r="3" fill="#556070"><title>T step 4000 · 0.0000</title></circle>
+<circle cx="435.5" cy="537.0" r="3" fill="#556070"><title>T step 4400 · 0.0000</title></circle>
+<circle cx="468.0" cy="537.0" r="3" fill="#556070"><title>T step 4800 · 0.0000</title></circle>
+<polyline points="110.5,492.1 143.0,536.0 175.5,537.0 208.0,537.0 240.5,513.0 273.0,535.3 305.5,537.0 338.0,537.0 370.5,537.0 403.0,537.0 435.5,537.0 468.0,537.0" fill="none" stroke="#ab4a12" stroke-width="2.6"/>
+<circle cx="110.5" cy="492.1" r="3" fill="#ab4a12"><title>B step 400 · 0.4725</title></circle>
+<circle cx="143.0" cy="536.0" r="3" fill="#ab4a12"><title>B step 800 · 0.0100</title></circle>
+<circle cx="175.5" cy="537.0" r="3" fill="#ab4a12"><title>B step 1200 · 0.0000</title></circle>
+<circle cx="208.0" cy="537.0" r="3" fill="#ab4a12"><title>B step 1600 · 0.0000</title></circle>
+<circle cx="240.5" cy="513.0" r="3" fill="#ab4a12"><title>B step 2000 · 0.2525</title></circle>
+<circle cx="273.0" cy="535.3" r="3" fill="#ab4a12"><title>B step 2400 · 0.0175</title></circle>
+<circle cx="305.5" cy="537.0" r="3" fill="#ab4a12"><title>B step 2800 · 0.0000</title></circle>
+<circle cx="338.0" cy="537.0" r="3" fill="#ab4a12"><title>B step 3200 · 0.0000</title></circle>
+<circle cx="370.5" cy="537.0" r="3" fill="#ab4a12"><title>B step 3600 · 0.0000</title></circle>
+<circle cx="403.0" cy="537.0" r="3" fill="#ab4a12"><title>B step 4000 · 0.0000</title></circle>
+<circle cx="435.5" cy="537.0" r="3" fill="#ab4a12"><title>B step 4400 · 0.0000</title></circle>
+<circle cx="468.0" cy="537.0" r="3" fill="#ab4a12"><title>B step 4800 · 0.0000</title></circle>
+<polyline points="110.5,518.2 143.0,537.0 175.5,537.0 208.0,537.0 240.5,444.6 273.0,516.6 305.5,536.5 338.0,536.8 370.5,537.0 403.0,537.0 435.5,537.0 468.0,537.0" fill="none" stroke="#006e71" stroke-width="2.6"/>
+<circle cx="110.5" cy="518.2" r="3" fill="#006e71"><title>C step 400 · 0.1975</title></circle>
+<circle cx="143.0" cy="537.0" r="3" fill="#006e71"><title>C step 800 · 0.0000</title></circle>
+<circle cx="175.5" cy="537.0" r="3" fill="#006e71"><title>C step 1200 · 0.0000</title></circle>
+<circle cx="208.0" cy="537.0" r="3" fill="#006e71"><title>C step 1600 · 0.0000</title></circle>
+<circle cx="240.5" cy="444.6" r="3" fill="#006e71"><title>C step 2000 · 0.9725</title></circle>
+<circle cx="273.0" cy="516.6" r="3" fill="#006e71"><title>C step 2400 · 0.2150</title></circle>
+<circle cx="305.5" cy="536.5" r="3" fill="#006e71"><title>C step 2800 · 0.0050</title></circle>
+<circle cx="338.0" cy="536.8" r="3" fill="#006e71"><title>C step 3200 · 0.0025</title></circle>
+<circle cx="370.5" cy="537.0" r="3" fill="#006e71"><title>C step 3600 · 0.0000</title></circle>
+<circle cx="403.0" cy="537.0" r="3" fill="#006e71"><title>C step 4000 · 0.0000</title></circle>
+<circle cx="435.5" cy="537.0" r="3" fill="#006e71"><title>C step 4400 · 0.0000</title></circle>
+<circle cx="468.0" cy="537.0" r="3" fill="#006e71"><title>C step 4800 · 0.0000</title></circle>
+<text x="78.0" y="562" text-anchor="middle" font-size="13">0</text>
+<text x="143.0" y="562" text-anchor="middle" font-size="13">800</text>
+<text x="208.0" y="562" text-anchor="middle" font-size="13">1,600</text>
+<text x="273.0" y="562" text-anchor="middle" font-size="13">2,400</text>
+<text x="338.0" y="562" text-anchor="middle" font-size="13">3,200</text>
+<text x="403.0" y="562" text-anchor="middle" font-size="13">4,000</text>
+<text x="468.0" y="562" text-anchor="middle" font-size="13">4,800</text>
+<text x="569" y="134" text-anchor="start" font-weight="bold" font-size="18">38.24M parameters</text>
+<text x="569" y="161" text-anchor="start" fill="#445264">Calibration NLL per action token</text>
+<text x="569" y="423" text-anchor="start" fill="#445264">Updates clipped in the previous 400 steps</text>
+<rect x="569" y="182" width="130.0" height="200" fill="#f3f5f8"/>
+<line x1="569" y1="382.0" x2="959" y2="382.0" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="559" y="387.0" text-anchor="end" >0.5</text>
+<line x1="569" y1="315.33333333333337" x2="959" y2="315.33333333333337" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="559" y="320.33333333333337" text-anchor="end" >1.0</text>
+<line x1="569" y1="248.66666666666669" x2="959" y2="248.66666666666669" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="559" y="253.66666666666669" text-anchor="end" >1.5</text>
+<line x1="569" y1="182.0" x2="959" y2="182.0" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="559" y="187.0" text-anchor="end" >2.0</text>
+<line x1="699.0" y1="182" x2="699.0" y2="382" stroke="#718096" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="601.5,231.7 634.0,266.1 666.5,301.1 699.0,315.1 731.5,300.8 764.0,312.9 796.5,325.2 829.0,331.2 861.5,337.1 894.0,342.5 926.5,345.9 959.0,348.1" fill="none" stroke="#556070" stroke-width="2.6"/>
+<circle cx="601.5" cy="231.7" r="3" fill="#556070"><title>T step 400 · 1.6274</title></circle>
+<circle cx="634.0" cy="266.1" r="3" fill="#556070"><title>T step 800 · 1.3694</title></circle>
+<circle cx="666.5" cy="301.1" r="3" fill="#556070"><title>T step 1200 · 1.1067</title></circle>
+<circle cx="699.0" cy="315.1" r="3" fill="#556070"><title>T step 1600 · 1.0020</title></circle>
+<circle cx="731.5" cy="300.8" r="3" fill="#556070"><title>T step 2000 · 1.1088</title></circle>
+<circle cx="764.0" cy="312.9" r="3" fill="#556070"><title>T step 2400 · 1.0179</title></circle>
+<circle cx="796.5" cy="325.2" r="3" fill="#556070"><title>T step 2800 · 0.9263</title></circle>
+<circle cx="829.0" cy="331.2" r="3" fill="#556070"><title>T step 3200 · 0.8807</title></circle>
+<circle cx="861.5" cy="337.1" r="3" fill="#556070"><title>T step 3600 · 0.8365</title></circle>
+<circle cx="894.0" cy="342.5" r="3" fill="#556070"><title>T step 4000 · 0.7963</title></circle>
+<circle cx="926.5" cy="345.9" r="3" fill="#556070"><title>T step 4400 · 0.7706</title></circle>
+<circle cx="959.0" cy="348.1" r="3" fill="#556070"><title>T step 4800 · 0.7545</title></circle>
+<polyline points="601.5,244.8 634.0,298.9 666.5,323.6 699.0,332.0 731.5,309.5 764.0,320.2 796.5,329.6 829.0,334.8 861.5,341.2 894.0,346.9 926.5,350.4 959.0,351.9" fill="none" stroke="#ab4a12" stroke-width="2.6"/>
+<circle cx="601.5" cy="244.8" r="3" fill="#ab4a12"><title>B step 400 · 1.5292</title></circle>
+<circle cx="634.0" cy="298.9" r="3" fill="#ab4a12"><title>B step 800 · 1.1235</title></circle>
+<circle cx="666.5" cy="323.6" r="3" fill="#ab4a12"><title>B step 1200 · 0.9380</title></circle>
+<circle cx="699.0" cy="332.0" r="3" fill="#ab4a12"><title>B step 1600 · 0.8750</title></circle>
+<circle cx="731.5" cy="309.5" r="3" fill="#ab4a12"><title>B step 2000 · 1.0438</title></circle>
+<circle cx="764.0" cy="320.2" r="3" fill="#ab4a12"><title>B step 2400 · 0.9636</title></circle>
+<circle cx="796.5" cy="329.6" r="3" fill="#ab4a12"><title>B step 2800 · 0.8930</title></circle>
+<circle cx="829.0" cy="334.8" r="3" fill="#ab4a12"><title>B step 3200 · 0.8543</title></circle>
+<circle cx="861.5" cy="341.2" r="3" fill="#ab4a12"><title>B step 3600 · 0.8060</title></circle>
+<circle cx="894.0" cy="346.9" r="3" fill="#ab4a12"><title>B step 4000 · 0.7631</title></circle>
+<circle cx="926.5" cy="350.4" r="3" fill="#ab4a12"><title>B step 4400 · 0.7367</title></circle>
+<circle cx="959.0" cy="351.9" r="3" fill="#ab4a12"><title>B step 4800 · 0.7258</title></circle>
+<polyline points="601.5,219.1 634.0,224.3 666.5,220.9 699.0,218.7 731.5,320.4 764.0,328.1 796.5,336.4 829.0,342.4 861.5,349.7 894.0,354.8 926.5,358.1 959.0,360.5" fill="none" stroke="#006e71" stroke-width="2.6"/>
+<circle cx="601.5" cy="219.1" r="3" fill="#006e71"><title>C step 400 · 1.7216</title></circle>
+<circle cx="634.0" cy="224.3" r="3" fill="#006e71"><title>C step 800 · 1.6829</title></circle>
+<circle cx="666.5" cy="220.9" r="3" fill="#006e71"><title>C step 1200 · 1.7082</title></circle>
+<circle cx="699.0" cy="218.7" r="3" fill="#006e71"><title>C step 1600 · 1.7249</title></circle>
+<circle cx="731.5" cy="320.4" r="3" fill="#006e71"><title>C step 2000 · 0.9617</title></circle>
+<circle cx="764.0" cy="328.1" r="3" fill="#006e71"><title>C step 2400 · 0.9043</title></circle>
+<circle cx="796.5" cy="336.4" r="3" fill="#006e71"><title>C step 2800 · 0.8419</title></circle>
+<circle cx="829.0" cy="342.4" r="3" fill="#006e71"><title>C step 3200 · 0.7972</title></circle>
+<circle cx="861.5" cy="349.7" r="3" fill="#006e71"><title>C step 3600 · 0.7423</title></circle>
+<circle cx="894.0" cy="354.8" r="3" fill="#006e71"><title>C step 4000 · 0.7039</title></circle>
+<circle cx="926.5" cy="358.1" r="3" fill="#006e71"><title>C step 4400 · 0.6793</title></circle>
+<circle cx="959.0" cy="360.5" r="3" fill="#006e71"><title>C step 4800 · 0.6613</title></circle>
+<rect x="569" y="442" width="130.0" height="95" fill="#f3f5f8"/>
+<line x1="569" y1="537.0" x2="959" y2="537.0" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="559" y="542.0" text-anchor="end" >0%</text>
+<line x1="569" y1="489.5" x2="959" y2="489.5" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="559" y="494.5" text-anchor="end" >50%</text>
+<line x1="569" y1="442.0" x2="959" y2="442.0" stroke="#dce1e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="559" y="447.0" text-anchor="end" >100%</text>
+<line x1="699.0" y1="442" x2="699.0" y2="537" stroke="#718096" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="601.5,476.2 634.0,533.4 666.5,537.0 699.0,537.0 731.5,535.8 764.0,537.0 796.5,537.0 829.0,537.0 861.5,537.0 894.0,537.0 926.5,537.0 959.0,537.0" fill="none" stroke="#556070" stroke-width="2.6"/>
+<circle cx="601.5" cy="476.2" r="3" fill="#556070"><title>T step 400 · 0.6400</title></circle>
+<circle cx="634.0" cy="533.4" r="3" fill="#556070"><title>T step 800 · 0.0375</title></circle>
+<circle cx="666.5" cy="537.0" r="3" fill="#556070"><title>T step 1200 · 0.0000</title></circle>
+<circle cx="699.0" cy="537.0" r="3" fill="#556070"><title>T step 1600 · 0.0000</title></circle>
+<circle cx="731.5" cy="535.8" r="3" fill="#556070"><title>T step 2000 · 0.0125</title></circle>
+<circle cx="764.0" cy="537.0" r="3" fill="#556070"><title>T step 2400 · 0.0000</title></circle>
+<circle cx="796.5" cy="537.0" r="3" fill="#556070"><title>T step 2800 · 0.0000</title></circle>
+<circle cx="829.0" cy="537.0" r="3" fill="#556070"><title>T step 3200 · 0.0000</title></circle>
+<circle cx="861.5" cy="537.0" r="3" fill="#556070"><title>T step 3600 · 0.0000</title></circle>
+<circle cx="894.0" cy="537.0" r="3" fill="#556070"><title>T step 4000 · 0.0000</title></circle>
+<circle cx="926.5" cy="537.0" r="3" fill="#556070"><title>T step 4400 · 0.0000</title></circle>
+<circle cx="959.0" cy="537.0" r="3" fill="#556070"><title>T step 4800 · 0.0000</title></circle>
+<polyline points="601.5,499.9 634.0,536.3 666.5,537.0 699.0,537.0 731.5,536.8 764.0,537.0 796.5,536.8 829.0,537.0 861.5,537.0 894.0,537.0 926.5,537.0 959.0,537.0" fill="none" stroke="#ab4a12" stroke-width="2.6"/>
+<circle cx="601.5" cy="499.9" r="3" fill="#ab4a12"><title>B step 400 · 0.3900</title></circle>
+<circle cx="634.0" cy="536.3" r="3" fill="#ab4a12"><title>B step 800 · 0.0075</title></circle>
+<circle cx="666.5" cy="537.0" r="3" fill="#ab4a12"><title>B step 1200 · 0.0000</title></circle>
+<circle cx="699.0" cy="537.0" r="3" fill="#ab4a12"><title>B step 1600 · 0.0000</title></circle>
+<circle cx="731.5" cy="536.8" r="3" fill="#ab4a12"><title>B step 2000 · 0.0025</title></circle>
+<circle cx="764.0" cy="537.0" r="3" fill="#ab4a12"><title>B step 2400 · 0.0000</title></circle>
+<circle cx="796.5" cy="536.8" r="3" fill="#ab4a12"><title>B step 2800 · 0.0025</title></circle>
+<circle cx="829.0" cy="537.0" r="3" fill="#ab4a12"><title>B step 3200 · 0.0000</title></circle>
+<circle cx="861.5" cy="537.0" r="3" fill="#ab4a12"><title>B step 3600 · 0.0000</title></circle>
+<circle cx="894.0" cy="537.0" r="3" fill="#ab4a12"><title>B step 4000 · 0.0000</title></circle>
+<circle cx="926.5" cy="537.0" r="3" fill="#ab4a12"><title>B step 4400 · 0.0000</title></circle>
+<circle cx="959.0" cy="537.0" r="3" fill="#ab4a12"><title>B step 4800 · 0.0000</title></circle>
+<polyline points="601.5,514.7 634.0,536.8 666.5,537.0 699.0,537.0 731.5,514.2 764.0,536.5 796.5,537.0 829.0,536.8 861.5,537.0 894.0,537.0 926.5,537.0 959.0,537.0" fill="none" stroke="#006e71" stroke-width="2.6"/>
+<circle cx="601.5" cy="514.7" r="3" fill="#006e71"><title>C step 400 · 0.2350</title></circle>
+<circle cx="634.0" cy="536.8" r="3" fill="#006e71"><title>C step 800 · 0.0025</title></circle>
+<circle cx="666.5" cy="537.0" r="3" fill="#006e71"><title>C step 1200 · 0.0000</title></circle>
+<circle cx="699.0" cy="537.0" r="3" fill="#006e71"><title>C step 1600 · 0.0000</title></circle>
+<circle cx="731.5" cy="514.2" r="3" fill="#006e71"><title>C step 2000 · 0.2400</title></circle>
+<circle cx="764.0" cy="536.5" r="3" fill="#006e71"><title>C step 2400 · 0.0050</title></circle>
+<circle cx="796.5" cy="537.0" r="3" fill="#006e71"><title>C step 2800 · 0.0000</title></circle>
+<circle cx="829.0" cy="536.8" r="3" fill="#006e71"><title>C step 3200 · 0.0025</title></circle>
+<circle cx="861.5" cy="537.0" r="3" fill="#006e71"><title>C step 3600 · 0.0000</title></circle>
+<circle cx="894.0" cy="537.0" r="3" fill="#006e71"><title>C step 4000 · 0.0000</title></circle>
+<circle cx="926.5" cy="537.0" r="3" fill="#006e71"><title>C step 4400 · 0.0000</title></circle>
+<circle cx="959.0" cy="537.0" r="3" fill="#006e71"><title>C step 4800 · 0.0000</title></circle>
+<text x="569.0" y="562" text-anchor="middle" font-size="13">0</text>
+<text x="634.0" y="562" text-anchor="middle" font-size="13">800</text>
+<text x="699.0" y="562" text-anchor="middle" font-size="13">1,600</text>
+<text x="764.0" y="562" text-anchor="middle" font-size="13">2,400</text>
+<text x="829.0" y="562" text-anchor="middle" font-size="13">3,200</text>
+<text x="894.0" y="562" text-anchor="middle" font-size="13">4,000</text>
+<text x="959.0" y="562" text-anchor="middle" font-size="13">4,800</text>
+<text x="28" y="600" text-anchor="start" fill="#445264">Shading marks the first stage. AdamW resets at the dashed line. Measurements start at step 400.</text>
+</g>
+</svg>
