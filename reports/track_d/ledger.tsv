@@ -180,3 +180,8 @@ D0-E4-RL-continue	40a3c81	complete	1501.08	0.4108	1479	-	90_attempted	cutoff-RL-
 D1-E17-exposure	08c5ae1	complete	10156.41	0	3304.54	17,29	14_frozen_models	exposure-audit.log
 D1-E18-worker	db7ac66	complete	2.78	0	706.12	-	151_worker_client_cpu_only	port-worker2.log
 D1-E18-cold	db7ac66	complete	2.93	0	585.89	-	16_replayed_client_cpu_only	port-cold.log
+D0-E4-RL-restart	40a3c81	complete	949.64	0.2290	824	-	90_attempted	cutoff-RL-restart.log
+D1-E15-S17-generate	bc84982	complete	260.84	0.0775	279	17	8192_greedy	novel-S17.log
+D1-E15-S29-generate	bc84982	complete	257.92	0.0766	276	29	8192_greedy	novel-S29.log
+D1-E18b-native	86dbe01	complete	5.27	0	643.76	-	146_of_151_client_cpu_only	port-native.log
+D1-E18b-fullnames	86dbe01	complete	0.62	0	19.94	-	5_of_5_client_cpu_only	port-fullnames.log

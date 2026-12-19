@@ -1,6 +1,7 @@
 """Native file-mode confirmation of E18 worker successes in fresh offline containers."""
 from collections import Counter
 import json
+import sys
 import subprocess
 import tempfile
 import time
@@ -13,7 +14,7 @@ from .dev import axiom_ok
 from .port_pilot import OUT, PLAN
 
 
-def confirm(item):
+def confirm(item,full=False):
     project=SHARED/'lean/prover'
     libs=sorted(project.glob('.lake/packages/*/.lake/build/lib/lean'))
     if len(libs)!=8:
@@ -24,9 +25,10 @@ def confirm(item):
     src=item['statement']
     if not src.endswith('by sorry') or src.count('by sorry')!=1:
         raise ValueError('ambiguous task')
-    code=src.removesuffix('by sorry')+item['term']+'\n#print axioms '+name+'\n'
+    prefix='set_option pp.fullNames true in\n' if full else ''
+    code=src.removesuffix('by sorry')+item['term']+'\n'+prefix+'#print axioms '+name+'\n'
     key=sha(json.dumps([code,REV,image(),env,runtime]).encode())
-    path=OUT/'native'/(item['ident']+'.json')
+    path=OUT/('fullnames' if full else 'native')/(item['ident']+'.json')
     if not path.exists():
         t=time.monotonic()
         with tempfile.TemporaryDirectory(prefix='confirm-') as d:
@@ -67,7 +69,10 @@ def main():
     raw=(OUT/'plan.json').read_bytes()
     if sha(raw)!=PLAN:
         raise ValueError('changed inputs')
+    full=sys.argv[1:]==['fullnames']
     (OUT/'native').mkdir(exist_ok=True)
+    if full:
+        (OUT/'fullnames').mkdir(exist_ok=True)
     def winners(stage):
         r=json.loads((OUT/(stage+'-results.json')).read_text())
         if r['plan']!=PLAN or r['image']!=image():
@@ -83,15 +88,21 @@ def main():
             raise SystemExit('paused')
         if item['ident'] in wins:
             rec=confirm(item)
+            if full:
+                if rec['status']=='valid':
+                    continue
+                if rec['rc']!=0 or 'depends on axioms: [propext, choice, Quot.sound]' not in rec['tail']:
+                    raise ValueError('unexpected failure')
+                rec=confirm(item,True)
             data.append(dict(id=item['ident'],cold=item['ident'] in cold,source=item['source'],
                              status=rec['status'],seconds=rec['seconds'],cap=item['cap']))
             if len(data)%16==0 or rec['status']!='valid':
                 print(len(data),rec['status'],rec['rc'],flush=True)
-    if len(data)!=151:
+    if len(data)!=(5 if full else 151):
         raise ValueError('incomplete')
     summary=dict(counts=Counter(r['status'] for r in data),seconds=sum(r['seconds'] for r in data),
                  cold=Counter(r['status'] for r in data if r['cold']))
-    atomic(OUT/'native-results.json',json.dumps(dict(summary=summary,rows=data),indent=2))
+    atomic(OUT/('fullnames-results.json' if full else 'native-results.json'),json.dumps(dict(summary=summary,rows=data),indent=2))
     print(summary)
 
 
