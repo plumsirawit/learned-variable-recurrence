@@ -144,3 +144,7 @@ D1-E14b-29-recover	b904c26	complete	4514.72	0	1026.53	29	18_16	v1-recover.log
 D1-E14b-29-open	b904c26	complete	119.28	0	33.83	29	audited	transition-v1-paired.log
 D1-E14d-names	20e862a	complete	1769.59	0	447.84	-	21_21_26_26	sampling-names.log
 D1-E15-F	bc84982	complete	19848.85	0	5018	-	298_verified	novel-F.log
+D1-E16-fetch	a495495	complete	1.82	0	6.76	-	184298015_bytes	external-fetch.log
+D1-E16-survey-first	a495495	parser_stall	104.13	0	104.15	-	no_result	survey.log
+D1-E16-survey	a495495	complete	87.06	0	87.08	-	161684_raw	survey-v2.log
+D1-E16-kernel	a495495	complete	322.29	0	84.09	-	114368_terms	proof-terms.log
