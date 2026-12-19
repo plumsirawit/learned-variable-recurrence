@@ -1,0 +1,28 @@
+# D1-E23 · Unique blocks, repeated exposure and capacity
+
+Proposed before E19 readout. Prepare the pools now. Decide on execution after E19 and standard calibration. Use only the earlier screened Mathlib data. Distinguish more distinct positions in one representation from adding new mathematical sources. The additional goal stream represents existing training theorems and intermediate states. It may repeat strings, especially binders, goals and tactic templates.
+
+## Layout
+
+Use the same training-only alphabet and 512-position dense language objective. C is the exact E17 formal source. H is the E19 packed v2 human goal and action stream extended in the same random row order. The H prefix must agree byte for byte with E19. Use two paired stream seeds, 29 and 41. Each condition ends in the exact 3,200 action-only steps from E19 or its seed-41 schedule. Preserve the optimizer reset and width-specific C rate selected on seed 17. No new tuning using proof outcomes.
+
+| Condition | Dense positions | Distinct source positions available | Distinct packed goal positions available |
+|---|---:|---:|---:|
+| Short C, from E20 | 26,214,400 | 16,324,608 | 0 |
+| Repeated C | 104,857,600 | 16,324,608 | 0 |
+| Narrow mixture | 104,857,600 | 4,081,152 | 12,243,456 |
+| Broad mixture | 104,857,600 | 16,324,608 | 48,973,824 |
+
+Mixture batches use eight source and 24 packed goal blocks. Narrow uses a random quarter of each broad stream, preserving the narrow subset across cycles. Sample without replacement within each pass, reshuffle at wrap, keep training updates and target counts equal. Use one schedule per seed across widths. Compare narrow versus broad to isolate distinct positions at a fixed mixture. Compare repeated C versus narrow to change composition at equal distinct positions. Compare short versus repeated C to isolate additional training on a fixed pool with a stretched cosine schedule. Comparing repeated C to broad changes two axes together.
+
+Each main fit costs 9,600 updates × 16,384 padded positions. Compare matched training data at both widths, then consider 32,394 steps at 11.33M on the broad pool, with the same tail, against 9,600 steps at 38.24M. That approximately equalizes padded 6ND including the common supervised tail. The longer treatment spends all additional steps on pretraining. Report attention overhead and actual device seconds separately. An equal wall-time comparison would need a different duration. Never claim that all the dense labels are unique.
+
+At E17 throughput the full short matrix of three new arms, two seeds and two sizes would cost approximately 5,700 seconds plus overhead. Both elongated small fits would add about 1,950 seconds. Reserve time for independent replay and multistep evaluation. Prioritize the higher-information contrasts or stop if estimates change, and record any changes before inspecting their proof outcomes. All GPU work counts toward the cumulative medium budget.
+
+## Pre-fit exposure audit and design correction
+
+At both seeds every source or goal block had a distinct 512-token input. At aligned 32-token windows, the narrow mixture retained 490,313 / 490,076 distinct spans and the broad mixture 1,844,351 / 1,843,282, compared with 506,618 for C. These counts ignore shifted duplicates. Source locations alone overstate unique information.
+
+More importantly, 62,604 of 82,124 and 62,397 of 82,147 distinct supervised tail examples were present in full somewhere among the broad goal blocks. Narrow had 9,004 and 9,122. Even counting only examples intact inside one block, broad had 27,667 and 27,489 versus 6,829 and 6,886. This is repetition within training. It could make the broad condition more effective simply because it rehearses later labels. C also contains theorem-level overlap whose magnitude these measurements cannot establish.
+
+Retain these manifests as an audit. Before any E23 fitting, construct a separate pool excluding identical visible supervised goal prompts, and prioritize that comparison. Preserve repeated C unchanged. A disjoint exact prompt cannot rule out related states or equivalent statements. Do not substitute a new training corpus without recording the change.
