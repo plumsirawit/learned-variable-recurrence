@@ -166,7 +166,7 @@ Each arm uses its dev-best lr; M4 settings (k 8, max_exp 32, max_s 120; no clock
 | C lr1e-3 | **84** | 15.9k | 85.3 | 2,979 s |
 | B16 lr3e-4 | 63 | 16.9k | 86.7 | 746 s |
 | S16 lr3e-4 | 59 | 13.7k | 88.3 | 509 s |
-| S16P lr1e-3 | pending (first run crashed in the loader, see below) | | | |
+| S16P lr1e-3 | 73 | 13.6k | 86.8 | 803 s |
 | (ref) v1 = C lr3e-4, dev_hv2 | 81 | 19.3k | 84.9 | 4,509 s |
 
 Exact McNemar tests:
@@ -186,3 +186,18 @@ Reading:
 - Loader bug: m4_search dispatched any spec with `ptr` to the Q3 PtrGen policy, so the S16P search crashed. p2_dev.sh
   still wrote DONE, because it had no crash check. Both are fixed: the dispatch now uses PtrGen only when `tok` is
   absent, and p2_dev.sh writes FAILED when any shard logs a Traceback. The re-run is queued under the lock.
+
+S16P result (re-run 19 Dec 08:08–08:15, rc 0, no shard tracebacks):
+- S16P vs S16: 35 / 21, p = 0.08. The pointer adds +14 proofs (+24%), not significant at α = 0.05.
+- S16P vs C: 20 / 31, p = 0.16. S16P is behind characters, not significantly.
+- S16P vs B16: 34 / 24, p = 0.24.
+- Union C ∪ S16P = 104 (C alone 84). The arms are complementary.
+
+**Stage-1 conclusion (R-tok).**
+- Ranking on both NLL and search: C ≥ S16P > B16 ≈ S16.
+- Lexical segmentation by itself does not help. Its deficit is in copying context identifiers. An identifier pointer
+  recovers about 40% of the gap on NLL and more than half of it on search (59 → 73 of 84).
+- At 10.8M parameters and this data size, there is no reason to leave characters for a lexical vocabulary. The
+  pointer mechanism is the transferable piece. Next, in stage 2: a pointer on the character model; a C + S16P
+  portfolio; syntax-constrained decoding.
+- Caveats: one seed; S16P is post hoc; dev only (no locked test was spent).

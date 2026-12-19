@@ -1,13 +1,29 @@
-# R-tok stage 1: tokenization and identifier pointer (PRELIMINARY: NLL only, search pending)
+# R-tok stage 1: tokenization and identifier pointer (FINAL, 19 Dec 08:20)
 
-Status: preliminary. The dev searches are queued under the GPU lock, about 1 h each in FIFO. Those searches decide this. A final version, `2026-12-19_rtok_pointer.md`, will replace this file. **Do not change production tokenization on this evidence alone.**
+Status: concluded on dev (NLL + proof search). One seed. S16P is post hoc. No locked test was spent.
 
-**Update 19 Dec 07:40.** Dev search, 710 theorems: chars 84, B16 63, S16 59 verified (C vs subword p < 0.005; rtok_audit §8). Recommendation 1 is now supported by search, not only by NLL. The S16P search is pending, after a loader-bug re-run.
+## Recommendation
+1. **Keep a character-level tactic decoder** for small from-scratch provers (tested at 10.8M; re-check at 30M before scaling). It is best on NLL (0.609)
+   and on proof search (84/710 dev, +auto, harness v2).
+2. **Do not switch to a subword or lexical vocabulary without a copy route.** Plain BPE16 (63) and lexical seg16 (59)
+   are significantly worse on search than chars (p ≤ 0.005). Their deficit is in copying identifiers from the context.
+3. **The identifier pointer is the transferable mechanism.** On seg16 it gives NLL 0.695 → 0.662 and search 59 → 73
+   (p = 0.08). C vs S16P is 84 vs 73 (n.s.). If you need a shorter output sequence (S16P uses 2.7× fewer decoding
+   steps per tactic), use S16P, not S16 or B16.
+4. **Cheap win to try:** a portfolio of C and S16P proves 104 (C ∪ S16P). That is +20 over C alone, at about twice
+   the candidate cost. This is a union, not a fixed-budget comparison; a budget-matched portfolio test is pending.
 
-## Recommendation (provisional)
-1. **Keep a character-level tactic decoder as the default** for small from-scratch provers (≤10M). On the tactic-NLL metric it is still best.
-2. **If you use a subword or lexical vocabulary** (for sequence length, throughput or scaling), **add an identifier copy route.** It is cheap and consistently helps: −0.008 to −0.035 nats/char across a 3-point lr grid. It is the best subword arm.
-3. Plain BPE vs our lexical segmentation (seg16) is a wash once the lr is tuned (0.679 vs 0.695). Do not invest in lexer-aware vocabularies without a copy route.
+## Search evidence (710 dev theorems, +auto, M4 settings, GPU alone)
+
+| arm | verified | vs C (only arm / only C, McNemar p) | search wall (sum over theorems) |
+|---|---|---|---|
+| C lr1e-3 | **84** | — | 2,979 s |
+| S16P lr1e-3 | 73 | 20 / 31, 0.16 | 803 s |
+| B16 lr3e-4 | 63 | 15 / 36, 0.005 | 746 s |
+| S16 lr3e-4 | 59 | 22 / 47, 0.004 | 509 s |
+
+S16P vs S16 is 35 / 21 (p = 0.08). The subword arms finish faster only because their queues empty sooner: more Lean
+errors, so fewer valid children. That is not efficiency per useful step.
 
 ## Mechanism
 The tactic decoder is a Transformer (d 320, L 4) over [goal + retrieved premises | tactic].
@@ -19,7 +35,7 @@ The tactic decoder is a Transformer (d 320, L 4) over [goal + retrieved premises
 
 The pointer adds about 0.2M parameters (pq, pk: d×d; pg: d→1) and one extra attention read per position.
 
-## Evidence
+## NLL evidence
 Setup:
 - 505k (goal, tactic) train records, 30k steps, batch size 64, one seed.
 - dev_nll_char = tactic NLL / (chars + 1) on a fixed 2000-example dev sample.
