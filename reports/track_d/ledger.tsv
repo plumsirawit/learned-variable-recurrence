@@ -70,5 +70,9 @@ D0-E2-long-Distill	69c8aaf	complete	162.88	0	56.35	17	5/16	replay-long/Distill
 D0-E2-long-RL	69c8aaf	complete	215.34	0	74.10	17	6/16	replay-long/RL
 D0-E2-sensitivity	a8177db	complete	98.74	0	100.13	-	3/20_new_attempts	sensitivity.json
 D1-E6	acfc04d	complete	354.66	0.1079	388	17	4_runs_in_loop_CPU	context
-D1-E6-eval	acfc04d	running	NA	0	NA	17	pending	context-eval.log
-D1-E7-T	343cd38	running	NA	0	NA	17	pending	char-T.log
+D1-E6-eval	acfc04d	complete	6470.27	0	1255.60	17	0/453_both	context-eval.log
+D1-E7-T	343cd38	complete	655.48	0.1894	682	17	2_runs_in_loop_CPU	char-T.log
+D1-E7-J	343cd38	complete	653.99	0.1889	680	17	2_runs_in_loop_CPU	char-J.log
+D1-E7-eval	1b8eb16	running	NA	0	NA	17	pending	char-eval.log
+D0-E3-control	7108df2	running	NA	0	NA	-	pending	valid-checks/symbolic
+D0-E3-Distill	7108df2	queued	NA	NA	NA	20261219	pending	valid/Distill
