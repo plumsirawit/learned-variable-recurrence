@@ -223,7 +223,7 @@ class MixPolicy:
 
 
 class Policy:
-    def __init__(self, run, device="cuda"):
+    def __init__(self, run, device="cuda", r_test=None):
         import torch
         import train_tacgen as TG
         self.torch, self.TG = torch, TG
@@ -241,9 +241,10 @@ class Policy:
             import retrieve_premises as RP
             self.ret = RP.Retriever(sp["retriever"], device)
         self.ptr = bool(sp.get("ptr"))
-        self.m = TG.TacGen(len(self.vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8),
-                           ffn=sp.get("ffn", 1280), ptr=self.ptr).to(self.dev)
+        self.m = TG.model_from_spec(sp, len(self.vocab) + 4, self.vocab).to(self.dev)   # dense / loop / gmask
         self.m.load_state_dict(torch.load(Path(run) / "weights.pt", map_location=self.dev)); self.m.eval()
+        if r_test and self.m.loop:                        # Science v2: test-time depth sweep for family R
+            self.m.r_eval = int(r_test)
 
     def _sample_ptr(self, goal, k, temp, maxt):
         """R-tok pointer arm: at each step choose among vocabulary tokens (x (1-g)) and whole identifiers of the
@@ -505,7 +506,7 @@ def main():
         rspec = json.loads((Path(sp["policy"]) / "result.json").read_text())["spec"]
         import torch
         q3 = bool(rspec.get("ptr")) and any(k.startswith("core.") for k in torch.load(Path(sp["policy"]) / "weights.pt", map_location="cpu"))  # Q3 PtrGen wraps TacGen as .core; R-tok TacGen(ptr) (chars or subword) does not
-        pol = (PtrPolicy if q3 else Policy)(sp["policy"], sp.get("device", "cuda"))
+        pol = PtrPolicy(sp["policy"], sp.get("device", "cuda")) if q3 else Policy(sp["policy"], sp.get("device", "cuda"), sp.get("r_test"))
         if sp.get("policy2"):                  # S2a portfolio: k1 from policy, k - k1 from policy2
             pol = MixPolicy(pol, Policy(sp["policy2"], sp.get("device", "cuda")), sp.get("k1", sp.get("k", 8) // 2))
         if sp.get("oracle"):                   # diagnostic only: gold premises of the human proof put first

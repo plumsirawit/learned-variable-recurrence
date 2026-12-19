@@ -180,13 +180,37 @@ class Block(nn.Module):
         return x + self.f2(F.gelu(self.f1(self.ln2(x))))
 
 
+OPEN_BR, CLOSE_BR = "([{⟨⦃", ")]}⟩⦄"
+
+
+def struct_ids(vocab, band=16):
+    """Science v2 family G: token ids the structure mask needs (characters only)."""
+    return {"open": [vocab[c] for c in OPEN_BR if c in vocab], "close": [vocab[c] for c in CLOSE_BR if c in vocab],
+            "nl": vocab.get("\n", -1), "band": band}
+
+
+def model_from_spec(sp, nv, vocab=None):
+    """One constructor for training and search (Science v2): dense (default), recurrent (spec "loop") and
+    structure-masked (spec "gmask") families share every other component."""
+    st = struct_ids(vocab, sp["gmask"].get("band", 16)) if sp.get("gmask") else None
+    return TacGen(nv, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8), ffn=sp.get("ffn", 1280),
+                  ptr=bool(sp.get("ptr")), loop=sp.get("loop"), struct=st)
+
+
 class TacGen(nn.Module):
-    def __init__(self, nv, d=320, L=4, h=8, ffn=1280, maxlen=None, ptr=False):
+    def __init__(self, nv, d=320, L=4, h=8, ffn=1280, maxlen=None, ptr=False, loop=None, struct=None):
+        """loop (family R): {"pre": a, "core": b, "coda": c, "r": rbar}. Blocks = a prelude + b shared core blocks
+        applied r times + c coda blocks; block applications = a + b*r + c (L is ignored). Training samples r per step
+        (set_r); evaluation uses r_eval (default rbar). struct (family G): bracket-tree mask on the goal part."""
         maxlen = maxlen or GOAL_MAX + TAC_MAX + 2
         super().__init__()
         self.emb = nn.Embedding(nv, d)
         if ptr:                                   # R-tok pointer arm: copy query/key and copy gate
             self.pq, self.pk, self.pg = nn.Linear(d, d), nn.Linear(d, d), nn.Linear(d, 1)
+        self.loop, self.struct = loop, struct
+        if loop:
+            L = loop["pre"] + loop["core"] + loop["coda"]
+            self.r_now = self.r_eval = loop["r"]
         self.blocks = nn.ModuleList(Block(d, h, ffn) for _ in range(L))
         self.ln = nn.LayerNorm(d)
         self.head = nn.Linear(d, nv, bias=False)
@@ -205,6 +229,57 @@ class TacGen(nn.Module):
             if getattr(mod, "bias", None) is not None:
                 nn.init.zeros_(mod.bias)
 
+    def block_seq(self):
+        if not self.loop:
+            return list(self.blocks)
+        a, b = self.loop["pre"], self.loop["core"]
+        r = self.r_now if self.training else self.r_eval
+        bl = list(self.blocks)
+        return bl[:a] + bl[a:a + b] * r + bl[a + b:]
+
+    def block_apps(self):
+        return len(self.block_seq())
+
+    def set_r(self, rng):
+        """Family R training: r ~ 1 + Poisson(rbar - 1), capped at 2*rbar (randomised depth, Geiping et al. 2025)."""
+        rbar = self.loop["r"]; lam = rbar - 1; k, p, L = 0, 1.0, math.exp(-lam)
+        while True:                               # Knuth Poisson sampler; no numpy dependency
+            p *= rng.random()
+            if p <= L:
+                break
+            k += 1
+        self.r_now = max(1, min(2 * rbar, 1 + k))
+
+    def struct_mask(self, ids):
+        """(B, T, T) bool, True = allowed (before causality). Goal positions (before SEP) attend to: a +-band
+        window; their own innermost bracket group; the opening brackets of all enclosing groups (tree edges up);
+        line starts (hypothesis hubs) and position 0. Positions from SEP on (the tactic) attend everywhere."""
+        st = self.struct; B, T = ids.shape; dv = ids.device
+        pos = torch.arange(T, device=dv)
+        sep_at = torch.where((ids == SEP).any(1), (ids == SEP).float().argmax(1), torch.full((B,), T, device=dv))
+        goal = pos[None] < sep_at[:, None]
+        op = torch.isin(ids, torch.tensor(st["open"], device=dv)) & goal
+        cl = torch.isin(ids, torch.tensor(st["close"], device=dv)) & goal
+        depth = (op.long() - cl.long()).cumsum(1).clamp(min=0)     # depth after this token
+        dpos = torch.where(cl, depth + 1, depth)                   # a closer belongs to the group it closes
+        Dmax = min(int(dpos.max()) if dpos.numel() else 0, 24)
+        grp = torch.full((B, T), -1, dtype=torch.long, device=dv)  # -1 = top level
+        allow = torch.zeros(B, T, T, dtype=torch.bool, device=dv)
+        bi = torch.arange(B, device=dv)[:, None].expand(B, T)
+        for lev in range(1, Dmax + 1):
+            o = op & (depth == lev)
+            last = torch.where(o, pos[None].expand(B, T), torch.full((B, T), -1, device=dv)).cummax(1).values
+            grp = torch.where(dpos == lev, last, grp)
+            inside = (dpos >= lev) & (last >= 0)
+            allow[bi[inside], pos[None].expand(B, T)[inside], last[inside]] = True   # edge to enclosing opener
+        allow |= (grp[:, :, None] == grp[:, None, :]) & (dpos[:, :, None] == dpos[:, None, :])
+        allow |= (pos[None, :, None] - pos[None, None, :]).abs() <= st["band"]
+        hub = torch.zeros(B, T, dtype=torch.bool, device=dv); hub[:, 0] = True
+        hub[:, 1:] = ids[:, :-1] == st["nl"]
+        allow |= hub[:, None, :]
+        allow |= ~goal[:, :, None]                                # tactic rows unrestricted
+        return allow
+
     def rope(self, x):
         T = x.shape[-2]
         c, s = self.cos[:T], self.sin[:T]
@@ -216,12 +291,15 @@ class TacGen(nn.Module):
         attended to). Each position may attend to itself so pad rows stay finite."""
         x = self.emb(ids)
         mask = None
-        if keep is not None:
-            T = ids.shape[1]
-            cau = torch.ones(T, T, dtype=torch.bool, device=ids.device).tril()
-            mask = (cau[None] & keep[:, None, :]) | torch.eye(T, dtype=torch.bool, device=ids.device)[None]
-            mask = mask[:, None]
-        for b in self.blocks:
+        T = ids.shape[1]
+        if keep is not None or self.struct is not None:
+            cau = torch.ones(T, T, dtype=torch.bool, device=ids.device).tril()[None]
+            if keep is not None:
+                cau = cau & keep[:, None, :]
+            if self.struct is not None:
+                cau = cau & self.struct_mask(ids)
+            mask = (cau | torch.eye(T, dtype=torch.bool, device=ids.device)[None])[:, None]
+        for b in self.block_seq():
             x = b(x, self.rope, mask=mask) if mask is not None else b(x, self.rope)
         x = self.ln(x)
         return (self.head(x), x) if hidden else self.head(x)
@@ -301,8 +379,9 @@ def main():
     PTR = bool(sp.get("ptr"))
     assert not PTR or TOK is None or TOK.meta.get("type") == "lex", "ptr needs a lexical tokenizer or characters"
     enc = (lambda g, t, v: encode_ptr(g, t, v)) if PTR else encode
-    m = TacGen(len(vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8), ffn=sp.get("ffn", 1280),
-               ptr=PTR).to(dev)
+    assert not (sp.get("gmask") and (PTR or TOK is not None)), "gmask is defined for plain characters"
+    m = model_from_spec(sp, len(vocab) + 4, vocab).to(dev)
+    rrng = random.Random(sp["seed"] + 1000)      # family R depth sampler; separate stream keeps data order identical
     if sp.get("init"):                           # P2: fine-tune from an existing run's weights
         m.load_state_dict(torch.load(Path(sp["init"]) / "weights.pt", map_location=dev))
         vocab_init = json.loads((Path(sp["init"]) / "vocab.json").read_text())
@@ -327,6 +406,8 @@ def main():
             exs = [enc(*random.choice(extra if random.random() < ef else tr), vocab) for _ in range(bs)]
         else:                                    # unchanged RNG stream for runs without extra data
             exs = [enc(*random.choice(tr), vocab) for _ in range(bs)]
+        if m.loop and sp["loop"].get("rand", True):
+            m.set_r(rrng)
         with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
             if PTR:
                 ll, nt = ptr_nll(m, exs, dev); loss = -ll / nt
@@ -355,7 +436,7 @@ def main():
                    "s": round(time.time() - t0)}
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
     torch.save(m.state_dict(), out / "weights.pt")
-    (out / "result.json").write_text(json.dumps({"spec": sp, "n_params": n_params, "final": rec, "n_train": len(tr), "n_extra": len(extra),
+    (out / "result.json").write_text(json.dumps({"spec": sp, "n_params": n_params, "block_apps_eval": m.block_apps(), "final": rec, "n_train": len(tr), "n_extra": len(extra),
                                                  "train_s": round(time.time() - t0)}, indent=1))
 
 
