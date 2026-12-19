@@ -124,7 +124,7 @@ def inspect_case(item,cold):
             if rec['reason'] in ('isolation_unavailable','infrastructure_failure',
                                  'invalid_resource_configuration','toolchain_unavailable',
                                  'inspection_protocol_failure','checker_startup_or_process_failure'):
-                raise RuntimeError(rec['reason'])
+                raise RuntimeError((ident,rec['reason'],rec.get('detail','')[:300]))
         atomic(path,json.dumps(dict(key=key,base=base,check=check,header_s=setup,wall_s=time.monotonic()-t)))
     rec=json.loads(path.read_text())
     if rec['key']!=key:

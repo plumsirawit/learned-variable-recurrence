@@ -63,3 +63,7 @@ Recover complete subtree inventories from the pinned root instead of using a par
 ### Host authorization diagnosis
 
 The host Drive about request succeeded while the supplied folder returned zero children through the same remote. A named child that the connector can see returned directory not found. The existing host OAuth configuration requests [drive.file](https://rclone.org/drive/#drive-file), restricting file access to the app's files. The account identity itself was not confirmed. No changes to authentication or sharing. A separate read-only remote authorized for an account with viewer access would allow a transfer test if needed. Read-only OAuth is account-wide, so use a narrowly shared account for least privilege. The [headless setup](https://rclone.org/remote_setup/) stays between the owner and host. No secrets in artifacts.
+
+### Access restored · 19 December 19:22 UTC
+
+After owner reconfiguration, authenticated host metadata lists four archives totaling 105,725,583,360 bytes and three recovery JSON files. All four expose MD5 metadata. Read the 1,511-byte recovery inventory successfully and validated a 512-byte tar header from Workbook. These establish read access only. Whole-archive checksums have not been recomputed. No PutnamBench contents accessed. No bulk transfer required. The host remote is write-capable and Track D uses it only for reads.

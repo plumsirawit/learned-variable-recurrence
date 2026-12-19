@@ -139,3 +139,15 @@ At 38.24M on v2 the two rates differed by only 0.00071 calibration nats. Evaluat
 The seed 17 matched-data difference flips from −2 proofs to +4 when switching both full runs to .0003. The latter gains 12 and loses eight, interval [−0.85,+2.41] pp. The short model still loses 13 versus the alternative reference. The unselected rate is worse on calibration but improves held loss at 38M. Keep the original primary comparison. CPU evaluation and audit took 8,725 CPU seconds total. Cost estimates for the three checkpoints were 454, 374 and 1,249 decode plus summed check seconds per extra proof.
 
 Complete the missing half of the two-rate grid at seed 29 on v2. This is an exploratory follow-up motivated by the reversal. Train reference and large at .0003 and compute at .001 with the original seed 29 streams. Expect 0.38 GPU hours under the same cap, after charging both v1 turns. Require 1,800 guarded seconds remaining before queueing. Compare the unselected arms separately, making **no** post hoc rate selection or changes to the original seed 29 readout.
+
+### Alternate rates replicated at seed 29
+
+| Seed 29 alternate | Held NLL | Exact / head | ID P/R % | Parsed / safe | Audited applicable / changed | Direct + post | Extra over 74 |
+|---|---:|---|---|---|---|---|---|
+| 11.33M .0003 | .70991 | 7 / 126 | 10.7 / 5.6 | 486 / 433 | 60 / 51 | 6 + 13 | 1 |
+| 38.24M .0003 | .67464 | 12 / 142 | 10.8 / 5.7 | 485 / 433 | 85 / 69 | 11 + 16 | 4 |
+| 38.24M short .001 | .84018 | 1 / 93 | 6.4 / 2.7 | 367 / 331 | 11 / 8 | 2 + 5 | 2 |
+
+At the lower peak both seeds favor the larger matched-data fit (26 vs 22 and 27 vs 19). On the second seed 12 gains and four losses give +8, file interval [0.00,3.13] pp, exact two-sided discordant-pair p=.077. Audited progress is 80 vs 57, interval [0.80,7.96] pp. Larger and smaller models both retain modest coverage relative to the name-based control. The main .001 fits favored 11M on both seeds. At the lower rate the 38M advantage is partly explained by weaker 11M prediction and partly by stronger 38M results. It is unsafe to infer a scaling law by picking the best rate on the reporting panel. The alternate comparison was chosen after the seed 17 reversal and uses the same roots. The short larger fits are weak at both rates.
+
+Seed 29 standalone decode plus cold checks per incremental proof were 1,785 / 488 / 663 seconds in row order. CPU load and shared caching affect these figures. The new three-fit ticket took .3778 exclusive hours. Decoding and evaluation including audited transitions cost 10,536 CPU seconds. Cumulative charge 3.1854 hours through this fit. The next sampled evaluation and E17 share the balance.
