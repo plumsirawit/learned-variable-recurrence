@@ -16,9 +16,10 @@ cpu_measurement() {
   shift
   /usr/bin/time -v bash track_d/cpu.sh "$@" >> "../$log.log" 2>&1
 }
-wait_phase ../capacity/panel/more/summary.json
 wait_phase ../capacity/panel/transitions-v1/paired.json
 wait_phase ../capacity/panel/finisher/summary.json
+CORES=16-19 cpu_measurement second-initial track_d.second_step controls primary paired
+wait_phase ../capacity/panel/more/summary.json
 cpu_measurement transition-more track_d.transition more
 cpu_measurement second-more track_d.second_step more
 wait_phase ../capacity/v1-selection.json
