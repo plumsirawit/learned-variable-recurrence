@@ -14,6 +14,39 @@ Programme shares (owner, 17 Dec): A literature 20%, B baselines 40%, C original 
   v1 risk being invisible or unrepresentative. Every C hypothesis is therefore tested on **two base policies**:
   our own small policy and the strongest practical open step-level checkpoint (track B).
 
+## 0d. Track C closed; integration (owner, 19 Dec 2026; recorded 2026-12-19 03:04 CET)
+
+Codex's track-c-euler cycle was merged into main (PR #1, 9d467a3). Track C is **closed pending future owner
+authorization**, and Track D stays on hold. Sources: reports/track_c/INTEGRATION.md, first_cycle.md and STATUS.md.
+
+**Conclusions adopted for this programme**
+- No tested learned architecture (failure-aware memory, trajectory reader, residual feedback, learned allocator)
+  justified GPU graduation. H1/H3/H4 in §1 are archived, not scheduled. Exact execution plus ordinary search stays the
+  reference system.
+- Representation matters on the synthetic task: supplied persistent identity took 45.5% to 89.6% (C16). However, A*
+  with the same structure did better, and variable correspondence did not transfer to Mathlib rewrites (C17). This
+  supports the R-tok framing: test representation in the practical prover against strong search, and do not assume
+  that synthetic gains transfer.
+- H2 (verifier spending): the cheap structural count rule (C21 table: grind→aesop / aesop / rfl by
+  getUsedConstants count) is a mandatory **baseline** in any future filter or allocation study, next to unrestricted
+  aesop, logp, lexical checks and budget-matched independent draws. Do not drop hard goals to save cost (C21: −33
+  proofs vs aesop).
+- Measurement standards to keep: complete candidate provenance (seq, kind, unavailable rows in the denominator),
+  independent full-file verification, setup/generation/retrieval/search/verification timed separately, and
+  version-specific harness results (C00 restart guard).
+
+**Reusable infrastructure (experimental unless noted)**
+- track_c/pilot_manifest.py (pinned train-only manifest), pilot.py (prefix and verification driver on m4_search
+  hooks), pilot_slate.py (controls), pilot_validate.py (log reconciliation) and pilot_feedback.py (adapters with
+  fixture coverage only).
+- The syntax observer, synthetic heuristics, learned heads and threshold table remain experimental.
+- Constraints: the **501 reserved sparse files** and all locked evaluations stay untouched. The 128-declaration pilot
+  is instrumentation only (dense, previously observed files; no powered comparison).
+
+**Effect on order of work**: unchanged priority. R-tok (lexical / pointer / syntactic / constrained decoding) →
+practical prover (harness v2, EI, search budget) → scaling study. A future H2 pilot, if authorised, follows the
+INTEGRATION.md reopening conditions.
+
 ## 0c. Reorganization (18 Dec 2026 19:57 CET, owner): two concurrent programmes
 
 - **Track C → Codex.** Novel and scalable reasoning architectures (H1–H4) are now owned by a separate Codex agent on
