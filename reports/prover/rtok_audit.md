@@ -201,3 +201,26 @@ S16P result (re-run 19 Dec 08:08–08:15, rc 0, no shard tracebacks):
   pointer mechanism is the transferable piece. Next, in stage 2: a pointer on the character model; a C + S16P
   portfolio; syntax-constrained decoding.
 - Caveats: one seed; S16P is post hoc; dev only (no locked test was spent).
+
+## 9. Stage 2 (rtok_protocol Amendment 2), first results (2026-12-19 09:32 CET)
+
+**S2a, budget-matched portfolio** (C k4 + S16P k4 per expansion; 08:37–08:46, rc 0, no tracebacks): **87 verified**.
+- vs C alone (84): 30 / 27, p = 0.79. Not better.
+- vs S16P (73): 33 / 19, p = 0.07.
+- Only 68 of the 87 lie inside the earlier union C ∪ S16P.
+- Verdict per the amendment: the portfolio does not beat C at a matched budget.
+
+**Noise caveat (important for every dev comparison).** Between closely related policies, about 55–60 dev
+theorems are discordant: C lr1e-3 vs lr3e-4 is 31 / 28, and the portfolio vs C is 30 / 27. Sampling is unseeded,
+so a re-run of the same policy differs too. The union of two runs therefore overstates complementarity, and the
+"C ∪ S16P = 104" in §8 must not be read as evidence that the arms are complementary. A plain re-run of C is queued
+to measure the floor (C ∪ C′ and the C vs C′ discordance). With about 60 discordant pairs, McNemar needs a split
+of roughly 40 / 20 (about +20 proofs) to reach p < 0.05 on dev. Smaller effects need the locked test or more seeds.
+
+**S2b (CP) incident.** The first CP training crashed in 15 s: under bf16 autocast, the copy-score code passed
+bf16 into a float index_copy. My CPU check had run without autocast. The chain then searched with an empty policy
+path, which m4_search treats as the fixed non-learned portfolio; that output is discarded
+(dev_rtok_s2_bogus_emptypolicy).
+- Fixes: a .float() cast, re-tested under CPU bf16 autocast, including the backward pass.
+- Chains now abort when results are missing, and p2_dev.sh skips a missing or empty policy.
+- Re-queued (scripts/rtok_s2b_chain.sh): the C noise re-run, then CP training, then the CP search.

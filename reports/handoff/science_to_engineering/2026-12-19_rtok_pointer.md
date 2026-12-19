@@ -10,8 +10,7 @@ Status: concluded on dev (NLL + proof search). One seed. S16P is post hoc. No lo
 3. **The identifier pointer is the transferable mechanism.** On seg16 it gives NLL 0.695 → 0.662 and search 59 → 73
    (p = 0.08). C vs S16P is 84 vs 73 (n.s.). If you need a shorter output sequence (S16P uses 2.7× fewer decoding
    steps per tactic), use S16P, not S16 or B16.
-4. **Cheap win to try:** a portfolio of C and S16P proves 104 (C ∪ S16P). That is +20 over C alone, at about twice
-   the candidate cost. This is a union, not a fixed-budget comparison; a budget-matched portfolio test is pending.
+4. **Portfolio: tested, no gain.** At a matched budget, C k4 + S16P k4 proves 87 vs 84 for C alone (n.s.). The earlier union of 104 mostly reflects sampling noise: related policies differ on about 60 dev theorems per run. Treat dev differences under about 20 proofs as noise.
 
 ## Search evidence (710 dev theorems, +auto, M4 settings, GPU alone)
 

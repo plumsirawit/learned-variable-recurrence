@@ -10,7 +10,9 @@ cd "$(dirname "$0")/.."
 [ -n "${NOWAIT:-}" ] || while pgrep -u "$(id -un)" -f "[t]rain_tacgen.py" > /dev/null; do sleep 60; done
 OUTR=/tmp/lvr-spongn/runs_p2/dev_$TAG; mkdir -p $OUTR
 for TP in "$@"; do
-  TR=${TP%%:*}; P=${TP#*:}; N=$(basename $P); OUT=$OUTR/${TR}_$N
+  TR=${TP%%:*}; P=${TP#*:}
+  [ -n "$P" ] && [ -e "$P/result.json" ] || { echo "p2_dev: no policy run at '$P', skipped" >&2; continue; }
+  N=$(basename $P); OUT=$OUTR/${TR}_$N
   [ -e $OUT/DONE ] && continue
   mkdir -p $OUT
   for S in $(seq 0 15); do

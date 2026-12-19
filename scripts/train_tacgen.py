@@ -151,7 +151,7 @@ def ptr_nll(m, exs, dev):
         for b in range(B):
             sel = (bi_t == b).nonzero()[:, 0]
             if len(sel):
-                sc = sc.index_copy(0, sel, q[sel] @ kb[b].T)
+                sc = sc.index_copy(0, sel, (q[sel] @ kb[b].T).float())
         sc = sc / math.sqrt(q.shape[-1])
         cm = cmask.to(dev)[bi_t]
         la = torch.log_softmax(sc.masked_fill(~cm, -1e9), -1)
