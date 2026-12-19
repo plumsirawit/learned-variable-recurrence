@@ -14,6 +14,44 @@ Programme shares (owner, 17 Dec): A literature 20%, B baselines 40%, C original 
   v1 risk being invisible or unrepresentative. Every C hypothesis is therefore tested on **two base policies**:
   our own small policy and the strongest practical open step-level checkpoint (track B).
 
+## 0e. Track D engineering cycle D0–D1 activated; science/engineering split (owner, 19 Dec 2026; recorded 2026-12-19 03:47 CET)
+
+The owner activated the bounded **Track D D0–D1 engineering cycle**, which supersedes the Track D hold for that
+cycle only. A Codex agent works on Ribeiro under the same Unix user, on branch track-d-engineering. Long-term goal:
+a from-scratch, competitive, open-weight ~1B mathematical theorem prover.
+
+**Codex (engineering)**: Kimina-Prover-Distill/RL-0.6B reproduction, a scalable from-scratch prover, pretraining/SFT
+data, distillation, verified EI, RLVR, efficiency, and scaling from ~2M through 30–50M (conditionally 100–150M), plus
+production training, checkpointing and evaluation. I do not direct its ordinary decisions, and I do not duplicate its
+Kimina reproduction or its production-scale training.
+
+**Claude (science; this document)**: main branch and production infrastructure; mathematical tokenization and
+representation; pointer mechanisms and structured decoding; architectural investigations (graph, Transformer,
+recurrent, hybrid) and inductive biases; controlled local ablations; search, retrieval and verification research;
+literature; interpretation. The original LVR hypothesis is not assumed to succeed, and Transformers are not assumed
+to stay superior.
+
+**Shared GPU**: one exclusive flock, /tmp/lvr-spongn/coordination/gpu.lock, protocol v1
+(reports/handoff/ribeiro_coordination.md; READY published 2026-12-19 03:47 CET).
+- Targets: Claude 75% / Codex 25% during R-tok stage 1; afterwards 35% / 65%, as rolling, flexible shares.
+- Claude CPU: about 24 cores and 160 GiB RAM.
+- Jobs are bounded (≤ 4 h per acquisition) and checkpointable.
+
+**Handoffs**: when an investigation reaches a conclusion, I write an engineering recommendation in
+reports/handoff/science_to_engineering/. It covers mechanism and implementation, evidence and uncertainty, overhead,
+when it helps, limitations and scaling, and reproduction commands. I fetch track-d-engineering periodically to review
+significant findings, and I may propose medium-scale validations to Codex.
+
+**Limits**: no paid services, external publication, new reservations, or training at ≥300M parameters. The 501
+reserved Track C files and all locked evaluations stay untouched.
+
+**Order of my work**:
+1. R-tok stage 1 (C / S16 / B16 searches; pointer arm S16P).
+2. Engineering recommendation on tokenization and pointers.
+3. R-tok stage 2: syntactic and structured / constrained decoding interventions.
+4. Architecture comparisons at matched parameters, data and compute.
+5. Search and retrieval research.
+
 ## 0d. Track C closed; integration (owner, 19 Dec 2026; recorded 2026-12-19 03:04 CET)
 
 Codex's track-c-euler cycle was merged into main (PR #1, 9d467a3). Track C is **closed pending future owner
