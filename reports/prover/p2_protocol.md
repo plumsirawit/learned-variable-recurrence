@@ -195,3 +195,18 @@ Track C found a harness artifact: the REPL's `allTactics` proof states lack the 
 - All P2 arms use the same states and theorems, so the comparisons and McNemar tests are unaffected.
 - Absolute solve rates are lower bounds.
 - A re-run with fixed states would be a new experiment, not a revision of this locked test.
+
+## Harness-v2 dev re-evaluation (post hoc; complete 2026-12-19 06:20 CET)
+The six frozen P2 policies were re-searched on the same 710 dev theorems with prefix-environment states (harness v2),
+GPU alone, M4 settings. This is a new experiment on dev, not a revision of the locked test.
+
+| track | v1 | C | EI-r2 | EI-r2 vs C (only EI / only C, exact McNemar) | EI-r2 vs v1 |
+|---|---|---|---|---|---|
+| atomic | 19 | 20 | 19 | 5 / 6, p = 1.00 | 6 / 6, p = 1.00 |
+| +auto | 81 | 88 | 92 | 24 / 20, p = 0.65 | 27 / 16, p = 0.13 |
+
+- Fixing the states raises absolute counts about 4× (v1-harness dev: atomic 1–3, +auto 17–21). The ordering on +auto
+  (EI ≥ C ≥ v1) matches the locked test, but the dev differences are not significant, as expected at this size.
+- Atomic EI shows no gain under v2 either, consistent with the locked test verdict "not shown".
+- The atomic EI-r2 run was delayed: its 18 Dec run crashed with the others (my m4_search edit, fixed 20:44), and ran under the shared GPU lock on 19 Dec
+  (05:54–06:05, rc 0).

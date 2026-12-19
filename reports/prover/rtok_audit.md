@@ -136,3 +136,23 @@ Reading:
   identifier span from the goal/premise context, with a fallback to pieces.
 - Caveat: one seed, NLL only. Search success decides. Attribution inside multi-lexeme BPE tokens is uniform, which is
   approximate.
+
+## 7. Pointer arm S16P, final (stage 1, post hoc per rtok_protocol Amendment 1; 2026-12-19 06:20 CET)
+
+Same seed, data, steps (30k), batch and lr grid as the plain arms; seg16 tokenizer plus an identifier copy route
+(gate + attention over context identifier keys, whole-identifier copy). Its loss is an upper bound on the true NLL
+(only canonical paths are summed). Parameters 10.82M (pointer adds 2·d² + d + 1 ≈ 0.2M).
+
+| arm | lr 1e-4 | lr 3e-4 | lr 1e-3 | dev-best |
+|---|---|---|---|---|
+| C (chars) | 0.676 | 0.631 | **0.609** | 0.609 |
+| S16 | 0.772 | 0.695 | 0.697 | 0.695 |
+| **S16P** | 0.746 | 0.687 | 0.662 | **0.662** |
+| B16 | 0.763 | 0.681 | 0.679 | 0.679 |
+
+Reading:
+- The pointer improves seg16 at every lr (−0.026 / −0.008 / −0.035). Dev-best S16P (0.662) beats S16 (0.695) and
+  B16 (0.679). It closes about 38% of the S16-to-chars gap (0.086 → 0.053).
+- Chars still lead in NLL per character. A dev tactic is 15.9 tokens in S16P vs 43.2 in C, so
+  decoding takes ~2.7× fewer steps per tactic. Search success, not NLL, decides; the dev searches (C, S16, B16, S16P) run under the GPU lock.
+- Caveat: one seed; S16P was added after the stage-1 freeze (post hoc), so it is labelled as exploratory.
