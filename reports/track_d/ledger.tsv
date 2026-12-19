@@ -84,3 +84,6 @@ D1-E5-measure	edbf005	complete	5416.79	0	1007.7	17	0_0_1_of_453	scale-panel/cali
 D0-E3-RL	7108df2	queued	NA	NA	NA	20261219	pending	valid/RL
 D1-E9-cheap	cdad98b	running	NA	0	NA	-	pending	diversity
 D1-E10	9bd0442	running	NA	0	NA	-	pending	names
+D0-E3-Distill-check	7108df2	complete	580.70	0	200.07	20261219	79/244_plus20	valid-checks/Distill
+D1-E11-audit	48bc710	complete	14.07	0	14.08	-	14_verified	bfs-verified.json
+D1-E11-controls	48bc710	running	NA	0	NA	-	pending	supply-controls.log

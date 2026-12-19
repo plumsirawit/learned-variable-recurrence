@@ -52,3 +52,24 @@ class Cached(unittest.TestCase):
             nxt=int(m(torch.tensor([ids]),last=True).argmax(-1))
             if nxt in [256,257,258]:
                 self.assertEqual(greedy['tokens'],1)
+
+    @torch.inference_mode()
+    def test_student_inference(self):
+        from .chars import Alphabet
+        from .supply_generate import student
+        from .train import SEP,END
+        alpha=Alphabet('ℝ')
+        model=Decoder(Config(vocab=alpha.size,width=16,heads=2,depth=1,hidden=32)).eval()
+        guard=type('G',(),{'stop':lambda self:False})()
+        goals=['a','longer','x : ℝ']
+        res=student(model,alpha,guard,goals)
+        for g,r in zip(goals,res,strict=True):
+            ids=alpha.encode(g)+[SEP]
+            answer=[]
+            for i in range(128):
+                tok=int(model(torch.tensor([ids+answer]),last=True).argmax(-1))
+                if tok in (PAD,SEP,END):
+                    break
+                answer.append(tok)
+            self.assertEqual(i+1,r['tokens'])
+            self.assertEqual(alpha.decode(answer) if tok==END else '',r['text'])
