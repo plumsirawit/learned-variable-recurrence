@@ -23,3 +23,15 @@ Indices 800–1311 form a separate 512-root development measurement. No tuning o
 ### Infrastructure sensitivity
 
 One of 512 roots (local index 449) repeatedly reported thread creation failure at the 24 GiB process address-space limit. These slots remain failures in the main screen. All ten shared actions on that root replayed at 32 GiB with ordinary elaboration or tactic errors. No change to the verified support. There was no system-wide thread or RAM shortage evident at the subsequent host inspection. Use 32 GiB for E9 under a separate worker cap.
+
+## Realized budgets
+
+All six CPU fits finished, 111,338 CPU seconds (30.93 core hours) including process and checkpoint overhead. The long run used 0.69% more proxy compute than pilot. Single seed, with shared initial draws and model family. The long arm sees an average 4.54 nominal passes including resampling, versus 0.91 in the shorter arms.
+
+| Arm | Embedding parameters | Target tokens | Nonpadding | Padded | Padded 6ND PFLOP | Nonpadding/s at 3e-4 / 1e-3 |
+|---|---:|---:|---:|---:|---:|---:|
+| small | 49,728 | 1,711,308 | 12,497,309 | 14,458,288 | 0.1964 | 11,530 / 10,148 |
+| pilot | 82,880 | 1,711,308 | 12,497,309 | 14,458,288 | 0.9751 | 2,995 / 2,862 |
+| long | 49,728 | 8,548,762 | 62,452,474 | 72,287,928 | 0.9818 | 11,341 / 10,480 |
+
+In-loop rates use five CPU threads. End-to-end times are in the ledger. The E5 support shared by E6–E9 took 11,400 CPU seconds. The 1,024 initial checks yielded 69 verified slots on 59 roots. All 3,624 residual lexical calls yielded nine verified slots on five more roots. The verifier spent 2,555 and 8,893 summed seconds respectively, plus 19 seconds of retrieval. The eight-call lexical expansion therefore cost about 1,779 summed check seconds per extra proof. A cheaper early-stop policy should be measured separately.
