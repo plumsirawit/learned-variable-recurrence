@@ -76,7 +76,7 @@ def sampler(arm):
     return sample
 
 
-def stage(arm, rows, selected):
+def stage(arm, rows, selected, propose_fn=None, slots=None):
     start_time = time.monotonic()
     proc = time.process_time()
     children = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -84,7 +84,9 @@ def stage(arm, rows, selected):
     dest.mkdir(exist_ok=True)
     if (dest/'summary.json').exists():
         return json.loads((dest/'summary.json').read_text())
-    if arm in ('base','fixed'):
+    if propose_fn is not None:
+        propose = propose_fn
+    elif arm in ('base','fixed'):
         propose = lambda row,i:[(t,0) for t in (['aesop','grind'] if arm=='base' else FIXED)]
     elif arm=='lexical':
         propose = index()
@@ -102,7 +104,7 @@ def stage(arm, rows, selected):
             attempts = propose(row,i)
             atomic(path,json.dumps(dict(actions=attempts,gen_s=time.monotonic()-t,key=key)))
         info = json.loads(path.read_text())
-        if info['key']!=key or len(info['actions'])!=(2 if arm=='base' else 8):
+        if info['key']!=key or len(info['actions'])!=(slots or (2 if arm=='base' else 8)):
             raise ValueError('proposal drift')
         prepared.append((i,info))
 
