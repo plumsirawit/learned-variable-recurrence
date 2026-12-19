@@ -13,3 +13,7 @@ E9 uses 32 GiB address space per single-threaded compiler after the E5 support s
 ## Common control scores
 
 Of 453 residual goals, fixed portfolio adds 0/1/2/2 at prefixes 1/2/4/8. The v1 lexical slate adds 3/4/6/6, the expanded v2 slate adds 4/4/6/6. The full control union adds eight. Unique first-action advantage from additional human data is currently one goal. The lexical eight-call slates each contain one solve absent from the other. Compare at equal slot budget only. These checks share precomputed identical action results, so actual wall expenditures depend on run order. The combined processing took 19,499 CPU seconds and 4,945 wall seconds.
+
+### v2 calibration and proposals
+
+T reached .65851 and .64925 nats per action token at .0003 and .001. J reached .63435 and .61837 respectively. Both selected .001. J jointly predicts the visible input at weight .25 alongside action imitation. Its two fits cost 0.1915 GPU hours. A further 0.0421-hour ticket generated 3,624 proposals per arm. In order v1 T, v1 J, v2 T, v2 J the outputs used 146,684 / 150,934 / 148,759 / 152,611 tokens with 54 / 39 / 64 / 64 length stops. Generation took 35.26 / 34.32 / 35.43 / 35.02 s. Await independent verification before interpreting these numbers.

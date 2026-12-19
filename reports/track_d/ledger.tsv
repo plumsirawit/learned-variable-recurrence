@@ -107,6 +107,15 @@ D1-E14-paired	1d4e37d	complete	1289.65	0.3730	1343	29	3_fits_in_loop_CPU	capacit
 D1-E14-primary	a7b3ca7	complete	7309.79	0	1386.43	17	24_22_11	capacity-primary-eval.log
 D1-E14b-preflight	1d4e37d	complete	7.55	0	7.56	17,29	v1_schedule	capacity-v1-pre.log
 D1-E14-paired-eval	1d4e37d	complete	7359.72	0	1407.06	29	25_16_4	capacity-paired-eval.log
-D1-E14-more-large	1d4e37d	running	NA	NA	NA	17	pending	capacity-more-large.log
+D1-E14-more-large	1d4e37d	complete	1488.12	0.4289	1545	17	24000_steps_in_loop_CPU	capacity-more-large.log
 D1-E14-audit-open	d512874	complete	2020.33	0	516.82	-	controls_primary_paired	transition.log
 D1-E14-finisher	d512874	complete	1417.33	0	361.81	-	55_of_74	finisher.log
+D1-E14-more-ref	1d4e37d	complete	651.91	0.1910	688	17	24000_steps_in_loop_CPU	capacity-more-reference.log
+D1-E14-more-eval	1d4e37d	complete	5186.31	0	960.69	17	28_26	capacity-more-eval.log
+D1-E14-more-open	282ed7f	complete	229.01	0	63.94	17	72_75_changed	transition-more.log
+D1-E14c	282ed7f	complete	4859.08	0	1274.71	17,29	188_states	second-initial.log
+D1-E14c-more	282ed7f	complete	1047.72	0	283.59	17	2_3	second-more.log
+D1-E9-wide-J	46b866c	complete	654.41	0.1915	689	17	in_loop_CPU	wide-J.log
+D1-E9-cal	cdad98b	complete	283.76	0	80.39	17	wide-T10_J10	wide-calibrate.log
+D1-E9-decode	cdad98b	complete	139.31	0.0421	151	20261220	14496_slots_gen_CPU	decode.log
+D1-E11-rollout	2749aa3	complete	134.04	0.0461	166	-	2048_slots_gen_CPU	supply.log

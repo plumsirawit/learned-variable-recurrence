@@ -35,3 +35,7 @@ The large model trained twice on the full E9 T draw stream, 14,383,718 targets p
 [Two seeds on 512 sites](scaling/capacity.md). At matched data, 11.33M proved 24 and 25 with a fixed follow-up, 38.24M proved 22 and 16. Held NLL improved by less than 1% at the larger size. At approximate matched 6ND the shorter 38.24M runs solved 11 and 4. The control union reached 74. Each full student added 3–7 beyond it. Replay rejected apparent self-referential closures. Additional open-state checks and a follow-up-only control are underway. No scale-up beyond 38.24M.
 
 Total completed Track D usage 4.3190 exclusive GPU hours across all work. Scaling charge 1.3115 hours including v1, before the active doubled-budget fit. The main paired evaluation cost 6.52 CPU hours with controls. Latest upstream review 99242b5. The owner received a milestone submission through the host MTA.
+
+## 16:04 UTC · doubled exposure and shared intermediate goals
+
+The [24,000-step comparison](scaling/capacity.md) yielded 28 and 26 proofs for 11M and 38M. The latter had no gain beyond controls. The [second-step check](scaling/second_step.md) found four distinct neural wins across all eight checkpoints. A smaller-corpus contrast remains. [E9](training/diversity.md) and [E11](training/teacher.md) generation completed. Lean replay and the E12 replication are in progress.

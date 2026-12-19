@@ -22,3 +22,7 @@ The rollout script processes S first with cached FP32 decoding, then B, releasin
 ## Control supply
 
 H closed 285/1,024 directly (241 distinct action strings), with 468 unsupported and 271 Lean failures. F closed 40 (33 distinct), one unsupported and 983 Lean failures. Seventeen F wins exactly matched the human action. All credited proofs replayed. Initial plus replay time was 1,375 + 677 summed seconds for H and 2,646 + 131 for F. Neither arm inherits the model-based rollouts. The single-step restriction discards many correct prefixes.
+
+### Rollout costs
+
+The two-source ticket used 0.0461 exclusive GPU hours. Cached scratch took 36.14 s in generation for 48,126 character tokens, 975 EOS and 49 length stops. BFS took 98.53 s in generation for 14,269 teacher tokens, 1,016 EOS and eight length stops. Respective load/setup times were 0.48 and 19.72 s. Peak allocations were 0.38 and 17.04 GB. The token units are different. No teacher weights or outputs entered training during this screen.

@@ -110,3 +110,16 @@ The finisher alone after skip solved 55/512, all within the original 74. It cost
 Missing open states mainly had a compiler warning about an admission in the incomplete prefix. The diagnostic deliberately excludes those. Lean error recovery can introduce such a warning, including on a prefix whose extension compiles cleanly. Seven neural follow-up successes across arms used open states omitted from this conservative diagnostic. The complete proofs themselves passed twice without such warnings. No partial script was used to claim a proof. The current-name filter also excluded one unique symbolic proposal.
 
 The large-minus-reference changes on changed-or-direct were +2 and −10 with file intervals [−2.24,+3.01] and [−5.62,+1.50] pp. At matched approximate 6ND they were −38 and −53 with intervals [−11.93,−3.57] and [−13.93,−7.14]. The underexposure effect is visible before closure. A capacity benefit at fixed data remains unresolved. The [shared-goal follow-up](second_step.md) conditions on 188 viable changes after the first identifier slot that its own finisher could not close.
+
+### Doubled training budget · seed 17
+
+Fresh initialization and a 24,000-step cosine schedule. Both arms saw 768,000 draws, 216,133 distinct pairs, 220,446,870 nonpadding and 365,802,944 padded positions, and 28,759,422 target tokens. Of the 384,000 additional draws, 32,701 were previously unseen pairs and 351,299 were repetitions. Both runs had the same example stream. These are single-seed comparisons.
+
+| Parameters | Calibration / held NLL | Exact / head | ID P/R % | Parsed / safe | Audited applicable / changed | Direct + post | Extra over 74 |
+|---|---|---|---|---|---|---|---|
+| 11.33M | .62245 / .65890 | 15 / 154 | 11.0 / 5.9 | 491 / 438 | 91 / 72 | 17 + 11 | 5 |
+| 38.24M | .62273 / .67060 | 8 / 138 | 8.8 / 5.3 | 494 / 420 | 92 / 75 | 12 + 14 | 0 |
+
+Both added four total proofs versus their own 12,000-step run. The descriptive intervals for the differences include zero. At matched extended data the larger model gains ten and loses twelve versus reference, for a net −2/512 [−2.49,+1.54] pp. Calibration losses converge while the sign of the held-out loss gap reverses. The larger model's training loss still falls faster but its lower training loss does not translate to stronger coverage. Extra updates appear useful for applicability. Repeating this small pool has yet to separate larger capacity from the reference on proof success.
+
+The extension cost 0.1910 and 0.4289 exclusive hours respectively, with loop times 655 and 1,496 seconds. Total E14 including the initial v1 reference reached 1.9314 hours before E12 and v1 large. Main extension evaluation took 5,186 CPU seconds and its transition audit took 229. CPU decode + summed compiler seconds are 57+1262 for the reference and 140+1264 for large. The reference thus spends about 264 seconds per extra verified theorem. The larger model has no finite cost per incremental proof at this operating point.

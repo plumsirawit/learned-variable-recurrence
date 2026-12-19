@@ -132,6 +132,11 @@ def report(tags):
     for k in FIXED:
         base.update(summarize(extract(rec,k))[1]['combined'])
     summary=dict(n=len(group),files=len({r['file'] for r in group.values()}),arms={},pairs={})
+    original={}
+    for tag in tags:
+        _,records=phase(tag)
+        for arm in runs(tag):
+            original[arm]=summarize(extract(records,arm))[1]['combined']
     events={}
     for arm in ['name','simp']+[r for tag in tags for r in runs(tag)]:
         data=read(OUT/arm/'summary.json')
@@ -146,6 +151,12 @@ def report(tags):
         summary['arms'][arm]=dict(status=Counter(statuses.values()),proofs=len(ok),
             progress=len(changed|ok),added=len(ok-base) if arm not in ('name','simp') else None,
             decode_s=data['decode_s'],check_s=data['checking_s'])
+    union=set()
+    for arm,solved in original.items():
+        wins=events[arm]['proof']
+        union.update(wins)
+        summary['arms'][arm]['new_after_root']=len(wins-base-solved)
+    summary['neural_union']=len(union)
     for tag in tags:
         ref,*others=runs(tag)
         for arm in others:
