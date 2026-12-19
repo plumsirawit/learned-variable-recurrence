@@ -2,6 +2,7 @@
 from collections import Counter
 import json
 import time
+import sys
 
 from lean_corpus.docker_runner import image
 from lean_corpus.lean import implementation_hash
@@ -11,10 +12,10 @@ from .control import SHARED, atomic, blocked, start
 from .data import sha, REV
 from .scalar import task, OUT
 
-RESULT = DEST/'docker-port-v2'
+from lean_corpus.worker import STATS, close_all
 
 
-def select():
+def select(full=False):
     counts=Counter()
     seen = set()
     for label in ['Lean-Workbook','NuminaMath-LEAN']:
@@ -27,28 +28,33 @@ def select():
             verified = item['first']['why']=='verified' and (item['again'] or {}).get('why')=='verified'
             group = label,verified
             # Two lowest distinct IDs in each nonempty source/outcome stratum.
-            if ident in seen or counts[group]>=2:
+            if ident in seen or (not full and counts[group]>=2):
                 continue
             seen.add(ident)
             counts[group]+=1
             yield dict(label=label,ident=ident,name=name,prefix=prefix,action=action,local=verified)
 
 
-def run():
+def run(worker=False,full=False):
     start()
-    RESULT.mkdir(exist_ok=True)
+    result_dir = DEST/('docker-worker-port' if worker else 'docker-port-v2')
+    if full:
+        result_dir = DEST/'docker-worker-full'
+    result_dir.mkdir(exist_ok=True)
     project=SHARED/'lean/prover'
     libs=sorted(project.glob('.lake/packages/*/.lake/build/lib/lean'))
     if len(libs)!=8:
         raise ValueError('library change')
-    runtime=dict(runner='docker',memory_mb=32768,project_dir=str(project),lean_path=list(map(str,libs)))
+    runtime=dict(runner='docker-worker' if worker else 'docker',memory_mb=32768,project_dir=str(project),lean_path=list(map(str,libs)))
+    if worker:
+        runtime['worker_max_cases']=192 if full else 64
     env=dict(resolved=True,toolchain='leanprover/lean4:v4.37.0-rc2',port_mathlib=REV)
     results=[]
-    for row in select():
+    for row in select(full):
         if blocked():
             raise SystemExit('paused')
         key=sha(json.dumps([row,env,implementation_hash(),image(),runtime]).encode())
-        path=RESULT/(row['ident']+'.json')
+        path=result_dir/(row['ident']+'.json')
         if not path.exists():
             # proto target_info requires a literal 'by sorry' placeholder.
             if not row['prefix'].endswith('by\n  '):
@@ -72,11 +78,22 @@ def run():
                     status=rec['outcome']['status'],reason=rec['outcome']['reason'])
         results.append(result)
         print(result,flush=True)
-    if len(results)!=6:
+    if len(results)!=(323 if full else 6):
         raise ValueError('strata drift')
-    atomic(RESULT/'summary.json',json.dumps(dict(results=results,image=image(),env=env,
+    if worker and not full:
+        earlier=json.loads((DEST/'docker-port-v2/summary.json').read_text())['results']
+        for r,s in zip(earlier,results,strict=True):
+            if any(r[k]!=s[k] for k in ('id','local','status','reason')):
+                raise ValueError('cold and worker verdicts disagree')
+    atomic(result_dir/'summary.json',json.dumps(dict(results=results,image=image(),env=env,
+                                                 stats=STATS,
                                                  helper=implementation_hash()),indent=2))
 
 
 if __name__=='__main__':
-    run()
+    try:
+        if sys.argv[1:] not in ([],['worker'],['full']):
+            raise SystemExit('expected no argument, worker or full')
+        run(bool(sys.argv[1:]),sys.argv[1:]==['full'])
+    finally:
+        close_all()

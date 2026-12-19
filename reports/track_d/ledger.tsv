@@ -164,3 +164,7 @@ D1-E16-port-first	d534a8c	placeholder_rejected	0.63	0	76.01	-	client_cpu_only_di
 D1-E17-context	77fce70	complete	3889.61	0	1223.31	17,29	484_eligible	context-v2.log
 D0-E4-Distill-restart	40a3c81	complete	1031.47	0.2700	972	-	101_attempted	cutoff-Distill-restart.log
 D1-E14-alt29-fit	77fce70	complete	1301.35	0.3778	1360	29	3_fits_in_loop_CPU	capacity-alternate-pair.log
+D1-E16-port-v2	d7f8e3e	complete	1.24	0	217.16	-	6_agree_client_cpu_only	docker-port-v2.log
+D1-E16-worker-test1	08c5ae1	address_limit	1.06	0	19.54	-	8GiB_client_cpu_only	docker-worker-test.log
+D1-E16-worker-test2	08c5ae1	complete	1.06	0	30.47	-	32GiB_client_cpu_only	docker-worker-test2.log
+D1-E16-worker6	08c5ae1	complete	0.39	0	14.22	-	6_agree_client_cpu_only	docker-worker-port.log
