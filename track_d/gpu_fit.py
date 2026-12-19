@@ -56,24 +56,27 @@ def losses(logits,x,y,joint):
     return objective,total.detach(),n
 
 
-def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROOT):
+def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROOT, seed=17):
     begin = time.monotonic()
     folder = ROOT/name
     folder.mkdir(exist_ok=True)
     path = folder/'last.pt'
-    torch.manual_seed(17)
+    torch.manual_seed(seed)
     model = Decoder(cfg).cuda()
     opt = torch.optim.AdamW(model.parameters(),betas=(.9,.95),weight_decay=.1,fused=True)
     steps,batch,warm = (12000,32,600) if curriculum else (4000,16,200)
     peak = int(name.rsplit('-',1)[1])*1e-4
-    spec = dict(seed=17,config=asdict(cfg),params=sum(p.numel() for p in model.parameters()),
+    spec = dict(seed=seed,config=asdict(cfg),params=sum(p.numel() for p in model.parameters()),
                 batch=batch,lr=peak,steps=steps,window=cfg.context-64,precision='bf16',
                 data_sha256=json.loads((dataset/'data_summary.json').read_text())['pairs_sha256'])
     if curriculum:
         spec.update(objective=curriculum,window=384,alphabet=sha((ROOT/'alphabet.json').read_bytes()))
     stats = dict(step=0,wall_s=0.,cpu_s=0.,targets=0,nonpad=0,positions=0,attention_cells=0,
                  setup_s=0.,save_s=0.,peak_bytes=0,records=[],contended=False)
-    ids=torch.randint(len(lengths),(steps,batch),generator=torch.Generator().manual_seed(20261211))
+    draw_seed=20261211+seed-17
+    if seed!=17:
+        spec.update(draw_seed=draw_seed)
+    ids=torch.randint(len(lengths),(steps,batch),generator=torch.Generator().manual_seed(draw_seed))
     sizes=lengths[ids]
     widths=sizes.amax(1).tolist()
     actual=sizes.sum(1).tolist()

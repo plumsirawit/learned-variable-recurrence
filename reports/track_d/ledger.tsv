@@ -91,3 +91,4 @@ D0-E3-RL-check	7108df2	complete	628.65	0	217.28	20261219	87/244_plus23	valid-che
 D0-E3-secondary	5af170f	complete	378.10	0	129.71	-	33/65_extra	valid-secondary
 D1-E12-17	d20fe1e	running	NA	0	NA	17	pending	replicate
 D1-E9-wide-T	b149869	queued	NA	NA	NA	17	pending	wide-T.log
+D1-E13-inventory	2f34dae	running	NA	0	NA	-	16384_selected	terminal
