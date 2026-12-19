@@ -34,3 +34,7 @@ Every raw proposal is sent as an escaped string to a Lean tactic parser. Only th
 ### Header audit before model evaluation
 
 The three-site smoke encountered an incomplete header at local index 1. The historical extractor takes the first assignment followed by a tactic proof and can stop at an optional argument's default value. Seven of these 512 prefixes have mismatched delimiter counts. Keep all 512 in the denominator and label these seven invalid_header for all Lean actions. Never run an action on these partial headers. Their original trace goals remain available to prediction metrics. The three-site smoke used fixed tactics only. No new sample selection.
+
+Historical audit through d5c1d4e. No known verified positive had an unbalanced extracted header. Unbalanced counts were 1/96 initial, 5/192 incremental, 5/512 calibration, 2/512 scale, 1/512 replication and 7/768 direct. The two train panels had 9/1,024 and 144/16,384 respectively. The sample populations and earlier scores remain unchanged. Calibration loss uses aligned goal strings, without compiling headers.
+
+Identifier scoring uses a multiset intersection after dropping the first identifier and a fixed list of common Lean keywords and placeholders, with exact spelling and qualification. Unseen means absent from all target identifier multisets actually sampled in this run. Visibility refers to the truncated goal input. Neither is a proof that an identifier resolved to the intended declaration.
