@@ -34,6 +34,8 @@ def support(records,arm,checks):
 
 
 def report(stages):
+    if 'alternate' in stages and len(stages)!=1:
+        raise ValueError('report alternate rates separately')
     sites=dict(enumerate(read(PANEL/'sites.json')))
     if len(sites)!=512:
         raise ValueError('panel size')

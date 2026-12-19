@@ -70,6 +70,8 @@ def general(run):
 
 
 def aggregate(phases):
+    if 'alternate' in phases and len(phases)!=1:
+        raise ValueError('report alternate rates separately')
     sites=dict(enumerate(read(PANEL/'sites.json')))
     base,records=phase('controls')
     controls={}
