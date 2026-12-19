@@ -24,8 +24,8 @@ M4 environment (/tmp/lvr-spongn venv, Lean 4.37.0-rc2, pinned Mathlib and REPL):
 
 Ribeiro clocks (s): sidecar 52.8, REPL startup 26.5, setup 164.5, probes 0.36, search 35.2 (Lean 35.2 within it),
 verification 100.9. The file total is 380.8; the driver total is 382.7 (6:23 wall); peak child RSS 1.55 GB. The native
-launcher worked with no path relocation. Euler's file clocks are larger because they include the first failed file attempt and
-cold staging, so the two clocks are not comparable.
+launcher worked with no path relocation. Euler's clocks differ: it is a different machine, and its driver time includes a first failed file attempt.
+Cold compiler timings are not a deployment estimate.
 
 Note: the pilot's harness digest reflects main at 9d467a3, which includes the R-tok pointer edits to m4_search.py. Those
 edits do not touch the code paths the pilot uses (Policy is unused; restart guard and setup log are unchanged), and the
