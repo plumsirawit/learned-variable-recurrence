@@ -56,7 +56,7 @@ def losses(logits,x,y,joint):
     return objective,total.detach(),n
 
 
-def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROOT, seed=17, continuation=None):
+def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROOT, seed=17, continuation=None, updates=None):
     begin = time.monotonic()
     folder = ROOT/name
     folder.mkdir(exist_ok=True)
@@ -65,6 +65,10 @@ def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROO
     model = Decoder(cfg).cuda()
     opt = torch.optim.AdamW(model.parameters(),betas=(.9,.95),weight_decay=.1,fused=True)
     steps,batch,warm = (12000,32,600) if curriculum else (4000,16,200)
+    if updates is not None:
+        if continuation is not None or curriculum!='T' or updates not in (3556,12000,24000):
+            raise ValueError('invalid scaling schedule')
+        steps,warm=updates,round(updates*.05)
     if continuation is None:
         peak = int(name.rsplit('-',1)[1])*1e-4
     else:
