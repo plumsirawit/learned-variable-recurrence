@@ -24,3 +24,20 @@ The extractor emitted 114,368 theorem records, with 773,943 direct theorem refer
 | Filtered theorem dependency list | 26,271 | 3,108,825 | 267 / 509 |
 
 Proof targets include 14,966 multiline strings. 16,400 differ from the first action. Single-action proof strings can overlap the existing imitation pool. Premise targets retain sorted, distinct ordinary names, with no claim of visibility at the original proof position or relevance of every implicit constant. Only whole filtered lists and whole bodies up to 255 tokens enter. The pure-language pool packs declarations separated by EOS into 31,884 full 512-position blocks. No external competition data or teacher generations enter these pools.
+
+### Context sensitivity on completed E14 fits
+
+Keep weights, target and denominator fixed within each pair. Use the suffix of the encoded pretty-printed goal. The 484 eligible first actions supply 20,658 target tokens. For the 448-window comparison require at most 63 action tokens so the total stays within 512. This gives 389 actions, 12,273 targets. The 448 condition exceeds the training prompt cap.
+
+| Size / seed | 128 → 384 on 484 | 384 → 448 on 389 | 384 → 448 on 20 truncated short examples |
+|---|---:|---:|---:|
+| 11M / 17 | .70364 → .68752 | .68097 → .68106 | .65787 → .65959 |
+| 38M / 17 | .69640 → .68160 | .67171 → .67146 | .65961 → .65482 |
+| 11M / 29 | .71441 → .69885 | .68795 → .68817 | .68817 → .69226 |
+| 38M / 29 | .70586 → .69303 | .68700 → .68682 | .69967 → .69632 |
+
+At 384 the suffix truncates 62,535 / 223,421 training goals, dropping 18.63M / 74.42M goal tokens, and only 24 / 484 development goals, dropping 4,778 / 90,565. On eligible development actions 555 / 1,542 argument occurrences are present by exact identifier in the full goal. All 555 remain represented at least once at 384. Context beyond 384 yields very small aggregate changes and a slight advantage for the larger model on the small clipped stratum. This makes direct inference-time truncation an unlikely primary explanation of observed differences. Long training states, output cutoffs, unseen libraries, and the shift from intermediate training states to root-only evaluation remain plausible limitations.
+
+### Exposure audit plan
+
+Compare E14 full and doubled fits to the short fit, including alternate rates. Hold out a diagnostic sample of v2 training rows that were never drawn even in 24k steps, separately for each seed. Contrast it with the same number of sampled examples present in the first 3,556 updates and the fixed development panel. Measure repetition by exact pair and target string. Same-file unexposed loss measures memorization within this pool, conditional on a shared distribution and possible near duplicates. Development first actions have different support. This is retrospective, without updating any checkpoint or selecting new hyperparameters.

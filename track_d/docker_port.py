@@ -11,7 +11,7 @@ from .control import SHARED, atomic, blocked, start
 from .data import sha, REV
 from .scalar import task, OUT
 
-RESULT = DEST/'docker-port'
+RESULT = DEST/'docker-port-v2'
 
 
 def select():
@@ -50,13 +50,18 @@ def run():
         key=sha(json.dumps([row,env,implementation_hash(),image(),runtime]).encode())
         path=RESULT/(row['ident']+'.json')
         if not path.exists():
+            # proto target_info requires a literal 'by sorry' placeholder.
+            if not row['prefix'].endswith('by\n  '):
+                raise ValueError('unexpected suffix')
             problem=dict(id=row['ident'],target_name=row['name'],
-                         formal_statement=row['prefix']+'sorry')
+                         formal_statement=row['prefix'].removesuffix('by\n  ')+'by sorry')
             t=time.monotonic()
             baseline=check_problem(problem,env,runtime)
             if blocked():
                 raise SystemExit('paused')
             outcome=check_proof(problem,dict(formal_proof='by\n  '+row['action']),env,runtime,baseline)
+            if outcome['reason']=='problem_structural_invariant':
+                raise RuntimeError('unexpected statement format')
             if outcome['status']=='inconclusive':
                 raise RuntimeError((outcome['reason'],outcome.get('detail','')[:250]))
             atomic(path,json.dumps(dict(key=key,baseline=baseline,outcome=outcome,wall_s=time.monotonic()-t)))

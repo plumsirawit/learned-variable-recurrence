@@ -160,3 +160,5 @@ D1-E16-tau	77fce70	complete	1.42	0	6.54	-	18_blobs	tau-sample2.log
 D1-E16-docker1	80a3e4a	diagnostic_mismatch	1.28	0	71.91	-	client_cpu_only	docker-test.log
 D1-E16-docker2	80a3e4a	diagnostic_mismatch	1.04	0	58.73	-	client_cpu_only	docker-test2.log
 D1-E16-docker3	80a3e4a	complete	1.33	0	97.14	-	4_passed_client_cpu_only	docker-test3.log
+D1-E16-port-first	d534a8c	placeholder_rejected	0.63	0	76.01	-	client_cpu_only_diagnostic	docker-port.log
+D1-E17-context	77fce70	complete	3889.61	0	1223.31	17,29	484_eligible	context-v2.log
