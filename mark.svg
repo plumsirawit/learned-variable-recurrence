@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
-<g stroke="#df4d28" stroke-width="3.4" fill="none" transform="translate(22 22)">
-<ellipse rx="9" ry="19"/><ellipse rx="9" ry="19" transform="rotate(60)"/><ellipse rx="9" ry="19" transform="rotate(120)"/>
-</g></svg>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <title>Trefoil knot</title>
+  <g stroke="#df4d28" stroke-width="4.3" fill="none" stroke-linecap="round">
+    <path id="strand" d="M29.33 25.94 C27.82 29.52 25.39 32.79 22.50 35.16 C19.62 37.54 16.30 39.00 13.26 39.35 C10.21 39.71 7.46 38.96 5.63 37.40 C3.80 35.84 2.91 33.48 3.21 30.94 C3.51 28.39 5.01 25.68 7.48 23.48"/>
+    <use xlink:href="#strand" transform="rotate(120 22.00 25.23)"/>
+    <use xlink:href="#strand" transform="rotate(240 22.00 25.23)"/>
+  </g>
+</svg>
