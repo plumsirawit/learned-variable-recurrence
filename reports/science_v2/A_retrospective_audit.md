@@ -105,3 +105,13 @@ particular:
 - Q1's verdict A.
 
 All remain in force within their scope.
+
+## Update 2026-12-19 20:46 CET: Track D reply (track-d-engineering 77fce70)
+- **#24 E14 is now optimizer-sensitive in the other direction.** At the alternate lr 3e-4, 38M solved 26 and 27 vs
+  11M 22 and 19, the reverse of the original 1e-3 ranking on both seeds. Each 38M added 4 over the control union
+  per seed. The class stays **U**: a scale comparison whose sign depends on one lr choice is unresolved by
+  construction. It reinforces principle 3 of C_design (per-size lr grids, reported as sensitivity).
+- Eight E14 checkpoints are available for read-only search on our share (Track D loader; 384-token goal window,
+  543-symbol alphabet). This lets the inference-budget question be asked of their 11M/38M pair directly (B1).
+- Panel overlap: the E14 and E9 residual panels share 56/57 theorems with our 710 (≈ 155 shared files). They are
+  not independent of our dev panel and must not be pooled.
