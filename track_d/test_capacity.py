@@ -53,3 +53,14 @@ class Capacity(unittest.TestCase):
         self.assertEqual(classify(proc,5),'admission_warning')
         proc.stdout='unstructured'
         self.assertEqual(classify(proc,5),'unstructured')
+
+    def test_followup(self):
+        from .second_step import attempt
+        args=({'decl':'target'},'x',dict(goal='A',opener='intro x'))
+        with patch('track_d.second_step.check',return_value=['A']),patch('track_d.second_step.cold') as cold:
+            self.assertEqual(attempt(*args,'simp [A.target]'),'unsupported')
+            self.assertEqual(attempt(*args,'skip'),'unchanged')
+            cold.assert_not_called()
+        with patch('track_d.second_step.check',return_value=['B']),patch('track_d.second_step.cold',return_value={'verified':True}) as cold:
+            self.assertEqual(attempt(*args,'simp'),'post')
+            cold.assert_called_once_with('xintro x\n  ','target','simp',True)

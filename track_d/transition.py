@@ -41,7 +41,7 @@ def classify(proc,line):
     return 'open'
 
 
-def check(prefix,name,tac,*,with_goals=False):
+def check(prefix,name,tac,*,with_goals=False,opener=None):
     if blocked():
         raise SystemExit('stopped')
     if not allowed(tac,name) or not prefix.endswith(':= by\n  '):
@@ -49,7 +49,12 @@ def check(prefix,name,tac,*,with_goals=False):
     if mentions(name,tac):
         return 'self_name'
     with tempfile.NamedTemporaryFile('w',dir=ROOT,suffix='.lean') as f:
-        f.write(prefix+tac+'\n')
+        if opener is not None:
+            if not allowed(opener,name) or mentions(name,opener):
+                raise ValueError('unsafe opener')
+            f.write(prefix+opener+'\n  '+tac+'\n')
+        else:
+            f.write(prefix+tac+'\n')
         f.flush()
         try:
             p=subprocess.run(['prlimit','--as=34359738368','--',LEAN,'-j1','--json',f.name],
