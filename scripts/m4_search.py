@@ -406,6 +406,9 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
             ep[nid] = R.n_restarts
         if nodes is not None:
             nodes[nid]["expanded"] = True; nodes[nid]["exp_order"] = exp
+        if sp.get("reexpand") and pol is not None:     # S3 (19 Dec): node stays expandable, cost + rho per expansion,
+            heapq.heappush(pq, (negl + sp["reexpand"], nid, ps, goal, tr))  # so an empty frontier never ends search early
+            STATS["reexp"] = STATS.get("reexp", 0) + 1
         if pol is None:
             cands = [(t, 0.0) for t in PORTFOLIO + sp.get("extra", [])] if not tr else []
         else:

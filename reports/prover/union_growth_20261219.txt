@@ -1,0 +1,7 @@
+runs: {'C': [84, 92, 87], 'CP': [81, 83, 86], 'mix': [87], 'S16P': [73, 68, 69], 'v1': [81], 'P2C': [88], 'EI2': [92]}
+char family (C,CP,mix; 7 runs) expected union after r runs: [85.8, 113.7, 129.9, 141.3, 150.0, 157.5, 164.0]
+all 13 runs: [82.4, 110.8, 127.1, 138.4, 147.0, 153.9, 159.7, 164.6, 168.9, 172.7, 176.1, 179.2, 182.0]
+S16P 3 runs: [70.0, 88.1, 100.0]
+Jaccard between C runs: [0.59, 0.6, 0.54]
+char family solve-frequency histogram (#runs of 7 -> #theorems): [(1, 46), (2, 17), (3, 21), (4, 20), (5, 12), (6, 19), (7, 29)]
+ever solved by any of 13 runs: 182 of 710
