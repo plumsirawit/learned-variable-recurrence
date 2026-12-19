@@ -50,6 +50,13 @@ def panel():
     raise ValueError('short panel')
 
 
+def axiom_ok(log, name, returncode):
+    m = re.search(r"^'([^\n]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])\s*\Z", log,re.M)
+    return bool(not returncode and 'sorry' not in log and m and
+          (m[1]==name or m[1].endswith('.'+name)) and
+          (not m[2] or set(m[2].split(', ')) <= AXIOMS))
+
+
 def certify(prefix, name, tac):
     if not SAFE.fullmatch(tac) or BAD.search(tac) or name in tac.split():
         return dict(why='unsupported', seconds=0.)
@@ -64,10 +71,7 @@ def certify(prefix, name, tac):
         except subprocess.TimeoutExpired:
             return dict(why='timeout',seconds=time.monotonic()-begin)
     log = p.stdout+p.stderr
-    m = re.search(r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])\s*\Z", log,re.M)
-    ok = (not p.returncode and 'sorry' not in log and m and
-          (m[1]==name or m[1].endswith('.'+name)) and
-          (not m[2] or set(m[2].split(', ')) <= AXIOMS))
+    ok = axiom_ok(log, name, p.returncode)
     return dict(why='verified' if ok else 'lean_error' if p.returncode else 'uncertified',
                 seconds=time.monotonic()-begin, tail=log[-550:])
 
@@ -103,7 +107,7 @@ def predict(rows, run):
 
 def main(run):
     start()
-    out = ROOT/('dev-'+run)
+    out = ROOT/('dev-'+run+('-v2' if run=='controls' else ''))
     out.mkdir(exist_ok=True)
     t0 = time.monotonic()
     rows = panel()

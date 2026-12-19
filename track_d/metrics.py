@@ -9,7 +9,7 @@ from .dev import BASE,N
 
 
 def read(run):
-    path = ROOT / ('dev-'+run)
+    path = ROOT / ('dev-'+run+('-v2' if run=='controls' else ''))
     stats = json.loads((path/'summary.json').read_text())
     rows = [json.loads((path/f'{i}.json').read_text()) for i in range(N)]
     if len(set((r['file'],r['line']) for r in rows)) != N:

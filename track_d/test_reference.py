@@ -29,6 +29,14 @@ class Checks(unittest.TestCase):
                     good.replace('rfl','native_decide'), good.replace('rfl','run_tac skip')):
             self.assertIsNone(extract(fenced(good)+'\n'+fenced(bad),SRC)[1])
 
+    def test_axioms(self):
+        from .dev import axiom_ok
+        log = "'Int.odd_sub'' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        self.assertTrue(axiom_ok(log,"odd_sub'",0))
+        self.assertFalse(axiom_ok(log,"odd_sub",0))
+        self.assertFalse(axiom_ok(log.replace("propext","untrusted"),"odd_sub'",0))
+        self.assertFalse(axiom_ok(log,"odd_sub'",1))
+
     def test_causal(self):
         m = Decoder(SIZES['small'])
         self.assertEqual(sum(p.numel() for p in m.parameters()),2263680)
