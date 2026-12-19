@@ -35,3 +35,17 @@ All six CPU fits finished, 111,338 CPU seconds (30.93 core hours) including proc
 | long | 49,728 | 8,548,762 | 62,452,474 | 72,287,928 | 0.9818 | 11,341 / 10,480 |
 
 In-loop rates use five CPU threads. End-to-end times are in the ledger. The E5 support shared by E6–E9 took 11,400 CPU seconds. The 1,024 initial checks yielded 69 verified slots on 59 roots. All 3,624 residual lexical calls yielded nine verified slots on five more roots. The verifier spent 2,555 and 8,893 summed seconds respectively, plus 19 seconds of retrieval. The eight-call lexical expansion therefore cost about 1,779 summed check seconds per extra proof. A cheaper early-stop policy should be measured separately.
+
+## Measurement
+
+| Arm | Calibration at 3e-4 / 1e-3 | Chosen | Ranked total at 1 / 2 / 4 / 8 | Greedy gains over 59 | Unsupported / failed Lean | Greedy tokens | Decode / check CPU s |
+|---|---|---|---|---:|---|---:|---|
+| small | 1.1525 / 1.1579 | 3e-4 | 61 / 62 / 64 / 64 | 0 | 57 / 396 | 12,508 | 360 / 1,000 |
+| pilot | 1.0607 / 0.9884 | 1e-3 | 61 / 62 / 64 / 64 | 0 | 80 / 373 | 12,981 | 1,343 / 931 |
+| long | 0.8305 / 0.8788 | 3e-4 | 60 / 62 / 64 / 64 | 1 | 149 / 303 | 13,553 | 388 / 711 |
+
+Per-byte NLL on 11,115 calibration positions including end markers. At the same data budget the pilot improved NLL by 14.2% relative to small. At approximately matched 6ND the longer small run improved NLL by another 16.0% relative to pilot. The training schedule, label exposures and update count differ between the latter arms.
+
+Lexical order without model scoring reached 63/63/63/64 of 512. Uniformly random order would give an expected 60.13/61.11/62.64/64 on this support. Small and pilot each gained one and lost three against lexical at one call, long gained zero and lost three. Neural reranking added 89, 367 and 88 CPU seconds, respectively. The extra fourth-call solve only changes which prefix reaches a proof already available in the eight-slot pool.
+
+The sole greedy success from long was a simplification outside the lexical pool and passed independent replay. One paired discordance between long and pilot gives exact two-sided p=1. The difference cannot justify a scale change. Additional repetition helped predict labels in this regime. Evidence for improving verified coverage remains weak.
