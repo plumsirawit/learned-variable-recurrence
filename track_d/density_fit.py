@@ -13,7 +13,7 @@ from .recipe_fit import train
 
 
 def inputs(seed,device):
-    if seed not in SEEDS:
+    if seed not in (*SEEDS,41):
         raise ValueError('invalid seed')
     meta = json.loads((OUT/f'{seed}.json').read_text())
     path = OUT/f'{seed}.pt'

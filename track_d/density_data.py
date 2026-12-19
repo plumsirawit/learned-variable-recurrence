@@ -69,7 +69,7 @@ def stream(n, total, gen):
 
 def prepare(seed):
     start()
-    if seed not in SEEDS:
+    if seed not in (*SEEDS,41):
         raise ValueError('unknown seed')
     OUT.mkdir(exist_ok=True)
     file = OUT/f'{seed}.pt'

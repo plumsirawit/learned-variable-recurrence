@@ -19,10 +19,10 @@ from .recipe_data import ARMS, BATCH, OUT, PHASE, SEED, STEPS
 from .train import PAD
 
 
-def rate(step, phase=PHASE, steps=STEPS):
+def rate(step, phase=PHASE, steps=STEPS, peak=.001):
     i, length = (step, phase) if step <= phase else (step-phase, steps-phase)
     warm = round(.05*length)
-    return .001*min(i/warm, .55+.45*math.cos(math.pi*max(0, i-warm)/(length-warm)))
+    return peak*min(i/warm, .55+.45*math.cos(math.pi*max(0, i-warm)/(length-warm)))
 
 
 def rms(x):
@@ -80,7 +80,7 @@ def panels(model, inputs):
     return result
 
 
-def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None):
+def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak=.001):
     test = toy is not None
     if test:
         cfg, phase, steps, folder = toy
@@ -101,7 +101,7 @@ def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None):
     if not test and params != PARAMS[size]:
         raise ValueError('size drift')
     spec = dict(config=asdict(cfg), params=params, seed=seed, steps=steps, phase=phase,
-                lr=.001, batch=BATCH, window=384, objective=arm, alphabet=meta['alphabet'],
+                lr=peak, batch=BATCH, window=384, objective=arm, alphabet=meta['alphabet'],
                 data_sha256=meta['sha256'], precision='fp32' if test else 'bf16')
 
     def optimizer():
@@ -134,7 +134,7 @@ def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None):
         if j == phase:
             opt = optimizer()
         for group in opt.param_groups:
-            group['lr'] = rate(i, phase, steps)
+            group['lr'] = rate(i, phase, steps, peak)
         x, y = data[ids[j]].long().unbind(1)
         opt.zero_grad(set_to_none=True)
         mark = i in (1, phase, phase+1, steps) or i%400 == 0
@@ -148,14 +148,14 @@ def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None):
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
         opt.step()
         if mark:
-            stats['probes'].append(dict(step=i, lr=rate(i,phase,steps), norm=float(norm),
+            stats['probes'].append(dict(step=i, lr=rate(i,phase,steps,peak), norm=float(norm),
                                         **monitor.after()))
             del monitor
         window[:5] += torch.stack([total, n, x.ne(PAD).sum(), norm, norm.gt(1)])
         window[5] = torch.maximum(window[5], norm)
         stop = guard.stop()
         if stop or i%400 == 0 or i in (phase, steps):
-            loss, count, tokens, grad, clipped, peak = window.tolist()
+            loss, count, tokens, grad, clipped, max_grad = window.tolist()
             score = panels(model, bundle['panels'])
             if not all(map(math.isfinite, [loss/count, *score.values()])):
                 raise ValueError('unstable')
@@ -169,7 +169,7 @@ def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None):
             if not test:
                 stats['peak_bytes'] = max(stats['peak_bytes'], torch.cuda.max_memory_allocated())
             rec = dict(step=i, updates=i-prev, objective_nll=loss/count, grad_mean=grad/(i-prev),
-                       grad_max=peak, clipped=int(clipped), targets=int(count), **score)
+                       grad_max=max_grad, clipped=int(clipped), targets=int(count), **score)
             stats['records'].append(rec)
             print(folder.name, rec, round(stats['wall_s'],2), flush=True)
             prev = i
