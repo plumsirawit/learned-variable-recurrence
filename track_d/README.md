@@ -38,3 +38,5 @@ D1-E7 commands. `THREADS=1 bash track_d/cpu.sh track_d.chars` prepares the train
 D0-E3. Launch `timeout 12h bash track_d/valid_check.sh` then the separate GPU tickets `bash track_d/queue.sh valid-Distill` and later `bash track_d/queue.sh valid-RL`. Interrupted batches with .partial suffix do not count and need a fresh ticket. Unchanged full batches resume by filename.
 
 E8a. `THREADS=1 CORES=1-5 bash track_d/cpu.sh unittest track_d.test_cleanup track_d.test_reference`. After E5 support has finished, use `THREADS=1 CORES=1-5 bash track_d/cpu.sh track_d.cleanup skip simp ext lexical human` and after E7 decoding use the same command with arms `T J`. Never feed the human development diagnostic back into training.
+
+After D0-E3 replay, `THREADS=1 CORES=11 bash track_d/cpu.sh track_d.valid_report` emits aggregates. Use argument `Distill` for the checkpoint-specific interim result. The output excludes scripts, prompts and statement identifiers.
