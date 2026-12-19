@@ -8,6 +8,10 @@ D0 covers local baseline inference and verification. D1 covers licensed data pre
 
 Use the separate track-d-engineering clone and /tmp/lvr-spongn/track-d workspace, initially at most 24 cores and 160 GiB subject to contention. CPU only pending verified coordination README and READY. All CUDA jobs and descendants must hold the common gpu.lock via Claude's protocol, with no concurrent workloads. Codex share 25% until R-tok stage 1 completes, then 65%. Respect shared and local STOP and PAUSE.
 
+### Owner scaling clarification · 19 December 2026, 12:39 UTC
+
+Sirawit Pongnakintr explicitly requests a bounded exploratory 30–50M student comparison in this cycle. Prioritize it alongside continuing useful D0/D1 work. A win over symbolic controls at 11M is not a prerequisite. Allocate up to four exclusive GPU-hours to this investigation within the existing shared allocation. Record evaluation and CPU costs separately. Hold representation and objective consistent, separate matched data and approximate compute, give sizes comparable tuning effort, and pair seeds where affordable. Investigate more training if undertrained. Include intermediate Lean progress, identifier accuracy and verified proof costs alongside calibration and cheap symbolic controls. A negative result is acceptable. This clarification does not activate 100–150M, extend the cycle, change the shared lock protocol or authorize any later stage.
+
 ### Historical planning notice (superseded for D0 and D1 only)
 
 > **ON HOLD · 18 December 2026 · Planning only**
