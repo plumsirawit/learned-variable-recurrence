@@ -17,7 +17,8 @@ def run_lean(m4, tmp, args, euler):
     env = dict(m4.ENV, LEAN_PATH=os.pathsep.join(filter(None, [str(tmp), m4.ENV.get("LEAN_PATH")])))
     command = [] if euler else ["lake", "env"]
     cwd = tmp if euler else Path(m4.LEAN) / "prover"
-    proc = subprocess.run(command + ["lean", "-j1", f"--root={tmp}", *args],
+    root = tmp / "source" if "-DElab.async=false" in args else tmp
+    proc = subprocess.run(command + ["lean", "-j1", f"--root={root}", *args],
                           cwd=cwd, env=env, capture_output=True, text=True, timeout=300)
     if proc.returncode:
         raise RuntimeError((proc.stdout + proc.stderr)[-1800:])
@@ -70,7 +71,7 @@ def extract(m4, tmp, rel, selected, euler):
     started = time.monotonic()
     text = (m4.MATHLIB / rel).read_text()
     patched, expected = edits(text, selected)
-    src = tmp / rel
+    src = tmp / "source" / rel
     src.parent.mkdir(parents=True, exist_ok=True)
     src.write_text(patched)
     log = run_lean(m4, tmp, ["-DElab.async=false", str(src)], euler)
