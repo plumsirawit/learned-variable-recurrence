@@ -175,3 +175,8 @@ D1-E14-alt29-eval	77fce70	complete	10328.23	0	2267.57	29	19_27_7	capacity-altern
 D1-E14-alt29-open	77fce70	complete	208	0	57.85	29	51_69_8	transition-alternate-pair.log
 D0-E4-Distill-continue	40a3c81	complete	1837.93	0.4908	1767	-	101_attempted	cutoff-Distill-continue.log
 D1-E18-worker-first	99524ca	infrastructure_failure	0.67	0	69.97	-	42_receipts_client_cpu_only	port-worker.log
+D1-E14d-draws	20e862a	complete	670.35	0.2011	724	17,29	39864_slots_gen_cpu	capacity-draws.log
+D0-E4-RL-continue	40a3c81	complete	1501.08	0.4108	1479	-	90_attempted	cutoff-RL-continue.log
+D1-E17-exposure	08c5ae1	complete	10156.41	0	3304.54	17,29	14_frozen_models	exposure-audit.log
+D1-E18-worker	db7ac66	complete	2.78	0	706.12	-	151_worker_client_cpu_only	port-worker2.log
+D1-E18-cold	db7ac66	complete	2.93	0	585.89	-	16_replayed_client_cpu_only	port-cold.log

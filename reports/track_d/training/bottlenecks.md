@@ -41,3 +41,21 @@ At 384 the suffix truncates 62,535 / 223,421 training goals, dropping 18.63M / 7
 ### Exposure audit plan
 
 Compare E14 full and doubled fits to the short fit, including alternate rates. Hold out a diagnostic sample of v2 training rows that were never drawn even in 24k steps, separately for each seed. Contrast it with the same number of sampled examples present in the first 3,556 updates and the fixed development panel. Measure repetition by exact pair and target string. Same-file unexposed loss measures memorization within this pool, conditional on a shared distribution and possible near duplicates. Development first actions have different support. This is retrospective, without updating any checkpoint or selecting new hyperparameters.
+
+### Frozen E14 exposure audit
+
+Sample 512 distinct pairs from those drawn at least once by step 3,556, and 512 never drawn even at 24,000 updates per seed. The latter condition uses a hypothetical extension for seed 29. At step 12,000, 194 and 210 of these unexposed rows nevertheless share their action string with some observed training row. Within-seed support is identical across sizes, rates and lengths. NLL is summed over action tokens and divided by their count.
+
+| Seed | Peak LR | Steps | 11M exposed / unexposed | 38M exposed / unexposed |
+|---|---:|---:|---:|---:|
+| 17 | .0003 | 3556 | — | .79277 / .79549 |
+| 17 | .001 | 3556 | — | .85959 / .84654 |
+| 29 | .0003 | 3556 | — | .77302 / .80563 |
+| 29 | .001 | 3556 | — | .83516 / .85490 |
+| 17 | .001 | 12000 | .65359 / .66923 | .62629 / .65402 |
+| 29 | .001 | 12000 | .64530 / .67638 | .62657 / .66721 |
+| 17 | .0003 | 12000 | .62581 / .65865 | .56753 / .62396 |
+| 29 | .0003 | 12000 | .61414 / .67003 | .55590 / .63290 |
+| 17 | .001 | 24000 | .53935 / .59605 | .49748 / .58706 |
+
+All matched comparisons show a larger exposed-row advantage at 38M than on unexposed rows. Under doubled exposure, the 38M gap grows to .08958, yet its unexposed loss also falls by .06696. The held-out development panel favors 11M at that dose. Both within-pool generalization and memorization are increasing. This leaves distribution shift and supervision quality live explanations. The .0003 rate gives clearer gains on unexposed train rows at 38M. At 11M it improves the within-pool NLL while degrading root-only development NLL. Tuning on training progress alone would be misleading. The short matched-compute fits underperform even on exposed rows. We have evidence of a budget and optimization interaction, with no identified compute-optimal scaling law.
