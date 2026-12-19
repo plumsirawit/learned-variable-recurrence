@@ -198,6 +198,30 @@ def F_logsig(x):
     return F.logsigmoid(x)
 
 
+class MixPolicy:
+    """Budget-matched portfolio (R-tok stage 2, S2a): k1 samples from policy a, k - k1 from policy b; duplicate
+    tactic strings keep the higher log-probability. Log-probabilities come from different models, so the merged
+    best-first ordering is approximate."""
+
+    def __init__(self, a, b, k1):
+        self.a, self.b, self.k1 = a, b, k1
+
+    @property
+    def ctx(self):
+        return self.a.ctx
+
+    @ctx.setter
+    def ctx(self, v):
+        self.a.ctx = v; self.b.ctx = v
+
+    def sample(self, goal, k, temp=1.0):
+        best = {}
+        for t, l in self.a.sample(goal, self.k1, temp) + self.b.sample(goal, k - self.k1, temp):
+            if t not in best or l > best[t]:
+                best[t] = l
+        return sorted(best.items(), key=lambda x: -x[1])
+
+
 class Policy:
     def __init__(self, run, device="cuda"):
         import torch
@@ -211,7 +235,7 @@ class Policy:
             self.tok = TG.TOK = rtok.load(run); self.vocab = self.tok.vocab
         self.inv = {i: ch for ch, i in self.vocab.items()}
         self.dev = torch.device(device)
-        TG.GOAL_MAX = sp.get("goal_max", TG.GOAL_MAX)
+        TG.GOAL_MAX = self.goal_max = sp.get("goal_max", TG.GOAL_MAX)
         self.ret, self.prem_k, self.ctx = None, sp.get("prem_k", 16), (None, None)
         if sp.get("retriever"):
             import retrieve_premises as RP
@@ -226,7 +250,7 @@ class Policy:
         context (x g, marginalised over their occurrences); a copy emits the identifier's tokens over the next steps."""
         import math as _m
         torch, TG = self.torch, self.TG
-        s, p, ctx, _ = TG.encode_ptr(goal, "")
+        s, p, ctx, _ = TG.encode_ptr(goal, "", self.vocab)
         prompt = s[:-1]
         idents = list(dict.fromkeys(i for _, i, _ in ctx))
         U = len(idents); uix = {u: n for n, u in enumerate(idents)}
@@ -274,7 +298,7 @@ class Policy:
             for r in range(k):
                 if not done[r]:
                     continue
-                t = self.tok.decode(outs[r])
+                t = self.tok.decode(outs[r]) if self.tok is not None else "".join(self.inv.get(i, "") for i in outs[r])
                 if t and t.strip() and (t not in res or res[t] < lp[r]):
                     res[t] = lp[r]
             return sorted(res.items(), key=lambda x: -x[1])
@@ -282,6 +306,7 @@ class Policy:
     def sample(self, goal, k, temp=1.0, maxt=160):
         """k sampled tactics (row 0 greedy) with their total log-probabilities."""
         torch, TG = self.torch, self.TG
+        TG.TOK, TG.GOAL_MAX = self.tok, self.goal_max    # module globals: several policies may share a process (S2a)
         if self.ret is not None:
             f, d = self.ctx
             names = self.ret.topk([goal], self.prem_k, [f] if f else None, [d] if d else None)[0]
@@ -458,6 +483,8 @@ def main():
     if sp.get("policy"):
         rspec = json.loads((Path(sp["policy"]) / "result.json").read_text())["spec"]
         pol = (PtrPolicy if rspec.get("ptr") and not rspec.get("tok") else Policy)(sp["policy"], sp.get("device", "cuda"))  # Q3 PtrGen vs R-tok TacGen(ptr)
+        if sp.get("policy2"):                  # S2a portfolio: k1 from policy, k - k1 from policy2
+            pol = MixPolicy(pol, Policy(sp["policy2"], sp.get("device", "cuda")), sp.get("k1", sp.get("k", 8) // 2))
         if sp.get("oracle"):                   # diagnostic only: gold premises of the human proof put first
             import gzip
             orc = {}

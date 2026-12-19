@@ -81,10 +81,32 @@ def encode(goal, tac, vocab):
     return g + [SEP] + t, len(g) + 1
 
 
-def encode_ptr(goal, tac):
-    """R-tok pointer arm (lexical tokenizer only): like encode, plus
+def _char_id_spans(text):
+    """(start, end, identifier) character ranges of leanlex ID lexemes (character pointer arm, R-tok stage 2)."""
+    if str(Path(__file__).resolve().parents[1]) not in sys.path:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from lvr import leanlex
+    out, pos = [], 0
+    for k, t in leanlex.lex(text):
+        if k == "ID":
+            out.append((pos, pos + len(t), t))
+        pos += len(t)
+    return out
+
+
+def encode_ptr(goal, tac, vocab=None):
+    """R-tok pointer arm (lexical tokenizer, or characters when TOK is None: then token = character and identifier
+    spans come from leanlex over the raw strings): like encode, plus
     ctx = [(key position = last token, identifier, first token)] of identifiers in the (truncated) goal+premise context and
     spans = [(a, b, identifier)] seq index ranges of identifier lexemes in the tactic."""
+    if TOK is None:                                        # characters (stage 2, arm CP)
+        off = max(0, len(goal) - GOAL_MAX)
+        g = [vocab.get(ch, UNK) for ch in goal[off:]]
+        t = [vocab.get(ch, UNK) for ch in tac[:TAC_MAX]]
+        p = len(g) + 1
+        ctx = [(b - off - 1, i, a - off) for a, b, i in _char_id_spans(goal) if a >= off]
+        spans = [(p + a, p + b, i) for a, b, i in _char_id_spans(tac) if b <= len(t)]
+        return g + [SEP] + t + [EOS], p, ctx, spans
     gs, ts = [], []
     g = TOK.encode(goal, gs) if goal else []
     off = max(0, len(g) - GOAL_MAX); g = g[off:]
@@ -124,8 +146,13 @@ def ptr_nll(m, exs, dev):
     if bi:
         bi_t = torch.tensor(bi, device=dev); ti_t = torch.tensor(ti, device=dev)
         q = m.pq(h[bi_t, ti_t]).float()                                     # (S, d)
-        k = m.pk(h).float()[bi_t]                                           # (S, T, d)
-        sc = torch.einsum("sd,std->st", q, k) / math.sqrt(q.shape[-1])
+        kb = m.pk(h).float()                                                # (B, T, d); not gathered per span:
+        sc = torch.zeros(len(bi), T, device=dev)                            # S x T x d is too large for chars
+        for b in range(B):
+            sel = (bi_t == b).nonzero()[:, 0]
+            if len(sel):
+                sc = sc.index_copy(0, sel, q[sel] @ kb[b].T)
+        sc = sc / math.sqrt(q.shape[-1])
         cm = cmask.to(dev)[bi_t]
         la = torch.log_softmax(sc.masked_fill(~cm, -1e9), -1)
         M = torch.stack(rows).to(dev) & cm
@@ -272,8 +299,8 @@ def main():
     (out / "vocab.json").write_text(json.dumps(vocab))
     inv = {i: ch for ch, i in vocab.items()}
     PTR = bool(sp.get("ptr"))
-    assert not PTR or (TOK is not None and TOK.meta.get("type") == "lex"), "ptr needs a lexical tokenizer"
-    enc = (lambda g, t, v: encode_ptr(g, t)) if PTR else encode
+    assert not PTR or TOK is None or TOK.meta.get("type") == "lex", "ptr needs a lexical tokenizer or characters"
+    enc = (lambda g, t, v: encode_ptr(g, t, v)) if PTR else encode
     m = TacGen(len(vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8), ffn=sp.get("ffn", 1280),
                ptr=PTR).to(dev)
     if sp.get("init"):                           # P2: fine-tune from an existing run's weights

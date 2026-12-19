@@ -60,3 +60,37 @@ be reported as such.
 - Evaluation chain (scripts/rtok_s1_search.sh): first the atomic EI2 dev_hv2 rerun; then dev800 v2 searches with the
   restart guard on, for the picked C, S16 and B16 (+auto, runs_p2/dev_rtok); then S16P training and its search. Each
   search has the GPU to itself.
+
+## Stage-1 decision (recorded 2026-12-19 08:21 CET)
+Proof search on dev (rtok_audit §8): C 84, S16P 73, B16 63, S16 59.
+- **L (S16) not supported.** It loses to C (p = 0.004) and does not beat B (59 vs 63, p = 0.68).
+- **"Native" not supported.**
+- S16P vs C is not significant (73 vs 84, p = 0.16), at 73% lower search wall time. This nominally meets the
+  "match at ≥30% lower wall time" clause if "match" means not significant. It is **not claimed**, for three reasons:
+  S16P is post hoc; it is 11 proofs behind; and its wall-time saving comes from queues emptying sooner, not from
+  cheaper useful steps.
+
+## Amendment 2 (pre-registered 2026-12-19 08:21 CET, before any stage-2 run): stage 2
+Stage 1 located the subword deficit in copying identifiers and showed that a pointer recovers much of it. Stage 2
+tests whether the pointer helps the **character** model and whether the arms are complementary at a matched budget.
+Dev only; the same 710 dev theorems, +auto, harness v2, M4 settings, GPU alone under the lock.
+
+- **S2a, budget-matched portfolio.** Each expansion draws k = 8 candidates: 4 from C lr1e-3 and 4 from S16P lr1e-3.
+  Duplicate strings keep the higher log-probability; the queue is ordered by cumulative log-probability. The two
+  models' scores are not calibrated against each other, so the ordering is approximate. Code: m4_search.MixPolicy
+  (spec policy2, k1).
+  - Primary comparison: verified proofs vs C alone at k 8 (84), exact McNemar.
+  - The union of separate runs (104) is the ceiling, not a comparison.
+- **S2b, character pointer CP.** The C recipe plus the same identifier copy route. Keys sit on the last character of
+  each leanlex ID lexeme of the goal+premise context. Copy emits all of the identifier's characters. The loss sums
+  canonical paths only, so it is an upper bound.
+  - Checks passed: sequences are identical to plain encode; with the gate closed, ptr_nll equals CE (−321.59 both);
+    on 64 dev examples, 97 of 379 tactic identifiers are copyable; copy decoding emits whole identifiers.
+  - lr grid {3e-4, 1e-3}, the two best C points; 1e-4 is omitted to save shared GPU time. Selection by dev_nll_char.
+  - Primary comparison: CP vs C on dev verified, exact McNemar.
+  - Decision rule: "pointer helps chars" if CP > C with p < 0.05. If it is not significant, the result is reported
+    as such, together with dev NLL.
+- **Not run yet:** syntax-constrained decoding (S2c). It will be designed after S2a/S2b, using the Lean error
+  classes of the failed candidates.
+- **Compute:** S2a about 0.2 GPU-h; S2b 2 runs × ~3 h, concurrent, as one lock ticket. Separate tickets let Codex
+  interleave.
