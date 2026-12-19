@@ -127,3 +127,15 @@ The extension cost 0.1910 and 0.4289 exclusive hours respectively, with loop tim
 ### Rate sensitivity · registered after the main extended readout
 
 At 38.24M on v2 the two rates differed by only 0.00071 calibration nats. Evaluate all three other seed 17 checkpoints on the same 512 roots with identical diagnostics, audits and follow-up. This includes both 12,000-step arms at 0.0003 and the 3,556-step fit at 0.001. Retain the original selection and paired results unchanged. No extra training or model selection on this panel. This is a separate, post hoc comparison of sensitivity to the optimizer schedule.
+
+### Rate sensitivity results and paired follow-up
+
+| Seed 17 alternative | Held NLL | Exact / head | ID P/R % | Parsed / safe | Audited applicable / changed | Direct + post | Extra over 74 |
+|---|---:|---|---|---|---|---|---|
+| 11.33M .0003 | .69475 | 10 / 132 | 11.7 / 6.4 | 491 / 436 | 70 / 57 | 11 + 11 | 3 |
+| 38.24M .0003 | .67366 | 11 / 142 | 10.5 / 5.7 | 484 / 416 | 77 / 60 | 12 + 14 | 4 |
+| 38.24M short .001 | .83740 | 4 / 103 | 6.3 / 3.2 | 414 / 386 | 27 / 20 | 3 + 6 | 1 |
+
+The seed 17 matched-data difference flips from −2 proofs to +4 when switching both full runs to .0003. The latter gains 12 and loses eight, interval [−0.85,+2.41] pp. The short model still loses 13 versus the alternative reference. The unselected rate is worse on calibration but improves held loss at 38M. Keep the original primary comparison. CPU evaluation and audit took 8,725 CPU seconds total. Cost estimates for the three checkpoints were 454, 374 and 1,249 decode plus summed check seconds per extra proof.
+
+Complete the missing half of the two-rate grid at seed 29 on v2. This is an exploratory follow-up motivated by the reversal. Train reference and large at .0003 and compute at .001 with the original seed 29 streams. Expect 0.38 GPU hours under the same cap, after charging both v1 turns. Require 1,800 guarded seconds remaining before queueing. Compare the unselected arms separately, making **no** post hoc rate selection or changes to the original seed 29 readout.

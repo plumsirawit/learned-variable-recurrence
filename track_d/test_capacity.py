@@ -74,3 +74,18 @@ class Capacity(unittest.TestCase):
         action['diagnostic']['status']='changed'
         with self.assertRaises(ValueError):
             support([rec],'grind',{})
+
+    def test_alternate_pair(self):
+        from .capacity import plan
+        from .capacity_metrics import names
+        from .capacity_report import aggregate
+        from .progress_report import report
+        from pathlib import Path
+        import json
+        cfg=json.dumps(dict(rates=dict(reference=10,large=10,compute=3)))
+        with patch.object(Path,'read_text',return_value=cfg):
+            self.assertEqual(plan('alternate-pair'),names('alternate-pair'))
+            self.assertEqual(names('alternate-pair'),[('reference',29,3),('large',29,3),('compute',29,10)])
+        for f in [aggregate,report]:
+            with self.assertRaises(ValueError):
+                f(['paired','alternate-pair'])

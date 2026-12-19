@@ -97,10 +97,10 @@ def score(model,examples):
 def names(stage):
     config=json.loads((OUT/'calibration.json').read_text())
     rates=config['rates']
-    if stage=='alternate':
+    if stage in ('alternate','alternate-pair'):
         if rates!={'reference':10,'large':10,'compute':3}:
             raise ValueError('incorrect selector')
-        return [(arm,17,13-rates[arm]) for arm in ('reference','large','compute')]
+        return [(arm,17 if stage=='alternate' else 29,13-rates[arm]) for arm in ('reference','large','compute')]
     if stage in ('v1','v1-paired'):
         seed=17 if stage=='v1' else 29
         v1=json.loads((OUT/'v1-selection.json').read_text())

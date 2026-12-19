@@ -95,6 +95,10 @@ def plan(stage):
         return [(stage,17,rate) for rate in (3,10)]
     selected=json.loads((OUT/'calibration.json').read_text())
     rates=selected['rates']
+    if stage=='alternate-pair':
+        if rates!={'reference':10,'large':10,'compute':3}:
+            raise ValueError('unexpected primary rates')
+        return [(arm,29,13-rates[arm]) for arm in ('reference','large','compute')]
     if stage=='paired':
         return [(arm,29,rates[arm]) for arm in ('reference','large','compute')]
     if stage in ('more-large','more-reference') and selected['extend']:

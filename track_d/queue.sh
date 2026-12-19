@@ -26,6 +26,17 @@ if [ "${1:-}" = cutoff-Distill-restart ] && [ -e "$DROOT/priority-capacity" ] &&
   fi
   python3 -c "from track_d.control import start; start()"
 fi
+# One bounded follow-up between completed D0 turns, without holding a ticket.
+if [ "${1:-}" = cutoff-Distill-continue ] && test -e "$DROOT/priority-capacity" && ! test -e "$DROOT/capacity/alternate-started"; then
+  touch "$DROOT/capacity/alternate-started"
+  left=$(THREADS=1 CORES=30 bash track_d/cpu.sh track_d.capacity remaining)
+  if [ "$left" -ge 1800 ] && test -s "$DROOT/capacity-v1-large-29-10/summary.json"; then
+    if ! bash track_d/queue.sh capacity-alternate-pair >> "$DROOT/capacity-alternate-pair.log" 2>&1; then
+      echo 'Alternate pair interrupted' >> "$DROOT/capacity-series.log"
+    fi
+  fi
+  python3 -c 'from track_d.control import start; start()'
+fi
 module=track_d.mixed
 job="d0-${1:-mixed}"
 case "${1:-mixed}" in
@@ -34,7 +45,7 @@ case "${1:-mixed}" in
   T|J|wide-T|wide-J) hours=1.5; module=track_d.gpu_fit; job="d1-char-$1" ;;
   cutoff-Distill-restart|cutoff-Distill-continue|cutoff-RL-continue|cutoff-RL-restart) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   terminal) hours=0.5; module=track_d.terminal_fit; job=d1-e13-fit ;;
-  capacity-v1|capacity-v1-paired|capacity-large|capacity-compute|capacity-paired|capacity-more-large|capacity-more-reference) hours=1.0; module=track_d.capacity; job="d1-e14-$1" ;;
+  capacity-alternate-pair|capacity-v1|capacity-v1-paired|capacity-large|capacity-compute|capacity-paired|capacity-more-large|capacity-more-reference) hours=1.0; module=track_d.capacity; job="d1-e14-$1" ;;
   repeat) hours=0.5; module=track_d.repeat_fit; job=d1-e12-repeat ;;
   novel-S17|novel-S29|novel-B) hours=0.6; module=track_d.novel_generate; job="d1-e15-$1" ;;
   supply) hours=1.0; module=track_d.supply_generate; job=d1-e11-supply ;;
