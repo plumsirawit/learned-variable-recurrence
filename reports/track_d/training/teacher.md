@@ -1,0 +1,18 @@
+# D1-E11 · Verified training supply from a step teacher
+
+**Freeze before generation.** Use the original 1,024 E2 train roots. They already occur in the human pool. No held-out claims. A real improvement target is new, verified, short solutions beyond the human first action, the student's own rollouts and cheap automation. Start with a supply screen. Do not assume new teacher demonstrations are worth using.
+
+## Source
+
+[ByteDance-Seed BFS-Prover-V2-7B](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-7B/tree/533d59fc6b5e04ae6e2c25f1d88cf921061169d0) is a local Qwen2.5-Math-7B derivative. Its model card marks it Apache-2.0 and documents a Lean state followed by three colons. [Paper](https://arxiv.org/abs/2509.06493). Use only for local teacher inference. Compare all files with the Hub revision metadata before use. Existing local copy passed for 14 files, including the four LFS weight digests. Read-only access. No redistribution. The teacher may already know this Mathlib source, related evaluation roots and proofs. Treat any downstream distilled family as potentially exposed and separate it from human-only training. Never feed development or test outputs into student training.
+
+## Method
+
+Reconstitute each exact E2 input through its pinned training manifest, verify goal and prefix alignment, and screen before inference. Training branch only. For each of four arms collect one proposed tactic per root.
+
+* H, original human first step. Its source proof may contain more steps.
+* S, greedy from the E7 T student selected by calibration.
+* B, BFS-Prover-V2-7B, greedy BF16, one tactic up to 128 tokens on the official prompt. No inherited teacher weights in the student. No output repair, skip prompts longer than the model capacity less the answer budget.
+* F, a cheap baseline using simp with the longest target name from E10 or plain simp if none. Also retain the E2 union (rfl, simp, aesop, grind) as a historical diagnostic.
+
+Use the same E8 grammar for each action, no suffix and no modifications to the original statement. E7 character limit of 127 excluding EOS. If the proposed proof would exceed it, keep it in accounting but exclude from the training supply. Reject disallowed expressions or uncheckable roots. Double-compile every successful proof in the original environment, named axiom audit, 32 GiB address-space cap, single thread. Retain every rejection and separately log effective generation cost, verification time, unique outputs, distinct successful tactics, novel solved roots, same-action imitation and yield beyond controls. Do not add to training until the outcome is reviewed. The seeded E2 screen's 50-root, five-action floor remains for standalone student iteration. For a teacher continuation require at least 50 distinct eligible verified demonstrations and 20 different tactics, including at least ten solutions beyond the fixed E2 union and F. Require a matched human-only continuation and measure the additional cost of acquiring the demos.
