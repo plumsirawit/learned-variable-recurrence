@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-19 15:30 CET: CP searches 81, 83 (third queued) vs C 84/92/87 (verified). S16P rep3 OOM'd at 14:48 (my 16 shards' cached GPU memory, up to 6 GB each) — fixed (cache release + OOM retry in m4_search), redo queued. S16P so far 73/68.
 - 2026-12-19 14:45 CET: CP search crashed at load (14:09; class-dispatch bug again: chars+ptr has no tok key). Fixed (dispatch by checkpoint keys; all 4 policy types load; CPU shard OK); 3 CP searches re-queued (lvr-jobs:rtokcp). Done: C rep3, S16P rep2; S16P rep3 queued.
 - 2026-12-19 13:55 CET: CP training DONE (both rc 0, result.json; 11.7 ks each). Final dev_nll_char CP 0.612 / 0.624 (lr 1e-3 / 3e-4) vs C 0.609 / 0.631: the pointer's early NLL edge vanished by 25k steps at the best lr (chars learn to spell context names). Picked CP lr1e-3. Search repeats under way (C rep3 running since 13:46), then Codex d1-char-wide-T, then CP search + reps. GPU share 24 h 67/33 (target 35/65): no new tickets from me after this batch.
 - 2026-12-19 11:21 CET: CP (char + pointer) training is healthy under the lock since 10:31: 9.5 GB per run, ETA ~13:45. At 5k steps dev_nll_char CP 0.773 vs C 0.782 (lr1e-3) and 0.793 vs 0.811 (lr3e-4): early, small, consistent. GPU share over 24 h is 51/49.
