@@ -254,5 +254,5 @@ Implications for stage 2c:
 - A name-validity constraint is an equally large target: restrict generated identifiers to names that exist in the
   environment, or to context names plus the retrieved premises. The pointer already moves mass toward context names.
 - Caveat: this is v1-harness data from the P2 EI-r1 policy. Under v2 the shares should be re-measured with
-  failure logging (`dump` plus `log_fail` in m4_search) on one dev run. That is planned for the next CP or C
-  repeat, at no extra GPU cost.
+  failure logging (`dump` plus `log_fail` in m4_search) on one dev run. That is planned as a separate logged run, so the R = 3 repeats
+  stay unchanged.
