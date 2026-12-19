@@ -193,6 +193,11 @@ class VLLMPolicy:
         return sorted(res.items(), key=lambda x: -x[1])
 
 
+def F_logsig(x):
+    import torch.nn.functional as F
+    return F.logsigmoid(x)
+
+
 class Policy:
     def __init__(self, run, device="cuda"):
         import torch
@@ -211,9 +216,68 @@ class Policy:
         if sp.get("retriever"):
             import retrieve_premises as RP
             self.ret = RP.Retriever(sp["retriever"], device)
+        self.ptr = bool(sp.get("ptr"))
         self.m = TG.TacGen(len(self.vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8),
-                           ffn=sp.get("ffn", 1280)).to(self.dev)
+                           ffn=sp.get("ffn", 1280), ptr=self.ptr).to(self.dev)
         self.m.load_state_dict(torch.load(Path(run) / "weights.pt", map_location=self.dev)); self.m.eval()
+
+    def _sample_ptr(self, goal, k, temp, maxt):
+        """R-tok pointer arm: at each step choose among vocabulary tokens (x (1-g)) and whole identifiers of the
+        context (x g, marginalised over their occurrences); a copy emits the identifier's tokens over the next steps."""
+        import math as _m
+        torch, TG = self.torch, self.TG
+        s, p, ctx, _ = TG.encode_ptr(goal, "")
+        prompt = s[:-1]
+        idents = list(dict.fromkeys(i for _, i, _ in ctx))
+        U = len(idents); uix = {u: n for n, u in enumerate(idents)}
+        K = torch.tensor([j for j, _, _ in ctx], dtype=torch.long, device=self.dev)
+        grp = torch.zeros(len(ctx), max(U, 1), dtype=torch.bool, device=self.dev)
+        toks = {}
+        for n, (j, i, a) in enumerate(ctx):
+            grp[n, uix[i]] = True; toks.setdefault(i, prompt[a:j + 1])
+        V = len(self.vocab) + 4
+        with torch.no_grad():
+            ids = torch.tensor([prompt] * k, device=self.dev)
+            lp = [0.0] * k; done = [False] * k; queue = [[] for _ in range(k)]; outs = [[] for _ in range(k)]
+            for _ in range(maxt):
+                with torch.autocast(self.dev.type, dtype=torch.bfloat16, enabled=self.dev.type == "cuda"):
+                    logits, h = self.m(ids, hidden=True)
+                last = h[:, -1].float(); logp_v = torch.log_softmax(logits[:, -1].float(), -1)
+                z = self.m.pg(last)[:, 0].float()
+                joint = F_logsig(-z)[:, None] + logp_v
+                if U:
+                    sc = torch.einsum("kd,knd->kn", self.m.pq(last).float(), self.m.pk(h[:, K].float()).float())
+                    la = torch.log_softmax(sc / _m.sqrt(last.shape[-1]), -1)
+                    lm = torch.logsumexp(la[:, :, None].masked_fill(~grp[None], -float("inf")), 1)
+                    joint = torch.cat([joint, F_logsig(z)[:, None] + lm], 1)
+                samp = torch.multinomial(torch.softmax(joint / temp, -1), 1)[:, 0].tolist()
+                samp[0] = int(joint[0].argmax())
+                nxt = []
+                for r in range(k):
+                    if done[r]:
+                        nxt.append(TG.EOS); continue
+                    if queue[r]:
+                        nxt.append(queue[r].pop(0)); outs[r].append(nxt[-1]); continue
+                    a = samp[r]; lp[r] += float(joint[r, a])
+                    if a >= V:
+                        tk = list(toks[idents[a - V]]); nxt.append(tk[0]); queue[r] = tk[1:]
+                    else:
+                        nxt.append(a)
+                    if nxt[-1] == TG.EOS:
+                        done[r] = True
+                    else:
+                        outs[r].append(nxt[-1])
+                ids = torch.cat([ids, torch.tensor(nxt, device=self.dev)[:, None]], 1)
+                if all(done):
+                    break
+            res = {}
+            for r in range(k):
+                if not done[r]:
+                    continue
+                t = self.tok.decode(outs[r])
+                if t and t.strip() and (t not in res or res[t] < lp[r]):
+                    res[t] = lp[r]
+            return sorted(res.items(), key=lambda x: -x[1])
 
     def sample(self, goal, k, temp=1.0, maxt=160):
         """k sampled tactics (row 0 greedy) with their total log-probabilities."""
@@ -226,6 +290,8 @@ class Policy:
                 names = list(dict.fromkeys(self.oracle.get((f, d), []) + names))[:self.prem_k]
                 _r.Random(0).shuffle(names)
             goal = TG.with_premises(goal, names)
+        if self.ptr:
+            return self._sample_ptr(goal, k, temp, maxt)
         with torch.no_grad():
             s, _ = TG.encode(goal, "", self.vocab)
             ids = torch.tensor([s[:-1]] * k, device=self.dev)

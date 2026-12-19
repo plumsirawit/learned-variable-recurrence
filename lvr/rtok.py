@@ -129,12 +129,14 @@ class LexTok:
                 out.extend(v.get(f"C:{ch}", 3) for ch in p)
         out.append(v["B>"])
 
-    def encode(self, text):
+    def encode(self, text, spans=None):
+        """spans: optional list; receives (start, end, identifier) token index ranges of ID lexemes (R-tok pointer arm)."""
         v, out, prev = self.vocab, [], None
         for k, t, sp in units(text):
             cur = (rule_kind(k), t)
             if space_rule(prev, cur) != sp:
                 out.append(v["SPF"])
+            st = len(out)
             if k == "NL":
                 key = f"L:{len(t) - 1}"
                 if key in v:
@@ -153,6 +155,8 @@ class LexTok:
                     out.append(v[key])
                 else:
                     out.extend(v.get(f"C:{ch}", 3) for ch in t)
+            if spans is not None and k == "ID":
+                spans.append((st, len(out), t))
             prev = cur
         return out
 

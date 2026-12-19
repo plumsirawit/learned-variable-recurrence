@@ -39,3 +39,24 @@
 - Dev searches: 4 × ~0.5 h.
 
 **Not in stage 1:** identifier classes / local-slot canonicalization, pointers, tactic structure, grammar-constrained decoding, syntax trees or Expr, and other architectures.
+
+## Amendment 1 (2026-12-19 01:46 CET): pointer arm S16P, and the evaluation chain
+
+Added after the stage-1 NLL diagnostic (rtok_audit §6). The diagnostic showed that most of the subword deficit is on
+identifiers copied from the context. This arm is therefore **post hoc**: it was chosen after seeing dev NLL, and will
+be reported as such.
+
+- **S16P** is seg16 plus a copy mechanism over whole identifiers of the goal+premise context. It is the same TacGen
+  with an extra copy query/key (d×d each) and a gate (d→1), about +0.2M parameters.
+  - At every step a gate splits mass between the vocabulary and the context identifiers.
+  - Copy attention is marginalised over the occurrences of each identifier. Keys sit on each identifier's last token.
+  - Training sums both routes for each whole tactic identifier (canonical paths only, so dev_nll_char is an upper
+    bound).
+  - Decoding samples from the joint action space. A copy emits the identifier's tokens over the following steps.
+  - Code: train_tacgen.encode_ptr / ptr_nll; m4_search.Policy._sample_ptr. Checks: with the gate closed, ptr_nll
+    equals plain CE exactly; copy decoding emits whole multi-token context identifiers.
+- Same lr grid {1e-4, 3e-4, 1e-3} and budget as S16. lr is picked by dev_nll_char (ties within 1% go to the lower lr).
+- The comparison isolates the pointer: **S16P vs S16** (same tokenizer, same data, same steps).
+- Evaluation chain (scripts/rtok_s1_search.sh): first the atomic EI2 dev_hv2 rerun; then dev800 v2 searches with the
+  restart guard on, for the picked C, S16 and B16 (+auto, runs_p2/dev_rtok); then S16P training and its search. Each
+  search has the GPU to itself.
