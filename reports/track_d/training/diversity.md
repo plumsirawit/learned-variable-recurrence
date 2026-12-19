@@ -17,3 +17,14 @@ Of 453 residual goals, fixed portfolio adds 0/1/2/2 at prefixes 1/2/4/8. The v1 
 ### v2 calibration and proposals
 
 T reached .65851 and .64925 nats per action token at .0003 and .001. J reached .63435 and .61837 respectively. Both selected .001. J jointly predicts the visible input at weight .25 alongside action imitation. Its two fits cost 0.1915 GPU hours. A further 0.0421-hour ticket generated 3,624 proposals per arm. In order v1 T, v1 J, v2 T, v2 J the outputs used 146,684 / 150,934 / 148,759 / 152,611 tokens with 54 / 39 / 64 / 64 length stops. Generation took 35.26 / 34.32 / 35.43 / 35.02 s. Await independent verification before interpreting these numbers.
+
+### Eight-slot results on 453 residual roots
+
+| Model | Verified @1 / 2 / 4 / 8 | Beyond control union | Unique among all seven arms | Unsupported slots | Cold + replay s |
+|---|---|---:|---:|---:|---:|
+| v1 T | 3 / 3 / 4 / 8 | 8 | 1 | 1,304 | 5,546 |
+| v1 J | 1 / 2 / 4 / 10 | 10 | 2 | 1,371 | 5,787 |
+| v2 T | 10 / 12 / 15 / 16 | 15 | 4 | 1,289 | 5,863 |
+| v2 J | 6 / 6 / 11 / 21 | 20 | 5 | 1,331 | 5,613 |
+
+Across one optimization seed and a single fixed sampling stream, the v2 minus v1 change was +8 T [0.21,3.46] pp and +11 J [0.68,4.29] pp with 3,000 file resamples. V2 J led T by five at eight slots but trailed at one. Their eight-slot difference is uncertain, J minus T [−0.23,2.53] pp. The original three controls plus all four students reach 36 distinct additions. CPU verification took 17,854 seconds combined, with cross-arm cache reuse. A single timeout in v2 J remains a failure. The new [sampling comparison](../scaling/sampling.md) adds the goal-name heuristic with the identical finisher. Keep the increased-data result specific to these pools, seeds, learning objective and attempt budget.

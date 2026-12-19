@@ -23,3 +23,20 @@ Use the next 768 sites in the same development hash order after excluding E1–E
 M and V have 2,828 of 3,880 distinct replacement examples in common (72.9%). Thus selecting on head and length already enriches the population substantially. The comparison has limited contrast. Do not interpret a tie as ruling out verification elsewhere. M and V differ by under 0.2% in total action tokens at both seeds. Common draws, order and metadata are checksummed before training.
 
 The first E13b evaluation process completed both control groups before a Python output-directory shadowing error stopped decoding. The corrected process resumed using those verified control files. No replacement of failed slots. The seed 17 parent closed five of 687 residual goals, two beyond the four-name control. All five passed independent replay.
+
+## E13b results
+
+The 768 roots span 199 dev files. The common base solved 81. The first name call added 17 and four added 21. Both parents and six continuations were evaluated on the remaining 687 after the base. P denotes parent, A continued imitation, M composition-matched human actions and V complete verified human proofs. M and V share 2,828 examples among 3,880 each.
+
+| Seed | Arm | Direct | Beyond four names | Unsupported | Decode + summed check s |
+|---:|---|---:|---:|---:|---|
+| 17 | P | 5 | 2 | 157 | 81 + 1329 |
+| 17 | A | 6 | 1 | 142 | 86 + 1349 |
+| 17 | M | 11 | 3 | 82 | 82 + 1514 |
+| 17 | V | 11 | 4 | 97 | 86 + 1547 |
+| 29 | P | 2 | 1 | 159 | 85 + 1321 |
+| 29 | A | 6 | 1 | 152 | 86 + 1288 |
+| 29 | M | 12 | 5 | 90 | 85 + 1540 |
+| 29 | V | 8 | 2 | 93 | 86 + 1525 |
+
+V gained six versus parent on each seed. V minus A was +5 and +2 with 95% file intervals [−0.14,+1.52] and [−0.35,+0.91] pp. V minus M was zero and −4, intervals [−0.67,+0.81] and [−1.16,0.00] pp. No evidence that selecting verified human actions improves on the matched tactic and length mixture. It remains plausible that modeling the composition of useful actions helps a restrictive verifier. The heavy pool overlap limits power. Account for the full 29,207 CPU seconds of inventory work when evaluating V, with the same inventory also needed to specify M in this experiment. Six fits took 0.1102 GPU hours. Second parent and children evaluation took 12,879 CPU seconds.
