@@ -366,6 +366,24 @@ def replay(R, rebuild, tr, goal=None):
     return ps if R.n_restarts == ep else None
 
 
+
+def _sample_retry(pol, goal, k, temp, tries=5):
+    """pol.sample with GPU-memory hygiene (19 Dec): 16 shards share one GPU and the caching allocator kept each
+    shard's peak (up to ~6 GB for pointer sampling), so one shard hit OOM. Release the cache after each call; on OOM,
+    release, wait and retry the same call (sampling is unseeded, so a retry is a fresh draw from the same policy)."""
+    import torch
+    for t in range(tries):
+        try:
+            out = pol.sample(goal, k, temp)
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            return out
+        except torch.OutOfMemoryError:
+            if t == tries - 1:
+                raise
+            torch.cuda.empty_cache(); STATS["oom_retry"] = STATS.get("oom_retry", 0) + 1
+            time.sleep(5 * (t + 1))
+
 def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
     import heapq
     t0 = time.time(); exp = 0; ctr = 0
@@ -391,7 +409,7 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
         if pol is None:
             cands = [(t, 0.0) for t in PORTFOLIO + sp.get("extra", [])] if not tr else []
         else:
-            cands = pol.sample(goal, sp.get("k", 8), sp.get("temp", 1.0))
+            cands = _sample_retry(pol, goal, sp.get("k", 8), sp.get("temp", 1.0))
         for tac, l in cands:
             STATS["cand"] += 1
             if sp["track"] == "atomic" and MD.cls_of(MD.head_of(tac)) != "atomic":
