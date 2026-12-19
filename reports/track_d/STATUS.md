@@ -29,3 +29,9 @@ D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadm
 ## 13:51 UTC · both 38.24M matched-data fits complete
 
 The large model trained twice on the full E9 T draw stream, 14,383,718 targets per fit, and reached about 147k nonpadding positions per second and 6.0 GB peak allocation. The four-hour investigation has charged 0.1904 hours for the reference and 0.4275 for the larger fits. A preregistered [pool-size interaction](scaling/diversity.md) additionally charges 0.1894 h for E7 T and will charge the E12 repeat. The 3,556-step arm is queued. All checks on the E14 controls passed. The main control union reaches 74/512 with a common finisher. Do not infer student ability from throughput or training loss.
+
+## 15:06 UTC · paired 38.24M results
+
+[Two seeds on 512 sites](scaling/capacity.md). At matched data, 11.33M proved 24 and 25 with a fixed follow-up, 38.24M proved 22 and 16. Held NLL improved by less than 1% at the larger size. At approximate matched 6ND the shorter 38.24M runs solved 11 and 4. The control union reached 74. Each full student added 3–7 beyond it. Replay rejected apparent self-referential closures. Additional open-state checks and a follow-up-only control are underway. No scale-up beyond 38.24M.
+
+Total completed Track D usage 4.3190 exclusive GPU hours across all work. Scaling charge 1.3115 hours including v1, before the active doubled-budget fit. The main paired evaluation cost 6.52 CPU hours with controls. Latest upstream review 99242b5. The owner received a milestone submission through the host MTA.

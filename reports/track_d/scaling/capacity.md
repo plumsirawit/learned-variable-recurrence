@@ -64,3 +64,31 @@ The seed 17 probe marked 18/13/11 proposals as closing the goal for reference/la
 Preserve the original diagnostics. Separately recompile every changed and unchanged open state in the clean prefix. Require exactly the unsolved-goals error class at the proof header, ordinary displayed goals, no admission warning and no other error. Conservatively exclude tactics mentioning the current declaration's final identifier, including qualified or bracketed occurrences. This may discard legitimate namesakes. Report audited applicability as these open results plus independently verified direct closures. A changed open state remains a diagnostic. Only complete rechecked proofs establish that an action can lead to success.
 
 Also run the same follow-up after skip on all supported headers as a sensitivity control, before attributing a gain to the opener. This adds a standalone simp_all opportunity. Keep the original control union as the primary comparator. The first four E10 slots include a plain simp fallback, so their union with plain simp contains at most three distinct named variants per site.
+
+## Paired result · 19 December 15:06 UTC
+
+All three selected recipes were retrained from independent random initializations at seed 29. That stream contains 183,342 distinct examples in 384,000 draws for both full recipes and 89,449 in 113,792 draws for compute. None of the nine fits reported a competing CUDA process. Seed 29's reference, large and compute fits took 328, 748 and 221 seconds in loop. Both rates for each seed 17 arm plus the selected seed 29 fits consumed 1.1221 exclusive GPU hours.
+
+| Seed | Arm | Cal NLL | Held NLL | Exact | Head | ID P/R % | Parse | Safe | Direct | Added by follow-up | Total | Beyond 74 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 17 | reference | .64925 | .68752 | 11 | 133 | 10.6/6.1 | 461 | 403 | 12 | 12 | 24 | 4 |
+| 17 | large | .64316 | .68160 | 12 | 130 | 9.9/5.4 | 479 | 416 | 9 | 13 | 22 | 3 |
+| 17 | compute | .74757 | .79399 | 6 | 102 | 9.3/4.2 | 454 | 420 | 8 | 3 | 11 | 1 |
+| 29 | reference | .65872 | .69885 | 8 | 121 | 8.9/4.5 | 472 | 426 | 11 | 14 | 25 | 6 |
+| 29 | large | .65645 | .69303 | 7 | 134 | 8.7/4.9 | 483 | 420 | 11 | 5 | 16 | 7 |
+| 29 | compute | .75911 | .79886 | 2 | 112 | 6.9/3.7 | 435 | 407 | 4 | 0 | 4 | 1 |
+
+Each row uses the same 512 roots. Held loss covers 484 targets and 20,658 tokens. Identifier recall uses all 2,300 argument occurrences. Among 797 input-visible occurrences the full runs match 120/110 at seed 17 and 83/95 at seed 29. Respectively just 9/11 and 10/9 matches were absent from sampled training actions. Exposure differs by run. Parse acceptance is environment specific and includes unsupported actions. Safe counts are grammar eligibility, irrespective of header usability.
+
+The full 38M run lowers held loss by 0.86% and 0.83% and increases parse counts on both seeds. Its proof counts are lower, with paired changes of −2 and −9. Descriptive 95% file-bootstrap intervals for the success difference in percentage points are [−1.86, +1.01] and [−3.96, +0.19] across 3,000 resamples of 178 files. The two runs add similar numbers over the fixed union. Neither a reliable proof improvement nor equivalence follows. The short large model loses 13 and 21 proofs versus reference, intervals [−4.49, −0.81] and [−6.35, −2.18]. At this compute budget, fewer updates and fewer distinct examples coincide. Larger capacity by itself did not compensate. Both seeds share sites. Intervals do not account for seed or tuning uncertainty.
+
+| Seed | Arm | CPU decode wall s | Cold checks summed s | Seconds per proof beyond 74 |
+|---:|---|---:|---:|---:|
+| 17 | reference | 65.9 | 1176.8 | 311 |
+| 17 | large | 153.1 | 1173.0 | 442 |
+| 17 | compute | 145.4 | 1058.4 | 1204 |
+| 29 | reference | 66.0 | 1205.1 | 212 |
+| 29 | large | 146.6 | 1182.9 | 190 |
+| 29 | compute | 156.2 | 989.0 | 1145 |
+
+The unit cost is standalone sequential decode plus summed per-action compiler times, excluding shared diagnostics, fixed controls and training. The measurements include full-panel attempts. A residual-only service would have a different cost. Actual combined CPU evaluation, including shared diagnostics, checking and scoring, used 7,309.79 and 7,359.72 CPU seconds and 1,386.43 and 1,407.06 wall seconds. The common control panel adds 8,808.09 CPU seconds once. The extra transition audit and skip check are separate.

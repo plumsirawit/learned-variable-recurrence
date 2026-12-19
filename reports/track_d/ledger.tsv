@@ -103,6 +103,10 @@ D1-E14-ref-cal	9b63285	complete	151.33	0	43.93	17	0.64925	medium-ref.log
 D1-E14-large	9b63285	complete	1483.54	0.4275	1539	17	2_matched_fits_in_loop_CPU	capacity-large.log
 D1-E14-compute	9b63285	complete	438.74	0.1312	472	17	2_matched_6ND_fits_in_loop_CPU	capacity-compute.log
 D1-E14-select	9b63285	complete	855.28	0	195.03	17	extend_both	medium-select.log
-D1-E14-paired	1d4e37d	queued	NA	NA	NA	29	pending	capacity-paired.log
-D1-E14-primary	a7b3ca7	running	NA	0	NA	17	pending	capacity-primary-eval.log
+D1-E14-paired	1d4e37d	complete	1289.65	0.3730	1343	29	3_fits_in_loop_CPU	capacity-paired.log
+D1-E14-primary	a7b3ca7	complete	7309.79	0	1386.43	17	24_22_11	capacity-primary-eval.log
 D1-E14b-preflight	1d4e37d	complete	7.55	0	7.56	17,29	v1_schedule	capacity-v1-pre.log
+D1-E14-paired-eval	1d4e37d	complete	7359.72	0	1407.06	29	25_16_4	capacity-paired-eval.log
+D1-E14-more-large	1d4e37d	running	NA	NA	NA	17	pending	capacity-more-large.log
+D1-E14-audit-open	d512874	running	NA	0	NA	-	pending	transition.log
+D1-E14-finisher	d512874	running	NA	0	NA	-	pending	finisher.log
