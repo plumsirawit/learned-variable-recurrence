@@ -1,0 +1,107 @@
+{
+ "tg_auto_v1": {
+  "nll_char": 0.631,
+  "by_class": {
+   "ID_new": {
+    "nats_per_char": 0.6331,
+    "char_share": 0.5716,
+    "nll_share": 0.5736
+   },
+   "ID_ctx": {
+    "nats_per_char": 0.5562,
+    "char_share": 0.2673,
+    "nll_share": 0.2357
+   },
+   "SYM": {
+    "nats_per_char": 0.7901,
+    "char_share": 0.1327,
+    "nll_share": 0.1662
+   },
+   "EOS": {
+    "nats_per_char": 0.394,
+    "char_share": 0.0232,
+    "nll_share": 0.0145
+   },
+   "NUM": {
+    "nats_per_char": 1.131,
+    "char_share": 0.0031,
+    "nll_share": 0.0055
+   },
+   "FIELD": {
+    "nats_per_char": 1.4089,
+    "char_share": 0.0021,
+    "nll_share": 0.0046
+   }
+  }
+ },
+ "rtok_S16_lr0.0003": {
+  "nll_char": 0.6949,
+  "by_class": {
+   "ID_new": {
+    "nats_per_char": 0.6704,
+    "char_share": 0.5716,
+    "nll_share": 0.5515
+   },
+   "ID_ctx": {
+    "nats_per_char": 0.743,
+    "char_share": 0.2673,
+    "nll_share": 0.2858
+   },
+   "SYM": {
+    "nats_per_char": 0.7461,
+    "char_share": 0.1327,
+    "nll_share": 0.1425
+   },
+   "EOS": {
+    "nats_per_char": 0.3539,
+    "char_share": 0.0232,
+    "nll_share": 0.0118
+   },
+   "NUM": {
+    "nats_per_char": 1.0126,
+    "char_share": 0.0031,
+    "nll_share": 0.0045
+   },
+   "FIELD": {
+    "nats_per_char": 1.315,
+    "char_share": 0.0021,
+    "nll_share": 0.0039
+   }
+  }
+ },
+ "rtok_B16_lr0.0003": {
+  "nll_char": 0.6812,
+  "by_class": {
+   "ID_new": {
+    "nats_per_char": 0.6478,
+    "char_share": 0.5716,
+    "nll_share": 0.5437
+   },
+   "ID_ctx": {
+    "nats_per_char": 0.7044,
+    "char_share": 0.2673,
+    "nll_share": 0.2764
+   },
+   "SYM": {
+    "nats_per_char": 0.8121,
+    "char_share": 0.1327,
+    "nll_share": 0.1583
+   },
+   "EOS": {
+    "nats_per_char": 0.366,
+    "char_share": 0.0232,
+    "nll_share": 0.0124
+   },
+   "NUM": {
+    "nats_per_char": 1.0537,
+    "char_share": 0.0031,
+    "nll_share": 0.0047
+   },
+   "FIELD": {
+    "nats_per_char": 1.4619,
+    "char_share": 0.0021,
+    "nll_share": 0.0044
+   }
+  }
+ }
+}

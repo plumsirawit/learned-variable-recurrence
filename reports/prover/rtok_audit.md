@@ -98,3 +98,41 @@ Strings are as the model sees them: goal + "⊣" + 16 retrieved premise names, a
 - S4 and B4, the near-total-parameter-matched pair.
 
 lex16 and lex4 are dropped and kept as a negative result: a closed identifier vocabulary costs more tokens than BPE.
+
+## 6. Stage-1 training NLL and where the gap is (2026-12-19 01:39 CET)
+
+Setup: +auto, ret_v0 premises k16, 30k steps, bs 64, TacGen d320 L4. The metric is dev_nll_char (total tactic NLL / (chars+1))
+on the fixed 2000-example dev sample.
+
+| arm | lr 1e-4 | lr 3e-4 | lr 1e-3 |
+|---|---|---|---|
+| C (char, goal_max 1200) | 0.676 | **0.631** (tg_auto_v1) | running |
+| S16 (seg, 17.8k vocab, goal_max 416) | 0.772 | 0.695 | running |
+| B16 (BPE 16k, goal_max 416) | 0.763 | 0.681 | running |
+
+Context coverage is matched. The goal+premise context is truncated in 16.7% (C), 13.1% (S16) and 11.5% (B16) of
+examples. Identifiers in the tactic that occur in the full context remain visible after truncation in 99.0%, 99.3% and
+99.4% of cases.
+
+**NLL by lexical class** (scripts/rtok_nll_by_class.py --attach). Each token's NLL is spread over the characters it
+decodes to, and whitespace is attached to the following lexeme, so spaces carried inside subword tokens do not distort
+the split. Values are nats per character at lr 3e-4:
+
+| class | char share | C | S16 | B16 |
+|---|---|---|---|---|
+| ID_new (identifier not in context) | 57.2% | **0.633** | 0.670 | 0.648 |
+| ID_ctx (identifier occurs in goal/premises) | 26.7% | **0.556** | 0.743 | 0.704 |
+| SYM | 13.3% | 0.790 | **0.746** | 0.812 |
+| EOS | 2.3% | 0.394 | **0.354** | 0.366 |
+| NUM | 0.3% | 1.131 | **1.013** | 1.054 |
+
+Reading:
+- About 70% of the char advantage over S16 comes from identifiers copied from the context: 0.267 × 0.187 ≈ 0.050 of
+  the 0.064 nats/char gap.
+- The subword models are as good or better on symbols, numerals and stopping. New identifiers are close.
+- Context visibility is equal, so the deficit is in copying. A character model can copy an identifier
+  character by character through attention. A 16k–18k-way output layer must learn each identifier piece as a class.
+- This argues against a purely lexical fix. It favours the **pointer intervention** on the lexical stream: copy a whole
+  identifier span from the goal/premise context, with a fallback to pieces.
+- Caveat: one seed, NLL only. Search success decides. Attribution inside multi-lexeme BPE tokens is uniform, which is
+  approximate.
