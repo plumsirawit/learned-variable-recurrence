@@ -256,3 +256,22 @@ Implications for stage 2c:
 - Caveat: this is v1-harness data from the P2 EI-r1 policy. Under v2 the shares should be re-measured with
   failure logging (`dump` plus `log_fail` in m4_search) on one dev run. That is planned as a separate logged run, so the R = 3 repeats
   stay unchanged.
+
+## 11. S2b CP training result (2026-12-19 13:55 CET)
+Char model plus the identifier pointer (CP; 5.28M params; same data, steps and lr grid as C). Both runs rc 0, 11.7 ks each
+(two concurrent, 9.5 GB each). dev_nll_char (lower is better):
+
+| step | CP 1e-3 | C 1e-3 | CP 3e-4 | C 3e-4 (tg_auto_v1) |
+|---|---|---|---|---|
+| 5k | 0.773 | 0.782 | 0.793 | 0.811 |
+| 15k | 0.656 | 0.658 | 0.670 | 0.681 |
+| 25k | 0.617 | 0.612 | 0.627 | 0.637 |
+| 30k | **0.612** | **0.609** | 0.624 | 0.631 |
+
+- The pointer speeds early learning but gives no final NLL gain at the best lr (+0.003, within run-to-run noise).
+  On chars, the pointer is mostly redundant at convergence: the char model learns to spell context identifiers.
+  This contrasts with seg16, where the pointer closed ~38% of the gap to chars (§7).
+- The pointer's loss is an upper bound (logaddexp over canonical paths), so this NLL comparison is slightly
+  conservative for CP.
+- Pick: CP lr1e-3 (lower NLL). The pre-registered decision is by search (Amendment 2/3: CP vs C, R = 3, sign-flip
+  permutation test); the search runs are queued.
