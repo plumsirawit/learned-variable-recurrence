@@ -457,7 +457,7 @@ def main():
     pol = None
     if sp.get("policy"):
         rspec = json.loads((Path(sp["policy"]) / "result.json").read_text())["spec"]
-        pol = (PtrPolicy if rspec.get("ptr") else Policy)(sp["policy"], sp.get("device", "cuda"))
+        pol = (PtrPolicy if rspec.get("ptr") and not rspec.get("tok") else Policy)(sp["policy"], sp.get("device", "cuda"))  # Q3 PtrGen vs R-tok TacGen(ptr)
         if sp.get("oracle"):                   # diagnostic only: gold premises of the human proof put first
             import gzip
             orc = {}

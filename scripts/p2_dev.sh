@@ -18,6 +18,6 @@ for TP in "$@"; do
     /tmp/lvr-spongn/venv/bin/python scripts/m4_search.py "$SPEC" > $OUT/shard_$S.log 2>&1 &
   done
   wait
-  date > $OUT/DONE
+  if grep -l Traceback $OUT/shard_*.log > /dev/null 2>&1; then date > $OUT/FAILED; else date > $OUT/DONE; fi
 done
 date > $OUTR/ALL_DONE

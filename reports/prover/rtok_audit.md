@@ -156,3 +156,33 @@ Reading:
 - Chars still lead in NLL per character. A dev tactic is 15.9 tokens in S16P vs 43.2 in C, so
   decoding takes ~2.7× fewer steps per tactic. Search success, not NLL, decides; the dev searches (C, S16, B16, S16P) run under the GPU lock.
 - Caveat: one seed; S16P was added after the stage-1 freeze (post hoc), so it is labelled as exploratory.
+
+## 8. Stage-1 dev search (710 dev theorems, +auto track, harness v2, restart guard on, GPU alone under the lock; 2026-12-19 07:22 CET)
+
+Each arm uses its dev-best lr; M4 settings (k 8, max_exp 32, max_s 120; no clock cuts).
+
+| arm | verified | candidates | Lean error % | search wall (sum over theorems) |
+|---|---|---|---|---|
+| C lr1e-3 | **84** | 15.9k | 85.3 | 2,979 s |
+| B16 lr3e-4 | 63 | 16.9k | 86.7 | 746 s |
+| S16 lr3e-4 | 59 | 13.7k | 88.3 | 509 s |
+| S16P lr1e-3 | pending (first run crashed in the loader, see below) | | | |
+| (ref) v1 = C lr3e-4, dev_hv2 | 81 | 19.3k | 84.9 | 4,509 s |
+
+Exact McNemar tests:
+- C vs S16: 47 / 22, p = 0.004.
+- C vs B16: 36 / 15, p = 0.005.
+- B16 vs S16: 29 / 25, p = 0.68.
+- C1e-3 vs v1: 31 / 28, p = 0.79.
+
+Reading:
+- **Characters beat both subword vocabularies on proof search, significantly.** The search gap is larger than the
+  per-character NLL gap suggests. That is expected, because NLL per character multiplies over the tactic length:
+  0.086 nats/char × ~43 chars ≈ 3.7 nats per tactic, about 40× lower probability for the gold tactic.
+- Subword search runs 4–6× faster in wall time, but it is faster because queues empty sooner: fewer valid children
+  (Lean error rate 87–88% vs 85%). It is not faster per useful step. At a matched expansion budget there is no
+  accuracy-for-speed trade.
+- seg16 (lexical) and BPE are indistinguishable on search, as they were on NLL.
+- Loader bug: m4_search dispatched any spec with `ptr` to the Q3 PtrGen policy, so the S16P search crashed. p2_dev.sh
+  still wrote DONE, because it had no crash check. Both are fixed: the dispatch now uses PtrGen only when `tok` is
+  absent, and p2_dev.sh writes FAILED when any shard logs a Traceback. The re-run is queued under the lock.
