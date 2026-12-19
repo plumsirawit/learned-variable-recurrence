@@ -1,0 +1,21 @@
+# D1-E5 · first paired scale screen
+
+**Freeze 19 December 05:02 UTC.** E4 lexical top-1 closes four additional roots on the first 192; H adds zero across eight draws and the final S result is pending. The decoder frequently proposes invalid names. Instead of asking only whether it can emit rare spellings, give every checkpoint exactly the same retrieved human actions and ask whether a larger model selects more useful ones. Keep generation separate. This is an exploratory size screen, no architectural novelty claim.
+
+## Arms and cost
+
+Random initialization, existing human-only 192-byte recipe with byte-average cross entropy. Use seed 17, AdamW, batch 16, two microbatches. Same train pool and sampling seed. Two peak learning rates per arm, 0.0003 and 0.001. Same 200-update warmup and cosine to 10% over the respective run. Rerun the 2M reference with the current training implementation. No other tuning. No formal evaluation used for tuning except the development diagnostics below.
+
+| Arm | Parameters | Updates | Comparison |
+|---|---:|---:|---|
+| small | 2,263,680 | 4,000 | same draws as pilot |
+| pilot | 11,240,320 | 4,000 | 4.97× capacity, same 259 byte/control symbols |
+| long | 2,263,680 | 20,000 | approximately matched padded 6ND to pilot, higher repetition |
+
+All arms use context 256, tied embeddings, head counts 6 or 8. Report realized nonpadding, target and padded positions, parameter and embedding counts, CPU work and wall time. The matched estimate omits attention score work. Update count, data and schedule differ for long. Compare small vs pilot for data, long vs pilot for compute. No conclusions at other scales. Budget ceiling six runs under the current CPU profile, checkpoint each 100 updates or four minutes. No 30M or larger run based only on NLL.
+
+## Panels and endpoints
+
+Use the same screened direct Mathlib dev order. Indices 288–799 are calibration only. Before freeze we counted 362 eligible targets out of these 512 by matching file, declaration line, first goal, and ≤63 target bytes. Select the lower summed target NLL per byte including EOS at the final checkpoint. Tie goes to lower lr. Record all six.
+
+Indices 800–1311 form a separate 512-root development measurement. No tuning on this panel. Different roots may share files. Use fresh prefix verification for aesop and grind. On every miss collect eight unique lexical suggestions as in E4. Preserve their ranks. Score each list by exact conditional sequence log probability including EOS under the dev-selected checkpoints. Report top 1/2/4/8 coverage over all 512, gains and losses against original order and expected random order. The total support at 8 is identical by construction. Report volume, generation and verification work, repeated candidates and union coverage independently. Rank-only accuracy is not a generator score. Also check the greedy unconstrained proposal from each selected checkpoint on residual roots if feasible, with the same conservative grammar. Report unsupported outputs as failures. No direct comparison with test pass rates.
