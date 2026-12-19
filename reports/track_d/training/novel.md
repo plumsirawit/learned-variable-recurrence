@@ -22,3 +22,19 @@ Revalidating the stored cold receipts on every successful proposal gives 1,927 /
 ### Student acquisition
 
 At 8,192 training roots S17 produced 86 verified completions with 32 distinct actions and seven new sites beyond H and F. S29 gave 121 with 43 distinct actions and 15 new. The first failed the incremental gate. The second provisionally qualifies pending final receipt reconciliation. CPU verification took 14,636.42 and 13,807.05 CPU seconds respectively. Do not treat the training yield as a development result.
+
+## Receipt reconciliation, 23:17 UTC
+
+Validated all 8,192 action slots, the provenance keys and two uninstrumented checks for every accepted completion. The union of H, F and all three generators reached 1,968 sites. There were **41** new beyond H and F. E15 is an acquisition test on training data. It gives no inference benchmark.
+
+| Generator | Verified | Different successful (site, action) pairs from H and F | Extra sites | Distinct extra actions | Extra files | GPU generation seconds per extra | CPU checking seconds per extra |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| S17 | 86 | 32 | 7 | 5 | 6 | 37.4 | 2,091 |
+| S29 | 121 | 52 | 15 | 6 | 11 | 17.3 | 920 |
+| BFS | 562 | 145 | 24 | 21 | 20 | 32.9 | 475 |
+
+The teacher produced 426 distinct successful actions, repeating the human target on 395 successful sites. It generated 111,341 tokens in 788.65 generation seconds. There were 4,620 Lean failures, 2,824 unsupported and 186 over-length attempts. S17 and S29 generated 355,342 and 345,930 tokens in 262.01 and 258.97 seconds. S17 failed 5,996 with another 2,110 unsupported, S29 failed 6,241 with 1,830 unsupported. BFS and S29 shared 48 solved sites including 27 identical successful actions, and together added 36 sites beyond H and F. GPU generation time excludes setup. The ledger charges whole exclusive turns and separately measured verifier usage.
+
+BFS and S29 qualify for consideration by the original gate. A post hoc attribution check uses rfl, simp, grind and aesop on the 41 additional sites only. Two cold verifies required. This check estimates the number of genuinely additional training sites over that larger control set. It cannot give overall solve rates for those four methods.
+
+The fixed-tactic audit independently replayed 164 attempts at 41 sites. Aesop closed 17, grind 16, rfl five and simp five, with overlap. Their union covered 25 sites. Of the 16 remaining, S17 added one, S29 two in a single file, and BFS 13 distinct actions in 12 files, eight simp and five rw. Additional cost was 337.37 CPU seconds. The earlier gates measure a minimum supply before this stronger attribution. Neither student demonstrated enough marginal diversity here to justify on-policy reinforcement learning. Keep the alternative actions and re-evaluate the teacher curriculum against same-root human supervision if its usable pool grows. Repeating 13 marginal teacher examples would risk measuring memorization of this selection.

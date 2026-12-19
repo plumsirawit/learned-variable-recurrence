@@ -150,3 +150,5 @@ Run `THREADS=1 CORES=10 bash track_d/cpu.sh unittest track_d.test_joint`, then `
 Run `THREADS=1 CORES=12-13 bash track_d/cpu.sh track_d.strip_audit` after all E14 and E17 replays to independently test removal of declaration-name arguments. The altered tactics never enter the measured policy outputs.
 
 For the E14d strict audit store the complete output of `track_d.sampling_report` as `sampling-full.json` in the local artifact root, then run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.sampling_strict`. It rechecks original winning slots under the extra name restriction.
+
+For the E15 conditional attribution check, use `THREADS=1 CORES=22-25 bash track_d/cpu.sh track_d.novel_fixed` after reconciliation of the three generators. It only tests the 41 sites beyond human and first-name controls.
