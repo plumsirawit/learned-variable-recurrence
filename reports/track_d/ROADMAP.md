@@ -46,3 +46,7 @@ Primary conservative verification uses the expanded E2 vocabulary plus identifie
 2. Use the [E13 human terminal inventory](training/terminal.md) as a direct whole-proof reference. Compare matched continuation arms before using [E11](training/teacher.md) rollouts. Keep training-distribution supply and validation utility separate.
 3. D0 single draws were length-limited. Freeze the secondary vocabulary for prospective work. Compare a staged automation-first budget with generation on every root. Measure wall-time matching separately from equal capped draws. Keep all work on Valid.
 4. Reassess a 30–50M comparison only with a measurable endpoint and equal tuning budgets. The current one-seed greedy character difference alone is too small to justify the medium-scale gate. Interim report due 20 December 02:44 UTC.
+
+## Updated priority · 19 December
+
+The owner decision supersedes item 4 above. Run the [11.33M versus 38.24M investigation](scaling/capacity.md), including symmetric tuning, paired seeds, the triggered doubled-budget fits and [data-pool contrast](scaling/diversity.md) within the four-hour allowance. Compare the separately compiled open states and the new skip sensitivity alongside proof yield. Continue the existing validation, teacher and student work in the same bounded cycle. No change to the 100–150M requirements.
