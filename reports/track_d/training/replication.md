@@ -9,3 +9,13 @@ Frozen before any new compiler checks or decoding. Use all 194 direct roots in 6
 Reuse verified supported slots to study cost and candidate ordering. No RL or architectural claim. Require cold verification on all positives. Use the scratch checkpoint as input only to its own inference arm.
 
 Second seed uses 29 for model initialization and 20261223 for the coupled example stream, compared with 17 and 20261211. Reuse losses and schedules from E7. Both student decoders run in cached FP32 on CPU. Resample files with replacement 3,000 times (seed 20261219) within each reported panel and compute percentile intervals on percentage point differences relative to the first name call. Include the common base in the denominator. These exploratory intervals quantify file variation only.
+
+## First seed
+
+| Stratum | Roots | Base | Additional names 1 / 2 / 4 | T | J |
+|---|---:|---:|---|---:|---:|
+| Previously unused files | 194 | 12 | 4 / 4 / 4 | 1 | 0 |
+| New sites in seen files | 318 | 32 | 4 / 6 / 8 | 1 | 0 |
+| All | 512 | 44 | 8 / 10 / 12 | 2 | 0 |
+
+T solved no roots beyond the first name-only call. The file bootstrap interval for T minus the first name slot is −2.38 to −0.22 percentage points overall, with each stratum separately reaching zero. Six paired disagreements all favor the simple heuristic. These observations come from one optimization seed and require the second run. Greedy cached CPU decoding took 55 and 55 seconds for the 468 residual roots (268 and 265 CPU seconds). All credited proofs rechecked.

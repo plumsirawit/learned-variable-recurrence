@@ -56,7 +56,7 @@ def losses(logits,x,y,joint):
     return objective,total.detach(),n
 
 
-def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROOT, seed=17):
+def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROOT, seed=17, continuation=None):
     begin = time.monotonic()
     folder = ROOT/name
     folder.mkdir(exist_ok=True)
@@ -65,7 +65,10 @@ def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROO
     model = Decoder(cfg).cuda()
     opt = torch.optim.AdamW(model.parameters(),betas=(.9,.95),weight_decay=.1,fused=True)
     steps,batch,warm = (12000,32,600) if curriculum else (4000,16,200)
-    peak = int(name.rsplit('-',1)[1])*1e-4
+    if continuation is None:
+        peak = int(name.rsplit('-',1)[1])*1e-4
+    else:
+        steps,batch,warm,peak=2000,32,100,.0001
     spec = dict(seed=seed,config=asdict(cfg),params=sum(p.numel() for p in model.parameters()),
                 batch=batch,lr=peak,steps=steps,window=cfg.context-64,precision='bf16',
                 data_sha256=json.loads((dataset/'data_summary.json').read_text())['pairs_sha256'])
@@ -76,7 +79,21 @@ def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None, dataset=ROO
     draw_seed=20261211+seed-17
     if seed!=17:
         spec.update(draw_seed=draw_seed)
-    ids=torch.randint(len(lengths),(steps,batch),generator=torch.Generator().manual_seed(draw_seed))
+    if continuation is None:
+        ids=torch.randint(len(lengths),(steps,batch),generator=torch.Generator().manual_seed(draw_seed))
+    else:
+        parent,ids,tag=continuation
+        if ids.shape!=(steps,batch) or ids.min()<0 or ids.max()>=len(lengths):
+            raise ValueError('continuation schedule')
+        state=torch.load(parent,map_location='cpu',weights_only=True)
+        if (state['spec']['config']!=spec['config'] or state['spec']['alphabet']!=spec['alphabet']
+            or state['spec']['seed']!=seed or state['stats']['step']!=state['spec']['steps']
+            or state['stats']['contended'] or state['spec']['objective']!='T'):
+            raise ValueError('incompatible human parent')
+        model.load_state_dict(state['model'])
+        del state
+        spec.update(parent=sha(parent.read_bytes()),schedule=sha(ids.numpy().tobytes()),
+                    intervention=tag,draw_seed=20261219+seed)
     sizes=lengths[ids]
     widths=sizes.amax(1).tolist()
     actual=sizes.sum(1).tolist()

@@ -9,3 +9,7 @@ Use the same 453 E5 residual roots for all arms. Compare one greedy and seven st
 Exposure audit before fitting. At 384,000 draws, v1 uses 87,161 distinct examples (of 88,243) and v2 uses 183,432 (of 223,421). Nominal passes fall from 4.35 to 1.72. The most sampled example occurs 17 versus 10 times. Expected v2 exposures are 110,096,276 nonpadding positions, 14,383,718 action tokens including EOS and 182,841,472 padded positions. The change from v1 is +0.89%, −0.42% and −0.16%, respectively. The runner checks all three totals at completion.
 
 E9 uses 32 GiB address space per single-threaded compiler after the E5 support sensitivity check. The same verified scripts and policy apply to all arms. Eight hypotheses per root use seed 20261220 plus batch offset, eight roots per batch in original order, no top-k or nucleus filter. Use FP32 cached inference. Validate variable-length masking against individual dense forwards.
+
+## Common control scores
+
+Of 453 residual goals, fixed portfolio adds 0/1/2/2 at prefixes 1/2/4/8. The v1 lexical slate adds 3/4/6/6, the expanded v2 slate adds 4/4/6/6. The full control union adds eight. Unique first-action advantage from additional human data is currently one goal. The lexical eight-call slates each contain one solve absent from the other. Compare at equal slot budget only. These checks share precomputed identical action results, so actual wall expenditures depend on run order. The combined processing took 19,499 CPU seconds and 4,945 wall seconds.
