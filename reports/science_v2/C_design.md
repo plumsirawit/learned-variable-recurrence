@@ -189,7 +189,7 @@ One report with:
 - **Arms:** the 8 v2-pool checkpoints. At lr 1e-3: wide-T-10 and capacity-reference-29-10 (11M), and
   capacity-large-17-10 and capacity-large-29-10 (38M). At lr 3e-4: wide-T-3, capacity-reference-29-3,
   capacity-large-17-3 and capacity-large-29-3.
-- **Method:** read-only via  (prompt and stop rules as Track D specifies; FP32). Frozen M4 search
+- **Method:** read-only via `m4_search.TDPolicy` (prompt and stop rules as Track D specifies; FP32). Frozen M4 search
   (k 8, 32 expansions, 120 s), isolated tickets on the science share, R = 1 per checkpoint. The 2 training seeds per
   cell give the replication.
 - **Outcomes:**
