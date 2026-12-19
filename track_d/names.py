@@ -22,8 +22,8 @@ def simp(row,i):
     return [(a,0) for a in actions+['']*(8-len(actions))]
 
 
-def replay(arm,folder,rows):
-    path=DEST/f'{arm}-replay.json'
+def replay(arm,folder,rows,output=DEST):
+    path=output/f'{arm}-replay.json'
     if path.exists():
         return
     verified=[]

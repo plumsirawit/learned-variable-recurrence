@@ -1,0 +1,9 @@
+# D1-E12 · Paired replication against the name control
+
+Frozen before any new compiler checks or decoding. Use all 194 direct roots in 66 development files absent from the first 1,312 Track D sites, plus the next 318 distinct eligible roots from the previously seen files in E5 order. Keep these strata separate alongside the 512-root total. Human labels are unavailable to the proposer. Other project diagnostics may have touched these development files. These are new to this Track D protocol. Do not claim independent test accuracy.
+
+1. Replay aesop and grind on all 512. Treat their union as the common base. Preserve all failures and recheck every positive.
+2. For each miss, check the first four E10 names (including plain simp), no postlude, no replenishment. Separately check the E7 T and J greedy actions (one slot each) for seed 17 and repeat training at paired seed 29. Use the selected peak 0.001 for each, unchanged 12k × 32 E7 settings, new coupled draws for the second seed. No early stopping. Use the original E7 grammar and 24 GiB per worker throughout. Report exact matched one-slot comparison, name coverage at four and each model's gain beyond the four. Invalid or uncheckable outputs count as misses.
+3. Report the primary per-seed paired differences and within-seed T/J overlaps, retaining raw counts by stratum and clustering uncertainty by source file. Compare the marginal value of the neural arm beyond the cheap prefix against repetition across training seeds. No credit beyond a seed's own slots. A union of two seeds is a separately priced diagnostic. Evaluate v2 separately after its calibration if useful.
+
+Reuse verified supported slots to study cost and candidate ordering. No RL or architectural claim. Require cold verification on all positives. Use the scratch checkpoint as input only to its own inference arm.
