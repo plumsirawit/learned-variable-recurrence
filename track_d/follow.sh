@@ -1,35 +1,34 @@
 #!/bin/bash
-# One CPU writer for additional E14 readouts. Use after launching capacity_watch.
+# Local, bounded completion checks for the four already frozen evaluations.
 set -eu
 umask 077
 cd /tmp/lvr-spongn/track-d/repo
-export CORES=12-15,26-27 THREADS=4 PYTHONDONTWRITEBYTECODE=1
-wait_phase() {
-  until test -s "$1"; do
-    python3 -c 'from track_d.control import start; start()'
-    sleep 90
+export THREADS=3 CORES=12-15
+for task in 'track_d.score norm_num' 'track_d.score decide' 'track_d.dev formal-192-17' 'track_d.dev formal-64-17' 'track_d.score Distill' 'track_d.score RL'; do
+  read -r module label <<< "$task"
+  case "$label" in
+    formal*) result="../dev-$label/summary.json";;
+    *) result="../mixed-checks/$label.json";;
+  esac
+  if test -e "$result"; then continue; fi
+  until python3 - "$label" <<'PY'
+import sys,json
+from track_d.control import ROOT,blocked
+name=sys.argv[1]
+if blocked():
+    sys.exit(2)
+if name.startswith('formal'):
+    path=ROOT/name/'summary.json'
+    if not path.exists():
+        sys.exit(1)
+    data=json.loads(path.read_text())
+    sys.exit(int(data['step']!=data['steps']))
+if name in ('Distill','RL'):
+    sys.exit(int(not (ROOT/'mixed'/f'{name}-12.json').exists()))
+PY
+  do
+    if [ "$?" != 1 ]; then exit 2; fi
+    sleep 60
   done
-  python3 -c 'from track_d.control import start; start()'
-}
-cpu_measurement() {
-  local log=$1
-  shift
-  /usr/bin/time -v bash track_d/cpu.sh "$@" >> "../$log.log" 2>&1
-}
-wait_phase ../capacity/panel/more/summary.json
-wait_phase ../capacity/panel/transitions-v1/paired.json
-wait_phase ../capacity/panel/finisher/summary.json
-cpu_measurement transition-more track_d.transition more
-cpu_measurement second-more track_d.second_step more
-wait_phase ../capacity/v1-selection.json
-wait_phase ../seed29-T-10/summary.json
-for tag in v1 v1-paired; do
-  if [ "$tag" = v1-paired ]; then
-    rate=$(python3 -c 'import json; print(json.load(open("../capacity/v1-selection.json"))["rate"])')
-    wait_phase "../capacity-v1-large-29-$rate/summary.json"
-  fi
-  if ! test -s "../capacity/panel/$tag/summary.json"; then
-    cpu_measurement "capacity-$tag-eval" track_d.capacity_metrics "$tag"
-  fi
-  cpu_measurement "transition-$tag" track_d.transition "$tag"
+  /usr/bin/time -v bash track_d/cpu.sh "$module" "$label" >> "../eval-$label.log" 2>&1
 done
