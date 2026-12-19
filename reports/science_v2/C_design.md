@@ -181,3 +181,21 @@ One report with:
    - A 0.2 GPU-h throughput ticket to replace the estimates in §2.
 3. C0 pilot (~16–20 GPU-h), queued only within my share, after the throughput measurement confirms the cap.
 4. B1 S3 budget curves for P2-EI2 and CP (~1–1.5 GPU-h), after S3 run 2.
+
+## Amendment B1-E14 (pre-registered 2026-12-19 21:40 CET, before any E14 search)
+- **Question:** does Track D's 11M-vs-38M ranking (greedy + finisher on their panel: lr-sensitive, 22/16 vs 24/25 at
+  1e-3 and 26/27 vs 22/19 at 3e-4) hold when the same checkpoints run our search on our 710 harness-v2 dev
+  theorems?
+- **Arms:** the 8 v2-pool checkpoints. At lr 1e-3: wide-T-10 and capacity-reference-29-10 (11M), and
+  capacity-large-17-10 and capacity-large-29-10 (38M). At lr 3e-4: wide-T-3, capacity-reference-29-3,
+  capacity-large-17-3 and capacity-large-29-3.
+- **Method:** read-only via  (prompt and stop rules as Track D specifies; FP32). Frozen M4 search
+  (k 8, 32 expansions, 120 s), isolated tickets on the science share, R = 1 per checkpoint. The 2 training seeds per
+  cell give the replication.
+- **Outcomes:**
+  - verified@e for e ∈ {1, 2, 4, 8, 16, 32} (anytime curve);
+  - a paired sign-flip test of 38M vs 11M within each lr, pooling the two seeds per size as R = 2;
+  - NLL from their calibration (reported by Track D), for the B0 table.
+- **Caveats:** their policies see only the last 384 goal tokens and no premises. Our C (5M) sees 1200 characters plus
+  16 premises. A comparison with C is labelled "native systems", not controlled.
+- **Cost:** 8 × ~0.25 GPU-h. Queued with the same share gate as other science tickets.

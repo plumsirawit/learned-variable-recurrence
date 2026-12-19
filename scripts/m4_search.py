@@ -166,6 +166,55 @@ class PtrPolicy:
         return self.P.sample(self.m, ex, self.vocab, self.inv, self.nv, self.dev, k=k, temp=temp, maxt=maxt)
 
 
+
+class TDPolicy:
+    """Science v2 / B1: read-only Track D E14 checkpoint (track-d-engineering 77fce70, extracted to
+    /tmp/lvr-spongn/td_ref) in our search. Their prompt: alphabet.encode(goal)[-384:] + [SEP]; up to 128 generated
+    tokens incl. END; PAD/SEP/invalid UTF-8/missing END = failed proposal. FP32 as in E14. Row 0 greedy."""
+
+    def __init__(self, name, device="cuda", root="/tmp/lvr-spongn/track-d", ref="/tmp/lvr-spongn/td_ref"):
+        import torch
+        sys.path.insert(0, ref)
+        from track_d.model import Config, Decoder
+        from track_d.chars import read
+        from track_d.train import PAD, SEP, END
+        self.torch, self.PAD, self.SEP, self.END = torch, PAD, SEP, END
+        z = torch.load(Path(root) / name / "last.pt", weights_only=True, map_location="cpu")
+        if z["stats"]["step"] != z["spec"]["steps"] or z["stats"].get("contended"):
+            raise ValueError("Track D checkpoint incomplete")
+        self.dev = torch.device(device)
+        self.m = Decoder(Config(**z["spec"]["config"])); self.m.load_state_dict(z["model"]); self.m.to(self.dev).eval()
+        self.alpha = read(); self.ctx = (None, None)
+
+    def sample(self, goal, k, temp=1.0, maxt=128):
+        torch = self.torch
+        prompt = self.alpha.encode(goal)[-384:] + [self.SEP]
+        with torch.no_grad():
+            ids = torch.tensor([prompt] * k, device=self.dev)
+            lp = torch.zeros(k, device=self.dev); done = torch.zeros(k, dtype=torch.bool, device=self.dev); outs = []
+            for _ in range(maxt):
+                logits = self.m(ids, last=True).float()
+                logp = torch.log_softmax(logits, -1)
+                nxt = torch.multinomial(torch.softmax(logits / temp, -1), 1)[:, 0]
+                nxt[0] = logp[0].argmax()
+                nxt = torch.where(done, torch.full_like(nxt, self.END), nxt)
+                lp += torch.where(done, torch.zeros_like(lp), logp.gather(1, nxt[:, None])[:, 0])
+                outs.append(nxt); done |= (nxt == self.END) | (nxt == self.PAD) | (nxt == self.SEP)
+                ids = torch.cat([ids, nxt[:, None]], 1)
+                if bool(done.all()):
+                    break
+            res = {}
+            for row, l in zip(torch.stack(outs, 1).tolist(), lp.tolist()):
+                if self.END not in row or any(t in (self.PAD, self.SEP) for t in row[:row.index(self.END)]):
+                    continue
+                try:
+                    t = self.alpha.decode(row[:row.index(self.END)])
+                except (UnicodeDecodeError, ValueError):
+                    continue
+                if t and t.strip() and (t not in res or res[t] < l):
+                    res[t] = l
+            return sorted(res.items(), key=lambda x: -x[1])
+
 class VLLMPolicy:
     """Track B: an open step-level checkpoint served by vLLM (e.g. BFS-Prover-V2-7B, prompt "{state}:::").
     Same interface as Policy: sample(goal, k, temp) -> [(tactic, total log-prob)], deduplicated, best first.
@@ -505,8 +554,11 @@ def main():
     if sp.get("policy"):
         rspec = json.loads((Path(sp["policy"]) / "result.json").read_text())["spec"]
         import torch
-        q3 = bool(rspec.get("ptr")) and any(k.startswith("core.") for k in torch.load(Path(sp["policy"]) / "weights.pt", map_location="cpu"))  # Q3 PtrGen wraps TacGen as .core; R-tok TacGen(ptr) (chars or subword) does not
-        pol = PtrPolicy(sp["policy"], sp.get("device", "cuda")) if q3 else Policy(sp["policy"], sp.get("device", "cuda"), sp.get("r_test"))
+        if rspec.get("td"):                    # Science v2 B1: Track D checkpoint via a stub run dir
+            pol = TDPolicy(rspec["td"], sp.get("device", "cuda"))
+        q3 = (not rspec.get("td")) and bool(rspec.get("ptr")) and any(k.startswith("core.") for k in torch.load(Path(sp["policy"]) / "weights.pt", map_location="cpu"))  # Q3 PtrGen wraps TacGen as .core; R-tok TacGen(ptr) (chars or subword) does not
+        if not rspec.get("td"):
+            pol = PtrPolicy(sp["policy"], sp.get("device", "cuda")) if q3 else Policy(sp["policy"], sp.get("device", "cuda"), sp.get("r_test"))
         if sp.get("policy2"):                  # S2a portfolio: k1 from policy, k - k1 from policy2
             pol = MixPolicy(pol, Policy(sp["policy2"], sp.get("device", "cuda")), sp.get("k1", sp.get("k", 8) // 2))
         if sp.get("oracle"):                   # diagnostic only: gold premises of the human proof put first
