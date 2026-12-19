@@ -2,6 +2,8 @@
 
 Status: preliminary. The dev searches are queued under the GPU lock, about 1 h each in FIFO. Those searches decide this. A final version, `2026-12-19_rtok_pointer.md`, will replace this file. **Do not change production tokenization on this evidence alone.**
 
+**Update 19 Dec 07:40.** Dev search, 710 theorems: chars 84, B16 63, S16 59 verified (C vs subword p < 0.005; rtok_audit §8). Recommendation 1 is now supported by search, not only by NLL. The S16P search is pending, after a loader-bug re-run.
+
 ## Recommendation (provisional)
 1. **Keep a character-level tactic decoder as the default** for small from-scratch provers (≤10M). On the tactic-NLL metric it is still best.
 2. **If you use a subword or lexical vocabulary** (for sequence length, throughput or scaling), **add an identifier copy route.** It is cheap and consistently helps: −0.008 to −0.035 nats/char across a 3-point lr grid. It is the best subword arm.
