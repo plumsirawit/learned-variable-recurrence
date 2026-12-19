@@ -18,3 +18,7 @@ No training triggered by this acquisition. Consider a continued imitation compar
 The preflight dropped 6,206 old-file sites, one normalized goal overlap and 74 incomplete headers. From 10,103 eligible roots take the frozen first 8,192. Replaying the E13 decisions from stored independent compiler results gives H 1,875 verified actions with 1,546 distinct strings, 3,243 unsupported, 2,374 Lean failures and 700 long. The original checks and replays for these sites took 14,659 summed seconds already included in E13. No new proof credit from reusing those results.
 
 Revalidating the stored cold receipts on every successful proposal gives 1,927 / 8,192 in the H + F union. F solves 298 alone, shares 246 successes and 107 identical winning actions with H, and adds 52 new roots. This is the base for the acquisition test.
+
+### Student acquisition
+
+At 8,192 training roots S17 produced 86 verified completions with 32 distinct actions and seven new sites beyond H and F. S29 gave 121 with 43 distinct actions and 15 new. The first failed the incremental gate. The second provisionally qualifies pending final receipt reconciliation. CPU verification took 14,636.42 and 13,807.05 CPU seconds respectively. Do not treat the training yield as a development result.
