@@ -9,4 +9,4 @@ concluded investigation:
 - limitations and scaling implications;
 - reproduction commands.
 
-Files are named YYYY-MM-DD_<slug>.md. Pending: R-tok stage 1 (tokenization + identifier pointer), expected 19 Dec.
+Files are named YYYY-MM-DD_<slug>.md. Available: 2026-12-19_rtok_pointer_PRELIM.md (NLL only; the final version follows after the dev searches).
