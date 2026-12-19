@@ -153,3 +153,7 @@ D1-E16-local-port	2f8fe84	complete	1462.49	0	379.37	-	182_of_323_twice	scalar.lo
 D1-E17-data	4b53083	complete	40.04	0	33.29	17	paired_4800_batches	recipe-data.log
 D1-E16-fences	d4559d5	complete	52.79	0	52.80	-	23810_unverified	survey-fences.log
 D1-E17-truncation	d4559d5	complete	9.33	0	9.34	-	62535_train_24_dev	truncation.log
+D1-E16-size-v1	77fce70	spacing_guard	1.89	0	1.89	-	rejected	external-sizes.log
+D1-E16-size	77fce70	complete	28.08	0	28.14	-	84284_candidates	external-sizes2.log
+D1-E16-tau-first	77fce70	metadata_limit	0.67	0	2.83	-	partial	tau-sample.log
+D1-E16-tau	77fce70	complete	1.42	0	6.54	-	18_blobs	tau-sample2.log

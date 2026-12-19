@@ -101,7 +101,7 @@ The separate proto environment uses the frozen lockfile at the revision checked 
 bash track_d/corpus.sh track_d.external
 bash track_d/corpus.sh track_d.external fences
 bash track_d/corpus.sh track_d.scalar
-THREADS=1 CORES=6-9 bash track_d/cpu.sh track_d.proof_terms
+THREADS=1 CORES=6-9 bash track_d/cpu.sh track_d.proof_terms all
 THREADS=1 CORES=6 bash track_d/cpu.sh track_d.richer
 THREADS=2 CORES=16-18 bash track_d/cpu.sh track_d.recipe_data
 THREADS=1 CORES=10 bash track_d/cpu.sh unittest track_d.test_recipe
@@ -110,3 +110,5 @@ THREADS=4 CORES=6-9 bash track_d/cpu.sh track_d.context_audit wide-T-10 capacity
 ```
 
 Run the data preparation once in a clean artifact root. Preserve existing schedules and fitted weights when resuming. On Ribeiro launch `bash track_d/recipe_series.sh` once. It waits for E15 generation to return before submitting one ticket per size. Both use the cumulative E14 budget, measured from usage records and guarded during the active ticket. The CPU companion `bash track_d/recipe_watch.sh` validates marker files, then measures final and pre-reset checkpoints. Resume interrupted verification with the same manifest and tag. Use `track_d.panel_overlap` to reproduce development support overlap with science.
+
+Use `CORES=10 bash track_d/corpus.sh track_d.external_sizes` after the alternate fence survey. The separate `THREADS=1 CORES=11 bash track_d/cpu.sh track_d.tau_sample` requires public network access only for missing pinned files and metadata. It carries out a text survey without importing any Lean modules.
