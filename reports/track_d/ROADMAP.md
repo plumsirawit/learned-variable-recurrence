@@ -56,3 +56,7 @@ The owner decision supersedes item 4 above. Run the [11.33M versus 38.24M invest
 1. Complete the existing alternative learning rate and independent draws. Measure context sensitivity, optimization and transfer in the [paired curriculum screen](training/recipes.md). Keep all added paired fits inside the same four-hour cap.
 2. Quantify the [external survey](datasets/external.md) and budget storage, processing, Lean replay, pretraining and validation at measured rates. Keep benchmarks out. Document the exact access or execution setup required before broader use.
 3. Finish E15 acquisition, measure diverse verified alternatives and compare to inexpensive human imitation before spending on policy optimization. Maintain the D0 time and token comparisons. Prepare the interim at 02:44 UTC on 20 December. No authorization change for larger students.
+
+## Following the curriculum screen
+
+Finish the 38M and intermediate checkpoint readouts. Preserve the reference family and keep the size investigation within its existing charge. Use the [single-size label and diversity controls](training/density.md) to separate prompt supervision, repeated source blocks and packed action streams before considering a much larger corpus. Keep new downloads quarantined. Inspect E15 verification yield before choosing any teacher or self-improvement continuation.
