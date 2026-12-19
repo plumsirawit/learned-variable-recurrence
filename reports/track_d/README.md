@@ -16,6 +16,12 @@ Sirawit Pongnakintr explicitly requests a bounded exploratory 30–50M student c
 
 Sirawit Pongnakintr authorizes bounded local external acquisition and directs D1 to prioritize corpus expansion, mathematical pretraining, formal proof supervision and optimization diagnosis. Compare with the conventional AdamW reference around 11M and 38M where feasible. Keep source license, version and environment identities, independent verification and contamination checks. Exclude PutnamBench from training, preserve all locked sets and the 501 Track C reserves. No public access changes, additional reservations, automatic 100–150M progression or cycle extension. Prepare a measured budget for a proposed next cycle. Continue the earlier bounded experiments and shared GPU protocol.
 
+### Owner budget amendment · 19 December 2026, 21:12 UTC
+
+Sirawit Pongnakintr raises the **cumulative medium-scale investigation cap to 12 exclusive GPU-hours** within this D0/D1 cycle. The previous 3.7879 hours count toward this ceiling. Include further 11M–38M training and GPU evaluation. Keep the common lock, current 65/35 allocation, deadline, all safety controls, evaluation protections and external data restrictions. No additional machines, publication or 100–150M runs. Report CPU costs separately.
+
+Prioritize E17 verification, E19 density and diversity controls, tuned paired pretraining replications, width-aware optimization against conventional AdamW and joint data, exposure, capacity and compute comparisons. Assess verified intermediate transitions, actual proof utility and costs. Keep screened corpus work and coordination with Science v2 active. The operator may stop uninformative experiments early. Include an evidence-based assessment and proposed recipe, data and compute budget for a possible later 100–150M pilot in the interim report.
+
 ### Historical planning notice (superseded for D0 and D1 only)
 
 > **ON HOLD · 18 December 2026 · Planning only**
