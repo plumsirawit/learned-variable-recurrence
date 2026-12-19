@@ -162,3 +162,5 @@ D1-E16-docker2	80a3e4a	diagnostic_mismatch	1.04	0	58.73	-	client_cpu_only	docker
 D1-E16-docker3	80a3e4a	complete	1.33	0	97.14	-	4_passed_client_cpu_only	docker-test3.log
 D1-E16-port-first	d534a8c	placeholder_rejected	0.63	0	76.01	-	client_cpu_only_diagnostic	docker-port.log
 D1-E17-context	77fce70	complete	3889.61	0	1223.31	17,29	484_eligible	context-v2.log
+D0-E4-Distill-restart	40a3c81	complete	1031.47	0.2700	972	-	101_attempted	cutoff-Distill-restart.log
+D1-E14-alt29-fit	77fce70	complete	1301.35	0.3778	1360	29	3_fits_in_loop_CPU	capacity-alternate-pair.log
