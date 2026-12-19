@@ -107,7 +107,8 @@ def aggregate(phases):
             output['results'][run]=report
     for seed in (17,29):
         for a,b in [('large','reference'),('compute','reference'),('large','compute'),
-                    ('more-large','large'),('more-reference','reference'),('more-large','more-reference')]:
+                    ('more-large','large'),('more-reference','reference'),('more-large','more-reference'),
+                    ('v1-large','v1-reference'),('large','v1-large'),('reference','v1-reference')]:
             if (a,seed) not in arms or (b,seed) not in arms:
                 continue
             comparisons={}

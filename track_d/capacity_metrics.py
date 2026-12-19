@@ -39,9 +39,9 @@ def reference(rows):
     return results
 
 
-def train_vocab(alphabet):
-    raw=(V2/'pairs.json').read_bytes()
-    if sha(raw)!=json.loads((V2/'data_summary.json').read_text())['pairs_sha256']:
+def train_vocab(alphabet,dataset=V2):
+    raw=(dataset/'pairs.json').read_bytes()
+    if sha(raw)!=json.loads((dataset/'data_summary.json').read_text())['pairs_sha256']:
         raise ValueError('changed pool')
     vocab=[]
     for i,(g,a) in enumerate(json.loads(raw)):
@@ -49,7 +49,7 @@ def train_vocab(alphabet):
             raise SystemExit('paused')
         if len(alphabet.encode(a))<=127:
             vocab.append(set(arguments(a)))
-    if len(vocab)!=223421:
+    if len(vocab)!=(223421 if dataset==V2 else 88243):
         raise ValueError('pool drift')
     return vocab
 
@@ -57,7 +57,8 @@ def train_vocab(alphabet):
 def seen_ids(vocab,seed,steps):
     generator=torch.Generator().manual_seed(20261211+seed-17)
     samples=torch.randint(len(vocab),(steps,32),generator=generator)
-    exposure=json.loads((OUT/'exposure.json').read_text())[f'{seed}-{steps}']
+    path='exposure.json' if len(vocab)==223421 else 'exposure-v1.json'
+    exposure=json.loads((OUT/path).read_text())[f'{seed}-{steps}']
     if sha(samples.numpy().tobytes())!=exposure['draw_sha']:
         raise ValueError('wrong draws')
     seen=set()
@@ -96,6 +97,10 @@ def score(model,examples):
 def names(stage):
     config=json.loads((OUT/'calibration.json').read_text())
     rates=config['rates']
+    if stage in ('v1','v1-paired'):
+        seed=17 if stage=='v1' else 29
+        v1=json.loads((OUT/'v1-selection.json').read_text())
+        return [('v1-reference',seed,10),('v1-large',seed,v1['rate'])]
     if stage in ('primary','paired'):
         seed=17 if stage=='primary' else 29
         return [(a,seed,rates[a]) for a in ('reference','large','compute')]
@@ -110,7 +115,7 @@ def predictions(stage,rows):
     refs=reference(rows)
     holdout=[xy for ((r,p),ref) in zip(rows,refs,strict=True) if (xy:=alphabet.example(r['goal'],ref))]
     calibration=calibration_rows()
-    vocab=train_vocab(alphabet)
+    vocab=train_vocab(alphabet,ROOT if stage.startswith("v1") else V2)
     slates=[{} for r,p in rows]
     for arm,seed,rate in arms:
         t=time.monotonic()

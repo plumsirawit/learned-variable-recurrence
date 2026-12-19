@@ -25,3 +25,7 @@ D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadm
 ## 12:48 UTC · owner-prioritized scaling
 
 [Capacity comparison](scaling/capacity.md) active. The earlier weak 11M results do not gate this 38.24M experiment. The v2 reference is first in the common queue behind the current science ticket. The full reference and all comparison tickets count toward four exclusive GPU hours. Twenty-four CPU tests passed. Independent controls are running, 512 reference actions aligned, 484 within the loss cap. The previous 768-root decoder path failure was fixed and resumed. Header audit found no affected accepted proof. The 100–150M gate remains closed.
+
+## 13:51 UTC · both 38.24M matched-data fits complete
+
+The large model trained twice on the full E9 T draw stream, 14,383,718 targets per fit, and reached about 147k nonpadding positions per second and 6.0 GB peak allocation. The four-hour investigation has charged 0.1904 hours for the reference and 0.4275 for the larger fits. A preregistered [pool-size interaction](scaling/diversity.md) additionally charges 0.1894 h for E7 T and will charge the E12 repeat. The 3,556-step arm is queued. All checks on the E14 controls passed. The main control union reaches 74/512 with a common finisher. Do not infer student ability from throughput or training loss.
