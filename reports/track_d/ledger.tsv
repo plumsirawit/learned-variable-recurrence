@@ -148,3 +148,5 @@ D1-E16-fetch	a495495	complete	1.82	0	6.76	-	184298015_bytes	external-fetch.log
 D1-E16-survey-first	a495495	parser_stall	104.13	0	104.15	-	no_result	survey.log
 D1-E16-survey	a495495	complete	87.06	0	87.08	-	161684_raw	survey-v2.log
 D1-E16-kernel	a495495	complete	322.29	0	84.09	-	114368_terms	proof-terms.log
+D1-E16-pools	2f8fe84	complete	20.36	0	20.22	-	27358_proofs_26271_premises	richer.log
+D1-E16-local-port	2f8fe84	complete	1462.49	0	379.37	-	182_of_323_twice	scalar.log
