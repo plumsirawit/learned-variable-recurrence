@@ -29,6 +29,15 @@ class Checks(unittest.TestCase):
                     good.replace('rfl','native_decide'), good.replace('rfl','run_tac skip')):
             self.assertIsNone(extract(fenced(good)+'\n'+fenced(bad),SRC)[1])
 
+    def test_script(self):
+        from .replay_mixed import body
+        def run(t):
+            return body('```lean4\n'+SRC.replace('sorry',t)+'\n```',SRC)
+        self.assertEqual(run('\n  have h : 1 = 1 := by rfl\n  exact h')[0],'candidate')
+        for t in ('native_decide','sorry','exact sorryAx','run_tac skip','rfl\n#eval 0',
+                  'rfl\nset_option maxHeartbeats 0','rfl\naxiom falsehood : False'):
+            self.assertIsNone(run(t)[1])
+
     def test_axioms(self):
         from .dev import axiom_ok
         log = "'Int.odd_sub'' depends on axioms: [propext, Classical.choice, Quot.sound]\n"

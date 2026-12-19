@@ -49,8 +49,8 @@ def check(src, name, proof):
             r = subprocess.run(['prlimit', '--as=34359738368', '--', LEAN, '-j1', f.name],
                                env=dict(os.environ, LEAN_PATH=LIBS), text=True, capture_output=True, timeout=45)
             log = r.stdout + r.stderr
-            m = re.fullmatch(r"'" + re.escape(name) + r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])", log.strip())
-            ok = r.returncode == 0 and m and (not m[1] or set(m[1].split(', ')) <= AXIOMS)
+            from .dev import axiom_ok
+            ok = axiom_ok(log,name,r.returncode)
             why = 'verified' if ok else 'lean_error' if r.returncode else 'uncertified'
         except subprocess.TimeoutExpired:
             why, log = 'timeout', ''
