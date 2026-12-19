@@ -49,13 +49,23 @@ def summary(rows,arm):
 
 def report():
     rows=train_roots()
+    correction=load(ROOT/'yield-screen/reconciled.json')
+    recheck=load(ROOT/'recheck.json')
+    if correction['key']!=recheck['stats']['key']:
+        raise ValueError('misaligned E2')
     fixed=set()
     for i in range(N):
-        checks=load(ROOT/f'yield-screen/{i}.json')['attempts'][1:]
+        r=load(ROOT/f'yield-screen/{i}.json')
+        if r['key']!=correction['key']:
+            raise ValueError('wrong E2 screen')
+        checks=r['attempts'][1:]
         if tuple(a['tactic'] for a in checks)!=BASE:
             raise ValueError('changed controls')
-        if any(a['why']=='verified' for a in checks):
+        if any(correction['reruns'].get(f'{i}-{j}',a)['why']=='verified'
+               for j,a in enumerate(checks,1)):
             fixed.add(i)
+    if len(fixed)!=98 or fixed!={r['index'] for r in recheck['replay'] if r['why']=='verified'}:
+        raise ValueError('missing verified E2 controls')
     result=dict(e2_fixed=len(fixed))
     arms={}
     for arm in ('H','F','S','B'):
