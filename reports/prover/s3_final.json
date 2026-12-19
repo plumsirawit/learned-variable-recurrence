@@ -1,0 +1,56 @@
+{
+ "S3": {
+  "dev_s3_rx1/auto_rtok_C_lr0.001": 140,
+  "dev_s3_rx2/auto_rtok_C_lr0.001": 153
+ },
+ "C": {
+  "dev_rtok/auto_rtok_C_lr0.001": 84,
+  "dev_rtok_noise/auto_rtok_C_lr0.001": 92,
+  "dev_rtok_rep3/auto_rtok_C_lr0.001": 87
+ },
+ "S3_mean": 146.5,
+ "C_mean": 87.66666666666667,
+ "S3_pass2": 171,
+ "C_pass3": 125,
+ "C_union2": 111.33,
+ "S3_jaccard": 0.7134502923976608,
+ "perm_S3_minus_C": [
+  58.833333333333336,
+  0.0
+ ],
+ "cost": {
+  "dev_s3_rx1/auto_rtok_C_lr0.001": {
+   "exp": 25.81830985915493,
+   "lean": 186.20985915492957,
+   "s": 71.32140845070423,
+   "maxs": 134.0
+  },
+  "dev_s3_rx2/auto_rtok_C_lr0.001": {
+   "exp": 25.643661971830987,
+   "lean": 184.8661971830986,
+   "s": 72.1250704225352,
+   "maxs": 137.0
+  },
+  "dev_rtok/auto_rtok_C_lr0.001": {
+   "exp": 3.215492957746479,
+   "lean": 22.4,
+   "s": 4.196338028169015,
+   "maxs": 0.0
+  },
+  "dev_rtok_noise/auto_rtok_C_lr0.001": {
+   "exp": 3.3183098591549296,
+   "lean": 23.090140845070422,
+   "s": 4.309859154929577,
+   "maxs": 0.0
+  },
+  "dev_rtok_rep3/auto_rtok_C_lr0.001": {
+   "exp": 3.5492957746478875,
+   "lean": 24.623943661971833,
+   "s": 5.093661971830986,
+   "maxs": 0.0
+  }
+ },
+ "lean_ratio": 7.938691468632611,
+ "S3_only_vs_allC": 63,
+ "allC_only_vs_S3": 17
+}

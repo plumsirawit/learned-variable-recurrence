@@ -54,3 +54,27 @@ GPU would otherwise idle.
   - Caveat 2: S3 was clock-truncated on 19% of theorems.
 - Reading so far: the early-exhaustion problem is real and costly. Using the budget gives +60% proofs per run. But
   diversity (fresh roots, different policies) buys more per Lean call than focusing on the best-scoring states.
+
+## Final result, R = 2 (2026-12-19 23:06 CET; scripts/s3_analysis.py → reports/prover/s3_final.json)
+- **S3: 140 and 153 verified** (mean 146.5; pass@2 171) against C 84 / 92 / 87 (mean 87.7; pass@3 125).
+  - Primary: sign-flip permutation S3 − C = +58.8 proofs per run, p < 5e-6 (no permutation out of 200,000 reached
+    it). **Pre-registered criterion met: re-expansion helps per run.**
+  - The two S3 runs overlap more (Jaccard 0.71) than C runs do (0.54–0.60).
+  - S3 ∪ solves 63 theorems that no C run solves; the C runs solve 17 that neither S3 run solves.
+- **Cost (unchanged from run 1):** 25.6–25.8 expansions, 185–186 Lean calls, 71–72 s per theorem; 134 / 137
+  theorems (19%) hit max_s. C uses 22.4–24.6 Lean calls and 4.2–5.1 s. Ratio of Lean calls r = 7.9.
+- **Budget-matched secondary (r ≈ 8):**
+  - Against the pre-registered char-family curve (C, CP, mix): expected union 164 at 7 runs (≥ 164 at 8) vs S3 146.5.
+    **Independent runs with a policy mix beat re-expansion at matched Lean calls**, at about half the wall time
+    (8 × ~4.5 s ≈ 36 s vs 72 s per theorem).
+  - Against restarts of the single C policy (not pre-registered, extrapolated): the observed C-only union is
+    87.7 → 111.3 → 125 for 1–3 runs. A geometric extrapolation of the increments (23.6, 13.7; ratio ≈ 0.58) gives
+    ≈ 143 at 8 runs. That is **about equal to S3** (146.5), within the ±5 run noise. This number is an extrapolation
+    from three points, not a measurement.
+- **Pre-registered reading:** S3 is below the budget-matched char-family union, so "diversity wins". Against pure
+  same-policy restarts it is roughly a tie, so search structure adds about nothing beyond resampling at this
+  budget. Practical recommendation: when the frontier empties, restart with fresh samples or a different policy
+  rather than re-expanding the best-scoring states; evaluate search changes against budget-matched repeated runs.
+- Scope: one policy (5M-class char model), dev split, one rho (2.0, not tuned), clock-truncated on 19% of theorems.
+  A rho sweep or a restart arm measured directly (not extrapolated) would settle the single-policy comparison; it is
+  not queued (it falls under Science v2 B1 budget curves).
