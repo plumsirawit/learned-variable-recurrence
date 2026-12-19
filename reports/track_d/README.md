@@ -79,3 +79,5 @@ The proposed Hugging Face release includes safe weight files, exact model config
 **Authorization history** — 18 December 2026, planning document only. No execution approval. Record any later owner decision here with the authorized stages, operator, budget, dates and scope of publication. Until then, the plan stays dormant.
 
 **19 December 2026** — Owner activated D0 and D1 only under Section 0. The original planning branch remains unchanged.
+
+**19 December 2026 · owner confirmation and operating amendments** — Sirawit Pongnakintr authorizes the D0/D1 cycle in Section 0. Send milestones and requests for human attention by host mail with Gmail as fallback. The updated subject prefix is `[LVR Codex]`. Use codex for engineering commits. Record owner decisions under the owner's configured identity with Codex as co-author.
