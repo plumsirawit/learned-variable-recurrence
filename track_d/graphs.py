@@ -51,7 +51,7 @@ def replay(dev, pred):
         return 0, 0.
     begin = time.monotonic()
     with tempfile.NamedTemporaryFile('w', dir=ROOT, suffix='.lean') as f:
-        f.write(code)
+        f.write("set_option linter.unusedVariables false\n" + code)
         f.flush()
         r = subprocess.run([LEAN, '-j1', f.name], text=True, capture_output=True, timeout=30)
     lines = r.stdout.splitlines()
