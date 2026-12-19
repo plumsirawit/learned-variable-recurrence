@@ -44,3 +44,15 @@ Identifier scoring uses a multiset intersection after dropping the first identif
 The 11.33M T reference selected 0.001 with 0.64925 nats/action token versus 0.65851 at 0.0003. The v1 reference with the same example count and learning-rate sweep selected 0.001 at 0.75192. More data diversity reduced calibration NLL by 13.7%, despite v2 seeing slightly fewer action tokens. No causal claim about reasoning. Reference ticket 0.1904 exclusive hours, accounted once in the E9-wide-T ledger row.
 
 On 512 new sites from 178 development files, 56 close with aesop or grind. Including direct plain simp and four name slots raises this to 69. The same controls with the fixed finisher reach 74. In isolation, the first name slot changes 229 open states, directly closes 15 and adds 20 through the finisher. All instrumented closure counts agree with independent double checks. The oracle-free controls took 8,808 CPU seconds including instrumentation.
+
+### Seed 17 calibration and extension decision
+
+| Arm | NLL at 0.0003 | NLL at 0.001 | Effective positions | Target tokens | Approximate padded PFLOP |
+|---|---:|---:|---:|---:|---:|
+| 11.33M reference | 0.65851 | **0.64925** | 110,096,276 | 14,383,718 | 12.43 |
+| 38.24M matched data | 0.64387 | **0.64316** | 110,096,276 | 14,383,718 | 41.95 |
+| 38.24M matched compute | **0.74757** | 0.79133 | 32,585,682 | 4,258,528 | 12.41 |
+
+At matched data the selected large fit improved calibration NLL by 0.94%. At 99.85% of the reference's padded 6ND the selected large fit was worse by 15.1%. Its shorter run saw 89,027 distinct examples, compared with 183,432. The longer large fit's mean train NLL declined from 0.62393 to 0.60540 in successive final 1,000-step windows, a 2.97% drop. Both extension triggers passed. Proceed to paired seed 29 and 24,000-step fits from fresh seed 17 initializations. Use 0.001 for both extended arms.
+
+Reference training took 326 seconds per fit in loop versus 744–747 seconds for 38.24M at matched data and 220–221 seconds at approximate matched compute. Equalizing the compute estimate did not equalize time on this hardware. Peak allocations were 3.04 and 6.00 GB. All completed jobs reported no competing CUDA PID. The three training tickets including both rates took 0.7491 h. Additional E14b reference charges are tracked separately.

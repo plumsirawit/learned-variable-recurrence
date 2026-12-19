@@ -101,3 +101,8 @@ D1-E14-panel	2edc528	complete	8808.09	0	1517.92	-	56_auto_69_direct_74_post	capa
 D1-E14-audit	a7b3ca7	complete	8.36	0	8.37	-	zero_invalid_positives	header-audit.json
 D1-E14-ref-cal	9b63285	complete	151.33	0	43.93	17	0.64925	medium-ref.log
 D1-E14-large	9b63285	complete	1483.54	0.4275	1539	17	2_matched_fits_in_loop_CPU	capacity-large.log
+D1-E14-compute	9b63285	complete	438.74	0.1312	472	17	2_matched_6ND_fits_in_loop_CPU	capacity-compute.log
+D1-E14-select	9b63285	complete	855.28	0	195.03	17	extend_both	medium-select.log
+D1-E14-paired	1d4e37d	queued	NA	NA	NA	29	pending	capacity-paired.log
+D1-E14-primary	a7b3ca7	running	NA	0	NA	17	pending	capacity-primary-eval.log
+D1-E14b-preflight	1d4e37d	complete	7.55	0	7.56	17,29	v1_schedule	capacity-v1-pre.log
