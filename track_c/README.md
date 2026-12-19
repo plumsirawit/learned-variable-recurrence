@@ -4,7 +4,7 @@ Run from the repository root. See the [status](../reports/track_c/STATUS.md), [h
 
 ## Diagnostics and Lean
 
-Python 3.10.12 standard library and installed Lean 4.35.0 release eb6cafb7. C00 is a diagnostic for the original search implementation. Its reproduction assertions should fail after the defects are corrected.
+Python 3.10.12 standard library and installed Lean 4.35.0 release eb6cafb7. C00 is a diagnostic for the original search implementation. It reads the original revision so the negative control survives the upstream fixes.
 
 ```sh
 mkdir -p track_c/runs
@@ -270,3 +270,47 @@ sbatch --job-name=lvr-c00s --cpus-per-task=1 --mem-per-cpu=8G --time=00:45:00 tr
 ```
 
 The second command stages the pinned source tree and dependencies. It reads the known failures and a fixed sample of old files, never the uninstrumented reserve. It recompiles their original proofs after adding one observer import. The observer reads outer theorem positions and delegates to ordinary elaboration. It never runs a tactic portfolio. The job writes an aggregate to track_c/runs/JOBID.json and per-file labels in scratch under c00s-JOBID. Check known_detected, compilation status, missing positions and unflagged differences before interpreting. This is a diagnostic for the placement of an observation. It supplies no certificate of a replacement proof.
+
+## Final integration · 128 declarations, CPU only
+
+See [the integration report](../reports/track_c/INTEGRATION.md) and [Ribeiro review](../reports/handoff/reviews/2026-12-19_c21_control.md). This is a fixed instrumentation fixture. Use a clean checkout, Python 3.10+ and the pinned Mathlib, Lean and REPL. No training traces, model checkpoint, GPU, Torch import or external service is required for the pilot. Run from the repository root. Use a **new** output directory for every invocation. Preserve failed output directories locally for audit.
+
+### Native harness on Ribeiro
+
+Requires the existing [M4 environment](../reports/environment.md) under /tmp/lvr-spongn. Pin Lean 4.37.0-rc2, Mathlib 0c200c9b54fe785fbaeea52be8f47c60245788bc and REPL 7cd717a51e67c03a812db605c9a3478b3c1d6bce. The launcher uses the same lake environment and full-file verifier as M4. The source hashes and exact declaration manifest are checked before starting Lean. No arguments can select other files, a model or atomic mode.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LEAN_NUM_THREADS=1
+python3 track_c/test_pilot.py
+python3 track_c/test_pilot_feedback.py
+out=/tmp/lvr-spongn/track-c-integration-$(date +%s)
+python3 track_c/pilot.py "$out"
+python3 track_c/pilot_validate.py "$out"
+```
+
+### Euler reproduction
+
+Use the C08 release preparation above and the REPL checkout at the pinned revision under the same scratch root, as in the C00 regression. The runner builds the REPL on job-local storage. As in C00, a disposable git archive uses the staged binary, library path and temporary-file root in place of Ribeiro paths and lake env. No edits to the checked-out harness. Wait for the job to complete before validation.
+
+```sh
+mkdir -p track_c/runs
+id=$(sbatch --parsable --job-name=lvr-hv2-pilot --cpus-per-task=2 --mem-per-cpu=10G --time=01:10:00 track_c/local_prefix.sh pilot)
+# After COMPLETED
+python3 track_c/pilot_validate.py "track_c/runs/pilot-$id"
+sacct -j "$id" --format=JobID,State,Elapsed,TotalCPU,MaxRSS
+```
+
+An optional first-file feature smoke check uses `sbatch track_c/pilot_smoke.sh`. For regression, supply the NumPy environment described above for track_c/check.sh and a separate CPU Python with pytest, NumPy and Torch via REGRESSION_PYTHON. Run `sbatch track_c/regression.sh`. The default second environment is track_c/runs/regression/bin/python. The original C00 negative control reads 8053b2c. Its successors also use historical commits. Fetch full history before running that suite.
+
+### Input and output contracts
+
+* `pilot_files.json` contains paths, eligible counts and source digests only. Regenerate with `python3 track_c/pilot_manifest.py "$base/c08-$id08/manifest.json"` against the original manifest. Take the first eight main files with 20–30 legacy starts after the four smoke files, then the first 16 C00P-safe starts by line in each. Recheck both project split functions and the pinned 128-row digest. The 501 reserved files have at most seven starts. No locked evaluation is an input.
+* `manifest.json` fixes the denominator. `run.json` records revision, seed and original harness digest. `setup.jsonl` is the upstream append-only transaction log. `files.jsonl` records startup, sidecar, setup, probes, planning, search, verification and per-file elapsed. The compiler observer runs only on an isolated copy. It identifies outer theorem value offsets and counts constants before the original tactic. The live root must have a v2 prefix handle, identical tactic boundaries and matching pretty-printed goal on skip. Missing or stale handles cannot fall back to v1. After a restart the next occurrence requires a new transaction and root probe.
+* `slates.jsonl` records the goal, count, complete candidate list, occurrence rank, duplicates, fixed plans and zero generator/retrieval costs before calls. `calls.jsonl` contains one row per occurrence with an explicit unavailable status when needed. Join on file, decl_line, node and id. Sequence is one-based. Each observed candidate gets a fresh one-expansion M4 search at the same root. Retain duplicate and post-closure attempts. Applicability records a non-error response, progress a distinct successor or claimed closure, and verification a separate full-file check. Feedback is the complete response returned by the bridge, which can reduce an error to its first diagnostic.
+* `results.jsonl` records the probe and ordered replay for every planned root. Stop each replay on verified closure or an unknown outcome. Policies reuse physical calls. Never add their costs together. The iid control draws from the five tactics with replacement under the same planned call cap as C21. Different tactics have different elapsed costs. Replaying a matched cap does not match compute.
+* `summary.json` adds build time, driver elapsed through reconciliation and child peak RSS. Lean time is inside search time. Feature extraction is inside the isolated sidecar. File clocks include all component timers except the one-time build. Slurm elapsed additionally covers staging and the REPL build. Only share aggregates. Keep the ignored raw traces and full Lean diagnostics local.
+* `pilot_validate.py` checks the frozen manifest, exact per-occurrence coverage, call ordering, prefix epoch consistency, closure checks, replay and timing. Unavailable rows stay in the denominator. Inspect coverage, error kinds, unavailable probes and rejected claims even when validation succeeds. A partial or aborted run without a summary is incomplete.
+
+### Optional future H1/H2 interface
+
+`pilot_slate.sample_policy` consumes an existing policy object with the M4 sample interface. Its timer includes any internal retrieval. The production sampler deduplicates and can suppress unfinished decodes. The adapter explicitly marks that boundary. For raw generation coverage use `pilot_feedback.capture_draws` upstream of deduplication with one status per draw, separate disjoint timers, seed, log probabilities and decode metadata. Call `memoryless` before seeing outcomes for logp, lexical-then-logp and random permutation controls. Supply only names available at the prefix. A permutation is distinct from independent generator draws. Preserve the latter separately. `fallback_plans` offsets generator IDs for a common fallback after any automation prefix. `feedback_prefix` consumes only prior executed events from a single branch for explicit and shuffled controls. For unrelated history use a declared disjoint train donor. Never feed future outcomes to a policy. These are reusable interfaces with fixture tests. No model or learned feedback controller ran in this check.
