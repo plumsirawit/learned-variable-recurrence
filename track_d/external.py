@@ -87,7 +87,28 @@ def screen():
     return overlap_index(dev+mini)
 
 
-def survey(r,overlaps):
+def fenced(body,response,counts):
+    """Sensitivity analysis on exactly one distinct, aligned textual proof."""
+    blocks=re.findall(r"^```(?:lean4?|Lean4?)[ \t]*\r?\n(.*?)^```[ \t]*\r?$",response,re.M|re.S)
+    counts['fences']+=len(blocks)
+    counts['multifence_headers']+=int(len(blocks)>1)
+    choices={}
+    for j,block in enumerate(blocks):
+        block=text(block).strip()
+        proof=align(body,block,'assistant')
+        if not proof or not proof.strip():
+            counts['fence_unaligned']+=1
+        elif ADMIT.search(block):
+            counts['fence_prohibited']+=1
+        else:
+            choices.setdefault(proof,[]).append((j,block))
+    if len(choices)!=1:
+        counts['conflict' if choices else 'no_match']+=1
+        return []
+    return [(f'assistant/fence{j}',block) for j,block in next(iter(choices.values()))]
+
+
+def survey(r,overlaps,secondary=False):
     before=time.monotonic()
     path=DEST/r['repo']/r['revision']/r['path']
     check(r,path)
@@ -131,6 +152,8 @@ def survey(r,overlaps):
                 return [dict(source_id=sid,upstream_id=None,location=f"{r['path']}#row={i}/{field}")]
             tables['problems'].append(dict(id=pid,formal_statement=src,informal_statement=None,
                 target_name=name,environment_id=eid,source_refs=ref('statement')))
+            if secondary:
+                ys=fenced(body,row['messages'][-1]['content'],counts)
             for field,candidate in ys:
                 if field=='ambiguous':
                     counts['ambiguous']+=1
@@ -154,7 +177,7 @@ def survey(r,overlaps):
     validate(tables,unique=False)
     merged,stats=merge(tables)
     validate(merged)
-    dest=DEST/'survey-v2'/label
+    dest=DEST/('survey-fences' if secondary else 'survey-v2')/label
     write_tables(dest,merged)
     validate(read_tables(dest))
     atomic(dest/'scalar.json',json.dumps(proposals))
@@ -167,7 +190,10 @@ def survey(r,overlaps):
 
 if __name__=='__main__':
     start()
+    import sys
+    secondary=sys.argv[1:]==['fences']
     overlaps=screen()
     for r in json.loads(MANIFEST.read_text()):
         if r['path'].endswith('.parquet'):
-            survey(r,overlaps)
+            if not secondary or r['repo'].endswith('/SFT_dataset_v2'):
+                survey(r,overlaps,secondary)

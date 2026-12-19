@@ -151,3 +151,5 @@ D1-E16-kernel	a495495	complete	322.29	0	84.09	-	114368_terms	proof-terms.log
 D1-E16-pools	2f8fe84	complete	20.36	0	20.22	-	27358_proofs_26271_premises	richer.log
 D1-E16-local-port	2f8fe84	complete	1462.49	0	379.37	-	182_of_323_twice	scalar.log
 D1-E17-data	4b53083	complete	40.04	0	33.29	17	paired_4800_batches	recipe-data.log
+D1-E16-fences	d4559d5	complete	52.79	0	52.80	-	23810_unverified	survey-fences.log
+D1-E17-truncation	d4559d5	complete	9.33	0	9.34	-	62535_train_24_dev	truncation.log

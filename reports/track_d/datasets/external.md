@@ -37,3 +37,7 @@ The proto namespace smoke on a synthetic theorem failed with a user-ID map permi
 ### Restricted scalar port
 
 The full deterministic subset with exact proof identity, scalar grammar and one dictionary tactic yielded 280 unique Workbook attempts and 43 Numina attempts. Clean Lean verified 139 and 43 respectively twice, using 1,462.49 CPU seconds over 379.37 seconds with four workers. Ring accounted for 106 Workbook successes. The combined 182 successes cost 8.04 CPU seconds each including failures and rechecks. These are selected, short, simple examples under a new import. Do not infer general validity, training suitability or throughput on full proofs. Keep the parent tables unchanged and these independent receipts separate. No competition examples used in E17.
+
+### Goedel SFT extraction sensitivity
+
+Rerun the same shard with `track_d.external fences`. Among 24,781 admitted headers, 24,778 had multiple Lean fences. Of 51,929 blocks, 3,492 failed alignment and 24,359 aligned but contained excluded terms. Require exactly one distinct remaining proof per response. Reject 759 responses with no match and 36 with competing proofs. This recovered 23,989 aligned responses and 23,810 deduplicated proof identities in 52.8 seconds. Preserve the source row and fence index in the alternative tables. These replace the single-block interpretation when estimating potential volume. Do not add the counts together. No result here establishes proof execution, absence of extra commands or compatibility with a pinned environment. All remain unverified.
