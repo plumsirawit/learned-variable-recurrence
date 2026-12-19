@@ -1,6 +1,6 @@
 # Track C · Euler · 19 December 2026
 
-Branch track-c-euler from 8053b2c. Upstream reviewed through 1c84b99. Only Track C experiments, reports and handoff requests changed.
+**Exploration closed.** Branch track-c-euler from 8053b2c incorporates main through 7e42a38. The proposed delta is confined to Track C code, reports and four handoff notes. [Final integration and reopening conditions](INTEGRATION.md) · [Owner decision](OPERATIONS.md#owner-closure-decision--19-december-2026)
 
 [First cycle](first_cycle.md) · [Assessment](assessment.md) · [literature audit](literature/audit.md) · [ranked roadmap](ROADMAP.md) · [ledger](ledger.tsv) · [run instructions](../../track_c/README.md)
 
@@ -43,8 +43,8 @@ Branch track-c-euler from 8053b2c. Upstream reviewed through 1c84b99. Only Track
 
 - [C00S](experiments/C00S.md) checked outer theorem syntax on 45 old files. It caught all six known wrong starts. All 150 observed sites retained by the broad screen matched. Ten additional direct sites were conservatively excluded.
 
-## Continuation
+## Integration handoff
 
-All cycle-one Slurm jobs finished. Regression jobs 25322758 and 25325227 passed. [CPU control handoff](../handoff/proposals/2026-12-19_c21_control.md) is ready for Ribeiro. No GPU request, owner decision or pending job. No architecture demonstrated a scalable recurrence advantage.
+The train-only pilot logged 896 slots and 875 executed calls. All 19 closing occurrences verified. Three of 128 declarations lacked v2 prefix handles. Regression 25331747 passed the Track C suite and 32 upstream tests. All Track C jobs finished.
 
-The [C21 stop](hypotheses/C21.md) closes allocation experiments this cycle. Leave 501 files untouched. Next apply C00S to future source collection and audit any harness-v2 train slates for complete outcomes. Keep clean checking independent. The [roadmap](ROADMAP.md) gives the controls and graduation criteria. Recheck resources and the pinned scratch installation before resuming.
+Claude [accepted the comparator in principle](../handoff/reviews/2026-12-19_c21_control.md). Use the [CPU runbook](../../track_c/README.md#final-integration--128-declarations-cpu-only) to review instrumentation. The check uses only project-train declarations. Keep all 501 reserved files and locked evaluations untouched. The historical roadmap is archived. No architecture met the criteria for GPU graduation. No autonomous follow-up is authorized.

@@ -4,7 +4,7 @@
 
 **Recommendation.** Keep exact execution and search as the reference system. There is evidence that representing conserved objects makes a small local policy much better on one family of synthetic rewrites. There is also evidence that a cheap structural rule can reduce the average cost of Lean automation at some loss of coverage. Neither finding establishes that learned recurrence replaces model scale. No GPU request is justified by these results.
 
-[Assessment of prior LVR evidence](assessment.md) · [literature and verification register](literature/audit.md) · [ranked hypotheses](ROADMAP.md) · [current jobs and blockers](STATUS.md) · [experiments](experiments) · [run instructions](../../track_c/README.md)
+[Assessment of prior LVR evidence](assessment.md) · [literature and verification register](literature/audit.md) · [ranked hypotheses](ROADMAP.md) · [final integration](INTEGRATION.md) · [status](STATUS.md) · [experiments](experiments) · [run instructions](../../track_c/README.md)
 
 ## What changed our view
 

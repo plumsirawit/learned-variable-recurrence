@@ -139,3 +139,9 @@ toy-C00P	post-1b64be3	scanner	corrected	Removal initially left an extra space. R
 25325226	47f000e	C00S Mathlib	submitted	Five known and forty stratified old files. No policy calls
 25325227	47f000e	regression	passed	Includes UTF-8 offset, absent and ambiguous declaration and wrong body tests
 25325226	8f02db8	C00S Mathlib	complete	44/45 compiled. 6/6 known bad placements detected. 150 direct retained, 10 direct excluded, 25 displaced excluded, 5 unavailable
+25330814	46574fc	integration fixture	failed	Temporary Mathlib source shadowed compiled dependencies. No candidate calls
+25331040	62c0d58	integration fixture	passed	16 exact spans after isolating temporary sources. Submitted from worktree before commit
+25331128	62c0d58	integration regression	passed	Track C checks and all 32 upstream tests
+25331139	d6d55df	harness-v2 integration	complete	128 train declarations, 896 logged slots, 763 calls. 19/19 checks accepted. One wholly unavailable observer, 3 unavailable v2 prefixes
+25331747	fa8682a	integration regression	passed	Track C checks including generator fixtures and prefix recovery guard. Upstream 32 passed
+25331746	fa8682a	integration recovery	complete	16/16 recovered using successful feature prefix. 125/128 complete, 875/896 calls, 19/19 clean full-file compiles on 8 declarations. 3 v2 handles unavailable

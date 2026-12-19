@@ -1,4 +1,6 @@
-# Living roadmap and hypothesis ledger
+# Historical roadmap and hypothesis ledger
+
+**Closed by owner decision, 19 December 2026.** This records earlier priorities. No follow-on work is scheduled. See the [integration report](INTEGRATION.md) and [closure decision](OPERATIONS.md#owner-closure-decision--19-december-2026).
 
 Initial ranking on 18 December 2026. This ranks information gained per experiment. Only [C01](hypotheses/C01.md) is frozen in this initial list. See [verification register](literature/audit.md) for scope of paper checks.
 
