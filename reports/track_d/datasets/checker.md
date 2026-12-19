@@ -1,0 +1,15 @@
+# Local Lean and Docker verification on Ribeiro
+
+The regular Track D Lean harness uses the installed 4.37.0-rc2 binary, prepared libraries, original statement prefixes and bounded local processes. It continues to handle trusted project material and fixed tactic ports. The earlier failure was in the separate proto sandbox, before Lean started. Its synthetic host equivalent was
+
+```bash
+unshare --user --map-root-user --net --mount --pid --fork /usr/bin/true
+```
+
+The kernel refused the write to /proc/self/uid_map. No policy change was made. The local Docker daemon already permits the account to run an offline CPU container. The [Docker runner configuration](https://docs.docker.com/engine/containers/run/) used a cached image by its full ID, the standard runc runtime, no GPU requests, no network, a non-root UID/GID, no capabilities, no privilege gain, a read-only filesystem and private temporary storage. [Read-only nonrecursive binds](https://docs.docker.com/engine/storage/bind-mounts/) expose only the pinned toolchain, helper, single input and compiled libraries. Private host configuration supplies the trusted library root. Do not mount project roots or credentials into the container. Each invocation is limited to one CPU in the caller's affinity, 8 GiB resident ceiling, 32 GiB address space for Mathlib, 64 processes, a wall timeout and bounded output.
+
+The Docker CLI did not accept the address-space ulimit directly. The image's prlimit sets it before exec. The first type error was rejected via sorryAx, even though the diagnostic log incorrectly contained no errors. Disabling asynchronous elaboration alone did not resolve this. The installed Lean frontend clears the command log even for the terminal command. The helper now collects errors after each command and includes the final log, removing duplicate messages. An earlier erroneous theorem followed by a valid one now produces an error. Other toolchains need their own tests.
+
+Incoming corpora remain untrusted. The backend supplies process isolation and judgement under a particular build. Stored provenance, benchmark screening, allowed source syntax and independent clean replay remain essential. Apply ports to the selected local runtime under separate environment identities. Keep originals unchanged.
+
+The local proto worktree is on track-d-ribeiro-checker, commit 443d8cfba4c998db7ff4094298afa1f6856745de, branched from 427d89d. No external publication. The 19 non-Lean unit tests passed. The four opt-in suite tests passed in 96.45 seconds including a valid Mathlib omega proof accepted twice, a type error, an admission and an unauthorized axiom rejected for the expected reasons, and an earlier command error preserved. Docker engine 28.3.2 uses the existing cached base. The pinned wrapper is `bash track_d/docker_port.sh`. The comparison takes the first two distinct sorted proof identities from every nonempty combination of dataset and successful/unsuccessful scalar port. Each new judgement checks the original restricted header and the submitted script with the adapted proto checker. This is a stratified agreement test.

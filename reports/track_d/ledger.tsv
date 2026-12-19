@@ -157,3 +157,6 @@ D1-E16-size-v1	77fce70	spacing_guard	1.89	0	1.89	-	rejected	external-sizes.log
 D1-E16-size	77fce70	complete	28.08	0	28.14	-	84284_candidates	external-sizes2.log
 D1-E16-tau-first	77fce70	metadata_limit	0.67	0	2.83	-	partial	tau-sample.log
 D1-E16-tau	77fce70	complete	1.42	0	6.54	-	18_blobs	tau-sample2.log
+D1-E16-docker1	80a3e4a	diagnostic_mismatch	1.28	0	71.91	-	client_cpu_only	docker-test.log
+D1-E16-docker2	80a3e4a	diagnostic_mismatch	1.04	0	58.73	-	client_cpu_only	docker-test2.log
+D1-E16-docker3	80a3e4a	complete	1.33	0	97.14	-	4_passed_client_cpu_only	docker-test3.log
