@@ -1,0 +1,138 @@
+# R-tok audit: what representation infrastructure exists, and what a Lean-native lexer buys (18 Dec 2026 19:59 CET)
+
+Owner priority (18 Dec, evening): a deterministic, mathematically native tokenization and representation protocol for Lean proving. This file is step 1, the audit plus first measurements. The experiment protocol comes next (rtok_protocol.md).
+
+## 1. What is implemented (code audit)
+| component | file | what it does | reusable? |
+|---|---|---|---|
+| char-level policy (v1, P2) | scripts/train_tacgen.py | Decoder-only Transformer (d320 L4 h8, RoPE, ~5M). Sequence = last 768 goal chars + SEP + tactic chars (≤192) + EOS. Vocab = chars with count ≥20 (global vocab.json); loss on the tactic only. Optional retrieved premise names appended after "⊣". | Yes: the reference backbone and training loop. The tokenizer is the only part to swap. |
+| pointer generator (Q3b) | scripts/train_ptrgen.py | Same backbone plus pointer head over [chars ∪ K=32 retrieved premise names ∪ local hypothesis names]. A copied name is forced character by character. | Partly: candidate construction and pointer loss are reusable. Its result: atomic 19 vs 18 (char), +auto 137 vs 143, **no significant difference** (harness v1). |
+| retrieval | scripts/train_retriever.py, retrieve_premises.py, premise_bm25.py | Dense goal→premise retriever over 445k constants (dev R@10 ≈ 18, R@64 ≈ 37); BM25 baseline; accessibility filter. | Yes: candidate set for pointers. |
+| premise labels / local names | scripts/premise_labels.py (local_names) | Parses hypothesis names from pretty-printed goals; labels premises used by human tactics. | Yes. |
+| tactic classes | scripts/mathlib_dataset.py (MD.AUTO, cls_of, head_of) | Atomic / automation / other classes by tactic head. | Yes: atomic vs +auto tracks. |
+| macro mining | scripts/macro_mine_mathlib.py | Tactic n-gram templates. Closed templates cover too little (top 1,000 → 40%). | Diagnostic only. |
+| Lean-side parsing | — | **None.** No Lean lexer, parser, syntax tree or elaborated-expression export existed before this audit. Goals and tactics are pretty-printed strings. | — |
+| open-checkpoint tokenizers | /tmp/lvr-spongn/models/* | Qwen-family BPE (BFS-Prover-V2-7B, Goedel-Prover-V2-8B); `tokenizers` is present in venv_vllm only. | Learned-subword control can be trained with `tokenizers`. |
+
+**New:** `lvr/leanlex.py`, a deterministic, total, lossless Lean lexer.
+- **Token classes:**
+  - ID: dotted identifiers, «guillemets», Greek, math-alphanumerics;
+  - NUM;
+  - STR;
+  - FIELD (`.1`);
+  - HYG (hygiene marker `✝¹`, split from `inst`);
+  - NL with indentation;
+  - SP;
+  - SYM: a longest match from a fixed table of Lean/Mathlib operators, otherwise one codepoint.
+- **Not yet handled:** notation that is extensible per file. It falls back to single-codepoint SYM, which is lossless but not "native".
+
+## 2. First measurements (train split, 200k (goal, tactic) records; CPU)
+| | chars: median / p90 / p99 | lexer tokens (no SP): median / p90 / p99 | chars per token |
+|---|---|---|---|
+| goal | 273 / 711 / 1,621 | 97 / 244 / 534 | 2.88 |
+| tactic | 32 / 105 / 392 | **6 / 23 / 103** | **4.45** |
+
+- **Round trip.** Lossless on all 400k strings.
+- **Context coverage.** 8.4% of goals exceed the v1 768-char window. 8.9% exceed 256 lexer tokens and 1.2% exceed 512.
+- **Decoding cost.** Tactics need about 4.5× fewer autoregressive steps. This is the main inference-cost lever, since generation dominates GPU time in search.
+- **Token mix.** ID 13.1M, SYM 10.5M, NL 2.6M, HYG 0.9M, NUM 0.4M. There are 224 distinct SYM.
+- **Identifier vocabulary.** 101,837 distinct IDs. A top-V closed vocabulary covers this share of ID tokens:
+
+| V | 1k | 4k | 16k | 32k | 64k |
+|---|---|---|---|---|---|
+| coverage | 84.7% | 92.7% | 97.6% | 98.9% | 99.7% |
+
+  The rest needs a compositional fallback: split on `.` and `_` into known pieces, then characters. Pointers to local and retrieved names are a third route.
+- **Spacing.** Model streams drop SP tokens, so detokenization needs a deterministic spacing rule or a 1-bit "space before" attribute. This is to be measured (exact round-trip rate of the rule) before training.
+- **Embedding parameters.** A 16k-ID + 1k-piece vocabulary at d=320 is about 5.8M embedding parameters, comparable to the whole v1 model (~5M). Matched-parameter comparisons must count them, or tie input and output embeddings and factorize; this is reported both ways.
+
+## 3. Proposed intervention ladder (each vs char-level v1 and a learned-BPE control; transformer backbone fixed)
+1. **L (lexical):** leanlex tokens; identifiers from a closed top-V vocabulary plus compositional pieces as fallback; no pointers.
+2. **L+C (identifier classes):** explicit local / bound / hygienic / constant / numeral classes. Local names are canonicalized to slots (h₁…) and mapped back at decode time.
+3. **L+P (pointers):** copy of local hypotheses and retrieved premises as single tokens (reuses Q3b candidates).
+4. **L+S (structure):** tactic head, then arguments decoded as fields.
+5. **L+G (grammar-constrained decoding):** forbid syntactically impossible continuations at inference only (no retraining).
+
+- **Shared settings.** Same data, steps, and lr grid (symmetric). Dev = v2 harness on dev800. Primary outcome = verified proofs.
+- **Diagnostics.** Applicability, NLL per character (comparable across tokenizations), throughput, Lean calls, wall time. Matched-parameter and matched-FLOP versions are reported.
+- **Order.** L and BPE first, because the cost argument is strongest there. P and C only if L ≥ char. G is cheap and can be tested on any model.
+
+## 4. Risks and caveats
+- Shorter sequences do not guarantee better decisions. Q3b already showed that copying names alone did not help on v1.
+- Rare identifiers in a closed vocabulary could be harder than spelling them. The compositional fallback and pointers address this, and it is measured by OOV rate on dev.
+- Pretty-printed goals are not the elaborated term. Syntax-tree or Expr representations need a Lean-side export; this is deferred until the lexical result is known.
+- The comparison is confounded by harness v1 → v2. All arms, including the char-level reference, are re-evaluated under v2.
+
+## 5. Tokenizer build results on the real training strings (18 Dec 2026 20:33 CET; scripts/build_rtok.py, lvr/rtok.py)
+Strings are as the model sees them: goal + "⊣" + 16 retrieved premise names, and the tactic. Measured on 20k dev pairs.
+
+| tokenizer | vocab | tactic tokens (mean / p90) | chars per tactic token | goal tokens (mean) | goals > 416 tokens | exact round trip (tactic / goal) | enc+dec time per pair |
+|---|---|---|---|---|---|---|---|
+| char (v1) | ~1k | 41.5 | 1.0 | 887 (16.8% > 1,200 chars) | – | – | – |
+| lex16 (closed top-16k IDs, B<…> char spelling) | 19.1k | 18.9 / 45 | 2.20 | 412 | 39% | 99.96% / 99.6% | 0.53 ms |
+| lex4 | 7.1k | 20.6 / 48 | 2.02 | 440 | 44% | 99.96% / 99.6% | 0.54 ms |
+| **seg16** (top-8k IDs + 8k deterministic segments) | 17.8k | **14.8 / 34** | **2.81** | 294 | 13% | 99.96% / 99.6% | 0.51 ms |
+| seg4 (2k IDs + 3k segments) | 6.8k | 17.0 / 39 | 2.44 | 327 | 20% | 99.96% / 99.6% | 0.58 ms |
+| bpe16 (learned byte-level BPE) | 16k | 14.6 / 33 | 2.84 | 278 | 11% | 100% / 100% | 0.60 ms |
+| bpe4 | 4k | 16.1 / 36 | 2.59 | 306 | 15% | 100% / 100% | 0.60 ms |
+
+**Finding: a closed vocabulary of whole identifiers does not work for tactics.**
+- In lex16, 57% of tactic tokens are spelling: segment and character fallback plus B</B> markers.
+- Lemma names in tactics are long-tail and file-specific; for example, `degree_eq_natDegree` and `mem_affineSpan` are out of vocabulary on dev.
+- The 4.5× compression measured in section 2 counted each identifier as one token, which is only possible with an open vocabulary.
+
+**Fix: deterministic segmentation (seg mode).**
+- Every out-of-vocabulary identifier splits at fixed boundaries: `.`, `_`, CamelCase words, lowercase runs, digits, sub/superscripts and primes. Pieces are glued with a continuation marker, and characters are the last resort.
+- seg16 then matches learned BPE16 on length (14.8 vs 14.6 tactic tokens; 294 vs 278 goal tokens) with **zero** character spelling.
+- So a learned merge procedure buys essentially no extra compression over Lean-aware deterministic segmentation. Whether the *boundaries* help learning is what stage 1 tests.
+
+**Lossless status.**
+- 99.96% of tactics and 99.6% of goals round-trip exactly. The residue is rare characters below the min-count cutoff (mapped to UNK) and runs of several spaces.
+- Before training, we will add a byte fallback for UNK so the round trip is 100%; the space-run loss stays and is reported.
+- Our own bug, fixed: a first-character fallback was decoded as a symbol, which broke spacing.
+
+**Revised stage-1 arms** (rtok_protocol.md is updated accordingly):
+- C (char);
+- **S16 (seg16), the native arm**;
+- B16 (bpe16), the learned-subword control;
+- S4 and B4, the near-total-parameter-matched pair.
+
+lex16 and lex4 are dropped and kept as a negative result: a closed identifier vocabulary costs more tokens than BPE.
+
+## 6. Stage-1 training NLL and where the gap is (2026-12-19 01:39 CET)
+
+Setup: +auto, ret_v0 premises k16, 30k steps, bs 64, TacGen d320 L4. The metric is dev_nll_char (total tactic NLL / (chars+1))
+on the fixed 2000-example dev sample.
+
+| arm | lr 1e-4 | lr 3e-4 | lr 1e-3 |
+|---|---|---|---|
+| C (char, goal_max 1200) | 0.676 | **0.631** (tg_auto_v1) | running |
+| S16 (seg, 17.8k vocab, goal_max 416) | 0.772 | 0.695 | running |
+| B16 (BPE 16k, goal_max 416) | 0.763 | 0.681 | running |
+
+Context coverage is matched. The goal+premise context is truncated in 16.7% (C), 13.1% (S16) and 11.5% (B16) of
+examples. Identifiers in the tactic that occur in the full context remain visible after truncation in 99.0%, 99.3% and
+99.4% of cases.
+
+**NLL by lexical class** (scripts/rtok_nll_by_class.py --attach). Each token's NLL is spread over the characters it
+decodes to, and whitespace is attached to the following lexeme, so spaces carried inside subword tokens do not distort
+the split. Values are nats per character at lr 3e-4:
+
+| class | char share | C | S16 | B16 |
+|---|---|---|---|---|
+| ID_new (identifier not in context) | 57.2% | **0.633** | 0.670 | 0.648 |
+| ID_ctx (identifier occurs in goal/premises) | 26.7% | **0.556** | 0.743 | 0.704 |
+| SYM | 13.3% | 0.790 | **0.746** | 0.812 |
+| EOS | 2.3% | 0.394 | **0.354** | 0.366 |
+| NUM | 0.3% | 1.131 | **1.013** | 1.054 |
+
+Reading:
+- About 70% of the char advantage over S16 comes from identifiers copied from the context: 0.267 × 0.187 ≈ 0.050 of
+  the 0.064 nats/char gap.
+- The subword models are as good or better on symbols, numerals and stopping. New identifiers are close.
+- Context visibility is equal, so the deficit is in copying. A character model can copy an identifier
+  character by character through attention. A 16k–18k-way output layer must learn each identifier piece as a class.
+- This argues against a purely lexical fix. It favours the **pointer intervention** on the lexical stream: copy a whole
+  identifier span from the goal/premise context, with a fallback to pieces.
+- Caveat: one seed, NLL only. Search success decides. Attribution inside multi-lexeme BPE tokens is uniform, which is
+  approximate.

@@ -26,6 +26,7 @@ DS = Path("/tmp/lvr-spongn/mathlib_ds")
 ROOT = Path("/tmp/lvr-spongn/runs_m4")
 GOAL_MAX, TAC_MAX = 768, 192
 PAD, SEP, EOS, UNK = 0, 1, 2, 3
+TOK = None          # R-tok: optional tokenizer (lvr/rtok.py; spec "tok" = its directory). None = characters (v1).
 
 
 PREM_SEP = "\n⊣ "                                     # goal + PREM_SEP + space-separated retrieved premise names
@@ -71,9 +72,68 @@ def build_vocab(pairs, min_count=20):
 
 
 def encode(goal, tac, vocab):
+    if TOK is not None:                                    # GOAL_MAX / TAC_MAX count tokens here
+        g = TOK.encode(goal)[-GOAL_MAX:] if goal else []
+        t = TOK.encode(tac)[:TAC_MAX] + [EOS]
+        return g + [SEP] + t, len(g) + 1
     g = [vocab.get(ch, UNK) for ch in goal[-GOAL_MAX:]]
     t = [vocab.get(ch, UNK) for ch in tac] + [EOS]
     return g + [SEP] + t, len(g) + 1
+
+
+def encode_ptr(goal, tac):
+    """R-tok pointer arm (lexical tokenizer only): like encode, plus
+    ctx = [(key position = last token, identifier, first token)] of identifiers in the (truncated) goal+premise context and
+    spans = [(a, b, identifier)] seq index ranges of identifier lexemes in the tactic."""
+    gs, ts = [], []
+    g = TOK.encode(goal, gs) if goal else []
+    off = max(0, len(g) - GOAL_MAX); g = g[off:]
+    t = TOK.encode(tac, ts)[:TAC_MAX]
+    p = len(g) + 1
+    ctx = [(b - off - 1, i, a - off) for a, b, i in gs if a >= off]       # key = last token of the identifier
+    spans = [(p + a, p + b, i) for a, b, i in ts if b <= len(t)]
+    return g + [SEP] + t + [EOS], p, ctx, spans
+
+
+def ptr_nll(m, exs, dev):
+    """Sum of tactic log-likelihoods under the copy mixture and the number of target tokens.
+    At every tactic position a gate g chooses copy vs generate; generating keeps the token distribution (x (1-g)).
+    For an identifier lexeme spanning seq [a, b) the likelihood is
+      g[a-1] * sum_{context starts j with the same identifier} alpha[a-1, j]  +  prod_{t=a-1}^{b-2} (1-g[t]) p(tok[t+1]);
+    a copy emits the identifier's tokens, so positions inside a copied span cost nothing. Only the canonical paths
+    (whole identifiers) are summed, so the NLL is an upper bound on the model's true string NLL (conservative)."""
+    ids, tgt = batchify([(s, p) for s, p, _, _ in exs], dev)
+    logits, h = m(ids, hidden=True)
+    lp_tok = -F.cross_entropy(logits.float().transpose(1, 2), tgt, ignore_index=-100, reduction="none")
+    z = m.pg(h).float()[..., 0]
+    on = tgt != -100
+    gen = torch.where(on, lp_tok + F.logsigmoid(-z), torch.zeros_like(lp_tok))
+    total = gen.sum()
+    bi, ti, si, ei, rows = [], [], [], [], []
+    B, T = ids.shape
+    cmask = torch.zeros(B, T, dtype=torch.bool)
+    for b, (s, p, ctx, spans) in enumerate(exs):
+        for j, _, _ in ctx:
+            cmask[b, j] = True
+        for a, e, ident in spans:
+            match = torch.zeros(T, dtype=torch.bool)
+            for j, i2, _ in ctx:
+                if i2 == ident:
+                    match[j] = True
+            bi.append(b); ti.append(a - 1); si.append(a - 1); ei.append(e - 1); rows.append(match)
+    if bi:
+        bi_t = torch.tensor(bi, device=dev); ti_t = torch.tensor(ti, device=dev)
+        q = m.pq(h[bi_t, ti_t]).float()                                     # (S, d)
+        k = m.pk(h).float()[bi_t]                                           # (S, T, d)
+        sc = torch.einsum("sd,std->st", q, k) / math.sqrt(q.shape[-1])
+        cm = cmask.to(dev)[bi_t]
+        la = torch.log_softmax(sc.masked_fill(~cm, -1e9), -1)
+        M = torch.stack(rows).to(dev) & cm
+        copy = F.logsigmoid(z[bi_t, ti_t]) + torch.logsumexp(la.masked_fill(~M, -float("inf")), -1)
+        cs = torch.cat([torch.zeros(B, 1, device=dev), gen.cumsum(1)], 1)
+        span_gen = cs[bi_t, torch.tensor(ei, device=dev)] - cs[bi_t, torch.tensor(si, device=dev)]
+        total = total + (torch.logaddexp(copy, span_gen) - span_gen).sum()
+    return total, int(on.sum())
 
 
 class Block(nn.Module):
@@ -94,10 +154,12 @@ class Block(nn.Module):
 
 
 class TacGen(nn.Module):
-    def __init__(self, nv, d=320, L=4, h=8, ffn=1280, maxlen=None):
+    def __init__(self, nv, d=320, L=4, h=8, ffn=1280, maxlen=None, ptr=False):
         maxlen = maxlen or GOAL_MAX + TAC_MAX + 2
         super().__init__()
         self.emb = nn.Embedding(nv, d)
+        if ptr:                                   # R-tok pointer arm: copy query/key and copy gate
+            self.pq, self.pk, self.pg = nn.Linear(d, d), nn.Linear(d, d), nn.Linear(d, 1)
         self.blocks = nn.ModuleList(Block(d, h, ffn) for _ in range(L))
         self.ln = nn.LayerNorm(d)
         self.head = nn.Linear(d, nv, bias=False)
@@ -122,7 +184,7 @@ class TacGen(nn.Module):
         x1, x2 = x[..., ::2], x[..., 1::2]
         return torch.stack((x1 * c - x2 * s, x1 * s + x2 * c), -1).flatten(-2)
 
-    def forward(self, ids, keep=None):
+    def forward(self, ids, keep=None, hidden=False):
         """keep: optional (B, T) bool of real tokens; masks left padding (bug fix 16 Dec: greedy_batch padding was
         attended to). Each position may attend to itself so pad rows stay finite."""
         x = self.emb(ids)
@@ -134,7 +196,8 @@ class TacGen(nn.Module):
             mask = mask[:, None]
         for b in self.blocks:
             x = b(x, self.rope, mask=mask) if mask is not None else b(x, self.rope)
-        return self.head(self.ln(x))
+        x = self.ln(x)
+        return (self.head(x), x) if hidden else self.head(x)
 
 
 def batchify(exs, dev):
@@ -166,6 +229,8 @@ def greedy_batch(m, goals, vocab, inv, dev, maxt=TAC_MAX):
             break
     res = []
     for row in torch.stack(outs, 1).tolist():
+        if TOK is not None:
+            res.append(TOK.decode(row[:row.index(EOS)] if EOS in row else row)); continue
         t = []
         for i in row:
             if i == EOS:
@@ -191,13 +256,26 @@ def main():
         extra = [(d["goal"], d["tactic"]) for d in map(json.loads, gzip.open(sp["extra"], "rt"))
                  if len(d["tactic"]) <= TAC_MAX]
     vpath = ROOT / "vocab.json"
-    if vpath.exists():
+    if sp.get("tok"):
+        global TOK
+        import shutil
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from lvr import rtok
+        TOK = rtok.load(sp["tok"]); vocab = TOK.vocab
+        for fn in ("tok.json", "bpe.json"):
+            if (Path(sp["tok"]) / fn).exists():
+                shutil.copy(Path(sp["tok"]) / fn, out / fn)
+    elif vpath.exists():
         vocab = json.loads(vpath.read_text())
     else:
         vocab = build_vocab(load("train", "auto")); vpath.write_text(json.dumps(vocab))
     (out / "vocab.json").write_text(json.dumps(vocab))
     inv = {i: ch for ch, i in vocab.items()}
-    m = TacGen(len(vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8), ffn=sp.get("ffn", 1280)).to(dev)
+    PTR = bool(sp.get("ptr"))
+    assert not PTR or (TOK is not None and TOK.meta.get("type") == "lex"), "ptr needs a lexical tokenizer"
+    enc = (lambda g, t, v: encode_ptr(g, t)) if PTR else encode
+    m = TacGen(len(vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8), ffn=sp.get("ffn", 1280),
+               ptr=PTR).to(dev)
     if sp.get("init"):                           # P2: fine-tune from an existing run's weights
         m.load_state_dict(torch.load(Path(sp["init"]) / "weights.pt", map_location=dev))
         vocab_init = json.loads((Path(sp["init"]) / "vocab.json").read_text())
@@ -207,7 +285,8 @@ def main():
     opt = torch.optim.AdamW(m.parameters(), lr=lr0, betas=(0.9, 0.95), weight_decay=0.01)
     enc_tr = None
     drng = random.Random(7); dsub = drng.sample(dv, min(2000, len(dv)))
-    dev_b = [encode(g, t, vocab) for g, t in dsub]
+    dev_b = [enc(g, t, vocab) for g, t in dsub]
+    dev_chars = sum(len(t) + 1 for _, t in dsub)          # tactic chars + EOS: NLL per char is comparable across tokenizers
     em_sub = drng.sample(dv, min(100, len(dv)))
     log = open(out / "log.jsonl", "w"); t0 = time.time()
     print(f"train {len(tr)} dev {len(dv)} vocab {len(vocab)} params {n_params}", flush=True)
@@ -218,28 +297,34 @@ def main():
             ef = sp.get("extra_frac", 0.5)
             if sp.get("extra_epochs"):           # P2: each found pair seen ~extra_epochs times, capped at ef
                 ef = min(ef, sp["extra_epochs"] * len(extra) / (steps * bs))
-            exs = [encode(*random.choice(extra if random.random() < ef else tr), vocab) for _ in range(bs)]
+            exs = [enc(*random.choice(extra if random.random() < ef else tr), vocab) for _ in range(bs)]
         else:                                    # unchanged RNG stream for runs without extra data
-            exs = [encode(*random.choice(tr), vocab) for _ in range(bs)]
-        ids, tgt = batchify(exs, dev)
+            exs = [enc(*random.choice(tr), vocab) for _ in range(bs)]
         with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
-            loss = F.cross_entropy(m(ids).float().view(-1, len(vocab) + 4), tgt.view(-1), ignore_index=-100)
+            if PTR:
+                ll, nt = ptr_nll(m, exs, dev); loss = -ll / nt
+            else:
+                ids, tgt = batchify(exs, dev)
+                loss = F.cross_entropy(m(ids).float().view(-1, len(vocab) + 4), tgt.view(-1), ignore_index=-100)
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
         if st % sp.get("eval_every", 5000) == 0 or st == steps:
             m.eval()
             with torch.no_grad(), torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
                 tot = n = 0
                 for i in range(0, len(dev_b), 64):
+                    if PTR:
+                        ll, nt = ptr_nll(m, dev_b[i:i + 64], dev); tot -= float(ll); n += nt; continue
                     ids, tgt = batchify(dev_b[i:i + 64], dev)
                     l = F.cross_entropy(m(ids).float().view(-1, len(vocab) + 4), tgt.view(-1), ignore_index=-100,
                                         reduction="sum")
                     tot += float(l); n += int((tgt != -100).sum())
             em = None
-            if st % (4 * sp.get("eval_every", 5000)) == 0 or st == steps:
+            if not PTR and (st % (4 * sp.get("eval_every", 5000)) == 0 or st == steps):
                 outs = greedy_batch(m, [g for g, _ in em_sub], vocab, inv, dev)
                 em = sum(o == t for o, (_, t) in zip(outs, em_sub)) / len(em_sub)
             m.train()
-            rec = {"step": st, "loss": round(float(loss.detach()), 4), "dev_nll_char": round(tot / n, 4), "dev_em100": em,
+            rec = {"step": st, "loss": round(float(loss.detach()), 4), "dev_nll_char": round(tot / dev_chars, 4),
+                   "dev_nll_tok": round(tot / n, 4), "dev_tok_per_tac": round(n / len(dsub), 2), "dev_em100": em,
                    "s": round(time.time() - t0)}
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
     torch.save(m.state_dict(), out / "weights.pt")

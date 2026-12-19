@@ -101,3 +101,26 @@ number.
   expansions: the two baselines are complementary.
 - Full run `goedel8b_p8`: all 244 Test, pass@8, temp 1.0, top_p 0.95, max 16,384 new tokens, model-card prompt,
   file-level verification. E reproduction (paper: 84.6% pass@32 for the 8B). Budget recorded as generated tokens.
+
+## B2 result: Goedel-Prover-V2-8B whole-proof pass@8 on miniF2F Test (18 Dec 2026 20:13 CET)
+- **Setup.** `scripts/wholeproof_eval.py`; n 8, temperature 1.0, max 16,384 tokens, Goedel prompt, vLLM on 1× L40S. Every proof is checked by Lean (statement unchanged, no sorry, axiom check).
+- **Result: 152/244 verified (62.3%).** Two statements fail to elaborate on our Lean v4.37.0-rc2. The paper reports 84.6% at pass@32 on its own Lean version, so our number is below it at a quarter of the samples.
+- **Pass@k along the sample order:** 107 (k 1) / 133 (k 2) / 141 (k 4) / 152 (k 8).
+- **Cost.** 9.5M generated tokens: about 6,900 per attempt, 39k per problem. About 6 h wall-clock, generation-bound (KV cache at 16k context). 10% of attempts hit the token limit.
+- **Failure mix of non-verified attempts:** Lean error 693, forbidden constructs 61, statement changed 39, no code 29.
+
+**Complementarity on miniF2F Test:**
+
+| method | solved | cost |
+|---|---|---|
+| portfolio+grind | 93 | CPU only |
+| BFS-Prover-V2-7B, best-first, 32 expansions × k 8 | 127 | ~1 GPU-h |
+| **Goedel-Prover-V2-8B, whole proof, pass@8** | **152** | ~6 GPU-h |
+| union of Goedel + BFS | 163 | |
+| union of all three | 164 | |
+
+- Goedel-only 36 (mathd 16, amc12a 6, aime 4, numbertheory 4); BFS-only 11; both 116.
+- **B3 decision (strongest practical baseline per regime):**
+  - **Whole proof:** Goedel-Prover-V2-8B (152; 62.3%).
+  - **Step level:** BFS-Prover-V2-7B (127; 52.0%). It is ~6× cheaper in GPU time at our budgets and is the base for anything that needs per-step interaction.
+  - Matched-compute comparison: the BFS budget curve (128 expansions on the 117 unsolved) is next on the GPU when it is free.

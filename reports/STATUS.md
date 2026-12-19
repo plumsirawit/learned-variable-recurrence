@@ -1,5 +1,19 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-19 01:39: R-tok lr3e-4: C 0.631 < B16 0.681 < S16 0.695 nats/char. By-class analysis: ~70% of the gap is identifiers copied from context (C 0.556 vs S16 0.743 / B16 0.704); coverage matched; subword equal or better on symbols, numerals and EOS. This points to a pointer/copy intervention over subword. See rtok_audit §6.
+- 2026-12-18 23:33: Codex C00 accounting accepted (per-shard setup log). R-tok: S16 lr1e-4 final dev_nll_char 0.772, B16 0.763 (30k); C lr1e-4 0.702 at 20k — char control leads per char so far. Daily backup /tmp/lvr-spongn/backups/lvr-20261218.tar.gz (194 MB).
+- 2026-12-18 22:32: Codex C00 follow-up accepted (decl_line join key, kind=error, seq-order check; transactional file setup under restart_guard; goal check after replay). R-tok stage 1 at 22:31: B16 lr1e-4 step 20k dev_nll_char 0.794, S16 0.803 @20k, C 0.788 @10k (C runs ~2x slower per step in wall time).
+- 2026-12-18 20:45 CET B2 DONE: Goedel-Prover-V2-8B pass@8 miniF2F Test 152/244 (62.3%); BFS 127; union 163.
+  Harness-v2 dev (+auto): v1 81 / C 88 / EI2 92 (v1-harness dev: 21/17/21); EI2 vs C n.s. on dev (24/20).
+  Atomic v2 dev: EI2 running; v1 + C crashed (my m4_search edit, fixed 20:44) → rerun queued (lvr-jobs:hv2rr).
+  R-tok: seg16 (deterministic segmentation) = BPE16 compression; closed-ID lexing dropped. Stage-1 training
+  (C/S16/B16 × lr grid) chained after the dev searches (lvr-jobs:rtok1).
+
+- 2026-12-18 19:59 CET REORGANIZATION (owner): Track C → Codex (ETH Euler, branch track-c-euler); handoff
+  reports/handoff/track_c_to_codex.md. Ribeiro: practical prover, baselines, harness v2, new priority R-tok
+  (math-native tokenization). R-tok audit done (reports/prover/rtok_audit.md; lvr/leanlex.py lossless lexer:
+  tactics 4.5× / goals 2.9× shorter than chars). Roadmap 0c.
+
 - 2026-12-18 17:13 CET Harness v2 pilot: portfolio+grind on dev, 18 verified (v1 states) vs **79** (prefix states); +61 / −0;
   no new false positives. v2 is now the default for new Mathlib experiments. Queued after Goedel: six frozen P2
   policies on dev with v2 (lvr-jobs:hv2dev). Goedel pass@8: 30/64 so far.

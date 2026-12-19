@@ -73,6 +73,37 @@ def file_states(R, rel):
 PREFIX_OK = set()
 
 
+SETUP_F = None                                    # append-only setup log (Codex C00 accounting), set in main
+
+
+def file_states_tx(R, rel, stage="initial", n_sel=None):
+    """Codex C00 follow-up (18 Dec): file_states may itself span a REPL restart (e.g. a slow header times out), which
+    would mix handles from a dead process with live ones. Build transactionally: if the epoch changes during the
+    build, discard everything (incl. PREFIX_OK) and retry once from scratch; on a second failure the file is
+    reported unavailable. Every attempt is logged to SETUP_F (one JSON line per setup/rebuild, also on failure);
+    STATS is cleared by search(), so it is not the place for setup accounting. Stage "within" is already inside the
+    search wall time (do not add it twice)."""
+    t0 = time.monotonic(); e_start = R.n_restarts; status, states, lines, err, n_try = "unavailable", {}, [], None, 0
+    try:
+        for attempt in range(2):
+            n_try += 1; e0 = R.n_restarts
+            states, lines = file_states(R, rel)
+            if R.n_restarts == e0:
+                status = "ok"; break
+            PREFIX_OK.clear(); states = {}
+        return states, lines
+    except Exception as e:
+        status, err = "error", repr(e)[:300]; PREFIX_OK.clear()
+        raise
+    finally:
+        if SETUP_F is not None:
+            SETUP_F.write(json.dumps({"file": rel, "stage": stage, "s": round(time.monotonic() - t0, 2),
+                                      "attempts": n_try, "epoch_changes": R.n_restarts - e_start, "selected": n_sel,
+                                      "handles": len(states), "prefix": len(PREFIX_OK) if status == "ok" else 0,
+                                      "status": status, "error": err}) + "\n")
+            SETUP_F.flush()
+
+
 def prefix_states(R, lines, top):
     """Harness v2 (18 Dec): allTactics proof states lack the file's own earlier declarations (track C finding).
     Re-create each start state in an environment built from the file prefix: elaborate the file chunk by chunk
@@ -162,6 +193,11 @@ class VLLMPolicy:
         return sorted(res.items(), key=lambda x: -x[1])
 
 
+def F_logsig(x):
+    import torch.nn.functional as F
+    return F.logsigmoid(x)
+
+
 class Policy:
     def __init__(self, run, device="cuda"):
         import torch
@@ -169,6 +205,10 @@ class Policy:
         self.torch, self.TG = torch, TG
         sp = json.loads((Path(run) / "result.json").read_text())["spec"]
         self.vocab = json.loads((Path(run) / "vocab.json").read_text())
+        self.tok = None
+        if (Path(run) / "tok.json").exists():               # R-tok runs: tokenizer saved with the weights
+            from lvr import rtok
+            self.tok = TG.TOK = rtok.load(run); self.vocab = self.tok.vocab
         self.inv = {i: ch for ch, i in self.vocab.items()}
         self.dev = torch.device(device)
         TG.GOAL_MAX = sp.get("goal_max", TG.GOAL_MAX)
@@ -176,9 +216,68 @@ class Policy:
         if sp.get("retriever"):
             import retrieve_premises as RP
             self.ret = RP.Retriever(sp["retriever"], device)
+        self.ptr = bool(sp.get("ptr"))
         self.m = TG.TacGen(len(self.vocab) + 4, d=sp.get("d", 320), L=sp.get("L", 4), h=sp.get("h", 8),
-                           ffn=sp.get("ffn", 1280)).to(self.dev)
+                           ffn=sp.get("ffn", 1280), ptr=self.ptr).to(self.dev)
         self.m.load_state_dict(torch.load(Path(run) / "weights.pt", map_location=self.dev)); self.m.eval()
+
+    def _sample_ptr(self, goal, k, temp, maxt):
+        """R-tok pointer arm: at each step choose among vocabulary tokens (x (1-g)) and whole identifiers of the
+        context (x g, marginalised over their occurrences); a copy emits the identifier's tokens over the next steps."""
+        import math as _m
+        torch, TG = self.torch, self.TG
+        s, p, ctx, _ = TG.encode_ptr(goal, "")
+        prompt = s[:-1]
+        idents = list(dict.fromkeys(i for _, i, _ in ctx))
+        U = len(idents); uix = {u: n for n, u in enumerate(idents)}
+        K = torch.tensor([j for j, _, _ in ctx], dtype=torch.long, device=self.dev)
+        grp = torch.zeros(len(ctx), max(U, 1), dtype=torch.bool, device=self.dev)
+        toks = {}
+        for n, (j, i, a) in enumerate(ctx):
+            grp[n, uix[i]] = True; toks.setdefault(i, prompt[a:j + 1])
+        V = len(self.vocab) + 4
+        with torch.no_grad():
+            ids = torch.tensor([prompt] * k, device=self.dev)
+            lp = [0.0] * k; done = [False] * k; queue = [[] for _ in range(k)]; outs = [[] for _ in range(k)]
+            for _ in range(maxt):
+                with torch.autocast(self.dev.type, dtype=torch.bfloat16, enabled=self.dev.type == "cuda"):
+                    logits, h = self.m(ids, hidden=True)
+                last = h[:, -1].float(); logp_v = torch.log_softmax(logits[:, -1].float(), -1)
+                z = self.m.pg(last)[:, 0].float()
+                joint = F_logsig(-z)[:, None] + logp_v
+                if U:
+                    sc = torch.einsum("kd,knd->kn", self.m.pq(last).float(), self.m.pk(h[:, K].float()).float())
+                    la = torch.log_softmax(sc / _m.sqrt(last.shape[-1]), -1)
+                    lm = torch.logsumexp(la[:, :, None].masked_fill(~grp[None], -float("inf")), 1)
+                    joint = torch.cat([joint, F_logsig(z)[:, None] + lm], 1)
+                samp = torch.multinomial(torch.softmax(joint / temp, -1), 1)[:, 0].tolist()
+                samp[0] = int(joint[0].argmax())
+                nxt = []
+                for r in range(k):
+                    if done[r]:
+                        nxt.append(TG.EOS); continue
+                    if queue[r]:
+                        nxt.append(queue[r].pop(0)); outs[r].append(nxt[-1]); continue
+                    a = samp[r]; lp[r] += float(joint[r, a])
+                    if a >= V:
+                        tk = list(toks[idents[a - V]]); nxt.append(tk[0]); queue[r] = tk[1:]
+                    else:
+                        nxt.append(a)
+                    if nxt[-1] == TG.EOS:
+                        done[r] = True
+                    else:
+                        outs[r].append(nxt[-1])
+                ids = torch.cat([ids, torch.tensor(nxt, device=self.dev)[:, None]], 1)
+                if all(done):
+                    break
+            res = {}
+            for r in range(k):
+                if not done[r]:
+                    continue
+                t = self.tok.decode(outs[r])
+                if t and t.strip() and (t not in res or res[t] < lp[r]):
+                    res[t] = lp[r]
+            return sorted(res.items(), key=lambda x: -x[1])
 
     def sample(self, goal, k, temp=1.0, maxt=160):
         """k sampled tactics (row 0 greedy) with their total log-probabilities."""
@@ -191,6 +290,8 @@ class Policy:
                 names = list(dict.fromkeys(self.oracle.get((f, d), []) + names))[:self.prem_k]
                 _r.Random(0).shuffle(names)
             goal = TG.with_premises(goal, names)
+        if self.ptr:
+            return self._sample_ptr(goal, k, temp, maxt)
         with torch.no_grad():
             s, _ = TG.encode(goal, "", self.vocab)
             ids = torch.tensor([s[:-1]] * k, device=self.dev)
@@ -209,7 +310,10 @@ class Policy:
                     break
             res = {}
             for row, l in zip(torch.stack(outs, 1).tolist(), lp.tolist()):
-                t = "".join(self.inv.get(i, "?") for i in row[:row.index(TG.EOS)] if True) if TG.EOS in row else None
+                if self.tok is not None:
+                    t = self.tok.decode(row[:row.index(TG.EOS)]) if TG.EOS in row else None
+                else:
+                    t = "".join(self.inv.get(i, "?") for i in row[:row.index(TG.EOS)] if True) if TG.EOS in row else None
                 if t and t.strip() and (t not in res or res[t] < l):
                     res[t] = l
             return sorted(res.items(), key=lambda x: -x[1])
@@ -218,19 +322,45 @@ class Policy:
 STATS = {}
 
 
-def search(R, ps0, goal0, pol, sp, tree=None):
+def replay(R, rebuild, tr, goal=None):
+    """Restart guard (18 Dec, Codex C00): re-materialize a node's proof state in the current REPL epoch by
+    rebuilding the root state and replaying its tactic path. Returns the proof state or None. If `goal` is given and
+    the path is non-empty, the reconstructed goal must equal it (C00 follow-up); a mismatch counts replay_mismatch."""
+    ep = R.n_restarts
+    ps = rebuild(); g = None
+    for tac in tr:
+        if ps is None or R.n_restarts != ep:
+            return None
+        r = R.tactic(ps, tac); STATS["replay_calls"] += 1
+        if "error" in r or "proofState" not in r:
+            return None
+        ps = r["proofState"]; g = "\n\n".join(r.get("goals") or [])
+    if goal is not None and tr and g != goal:
+        STATS["replay_mismatch"] = STATS.get("replay_mismatch", 0) + 1
+        return None
+    return ps if R.n_restarts == ep else None
+
+
+def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
     import heapq
     t0 = time.time(); exp = 0; ctr = 0
     pq = [(0.0, 0, ps0, goal0, [])]
     seen = {goal0}
     STATS.clear(); STATS.update(cand=0, run=0, err=0, dup=0)    # instrumentation only; search unchanged
+    STATS.update(restarts=0, replay_calls=0, replay_fail=0)
+    ep = {0: R.n_restarts}                       # REPL epoch in which each node's proof state was created
     nodes = [] if tree is not None else None    # optional tree dump (P1): node id == heap counter
-    fails = []
+    fails, others = [], []                        # others: executed calls that are neither new nodes nor errors
     if nodes is not None:
         nodes.append({"id": 0, "parent": None, "tac": None, "logp": 0.0, "cum": 0.0, "depth": 0, "goal": goal0,
                       "expanded": False})
     while pq and exp < sp.get("max_exp", 32) and time.time() - t0 < sp.get("max_s", 60):
         negl, nid, ps, goal, tr = heapq.heappop(pq); exp += 1
+        if rebuild is not None and ep.get(nid) != R.n_restarts:      # stale handle after a REPL restart
+            ps = replay(R, rebuild, tr, goal)
+            if ps is None:
+                STATS["replay_fail"] += 1; exp -= 1; continue
+            ep[nid] = R.n_restarts
         if nodes is not None:
             nodes[nid]["expanded"] = True; nodes[nid]["exp_order"] = exp
         if pol is None:
@@ -245,30 +375,46 @@ def search(R, ps0, goal0, pol, sp, tree=None):
                 continue
             if any(w in tac for w in ("sorry", "admit", "native_decide")):
                 continue
+            if rebuild is not None and ep.get(nid) != R.n_restarts:  # previous candidate restarted the REPL
+                ps = replay(R, rebuild, tr, goal)
+                if ps is None:
+                    STATS["replay_fail"] += 1; break
+                ep[nid] = R.n_restarts
+            e0 = R.n_restarts
             tl = time.time(); r = R.tactic(ps, tac); tl = round(time.time() - tl, 3); STATS["run"] += 1
+            if R.n_restarts != e0:
+                STATS["restarts"] += 1
             STATS["lean_s"] = round(STATS.get("lean_s", 0.0) + tl, 3)
             if "error" in r:
                 STATS["err"] += 1
                 if nodes is not None and sp.get("log_fail"):      # track C data: failed attempt + Lean message
-                    fails.append({"node": nid, "tac": tac, "logp": l, "msg": str(r["error"])[:600], "t": tl})
+                    fails.append({"node": nid, "tac": tac, "logp": l, "msg": str(r["error"])[:600], "t": tl,
+                                  "seq": STATS["run"]})
                 continue
             if r.get("proofStatus") == "Completed" or not r.get("goals"):
                 if r.get("proofStatus", "Completed").startswith("Completed"):
                     if nodes is not None:
-                        tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l, "t": tl}, fails=fails)
+                        tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l, "t": tl, "seq": STATS["run"]},
+                                    fails=fails, others=others)
                     return tr + [tac], exp, time.time() - t0
+                if nodes is not None:
+                    others.append({"node": nid, "tac": tac, "logp": l, "kind": "no_goals_incomplete",
+                                   "status": str(r.get("proofStatus"))[:200], "t": tl, "seq": STATS["run"]})
                 continue
             g = "\n\n".join(r["goals"])
             if g in seen:
                 STATS["dup"] += 1
+                if nodes is not None:                 # executed call whose result duplicates a seen goal
+                    others.append({"node": nid, "tac": tac, "logp": l, "kind": "dup", "goal": g, "t": tl, "seq": STATS["run"]})
                 continue
             seen.add(g); ctr += 1
-            heapq.heappush(pq, (negl - l, ctr, r["proofState"], g, tr + [tac]))
+            heapq.heappush(pq, (negl - l, ctr, r["proofState"], g, tr + [tac])); ep[ctr] = R.n_restarts
             if nodes is not None:
                 nodes.append({"id": ctr, "parent": nid, "tac": tac, "logp": l, "cum": -(negl - l),
-                              "depth": len(tr) + 1, "goal": g, "ngoals": len(r["goals"]), "expanded": False, "t": tl})
+                              "depth": len(tr) + 1, "goal": g, "ngoals": len(r["goals"]), "expanded": False, "t": tl,
+                              "seq": STATS["run"]})
     if nodes is not None:
-        tree.update(nodes=nodes, closer=None, fails=fails)
+        tree.update(nodes=nodes, closer=None, fails=fails, others=others)
     STATS["frontier"] = len(pq)                # >0: stopped by budget with states left (ordering headroom)
     return None, exp, time.time() - t0
 
@@ -333,22 +479,42 @@ def main():
     if sp.get("dump"):
         import gzip
         tree_f = gzip.open(out / f"trees_{sp.get('shard', 0)}.jsonl.gz", "at")   # multi-member gzip, append-safe
+    global SETUP_F
+    SETUP_F = open(out / f"setup_{sp.get('shard', 0)}.jsonl", "a")
     R = Repl(timeout=sp.get("tac_timeout", 10))
     n = solved = verified = 0
     for rel in files:
         R._start()                                         # fresh process per file
+        guard = sp.get("restart_guard", True)
         try:
-            states, lines = file_states(R, rel)
+            states, lines = (file_states_tx(R, rel, "initial", len(by_file[rel])) if guard else file_states(R, rel))
         except Exception as e:
             print(rel, "file error", e, flush=True); continue
+        cache = {"epoch": R.n_restarts, "states": states}
+
+        def fresh_states(rel=rel, cache=cache, stage="within"):
+            if cache["epoch"] != R.n_restarts:
+                try:
+                    cache["states"] = file_states_tx(R, rel, stage, len(by_file[rel]))[0]
+                except Exception:
+                    cache["states"] = {}
+                cache["epoch"] = R.n_restarts
+                STATS["rebuilds"] = STATS.get("rebuilds", 0) + 1
+            return cache["states"]
         for t in by_file[rel]:
             if (rel, t["decl_line"]) in done_keys or t["decl_line"] not in states:
                 continue
-            ps, pos, end = states[t["decl_line"]]
+            if guard and cache["epoch"] != R.n_restarts:            # REPL restarted during an earlier theorem
+                fresh_states(stage="between")
+            cur = cache["states"] if guard else states
+            if t["decl_line"] not in cur:
+                continue
+            ps, pos, end = cur[t["decl_line"]]
+            rebuild = (lambda dl=t["decl_line"]: (fresh_states().get(dl) or (None,))[0]) if guard else None
             if pol is not None:
                 pol.ctx = (rel, t["decl"])
             tree = {} if sp.get("dump") else None
-            proof, exp, secs = search(R, ps, t["goal"], pol, sp, tree)
+            proof, exp, secs = search(R, ps, t["goal"], pol, sp, tree, rebuild)
             if tree is not None:
                 tree_f.write(json.dumps({"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], **tree}) + "\n")
                 tree_f.flush()
