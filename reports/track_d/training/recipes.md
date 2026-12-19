@@ -69,3 +69,18 @@ The stricter whole-response filter gave 6 / 5 / 8 and 3 / 7 / 5 direct wins, zer
 CPU final evaluation and audit used 6,339.69 and 8,284.29 CPU seconds at 11M and 38M respectively. Wall times were 1,175.88 and 1,604.42 seconds. C training loops took about 144 and 331 seconds. Dividing by total verified sites gives 8.5 and 36.7 training seconds per proof on this panel, or about 72 seconds per incremental site at 11M with undefined marginal cost at 38M. These are amortizations of a single fit, excluding tuning, inference and replay. They do not estimate serving cost.
 
 [Label density controls](density.md) and [tuned paired replication](../scaling/pretrain.md) address whether exposure and optimizer settings explain the outcome. This evidence alone does not support a larger pilot.
+
+## Stage-one readout before the common tail
+
+Same 512 sites and 128-token greedy response limit. No new optimizer selection or adaptation. Direct and follow-up successes count separately. The pure formal C stream contains no goal separator, so direct tactic prompting is out of distribution.
+
+| Width | Recipe | Dev NLL | Parsed | Applicable | Changed | Direct + post | New | Multiline candidates / replayable / verified |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 11M | T | 1.088 | 335 | 14 | 7 | 4 + 1 | 0 | 0 / 0 / 0 |
+| 11M | B | 1.029 | 391 | 13 | 9 | 2 + 1 | 1 | 14 / 7 / 0 |
+| 11M | C | 1.403 | 0 | 0 | 0 | 0 + 0 | 0 | 74 / 0 / 0 |
+| 38M | T | 1.053 | 342 | 10 | 9 | 0 + 8 | 0 | 0 / 0 / 0 |
+| 38M | B | .922 | 378 | 9 | 7 | 1 + 2 | 2 | 36 / 25 / 0 |
+| 38M | C | 1.441 | 0 | 0 | 0 | 0 + 0 | 0 | 69 / 0 / 0 |
+
+The common tail eliminated the multiline outputs of B. None of its 32 early replayable multiline candidates had verified, so this is a change in format without evidence that usable whole proofs were lost. C first gave no parseable single actions and no allowed multiline responses, yet had the best final NLL at both sizes. This supports comparing pretraining followed by task adaptation. It does not establish that the chosen format can transfer mathematical reasoning. The 38M B arm went from two novel wins to none, even though it gained overall closures. Small numbers preclude a claim of forgetting. Early checks used 4,703.54 and 7,038.73 CPU seconds including transition audits. No declaration-token exclusions apply to the early wins.

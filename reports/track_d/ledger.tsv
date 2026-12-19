@@ -207,3 +207,5 @@ D1-E17-11M-stage1-audit	95963c3	complete	45.90	0	14.86	17	512x3	recipe-pilot-sta
 D1-E23-filter1	75166d7	aborted	14.22	0	8.09	29	seed_mismatch	disjoint.log
 D1-E23-filter2	75166d7	complete	60.18	0	29.15	29,41	exact_C_and_disjoint_H	disjoint-v2.log
 D1-E23-filter-audit	75166d7	complete	11.84	0	11.45	29,41	0_prompt_collisions	disjoint-audit.log
+D1-E17-38M-stage1-eval	d759876	complete	6998.78	0	1391.46	17	512x3	recipe-large-stage1-eval.log
+D1-E17-38M-stage1-audit	d759876	complete	39.95	0	15.64	17	512x3	recipe-large-stage1-audit.log

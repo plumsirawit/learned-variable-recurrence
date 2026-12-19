@@ -146,3 +146,5 @@ For E21b, run `THREADS=1 CORES=11 bash track_d/cpu.sh unittest track_d.test_widt
 E23 initial exposure audit uses `THREADS=3 CORES=6-9 bash track_d/cpu.sh track_d.joint_data` followed by `THREADS=2 CORES=6-8 bash track_d/cpu.sh track_d.joint_audit`. These manifests measure training overlap. See the [design correction](../reports/track_d/scaling/joint.md) before any fitting.
 
 Run `THREADS=1 CORES=10 bash track_d/cpu.sh unittest track_d.test_joint`, then `THREADS=3 CORES=6-9 bash track_d/cpu.sh track_d.disjoint` followed by `THREADS=2 CORES=6-8 bash track_d/cpu.sh track_d.disjoint_audit`. Only the revised E23 pools under the disjoint artifact directory are candidates for fitting. Do not use the initial overlap audit bundles.
+
+Run `THREADS=1 CORES=12-13 bash track_d/cpu.sh track_d.strip_audit` after all E14 and E17 replays to independently test removal of declaration-name arguments. The altered tactics never enter the measured policy outputs.

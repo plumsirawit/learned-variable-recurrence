@@ -1,6 +1,6 @@
 """Coupled gradients, calibrated choices and independently checked paired outcomes."""
 import json
-from .capacity_panel import PANEL, FIXED
+from .capacity_panel import PANEL, FIXED, roots
 from .capacity_report import phase, extract, read, summarize, general
 from .control import start
 from .pretrain import name, check, selection, OUT
@@ -9,9 +9,9 @@ from .progress_report import support
 from .recipe_data import OUT as REC
 from .recipe_report import trajectory
 from .replication_report import interval
-from .transition import CACHE
+from .transition import CACHE, mentions
 
-METRICS = ('combined','novel','changed','applicable','direct','whole')
+METRICS = ('combined','novel','changed','applicable','direct','whole','strict')
 
 
 def effects(sites,events):
@@ -34,6 +34,7 @@ def report():
     if chosen!=selection():
         raise ValueError('selection drift')
     sites = dict(enumerate(read(PANEL/'sites.json')))
+    decls = [r['decl'] for r,p in roots()]
     _,controls = phase('controls')
     fixed = set.union(*(summarize(extract(controls,k))[1]['combined'] for k in FIXED))
     expanded = fixed|set(read(PANEL/'finisher/summary.json')['solved'])
@@ -56,10 +57,13 @@ def report():
                 counts,e = support(records,run,audits)
                 raw,_ = summarize(extract(records,run))
                 e['novel'] = e['combined']-expanded
+                actions = extract(records,run)
+                e['strict'] = {i for i in e['combined'] if not mentions(decls[i],actions[i]['tac'])}
                 e['whole'] = {i for i,w in enumerate(whole) if w.get(run) in ('single','multi')}
                 events[key] = e
                 arms[key] = dict(run=run,rate=m['lr'],raw=raw,audit=counts,metrics=general(run),
-                                 beyond=len(e['novel']),whole=len(e['whole']),train=trajectory(run),
+                                 strict=len(e['strict']),strict_new=len(e['strict']-expanded),
+                                    beyond=len(e['novel']),whole=len(e['whole']),train=trajectory(run),
                                  padded_6ND=6*m['params']*m['positions'])
         result['seeds'][seed] = dict(arms=arms,**effects(sites,events))
     return result
