@@ -86,3 +86,5 @@ For the paired rate sensitivity, run `bash track_d/queue.sh capacity-alternate-p
 Run the read-only CPU modules `track_d.paired_reports slate` for E9 and `track_d.paired_reports direct` for E13 once all slots and replays are complete. No model loading or training.
 
 E14d after E9. Use `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.sampling preflight`. After the paired rate study and with at least 1,000 guarded seconds remaining, run `bash track_d/queue.sh capacity-draws`. The live queue does this once before the RL continuation. Use `timeout 14h bash track_d/sampling_watch.sh` after E9's last slate check exits to run the name8 and verify stages on the same four CPU cores. The sampling monitor never initializes CUDA. Do not run duplicate check writers.
+
+Aggregate via the CPU wrapper with `track_d.sampling_report controls` once name8 finishes, and `track_d.sampling_report` once all E14d draws finish. Use a single reporting thread. Counts are first-k coverage for the actual ordered slates including the greedy slot.

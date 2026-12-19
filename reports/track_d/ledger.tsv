@@ -131,3 +131,12 @@ D1-E11-report-first	e378a86	schema_error	8.60	0	8.99	-	replay_key	supply-report-
 D1-E11-report	55ad391	complete	7.73	0	7.73	-	S1_B5_beyond_H_fixed	supply-report.json
 D1-E12-29	dde5fc9	complete	1908.82	0	363.82	29	T4_J1	replicate29.log
 D1-E13b-train	e74e452	complete	356.81	0.1102	397	17,29	6_fits_in_loop_CPU	terminal-fit.log
+D1-E9-char-T	cdad98b	complete	4515.31	0	1133.59	17	3_3_4_8	slate-char-T.log
+D1-E9-char-J	cdad98b	complete	4623.89	0	1163.16	17	1_2_4_10	slate-char-J.log
+D1-E9-wide-T-eval	cdad98b	complete	4658.43	0	1168.85	17	10_12_15_16	slate-wide-T.log
+D1-E9-wide-J-eval	cdad98b	complete	4056.84	0	1017.98	17	6_6_11_21	slate-wide-J.log
+D1-E13b-eval	d5c1d4e	complete	12878.83	0	2378.44	17,29	A6_6_M11_12_V11_8	direct-children.log
+D1-E14b-17	1d4e37d	complete	5219.12	0	1063.85	17	15_32	capacity-v1-eval.log
+D1-E14b-audit	282ed7f	complete	100.52	0	30.01	17	open_v1	transition-v1.log
+D1-E14b-paired	1d4e37d	complete	744.79	0.2145	772	29	fit_in_loop_CPU	capacity-v1-paired.log
+D1-E14b-29-first	282ed7f	partial_checkpoint	435.97	0	120.65	29	eval_rejected	capacity-v1-paired-eval.log
