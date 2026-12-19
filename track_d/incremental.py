@@ -76,7 +76,7 @@ def sampler(arm):
     return sample
 
 
-def stage(arm, rows, selected, propose_fn=None, slots=None):
+def stage(arm, rows, selected, propose_fn=None, slots=None, verifier=certify):
     start_time = time.monotonic()
     proc = time.process_time()
     children = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -115,7 +115,7 @@ def stage(arm, rows, selected, propose_fn=None, slots=None):
         path = dest/f'check-{i}-{j}.json'
         if not path.exists():
             row,prefix = rows[i]
-            atomic(path,json.dumps(dict(certify(prefix,row['decl'],t),key=key,action=t)))
+            atomic(path,json.dumps(dict(verifier(prefix,row['decl'],t),key=key,action=t)))
         result = json.loads(path.read_text())
         if result['key']!=key or result['action']!=t:
             raise ValueError('verification drift')

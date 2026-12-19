@@ -48,12 +48,12 @@ class Guard:
         return blocked()
 
 
-def generate(run,rows,ids):
+def generate(run,rows,ids,output=OUT):
     model=load(run)
     alphabet=read()
     key=sha((ROOT/run/'last.pt').read_bytes())
     output={}
-    folder=OUT/f'decode-{run}'
+    folder=output/f'decode-{run}'
     folder.mkdir(exist_ok=True)
     for pos in range(0,len(ids),16):
         if blocked():

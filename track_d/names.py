@@ -22,7 +22,7 @@ def simp(row,i):
     return [(a,0) for a in actions+['']*(8-len(actions))]
 
 
-def replay(arm,folder,rows,output=DEST):
+def replay(arm,folder,rows,output=DEST,verifier=certify):
     path=output/f'{arm}-replay.json'
     if path.exists():
         return
@@ -38,7 +38,7 @@ def replay(arm,folder,rows,output=DEST):
             if result['why']=='verified':
                 if blocked():
                     raise SystemExit('paused')
-                again=certify(prefix,row['decl'],result['action'])
+                again=verifier(prefix,row['decl'],result['action'])
                 verified.append(dict(i=i,slot=job.stem,again=again))
     if set(info['solved'])!={r['i'] for r in verified}:
         raise ValueError('missing slots')
