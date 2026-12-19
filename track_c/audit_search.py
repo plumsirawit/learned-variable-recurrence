@@ -21,8 +21,18 @@ def load_function(path, name, **bindings):
 
 
 def main():
+    # Historical negative control, including after upstream repaired the harness.
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        for name in ("m4_search", "fail_extract"):
+            (base / f"{name}.py").write_bytes(subprocess.check_output(
+                ["git", "show", f"8053b2cf97695e048f50180c680d528bfb106d99daf4c9d4789cd93aac5cae26:scripts/{name}.py"]))
+        reproduce(base)
+
+
+def reproduce(base):
     stats = {}
-    search = load_function("scripts/m4_search.py", "search", STATS=stats, time=time)
+    search = load_function(str(base / "m4_search.py"), "search", STATS=stats, time=time)
     policy = SimpleNamespace(sample=lambda *_: [("slow", -1.), ("close", -2.)])
     spec = {"track": "auto", "log_fail": True}
 
@@ -56,7 +66,7 @@ def main():
         inp, out = Path(d) / "tree.gz", Path(d) / "attempts.gz"
         with gzip.open(inp, "wt") as f:
             f.write(json.dumps(tree) + "\n")
-        subprocess.run([sys.executable, "scripts/fail_extract.py", out, inp], check=True)
+        subprocess.run([sys.executable, str(base / "fail_extract.py"), out, inp], check=True)
         with gzip.open(out, "rt") as f:
             rows = list(f)
         print("Actual calls, extracted rows:", stats["run"], len(rows))

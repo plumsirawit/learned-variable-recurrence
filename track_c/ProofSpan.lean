@@ -17,6 +17,7 @@ def observe : CommandElab := fun stx => do
       ("id", toJson (d[1].getPos? true |>.map (·.byteIdx))),
       ("assign", toJson (value[0].getPos? true |>.map (·.byteIdx))),
       ("body", toJson (value[1].getPos? true |>.map (·.byteIdx))),
+      ("tail", toJson (value[1].getTailPos? true |>.map (·.byteIdx))),
       ("kind", toJson (toString value.getKind)),
       ("direct", toJson direct)]
     IO.println s!"SPAN {row.compress}"
