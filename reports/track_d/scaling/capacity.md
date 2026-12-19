@@ -38,3 +38,9 @@ The three-site smoke encountered an incomplete header at local index 1. The hist
 Historical audit through d5c1d4e. No known verified positive had an unbalanced extracted header. Unbalanced counts were 1/96 initial, 5/192 incremental, 5/512 calibration, 2/512 scale, 1/512 replication and 7/768 direct. The two train panels had 9/1,024 and 144/16,384 respectively. The sample populations and earlier scores remain unchanged. Calibration loss uses aligned goal strings, without compiling headers.
 
 Identifier scoring uses a multiset intersection after dropping the first identifier and a fixed list of common Lean keywords and placeholders, with exact spelling and qualification. Unseen means absent from all target identifier multisets actually sampled in this run. Visibility refers to the truncated goal input. Neither is a proof that an identifier resolved to the intended declaration.
+
+### Reference and controls
+
+The 11.33M T reference selected 0.001 with 0.64925 nats/action token versus 0.65851 at 0.0003. The v1 reference with the same example count and learning-rate sweep selected 0.001 at 0.75192. More data diversity reduced calibration NLL by 13.7%, despite v2 seeing slightly fewer action tokens. No causal claim about reasoning. Reference ticket 0.1904 exclusive hours, accounted once in the E9-wide-T ledger row.
+
+On 512 new sites from 178 development files, 56 close with aesop or grind. Including direct plain simp and four name slots raises this to 69. The same controls with the fixed finisher reach 74. In isolation, the first name slot changes 229 open states, directly closes 15 and adds 20 through the finisher. All instrumented closure counts agree with independent double checks. The oracle-free controls took 8,808 CPU seconds including instrumentation.

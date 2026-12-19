@@ -64,3 +64,5 @@ E14. `THREADS=1 CORES=15 bash track_d/cpu.sh track_d.capacity` generates the dra
 E14 controls. After building TrackDProbe, run `THREADS=1 CORES=12-15,26-27 bash track_d/cpu.sh track_d.capacity_panel`. The seven invalid headers remain flagged and count against every approach. Diagnostic Lean parsing and tactic application are separate from standalone and follow-up cold verifications.
 
 E14 metrics. `timeout 18h bash track_d/capacity_watch.sh` waits for complete fits and control checks, then runs primary, paired and any extended readouts, sequentially on the same six CPU cores. For a completed phase use the saved records. For interrupted verification re-run the watcher with exactly the same source and training hashes. The historical unbalanced-header survey is `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.header_audit`.
+
+Run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.capacity_report primary paired more` after all E14 phases. Omit unfinished phases (or all for control counts). Counts use actual verified results only. Shared CPU checks are charged once in the ledger and separately as if standalone for each model's marginal cost.
