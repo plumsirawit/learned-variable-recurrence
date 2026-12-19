@@ -185,3 +185,4 @@ D1-E15-S17-generate	bc84982	complete	260.84	0.0775	279	17	8192_greedy	novel-S17.
 D1-E15-S29-generate	bc84982	complete	257.92	0.0766	276	29	8192_greedy	novel-S29.log
 D1-E18b-native	86dbe01	complete	5.27	0	643.76	-	146_of_151_client_cpu_only	port-native.log
 D1-E18b-fullnames	86dbe01	complete	0.62	0	19.94	-	5_of_5_client_cpu_only	port-fullnames.log
+D1-E18b-audit	37b0bf1	complete	9.39	0	9.39	-	0_visible_short_choice	axiom-audit.log
