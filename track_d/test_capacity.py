@@ -35,3 +35,21 @@ class Capacity(unittest.TestCase):
                 (Path(path)/'toy/last.pt').write_bytes(b'checkpoint')
                 self.assertEqual(generate('toy',[],[],output=Path(path)),{})
                 self.assertTrue((Path(path)/'decode-toy').is_dir())
+
+    def test_open_states(self):
+        import json
+        from types import SimpleNamespace
+        from .transition import classify,mentions
+        self.assertTrue(mentions('Foo.one','simp [Bar.one]'))
+        self.assertTrue(mentions('Foo.one','rw [one]'))
+        self.assertFalse(mentions('Foo.one','rw [one_two]'))
+        msg=dict(kind='Tactic.unsolvedGoals',data='unsolved goals\n⊢ True',severity='error',pos={'line':5})
+        proc=SimpleNamespace(returncode=1,stdout=json.dumps(msg),stderr='')
+        self.assertEqual(classify(proc,5),'open')
+        self.assertEqual(classify(proc,4),'other_error')
+        proc.stdout+='\n'+json.dumps(dict(msg,kind='other'))
+        self.assertEqual(classify(proc,5),'other_error')
+        proc.stdout=json.dumps(dict(msg,data='sorry ⊢ True'))
+        self.assertEqual(classify(proc,5),'admission_warning')
+        proc.stdout='unstructured'
+        self.assertEqual(classify(proc,5),'unstructured')
