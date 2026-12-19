@@ -51,7 +51,7 @@ def report():
     rows=train_roots()
     correction=load(ROOT/'yield-screen/reconciled.json')
     recheck=load(ROOT/'recheck.json')
-    if correction['key']!=recheck['stats']['key']:
+    if correction['key']!=recheck['key']:
         raise ValueError('misaligned E2')
     fixed=set()
     for i in range(N):
