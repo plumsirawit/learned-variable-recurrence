@@ -1,0 +1,106 @@
+{
+  "manifest": "79a74d42901e4487e4dabb22fd5002dfa155deeeb78b60eb0d4a3866cb2e9189",
+  "planned": 3855,
+  "files": {
+    "ok": 1518,
+    "compile": 12,
+    "coverage": 6
+  },
+  "complete": 0.98828125,
+  "modules": 1518,
+  "n": 3805,
+  "duplicates": 2,
+  "verified_union": 380,
+  "menu": [
+    "rfl",
+    "assumption",
+    "omega",
+    "grind",
+    "simp_all",
+    "solve_by_elim",
+    "aesop",
+    "simp"
+  ],
+  "totals": {
+    "aesop": {
+      "solved": 337.0,
+      "calls": 3805.0,
+      "hb": 2137246367.0,
+      "policy_s": 253.89823546899981,
+      "clean_s": 449.6855096740255,
+      "combined_s": 703.5837451430258,
+      "file_s": 2734.402547758924,
+      "file_plus_clean_s": 3184.0880574329494
+    },
+    "route": {
+      "solved": 301.0,
+      "calls": 4239.0,
+      "hb": 1092848701.0,
+      "policy_s": 141.45954441600026,
+      "clean_s": 369.67003318397474,
+      "combined_s": 511.129577599973,
+      "file_s": 2624.595483783007,
+      "file_plus_clean_s": 2994.2655169669815
+    }
+  },
+  "counts": {
+    "replays": 832,
+    "joint": 8044,
+    "mismatch": 0,
+    "feature_hb": 3072004,
+    "feature_s": 0.8765903670000021,
+    "medium": 2181,
+    "small": 447,
+    "large": 1177,
+    "rejected": 9,
+    "actual_clean_s": 1039.1328155049487
+  },
+  "hb": {
+    "expected": 237.82196568002487,
+    "work": 1092848701.0,
+    "left": [
+      7,
+      0
+    ],
+    "right": [
+      6
+    ],
+    "right_weight": 0.3952558882928346,
+    "maximum": 380.0,
+    "gap_pp": 1.660395120104471,
+    "lo": 0.8581167506603459,
+    "hi": 2.379211926207814
+  },
+  "time": {
+    "expected": 273.2967139119851,
+    "work": 511.1295775999753,
+    "left": [
+      4,
+      0
+    ],
+    "right": [
+      0,
+      6
+    ],
+    "right_weight": 0.5021817199410668,
+    "maximum": 380.0,
+    "gap_pp": 0.7280758498821267,
+    "lo": 0.300033300596087,
+    "hi": 1.1170784663825082
+  },
+  "switches": [
+    9,
+    45
+  ],
+  "by_order": [
+    252,
+    254,
+    251,
+    254,
+    255,
+    252
+  ],
+  "underpowered": false,
+  "consistent": false,
+  "passed": false
+}

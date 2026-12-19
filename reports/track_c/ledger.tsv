@@ -1,0 +1,147 @@
+id	commit	phase	status	notes
+build1	pre-d7b7a0b	compile	failed	Lean syntax, exception tag and lift corrected before evaluation
+build2	pre-d7b7a0b	train smoke	ok	32 train declarations, original type hash replaced before main run
+submit1	d7b7a0b	C01	rejected	Euler requires mem-per-cpu, no job created
+C00	a645117	control flow	passed	Restart mock left 3 stale calls, 2 real search calls produced 0 attempt rows
+25306025	12c3b6c	C01 collection	running	Lean 4.35.0, 1 CPU 6G 45m cap
+25306155	767d2b2	C01 analysis	dependency	1 CPU 3G 30m cap, afterok 25306025
+25306521	850157a	C02 schedule	dependency	1 CPU 3G 30m cap, afterok 25306025, 50 brute-force checks passed
+25306689	working tree pre-C03	C03 smoke	submitted	1 CPU 2G 8m cap seed 101, 200 pairs, 5/cell, no test metrics reviewed
+25306689	1b52b85	C03 smoke	success	777 training action rows, both sizes saved, digests checked, no outcome read
+25306853	f08211f	C03 grid	submitted	3 CPUs 6G 235m cap, 3 seeds, 2 widths, 3 data sizes
+25306974	949b1eb	C04 router	dependency	1 CPU 3G 30m cap, afterok 25306025, toy test passed as script after import invocation fixed
+25306853	df9bafa	C03 grid	negative	171s elapsed 489.435 CPU-s 408908 KiB peak. High 46.6 vs union 56.6, beam 47.4. experiments/C03.json
+25306025	12c3b6c	C01 collection	success	44852 declarations, 1286s elapsed 1268.874 CPU-s 3086024 KiB peak
+25307177	pre-C05	C05 smoke	submitted	1 CPU 4G 10m cap, tiny disjoint kernel certificate test
+25306155	6de4df2	C01 analysis	invalid	Private helper rejection in collection, retain output locally
+25306521	6de4df2	C02 schedule	invalid	Private helper rejection, uncorrected oracle 0.1442%, invalid for inference
+25307234	6de4df2	C01S	invalid	28759 source matches before deduplication, same defect
+25306974	6de4df2	C04	oom	3 GiB exceeded after 84s, same checker defect
+25307177	428549a	C05 smoke	success	15 small goals compiled
+25307261	6de4df2	C05 full	running	One CPU 4G 235m cap, per-batch certificates
+25307261	6de4df2	C05 full	positive	351s elapsed 313.573 CPU-s 826172 KiB peak, 4345 Lean witnesses, experiments/C05.json
+25307581	dae786e	C01R	running	4 CPUs 20G 45m cap, matched manifest required
+25307621	dae786e	C01R analysis	dependency	1 CPU 3G 30m
+25307631	dae786e	C02R	dependency	1 CPU 3G 30m
+25307634	dae786e	C01SR	dependency	1 CPU 4G 45m
+25307636	dae786e	C04R	dependency	1 CPU 10G 30m
+25307753	pre-C06	C06 smoke	submitted	1 CPU 6G 10m cap. Toy transitivity checked on left and right
+25307753	dae786e	C06 smoke	success	16 named goals, 13 eligible, 24 changes, no closures
+25307835	25aee76	C06 full	running	1 CPU 6G 235m cap, source metadata 25307234.raw
+25307951	pre-C07	C07 smoke	submitted	1 CPU 4G 5m cap. Join tests passed
+25307581	dae786e	C01R	success	44852 names, same type keys. 310s elapsed, 1145.073 CPU-s, 3746368 KiB peak
+25307631	25aee76	C02R	negative	1.38% oracle ceiling, corrected sensitivity 1.80%
+25307636	25aee76	C04R	negative	0.25% F saving vs X at lower recall, 336576 KiB peak
+25307835	25aee76	C06	negative	45 vs 31 in 3093, misses cost and magnitude. Bootstrap seed differs, replay registered seed
+25307951	371c0f7	C07 smoke	success	Two widths both readout sizes on toy paths
+25308064	371c0f7	C07 full	submitted	3 CPUs 12G 11h45 cap. Three seeds
+25308112	pre-C06-CI	C06 intervals	submitted	Recompute with protocol seed 20261220
+25308112	pre-C06-CI	C06 intervals	success	Only interval endpoints changed, registered seed 20261220
+25307621	25aee76	C01R analysis	negative	F−X +0.237 pp, less than 1 pp
+25307634	25aee76	C01SR	negative	F−X −0.143 pp, 334s elapsed, 327.154 CPU-s, 288240 KiB peak
+25308248	pre-C08	Mathlib preparation	failed	Compute node cannot reach GitHub, split staging and build
+25308485	pre-C08	Mathlib build	submitted	Pinned rc2 and manifest staged on scratch, 4 CPU 16G 90m cap
+25308064	371c0f7	C07 full	negative	M 43.17%, root 43.60%, oracle 59.87%. 534s elapsed 1557.425 CPU-s 579904 KiB peak
+25308485	bb975e3 + staged script	Mathlib build	success	114s elapsed 81.447 CPU-s 3050752 KiB peak. Script in 0e5636f
+25308737	0e5636f	Mathlib unpack	submitted	Official download-only transfer 9165/9165. Test import required
+25308770	b585103	C08 smoke	dependency	afterok 25308737, 2 CPU 14G 30min cap
+25308889	144fc7f	C09S	negative	86s elapsed 70.065 CPU-s 239724 KiB peak. Joint 1049.7, fixed 1108, exhaustive 1157
+25308770	b585103	C08 smoke	replaced	Pending dependency cancelled after cache decompression, use local disk to avoid cold imports
+25309700	8bab7c1	C08 local smoke	submitted	2 CPUs, 14G, 60G temporary, 1h cap
+25309700	8bab7c1	C08 local smoke	failed	Lake lists an unused Cli path absent on disk. Skip only that path if absent
+toy-C10	pre-C10	C10 rounding	fixed	First j with round(j/20*2)=2 is 15, corrected toy assertion before readout
+25309994	cd5877b	C08 local smoke	submitted	Corrected package staging, 2 CPU 14G 60G temporary
+25309996	cd5877b	C10	negative	41.8% gap recovery at 1.64x scored rows on length 15. 15s elapsed 6.56 CPU-s
+25309994	cd5877b	C08 local smoke	failed	Observer regression passed but generated Mathlib directory shadowed dependency .oleans. No outcomes. Frozen manifest hash 04513b8bd82f35c3fe0e686ea21b0ad38e0dc5c29879c9ea4e0ae53e92cfffd0
+25308737	b585103	Mathlib unpack	partial	9164 unpacked, 1 already present. Cancelled redundant full-library cold import after four actual files passed
+25310842	fd55016	C08 guarded	running	4/4 smoke files passed 47 sites, 1024 main files 23121 planned sites 4 CPU 28G 60G temporary
+25311760	fd55016	C08 routing	dependency	afterok 25310842, 1 CPU 8G 90min cap
+25311779	fd55016	C09 Mathlib	dependency	afterok 25310842, 1 CPU 5G 90min cap
+25311955	dcf92cc	C11S	submitted	Exact static envelope and C09 replay, 1 CPU 4G 30min
+25311957	dcf92cc	C11 Mathlib	dependency	afterok 25311779, 1 CPU 4G 30min
+25311955	dcf92cc	C11S	negative	I1 minus envelope −0.186 pp. All C09S arm totals reproduced. J +0.641 secondary
+25313622	4100cd1	C00 upstream fixture	submitted	2 CPUs 20G 60G temporary 1h cap. Public four-line functional reproduction only
+C00b	1fc45e4	guard audit	reproduced	Prefix construction across epochs and missing line in extracted record. See handoff proposal
+25313622	4100cd1	C00 upstream fixture	failed	3/4 verified on control, failed attempts have no kind. Record missing fields explicitly in repetition
+25310842	fd55016	C08 collection	success	1698s elapsed 5892 CPU-s 12282916 KiB peak. 990/1024 files complete
+25311779	2c45eb7	C09 Mathlib	negative	60s elapsed 50.875 CPU-s 253836 KiB peak. 154/155 reachable with fixed pair
+25311957	2c45eb7	C11 Mathlib	negative	All C09 totals reproduced. I1 minus envelope −0.374 pp, no learned point above envelope
+25313956	9add547	C00 upstream fixture	retry	Explicit accounting of missing failure kinds
+25311760	2c45eb7	C08 routing	negative	315s elapsed 300.627 CPU-s 284808 KiB. Size misses recall, count retains 61/63. Host mail accepted
+25314300	9839821	C12 collection	submitted	4 CPU 28G 60G temporary, disjoint C08 manifest suffix, composed-term tests before smoke
+toy-C12	pre-C12-report	analysis	fixed	Toy K/R loss requires a live residual because K falls back to R otherwise. Corrected fixture, all checks passed
+25314595	b304750	C13 transfer	dependency	afterok 25314300, 1 CPU 6G 1h cap
+25314596	b304750	C12 policies	dependency	afterok 25314300, 1 CPU 6G 1h cap
+25313956	9add547	C00 functional reproduction	success	3/0/3/3 verified, 186 candidate logs. 423s elapsed 298.638 CPU-s 16051236 KiB peak
+25314300	8a2ea23	C12 collection	complete	992/1024 files, 22315 retained, 1559s elapsed 5403 CPU-s
+25314596	8a2ea23	C12 policies	negative	F 309.67 vs root2 447. K vs R gains 28 loses 0 below discordance floor
+25314595	8a2ea23	C13 transfer	failed	47.03% saved, 386/405 exclusive retained, recall lower 89.63%
+25316757	9dfdde1	C14 collection	submitted	4 CPU 28G 60G temporary, verify prior manifests before proceeding
+25316948	bc90088	C14 policies	dependency	afterok 25316757, 1 CPU 6G 1h cap
+25317073	1241982	C15 yield	dependency	afterok 25316757, 1 CPU 6G 1h cap, training on C12 only
+smoke-C14	88efb6c	C14 integration	success	4/4 files 114 sites, 975 remaining eligible files with 23289 planned sites
+mock-b2396a5	b2396a5	C00 accounting	reproduced	Current guards passed simulations. Per-search reset drops initial setup counters
+toy-C16	2ebb430	identity	local pass	All length-five words and reachable equivalents checked against independent potential and BFS
+25317306	2ebb430	C16 smoke	submitted	3 CPU 6G 8m, 12 toy problems, check full rematching after each transport
+25317329	2ebb430	C16 grid	dependency	afterok 25317306, 3 CPU 6G 235m, 3 seeds and 3 size/data settings
+25317306	2ebb430	C16 smoke	success	All worker and summary files present
+25317329	2ebb430	C16 grid	passed	E 89.63 R 45.53 W 29.63 H 75.00. E scored 74% of R rows. H 4.71x faster. 272s elapsed 638.87 CPU-s
+25317928	296d2d7	C16V verification	submitted	Single CPU replay, Lean 4.35.0 kernel certificates and matched-time A-star control
+25317979	pre-C17	C17 inventory	success	2673 files 10118 sites, 1119 files with at least three. No outcomes
+25318022	pre-C17	C17 regression	submitted	Lean 4.37.0-rc2 toy two-step order checks before collection
+25318022	2affea8	C17 regression	success	Two action orders, non-equation, early closure and unknown term checked
+25318113	2affea8	C17 collection	submitted	3 CPU 18G 60G temporary. Only after successful toy checks
+25318200	6d30a31	C17 analysis	dependency	1 CPU 4G 30m afterok 25318113
+25318113	6d30a31	C17 smoke	passed	4/4 files 31 root sites 36 partial 87 errors 1 multi. Main 1115 files 7943 sites
+25317928	296d2d7	C16V audit	success	2373 distinct Lean proofs compiled. A-star 955/1000 1.088s vs E 896.3/1000 1.282s. No solver advantage
+toy-C18	c603385	projection	success	Exhaustive length 5 B+4 and length 4 B+5. Bound dominance, consistency, incremental updates and optimal replay
+25318591	c603385	C18 grid	submitted	One CPU 5G 235m cap. Frozen sibling ranking on unseen strand count. P and H conventional search controls
+25316757	88efb6c	C14 collection	complete	948/975 files, 22549 fresh roots, 2080s elapsed 7337 CPU-s
+25316948	74c3406	C14 replication	mixed	K-R +0.426pp below 0.5. Count passed 44.16% saved, 431/446 exclusive recall
+25317073	74c3406	C15 learning	negative	D 0.7561 vs L 0.7635, trails static by 113.22 solves at half tail. 195s elapsed 182.37 CPU-s
+25318591	74c3406	C18 search	negative	PE beats P by 0.8 pp but costs 3.12x. P tight 462/500 B+5, 371/500 B+4
+25319005	26ef100	C19 toy	success	Real Lean early, keep and skip decisions passed
+25319112	26ef100	C19 live	submitted	After toy success, three CPUs 18G temporary 60G, separate clean replays for claimed successes
+toy-C19	3fde056	C19 cost checks	corrected	First fixture shared its action list between arms. Isolated the lists and asserted reported labels independently. Failure and mismatch tests pass
+25319231	3fde056	C19 analysis	dependency	1 CPU 3G 20m afterok 25319112
+25319340	2b993f5	regression	success	All shell syntax checks, toy Python scripts, pinned reproductions and report format checks passed
+25319112	2b993f5	C19 smoke	success	4/4 files 20 sites. 1024 main files 5408 sites, alternating first arm
+25318113	6d30a31	C17 collection	complete	1081/1115, 4778 equations retained, 1762s elapsed 4631 CPU-s
+25318200	2aaa567	C17 transfer	negative	784.67 exact vs 784.33 masked, 788 shuffled, 85 mixed. 18s elapsed 10.39 CPU-s
+25319882	2aaa567	C20 conditional	negative	1336.81 net proofs, surpasses own diagonal by 0.280/100 but loses to linear and bin controls
+25320323	277c8ff	C21 inventory	complete	2041 project-train files with 5050 eligible starts outside prior collection manifests
+25320421	6d1dd1e	C21 toy	success	Eight actions, parser fallback, complementary schedule, early closure and high-count control
+25320458	6d1dd1e	C21 real	submitted	3 CPUs 18G 60G temporary. Balance six orders. Reserve 501 sparse train files
+25320522	97f799a	C21 report	dependency	1 CPU 5G 20m afterok 25320458, fresh compilation charged in second envelope
+25319112	2b993f5	C19 collection	complete	1013 paired files, 5352 starts, 228 clean compiles. 2008s elapsed 5222 CPU-s
+25319231	cec7b83	C19 readout	failed	Lean product count metadata nested, not flat. No result. C19 and C21 readers and tests fixed in 0641e78
+25321485	0641e78	C19 readout	underpowered	59 exclusive positives, 54 retained, two shared clean replay failures. Saved 54.97% of policy heartbeats
+25321549	working-tree	C19 diagnostics	submitted	Inspect only failed clean compiler logs
+mock-b692988	b692988	C00 per-file logging	success	Guarded setup retry, persistent restart and exception retained across simulated search reset
+25320458	cec7b83	C21 smoke	success	4/4 files, 11 sites, 1536 main files with 3855 sites
+25321549	f1da119	C19 diagnostics	confirmed	Two unexpected-EOF failures on nested haveI assignments in OverAdjunction
+25321715	1b64be3	C00P audit	submitted	Six source manifests, no outcome access
+toy-C00P	post-1b64be3	scanner	corrected	Removal initially left an extra space. Restored exact original whitespace for inline and multiline cases. Flags unchanged
+25321715	1b64be3	C00P syntax	complete	C08 559, C12 503, C14 554, C17 94, C19 159, C21 144 flagged before exclusions. Broad filter includes incidental if/by
+25321880	78173a4	C00P primary	submitted	Recheck C13 C14 C17 C19. C17 refit. Preserve cutoff 40
+25321891	78173a4	C00P early	submitted	C08 C09 C11 refits
+25321892	78173a4	C00P fit	submitted	C12 C15 C20 refits
+25321893	78173a4	C00P late	dependency	afterok 25320522, same C21 outcomes excluding flagged source starts
+25321880	78173a4	C00P primary	complete	C13 threshold sensitive, original failure stands. C14b survives 402/415. C17 negative. C19 49/54 and no remaining replay failures
+25321891	78173a4	C00P early	complete	C08 cutoff 40 unchanged. C08 learned, C09, C11 remain negative
+25321892	78173a4	C00P refits	complete	C12, C15 and C20 learned decisions remain negative. All C20 count bins unchanged
+25322758	43b7b30	regression	passed	All Track C smoke tests, shell syntax and existing report formats
+25320458	cec7b83	C21 collection	complete	1518/1536 paired files, 3805 starts. Launched from 6d1dd1e
+25320522	43b7b30	C21 original	failed	823/832 clean checks below 99%. 301 verified. Both cost advantages survive, original decision fails
+25321893	43b7b30	C00P late	complete	3661 retained sites, 806/806 clean checks. 293 verified vs 233.10 expected at matched policy heartbeats and 270.47 at combined time. Unrestricted aesop 326
+25324834	43b7b30	C21 diagnosis	complete	Nine missing-field errors across four where declarations flagged by source-only scan
+25325109	fb74fea	C00S fixture	complete	Lean positions distinguish direct, nested and structure syntax. Fixture launched from worktree before first commit
+25325226	47f000e	C00S Mathlib	submitted	Five known and forty stratified old files. No policy calls
+25325227	47f000e	regression	passed	Includes UTF-8 offset, absent and ambiguous declaration and wrong body tests
+25325226	8f02db8	C00S Mathlib	complete	44/45 compiled. 6/6 known bad placements detected. 150 direct retained, 10 direct excluded, 25 displaced excluded, 5 unavailable
+25330814	46574fc	integration fixture	failed	Temporary Mathlib source shadowed compiled dependencies. No candidate calls
+25331040	62c0d58	integration fixture	passed	16 exact spans after isolating temporary sources. Submitted from worktree before commit
+25331128	62c0d58	integration regression	passed	Track C checks and all 32 upstream tests
+25331139	d6d55df	harness-v2 integration	complete	128 train declarations, 896 logged slots, 763 calls. 19/19 checks accepted. One wholly unavailable observer, 3 unavailable v2 prefixes
+25331747	fa8682a	integration regression	passed	Track C checks including generator fixtures and prefix recovery guard. Upstream 32 passed
+25331746	fa8682a	integration recovery	complete	16/16 recovered using successful feature prefix. 125/128 complete, 875/896 calls, 19/19 clean full-file compiles on 8 declarations. 3 v2 handles unavailable
