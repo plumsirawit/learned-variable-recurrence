@@ -14,4 +14,4 @@ git rev-parse HEAD
 libs=$(cat "$base/lean-path")
 export LEAN_PATH="${libs//"$base"/"$tree"}"
 export LEAN_NUM_THREADS=1
-python3 track_c/pilot.py "track_c/runs/pilot-$SLURM_JOB_ID" --euler "$tree"
+python3 track_c/pilot.py "track_c/runs/pilot-$SLURM_JOB_ID" --euler "$tree" "$@"

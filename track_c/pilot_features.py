@@ -13,15 +13,22 @@ from site_guard import patch_safe
 HERE = Path(__file__).resolve().parent
 
 
-def run_lean(m4, tmp, args, euler):
+class CompileError(RuntimeError):
+    def __init__(self, log):
+        self.log = log
+        self.errors = [s[:320] for s in log.splitlines() if re.search(r"\.lean:\d+:\d+: error", s)]
+        super().__init__(self.errors[:4] or log[-600:])
+
+
+def run_lean(m4, tmp, args, euler, source=False):
     env = dict(m4.ENV, LEAN_PATH=os.pathsep.join(filter(None, [str(tmp), m4.ENV.get("LEAN_PATH")])))
     command = [] if euler else ["lake", "env"]
     cwd = tmp if euler else Path(m4.LEAN) / "prover"
-    root = tmp / "source" if "-DElab.async=false" in args else tmp
+    root = tmp / "source" if source else tmp
     proc = subprocess.run(command + ["lean", "-j1", f"--root={root}", *args],
                           cwd=cwd, env=env, capture_output=True, text=True, timeout=300)
     if proc.returncode:
-        raise RuntimeError((proc.stdout + proc.stderr)[-1800:])
+        raise CompileError(proc.stdout + proc.stderr)
     return proc.stdout
 
 
@@ -67,6 +74,23 @@ def bounds(text, start, tail_byte):
     return point(start), point(end)
 
 
+def observer_prefix(patched, expected, error):
+    ident, assign, body, _, _ = expected[max(expected)]
+    matches = [json.loads(s[5:]) for s in error.log.splitlines() if s.startswith("SPAN ")]
+    matches = [s for s in matches if s["id"] == ident]
+    if len(matches) != 1 or not error.errors:
+        raise error
+    row = matches[0]
+    if not (row["direct"] and row["assign"] == assign and row["body"] == body
+            and row["tail"] is not None and body < row["tail"] < len(patched.encode())):
+        raise error
+    prefix = patched.encode()[:row["tail"]].decode()
+    first_error = min(int(re.search(r"\.lean:(\d+):", x)[1]) for x in error.errors)
+    if first_error <= prefix.count("\n") + 1:
+        raise error
+    return prefix + "\n"
+
+
 def extract(m4, tmp, rel, selected, euler):
     started = time.monotonic()
     text = (m4.MATHLIB / rel).read_text()
@@ -74,7 +98,17 @@ def extract(m4, tmp, rel, selected, euler):
     src = tmp / "source" / rel
     src.parent.mkdir(parents=True, exist_ok=True)
     src.write_text(patched)
-    log = run_lean(m4, tmp, ["-DElab.async=false", str(src)], euler)
+    args = ["-DElab.async=false", str(src)]
+    retry = None
+    try:
+        log = run_lean(m4, tmp, args, euler, source=True)
+    except CompileError as err:
+        # Never consume feature values from a failed elaboration. A later declaration
+        # may fail in the instrumented copy. Recompile through the last selected proof.
+        prefix = observer_prefix(patched, expected, err)
+        src.write_text(prefix)
+        retry = dict(through_line=max(selected), errors=err.errors)
+        log = run_lean(m4, tmp, args, euler, source=True)
     spans, features = defaultdict(list), defaultdict(list)
     for line in log.splitlines():
         if line.startswith("SPAN "):
@@ -92,5 +126,5 @@ def extract(m4, tmp, rel, selected, euler):
                 and span["tail"] is not None):
             continue
         pos, end = bounds(text, start, span["tail"] - shift)
-        observed[line] = dict(features[line][0], pos=pos, end=end)
+        observed[line] = dict(features[line][0], pos=pos, end=end, observer_retry=retry)
     return observed, time.monotonic() - started

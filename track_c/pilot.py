@@ -230,7 +230,37 @@ def instrument(m, tmp, group, euler, logs):
     print(rel, len(found), len(records), sum(r["complete"] for r in records), problem, flush=True)
 
 
-def run(out, euler):
+LOGS = ("slates", "calls", "results", "setup", "files")
+
+
+def carry_forward(parent, metadata):
+    """One retry for a wholly unavailable sidecar only. No repeat policy calls."""
+    from pilot_validate import validate
+    summary = json.loads((parent/"summary.json").read_text())
+    if ("parent" in summary or any(summary[k] != metadata[k] for k in
+            ("manifest", "mode", "seed", "machine", "harness_sha256", "schema"))):
+        raise ValueError("incompatible pilot parent")
+    for k,v in validate(parent).items():
+        if summary[k] != v:
+            raise ValueError(f"parent summary mismatch {k}")
+    saved = defaultdict(lambda: defaultdict(list))
+    for name in LOGS:
+        for line in (parent/f"{name}.jsonl").read_text().splitlines():
+            row = json.loads(line)
+            saved[row["file"]][name].append(row)
+    missing = [rel for rel,logs in saved.items() if
+               all(r["feature"] is None for r in logs["slates"]) and
+               all(not r["called"] and r["kind"] == "missing_feature_or_session" for r in logs["calls"])]
+    if not missing:
+        raise ValueError("no wholly unobserved file to recover")
+    lost = sum(saved.pop(rel)["files"][0]["clocks"]["file_s"] for rel in missing)
+    metadata["parent"] = dict(revision=summary["revision"], driver_s=summary["driver_s"],
+                              retried=missing, discarded_file_s=lost,
+                              summary_sha256=sha((parent/"summary.json").read_text()))
+    return saved
+
+
+def run(out, euler, parent=None):
     from pilot_validate import validate
     t = now()
     if stopped():
@@ -246,6 +276,7 @@ def run(out, euler):
     metadata = dict(revision=version, seed=SEED, manifest=manifest.MANIFEST, schema=1,
                     mode="train_prefix_auto", machine="Euler" if euler else "Ribeiro",
                     harness_sha256=sha((ROOT/"scripts/m4_search.py").read_text()))
+    saved = carry_forward(parent, metadata) if parent else {}
     (out/"manifest.json").write_text(json.dumps(items, indent=2))
     (out/"run.json").write_text(json.dumps(metadata, indent=2))
     with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
@@ -254,16 +285,22 @@ def run(out, euler):
         features.build(m, tmp, euler)
         build_s = now() - start
         logs = {name:stack.enter_context((out/f"{name}.jsonl").open("x"))
-                for name in ("slates", "calls", "results", "setup", "files")}
+                for name in LOGS}
         m.SETUP_F = logs["setup"]
         try:
-            for group in groups.values():
-                instrument(m, tmp, group, euler, logs)
+            for rel, group in groups.items():
+                if rel in saved:
+                    for name, records in saved[rel].items():
+                        for record in records:
+                            emit(logs[name], record)
+                else:
+                    instrument(m, tmp, group, euler, logs)
         finally:
             m.SETUP_F = None
     summary = validate(out)
     summary.update(metadata, build_s=build_s, driver_s=now()-t,
                    child_maxrss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
+    summary["total_driver_s"] = summary["driver_s"] + metadata.get("parent", {}).get("driver_s", 0.)
     (out/"summary.json").write_text(json.dumps(summary, indent=2)+"\n")
     print(json.dumps(summary), flush=True)
     if not summary["complete_roots"] or not summary["verifications"]:
@@ -274,5 +311,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--euler", type=Path, help="staged job tree, otherwise use native Ribeiro hooks")
+    parser.add_argument("--recover", type=Path, help="completed run with wholly missing sidecar files")
     args = parser.parse_args()
-    run(args.out, args.euler)
+    run(args.out, args.euler, args.recover)

@@ -32,7 +32,7 @@ tr ':' '\n' < "$base/lean-path" | while read -r lib; do
 done
 date -Is
 if [[ $1 == pilot ]]; then
-  exec bash track_c/pilot_euler.sh
+  exec bash track_c/pilot_euler.sh "${@:2}"
 fi
 if [[ $1 == span ]]; then
   exec bash track_c/span.sh "${@:2}"

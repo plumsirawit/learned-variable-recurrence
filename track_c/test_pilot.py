@@ -65,3 +65,19 @@ with patch.object(m,"Repl",return_value=Fake()), patch.object(m,"file_states_tx"
     assert replay({"test":[0,1]}, outcomes)["test"]["used"]==[0]
     assert not replay({"test":[3,4]}, outcomes)["test"]["observed"]
 print("Harness-v2 integration controls, verification, epoch, fallback and occurrence checks passed")
+
+from pilot_features import CompileError, observer_prefix
+
+sample = "lemma α : True := by trivial\nlater\n"
+tail = len(sample.splitlines()[0].encode())
+span = dict(id=6, assign=16, body=19, tail=tail, direct=True)
+def diagnostic(where):
+    return CompileError("SPAN "+json.dumps(span)+f"\nFixture.lean:{where}:1: error: broken")
+expected = {1:(6,16,19,22,0)}
+assert observer_prefix(sample, expected, diagnostic(2)) == sample.splitlines()[0]+"\n"
+try:
+    observer_prefix(sample, expected, diagnostic(1))
+except CompileError:
+    pass
+else:
+    raise AssertionError("accepted an error inside the requested prefix")
