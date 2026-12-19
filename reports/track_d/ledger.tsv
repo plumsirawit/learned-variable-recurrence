@@ -78,3 +78,4 @@ D0-E3-control	7108df2	running	NA	0	NA	-	pending	valid-checks/symbolic
 D0-E3-Distill	7108df2	queued	NA	NA	NA	20261219	pending	valid/Distill
 D1-E8a	2cc79d8	running	NA	0	NA	17	pending	cleanup
 D1-data-v2	b50600f	complete	21.40	0	21.40	-	242041_pairs	data-v2/trace_manifest.json
+D1-E5-memory	2cc79d8+replay	complete	27.18	0	27.27	-	0/10	memory-check.json

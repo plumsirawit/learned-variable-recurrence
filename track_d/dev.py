@@ -75,14 +75,14 @@ def certify(prefix, name, tac):
     return _compile(prefix,name,tac)
 
 
-def _compile(prefix,name,tac):
+def _compile(prefix,name,tac,*,address_gib=24):
     code = prefix+tac+'\n#print axioms '+name+'\n'
     begin = time.monotonic()
     with tempfile.NamedTemporaryFile('w',dir=ROOT,suffix='.lean') as f:
         f.write(code)
         f.flush()
         try:
-            p = subprocess.run(['prlimit','--as=25769803776','--',LEAN,'-j1',f.name],
+            p = subprocess.run(['prlimit',f'--as={address_gib<<30}','--',LEAN,'-j1',f.name],
                                env=dict(os.environ,LEAN_PATH=LIBS),timeout=40,capture_output=True,text=True)
         except subprocess.TimeoutExpired:
             return dict(why='timeout',seconds=time.monotonic()-begin)
