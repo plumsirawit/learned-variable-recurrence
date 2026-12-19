@@ -1,0 +1,17 @@
+id	commit	status	cpu_seconds	gpu_h	wall_s	seed	result	artifact
+D0-E0-Distill	b5ded33	complete	1192.91	0	175.72	17	3000_tokens	cpu-Distill.json
+D0-E0-RL	b5ded33	complete	1069.66	0	158.78	17	2675_tokens	cpu-RL.json
+D0-E0-controls	9866f77	complete	23.39	0	23.50	-	8/8	verify.log
+D0-E0-Distill-check	9866f77	complete	11.76	0	11.76	-	4/4	verify2.log
+D0-E0-RL-check	9866f77	complete	11.67	0	11.77	-	4/4	verify3.log
+D1-E0-17a	9866f77	paused300	86.15	0	13.52	17	checkpoint	graphs.out
+D1-E0-17b	9866f77	linter_failure600	86.50	0	13.75	17	last500	graphs.out
+D1-E0-17c	e46ac48	complete	197.37	0	28.03	17	3/96	graph-17
+D1-E0-29	e46ac48	complete	337	0	45.70	29	5/96	graph-29
+D1-E0-43	e46ac48	complete	340.80	0	46.17	43	7/96	graph-43
+D1-E0-repeat	e46ac48	complete	335.82	0	45.53	17	identical	graph-repeat
+D1-E0-control	e46ac48	complete	NA	0	0.369	-	96/96	Lean_replay
+D1-data-v1	e46ac48	complete	6.88	0	6.89	-	95818_pairs	trace_manifest.json
+D1-E1-192	eca5701	running	NA	0	NA	17	pending	formal-192-17
+D1-E1-64	eca5701	queued	NA	0	NA	17	pending	formal-64-17
+D0-E1	069c951	queued	NA	0	NA	17	pending	mixed

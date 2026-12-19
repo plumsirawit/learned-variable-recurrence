@@ -1,0 +1,18 @@
+# Track D runbook
+
+Use the independent clone in /tmp/lvr-spongn/track-d/repo only during the [authorized cycle](../reports/track_d/README.md). Run from its root. Private environment created with Python 3.12.3 via `python3 -m venv --without-pip ../env`. Its site-packages/readonly.pth points at the host venv_vllm Python 3.12 site-packages for read-only use. Set PYTHONDONTWRITEBYTECODE=1. Torch 2.14.0, Transformers 5.25.1, NumPy 2.3.5. All caches and results stay outside Git. CPU scripts use affinity and bounded threads. Host EPYC 7763, 64 cores, 503 GiB RAM, L40S 46068 MiB. Lean and data revisions are in the data register.
+
+```bash
+python3 track_d/fetch.py
+bash track_d/cpu.sh unittest track_d.test_reference
+bash track_d/cpu.sh track_d.kimina Distill
+bash track_d/cpu.sh track_d.kimina RL
+THREADS=1 CORES=8 bash track_d/cpu.sh track_d.verify
+bash track_d/cpu.sh track_d.train --name graph-17 --pause-at 300
+for seed in 17 29 43; do bash track_d/cpu.sh track_d.train --name graph-$seed --seed $seed; done
+bash track_d/cpu.sh track_d.train --name graph-repeat --seed 17
+THREADS=1 bash track_d/cpu.sh track_d.data
+bash track_d/pair.sh
+```
+
+Use a fresh output root on an isolated reproduction machine. Existing results may resume or refuse overwrite. CPU candidates and trace data are private. The graph fixtures deliberately ignore only the unused-variables linter. For mixed GPU inference, review READY and the live protocol, verify status, run the throwaway test and use only `bash track_d/queue.sh` on the host. Never run the CUDA entry point directly. Keep total resource use below the shared limits. Inspect `tmux -L lvr-track-d list-sessions` and workspace logs before any launch. Place STOP or PAUSE in the private root or clone to interrupt. Never clear owner controls.
