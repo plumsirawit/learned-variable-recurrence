@@ -80,7 +80,7 @@ def record(key,row,prefix,tac):
     return r
 
 
-def run(arm,rows,ids):
+def run(arm,rows,ids,propose=inputs):
     begin=time.monotonic()
     cpu=time.process_time()
     before=resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -89,7 +89,7 @@ def run(arm,rows,ids):
     path=folder/'slots.json'
     if path.exists():
         return
-    actions=inputs(arm,rows,ids)
+    actions=propose(arm,rows,ids)
     setup=time.monotonic()-begin
     jobs={}
     keys={}

@@ -37,6 +37,16 @@ if [ "${1:-}" = cutoff-Distill-continue ] && test -e "$DROOT/priority-capacity" 
   fi
   python3 -c 'from track_d.control import start; start()'
 fi
+if [ "${1:-}" = cutoff-RL-continue ] && test -e "$DROOT/priority-capacity" && ! test -e "$DROOT/capacity/draws-started"; then
+  touch "$DROOT/capacity/draws-started"
+  left=$(THREADS=1 CORES=30 bash track_d/cpu.sh track_d.capacity remaining)
+  if [ "$left" -ge 1000 ] && test -s "$DROOT/capacity-compute-29-10/summary.json"; then
+    if ! bash track_d/queue.sh capacity-draws >> "$DROOT/capacity-draws.log" 2>&1; then
+      echo 'Sampling interrupted' >> "$DROOT/capacity-series.log"
+    fi
+  fi
+  python3 -c 'from track_d.control import start; start()'
+fi
 module=track_d.mixed
 job="d0-${1:-mixed}"
 case "${1:-mixed}" in
@@ -45,6 +55,7 @@ case "${1:-mixed}" in
   T|J|wide-T|wide-J) hours=1.5; module=track_d.gpu_fit; job="d1-char-$1" ;;
   cutoff-Distill-restart|cutoff-Distill-continue|cutoff-RL-continue|cutoff-RL-restart) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   terminal) hours=0.5; module=track_d.terminal_fit; job=d1-e13-fit ;;
+  capacity-draws) hours=0.3; module=track_d.sampling; job=d1-e14-draws ;;
   capacity-alternate-pair|capacity-v1|capacity-v1-paired|capacity-large|capacity-compute|capacity-paired|capacity-more-large|capacity-more-reference) hours=1.0; module=track_d.capacity; job="d1-e14-$1" ;;
   repeat) hours=0.5; module=track_d.repeat_fit; job=d1-e12-repeat ;;
   novel-S17|novel-S29|novel-B) hours=0.6; module=track_d.novel_generate; job="d1-e15-$1" ;;

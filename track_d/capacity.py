@@ -31,7 +31,7 @@ def name(arm,seed,rate):
 def usage():
     records=[json.loads(line) for line in (COORD/'usage.jsonl').read_text().splitlines()]
     return [r for r in records if r['agent']=='codex' and
-            (r['name'] in ('d1-char-wide-T','d1-char-T','d1-e12-repeat') or r['name'].startswith('d1-e14-'))]
+            (r['name'] in ('d1-char-wide-T','d1-char-T','d1-e12-repeat','d1-e9-decode') or r['name'].startswith('d1-e14-'))]
 
 
 def remaining():

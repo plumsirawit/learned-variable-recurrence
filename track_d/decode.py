@@ -63,24 +63,28 @@ def decode(model,alphabet,goals,seed,stop,limit=128):
     return results,len(raw)*len(generated)
 
 
-def main():
+def main(plans=None,budget=1550):
     start()
     check_lock()
     if pids():
         raise SystemExit('existing workload')
-    guard=Guard(1550)
+    guard=Guard(budget)
     if torch.cuda.device_count()!=1:
         raise SystemExit('unexpected GPU count')
     torch.cuda.set_per_process_memory_fraction(.65)
     torch.set_float32_matmul_precision('highest')
     alphabet=read()
     rows,ids=support()
-    for arm in NEURAL:
+    if plans is None:
+        plans=[]
+        for arm in NEURAL:
+            family=arm.split('-')[0]
+            report=json.loads((PANEL/f'{family}-calibration.json').read_text())
+            run,=[s for s in report['selected'] if s.startswith(arm+'-')]
+            plans.append((arm,run,20261220))
+    for arm,run,base in plans:
         if guard.stop():
             raise SystemExit('stopped')
-        family=arm.split('-')[0]
-        report=json.loads((PANEL/f'{family}-calibration.json').read_text())
-        run,=[s for s in report['selected'] if s.startswith(arm+'-')]
         meta=json.loads((ROOT/run/'summary.json').read_text())
         if meta['alphabet']!=sha((ROOT/'alphabet.json').read_bytes()):
             raise ValueError('alphabet drift')
@@ -91,7 +95,7 @@ def main():
         for off in range(0,len(ids),8):
             group=ids[off:off+8]
             goals=[rows[i][0]['goal'] for i in group]
-            seed=20261220+off
+            seed=base+off
             dest=folder/f'batch-{off}.json'
             key=sha(json.dumps([arm,checkpoint,goals,seed]).encode())
             if dest.exists():
