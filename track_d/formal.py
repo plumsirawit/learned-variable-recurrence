@@ -44,7 +44,7 @@ def objective(logits, labels, denom, batch, weighting):
     return losses.sum()/denom, losses.detach().sum()
 
 
-def run(name, size, seed, steps, batch, lr, window, accum, weighting):
+def run(name, size, seed, steps, batch, lr, window, accum, weighting, arm=None):
     start()
     c = SIZES[size]
     if window < 1 or window+64 > c.context or steps < 1 or batch%accum:
@@ -70,6 +70,17 @@ def run(name, size, seed, steps, batch, lr, window, accum, weighting):
                 config=asdict(c), params=params, eligible=len(rows), data_sha256=digest)
     if weighting != 'byte':
         spec['weighting'] = weighting
+    if arm:
+        from .demos import PARENT, build
+        if (steps,batch,lr,window,weighting,size)!=(500,16,.0001,192,'byte','small'):
+            raise ValueError('E3 protocol mismatch')
+        parent = torch.load(ROOT/PARENT/'last.pt',weights_only=True)
+        if parent['stats']['step']!=4000 or parent['spec']['data_sha256']!=digest:
+            raise ValueError('wrong parent')
+        model.load_state_dict(parent['model'])
+        additions, extra = build(arm,seed,json.loads(raw),inputs)
+        spec.update(extra)
+        rng.manual_seed(20261219+seed)
     stats = dict(step=0, wall_s=0., cpu_s=0., targets=0, positions=0, nonpad=0, records=[])
     if path.exists():
         z = torch.load(path, weights_only=True)
@@ -89,6 +100,8 @@ def run(name, size, seed, steps, batch, lr, window, accum, weighting):
         for g in opt.param_groups:
             g['lr'] = lr*min(i/warm, .55+.45*math.cos(math.pi*max(i-warm,0)/max(1,steps-warm)))
         items = [rows[j] for j in torch.randint(len(rows), (batch,), generator=rng).tolist()]
+        if arm in ('M','S'):
+            items[8:] = additions[(i-1)*8:i*8]
         items.sort(key=lambda r:len(r[0]))
         denom = sum(sum(v!=-100 for v in y) for x,y in items)
         opt.zero_grad(set_to_none=True)
@@ -130,4 +143,5 @@ if __name__ == '__main__':
     parser.add_argument('--window', type=int, default=192)
     parser.add_argument('--lr', type=float, default=.001)
     parser.add_argument('--weighting', choices=['byte','action'], default='byte')
+    parser.add_argument('--arm', choices=['H','M','S'])
     run(**vars(parser.parse_args()))

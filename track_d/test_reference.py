@@ -62,6 +62,23 @@ class Checks(unittest.TestCase):
             if mode=='byte':
                 torch.testing.assert_close(full,torch.nn.functional.cross_entropy(x.flatten(0,1),y.flatten()))
 
+    def test_demo_match(self):
+        import json
+        from unittest.mock import patch, MagicMock
+        from . import demos
+        fake = MagicMock()
+        fake.read_text.return_value = json.dumps(dict(pool=[(str(i),['rfl','simp']) for i in range(64)]))
+        fake.read_bytes.return_value = b'fixture'
+        data = [('left','rfl'), ('right','simp')]
+        with patch.object(demos,'PATH',fake), patch.object(demos,'ROOT',MagicMock()), patch.object(demos,'sha',lambda x: 'x'):
+            m,sm = demos.build('M',17,data,inputs)
+            s,ss = demos.build('S',17,data,inputs)
+        self.assertEqual(sm['action_counts'],ss['action_counts'])
+        self.assertEqual(sm['unique_replacements'],2)
+        self.assertEqual(ss['unique_replacements'],64)
+        self.assertEqual([list(v for v in y if v>=0) for x,y in m],
+                         [list(v for v in y if v>=0) for x,y in s])
+
     def test_overlap(self):
         overlap = overlap_index([dict(goal='a b c d e f g h i')])
         self.assertTrue(overlap('a b c d e f g h i j'))
