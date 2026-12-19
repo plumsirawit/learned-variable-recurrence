@@ -7,9 +7,9 @@ from .scale_panel import OUT, roots
 from . import incremental
 
 
-def main():
+def main(calibration='calibration.json'):
     start()
-    data = json.loads((OUT/'calibration.json').read_text())
+    data = json.loads((OUT/calibration).read_text())
     base = json.loads((OUT/'base/summary.json').read_text())
     rows = roots()
     selected = [i for i in range(len(rows)) if i not in base['solved']]

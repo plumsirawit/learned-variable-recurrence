@@ -10,9 +10,12 @@ export HF_HUB_OFFLINE=1 HF_HOME="$DROOT/hf" XDG_CACHE_HOME="$DROOT/cache" TORCH_
 export PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 python3 -c 'from track_d.control import start; start()'
+module=track_d.mixed
+job="d0-${1:-mixed}"
 case "${1:-mixed}" in
   extra|mixed) hours=0.65 ;;
   long) hours=1.0 ;;
+  fit) hours=1.0; module=track_d.gpu_fit; job=d1-context ;;
   *) exit 1 ;;
 esac
-exec taskset -c 30-33 python3 "$LVR_COORD/gpucoord.py" run --agent codex --name "d0-${1:-mixed}" --hours "$hours" --isolated --sentinel-dir "$PWD" -- "$DROOT/env/bin/python" -u -m track_d.mixed "${1:-mixed}"
+exec taskset -c 30-33 python3 "$LVR_COORD/gpucoord.py" run --agent codex --name "$job" --hours "$hours" --isolated --sentinel-dir "$PWD" -- "$DROOT/env/bin/python" -u -m "$module" "${1:-mixed}"

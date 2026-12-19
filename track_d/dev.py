@@ -92,7 +92,7 @@ def predict(rows, run):
     import torch
     from .model import Config, Decoder
     from .train import SEP, END
-    z = torch.load(ROOT/run/'last.pt',weights_only=True)
+    z = torch.load(ROOT/run/'last.pt',weights_only=True,map_location='cpu')
     if z['stats']['step'] != z['spec']['steps']:
         raise ValueError('training incomplete')
     model = Decoder(Config(**z['spec']['config']))

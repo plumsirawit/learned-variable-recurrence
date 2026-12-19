@@ -56,6 +56,16 @@ class Checks(unittest.TestCase):
         torch.testing.assert_close(y[0,:2],y[1,:2])
         torch.testing.assert_close(y[:,-1],m(x,last=True))
 
+    def test_packed(self):
+        from .gpu_fit import pack
+        rows = inputs([('x'*1000,'t'*63),('abc','d'),('λ','lemma')],704)
+        data,lens = pack(rows)
+        self.assertEqual(lens.tolist(),[768,5,8])
+        idx = torch.tensor([2,1])
+        a,b = data[idx,:,:int(lens[idx].max())].long().unbind(1)
+        x,y = batchify([rows[2],rows[1]])
+        self.assertTrue(torch.equal(a,x) and torch.equal(b,y))
+
     def test_mask(self):
         x,y = batchify(inputs([('abc','xy'),('b','x')],2))
         self.assertEqual(x[0].tolist(),[98,99,SEP,120,121])

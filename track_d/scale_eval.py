@@ -18,8 +18,8 @@ ARMS = ['small','pilot','long']
 
 
 def load(run):
-    z = torch.load(ROOT/run/'last.pt',weights_only=True)
-    if z['stats']['step']!=z['spec']['steps']:
+    z = torch.load(ROOT/run/'last.pt',weights_only=True,map_location='cpu')
+    if z['stats']['step']!=z['spec']['steps'] or z['stats'].get('contended'):
         raise ValueError('training incomplete')
     model = Decoder(Config(**z['spec']['config']))
     model.load_state_dict(z['model'])
@@ -34,7 +34,7 @@ def nll(model, rows):
     return losses.sum(1),int(y.ne(-100).sum())
 
 
-def calibration():
+def calibration(arms=ARMS, path='calibration.json', windowed=False):
     data = {(d['file'],d['decl_line']):d
             for line in gzip.open(SHARED/'mathlib_ds/dev.jsonl.gz')
             if (d:=json.loads(line))['first']}
@@ -48,11 +48,12 @@ def calibration():
     if len(packed)!=362:
         raise ValueError('calibration drift')
     scores = {}
-    for arm in ARMS:
+    for arm in arms:
         for rate in (3,10):
             if blocked():
                 raise SystemExit('paused')
-            name = f'scale-{arm}-{rate}'
+            name = f'context-{arm}-{rate}' if windowed else f'scale-{arm}-{rate}'
+            packed = inputs(records,int(arm) if windowed else 192)
             model = load(name)
             total = count = 0
             for i in range(0,len(packed),16):
@@ -60,14 +61,15 @@ def calibration():
                 total += float(losses.sum())
                 count += n
             scores[name] = total/count
-    selected = [min((f'scale-{arm}-{lr}' for lr in (3,10)),key=scores.get) for arm in ARMS]
+    family = 'context' if windowed else 'scale'
+    selected = [min((f'{family}-{arm}-{lr}' for lr in (3,10)),key=scores.get) for arm in arms]
     report = dict(scores=scores,selected=selected,targets=count)
-    atomic(OUT/'calibration.json',json.dumps(report,indent=2))
+    atomic(OUT/path,json.dumps(report,indent=2))
     print(report)
     return selected
 
 
-def ranking(rows, selected):
+def ranking(rows, selected, path_out='rankings.json'):
     info = json.loads((OUT/'summary.json').read_text())
     base = set(info['base']['solved'])
     slate = {}
@@ -103,15 +105,16 @@ def ranking(rows, selected):
             if model is None:
                 order = list(range(8))
             else:
-                packed = inputs([(rows[i][0]['goal'],a[0]) for a in actions],192)
+                window = len(model.cos)-64
+                packed = inputs([(rows[i][0]['goal'],a[0]) for a in actions],window)
                 if len(packed)!=8:
                     # Candidates longer than the standard training limit still fit with a shorter prompt.
                     packed = []
                     for a,_,_ in actions:
                         ids = list(a.encode())
-                        if len(ids)>255:
+                        if len(ids)>window+63:
                             raise ValueError('candidate exceeds model context')
-                        p = list(rows[i][0]['goal'].encode())[-min(192,255-len(ids)):] if len(ids)<255 else []
+                        p = list(rows[i][0]['goal'].encode())[-min(window,window+63-len(ids)):] if len(ids)<window+63 else []
                         packed.append((p+[257]+ids,[-100]*len(p)+ids+[258]))
                 losses,_ = nll(model,packed)
                 order = losses.argsort(stable=True).tolist()
@@ -127,7 +130,7 @@ def ranking(rows, selected):
                           paired={k:paired(v,lexical[k]) for k,v in wins.items()},
                           verifier_s=cost,wall_s=time.monotonic()-t0,cpu_s=time.process_time()-cpu)
         print(run,stats[run]['verified'])
-    atomic(OUT/'rankings.json',json.dumps(dict(stats=stats,expected=expected,n=len(rows)),indent=2))
+    atomic(OUT/path_out,json.dumps(dict(stats=stats,expected=expected,n=len(rows)),indent=2))
 
 
 if __name__=='__main__':
