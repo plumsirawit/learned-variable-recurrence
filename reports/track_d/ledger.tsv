@@ -209,3 +209,9 @@ D1-E23-filter2	75166d7	complete	60.18	0	29.15	29,41	exact_C_and_disjoint_H	disjo
 D1-E23-filter-audit	75166d7	complete	11.84	0	11.45	29,41	0_prompt_collisions	disjoint-audit.log
 D1-E17-38M-stage1-eval	d759876	complete	6998.78	0	1391.46	17	512x3	recipe-large-stage1-eval.log
 D1-E17-38M-stage1-audit	d759876	complete	39.95	0	15.64	17	512x3	recipe-large-stage1-audit.log
+D1-E17-argument-check	702928d	complete	26.60	0	26.56	-	6_distinct_replays_no_added_credit	strip-audit.log
+D1-E14d-eval	20e862a	complete	42609.57	0	10736	17,29	11_slates_453x8	sampling-eval.log
+D1-E14d-report	702928d	complete	23.30	0	23.31	17,29	reconciled_19_arms	sampling-report.log
+D1-E14d-strict	5aeeedc	complete	2.86	0	2.87	17,29	2_losses_at_8	sampling-strict.log
+D1-E15-S29-check	bc84982	complete	13807.05	0	3500.14	29	121_of_8192_15_extra	novel-S29-check.log
+D0-E5-Distill-2	b14e6db	complete	2900.76	0.6170	2221	-	244_attempted	four-Distill-2.log
