@@ -35,7 +35,7 @@ def source_prefix(lines, i, name):
     return prefix
 
 
-def panel():
+def panel(count=N):
     data = (SHARED/'mathlib_ds/dev_theorems.jsonl').read_bytes()
     if sha(data) != json.loads((ROOT/'data_summary.json').read_text())['dev_sha']:
         raise ValueError('dev drift')
@@ -51,7 +51,7 @@ def panel():
         if not prefix:
             continue
         result.append((row,prefix))
-        if len(result)==N:
+        if len(result)==count:
             return result
     raise ValueError('short panel')
 
