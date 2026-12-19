@@ -12,6 +12,10 @@ Use the separate track-d-engineering clone and /tmp/lvr-spongn/track-d workspace
 
 Sirawit Pongnakintr explicitly requests a bounded exploratory 30–50M student comparison in this cycle. Prioritize it alongside continuing useful D0/D1 work. A win over symbolic controls at 11M is not a prerequisite. Allocate up to four exclusive GPU-hours to this investigation within the existing shared allocation. Record evaluation and CPU costs separately. Hold representation and objective consistent, separate matched data and approximate compute, give sizes comparable tuning effort, and pair seeds where affordable. Investigate more training if undertrained. Include intermediate Lean progress, identifier accuracy and verified proof costs alongside calibration and cheap symbolic controls. A negative result is acceptable. This clarification does not activate 100–150M, extend the cycle, change the shared lock protocol or authorize any later stage.
 
+### Owner corpus update · 19 December 2026, 18:15 UTC
+
+Sirawit Pongnakintr authorizes bounded local external acquisition and directs D1 to prioritize corpus expansion, mathematical pretraining, formal proof supervision and optimization diagnosis. Compare with the conventional AdamW reference around 11M and 38M where feasible. Keep source license, version and environment identities, independent verification and contamination checks. Exclude PutnamBench from training, preserve all locked sets and the 501 Track C reserves. No public access changes, additional reservations, automatic 100–150M progression or cycle extension. Prepare a measured budget for a proposed next cycle. Continue the earlier bounded experiments and shared GPU protocol.
+
 ### Historical planning notice (superseded for D0 and D1 only)
 
 > **ON HOLD · 18 December 2026 · Planning only**
