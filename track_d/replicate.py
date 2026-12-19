@@ -52,8 +52,8 @@ def generate(run,rows,ids,output=OUT):
     model=load(run)
     alphabet=read()
     key=sha((ROOT/run/'last.pt').read_bytes())
-    output={}
     folder=output/f'decode-{run}'
+    predictions={}
     folder.mkdir(exist_ok=True)
     for pos in range(0,len(ids),16):
         if blocked():
@@ -71,8 +71,8 @@ def generate(run,rows,ids,output=OUT):
         if info['key']!=expected:
             raise ValueError('stale inference')
         for i,p in zip(batch,info['records'],strict=True):
-            output[i]=[(p['text'],p['tokens'])]
-    return output
+            predictions[i]=[(p['text'],p['tokens'])]
+    return predictions
 
 
 def run(arms):
