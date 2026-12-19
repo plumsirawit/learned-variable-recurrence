@@ -118,3 +118,15 @@ For the E14 exposure audit use `THREADS=4 CORES=6-9 bash track_d/cpu.sh track_d.
 For D0-E5 call `track_d.cutoffs.preflight()` under the CPU environment, then `bash track_d/four_series.sh`. This waits for both E17 training tickets to close. Each new Valid slot is a separate shared turn with three single-threaded Lean checks during generation. The original E4 cohort readout was byte-identical after extending its runner. Use `THREADS=1 CORES=19 bash track_d/cpu.sh track_d.four_report 4` on the complete set. A prefix report can use argument 1, 2 or 3 after both checkpoints reach it.
 
 Rebuild E17 loss and clipping figures and tabular probes from the six summaries with `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.recipe_curves`. Reproduce the initial scale probe with `THREADS=4 CORES=6-9 bash track_d/cpu.sh track_d.initialization` on the unchanged E17 schedule.
+
+## E19 single-size controls
+
+Use the frozen E17 bundle and pilot results. Run once in the isolated workspace.
+
+```bash
+THREADS=1 CORES=10 bash track_d/cpu.sh unittest track_d.test_density track_d.test_recipe
+THREADS=3 CORES=6-9 bash track_d/cpu.sh track_d.density_data
+THREADS=2 CORES=6-8 bash track_d/cpu.sh track_d.density_audit
+```
+
+Launch `bash track_d/density_series.sh` once in the Track D tmux namespace. It waits for the last D0-E5 report and submits serial, isolated GPU tickets. The companion `bash track_d/density_watch.sh` waits for E17 CPU completion and the matching training receipt before evaluating. Run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.density_report 17` or use 29 to rebuild each result from cached verification. Preserve the data files for resume.

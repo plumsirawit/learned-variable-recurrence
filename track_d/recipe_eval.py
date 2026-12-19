@@ -86,6 +86,11 @@ def study_stage(tag):
     if sha((OUT/'data.pt').read_bytes()) != meta['sha256']:
         raise ValueError('schedule drift')
     draws = torch.load(OUT/'data.pt',weights_only=True,map_location='cpu')['draws']
+    runs = {a:f'recipe-{size}-{a}' for a in ARMS}
+    evaluate(tag,runs,meta,draws,early)
+
+
+def evaluate(tag,runs,meta,draws,early=False):
     rows, refs = aligned()
     pairs = [(r['goal'],a) for (r,_),a in zip(rows,refs,strict=True)]
     alpha = alphabet()
@@ -95,10 +100,10 @@ def study_stage(tag):
         raise ValueError('changed targets')
     vocab = train_vocab(alpha)
     slates = [{} for _ in rows]
-    for arm in ARMS:
+    for arm,base in runs.items():
         t, cpu = time.monotonic(),time.process_time()
-        run = f'recipe-{size}-{arm}'+('-stage1' if early else '')
-        info = read(ROOT/f'recipe-{size}-{arm}/summary.json')
+        run = base+('-stage1' if early else '')
+        info = read(ROOT/base/'summary.json')
         if info['step']!=STEPS or info['data_sha256']!=meta['sha256'] or info['contended']:
             raise ValueError('incomplete or changed training')
         steps = PHASE if early else STEPS

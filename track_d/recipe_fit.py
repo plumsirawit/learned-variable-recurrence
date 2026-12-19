@@ -80,17 +80,17 @@ def panels(model, inputs):
     return result
 
 
-def train(size, arm, bundle, meta, guard, *, toy=None):
+def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None):
     test = toy is not None
     if test:
         cfg, phase, steps, folder = toy
     else:
         cfg = replace(SIZES[size], context=512, vocab=read().size)
-        phase, steps, folder = PHASE, STEPS, ROOT/f'recipe-{size}-{arm}'
+        phase, steps, folder = PHASE, STEPS, ROOT/(run or f'recipe-{size}-{arm}')
     begin = time.monotonic()
     folder.mkdir(exist_ok=True)
     path = folder/'last.pt'
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed)
     data = bundle['data']
     device = data.device
     model = Decoder(cfg).to(device)
@@ -100,7 +100,7 @@ def train(size, arm, bundle, meta, guard, *, toy=None):
     params = sum(p.numel() for p in model.parameters())
     if not test and params != PARAMS[size]:
         raise ValueError('size drift')
-    spec = dict(config=asdict(cfg), params=params, seed=SEED, steps=steps, phase=phase,
+    spec = dict(config=asdict(cfg), params=params, seed=seed, steps=steps, phase=phase,
                 lr=.001, batch=BATCH, window=384, objective=arm, alphabet=meta['alphabet'],
                 data_sha256=meta['sha256'], precision='fp32' if test else 'bf16')
 
