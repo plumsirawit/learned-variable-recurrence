@@ -482,7 +482,9 @@ def main():
     pol = None
     if sp.get("policy"):
         rspec = json.loads((Path(sp["policy"]) / "result.json").read_text())["spec"]
-        pol = (PtrPolicy if rspec.get("ptr") and not rspec.get("tok") else Policy)(sp["policy"], sp.get("device", "cuda"))  # Q3 PtrGen vs R-tok TacGen(ptr)
+        import torch
+        q3 = bool(rspec.get("ptr")) and any(k.startswith("core.") for k in torch.load(Path(sp["policy"]) / "weights.pt", map_location="cpu"))  # Q3 PtrGen wraps TacGen as .core; R-tok TacGen(ptr) (chars or subword) does not
+        pol = (PtrPolicy if q3 else Policy)(sp["policy"], sp.get("device", "cuda"))
         if sp.get("policy2"):                  # S2a portfolio: k1 from policy, k - k1 from policy2
             pol = MixPolicy(pol, Policy(sp["policy2"], sp.get("device", "cuda")), sp.get("k1", sp.get("k", 8) // 2))
         if sp.get("oracle"):                   # diagnostic only: gold premises of the human proof put first
