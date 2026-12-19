@@ -36,6 +36,25 @@ function markSection(){
 }
 window.addEventListener('scroll',markSection,{passive:true});markSection();
 
+// Preserve links to individual chapters when arriving from another page.
+function revealChapter(){
+  const id=window.location.hash.slice(1);
+  if(!id.startsWith('log-'))return;
+  const chapter=el(id);
+  if(chapter?.matches('details.chapter')){
+    chapter.open=true;
+    chapter.scrollIntoView({behavior:'instant'});
+  }
+}
+window.addEventListener('hashchange',revealChapter);
+revealChapter();
+// Closing a long chapter above the new one can move its heading offscreen.
+el('log').addEventListener('toggle',({target})=>{
+  if(target.open && target.getBoundingClientRect().top<78){
+    target.scrollIntoView({behavior:'instant'});
+  }
+},true);
+
 function add(parent,tag,words,cls){
   const node=document.createElement(tag);node.textContent=words;
   if(cls)node.className=cls;parent.append(node);return node;

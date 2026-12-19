@@ -88,8 +88,8 @@
 </section>
 <section id="log"><div class="label">04 <b></b> Research log</div><h2>Milestones</h2>
 <p class="log-intro">The November entries trace the ideas and prototypes that led to LVR. The first LVR protocol dates to 11 December. Dates follow Zurich time.</p>
-<div class="log-links"><a href="#log-origins">Origins ↓</a><a href="#log-recurrence">Recurrence ↓</a><a href="#log-rewriting">Rewriting ↓</a><a href="#log-evaluation">Evaluation &amp; scaling ↓</a></div>
-<h3 id="log-origins" class="log-phase">Before LVR</h3>
+<details class="chapter" name="milestones" id="log-origins">
+<summary><h3><span class="period">11–18 Nov 2026</span><span class="chapter-title">Before LVR</span><span class="count">5 milestones</span><span class="chevron" aria-hidden="true"></span></h3></summary>
 <div class="entries">
 <div><time datetime="2026-11-11">11 Nov 2026</time><span><strong>Searching for a proof idea</strong>Could a model start with just a theorem, search a continuous space of proof ideas and turn a promising idea into a proof that Lean accepts? That question motivated Proto-Prover.</span></div>
 <a href="https://github.com/plumsirawit/proto-prover/blob/c06ea794d268580e848c023ae30787026dcba27f/README.md"><time datetime="2026-11-13">13 Nov 2026</time><span><strong>Starting Proto-Prover</strong>We opened the first prover repository. A companion project, proto-lean-corpus, focused on collecting statements and checking proofs in Lean.</span></a>
@@ -97,7 +97,9 @@
 <div><time datetime="2026-11-17">17 Nov 2026</time><span><strong>Refining a sketch before writing a proof</strong>The next proposal gave one small network the theorem and its latest hidden proof sketch on every pass. Could it improve the sketch repeatedly, then write the proof only at the end?</span></div>
 <div><time datetime="2026-11-18">18 Nov 2026</time><span><strong>Considering a prover trained from scratch</strong>Training a tiny Transformer on Lean text would mean deciding how it should read and write mathematical symbols. We returned to that question in December with a tokenizer experiment.</span></div>
 </div>
-<h3 id="log-recurrence" class="log-phase">Learning a reusable step</h3>
+</details>
+<details class="chapter" name="milestones" id="log-recurrence">
+<summary><h3><span class="period">11–14 Dec 2026</span><span class="chapter-title">Learning a reusable step</span><span class="count">7 milestones</span><span class="chevron" aria-hidden="true"></span></h3></summary>
 <div class="entries">
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/LVR_AUTORESEARCH.md"><time datetime="2026-12-11">11 Dec 2026</time><span><strong>Defining Learned Variable Recurrence</strong>The first LVR protocol asked a model to predict how many times to run the same block for each input. We began with synthetic tasks such as following a chain of pointers, where each hop gives a natural unit of work.</span></a>
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/diagnostics.md"><time datetime="2026-12-12">12 Dec 2026</time><span><strong>Why did the first models struggle?</strong>A model trained on final answers could copy a value from a fixed position, yet stayed near chance when the input told it where to look. We isolated this one-step lookup before testing longer chains.</span></a>
@@ -107,7 +109,9 @@
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/v2C_conclusions.md"><time datetime="2026-12-14">14 Dec 2026</time><span><strong>Making intermediate steps explicit</strong>Teaching local, discrete transitions helped small networks generalize on synthetic arithmetic. The experiments left open how much a continuous hidden state can learn alone.</span></a>
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/v2C2_conclusions.md"><time datetime="2026-12-14">14 Dec 2026</time><span><strong>A correct answer could hide a bad step</strong>Training on the model’s own successful arithmetic solutions helped it learn from fewer examples. Checking only the final answer also rewarded faulty intermediate steps, so we turned to tasks where every move could be checked.</span></a>
 </div>
-<h3 id="log-rewriting" class="log-phase">From checked moves to Lean proofs</h3>
+</details>
+<details class="chapter" name="milestones" id="log-rewriting">
+<summary><h3><span class="period">14–15 Dec 2026</span><span class="chapter-title">From checked moves to Lean proofs</span><span class="count">7 milestones</span><span class="chevron" aria-hidden="true"></span></h3></summary>
 <div class="entries">
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/v2D2_conclusions.md"><time datetime="2026-12-14">14 Dec 2026</time><span><strong>Choosing a move or writing the next state</strong>On braid equations we compared a model that proposed a rewrite for a simulator to execute with one that wrote the next braid itself. Both learned the task. More internal loops gave mixed results.</span></a>
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/v2D2b_conclusions.md"><time datetime="2026-12-14">14 Dec 2026</time><span><strong>Learning from verified braid proofs</strong>With 128 demonstrations and practice on its own checked proofs, the policy beat imitation alone with 1,024 demonstrations at proof lengths 6, 10 and 16. Much larger demonstration sets still helped on long proofs.</span></a>
@@ -117,7 +121,9 @@
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/prover/stage2_results.md"><time datetime="2026-12-15">15 Dec 2026</time><span><strong>Learning from harder goals</strong>Starting with a trained graph policy, we gradually increased the difficulty and trained on verified solutions. On larger expressions this worked better than spending the same number of updates on the original demonstrations.</span></a>
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/prover/m4_results.md"><time datetime="2026-12-15">15 Dec 2026</time><span><strong>Moving to Mathlib</strong>We evaluated search on 4,680 theorems from held-out Mathlib files. To count a solution, we inserted the proposed proof into a fresh copy of the source file and compiled it with Lean.</span></a>
 </div>
-<h3 id="log-evaluation" class="log-phase">Evaluating and scaling the prover</h3>
+</details>
+<details class="chapter" name="milestones" id="log-evaluation">
+<summary><h3><span class="period">16–19 Dec 2026</span><span class="chapter-title">Evaluating and scaling the prover</span><span class="count">11 milestones</span><span class="chevron" aria-hidden="true"></span></h3></summary>
 <div class="entries">
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/prover/minif2f_results.md"><time datetime="2026-12-16">16 Dec 2026</time><span><strong>Finding a missing baseline on miniF2F</strong>The best neural search solved 64 of 244 test problems, one more than our original set of automatic tactics. Adding Lean’s grind tactic to that set raised its score to 93.</span></a>
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/prover/q3_protocol.md"><time datetime="2026-12-16">16 Dec 2026</time><span><strong>Giving the prover the right premises</strong>Supplying lemmas from the reference proof helped the model name them more often. It rarely produced the whole tactic correctly, which shifted attention to how the model chooses and applies a step.</span></a>
@@ -131,6 +137,7 @@
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/37b0bf196cce715bfccc39dc9fcbf0850f27de62e22f651ae606564b675e22a2/reports/track_d/scaling/capacity.md"><time datetime="2026-12-19">19 Dec 2026</time><span><strong>Training two prover sizes from scratch</strong>Track D compared Transformers with 11M and 38M parameters on the same examples. The larger model solved more problems at the lower learning rate and fewer at the higher rate. Two sizes leave the scaling law open.</span></a>
 <a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/bdedb0e6bf69365052140f33502d80cea2f60ca012385f50103df105e0b8a051/reports/science_v2/A_retrospective_audit.md"><time datetime="2026-12-19">19 Dec 2026</time><span><strong>Revisiting scaling assumptions</strong>We reviewed 25 earlier conclusions and designed comparisons across model size, data and search budgets.</span></a>
 </div>
+</details>
 </section>
 <section id="reproduce">
 <div class="label">05 <b></b> Reproducibility</div><h2>Inspect the evidence</h2>
