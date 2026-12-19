@@ -51,15 +51,19 @@ def body(text,src):
     return 'candidate',proof.replace('\n','\n  ')
 
 
-def main(kind):
+def main(kind, scenario="mixed"):
+    from .mixed import SCENARIOS
+    cap, seed, _ = SCENARIOS[scenario]
     start()
     begin = time.monotonic()
-    output = ROOT/'replay-mixed'/kind
+    output = ROOT/('replay-'+scenario)/kind
     output.mkdir(exist_ok=True,parents=True)
     files = manifest()
     work = []
     for offset in range(0,len(files),4):
-        info = json.loads((ROOT/'mixed'/f'{kind}-{offset}.json').read_text())
+        info = json.loads((ROOT/scenario/f'{kind}-{offset}.json').read_text())
+        if info.get('cap',4096)!=cap or info.get('seed',17+offset)!=seed+offset:
+            raise ValueError('scenario mismatch')
         if info['revision']!=REVS[kind] or info['interrupted'] or len(info['rows'])!=16:
             raise ValueError('invalid batch')
         for i,r in enumerate(info['rows']):
@@ -103,4 +107,4 @@ def main(kind):
 
 if __name__=='__main__':
     import sys
-    main(sys.argv[1])
+    main(*sys.argv[1:])

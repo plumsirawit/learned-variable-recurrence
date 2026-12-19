@@ -10,7 +10,7 @@ from .data import sha
 from .fetch import REVS
 from .kimina import VALID, messages, panel
 
-LIMIT = 2100
+SCENARIOS = {'mixed': (4096,17,2100), 'extra': (4096,1017,2100), 'long': (8096,17,3300)}
 
 
 def manifest():
@@ -41,7 +41,8 @@ def pids():
                                        '--format=csv,noheader,nounits'],text=True,timeout=5).split())
 
 
-def main():
+def main(scenario):
+    cap, seed, limit = SCENARIOS[scenario]
     start()
     check_lock()
     if pids():
@@ -61,7 +62,7 @@ def main():
             now = time.monotonic()
             if now-self.last > 5:
                 self.last = now
-                if blocked() or (COORD/'PAUSE_GPU').exists() or now-t0 > LIMIT:
+                if blocked() or (COORD/'PAUSE_GPU').exists() or now-t0 > limit:
                     self.reason = 'interrupted'
                 elif pids()-{str(os.getpid())}:
                     self.reason = 'contention'
@@ -72,7 +73,7 @@ def main():
 
     guard = Guard()
     files = manifest()
-    out = ROOT/'mixed'
+    out = ROOT/scenario
     out.mkdir(exist_ok=True)
     for kind, rev in REVS.items():
         if guard.stop():
@@ -94,12 +95,12 @@ def main():
                                                 add_generation_prompt=True) for p in batch]
             x = tok(prompts,padding=True,return_tensors='pt',add_special_tokens=False).to('cuda')
             eos = [151645,151643]
-            torch.manual_seed(17+index)
+            torch.manual_seed(seed+index)
             torch.cuda.reset_peak_memory_stats()
             torch.cuda.synchronize()
             t = time.monotonic()
             with torch.inference_mode():
-                y = model.generate(**x,max_new_tokens=4096,temperature=.6,top_p=.95,top_k=20,
+                y = model.generate(**x,max_new_tokens=cap,temperature=.6,top_p=.95,top_k=20,
                                    num_return_sequences=4,do_sample=True,use_cache=True,
                                    eos_token_id=eos,pad_token_id=eos[1],
                                    stopping_criteria=StoppingCriteriaList([guard]))
@@ -114,7 +115,7 @@ def main():
                 rows.append(dict(name=p.stem, sha256=sha(p.read_bytes()), k=j%4+1, tokens=len(ids[:end]),
                                  finish='eos' if end else guard.reason or 'length',
                                  text=tok.decode(ids[:end],skip_special_tokens=True)))
-            result = dict(revision=rev, gen_s=elapsed, peak_bytes=torch.cuda.max_memory_allocated(),
+            result = dict(revision=rev,cap=cap,seed=seed+index, gen_s=elapsed, peak_bytes=torch.cuda.max_memory_allocated(),
                           reserved_bytes=torch.cuda.max_memory_reserved(), cpu_s=time.process_time(),
                           rows=rows, prompts=prompts, interrupted=guard.reason)
             atomic(dest if not guard.reason else dest.with_suffix('.partial'),json.dumps(result))
@@ -124,4 +125,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv)>1 else "mixed")
