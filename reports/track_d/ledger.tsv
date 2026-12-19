@@ -14,7 +14,7 @@ D1-E0-control	e46ac48	complete	NA	0	0.369	-	96/96	Lean_replay
 D1-data-v1	e46ac48	complete	6.88	0	6.89	-	95818_pairs	trace_manifest.json
 D1-E1-192	eca5701	complete	5004.36	0	838.53	17	64000_draws	formal-192-17
 D1-E1-64	eca5701	complete	2405.76	0	404.80	17	64000_draws	formal-64-17
-D0-E1	069c951	running	NA	0	NA	17	pending	mixed
+D0-E1	069c951	complete	1120.61	0.313	1127	17	368501_tokens	mixed
 D0-E1-norm_num	71a0086	complete	48.63	0	49.61	-	1/16	mixed-checks
 D0-E1-decide	71a0086	complete	48.12	0	49.06	-	1/16	mixed-checks
 D1-E1-controls	7238192	superseded	981.26	0	333.60	-	9/96	dev-controls
@@ -51,3 +51,15 @@ D1-E3-cont-S-29-train	9535e4a	complete	544.83	0	90.83	29	500_updates	cont-S-29
 D1-E3-cont-S-29-dev	9535e4a	complete	248.01	0	84.53	29	6/96	dev-cont-S-29
 D1-E3-cont-S-29-rank	9535e4a	complete	9.5	0	2.85	29	7/96_at1	cont-S-29
 D1-E4	18f211b	complete	16947.25	0	2832.82	17	26_union_0_exclusive_student	incremental
+D0-E1-filter	71a0086	superseded	0.20	0	0.34	-	0_accepted	mixed-checks
+D0-E1b-Distill	14ee142	complete	165.03	0	56.32	17	5/16_at4	replay-mixed/Distill
+D0-E1b-RL	14ee142	complete	219.11	0	75.54	17	6/16_at4	replay-mixed/RL
+D0-E1-compat	WORKTREE	complete	52.90	0	53.89	-	16/16_elaborate	compat.json
+D0-E2-extra	69c8aaf	queued	NA	0	NA	1017	pending	extra
+D1-E5-measure	edbf005	running	NA	0	NA	17	pending	scale-panel
+D1-E5-small-3	77dc207	active_matrix	NA	0	NA	17	pending	scale-small-3
+D1-E5-small-10	77dc207	active_matrix	NA	0	NA	17	pending	scale-small-10
+D1-E5-pilot-3	77dc207	active_matrix	NA	0	NA	17	pending	scale-pilot-3
+D1-E5-pilot-10	77dc207	active_matrix	NA	0	NA	17	pending	scale-pilot-10
+D1-E5-long-3	77dc207	active_matrix	NA	0	NA	17	pending	scale-long-3
+D1-E5-long-10	77dc207	active_matrix	NA	0	NA	17	pending	scale-long-10

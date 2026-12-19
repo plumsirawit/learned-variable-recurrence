@@ -25,3 +25,16 @@ Four shortest files, mathd_numbertheory_{81,252,739,200}. All four are closed ar
 | decide | 4/4 | 0 | 0 | 0 | — | 11.66 |
 
 Both controls are separate cold Lean compilations per problem, about 0.34 checks/s. No public-checkpoint contamination guarantee. The easy panel and one draw cannot distinguish model quality. Equal token caps do not imply matched wall time. D0-E1 uses mixed Valid inputs. Further sampling should target the cost of new verified proofs after automation. Keep the fixed denominator and distinguish unsupported syntax, length, elaboration, timeout and rejected axiom failures.
+
+## D0-E1 · mixed validation
+
+Local BF16 inference on the L40S. 16 independent Valid files selected by hash, all 16 original fixtures elaborated. Preflight compiled the supplied unfinished fixtures solely for version compatibility. Only rebuilt and recompiled proofs count. The [team's benchmark documentation](https://huggingface.co/datasets/project-numina/minif2f_test/blob/main/README.md) describes corrections to formalizations. Do not assume the local release is identical. No test examples were used.
+
+| Checkpoint | Verified @1 | Verified @4 | Tokens per theorem | Generation s | Tokens/s | Allocated peak, GiB | Check + replay, summed s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Distill | 2/16 | 5/16 | 12,478 | 559.47 | 356.85 | 8.65 | 118.43 + 49.45 |
+| RL | 4/16 | 6/16 | 10,553 | 559.89 | 301.58 | 8.66 | 149.96 + 72.66 |
+
+@1 is the first draw in each batch. The four-sample prefix estimates empirical coverage. Three attempted scripts in the RL outputs used native_decide and were rejected. All 12 Distill and 18 RL successful attempts passed a second fresh Lean compilation with axiom audit. All five Distill successes are among the six RL successes. A difference of one theorem is inconclusive. The two cheap controls solved different roots and their union solved two. Both checkpoints recovered one of those two. Beyond that union, Distill added four and RL five. Generation cost per incremental proof was about 140 and 112 GPU seconds respectively, excluding setup and verification. Peak allocator reservations reached 28.91 GiB, much larger than peak active tensors. Shared lock time for both checkpoints together was 0.313 h. Measured clocks are close under the common cap because each batch ran to a length cut. They are not a predeclared per-theorem wall limit.
+
+**Verifier change and uncertainty.** The initial pilot filter found zero compatible scripts. It rejected all 72 completed scripts as unsupported multi-line code. The remaining 56 generations hit the token limit with no complete Lean block. We reviewed the vocabulary of the complete outputs, fixed a narrow allowed language and reran only verification with no resampling. This post hoc change is D0-E1b. Unsupported syntax can still cause false negatives. Of 64 draws per model, Distill had 33 missing blocks and 19 Lean failures. RL had 23 missing blocks, 20 Lean failures and three forbidden proofs. [Machine-readable totals](mixed.json). D0-E2 freezes this expanded grammar in advance.
