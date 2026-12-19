@@ -23,10 +23,11 @@ D1-E1-dev192	5e278dc	complete	300.11	0	102.26	17	0/96	dev-formal-192-17
 D1-E1-dev64	b7761c0	complete	251.37	0	87.17	17	0/96	dev-formal-64-17
 D1-E1a-192	45712bf	complete	10.25	0	3.08	17	1/96_at1	formal-192-17/rank.json
 D1-E1a-64	45712bf	complete	4.99	0	1.32	17	1/96_at1	formal-64-17/rank.json
-D1-E2	b7761c0	running	NA	0	NA	17	pending	yield-screen
+D1-E2	b7761c0	complete	13105.05	0	2688.47	17	13_student_92_fixed_initial	yield-screen
 D1-E1b-64	4ee0e1b	complete	2420.80	0	407.45	17	64000_draws	action-64-17
 D1-E1b-192	4ee0e1b	complete	5073.41	0	850.07	17	64000_draws	action-192-17
 D1-E1b-dev64	4ee0e1b	complete	225.55	0	77.79	17	1/96	dev-action-64-17
 D1-E1b-dev192	4ee0e1b	complete	224.86	0	77.43	17	1/96	dev-action-192-17
 D1-E1b-rank64	4ee0e1b	complete	4.99	0	1.32	17	1/96_at1	action-64-17/rank.json
 D1-E1b-rank192	4ee0e1b	complete	10.16	0	3.05	17	1/96_at1	action-192-17/rank.json
+D1-E2-replay	9535e4a	complete	46.89	0	44.47	-	8_recovered_98_fixed_total	yield-screen/reconciled.json
