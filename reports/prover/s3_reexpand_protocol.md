@@ -37,3 +37,20 @@ harness v2, +auto, 710 dev theorems, GPU alone under the lock.
 ## Compute
 2 tickets of ~0.5–1 h each (isolated). They are queued only when my 24 h GPU share is back near target (≤ ~45%) or the
 GPU would otherwise idle.
+
+## Interim result, run 1 of 2 (2026-12-19 19:10 CET)
+- **S3 run 1: 140 verified** (141 solved) of 710, against C 84 / 92 / 87 (mean 87.7).
+  - Sign-flip permutation S3 − C: +52.3 proofs, p < 1e-5 (R 1/3).
+  - S3 solves 37 theorems that no C run solved; the C runs solve 22 that S3 does not.
+  - 13 theorems are new compared with all 13 earlier harness-v2 dev runs (union 182 → 195).
+- **Budget.** 25.8 expansions, 186 Lean calls and 71 s per theorem, against C at 3.3, 23.4 and 4.5 s. That is about
+  8.0× the Lean calls and about 16× the wall time. 134 theorems (19%) hit max_s = 120 s, so the clock truncated S3 on
+  those.
+- **Budget-matched secondary (provisional, R = 1).** S3's 8× calls correspond to r ≈ 8 independent runs. The expected
+  union of char-family runs is 164 at r = 7, so ≥ 164 at r = 8, against S3's 140. **Independent restarts beat
+  re-expansion at matched Lean calls**, and they also use less wall time (8 × 4.5 s ≈ 36 s per theorem vs 71 s).
+  - Caveat 1: the char-family union mixes 3 policies (C, CP, mix), which is more diverse than restarts of one policy.
+    The C-only curve is 87.7 → 108.7 → 125 over 3 runs.
+  - Caveat 2: S3 was clock-truncated on 19% of theorems.
+- Reading so far: the early-exhaustion problem is real and costly. Using the budget gives +60% proofs per run. But
+  diversity (fresh roots, different policies) buys more per Lean call than focusing on the best-scoring states.
