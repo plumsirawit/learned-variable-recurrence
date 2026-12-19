@@ -10,7 +10,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-from .control import ROOT, COORD, start, blocked, atomic
+from .control import ROOT, start, blocked, atomic
 from .data import sha
 from .model import Config, Decoder
 from .train import PAD, SEP, END
@@ -36,7 +36,15 @@ def batchify(rows):
     return x, y
 
 
-def run(name, size, seed, steps, batch, lr, window, accum):
+def objective(logits, labels, denom, batch, weighting):
+    losses = F.cross_entropy(logits.transpose(1,2), labels, reduction='none')
+    if weighting == 'action':
+        n = labels.ne(-100).sum(1)
+        return (losses.sum(1)/n).sum()/batch, losses.detach().sum()
+    return losses.sum()/denom, losses.detach().sum()
+
+
+def run(name, size, seed, steps, batch, lr, window, accum, weighting):
     start()
     c = SIZES[size]
     if window < 1 or window+64 > c.context or steps < 1 or batch%accum:
@@ -60,6 +68,8 @@ def run(name, size, seed, steps, batch, lr, window, accum):
     rng = torch.Generator().manual_seed(20261211)
     spec = dict(seed=seed, steps=steps, batch=batch, lr=lr, window=window, accum=accum,
                 config=asdict(c), params=params, eligible=len(rows), data_sha256=digest)
+    if weighting != 'byte':
+        spec['weighting'] = weighting
     stats = dict(step=0, wall_s=0., cpu_s=0., targets=0, positions=0, nonpad=0, records=[])
     if path.exists():
         z = torch.load(path, weights_only=True)
@@ -86,9 +96,9 @@ def run(name, size, seed, steps, batch, lr, window, accum):
         for j in range(0,batch,micro):
             x,y = batchify(items[j:j+micro])
             logits = model(x)
-            loss = F.cross_entropy(logits.flatten(0,1), y.flatten(), reduction='sum')
-            (loss/denom).backward()
-            total_loss += float(loss.detach())
+            loss, nll = objective(logits, y, denom, batch, weighting)
+            loss.backward()
+            total_loss += float(nll)
             stats['positions'] += x.numel()
             stats['nonpad'] += int(x.ne(PAD).sum())
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
@@ -119,4 +129,5 @@ if __name__ == '__main__':
     parser.add_argument('--accum', type=int, default=2)
     parser.add_argument('--window', type=int, default=192)
     parser.add_argument('--lr', type=float, default=.001)
+    parser.add_argument('--weighting', choices=['byte','action'], default='byte')
     run(**vars(parser.parse_args()))

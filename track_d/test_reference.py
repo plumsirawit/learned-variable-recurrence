@@ -51,6 +51,17 @@ class Checks(unittest.TestCase):
         self.assertEqual(y[0].tolist(),[-100,-100,120,121,END])
         self.assertEqual(y[1].tolist(),[-100,120,END,-100,-100])
 
+    def test_objective(self):
+        from .formal import objective
+        x = torch.randn(2,3,5)
+        y = torch.tensor([[1,2,3],[4,-100,-100]])
+        for mode in ('byte','action'):
+            full, _ = objective(x,y,4,2,mode)
+            pieces = sum(objective(x[i:i+1],y[i:i+1],4,2,mode)[0] for i in range(2))
+            torch.testing.assert_close(full, pieces)
+            if mode=='byte':
+                torch.testing.assert_close(full,torch.nn.functional.cross_entropy(x.flatten(0,1),y.flatten()))
+
     def test_overlap(self):
         overlap = overlap_index([dict(goal='a b c d e f g h i')])
         self.assertTrue(overlap('a b c d e f g h i j'))
