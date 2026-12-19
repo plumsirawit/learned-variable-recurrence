@@ -48,10 +48,10 @@ class Cache:
             values[:,:,self.offset:end]=v
             y=F.scaled_dot_product_attention(rotate(q),keys[:,:,:end],values[:,:,:end],
                                              attn_mask=None if first else self.valid[:,:,:,:end],
-                                             is_causal=first)
+                                             is_causal=first,scale=layer.attention_scale)
             x=x+layer.proj(y.transpose(1,2).reshape_as(x))
             gate,up=layer.gate(layer.ff_norm(x)).chunk(2,-1)
             x=x+layer.down(F.silu(gate)*up)
         self.offset=end
         last=x[torch.arange(b,device=ids.device),lengths-1] if first else x[:,0]
-        return F.linear(m.norm(last),m.embed.weight)
+        return m.readout(last)

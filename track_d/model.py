@@ -22,6 +22,7 @@ class Block(nn.Module):
         super().__init__()
         d = c.width
         self.heads = c.heads
+        self.attention_scale = None
         self.attn_norm = nn.RMSNorm(d, eps=1e-5)
         self.ff_norm = nn.RMSNorm(d, eps=1e-5)
         self.qkv = nn.Linear(d, d*3, bias=False)
@@ -37,7 +38,7 @@ class Block(nn.Module):
             a, b = z.chunk(2, dim=-1)
             return torch.cat((a*cos-b*sin, b*cos+a*sin), -1).to(z.dtype)
 
-        y = F.scaled_dot_product_attention(rotate(q), rotate(k), v, is_causal=True)
+        y = F.scaled_dot_product_attention(rotate(q), rotate(k), v, is_causal=True, scale=self.attention_scale)
         x = x + self.proj(y.transpose(1, 2).reshape_as(x))
         gate, up = self.gate(self.ff_norm(x)).chunk(2, -1)
         return x + self.down(F.silu(gate) * up)
@@ -53,6 +54,7 @@ class Decoder(nn.Module):
         theta = torch.outer(torch.arange(c.context), freq)
         self.register_buffer('cos', theta.cos(), persistent=False)
         self.register_buffer('sin', theta.sin(), persistent=False)
+        self.logit_scale = 1.0
         self.embed = nn.Embedding(c.vocab, c.width)
         self.layers = nn.ModuleList(Block(c) for _ in range(c.depth))
         self.norm = nn.RMSNorm(c.width, eps=1e-5)
@@ -62,6 +64,10 @@ class Decoder(nn.Module):
                 scale = math.sqrt(2*c.depth) if mod in (layer.proj, layer.down) else 1
                 nn.init.normal_(mod.weight, std=.02/scale)
 
+    def readout(self, x):
+        logits = F.linear(self.norm(x), self.embed.weight)
+        return logits if self.logit_scale == 1.0 else logits*self.logit_scale
+
     def forward(self, ids, last=False):
         t = ids.size(1)
         if t > len(self.cos):
@@ -69,4 +75,4 @@ class Decoder(nn.Module):
         x = self.embed(ids)
         for layer in self.layers:
             x = layer(x, self.cos[:t], self.sin[:t])
-        return F.linear(self.norm(x[:, -1] if last else x), self.embed.weight)
+        return self.readout(x[:, -1] if last else x)
