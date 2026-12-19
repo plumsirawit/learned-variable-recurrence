@@ -4,6 +4,8 @@
   const spin=document.getElementById('spin'), tau=Math.PI*2;
   const {sin,cos,hypot}=Math;
   const count=432, wires=56;
+  const angles=Array.from({length:wires},(_,k)=>[cos(tau*k/wires),sin(tau*k/wires)]);
+  const rings=Array.from({length:count},()=>Array.from({length:wires},()=>[0,0,0]));
   const normal=([x,y,z])=>{const n=hypot(x,y,z);return [x/n,y/n,z/n]};
   const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
   const curve=Array.from({length:count},(_,i)=>{
@@ -33,14 +35,17 @@
     const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
     const radius=.61,scale=Math.min(.95*w/(r-l+2*radius),.94*h/(b-t+2*radius));
     const tube=radius*scale;
-    for (const p of points){
+    for (const [i,p] of points.entries()){
       const [x,y]=p.c;
       p.x=w/2+(x-(l+r)/2)*scale;p.y=h/2+(y-(t+b)/2)*scale;
-      p.ring=Array.from({length:wires},(_,k)=>{
-        const co=cos(tau*k/wires),si=sin(tau*k/wires);
-        return [p.x+tube*(p.u[0]*co+p.v[0]*si),p.y+tube*(p.u[1]*co+p.v[1]*si),p.u[2]*co+p.v[2]*si];
-      });
-      const d=hypot(p.u[2],p.v[2]);
+      p.ring=rings[i];
+      for(let k=0;k<wires;k++){
+        const co=angles[k][0],si=angles[k][1],vertex=p.ring[k];
+        vertex[0]=p.x+tube*(p.u[0]*co+p.v[0]*si);
+        vertex[1]=p.y+tube*(p.u[1]*co+p.v[1]*si);
+        vertex[2]=p.u[2]*co+p.v[2]*si;
+      }
+      const d=Math.max(1e-8,hypot(p.u[2],p.v[2]));
       p.dx=tube*(p.u[0]*p.v[2]-p.v[0]*p.u[2])/d;
       p.dy=tube*(p.u[1]*p.v[2]-p.v[1]*p.u[2])/d;
     }
@@ -74,19 +79,35 @@
       }
     }
   }
-  // Motion is opt-in. Drag, keyboard, and automatic rotation use the same view.
-  let raf,drag;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let raf,drag,visible=true;
   function tick(now){
-    if(!playing)return;
-    if(now-last>=32){yaw+=Math.min(now-last,60)*.00042;draw();last=now}
+    if(!playing || !visible || document.hidden)return;
+    if(now-last>=32){
+      yaw=(yaw+Math.min(now-last,64)*.00023)%tau;
+      draw();
+      last=now;
+    }
     raf=requestAnimationFrame(tick);
   }
-  function play(v){
-    playing=v;spin.setAttribute('aria-pressed',String(v));
-    spin.querySelector('span').textContent=v?'Pause':'Rotate';
+  function schedule(){
     cancelAnimationFrame(raf);
-    if(v)raf=requestAnimationFrame(tick);
+    if(playing && visible && !document.hidden)raf=requestAnimationFrame(tick);
   }
+  function play(v){
+    playing=v;
+    spin.setAttribute('data-playing',String(v));
+    spin.title=v?'Pause rotation':'Play rotation';
+    spin.setAttribute('aria-label',spin.title);
+    schedule();
+  }
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    schedule();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange',schedule);
+  reduce.addEventListener('change',e=>{if(e.matches)play(false)});
+  play(!reduce.matches);
   spin.onclick=()=>play(!playing);
   canvas.onpointerdown=e=>{
     play(false);drag=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId);

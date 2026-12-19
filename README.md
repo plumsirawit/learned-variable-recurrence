@@ -11,4 +11,4 @@ Serve this directory with `python3 -m http.server 8000` and open http://localhos
 * Check all switches, theme, small-screen navigation, the illustrative proof and external links. Keep the static summary in index.html useful when JavaScript or the data file is unavailable.
 * Update only the website branch. The site never imports run logs or unreviewed experiment outputs automatically.
 
-The trefoil is a procedural illustration drawn in Canvas. The proof walkthrough uses prepared states. No model runs on the page. Code is MIT licensed. DM Sans subsets are distributed under the SIL Open Font License in fonts/OFL.txt.
+The trefoil is a procedural illustration drawn in Canvas. Rotation starts automatically unless the visitor prefers reduced motion. It pauses offscreen and can be controlled by mouse, touch or keyboard. The proof walkthrough uses prepared states. No model runs on the page. Code is MIT licensed. The DM Sans and [Fira Sans](https://github.com/google/fonts/tree/main/ofl/firasans) subsets use the SIL Open Font License. See fonts/OFL.txt and fonts/FiraSans-OFL.txt.
