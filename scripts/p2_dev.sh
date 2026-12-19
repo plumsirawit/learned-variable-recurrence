@@ -5,7 +5,9 @@
 set -u
 TAG=$1; shift
 cd "$(dirname "$0")/.."
-while pgrep -u "$(id -un)" -f "[t]rain_tacgen.py" > /dev/null; do sleep 60; done
+# Under the shared GPU lock (lvr/gpucoord.py, 19 Dec) isolation comes from the lock; NOWAIT=1 skips the legacy wait
+# (another agent's CPU process with the same script name must not stall a lock holder).
+[ -n "${NOWAIT:-}" ] || while pgrep -u "$(id -un)" -f "[t]rain_tacgen.py" > /dev/null; do sleep 60; done
 OUTR=/tmp/lvr-spongn/runs_p2/dev_$TAG; mkdir -p $OUTR
 for TP in "$@"; do
   TR=${TP%%:*}; P=${TP#*:}; N=$(basename $P); OUT=$OUTR/${TR}_$N
