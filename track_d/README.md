@@ -92,3 +92,21 @@ Aggregate via the CPU wrapper with `track_d.sampling_report controls` once name8
 E16 survey. In the private root check out proto-lean-corpus 427d89d2de790fbad7bdb7290aea5d2d3b920498 in proto, and use its frozen lock with `UV_PROJECT_ENVIRONMENT=/tmp/lvr-spongn/track-d/corpus-env uv sync --frozen --no-dev --no-install-project --python /usr/bin/python3` from that directory and a private UV_CACHE_DIR. From the Track D repo use `THREADS=1 CORES=6 bash track_d/cpu.sh track_d.acquire_external` with access to public Hugging Face. Then `CORES=6-8 bash track_d/corpus.sh track_d.external`. Test native isolation only on the synthetic fixture with `bash track_d/corpus.sh track_d.proto_smoke`. The independent restricted check is `CORES=6-9 bash track_d/corpus.sh track_d.scalar`. No external raw scripts or headers may be run as standalone programs. Keep all survey artifacts outside training.
 
 For the separate trusted v2 corpus use `THREADS=1 CORES=9 bash track_d/cpu.sh track_d.proof_terms smoke` followed by `THREADS=1 CORES=16-19 bash track_d/cpu.sh track_d.proof_terms all`. Use only the pinned v2 manifest and its existing compiled Mathlib installation.
+
+### D1-E16 and E17
+
+The separate proto environment uses the frozen lockfile at the revision checked in `corpus.sh`. Use the paths in [the survey](../reports/track_d/datasets/external.md). No archive credentials are needed for the pinned upstream sample. Only the narrow scalar adapter runs Lean on reconstructed inputs.
+
+```bash
+bash track_d/corpus.sh track_d.external
+bash track_d/corpus.sh track_d.external fences
+bash track_d/corpus.sh track_d.scalar
+THREADS=1 CORES=6-9 bash track_d/cpu.sh track_d.proof_terms
+THREADS=1 CORES=6 bash track_d/cpu.sh track_d.richer
+THREADS=2 CORES=16-18 bash track_d/cpu.sh track_d.recipe_data
+THREADS=1 CORES=10 bash track_d/cpu.sh unittest track_d.test_recipe
+THREADS=4 CORES=6-9 bash track_d/cpu.sh track_d.context_audit
+THREADS=4 CORES=6-9 bash track_d/cpu.sh track_d.context_audit wide-T-10 capacity-large-17-10 capacity-reference-29-10 capacity-large-29-10
+```
+
+Run the data preparation once in a clean artifact root. Preserve existing schedules and fitted weights when resuming. On Ribeiro launch `bash track_d/recipe_series.sh` once. It waits for E15 generation to return before submitting one ticket per size. Both use the cumulative E14 budget, measured from usage records and guarded during the active ticket. The CPU companion `bash track_d/recipe_watch.sh` validates marker files, then measures final and pre-reset checkpoints. Resume interrupted verification with the same manifest and tag. Use `track_d.panel_overlap` to reproduce development support overlap with science.

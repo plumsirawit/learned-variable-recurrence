@@ -32,6 +32,14 @@ class TestRecipe(unittest.TestCase):
         self.assertAlmostEqual(rate(PHASE), .0001)
         self.assertAlmostEqual(rate(PHASE+160), .001)
 
+    def test_multiline(self):
+        from .recipe_eval import multiline
+        row = {'decl':'sample'}
+        self.assertEqual(multiline(row,'intro x\n  rfl'), 'intro x\n  rfl')
+        for script in ['sorry\nrfl','skip\nexact sample','skip\nexact Foo.sample',
+                       'skip\n#eval 3','skip\naxiom bad : False','skip\n  --foo','rfl']:
+            self.assertIsNone(multiline(row,script))
+
     def test_resume(self):
         cfg = Config(width=16, heads=2, depth=2, hidden=24, context=7)
         data = torch.randint(0, 259, (40,2,7))
