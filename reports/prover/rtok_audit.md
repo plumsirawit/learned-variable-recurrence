@@ -237,3 +237,22 @@ before.
 - It also matters beyond R-tok. Repeated sampling of the *same* policy adds proofs fast: 84 → 111 with two runs, and
   129 with three runs counting the portfolio run. Search budget and sampling diversity are a strong, cheap lever
   compared with representation changes at this scale.
+
+## 10. S2c pre-analysis: what fails? (2026-12-19 10:29 CET; CPU; Track C round-2 +auto attempts, 260k failed calls, **v1 harness**)
+First-line Lean messages, normalised:
+- **Harness artifacts, removed by harness v2:** `abortTactic` internal exception 23.6% and "Unknown constant" 18.8%.
+  Together about 42%, mostly declarations missing from allTactics states.
+- **Parse errors** ("<input>: unknown tactic / expected …"): about 9% of all calls, about 15% of the non-artifact
+  failures.
+- **Name errors** ("Unknown identifier", invalid field): about 10% of all, about 18% of the non-artifact failures.
+- **Semantic failures:** made no progress 7.5%; rewrite pattern not found 3.2%; type mismatches about 5%;
+  wrong-shape rcases/cases/ext/intro about 8%; and others.
+
+Implications for stage 2c:
+- Grammar-constrained decoding can remove at most the parse class, about 15% of real failures. It cannot touch the
+  semantic majority.
+- A name-validity constraint is an equally large target: restrict generated identifiers to names that exist in the
+  environment, or to context names plus the retrieved premises. The pointer already moves mass toward context names.
+- Caveat: this is v1-harness data from the P2 EI-r1 policy. Under v2 the shares should be re-measured with
+  failure logging (`dump` plus `log_fail` in m4_search) on one dev run. That is planned for the next CP or C
+  repeat, at no extra GPU cost.
