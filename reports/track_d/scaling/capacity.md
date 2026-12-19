@@ -92,3 +92,21 @@ The full 38M run lowers held loss by 0.86% and 0.83% and increases parse counts 
 | 29 | compute | 156.2 | 989.0 | 1145 |
 
 The unit cost is standalone sequential decode plus summed per-action compiler times, excluding shared diagnostics, fixed controls and training. The measurements include full-panel attempts. A residual-only service would have a different cost. Actual combined CPU evaluation, including shared diagnostics, checking and scoring, used 7,309.79 and 7,359.72 CPU seconds and 1,386.43 and 1,407.06 wall seconds. The common control panel adds 8,808.09 CPU seconds once. The extra transition audit and skip check are separate.
+
+### Audited open states and the standalone finisher
+
+The finisher alone after skip solved 55/512, all within the original 74. It cost 1,417.33 CPU seconds. Across controls and two seeds the additional audit required 2,020.33 CPU seconds, caching identical Lean inputs. Each exclusion below concerns an incomplete script. A completed script is independently compiled and audited from scratch.
+
+| Seed | Arm | Raw applicable | Audited applicable | Changed open | Unchanged | Rejected apparent closures | Changed or verified direct |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| — | first name | 245 | 223 | 207 | 1 | 0 | 222 |
+| 17 | reference | 83 | 69 | 57 | 0 | 6 | 69 |
+| 17 | large | 88 | 76 | 62 | 5 | 4 | 71 |
+| 17 | compute | 43 | 36 | 23 | 5 | 3 | 31 |
+| 29 | reference | 81 | 69 | 53 | 5 | 4 | 64 |
+| 29 | large | 66 | 56 | 43 | 2 | 3 | 54 |
+| 29 | compute | 20 | 13 | 7 | 2 | 4 | 11 |
+
+Missing open states mainly had a compiler warning about an admission in the incomplete prefix. The diagnostic deliberately excludes those. Lean error recovery can introduce such a warning, including on a prefix whose extension compiles cleanly. Seven neural follow-up successes across arms used open states omitted from this conservative diagnostic. The complete proofs themselves passed twice without such warnings. No partial script was used to claim a proof. The current-name filter also excluded one unique symbolic proposal.
+
+The large-minus-reference changes on changed-or-direct were +2 and −10 with file intervals [−2.24,+3.01] and [−5.62,+1.50] pp. At matched approximate 6ND they were −38 and −53 with intervals [−11.93,−3.57] and [−13.93,−7.14]. The underexposure effect is visible before closure. A capacity benefit at fixed data remains unresolved. The [shared-goal follow-up](second_step.md) conditions on 188 viable changes after the first identifier slot that its own finisher could not close.

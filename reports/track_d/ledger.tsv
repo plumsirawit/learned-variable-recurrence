@@ -108,5 +108,5 @@ D1-E14-primary	a7b3ca7	complete	7309.79	0	1386.43	17	24_22_11	capacity-primary-e
 D1-E14b-preflight	1d4e37d	complete	7.55	0	7.56	17,29	v1_schedule	capacity-v1-pre.log
 D1-E14-paired-eval	1d4e37d	complete	7359.72	0	1407.06	29	25_16_4	capacity-paired-eval.log
 D1-E14-more-large	1d4e37d	running	NA	NA	NA	17	pending	capacity-more-large.log
-D1-E14-audit-open	d512874	running	NA	0	NA	-	pending	transition.log
-D1-E14-finisher	d512874	running	NA	0	NA	-	pending	finisher.log
+D1-E14-audit-open	d512874	complete	2020.33	0	516.82	-	controls_primary_paired	transition.log
+D1-E14-finisher	d512874	complete	1417.33	0	361.81	-	55_of_74	finisher.log

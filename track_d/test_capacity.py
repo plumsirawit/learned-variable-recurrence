@@ -64,3 +64,13 @@ class Capacity(unittest.TestCase):
         with patch('track_d.second_step.check',return_value=['B']),patch('track_d.second_step.cold',return_value={'verified':True}) as cold:
             self.assertEqual(attempt(*args,'simp'),'post')
             cold.assert_called_once_with('xintro x\n  ','target','simp',True)
+
+    def test_no_open_transitions(self):
+        from .progress_report import support
+        action=dict(tac='grind',permitted=True,diagnostic=dict(status='error'))
+        rec=dict(slots=dict(grind=0),checks=[action])
+        counts,_=support([rec],'grind',{})
+        self.assertEqual(counts['applicable'],0)
+        action['diagnostic']['status']='changed'
+        with self.assertRaises(ValueError):
+            support([rec],'grind',{})

@@ -13,7 +13,7 @@ from .transition import CACHE
 def support(records,arm,checks):
     actions=extract(records,arm)
     _,events=summarize(actions)
-    audit=checks[arm]
+    audit=checks.get(arm,{})
     expected={str(i):a['diagnostic']['status'] for i,a in enumerate(actions)
               if a['diagnostic']['status'] in ('changed','unchanged')}
     if expected!={i:s['probe'] for i,s in audit.items()}:
