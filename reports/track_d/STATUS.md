@@ -1,9 +1,21 @@
-# Track D · 19 December 2026, 09:41 UTC
+# Track D · 19 December 2026, 11:38 UTC
 
 D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadmap](ROADMAP.md) · [Ledger](ledger.tsv) · [Runbook](../../track_d/README.md)
 
-* [D0 CPU](baselines/kimina.md) complete. Both checkpoints 4/4 on short Valid arithmetic, zero additional solves over either symbolic control. No training reproduction or published benchmark replication.
-* [D0 mixed](baselines/kimina.md) complete. Local Valid @4 Distill 5/16, RL 6/16. Initial filter superseded by reviewed script replay. At eight short draws 5/16 and 7/16 (Distill 6 in sensitivity check), four long 5 and 6. Measured D0 GPU 1.4751 h.
-* [D1 synthetic](training/graphs.md) complete. The random dense decoder rarely finds even one-step witnesses. Recovery verified bit-for-bit. No evidence to scale.
-* [Data](datasets/README.md) screened. [D1-E1](training/imitation.md) complete, 0/96 both arms. Controls 11/96. Per-action weighting 1/96 at each context length, no new coverage. [Training supply](training/yield.md) 13 student and 98 fixed. [Matched continuation](training/continuation.md) adds no proofs over automation. [D1-E4](training/incremental.md) completed, 26/192 by automation plus retrieval. No extra student solves. [D1-E5](scaling_plan.md) complete. Only the long 2.26M run added a greedy proof.  No RL, distillation or expert iteration started.
-* No locked splits, reserves, model uploads or main writes. Main reviewed through dbdd7ce. R-tok final handoff recommends characters. Shared target now 65%. [D1-E6](training/context.md) complete, 0.1079 h. Both windows 61/512 at one extra retrieved call vs lexical 63. Both greedy 0/453 residual. [D1-E7](training/curriculum.md) complete in 0.3783 GPU h. T closed five residual problems using simp and J one. All independently replayed. [D0-E3](baselines/valid.md) complete. 79 and 87 of 244 Valid, symbolic 94, union 122. Secondary syntax review reaches 137 total. Total GPU occupancy to date 3.1969 h. [E8a](training/cleanup.md) lost two T successes to unavailable postlude syntax. [E10](training/names.md) goal-name control 12/453 first call, 17 at four. [E12](training/replication.md) testing a fresh panel. [E11](training/teacher.md) controls complete. Teacher verified locally. [E9](training/diversity.md) control checks running and GPU fits queued for an expanded 242,041-pair pool and tested KV cache. Check shared and local controls before resuming. Interim report due 20 December 02:44 UTC.
+**Main finding.** On a new 512-goal Mathlib panel a one-call simplification rule added eight proofs after automation. The 11.33M scratch character model added two, both covered by the rule. Replication across training seeds is pending. No basis yet for medium-scale training or standalone RL.
+
+## Baselines
+
+* [Kimina pilots](baselines/kimina.md). Both 4/4 on easy Valid arithmetic with no additional wins. Mixed Valid @4 Distill 5/16, RL 6/16. At eight short draws 5 and 7 (Distill 6 with secondary grammar), four long 5 and 6.
+* [All 244 Valid](baselines/valid.md). One draw per model verified 79 and 87. Eight symbolic tactics verified 94. Union 122. Expanding the syntax filter post hoc recovered 33 valid scripts, union 137. No published test replication or original training reproduction.
+
+## Scratch students
+
+* [Synthetic](training/graphs.md) recovery verified bit for bit. [Human imitation](training/imitation.md), [training supply](training/yield.md), [matched continuation](training/continuation.md) and [retrieval](training/incremental.md). Earlier 2.26M policies added no proofs over the combined automation and retrieval controls.
+* [E5](scaling_plan.md). Longer 2.26M run beat the short 11.24M on calibration loss at similar estimated FLOPs. One greedy gain. [E6](training/context.md) short and long byte windows both 0/453 residual. [E7](training/curriculum.md) T closed five residual goals, J one. All simplifications. [E8a](training/cleanup.md) lost two T successes to unavailable postlude syntax.
+* [E10](training/names.md) goal-name control 12/453 first call and 17 at four. [E12](training/replication.md) reproduced the direction on fresh sites.
+* [Data v2](datasets/README.md) has 242,041 pairs, with the 501 reserves excluded by rank. [E9](training/diversity.md) control checks complete. More diverse fits queued. [E11](training/teacher.md) teacher files verified, training controls checked. [E13](training/terminal.md) found 3,880 double-verified complete human proofs. Matched continuation draws preflighted.
+
+## Operations
+
+3.1969 exclusive GPU hours completed. Shared target 65%, with the current turn held by science. Main reviewed through 3e38e60. No locked readouts, reserve work, model uploads, additional agents or main writes. No student distillation, expert iteration or RL started. Check shared and local controls before resuming. Current jobs in the private tmux namespace are direct (new 768-root panel), series (E9-E11 GPU and replay), study (E9 CPU) and confirm (E12-E13 pending release of prior tickets). Interim report due 20 December 02:44 UTC.
