@@ -94,4 +94,4 @@ D1-E9-wide-T	b149869	queued	NA	NA	NA	17	pending	wide-T.log
 D1-E13-inventory	2f34dae	complete	29206.83	0	4960	-	3880_verified	terminal
 D1-E13-support	687a9a9	running	NA	0	NA	17	pending	direct
 D1-E13b-draws	e74e452	complete	16.00	0	16.01	17,29	2828_overlap	terminal/draws.json
-D0-E4-audit	preflight	complete	5.38	0	5.39	-	188/191_same_token_count	cutoffs/audit.json
+D0-E4-audit	40a3c81	complete	5.38	0	5.39	-	188/191_same_token_count	cutoffs/audit.json

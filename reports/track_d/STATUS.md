@@ -19,3 +19,5 @@ D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadm
 ## Operations
 
 3.1969 exclusive GPU hours completed. Shared target 65%, with the current turn held by science. Main reviewed through 3e38e60. No locked readouts, reserve work, model uploads, additional agents or main writes. No student distillation, expert iteration or RL started. Check shared and local controls before resuming. Current jobs in the private tmux namespace are direct (new 768-root panel), series (E9-E11 GPU and replay), study (E9 CPU) and confirm (E12-E13 pending release of prior tickets). Interim report due 20 December 02:44 UTC.
+
+[D0-E4](baselines/cutoffs.md) frozen for 191 truncated cases, with a 900-second end-to-end checkpoint and equal per-case generation caps. The cutoff session waits for the series and confirm GPU steps to release the GPU. The CPU preflight reproduced the E3 secondary aggregates and checked prefix re-encoding. Keep the live queue, usage log and ledger distinct from projected work.
