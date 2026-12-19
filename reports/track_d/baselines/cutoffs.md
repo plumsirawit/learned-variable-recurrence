@@ -1,0 +1,10 @@
+# D0-E4 · When a 4,096-token draw times out
+
+Frozen before new generation. Condition separately on each checkpoint's E3 length-limited Valid draws. Distill 101, RL 90. No proof-based selection or model comparison across these different cohorts. Both strategies get the same initial E3 cost and up to 4,096 new tokens per selected problem. Leave all other responses alone.
+
+* Restart from the original formal prompt.
+* Continue the decoded partial answer, including any unfinished line or code block. The original token IDs were not retained. Re-encode prompt and answer separately and use the exact visible text in verification. This is an intervention on the visible prefix. Re-tokenizing changes the length for two Distill and one RL case. Report results with and without these three. Equal length does not guarantee identical token IDs.
+
+Use E3 sampling parameters, same case order and batches of 16, seed 20261224 plus cohort offset shared between strategies. Fresh model load for each strategy. Alternate order by checkpoint (Distill restart first, RL continue first). Each is its own exclusive GPU turn. Charge setup including tokenizer audit, generation, checking and replay. Three single-threaded CPU workers check completed batches in the background. No speculative input rewriting. Use the fixed E3 secondary vocabulary as of 5af170f, identical grammar and guards in both arms, independent cold replay for each accepted proof. Preserve all attempts.
+
+Primary readouts are new verified proofs on the complete cohort at equal token caps, and proofs fully rechecked by **900 seconds** from each process's pre-load clock on a complete unbroken run. Also report 600 seconds, realized tokens, GPU occupancy, distinct gains beyond the E3 symbolic union and times. GPU time waiting in the shared queue is excluded. If recovery splits a method, retain capped outcomes and omit that pair's wall-time comparison. Early-stop or incomplete measurements do not count as completed arms. All other Valid sites remain at their E3 secondary results. This measures a conditional deployment rule, not uniform pass@2 or original Kimina reproduction.

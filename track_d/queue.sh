@@ -16,6 +16,7 @@ case "${1:-mixed}" in
   extra|mixed) hours=0.65 ;;
   long|valid-Distill|valid-RL) hours=1.0 ;;
   T|J|wide-T|wide-J) hours=1.5; module=track_d.gpu_fit; job="d1-char-$1" ;;
+  cutoff-Distill-restart|cutoff-Distill-continue|cutoff-RL-continue|cutoff-RL-restart) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   terminal) hours=0.5; module=track_d.terminal_fit; job=d1-e13-fit ;;
   repeat) hours=0.5; module=track_d.repeat_fit; job=d1-e12-repeat ;;
   supply) hours=1.0; module=track_d.supply_generate; job=d1-e11-supply ;;
