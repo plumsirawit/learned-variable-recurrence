@@ -66,6 +66,26 @@ class Checks(unittest.TestCase):
         x,y = batchify([rows[2],rows[1]])
         self.assertTrue(torch.equal(a,x) and torch.equal(b,y))
 
+    def test_characters(self):
+        from .chars import Alphabet
+        a = Alphabet('ℤλ')
+        s = 'ℤλ∈α -> test'
+        self.assertEqual(a.decode(a.encode(s)),s)
+        self.assertIsNone(a.example('x','a'*128))
+        self.assertEqual(a.example('λ','a'),([260,SEP,97],[-100,97,END]))
+
+    def test_joint(self):
+        from .gpu_fit import losses
+        x,y = batchify(inputs([('abc','xy'),('b','x')],3))
+        logits = torch.randn(*x.shape,259)
+        j,raw,n = losses(logits,x,y,True)
+        t,base,m = losses(logits,x,y,False)
+        torch.testing.assert_close(raw,base)
+        self.assertEqual(int(n),5)
+        self.assertEqual(n,m)
+        lm = torch.nn.functional.cross_entropy(logits[0,:2],x[0,1:3])
+        torch.testing.assert_close(j,t+.25*lm)
+
     def test_mask(self):
         x,y = batchify(inputs([('abc','xy'),('b','x')],2))
         self.assertEqual(x[0].tolist(),[98,99,SEP,120,121])

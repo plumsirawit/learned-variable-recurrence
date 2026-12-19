@@ -15,6 +15,7 @@ job="d0-${1:-mixed}"
 case "${1:-mixed}" in
   extra|mixed) hours=0.65 ;;
   long) hours=1.0 ;;
+  T|J) hours=1.5; module=track_d.gpu_fit; job="d1-char-$1" ;;
   fit) hours=1.0; module=track_d.gpu_fit; job=d1-context ;;
   *) exit 1 ;;
 esac

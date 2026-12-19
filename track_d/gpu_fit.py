@@ -12,7 +12,7 @@ from .data import sha
 from .formal import inputs, SIZES
 from .mixed import check_lock, pids
 from .model import Decoder
-from .train import PAD
+from .train import PAD, SEP
 
 
 def pack(rows):
@@ -41,7 +41,22 @@ class Guard:
         return self.failed or now>=self.expiry or blocked() or (COORD/'PAUSE_GPU').exists()
 
 
-def fit(cfg, name, packed, lengths, guard, pause=0):
+def losses(logits,x,y,joint):
+    action = y.ne(-100)
+    n = action.sum()
+    if not joint:
+        total = F.cross_entropy(logits.flatten(0,1),y.reshape(-1),reduction='sum')
+        return total/n,total.detach(),n
+    following = F.pad(x[:,1:],(0,1),value=PAD)
+    goals = ~action & following.ne(SEP) & following.ne(PAD)
+    targets = torch.where(goals,following,y)
+    ce = F.cross_entropy(logits.flatten(0,1),targets.reshape(-1),reduction='none').reshape_as(y)
+    total = (ce*action).sum()
+    objective = total/n + .25*(ce*goals).sum()/goals.sum().clamp_min(1)
+    return objective,total.detach(),n
+
+
+def fit(cfg, name, packed, lengths, guard, pause=0, curriculum=None):
     begin = time.monotonic()
     folder = ROOT/name
     folder.mkdir(exist_ok=True)
@@ -49,11 +64,13 @@ def fit(cfg, name, packed, lengths, guard, pause=0):
     torch.manual_seed(17)
     model = Decoder(cfg).cuda()
     opt = torch.optim.AdamW(model.parameters(),betas=(.9,.95),weight_decay=.1,fused=True)
-    steps,batch=4000,16
+    steps,batch,warm = (12000,32,600) if curriculum else (4000,16,200)
     peak = int(name.rsplit('-',1)[1])*1e-4
     spec = dict(seed=17,config=asdict(cfg),params=sum(p.numel() for p in model.parameters()),
                 batch=batch,lr=peak,steps=steps,window=cfg.context-64,precision='bf16',
                 data_sha256=json.loads((ROOT/'data_summary.json').read_text())['pairs_sha256'])
+    if curriculum:
+        spec.update(objective=curriculum,window=384,alphabet=sha((ROOT/'alphabet.json').read_bytes()))
     stats = dict(step=0,wall_s=0.,cpu_s=0.,targets=0,nonpad=0,positions=0,attention_cells=0,
                  setup_s=0.,save_s=0.,peak_bytes=0,records=[],contended=False)
     ids=torch.randint(len(lengths),(steps,batch),generator=torch.Generator().manual_seed(20261211))
@@ -81,15 +98,14 @@ def fit(cfg, name, packed, lengths, guard, pause=0):
     for j in range(stats['step'],steps):
         i=j+1
         for g in opt.param_groups:
-            g['lr']=peak*min(i/200,.55+.45*math.cos(math.pi*max(0,i-200)/(steps-200)))
+            g['lr']=peak*min(i/warm,.55+.45*math.cos(math.pi*max(0,i-warm)/(steps-warm)))
         width=widths[j]
         x,y = packed[ids[j],:,:width].long().unbind(1)
         opt.zero_grad(set_to_none=True)
         with torch.autocast('cuda',dtype=torch.bfloat16):
             logits=model(x)
-            loss=F.cross_entropy(logits.flatten(0,1),y.reshape(-1),reduction='sum')
-        n=y.ne(-100).sum()
-        (loss/n).backward()
+            obj,loss,n=losses(logits,x,y,curriculum=='J')
+        obj.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
         opt.step()
         total+=loss.detach()
@@ -124,18 +140,40 @@ def fit(cfg, name, packed, lengths, guard, pause=0):
                 return
 
 
-def main():
+def main(mode="fit"):
     start()
     check_lock()
     if pids():
         raise SystemExit('occupied')
-    guard=Guard(3200)
+    guard=Guard(3200 if mode=="fit" else 4900)
     if torch.cuda.device_count()!=1 or not torch.cuda.is_bf16_supported():
         raise SystemExit('require one BF16 GPU')
     torch.cuda.set_per_process_memory_fraction(.65)
     raw=(ROOT/'pairs.json').read_bytes()
     if sha(raw)!=json.loads((ROOT/'data_summary.json').read_text())['pairs_sha256']:
         raise ValueError('input mismatch')
+    if mode in ('T','J'):
+        from .chars import corpus, read
+        alphabet,pairs = corpus()
+        if read().symbols != alphabet.symbols:
+            raise ValueError('alphabet drift')
+        data,lengths = pack(pairs)
+        cfg=replace(SIZES['pilot'],context=512,vocab=alphabet.size)
+        packed=data.cuda()
+        for lr in (3,10):
+            if guard.stop():
+                break
+            name=f'char-{mode}-{lr}'
+            if lr==3 and not (ROOT/name/'last.pt').exists():
+                fit(cfg,name,packed,lengths,guard,250,mode)
+            if not guard.stop():
+                fit(cfg,name,packed,lengths,guard,curriculum=mode)
+            torch.cuda.empty_cache()
+        if guard.stop():
+            raise SystemExit('guard stopped training')
+        return
+    if mode!='fit':
+        raise ValueError(mode)
     for window in (192,704):
         if guard.stop():
             break
@@ -159,4 +197,5 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    import sys
+    main(*sys.argv[1:])
