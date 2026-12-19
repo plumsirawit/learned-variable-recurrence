@@ -81,9 +81,13 @@ D1-data-v2	b50600f	complete	21.40	0	21.40	-	242041_pairs	data-v2/trace_manifest.
 D1-E5-memory	f347ab5	complete	27.18	0	27.27	-	0/10	memory-check.json
 D1-E9-exposure	b149869	complete	21.05	0	21.05	20261211	183432_unique	data-v2/exposure.json
 D1-E5-measure	edbf005	complete	5416.79	0	1007.7	17	0_0_1_of_453	scale-panel/calibration.json
-D0-E3-RL	7108df2	queued	NA	NA	NA	20261219	pending	valid/RL
+D0-E3-RL	7108df2	complete	2192.13	0.6122	2204	20261219	632028_tokens	valid/RL
 D1-E9-cheap	cdad98b	running	NA	0	NA	-	pending	diversity
-D1-E10	9bd0442	running	NA	0	NA	-	pending	names
+D1-E10	9bd0442	complete	3116.93	0	595.9	-	12@1_17@4	names
 D0-E3-Distill-check	7108df2	complete	580.70	0	200.07	20261219	79/244_plus20	valid-checks/Distill
 D1-E11-audit	48bc710	complete	14.07	0	14.08	-	14_verified	bfs-verified.json
-D1-E11-controls	48bc710	running	NA	0	NA	-	pending	supply-controls.log
+D1-E11-controls	48bc710	complete	4723.2	0	1215.66	-	H285_F40	supply-controls.log
+D0-E3-RL-check	7108df2	complete	628.65	0	217.28	20261219	87/244_plus23	valid-checks/RL
+D0-E3-secondary	5af170f	complete	378.10	0	129.71	-	33/65_extra	valid-secondary
+D1-E12-17	d20fe1e	running	NA	0	NA	17	pending	replicate
+D1-E9-wide-T	b149869	queued	NA	NA	NA	17	pending	wide-T.log
