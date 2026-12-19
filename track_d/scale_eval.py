@@ -69,7 +69,7 @@ def calibration(arms=ARMS, path='calibration.json', windowed=False):
     return selected
 
 
-def ranking(rows, selected, path_out='rankings.json'):
+def ranking(rows, selected, path_out='rankings.json', alphabet=None):
     info = json.loads((OUT/'summary.json').read_text())
     base = set(info['base']['solved'])
     slate = {}
@@ -106,7 +106,12 @@ def ranking(rows, selected, path_out='rankings.json'):
                 order = list(range(8))
             else:
                 window = len(model.cos)-64
-                packed = inputs([(rows[i][0]['goal'],a[0]) for a in actions],window)
+                if alphabet is None:
+                    packed = inputs([(rows[i][0]['goal'],a[0]) for a in actions],window)
+                else:
+                    packed = [alphabet.example(rows[i][0]['goal'],a[0]) for a in actions]
+                    if None in packed:
+                        raise ValueError('oversized action')
                 if len(packed)!=8:
                     # Candidates longer than the standard training limit still fit with a shorter prompt.
                     packed = []

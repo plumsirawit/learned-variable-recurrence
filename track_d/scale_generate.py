@@ -7,7 +7,7 @@ from .scale_panel import OUT, roots
 from . import incremental
 
 
-def main(calibration='calibration.json'):
+def main(calibration='calibration.json', generator=predict):
     start()
     data = json.loads((OUT/calibration).read_text())
     base = json.loads((OUT/'base/summary.json').read_text())
@@ -19,7 +19,7 @@ def main(calibration='calibration.json'):
         if not path.exists():
             begin = time.monotonic()
             cpu = time.process_time()
-            preds = predict([rows[i] for i in selected],run)
+            preds = generator([rows[i] for i in selected],run)
             atomic(path,json.dumps(dict(rows=preds,wall=time.monotonic()-begin,cpu=time.process_time()-cpu)))
         mapping = dict(zip(selected,json.loads(path.read_text())['rows'],strict=True))
 

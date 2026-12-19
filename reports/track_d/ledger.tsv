@@ -68,5 +68,7 @@ D0-E2-extra-RL	69c8aaf	complete	217.75	0	74.75	1017	7/16_additional_batch	replay
 D0-E2-long	69c8aaf	complete	3039.22	0.8489	3056	17	566927_tokens	long
 D0-E2-long-Distill	69c8aaf	complete	162.88	0	56.35	17	5/16	replay-long/Distill
 D0-E2-long-RL	69c8aaf	complete	215.34	0	74.10	17	6/16	replay-long/RL
-D0-E2-sensitivity	WORKTREE	complete	98.74	0	100.13	-	3/20_new_attempts	sensitivity.json
-D1-E6	acfc04d	queued	NA	0	NA	17	pending	context
+D0-E2-sensitivity	a8177db	complete	98.74	0	100.13	-	3/20_new_attempts	sensitivity.json
+D1-E6	acfc04d	complete	354.66	0.1079	388	17	4_runs_in_loop_CPU	context
+D1-E6-eval	acfc04d	running	NA	0	NA	17	pending	context-eval.log
+D1-E7-T	343cd38	running	NA	0	NA	17	pending	char-T.log
