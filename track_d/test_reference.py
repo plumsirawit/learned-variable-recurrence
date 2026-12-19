@@ -33,6 +33,8 @@ class Checks(unittest.TestCase):
         from .dev import axiom_ok
         log = "'Int.odd_sub'' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
         self.assertTrue(axiom_ok(log,"odd_sub'",0))
+        self.assertTrue(axiom_ok(log.replace(", ",",\n ")+"lint message\n","_root_.Int.odd_sub'",0))
+        self.assertFalse(axiom_ok(log+log,"odd_sub'",0))
         self.assertFalse(axiom_ok(log,"odd_sub",0))
         self.assertFalse(axiom_ok(log.replace("propext","untrusted"),"odd_sub'",0))
         self.assertFalse(axiom_ok(log,"odd_sub'",1))

@@ -57,10 +57,16 @@ def panel():
 
 
 def axiom_ok(log, name, returncode):
-    m = re.search(r"^'([^\n]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])\s*\Z", log,re.M)
-    return bool(not returncode and 'sorry' not in log and m and
-          (m[1]==name or m[1].endswith('.'+name)) and
-          (not m[2] or set(m[2].split(', ')) <= AXIOMS))
+    if returncode or 'sorry' in log:
+        return False
+    name = name.removeprefix('_root_.')
+    pattern = r"^'([^\n]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])[ \t]*$"
+    records = [m for m in re.finditer(pattern,log,re.M)
+               if m[1]==name or m[1].endswith('.'+name)]
+    if len(records)!=1:
+        return False
+    axioms = records[0][2]
+    return not axioms or {a.strip() for a in axioms.split(',')} <= AXIOMS
 
 
 def certify(prefix, name, tac):

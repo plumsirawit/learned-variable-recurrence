@@ -23,15 +23,18 @@ def collect():
         raise ValueError('insufficient demonstrations')
     rows = examples()
     key = sha(json.dumps(rows).encode()+(ROOT/PARENT/'last.pt').read_bytes())
+    correction = json.loads((src/'reconciled.json').read_text())
+    if correction['key']!=key:
+        raise ValueError('unaligned corrections')
     jobs = []
     for i,(row,prefix) in enumerate(rows):
         record = json.loads((src/f'{i}.json').read_text())
         if record['key']!=key or record['row']!=row:
             raise ValueError('screen drift')
-        for tac, attempt in zip(BASE,record['attempts'][1:],strict=True):
+        for j,(tac, attempt) in enumerate(zip(BASE,record['attempts'][1:],strict=True),1):
             if tac!=attempt['tactic']:
                 raise ValueError('wrong label')
-            if attempt['why']=='verified':
+            if correction['reruns'].get(f'{i}-{j}',attempt)['why']=='verified':
                 jobs.append((i,tac))
 
     def recheck(job):
