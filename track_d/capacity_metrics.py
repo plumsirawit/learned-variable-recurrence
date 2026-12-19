@@ -113,6 +113,27 @@ def names(stage):
     raise ValueError(stage)
 
 
+def wait_trained(stage,limit_s=7200,poll_s=60):
+    # The trainer saves metadata atomically at every checkpoint, including partial states.
+    deadline=time.monotonic()+limit_s
+    for arm,seed,rate in names(stage):
+        path=ROOT/name(arm,seed,rate)/'summary.json'
+        target=ARMS[arm][1]
+        while True:
+            if blocked():
+                raise SystemExit('paused')
+            if path.exists():
+                info=json.loads(path.read_text())
+                if info['contended'] or info['steps']!=target or info['step']>target:
+                    raise ValueError('invalid checkpoint')
+                if info['step']==target:
+                    check_run(arm,seed,rate)
+                    break
+            if time.monotonic()>=deadline:
+                raise SystemExit('checkpoint not ready')
+            time.sleep(poll_s)
+
+
 def predictions(stage,rows):
     arms=names(stage)
     alphabet=read()
@@ -159,6 +180,7 @@ def predictions(stage,rows):
 if __name__=='__main__':
     start()
     phase=sys.argv[1]
+    wait_trained(phase)
     rows=roots()
     info=[dict(file=r['file'],line=r['decl_line'],digest=sha(p.encode())) for r,p in rows]
     if json.loads((PANEL/'sites.json').read_text())!=info:

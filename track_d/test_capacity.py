@@ -89,3 +89,16 @@ class Capacity(unittest.TestCase):
         for f in [aggregate,report]:
             with self.assertRaises(ValueError):
                 f(['paired','alternate-pair'])
+
+    def test_partial_metadata(self):
+        from .capacity_metrics import wait_trained
+        from pathlib import Path
+        import json
+        rows=[json.dumps(dict(step=n,steps=12000,contended=False)) for n in (250,12000)]
+        with patch('track_d.capacity_metrics.names',return_value=[('reference',29,3)]), \
+             patch.object(Path,'read_text',side_effect=rows),patch.object(Path,'exists',return_value=True), \
+             patch('track_d.capacity_metrics.blocked',return_value=False), \
+             patch('track_d.capacity_metrics.check_run') as check,patch('time.sleep') as sleep:
+            wait_trained('alternate-pair')
+            sleep.assert_called_once()
+            check.assert_called_once_with('reference',29,3)
