@@ -41,7 +41,7 @@ def classify(proc,line):
     return 'open'
 
 
-def check(prefix,name,tac):
+def check(prefix,name,tac,*,with_goals=False):
     if blocked():
         raise SystemExit('stopped')
     if not allowed(tac,name) or not prefix.endswith(':= by\n  '):
@@ -56,7 +56,11 @@ def check(prefix,name,tac):
                              env=dict(os.environ,LEAN_PATH=LIBS),capture_output=True,text=True,timeout=45)
         except subprocess.TimeoutExpired:
             return 'timeout'
-    return classify(p,prefix.count('\n'))
+    status=classify(p,prefix.count('\n'))
+    if with_goals and status=='open':
+        return [m['data'].removeprefix('unsolved goals\n')
+                for line in p.stdout.splitlines() if (m:=json.loads(line))['severity']=='error']
+    return status
 
 
 def audit(tag,rows):
