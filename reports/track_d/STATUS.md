@@ -1,8 +1,8 @@
-# Track D · 19 December 2026, 11:38 UTC
+# Track D · 19 December 2026, 18:35 UTC
 
 D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadmap](ROADMAP.md) · [Ledger](ledger.tsv) · [Runbook](../../track_d/README.md)
 
-**Main finding.** On a new 512-goal Mathlib panel a one-call simplification rule added eight proofs after automation. The 11.33M scratch character model added two, both covered by the rule. Replication across training seeds is pending. No basis yet for medium-scale training or standalone RL.
+**Current finding.** The [medium comparison](scaling/capacity.md) improves held-out action prediction slightly under some settings. It has no reliable verified advantage. Increasing the [pool](scaling/diversity.md) improved held loss at both sizes. The [next paired comparison](training/recipes.md) changes the supervision and formal pretraining while instrumenting optimization. Earlier observations below retain their original time and scope.
 
 ## Baselines
 
@@ -51,3 +51,7 @@ The alternative smaller learning rate flipped the seed 17 matched-data ranking t
 ## 18:08 UTC · supervised controls and sampling extension
 
 The matched human action-length and tactic-head control tied or beat verified oversampling on [both continuation seeds](training/terminal.md). A larger training pool [increased eight-slot coverage](training/diversity.md) on E9's seed 17. An [additional sampling check](scaling/sampling.md) will compare the capacity arms against an identifier slate and independent repeats. The paired smaller-pool readout encountered an intermediate checkpoint and failed closed. The evaluator now requires each final step before any phase starts. Both smaller-pool seeds finished training. The E14 charge is 2.8076 hours including the entire E9 draw ticket. The live D0-E4 chain takes separate turns. Main reviewed through 559650b and the preliminary search handoff.
+
+## 18:35 UTC · corpus and training objective
+
+[E16](datasets/external.md) surveyed 161,684 pinned external rows, preserving environment and license distinctions. Local Lean independently accepted 182 narrow ports. No external rows enter training. [Literature and extraction](training/bottlenecks.md) motivated supervised proof bodies and kernel dependency prediction plus a formal language treatment. [E17](training/recipes.md) froze paired schedules before fitting, still subject to the four-hour cap. A CPU interruption test matched parameters and diagnostic probes after restoring within stage one and at the optimizer reset. The D0 cutoff series and pre-registered E15 train rollouts retain their places in the shared queue.

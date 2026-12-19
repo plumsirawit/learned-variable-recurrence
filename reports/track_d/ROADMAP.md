@@ -50,3 +50,9 @@ Primary conservative verification uses the expanded E2 vocabulary plus identifie
 ## Updated priority · 19 December
 
 The owner decision supersedes item 4 above. Run the [11.33M versus 38.24M investigation](scaling/capacity.md), including symmetric tuning, paired seeds, the triggered doubled-budget fits and [data-pool contrast](scaling/diversity.md) within the four-hour allowance. Compare the separately compiled open states and the new skip sensitivity alongside proof yield. Continue the existing validation, teacher and student work in the same bounded cycle. No change to the 100–150M requirements.
+
+## Corpus priority · 19 December 18:35 UTC
+
+1. Complete the existing alternative learning rate and independent draws. Measure context sensitivity, optimization and transfer in the [paired curriculum screen](training/recipes.md). Keep all added paired fits inside the same four-hour cap.
+2. Quantify the [external survey](datasets/external.md) and budget storage, processing, Lean replay, pretraining and validation at measured rates. Keep benchmarks out. Document the exact access or execution setup required before broader use.
+3. Finish E15 acquisition, measure diverse verified alternatives and compare to inexpensive human imitation before spending on policy optimization. Maintain the D0 time and token comparisons. Prepare the interim at 02:44 UTC on 20 December. No authorization change for larger students.

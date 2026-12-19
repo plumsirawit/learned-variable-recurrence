@@ -55,6 +55,7 @@ case "${1:-mixed}" in
   T|J|wide-T|wide-J) hours=1.5; module=track_d.gpu_fit; job="d1-char-$1" ;;
   cutoff-Distill-restart|cutoff-Distill-continue|cutoff-RL-continue|cutoff-RL-restart) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   terminal) hours=0.5; module=track_d.terminal_fit; job=d1-e13-fit ;;
+  recipe-pilot|recipe-large) hours=0.5; module=track_d.recipe_fit; job="d1-e14-$1" ;;
   capacity-draws) hours=0.3; module=track_d.sampling; job=d1-e14-draws ;;
   capacity-alternate-pair|capacity-v1|capacity-v1-paired|capacity-large|capacity-compute|capacity-paired|capacity-more-large|capacity-more-reference) hours=1.0; module=track_d.capacity; job="d1-e14-$1" ;;
   repeat) hours=0.5; module=track_d.repeat_fit; job=d1-e12-repeat ;;
