@@ -94,3 +94,17 @@ Dev only; the same 710 dev theorems, +auto, harness v2, M4 settings, GPU alone u
   classes of the failed candidates.
 - **Compute:** S2a about 0.2 GPU-h; S2b 2 runs × ~3 h, concurrent, as one lock ticket. Separate tickets let Codex
   interleave.
+
+## Amendment 3 (pre-registered 2026-12-19 10:28 CET): repeated search runs
+A plain re-run of C lr1e-3 (same weights and settings; sampling is unseeded) proved **92**, against 84 the first
+time. The two runs disagree on 46 theorems (19 / 27), and their union is 111. Single-run dev comparisons are
+therefore dominated by search sampling noise (run-to-run SD of at least ~5 proofs).
+
+- **Evaluation from now on: R = 3 independent search runs per arm.** This applies to C, S16P and CP; S16 and B16
+  are not repeated, because they lose by large margins on both C runs.
+- **Primary metric:** mean verified proofs per run.
+- **Test:** a paired sign-flip permutation test over theorems, on the per-theorem solve counts (0–3), with 100k
+  permutations, two-sided. McNemar on single runs is kept as a secondary statistic.
+- Also reported: pass@3, i.e. the union over the R runs. This is a 3× search-budget number and is labelled as such.
+- Already available: C × 2, S16P × 1, the portfolio × 1. Queued: C × 1, S16P × 2, and CP × 2 after its first search.
+- Earlier single-run readings (rtok_audit §8–9) are kept as recorded but superseded by the R = 3 analysis.

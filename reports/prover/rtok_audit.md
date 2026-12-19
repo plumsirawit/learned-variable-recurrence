@@ -224,3 +224,16 @@ path, which m4_search treats as the fixed non-learned portfolio; that output is 
 - Fixes: a .float() cast, re-tested under CPU bf16 autocast, including the backward pass.
 - Chains now abort when results are missing, and p2_dev.sh skips a missing or empty policy.
 - Re-queued (scripts/rtok_s2b_chain.sh): the C noise re-run, then CP training, then the CP search.
+
+**Noise floor measured (2026-12-19 10:29 CET).** A re-run of C lr1e-3 (same weights, settings and theorems) proved **92**, against 84
+before.
+- The two runs disagree on 19 / 27 theorems (McNemar p = 0.30); their union is 111.
+- The union of two runs of the *same* model (111) exceeds C ∪ S16P (104): the "complementarity" reading is noise.
+- Pooled over the two C runs (R = 2 vs 1; scripts/rtok_rep_analysis.py, sign-flip permutation): C − S16P +15.0
+  proofs, p = 0.035; C − S16 +29, p = 0.0002; C − B16 +25, p = 0.0001; C − portfolio +1, p = 0.94.
+- Rank order unchanged: C > S16P > B16 ≈ S16.
+- Methodological consequence (rtok_protocol Amendment 3): R = 3 runs per main arm, with a per-theorem permutation
+  test. pass@3 is reported separately as a 3× budget number.
+- It also matters beyond R-tok. Repeated sampling of the *same* policy adds proofs fast: 84 → 111 with two runs, and
+  129 with three runs counting the portfolio run. Search budget and sampling diversity are a strong, cheap lever
+  compared with representation changes at this scale.
