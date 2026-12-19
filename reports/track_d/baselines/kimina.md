@@ -38,3 +38,20 @@ Local BF16 inference on the L40S. 16 independent Valid files selected by hash, a
 @1 is the first draw in each batch. The four-sample prefix estimates empirical coverage. Three attempted scripts in the RL outputs used native_decide and were rejected. All 12 Distill and 18 RL successful attempts passed a second fresh Lean compilation with axiom audit. All five Distill successes are among the six RL successes. A difference of one theorem is inconclusive. The two cheap controls solved different roots and their union solved two. Both checkpoints recovered one of those two. Beyond that union, Distill added four and RL five. Generation cost per incremental proof was about 140 and 112 GPU seconds respectively, excluding setup and verification. Peak allocator reservations reached 28.91 GiB, much larger than peak active tensors. Shared lock time for both checkpoints together was 0.313 h. Measured clocks are close under the common cap because each batch ran to a length cut. They are not a predeclared per-theorem wall limit.
 
 **Verifier change and uncertainty.** The initial pilot filter found zero compatible scripts. It rejected all 72 completed scripts as unsupported multi-line code. The remaining 56 generations hit the token limit with no complete Lean block. We reviewed the vocabulary of the complete outputs, fixed a narrow allowed language and reran only verification with no resampling. This post hoc change is D0-E1b. Unsupported syntax can still cause false negatives. Of 64 draws per model, Distill had 33 missing blocks and 19 Lean failures. RL had 23 missing blocks, 20 Lean failures and three forbidden proofs. [Machine-readable totals](mixed.json). D0-E2 freezes this expanded grammar in advance.
+
+## D0-E2 · more samples or longer completions?
+
+The same 16 validation statements and E1b language. Per-theorem caps are 32,768 versus 32,384 generated tokens. Short consists of two four-draw batches. Long uses only the first seed series with a higher cutoff. All 128 longer decoded strings have their corresponding shorter first-series text as an exact prefix. Each model therefore had the chance to finish the previously cut answers. These are paired runs, not independent evidence.
+
+| Model and draws | Verified | Unique over controls | Actual tokens | Generation seconds | Tokens/s | Check + replay seconds | Active peak GiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Distill 8 × 4096 | 5 | 4 | 406,061 | 1,119.88 | 363 | 268.79 | 8.65 |
+| Distill 4 × 8096 | 5 | 4 | 313,592 | 1,524.19 | 206 | 166.38 | 15.62 |
+| RL 8 × 4096 | 7 | 6 | 346,154 | 1,119.50 | 309 | 443.71 | 8.66 |
+| RL 4 × 8096 | 6 | 5 | 253,335 | 1,524.21 | 166 | 218.72 | 15.62 |
+
+The long cap added zero theorems over four short draws. Additional short draws added one RL theorem under the frozen rules. Fewer aggregate tokens took longer on the long batches. Decode throughput includes padding and finished rows waiting for other outputs. These numbers describe this batching implementation. They are not a matched-wall-clock result, and a single theorem on 16 validation examples cannot settle the general allocation question. [Eight short](short8.json) · [Four long](long4.json).
+
+**Sensitivity to syntax.** Of the original 128 samples in E1, 72 completed. Their vocabulary informed the E1b grammar. This favors continuations of the first draws. Twenty new outputs in E2 had previously unseen syntax, 13 short and seven long. A post hoc review added only the observed vocabulary and reran those slots. Three extra Distill scripts verified twice. Two duplicate an already counted theorem. One adds amc12a_2017_p7. Expanded Distill short coverage is 6/16 (five beyond controls), RL stays 7/16. Long coverage did not change. The amended estimate does not replace the frozen table.
+
+Combined measured GPU occupancy for E1 plus both additions was 1.4751 hours. Given the limited new coverage, defer pass@32. Improving general verification coverage and batching has higher priority than multiplying the draw count on this small panel.

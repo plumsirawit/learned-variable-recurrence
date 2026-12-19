@@ -54,8 +54,8 @@ D1-E4	18f211b	complete	16947.25	0	2832.82	17	26_union_0_exclusive_student	increm
 D0-E1-filter	71a0086	superseded	0.20	0	0.34	-	0_accepted	mixed-checks
 D0-E1b-Distill	14ee142	complete	165.03	0	56.32	17	5/16_at4	replay-mixed/Distill
 D0-E1b-RL	14ee142	complete	219.11	0	75.54	17	6/16_at4	replay-mixed/RL
-D0-E1-compat	WORKTREE	complete	52.90	0	53.89	-	16/16_elaborate	compat.json
-D0-E2-extra	69c8aaf	queued	NA	0	NA	1017	pending	extra
+D0-E1-compat	80144a8	complete	52.90	0	53.89	-	16/16_elaborate	compat.json
+D0-E2-extra	69c8aaf	complete	1121.09	0.3132	1128	1017	383714_tokens	extra
 D1-E5-measure	edbf005	running	NA	0	NA	17	pending	scale-panel
 D1-E5-small-3	77dc207	active_matrix	NA	0	NA	17	pending	scale-small-3
 D1-E5-small-10	77dc207	active_matrix	NA	0	NA	17	pending	scale-small-10
@@ -63,3 +63,10 @@ D1-E5-pilot-3	77dc207	active_matrix	NA	0	NA	17	pending	scale-pilot-3
 D1-E5-pilot-10	77dc207	active_matrix	NA	0	NA	17	pending	scale-pilot-10
 D1-E5-long-3	77dc207	active_matrix	NA	0	NA	17	pending	scale-long-3
 D1-E5-long-10	77dc207	active_matrix	NA	0	NA	17	pending	scale-long-10
+D0-E2-extra-Distill	69c8aaf	complete	98.56	0	34.61	1017	3/16_additional_batch	replay-extra/Distill
+D0-E2-extra-RL	69c8aaf	complete	217.75	0	74.75	1017	7/16_additional_batch	replay-extra/RL
+D0-E2-long	69c8aaf	complete	3039.22	0.8489	3056	17	566927_tokens	long
+D0-E2-long-Distill	69c8aaf	complete	162.88	0	56.35	17	5/16	replay-long/Distill
+D0-E2-long-RL	69c8aaf	complete	215.34	0	74.10	17	6/16	replay-long/RL
+D0-E2-sensitivity	WORKTREE	complete	98.74	0	100.13	-	3/20_new_attempts	sensitivity.json
+D1-E6	acfc04d	queued	NA	0	NA	17	pending	context
