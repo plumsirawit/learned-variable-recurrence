@@ -11,5 +11,6 @@ export LEAN_CORPUS_DOCKER_LIB_ROOT=/tmp/lvr-spongn/lean/prover
 export PYTHONPATH="$DROOT/proto-ribeiro/src" TMPDIR="$DROOT/external" CUDA_VISIBLE_DEVICES=''
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 module=track_d.port_pilot
+if [ "${1:-}" = tau ]; then module=track_d.tau_port; shift; fi
 if [ "${1:-}" = native ]; then module=track_d.port_confirm; shift; fi
 exec nice -n 10 taskset -c 11 "$DROOT/proto-dev/bin/python" -u -m "$module" "$@"
