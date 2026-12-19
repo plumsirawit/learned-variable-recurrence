@@ -23,6 +23,18 @@ SAFE = re.compile(r'(?:rfl|trivial|assumption|simp_all|simp|grind|aesop|linarith
 BAD = re.compile(r'\b(?:sorry|sorryAx|admit|axiom|native_decide|run_tac|unsafe|by|do|where|decreasing_by)\b')
 
 
+def source_prefix(lines, i, name):
+    head, sep, tail = ''.join(lines[i:i+12]).partition(':=')
+    if not sep or not re.match(r'\s*by\b',tail) or not re.fullmatch(IDENT,name):
+        return None
+    if not re.match(r'^(?:theorem|lemma) +'+re.escape(name)+r'(?=[\s:({\[])',head):
+        return None
+    if re.search(r'\b(by|let|if|match|where|show|do|have|obtain|suffices)\b|--|/-|=>',head):
+        return None
+    prefix = ''.join(lines[:i])+head+':= by\n  '
+    return prefix
+
+
 def panel():
     data = (SHARED/'mathlib_ds/dev_theorems.jsonl').read_bytes()
     if sha(data) != json.loads((ROOT/'data_summary.json').read_text())['dev_sha']:
@@ -35,15 +47,9 @@ def panel():
             raise ValueError(rel)
         lines = (MATHLIB/rel).read_text().splitlines(keepends=True)
         i = row['decl_line']-1
-        head, sep, tail = ''.join(lines[i:i+12]).partition(':=')
-        name = row['decl']
-        if not sep or not re.match(r'\s*by\b',tail) or not re.fullmatch(IDENT,name):
+        prefix = source_prefix(lines, i, row['decl'])
+        if not prefix:
             continue
-        if not re.match(r'^(?:theorem|lemma) +'+re.escape(name)+r'(?=[\s:({\[])',head):
-            continue
-        if re.search(r'\b(by|let|if|match|where|show|do|have|obtain|suffices)\b|--|/-|=>',head):
-            continue
-        prefix = ''.join(lines[:i])+head+':= by\n  '
         result.append((row,prefix))
         if len(result)==N:
             return result
