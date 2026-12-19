@@ -7,7 +7,7 @@ import sys
 import time
 
 from .control import ROOT, start, atomic, blocked, COORD
-from .cutoffs import OUT, cohorts
+from .cutoffs import OUT, FOUR, SEEDS, uniform, cohorts
 from .data import sha
 from .mixed import check_lock,pids
 from .valid import candidate, files
@@ -47,9 +47,9 @@ def main(job):
         raise SystemExit('occupied')
     begin=time.monotonic()
     _,kind,mode=job.split('-')
-    if kind not in ('Distill','RL') or mode not in ('restart','continue'):
+    if kind not in ('Distill','RL') or mode not in ('restart','continue',*SEEDS):
         raise ValueError('unknown comparison')
-    dest=OUT/f'{kind}-{mode}'
+    dest=(FOUR if mode in SEEDS else OUT)/f'{kind}-{mode}'
     dest.mkdir(exist_ok=True)
     if (dest/'summary.json').exists():
         raise SystemExit('already finished')
@@ -65,9 +65,9 @@ def main(job):
     replay_mixed.WORDS.update(REVIEWED.split())
     replay_mixed.PUNCT.update('←⁻')
     tok=AutoTokenizer.from_pretrained(ROOT/kind,local_files_only=True,trust_remote_code=False,padding_side='left')
-    cases=cohorts(kind,tok)
+    cases=uniform(kind,tok) if mode in SEEDS else cohorts(kind,tok)
     digest=sha(json.dumps(cases).encode())
-    if digest!=json.loads((OUT/'audit.json').read_text())[kind]['digest']:
+    if digest!=json.loads(((FOUR if mode in SEEDS else OUT)/'audit.json').read_text())[kind]['digest']:
         raise ValueError('cohort drift')
     model=AutoModelForCausalLM.from_pretrained(ROOT/kind,local_files_only=True,trust_remote_code=False,
                                                dtype=torch.bfloat16).eval().cuda()
@@ -84,7 +84,7 @@ def main(job):
             if guard.stop():
                 raise SystemExit('interrupted')
             group=cases[off:off+16]
-            seed=20261224+off
+            seed=SEEDS.get(mode,20261224)+off
             batch=dest/f'batch-{off}.json'
             if not batch.exists():
                 inp=[c['prompt']+(c['tail'] if mode=='continue' else []) for c in group]

@@ -2,7 +2,7 @@
 from collections import Counter
 import json
 from .control import ROOT, start
-from .cutoffs import OUT, cohorts
+from .cutoffs import OUT, FOUR, SEEDS, cohorts
 from .data import sha
 from .metrics import paired
 from .valid import files,FIXED
@@ -24,7 +24,7 @@ def solved(kind):
 
 
 def arm(kind,mode,cases,tok):
-    dest=OUT/f'{kind}-{mode}'
+    dest=(FOUR if mode in SEEDS else OUT)/f'{kind}-{mode}'
     meta=json.loads((dest/'summary.json').read_text())
     if meta['job']!=f'cutoff-{kind}-{mode}' or meta['n']!=len(cases):
         raise ValueError('wrong comparison')
@@ -35,7 +35,7 @@ def arm(kind,mode,cases,tok):
     peak=0
     for off in range(0,len(cases),16):
         batch=json.loads((dest/f'batch-{off}.json').read_text())
-        if batch['digest']!=digest or batch['seed']!=20261224+off or batch['mode']!=mode:
+        if batch['digest']!=digest or batch['seed']!=SEEDS.get(mode,20261224)+off or batch['mode']!=mode:
             raise ValueError('stale generation')
         costs['gen_s']+=batch['gen_s']
         peak=max(peak,batch['peak_bytes'])

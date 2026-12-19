@@ -9,6 +9,39 @@ from .kimina import messages
 from .data import sha
 
 OUT=ROOT/'cutoffs'
+FOUR=ROOT/'valid-four'
+SEEDS={f'draw{k}':20261219+1000*k for k in (2,3,4)}
+
+
+def uniform(kind,tok):
+    paths=files()
+    rows,_=attempts(paths,kind)
+    cases=[]
+    for i,p in enumerate(paths):
+        if i%16==0:
+            batch=json.loads((ROOT/'valid'/f'{kind}-{i}.json').read_text())
+        prompt=tok.apply_chat_template(messages(kind,p.read_text()),tokenize=False,add_generation_prompt=True)
+        if prompt!=batch['prompts'][i%16]:
+            raise ValueError('E3 prompt mismatch')
+        cases.append(dict(name=p.stem,sha256=rows[p.stem]['sha256'],
+                          prompt=tok(prompt,add_special_tokens=False)['input_ids']))
+    return cases
+
+
+def preflight():
+    from transformers import AutoTokenizer
+    start()
+    FOUR.mkdir(exist_ok=True)
+    audit={}
+    for kind in ('Distill','RL'):
+        tok=AutoTokenizer.from_pretrained(ROOT/kind,local_files_only=True,trust_remote_code=False)
+        cases=uniform(kind,tok)
+        audit[kind]=dict(n=len(cases),digest=sha(json.dumps(cases).encode()))
+    dest=FOUR/'audit.json'
+    if dest.exists() and json.loads(dest.read_text())!=audit:
+        raise ValueError('panel drift')
+    atomic(dest,json.dumps(audit,indent=2))
+    print(audit)
 
 
 def cohorts(kind,tok):
