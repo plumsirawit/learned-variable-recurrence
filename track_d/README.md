@@ -76,3 +76,5 @@ E14c. After the skip check and first open-state audit complete, use `THREADS=4 C
 For E11, after all four completed replays use `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.supply_report`. This recomputes the train manifest and checks the original E2 controls before counting yield.
 
 For the E14 rate sensitivity run CPU modules `track_d.capacity_metrics alternate`, `track_d.transition alternate`, `track_d.capacity_report alternate` and `track_d.progress_report alternate`. Never combine alternate with the original report phases.
+
+E15 after E13a. Run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.novel preflight`, then `THREADS=1 CORES=22-25 bash track_d/cpu.sh track_d.novel H F`. In the current cycle `timeout 6h bash track_d/novel_controls.sh` waits for E11 checking, audits E11 supply and uses the same CPU group for H and F. No rollout or student training in this step. Use one writer to the E15 check cache.
