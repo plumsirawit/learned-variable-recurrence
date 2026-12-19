@@ -78,7 +78,8 @@ def build(arm, seed, raw, encode):
             return xs[int(torch.randint(len(xs),(1,),generator=rng))]
         g, options = choose(pool)
         t = choose(options)
-        selected.append((choose(human[t]) if arm=='M' else g,t))
+        human_goal = choose(human[t])  # consume identical RNG draws in every arm
+        selected.append((human_goal if arm=='M' else g,t))
         labels.append(t)
     additions = encode(selected,192)
     if len(additions)!=4000:
