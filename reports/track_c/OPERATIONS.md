@@ -21,3 +21,9 @@ lfs quota -u "$USER" "/cluster/scratch/$USER"
 ## Mathlib storage
 
 [ETH storage rules](https://docs.hpc.ethz.ch/hardware/storage/) cover automatic scratch expiry, quota and job-local temporary storage. Toolchains, prebuilt files and raw checkpoints on global scratch are ephemeral. Retain only while needed. A fresh stage and the pinned scripts replace expired artifacts. For repeated imports, request job-local space with --tmp and use TMPDIR, which Slurm removes at job end. A compute node rejected direct GitHub access. Separate file transfer from substantial preparation and execution. No external service is needed for inference.
+
+## Owner closure decision · 19 December 2026
+
+The first exploratory cycle is closed. The only remaining assignment is the 128-declaration train-only harness-v2 instrumentation check, compatible integration and regression work, a final report and an unmerged pull request from track-c-euler into main. Report the PR link and Track C queue status by email. If GitHub permissions prevent opening the PR, provide the pushed branch comparison instead.
+
+Preserve the 501 unused files and locked evaluations. No GPU work, new resource allocations or additional exploratory studies are authorized for this assignment. Track D remains on hold. Stop after the handoff. Any future Track C cycle needs separate owner authorization.
