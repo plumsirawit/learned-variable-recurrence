@@ -119,7 +119,15 @@ D1-E9-wide-J	46b866c	complete	654.41	0.1915	689	17	in_loop_CPU	wide-J.log
 D1-E9-cal	cdad98b	complete	283.76	0	80.39	17	wide-T10_J10	wide-calibrate.log
 D1-E9-decode	cdad98b	complete	139.31	0.0421	151	20261220	14496_slots_gen_CPU	decode.log
 D1-E11-rollout	2749aa3	complete	134.04	0.0461	166	-	2048_slots_gen_CPU	supply.log
-D1-E14-alternate	9b22699	running	NA	0	NA	17	pending	capacity-alternate-eval.log
+D1-E14-alternate	9b22699	complete	8536.25	0	1677.28	17	22_26_9	capacity-alternate-eval.log
 D1-E12-repeat	dde5fc9	complete	657.96	0.1899	684	29	T_and_J_in_loop_CPU	repeat.log
 D1-E15-pre	bc84982	complete	9.79	0	9.79	-	8192_pinned	novel-pre.log
 D1-E15-H	bc84982	complete	5.46	0	4.59	-	1875_reused	novel-H.log
+D1-E14-alt-audit	9b22699	complete	188.53	0	50.24	17	57_60_20	transition-alternate.log
+D1-E14b-sweep	1d4e37d	complete	1491.74	0.4297	1548	17	2_v1_fits_in_loop_CPU	capacity-v1.log
+D1-E14b-select	1d4e37d	complete	470.34	0	162.94	17	0.75839	capacity-v1-select.log
+D1-E11-verify	2749aa3	complete	4069.39	0	1041.15	17	S64_B69	supply-neural.log
+D1-E11-report-first	e378a86	schema_error	8.60	0	8.99	-	replay_key	supply-report-schema.log
+D1-E11-report	55ad391	complete	7.73	0	7.73	-	S1_B5_beyond_H_fixed	supply-report.json
+D1-E12-29	dde5fc9	complete	1908.82	0	363.82	29	T4_J1	replicate29.log
+D1-E13b-train	e74e452	complete	356.81	0.1102	397	17,29	6_fits_in_loop_CPU	terminal-fit.log

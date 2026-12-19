@@ -26,3 +26,16 @@ H closed 285/1,024 directly (241 distinct action strings), with 468 unsupported 
 ### Rollout costs
 
 The two-source ticket used 0.0461 exclusive GPU hours. Cached scratch took 36.14 s in generation for 48,126 character tokens, 975 EOS and 49 length stops. BFS took 98.53 s in generation for 14,269 teacher tokens, 1,016 EOS and eight length stops. Respective load/setup times were 0.48 and 19.72 s. Peak allocations were 0.38 and 17.04 GB. The token units are different. No teacher weights or outputs entered training during this screen.
+
+### E11 results
+
+The reconciled four fixed tactics covered 98 sites. Adding the goal-identifier simplifier reached 114. The human first actions closed 200 sites beyond this union. The first attempt to read the older summary used a nested key where the stored key was at top level. The corrected report verifies all 98 against the independent E2 replay before comparing sources.
+
+| Source | Eligible | Distinct strings | Exact human copies | Beyond fixed | Beyond fixed and H | Unique to source | Unsupported / Lean failures |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 11.33M scratch | 64 | 35 | 48 | 23 | 1 | 0 | 265 / 695 |
+| BFS 7B | 69 | 55 | 41 | 35 | 5 | 4 | 353 / 602 |
+
+Both clear their prespecified acquisition floors. The student saw these train files before, and 51/64 successful actions begin with simp. BFS uses simp in 38/69 and rw in 16/69. An accepted scratch proof contains a same-leaf spelling, which does not imply a cyclic proof since it passed the original compiler twice. The stricter E15 subset excludes that pattern regardless of resolution.
+
+Cold first-pass and replay costs were 1,906 + 162 summed seconds for scratch and 1,877 + 177 for BFS. Both arms combined used 4,069 CPU seconds with 1,041 wall seconds. At the observed utility over H and fixed controls, the single student addition cost about 2,104 generation plus serial check seconds. BFS needed about 431 per addition, excluding setup. H already supplies most of the benefits. Treat the [new-file study](novel.md) as a separate test of novelty. No E11 output goes into a student.

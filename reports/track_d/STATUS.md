@@ -43,3 +43,7 @@ The [24,000-step comparison](scaling/capacity.md) yielded 28 and 26 proofs for 1
 ## 16:09 UTC · supply and optimization sensitivity
 
 The rate sensitivity checks the unselected three fits on CPU. The E12 repeat ticket cost 0.1899 hours, now included in the cumulative scaling charge of 2.1213 hours. The E11 scratch model reached 64 of 1,024 training sites and copied 48 of those actions verbatim. [E15](training/novel.md) targets 8,192 additional training goals outside the E7 file pool. The screened rollout queue waits for the completion of the intervening work. There is no teacher or self-training update yet.
+
+## 16:49 UTC · optimizer sensitivity and teacher novelty
+
+The alternative smaller learning rate flipped the seed 17 matched-data ranking to 26 versus 22 in favor of 38M. The interval includes zero. Repeat all three alternate rates at seed 29 before interpreting optimization sensitivity. [E11](training/teacher.md) verified 64 student and 69 teacher demonstrations with only one and five solves respectively beyond human and symbolic sources. Both clear the acquisition screen. E12 seed 29 gave 4 and 1 additional direct closures for T and J after automation, against eight from the first goal-name call. E13b training completed all six continuations. E14b first sweep complete. Main reviewed through 487d4dc including the updated three-run pointer handoff. Maintain the character reference. Completed Track D usage 5.9484 exclusive hours overall, 2.5510 charged to the medium investigation.

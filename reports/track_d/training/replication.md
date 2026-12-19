@@ -19,3 +19,7 @@ Second seed uses 29 for model initialization and 20261223 for the coupled exampl
 | All | 512 | 44 | 8 / 10 / 12 | 2 | 0 |
 
 T solved no roots beyond the first name-only call. The file bootstrap interval for T minus the first name slot is −2.38 to −0.22 percentage points overall, with each stratum separately reaching zero. Six paired disagreements all favor the simple heuristic. These observations come from one optimization seed and require the second run. Greedy cached CPU decoding took 55 and 55 seconds for the 468 residual roots (268 and 265 CPU seconds). All credited proofs rechecked.
+
+### Second seed
+
+Seed 29 produced 4 T wins (3 fresh-file and 1 seen-file) and 1 J win (seen-file). Both added one root beyond the four heuristic slots. T shared three of its four wins with the first name slot. The file interval on T versus the first name was [−1.77, 0.00] pp, and J versus first name was [−3.01, −0.19] pp. Again the control is a stronger first call. No claim of zero neural complementarity. Both fits together used 0.1899 exclusive GPU hours, charged to E14b too. Verification and CPU generation took 1,909 CPU seconds and 364 wall seconds.
