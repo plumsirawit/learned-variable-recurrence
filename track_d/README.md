@@ -40,3 +40,5 @@ D0-E3. Launch `timeout 12h bash track_d/valid_check.sh` then the separate GPU ti
 E8a. `THREADS=1 CORES=1-5 bash track_d/cpu.sh unittest track_d.test_cleanup track_d.test_reference`. After E5 support has finished, use `THREADS=1 CORES=1-5 bash track_d/cpu.sh track_d.cleanup skip simp ext lexical human` and after E7 decoding use the same command with arms `T J`. Never feed the human development diagnostic back into training.
 
 After D0-E3 replay, `THREADS=1 CORES=11 bash track_d/cpu.sh track_d.valid_report` emits aggregates. Use argument `Distill` for the checkpoint-specific interim result. The output excludes scripts, prompts and statement identifiers.
+
+Data v2. Run `THREADS=1 CORES=11 bash track_d/cpu.sh unittest track_d.test_expanded` and `THREADS=1 CORES=11 bash track_d/cpu.sh track_d.expanded` after v1. The selector verifies the pinned site counter. Never open additional sources beyond the computed bound.
