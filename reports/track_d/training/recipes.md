@@ -48,3 +48,24 @@ After seeing the activation gap, repeat the first T batch in FP32 on CPU with fr
 | 512 × 12 | yes | .0768 | .462 | 6.341 | 40.50 |
 
 Means across the three initializations. Fan-in scaling restores most of the residual RMS alignment while increasing the gradient norm. The tied readout still differs in logit scale. No evidence here that this adjustment would improve training. A future μP experiment would need to address the readout and optimizer parameter groups and check updates across widths. Keep AdamW reference results unchanged.
+
+## Final 512-root readout · 21:23 UTC
+
+Seed 17, development only. NLL covers 484 eligible reference actions. The rest of the counts use all roots. P/R is argument identifier precision and recall. Parsed includes syntactically accepted failures. Applicable means a clean direct proof or an independently confirmed open state. Changed counts only confirmed open states whose printed goal changed. Neither necessarily indicates progress toward a solution. Post is additional closure with the common finisher. New counts sites beyond the 74-site union of fixed and name controls, also 74 after adding the skip control.
+
+| Size | Recipe | NLL | Exact / head | P/R % | Parsed | Applicable | Changed | Direct + post | Total | New |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11M | T | .8069 | 3 / 105 | 6.62 / 3.22 | 427 | 30 | 19 | 6 + 4 | 10 | 0 |
+| 11M | B | .7884 | 4 / 104 | 7.91 / 4.22 | 433 | 29 | 21 | 5 + 6 | 11 | 1 |
+| 11M | C | .7141 | 9 / 131 | 8.36 / 4.17 | 462 | 65 | 54 | 9 + 8 | 17 | 2 |
+| 38M | T | .8009 | 2 / 112 | 7.75 / 3.91 | 421 | 33 | 27 | 3 + 7 | 10 | 1 |
+| 38M | B | .7627 | 2 / 110 | 7.58 / 4.00 | 443 | 31 | 22 | 7 + 4 | 11 | 0 |
+| 38M | C | .6978 | 3 / 120 | 8.34 / 4.22 | 436 | 39 | 32 | 5 + 4 | 9 | 0 |
+
+C minus T at 11M added 35 applicable and 35 changed states. Descriptive paired 95% file-bootstrap intervals in percentage points were [3.42, 10.58] and [3.84, 10.24]. The seven-proof difference had interval [−.19, 3.01]. At 38M the corresponding counts were +6, +5 and −1, with intervals [−2.04, 4.53], [−1.78, 3.80] and [−1.81, 1.42]. Comparing C widths directly, 38M had 26 fewer applicable actions [−7.96, −2.49] and eight fewer proofs [−3.09, −.20] despite lower action loss. Intervals cover site sampling only. They exclude seed uncertainty and multiple comparisons. Replicate before inferring any interaction.
+
+The stricter whole-response filter gave 6 / 5 / 8 and 3 / 7 / 5 direct wins, zero multiline. The single discrepancy was 11M C at site 397. The token-aware filter caught the short declaration name next to punctuation. Both cold Lean checks reported the expected theorem and allowed axioms, with that simp argument unused. The name control had already closed it by omitting the argument. Excluding all such mentions reduces 11M C to **16 verified with finisher, still two new**, with other model and control counts unchanged. Keep both the frozen readout and sensitivity result. Audit prospective arms for the same issue.
+
+CPU final evaluation and audit used 6,339.69 and 8,284.29 CPU seconds at 11M and 38M respectively. Wall times were 1,175.88 and 1,604.42 seconds. C training loops took about 144 and 331 seconds. Dividing by total verified sites gives 8.5 and 36.7 training seconds per proof on this panel, or about 72 seconds per incremental site at 11M with undefined marginal cost at 38M. These are amortizations of a single fit, excluding tuning, inference and replay. They do not estimate serving cost.
+
+[Label density controls](density.md) and [tuned paired replication](../scaling/pretrain.md) address whether exposure and optimizer settings explain the outcome. This evidence alone does not support a larger pilot.

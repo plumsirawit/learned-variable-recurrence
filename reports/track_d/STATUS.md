@@ -1,8 +1,8 @@
-# Track D · 19 December 2026, 18:35 UTC
+# Track D · 19 December 2026, 21:24 UTC
 
 D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadmap](ROADMAP.md) · [Ledger](ledger.tsv) · [Runbook](../../track_d/README.md)
 
-**Current finding.** The [medium comparison](scaling/capacity.md) improves held-out action prediction slightly under some settings. It has no reliable verified advantage. Increasing the [pool](scaling/diversity.md) improved held loss at both sizes. The [next paired comparison](training/recipes.md) changes the supervision and formal pretraining while instrumenting optimization. Earlier observations below retain their original time and scope.
+**Current finding.** [Formal pretraining](training/recipes.md) improved action NLL at both widths. At 11M it increased applicability from 30 to 65 of 512, with two new proofs over controls. At 38M applicability moved from 33 to 39 with zero new proofs. Single seed. [Density](training/density.md), [AdamW replication](scaling/pretrain.md) and [width controls](scaling/width.md) follow under the amended cumulative 12-hour cap.
 
 ## Baselines
 
