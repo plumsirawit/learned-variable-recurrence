@@ -1,8 +1,0 @@
-{"name": "d2bpilot_P-S4_k64_T", "seed": 1, "arm": "P-S4", "steps": 6000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 64, "st": 0, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}
-{"name": "d2bpilot_P-S4_k64_TST", "seed": 1, "arm": "P-S4", "steps": 6000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 64, "st": 0.5, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}
-{"name": "d2bpilot_P-S4_k512_T", "seed": 1, "arm": "P-S4", "steps": 6000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 512, "st": 0, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}
-{"name": "d2bpilot_P-S4_k512_TST", "seed": 1, "arm": "P-S4", "steps": 6000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 512, "st": 0.5, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}
-{"name": "d2bpilot_W-S4_k64_T", "seed": 1, "arm": "W-S4", "steps": 6000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 64, "st": 0, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}
-{"name": "d2bpilot_W-S4_k64_TST", "seed": 1, "arm": "W-S4", "steps": 6000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 64, "st": 0.5, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}
-{"name": "d2bpilot_W-S4_k512_T", "seed": 1, "arm": "W-S4", "steps": 6000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 512, "st": 0, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}
-{"name": "d2bpilot_W-S4_k512_TST", "seed": 1, "arm": "W-S4", "steps": 6000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 512, "st": 0.5, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}

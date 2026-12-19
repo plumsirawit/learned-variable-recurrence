@@ -1,3 +1,0 @@
-{"name": "v2B_I_discpm_t2_s17", "task": 2, "model": "I", "arm": "trace", "seed": 17, "disc": true, "mark": true, "wshift": true, "premark": 4, "threads": 6}
-{"name": "v2B_I_discpm_t2_s18", "task": 2, "model": "I", "arm": "trace", "seed": 18, "disc": true, "mark": true, "wshift": true, "premark": 4, "threads": 6}
-{"name": "v2B_I_discpmnows_t2_s17", "task": 2, "model": "I", "arm": "trace", "seed": 17, "disc": true, "mark": true, "premark": 4, "threads": 6}

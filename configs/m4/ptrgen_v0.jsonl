@@ -1,2 +1,0 @@
-{"name": "ptr_atomic", "ptr": true, "seed": 1, "track": "atomic", "strict": true, "retriever": "ret_v0", "K": 32, "goal_max": 800, "n_local": 24, "steps": 30000, "bs": 64, "lr": 3e-4, "warmup": 1000, "eval_every": 5000, "bucket": true}
-{"name": "ptr_auto", "ptr": true, "seed": 1, "track": "auto", "retriever": "ret_v0", "K": 32, "goal_max": 800, "n_local": 24, "steps": 30000, "bs": 64, "lr": 3e-4, "warmup": 1000, "eval_every": 5000, "bucket": true}

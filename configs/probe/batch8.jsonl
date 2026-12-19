@@ -1,3 +1,0 @@
-{"name":"b8_Icons_off_t2_p8","model":"I","trace":true,"trace_full":"consume","t2_offset":true,"task":2,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
-{"name":"b8_Icons_off_t2_p8_v1len","model":"I","trace":true,"trace_full":"consume","t2_offset":true,"task":2,"kw":{"n":8},"iid":[1,8],"ood":[9,16],"lr":1e-3,"pos":"rope"}
-{"name":"b8_Ishift_off_t2_p8","model":"I","trace":true,"trace_full":true,"t2_offset":true,"task":2,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}

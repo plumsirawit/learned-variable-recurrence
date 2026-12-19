@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LVR-Prover · Research on automated theorem proving in Lean 4</title>
+<meta name="description" content="Sirawit Pongnakintr’s independent research on compact neural theorem provers, recurrent computation and verified proof search in Lean 4. Explore experiments and reproducibility notes.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('lvr-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script defer src="knot.js"></script><script defer src="site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8C5.7.8.6 5.9.6 12.2c0 5 3.3 9.3 7.8 10.8.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.4.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 .9-.3 3.1 1.2a11 11 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.3-5.2 5.6.4.4.8 1 .8 2.1v3.3c0 .3.2.7.8.6a11.4 11.4 0 0 0 7.7-10.8C23.4 5.9 18.3.8 12 .8Z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="35" height="35">LVR-Prover</a>
+<nav id="menu" aria-label="Sections"><a href="#research">Research</a><a href="#results">Results</a><a href="#prover">Prover</a><a href="#log">Research log</a><a href="#reproduce">Reproduce</a></nav>
+<div class="tools">
+<a href="https://github.com/plumsirawit/learned-variable-recurrence" aria-label="GitHub repository"><svg class="icon"><use href="#gh"/></svg></a>
+<button id="theme" aria-label="Toggle color theme"><svg class="icon line" viewBox="0 0 24 24"><path class="moon" d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
+<button aria-controls="menu" aria-expanded="false" id="hamb" aria-label="Navigation menu"><svg class="icon line" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<div class="intro">
+<div class="eyebrow active">Independent research <span>/</span> Lean 4</div>
+<h1>LVR-Prover</h1>
+<p class="dek">How far can small neural networks go in mathematical theorem proving?</p>
+<p class="by">A research project by <a href="https://github.com/plumsirawit">Sirawit Pongnakintr</a></p>
+<div class="cta"><a class="primary" href="#results">Explore results <span aria-hidden="true">↓</span></a>
+<a class="plain ext" href="https://github.com/plumsirawit/learned-variable-recurrence">View code</a></div>
+</div>
+<figure id="art">
+<div class="field"><i></i><i></i><i></i><i></i>
+<canvas id="knot" role="img" aria-label="Wireframe trefoil knot. Drag to rotate, or focus and use arrow keys. Home resets the view." tabindex="0"></canvas>
+</div>
+<figcaption><span><em>Fig. 1</em> &nbsp; Trefoil knot</span>
+<button id="spin" aria-pressed="false"><svg class="line" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg><span>Rotate</span></button></figcaption>
+</figure>
+</div>
+<section id="research">
+<div class="label">01 <b></b> Research questions</div>
+<div class="questions">
+<article>
+<svg class="diagram" viewBox="0 0 112 52" aria-hidden="true"><path d="M5 26h102M78 25Q78 5 56 5T34 25M78 26Q78 47 56 47T34 26"/><path class="accent" d="m50 10 6-5-6-4m12 41-6 5 6 4"/><circle cx="6" cy="26" r="4"/><circle cx="106" cy="26" r="4"/><rect class="dot" x="46" y="16" width="20" height="20" rx="3"/></svg>
+<h2>Can a model reuse depth?</h2><p>Learned Variable Recurrence (LVR) asks whether a network can solve harder problems by applying the same layers more times. We compare shared layers with deeper, untied networks.</p>
+<a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/reports/science_v2/C_design.md">Architecture study</a>
+</article>
+<article>
+<svg class="diagram" viewBox="0 0 112 52" aria-hidden="true"><path d="M6 40h100M6 40Q26 1 46 40Q66 1 86 40M26 40Q56 -26 86 40"/><path class="accent" d="M26 40Q46 1 66 40Q86 1 106 40"/><circle cx="6" cy="40" r="4"/><circle cx="26" cy="40" r="4"/><circle cx="46" cy="40" r="4"/><circle cx="66" cy="40" r="4" class="dot"/><circle cx="86" cy="40" r="4"/><circle cx="106" cy="40" r="4"/></svg>
+<h2>Which structures transfer?</h2><p>Symbols that sit far apart in a formula can belong to the same expression. We test how local connections and mathematical structure affect generalization to longer inputs.</p>
+<a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/reports/v2D2c_conclusions.md">Rewriting experiments</a>
+</article>
+<article>
+<svg class="diagram" viewBox="0 0 112 52" aria-hidden="true"><path d="M7 26 38 9 70 10M38 40l32-14 32 1M38 9l32 17"/><path class="accent" d="m7 26 31 14 32 3 32-1"/><circle cx="7" cy="26" r="4"/><circle cx="38" cy="9" r="4"/><circle cx="38" cy="40" r="4"/><circle cx="70" cy="10" r="4"/><circle cx="70" cy="26" r="4"/><circle cx="70" cy="43" r="4"/><circle cx="102" cy="27" r="4"/><circle class="dot" cx="102" cy="42" r="5"/></svg>
+<h2>Where should compute go?</h2><p>A prover can spend its budget training a larger model, sampling more tactics or searching deeper. We measure how many proofs Lean accepts for the resources used.</p>
+<a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/reports/prover/s3_reexpand_protocol.md">Search protocol</a>
+</article></div></section>
+<section id="results">
+<div class="label">02 <b></b> Experiments</div>
+<div class="sectionhead"><h2>Selected results</h2><a class="download" href="results.json" download>Data · JSON ↓</a></div>
+<div id="studies" class="switches" role="group" aria-label="Choose an experiment"></div>
+<div class="result" id="experiment">
+<div id="finding" aria-live="polite"><h3>Model size and learning rate</h3><p>The ranking of the 11M and 38M models changed with the learning rate. The results are exploratory.</p><a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/86dbe01ec08ae2df823981320e26fc77f6d8c3f1b1001ed5a865b6189a2b7dc9/reports/track_d/scaling/capacity.md">View the report ↗</a></div>
+<div id="plot"><noscript>Open the linked report for the full data tables.</noscript></div>
+</div>
+</section>
+<section id="prover">
+<div class="label">03 <b></b> Inside the prover</div>
+<h2>From a goal to a proof</h2>
+<div class="proofgrid">
+<div><p>A policy reads a Lean proof state and proposes tactics. Lean checks each proposal. Search can follow a promising branch, return to a previous state, or try another tactic. Only a complete, checked proof counts.</p>
+<p>Try swapping the two halves of a conjunction. A failed tactic leaves the goal available for another attempt.</p>
+<p class="small">Handwritten walkthrough. The browser displays prepared states and does not run Lean or a model.</p>
+<a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/scripts/m4_search.py">Search implementation</a></div>
+<div class="terminal">
+<div class="termhead"><span>Lean 4 &nbsp; / &nbsp; conjunction</span><button id="reset">↺ Reset</button></div>
+<pre><code><b>example</b> (P Q : Prop) (h : P ∧ Q) : Q ∧ P := <b>by</b><span id="script"></span></code></pre>
+<div class="goal" aria-live="polite"><pre id="state">⊢ Q ∧ P</pre><p id="hint">Choose a tactic to start the proof.</p></div>
+<div id="tactics" role="group" aria-label="Available tactics"></div>
+</div></div>
+</section>
+<section id="log"><div class="label">04 <b></b> Research log</div><h2>Milestones</h2>
+<div class="entries">
+<a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/reports/science_v2/A_retrospective_audit.md"><time datetime="2026-12-19">19 Dec 2026</time><span><strong>Revisiting scaling assumptions</strong>We reviewed 25 earlier conclusions and designed comparisons across model size, data and search budgets.</span></a>
+<a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/reports/track_c/INTEGRATION.md"><time datetime="2026-12-19">19 Dec 2026</time><span><strong>Testing structural shortcuts</strong>Tracking crossings helped on synthetic braids. The corresponding experiment on short Mathlib rewrites fell short of its target.</span></a>
+<a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/reports/prover/q1c_results.md"><time datetime="2026-12-17">17 Dec 2026</time><span><strong>Rechecking a graph model comparison</strong>After tuning both widths, a larger graph policy showed no consistent advantage across three seeds on associative and commutative rewriting.</span></a>
+<a href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/reports/v2C_conclusions.md"><time datetime="2026-12-14">14 Dec 2026</time><span><strong>Making intermediate steps explicit</strong>Teaching local, discrete transitions helped small networks generalize on synthetic arithmetic. The experiments left open how much a continuous hidden state can learn alone.</span></a>
+</div></section>
+<section id="reproduce">
+<div class="label">05 <b></b> Reproducibility</div><h2>Inspect the evidence</h2>
+<div class="repro"><div><p>Sirawit Pongnakintr sets the research questions, reviews results and directs the experiments. Claude and Codex assist with implementation, experiments and analysis. The project records protocols, changes and negative findings alongside successful runs.</p>
+<p>Our long-term goal is a competitive, open-weight Lean prover trained from scratch at around one billion parameters. The architecture and training recipe remain open questions.</p></div>
+<div class="resources">
+<a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/LVR_AUTORESEARCH.md">Original research protocol</a>
+<a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/README.md">Setup and synthetic benchmark</a>
+<a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/reports/science_v2/README.md">Science v2 reports</a>
+<a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/86dbe01ec08ae2df823981320e26fc77f6d8c3f1b1001ed5a865b6189a2b7dc9/track_d/README.md">Training and evaluation guide</a>
+<a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/86dbe01ec08ae2df823981320e26fc77f6d8c3f1b1001ed5a865b6189a2b7dc9/reports/track_d/ledger.tsv">Experiment ledger</a>
+</div></div>
+<details><summary>Reproduce the figures on this page</summary><p>Download <a href="results.json" download>results.json</a> for the plotted counts, units and original report links. Clone the repository and open the indicated revision to inspect the experiment settings. Running the full studies requires separate datasets, Lean environments and compute. This site includes no trained weights.</p>
+<pre>git clone https://github.com/plumsirawit/learned-variable-recurrence.git
+cd learned-variable-recurrence
+git switch gh-pages
+python3 -m http.server 8000</pre><p>Visit <code>http://localhost:8000</code> to render the figures locally.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top" class="brand"><img src="mark.svg" alt="" width="29" height="29">LVR-Prover</a><span>Research snapshot · 19 December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

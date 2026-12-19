@@ -1,2 +1,0 @@
-{"name": "s2A_EI_s18", "seed": 18, "arm": "GR", "steps": 15000, "lr": 3e-4, "init": "/tmp/lvr-spongn/runs_prover/s1_GR_s18/weights.pt", "eval_every": 5000, "n_test": 500, "lean_check": 500, "level0": 9, "ei": {"every": 50, "goals": 256, "samples": 4, "frac": 0.5}}
-{"name": "s2A_SUP_s18", "seed": 18, "arm": "GR", "steps": 15000, "lr": 3e-4, "init": "/tmp/lvr-spongn/runs_prover/s1_GR_s18/weights.pt", "eval_every": 5000, "n_test": 500, "lean_check": 500}

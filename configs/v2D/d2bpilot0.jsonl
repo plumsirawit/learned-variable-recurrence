@@ -1,2 +1,0 @@
-{"name": "d2bpilot_P-S4_k0_ST", "seed": 1, "arm": "P-S4", "steps": 8000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 0, "st": 1.0, "st_min": 32, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}
-{"name": "d2bpilot_W-S4_k0_ST", "seed": 1, "arm": "W-S4", "steps": 8000, "eval_every": 1000, "n_test": 200, "pilot": true, "trace_k": 0, "st": 1.0, "st_min": 32, "eval": [[12,4],[12,6],[12,10],[12,16],[16,6]]}

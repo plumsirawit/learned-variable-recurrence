@@ -1,2 +1,0 @@
-{"name": "v2B_I_discmarkws_t2_s17", "task": 2, "model": "I", "arm": "trace", "seed": 17, "disc": true, "mark": true, "wshift": true, "threads": 6}
-{"name": "v2B_I_discmarkws_t2_s18", "task": 2, "model": "I", "arm": "trace", "seed": 18, "disc": true, "mark": true, "wshift": true, "threads": 6}

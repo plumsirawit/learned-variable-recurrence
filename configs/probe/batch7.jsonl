@@ -1,6 +1,0 @@
-{"name":"b7_Ifull_t2_p8","model":"I","trace":true,"trace_full":true,"task":2,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
-{"name":"b7_Ifull_inj_t2_p8","model":"I","inject":true,"trace":true,"trace_full":true,"task":2,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope"}
-{"name":"b7_Ifull_t2_p8_v1len","model":"I","trace":true,"trace_full":true,"task":2,"kw":{"n":8},"iid":[1,8],"ood":[9,16],"lr":1e-3,"pos":"rope"}
-{"name":"b7_Itr_t1_n8_bs128_12k","model":"I","trace":true,"task":1,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope","bs":128,"steps":12000}
-{"name":"b7_U_t1_n8_bs128_12k","task":1,"kw":{"n":8},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope","bs":128,"steps":12000}
-{"name":"b7_Itr_t1_n16_bs128_12k","model":"I","trace":true,"task":1,"kw":{"n":16},"iid":[1,4],"ood":[5,8],"lr":1e-3,"pos":"rope","bs":128,"steps":12000}

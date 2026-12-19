@@ -1,2 +1,0 @@
-{"name": "dL_GR5M_lr3e-4_s17", "seed": 17, "arm": "GR", "steps": 30000, "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100, "d": 320, "h": 8, "ffn": 1280, "lr": 3e-4}
-{"name": "dL_TXT5M_lr3e-4_s17", "seed": 17, "arm": "TXT", "steps": 30000, "warmup": 1000, "eval_every": 5000, "n_test": 500, "lean_check": 100, "d": 320, "h": 8, "ffn": 1280, "lr": 3e-4}

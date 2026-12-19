@@ -1,49 +1,14 @@
-# learned-variable-recurrence
+# LVR-Prover research homepage
 
-LVR autoresearch project. The protocol is `LVR_AUTORESEARCH.md` (immutable); amendments
-and commitments are in `reports/preregistration.md`; the live status is `reports/STATUS.md`.
+This branch contains the public website only. The [research repository](https://github.com/plumsirawit/learned-variable-recurrence/tree/main) and [engineering experiments](https://github.com/plumsirawit/learned-variable-recurrence/tree/track-d-engineering) have separate working branches. Do not merge the static site into those branches.
 
-## Storage layout
+Serve this directory with `python3 -m http.server 8000` and open http://localhost:8000. There is no build step. GitHub Pages serves the root of `gh-pages`.
 
-The home quota is tiny, so everything bulky lives in `/tmp/lvr-spongn` (ephemeral: lost if
-the machine reboots). Everything there is either regenerable from this repo or backed up in
-`/tmp/lvr-spongn/backups/*.tar.gz`, which the owner syncs to a laptop.
+## Updating the snapshot
 
-```
-/tmp/lvr-spongn/venv/              Python venv (rebuild: see Setup)
-/tmp/lvr-spongn/bench/lvr-synth-v1 benchmark arrays (regenerated deterministically, verified by hash)
-/tmp/lvr-spongn/runs/<run_id>/     checkpoints/, metrics.jsonl, status.json, eval_dev.json
-/tmp/lvr-spongn/profile.json       current resource profile written by the guard
-/tmp/lvr-spongn/guard.log          profile transitions; orchestrator.log: chunk scheduling
-/tmp/lvr-spongn/backups/           tar.gz archives of non-regenerable results
-```
+* Choose a reviewed report revision. Check the dataset split, units, attempts, controls and uncertainty. Link to that revision in the page and record the snapshot date.
+* Edit `results.json` for the interactive figures. Each study has an array of variants. Within each variant, rows correspond to the series labels and columns to the two methods in `names`. Set a common axis maximum across all variants in a study.
+* Check all switches, theme, small-screen navigation, the illustrative proof and external links. Keep the static summary in index.html useful when JavaScript or the data file is unavailable.
+* Update only the website branch. The site never imports run logs or unreviewed experiment outputs automatically.
 
-## Setup (from scratch, also after /tmp is wiped)
-
-```bash
-python3 -m venv /tmp/lvr-spongn/venv
-/tmp/lvr-spongn/venv/bin/pip install -r requirements.lock
-/tmp/lvr-spongn/venv/bin/python scripts/freeze_benchmark.py --verify   # regenerates + verifies arrays
-/tmp/lvr-spongn/venv/bin/python -m pytest -q tests                     # unit tests (CPU ok)
-```
-To restore run artifacts after a wipe, extract the latest backup into `/tmp/lvr-spongn/`
-(`tar -xzf <archive> -C /tmp/lvr-spongn`).
-
-## Running (background jobs in tmux session `lvr-jobs`; `lvr` is the owner's interactive session)
-
-```bash
-tmux new-window -t lvr-jobs -n guard  'nice -n 19 python3 scripts/guard.py'                  # resource guard
-tmux new-window -t lvr-jobs -n matrix 'python3 scripts/run_matrix.py --queue configs/queue_p0.txt'
-```
-* `touch STOP` in the repo root: everything checkpoints and exits (never removed automatically).
-* `touch PAUSE`: chunks checkpoint and release the GPU until the file is removed.
-* Resume = rerun the same `run_matrix.py` command; finished runs are skipped.
-* Smoke/overfit tests: `python scripts/overfit.py --device cuda --updates 400`.
-* Evaluate one run on dev: `python scripts/evaluate.py --run I-A-s17`.
-* Regenerate the report from saved measurements: `python scripts/report.py`.
-
-## Resource profiles
-
-See `lvr/resources.py` and `reports/preregistration.md`. Shared weekend caps (12 GiB VRAM, 8 threads)
-apply whenever other users are present; 75% of the machine only after 30 quiet minutes on the
-weekend, and during the owner's approved reservation (14–31 Dec 2026, until 18:00).
+The trefoil is a procedural illustration drawn in Canvas. The proof walkthrough uses prepared states. No model runs on the page. Code is MIT licensed. DM Sans subsets are distributed under the SIL Open Font License in fonts/OFL.txt.

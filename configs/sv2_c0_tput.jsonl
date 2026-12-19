@@ -1,4 +1,0 @@
-{"seed": 1, "track": "auto", "steps": 400, "bs": 64, "warmup": 50, "eval_every": 400, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "L": 4, "lr": 0.001, "name": "sv2c0_tput_D4"}
-{"seed": 1, "track": "auto", "steps": 400, "bs": 64, "warmup": 50, "eval_every": 400, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "L": 8, "lr": 0.001, "name": "sv2c0_tput_D8"}
-{"seed": 1, "track": "auto", "steps": 400, "bs": 64, "warmup": 50, "eval_every": 400, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "loop": {"pre": 1, "core": 2, "coda": 1, "r": 3}, "lr": 0.001, "name": "sv2c0_tput_R"}
-{"seed": 1, "track": "auto", "steps": 400, "bs": 64, "warmup": 50, "eval_every": 400, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "L": 4, "gmask": {"band": 16}, "lr": 0.001, "name": "sv2c0_tput_G4"}

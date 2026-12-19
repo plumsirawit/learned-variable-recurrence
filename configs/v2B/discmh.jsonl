@@ -1,2 +1,0 @@
-{"name": "v2B_I_discmh_t1_s19", "task": 1, "model": "I", "arm": "trace", "seed": 19, "disc": true, "mask_hops": true, "threads": 6}
-{"name": "v2B_I_discmh_t1_s20", "task": 1, "model": "I", "arm": "trace", "seed": 20, "disc": true, "mask_hops": true, "threads": 6}

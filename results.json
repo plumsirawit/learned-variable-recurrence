@@ -1,0 +1,199 @@
+[
+  {
+    "label": "Model size",
+    "tag": "Mathlib · Development · E14",
+    "title": "The learning rate changes which model leads",
+    "body": "With the same training examples, the 11M model solved more goals at a peak rate of 0.001. At 0.0003 the 38M model led in both runs. Switch rates to compare the two training seeds.",
+    "caution": "We added the second comparison after seeing the first reversal. Two seeds on the same goals cannot establish a scaling law.",
+    "url": "https://github.com/plumsirawit/learned-variable-recurrence/blob/86dbe01ec08ae2df823981320e26fc77f6d8c3f1b1001ed5a865b6189a2b7dc9/reports/track_d/scaling/capacity.md",
+    "control": "Peak learning rate",
+    "metric": "Verified proofs out of 512 goals",
+    "notes": "One greedy tactic with a fixed follow-up. The combined symbolic controls solved 74. The bars show total proofs, including overlap with those controls.",
+    "series": [
+      "Seed 17",
+      "Seed 29"
+    ],
+    "names": [
+      "11.33M",
+      "38.24M"
+    ],
+    "max": 32,
+    "variants": [
+      {
+        "name": "0.001",
+        "values": [
+          [
+            24,
+            22
+          ],
+          [
+            25,
+            16
+          ]
+        ]
+      },
+      {
+        "name": "0.0003",
+        "values": [
+          [
+            22,
+            26
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Search budget",
+    "tag": "Mathlib · Development · E9",
+    "title": "The first attempt tells only part of the story",
+    "body": "One model learned to predict tactics. A second also learned to predict the text of the goal. On the larger data pool, the tactic-only model led on the first attempt. The second model led after eight.",
+    "caution": "These results come from one training seed and one sampling run. The uncertainty interval for the difference at eight attempts includes zero.",
+    "url": "https://github.com/plumsirawit/learned-variable-recurrence/blob/86dbe01ec08ae2df823981320e26fc77f6d8c3f1b1001ed5a865b6189a2b7dc9/reports/track_d/training/diversity.md",
+    "control": "Attempts per goal",
+    "metric": "Verified proofs on 453 remaining goals",
+    "notes": "Both models have 11.33M parameters. The first attempt is greedy. Later attempts use sampling with a fixed finishing tactic. These goals differ from the model-size panel.",
+    "series": [
+      "Smaller training pool",
+      "Larger training pool"
+    ],
+    "names": [
+      "Tactic only",
+      "Joint loss"
+    ],
+    "max": 24,
+    "variants": [
+      {
+        "name": "1",
+        "values": [
+          [
+            3,
+            1
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      {
+        "name": "2",
+        "values": [
+          [
+            3,
+            2
+          ],
+          [
+            12,
+            6
+          ]
+        ]
+      },
+      {
+        "name": "4",
+        "values": [
+          [
+            4,
+            4
+          ],
+          [
+            15,
+            11
+          ]
+        ]
+      },
+      {
+        "name": "8",
+        "values": [
+          [
+            8,
+            10
+          ],
+          [
+            16,
+            21
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Expert iteration",
+    "tag": "Synthetic · Braid rewriting · D2b",
+    "title": "A few demonstrations went further with feedback",
+    "body": "The policy learned from traced examples and then trained on its own verified solutions. With 128 demonstrations it beat imitation alone with 1,024 at each distance shown here.",
+    "caution": "The advantage has limits. At 16 steps, training on about two million fresh imitation pairs still beat expert iteration with 1,024 demonstrations.",
+    "url": "https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/reports/v2D2b_conclusions.md",
+    "control": "Shortest proof length",
+    "metric": "Optimal proofs (%) on length-12 braid words",
+    "notes": "Each group starts with the same number of traced instances. The verifier checks every rewrite. This experiment measures synthetic reasoning and makes no estimate of Lean accuracy.",
+    "series": [
+      "16 demonstrations",
+      "128 demonstrations",
+      "1,024 demonstrations"
+    ],
+    "names": [
+      "Imitation",
+      "+ Feedback"
+    ],
+    "max": 100,
+    "unit": "%",
+    "variants": [
+      {
+        "name": "6",
+        "values": [
+          [
+            3.1,
+            92.5
+          ],
+          [
+            61.3,
+            97.7
+          ],
+          [
+            95.7,
+            98.7
+          ]
+        ]
+      },
+      {
+        "name": "10",
+        "values": [
+          [
+            0.3,
+            58.5
+          ],
+          [
+            25.1,
+            80.5
+          ],
+          [
+            74.4,
+            84.5
+          ]
+        ]
+      },
+      {
+        "name": "16",
+        "values": [
+          [
+            0,
+            19
+          ],
+          [
+            5.9,
+            37.1
+          ],
+          [
+            32.7,
+            46.5
+          ]
+        ]
+      }
+    ]
+  }
+]

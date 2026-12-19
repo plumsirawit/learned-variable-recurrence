@@ -1,4 +1,0 @@
-{"name": "v2B_I_discrw_t3_s17", "task": 3, "model": "I", "arm": "trace", "seed": 17, "disc": true, "rewrite": true, "holes": 6, "threads": 6}
-{"name": "v2B_I_discrw_t3_s18", "task": 3, "model": "I", "arm": "trace", "seed": 18, "disc": true, "rewrite": true, "holes": 6, "threads": 6}
-{"name": "v2B_I_discrw_t3_s19", "task": 3, "model": "I", "arm": "trace", "seed": 19, "disc": true, "rewrite": true, "holes": 6, "threads": 6}
-{"name": "v2B_I_discrwnh_t3_s17", "task": 3, "model": "I", "arm": "trace", "seed": 17, "disc": true, "rewrite": true, "threads": 6}
