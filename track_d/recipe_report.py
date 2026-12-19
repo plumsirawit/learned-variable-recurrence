@@ -9,12 +9,13 @@ from .replication_report import interval
 from .transition import CACHE
 
 
-def trajectory(run):
+def trajectory(run,schedule=(PHASE,STEPS)):
+    boundary,steps=schedule
     meta=read(ROOT/run/'summary.json')
-    if meta['step']!=STEPS or meta['contended']:
+    if meta['step']!=steps or meta['phase']!=boundary or meta['contended']:
         raise ValueError('unfinished')
     stages=[]
-    for low,high in [(0,PHASE),(PHASE,STEPS)]:
+    for low,high in [(0,boundary),(boundary,steps)]:
         recs=[x for x in meta['records'] if low<x['step']<=high]
         if sum(r['updates'] for r in recs)!=high-low:
             raise ValueError('missing updates')

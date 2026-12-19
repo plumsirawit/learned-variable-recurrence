@@ -90,7 +90,8 @@ def study_stage(tag):
     evaluate(tag,runs,meta,draws,early)
 
 
-def evaluate(tag,runs,meta,draws,early=False):
+def evaluate(tag,runs,meta,draws,early=False,*,schedule=(PHASE,STEPS)):
+    boundary,total_steps = schedule
     rows, refs = aligned()
     pairs = [(r['goal'],a) for (r,_),a in zip(rows,refs,strict=True)]
     alpha = alphabet()
@@ -104,9 +105,10 @@ def evaluate(tag,runs,meta,draws,early=False):
         t, cpu = time.monotonic(),time.process_time()
         run = base+('-stage1' if early else '')
         info = read(ROOT/base/'summary.json')
-        if info['step']!=STEPS or info['data_sha256']!=meta['sha256'] or info['contended']:
+        if (info['step']!=total_steps or info['phase']!=boundary or
+            info['data_sha256']!=meta['sha256'] or info['contended']):
             raise ValueError('incomplete or changed training')
-        steps = PHASE if early else STEPS
+        steps = boundary if early else total_steps
         # Unseen here means absent from action demonstrations. Other tasks can mention an ID.
         seen = set()
         sampled = draws[arm][:steps].unique().tolist()

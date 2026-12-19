@@ -16,7 +16,7 @@ from .transition import CACHE, audit, mentions
 from .transfer import OUT, check, name, decision
 
 
-def scores(tag,run,expanded,decls):
+def scores(tag,run,expanded,decls,schedule=None):
     _,records=phase(tag)
     audits=read(CACHE/(tag+'.json'))
     counts,e=support(records,run,audits)
@@ -24,8 +24,10 @@ def scores(tag,run,expanded,decls):
     raw,_=summarize(actions)
     e['novel']=e['combined']-expanded
     e['strict']={i for i in e['combined'] if not mentions(decls[i],actions[i]['tac'])}
+    e['strict_new']=e['strict']-expanded
+    train=trajectory(run) if schedule is None else trajectory(run,schedule)
     return dict(raw=raw,audit=counts,novel=len(e['novel']),strict=len(e['strict']),
-                metrics=general(run),train=trajectory(run)),e
+                strict_new=len(e['strict_new']),metrics=general(run),train=train),e
 
 
 def main():

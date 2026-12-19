@@ -83,13 +83,17 @@ def panels(model, inputs):
     return result
 
 
-def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak=.001, mode='standard'):
+def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak=.001, mode='standard',
+          schedule=(PHASE,STEPS)):
     test = toy is not None
     if test:
         cfg, phase, steps, folder = toy
     else:
         cfg = replace(SIZES[size], context=512, vocab=read().size)
-        phase, steps, folder = PHASE, STEPS, ROOT/(run or f'recipe-{size}-{arm}')
+        phase, steps = schedule
+        if phase<2 or steps-phase<2 or (schedule!=(PHASE,STEPS) and not run):
+            raise ValueError('invalid or unnamed schedule')
+        folder = ROOT/(run or f'recipe-{size}-{arm}')
     begin = time.monotonic()
     folder.mkdir(exist_ok=True)
     path = folder/'last.pt'
