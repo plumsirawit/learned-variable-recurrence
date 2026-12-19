@@ -33,3 +33,22 @@ class Cached(unittest.TestCase):
         c=Cache(Decoder(Config(width=16,heads=2,depth=1,hidden=32)))
         with self.assertRaises(ValueError):
             c.forward(torch.zeros((1,2),dtype=torch.long),torch.tensor([0]))
+
+    @torch.inference_mode()
+    def test_slate(self):
+        from .decode import decode
+        from .chars import Alphabet
+        alpha=Alphabet('ℝ')
+        torch.manual_seed(6)
+        m=Decoder(Config(vocab=alpha.size,width=16,heads=2,depth=1,hidden=32)).eval()
+        goals=['a','x : ℝ']
+        first,n=decode(m,alpha,goals,1,lambda:False,limit=9)
+        second,_=decode(m,alpha,goals,1,lambda:False,limit=9)
+        self.assertEqual(first,second)
+        self.assertEqual([len(r['steps']) for r in first],[8,8])
+        for g,r in zip(goals,first):
+            greedy=r['steps'][0]
+            ids=alpha.encode(g)+[257]
+            nxt=int(m(torch.tensor([ids]),last=True).argmax(-1))
+            if nxt in [256,257,258]:
+                self.assertEqual(greedy['tokens'],1)

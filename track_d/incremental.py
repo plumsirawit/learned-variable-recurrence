@@ -20,9 +20,9 @@ FIXED = ['simp','rfl','omega','linarith','ring','fun_prop','positivity','norm_nu
 STAGES = ['base','fixed','lexical','H','M','S']
 
 
-def index():
-    raw = (ROOT/'pairs.json').read_bytes()
-    if sha(raw) != json.loads((ROOT/'data_summary.json').read_text())['pairs_sha256']:
+def index(dataset=ROOT):
+    raw = (dataset/'pairs.json').read_bytes()
+    if sha(raw) != json.loads((dataset/'data_summary.json').read_text())['pairs_sha256']:
         raise ValueError('training corpus changed')
     def words(s):
         return set(re.findall(r"[\w'.]+|[^\s\w]",s))
