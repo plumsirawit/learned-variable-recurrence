@@ -38,6 +38,15 @@ class Checks(unittest.TestCase):
                   'rfl\nset_option maxHeartbeats 0','rfl\naxiom falsehood : False'):
             self.assertIsNone(run(t)[1])
 
+    def test_valid(self):
+        from .valid import candidate
+        def run(t):
+            return candidate('```lean4\n'+SRC.replace('sorry',t)+'\n```',SRC)
+        self.assertEqual(run('have hx1 : 1 = 1 := by rfl\n  exact hx1')[0],'candidate')
+        for t in ('native_decide','sorry','admit','exact sorryAx','run_tac skip','rfl\n#eval 1',
+                  'rfl\nset_option maxHeartbeats 0','rfl\naxiom falsehood : False','rfl\nend'):
+            self.assertIsNone(run(t)[1])
+
     def test_axioms(self):
         from .dev import axiom_ok
         log = "'Int.odd_sub'' depends on axioms: [propext, Classical.choice, Quot.sound]\n"

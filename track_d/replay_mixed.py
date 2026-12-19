@@ -29,7 +29,7 @@ rows rw seats show simp simpa specialize succ t this try using with x zero ℕ �
 PUNCT = set('!%()*+,-/:;<=>[]^{|}·↑→∀∑∣∧≠≤≥⊢⟨⟩')
 
 
-def body(text,src):
+def body(text,src,additional=frozenset(),punctuation=frozenset()):
     blocks = re.findall(r'```lean4?\s*\n(.*?)```',text,re.S)
     if not blocks:
         return 'no_code',None
@@ -44,8 +44,8 @@ def body(text,src):
     if re.search(r'\b(sorry|admit|native_decide|axiom|sorryAx)\b',proof):
         return 'forbidden',None
     words = re.findall(r"[\w'.]+",proof)
-    if (not words or len(proof)>10000 or set(re.findall(r"[^\w\s'.]",proof))-PUNCT or
-            any(w not in WORDS and not re.fullmatch(r'[0-9]+|h[0-9₀-₉]+(?:\.(?:[12]|left|right))*',w)
+    if (not words or len(proof)>10000 or set(re.findall(r"[^\w\s'.]",proof))-PUNCT-punctuation or
+            any(w not in WORDS and w not in additional and not re.fullmatch(r'[0-9]+|h[0-9₀-₉]+(?:\.(?:[12]|left|right))*',w)
                 for w in words)):
         return 'unsupported',None
     return 'candidate',proof.replace('\n','\n  ')

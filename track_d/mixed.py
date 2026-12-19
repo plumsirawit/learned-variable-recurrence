@@ -42,7 +42,9 @@ def pids():
 
 
 def main(scenario):
-    cap, seed, limit = SCENARIOS[scenario]
+    full = scenario in ('valid-Distill','valid-RL')
+    cap, seed, limit = (4096,20261219,3200) if full else SCENARIOS[scenario]
+    repeats, width = (1,16) if full else (4,4)
     start()
     check_lock()
     if pids():
@@ -72,10 +74,16 @@ def main(scenario):
             return torch.full((len(input_ids),),self.stop(),device=input_ids.device)
 
     guard = Guard()
-    files = manifest()
-    out = ROOT/scenario
+    if full:
+        from .valid import files as valid_files
+        files = valid_files()
+    else:
+        files = manifest()
+    out = ROOT/('valid' if full else scenario)
     out.mkdir(exist_ok=True)
     for kind, rev in REVS.items():
+        if full and scenario!='valid-'+kind:
+            continue
         if guard.stop():
             break
         load = time.monotonic()
@@ -84,13 +92,13 @@ def main(scenario):
                                                      trust_remote_code=False).eval().cuda()
         torch.cuda.synchronize()
         print(kind, 'setup',time.monotonic()-load,flush=True)
-        for index in range(0,16,4):
+        for index in range(0,len(files),width):
             dest = out/f'{kind}-{index}.json'
             if dest.exists():
                 continue
             if guard.stop():
                 break
-            batch = files[index:index+4]
+            batch = files[index:index+width]
             prompts = [tok.apply_chat_template(messages(kind,p.read_text()), tokenize=False,
                                                 add_generation_prompt=True) for p in batch]
             x = tok(prompts,padding=True,return_tensors='pt',add_special_tokens=False).to('cuda')
@@ -101,7 +109,7 @@ def main(scenario):
             t = time.monotonic()
             with torch.inference_mode():
                 y = model.generate(**x,max_new_tokens=cap,temperature=.6,top_p=.95,top_k=20,
-                                   num_return_sequences=4,do_sample=True,use_cache=True,
+                                   num_return_sequences=repeats,do_sample=True,use_cache=True,
                                    eos_token_id=eos,pad_token_id=eos[1],
                                    stopping_criteria=StoppingCriteriaList([guard]))
             torch.cuda.synchronize()
@@ -110,9 +118,9 @@ def main(scenario):
             guard.stop()
             rows = []
             for j, ids in enumerate(y[:,x.input_ids.size(1):].tolist()):
-                p = batch[j//4]
+                p = batch[j//repeats]
                 end = next((i+1 for i,v in enumerate(ids) if v in eos),None)
-                rows.append(dict(name=p.stem, sha256=sha(p.read_bytes()), k=j%4+1, tokens=len(ids[:end]),
+                rows.append(dict(name=p.stem, sha256=sha(p.read_bytes()), k=j%repeats+1, tokens=len(ids[:end]),
                                  finish='eos' if end else guard.reason or 'length',
                                  text=tok.decode(ids[:end],skip_special_tokens=True)))
             result = dict(revision=rev,cap=cap,seed=seed+index, gen_s=elapsed, peak_bytes=torch.cuda.max_memory_allocated(),

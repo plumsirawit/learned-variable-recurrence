@@ -33,3 +33,9 @@ D0-E1b post hoc verifier amendment. All 72 completed outputs were outside the pi
 ## D0-E2 · short versus long on the same mixed validation panel
 
 E1 showed 56/128 length cuts. Preserve E1 as the first half of a short-sample comparison. Add four independent draws with seeds 1017 + batch offset at 4096 tokens and measure prefix @8 over eight total draws. Compare with four draws capped at 8096 using seeds 17 + offset as in E1. Limits per theorem 32,768 vs 32,384. Check common prefix identity where possible, no pooling of short and long draws. Use the E1b grammar unchanged as the first readout. Report unsupported scripts, time, total tokens, overlap and cost per incremental solve beyond norm_num and decide. A matched cap is not a matched measured wall time. No tests, no correction turns.
+
+## D0-E3 · expanded local validation
+
+Freeze before sampling. Evaluate every one of the 244 miniF2F Valid files including previous pilots. Separately report the 224 remaining roots. Use one new independent draw per checkpoint per root. Batch 16 problems sorted by SHA256 of D0-E3/filename, seeds 20261219 + offset, cap 4096, E1 BF16 settings. Charge full batches and keep version errors in the denominator. Compare norm_num, decide, linarith, omega, ring, aesop, grind and nlinarith, with union, paired gains/losses and raw timings. Include setup and CPU checking. A per-root time-matched comparison remains separate.
+
+Primary conservative verification uses the expanded E2 vocabulary plus identifiers already in the original problem, simple local identifiers, safe common arithmetic tactics and punctuation. Never execute generated commands or headers. Retain original statements and imports, audit named axioms, cold-compile accepted proofs twice. Log failures. Maintain a separate post hoc sensitivity track if the primary grammar excludes completed outputs. This is development validation only. Do not open test or label it original-protocol reproduction.
