@@ -36,6 +36,7 @@ case "${1:-mixed}" in
   terminal) hours=0.5; module=track_d.terminal_fit; job=d1-e13-fit ;;
   capacity-v1|capacity-v1-paired|capacity-large|capacity-compute|capacity-paired|capacity-more-large|capacity-more-reference) hours=1.0; module=track_d.capacity; job="d1-e14-$1" ;;
   repeat) hours=0.5; module=track_d.repeat_fit; job=d1-e12-repeat ;;
+  novel-S17|novel-S29|novel-B) hours=0.6; module=track_d.novel_generate; job="d1-e15-$1" ;;
   supply) hours=1.0; module=track_d.supply_generate; job=d1-e11-supply ;;
   decode) hours=0.5; module=track_d.decode; job=d1-e9-decode ;;
   fit) hours=1.0; module=track_d.gpu_fit; job=d1-context ;;
