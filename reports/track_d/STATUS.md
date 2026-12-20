@@ -161,3 +161,7 @@ The 28-hour runtime and audit guards agree. A pre-E41 snapshot covering 105 comp
 ## 16:47 UTC · Expanded supply and symbolic reference
 
 The two E41 generation tickets used .2487 hours in total. CPU verification continues during E46 fits. [E47](scaling/integrated.md) reached 214/1024 on its first symbolic search and 227 with the second independent ordering. [E50](datasets/subterms.md) recovered 135.67M dense subterm positions. The combined candidate pool reaches 210.85M positions but about 45% of all new 32-position windows are already present in the earlier pool. [E51](scaling/obligations.md) will replace whole terms at fixed distinct block count and identical exposure. Keep all pilot decisions conditional on measured proof yield.
+
+## 17:30 UTC · Confirmation and oracle diagnostic
+
+[E41](scaling/replicate_search.md) confirmed the positive exposure direction on the additional panel at 38M. Matched Lean calls yielded +4 / +8 / +4 / +8, with all file intervals including zero. At eight slots the width difference on repeated C averaged +2.75 of 512. [E48](training/oracle_names.md) found a .156–.160 nat reduction with a relevant earlier human argument versus a matched decoy. All four models benefit similarly. These privileged inputs were used only for likelihood. [E46](training/context_generation.md) finished both generation streams including recovery of a receipt lookup failure. Verification continues alongside [E47](scaling/integrated.md) child sampling.

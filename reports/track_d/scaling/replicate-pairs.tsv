@@ -1,0 +1,17 @@
+panel	seed	stream	arm	baseline	delta8	lo8_pp	hi8_pp	checks	a	b	extra_a	extra_b	delta	gained	lost	low_pp	high_pp	exact_p	delta_cap2	delta_cap4
+additional	29	0	pilot-repeat	pilot-C	9	0.0	3.651	2324	52	43	6	4	9	14	5	0.0	3.651	0.06357	11	8
+additional	29	0	large-repeat	large-C	2	-1.01	1.751	2284	49	45	3	4	4	12	8	-0.54	2.136	0.50344	5	3
+additional	29	0	large-repeat	pilot-repeat	-2	-2.169	1.155	2267	49	51	3	6	-2	7	9	-1.991	1.059	0.80362	-1	-1
+additional	29	0	large-C	pilot-C	5	-0.857	2.737	2347	45	42	4	3	3	11	8	-1.126	2.289	0.64761	5	4
+additional	29	1	pilot-repeat	pilot-C	2	-1.48	2.39	2270	49	45	5	6	4	11	7	-0.973	2.683	0.48068	9	4
+additional	29	1	large-repeat	large-C	8	-0.236	3.516	2213	56	48	6	8	8	16	8	-0.197	3.383	0.15159	7	6
+additional	29	1	large-repeat	pilot-repeat	8	-0.447	3.711	2192	56	46	6	4	10	14	4	0.0	4.009	0.03088	2	7
+additional	29	1	large-C	pilot-C	2	-1.443	2.079	2290	48	44	8	6	4	14	10	-1.179	2.584	0.54126	4	5
+additional	41	0	pilot-repeat	pilot-C	5	-0.731	2.808	2349	42	40	5	4	2	8	6	-0.851	1.737	0.79053	-2	6
+additional	41	0	large-repeat	large-C	2	-1.197	2.049	2296	46	42	7	4	4	11	7	-0.794	2.339	0.48068	7	1
+additional	41	0	large-repeat	pilot-repeat	1	-1.758	2.178	2284	47	42	7	4	5	12	7	-0.583	2.521	0.35928	14	2
+additional	41	0	large-C	pilot-C	4	-0.434	2.139	2404	43	41	5	5	2	9	7	-0.866	1.815	0.80362	5	7
+additional	41	1	pilot-repeat	pilot-C	1	-1.532	1.782	2286	45	45	5	5	0	9	9	-1.681	1.582	1.0	3	1
+additional	41	1	large-repeat	large-C	8	-0.442	3.602	2252	50	42	9	3	8	16	8	-0.222	3.476	0.15159	5	9
+additional	41	1	large-repeat	pilot-repeat	4	-1.147	2.778	2206	51	45	9	5	6	15	9	-0.575	3.119	0.30746	7	8
+additional	41	1	large-C	pilot-C	-3	-2.079	0.942	2346	43	45	3	5	-2	9	11	-1.907	1.242	0.8238	5	0

@@ -476,3 +476,17 @@ D1-E46-fit-pilot-41	a0faa4a	complete	97.94	0.0281	102	41	2_fits_1536_steps	conte
 D1-E46-metadata	a0faa4a	aborted	NA	0.0007	2	29	pre_sample_missing_alphabet_summary	contextdraw-pilot-29-0.log
 D1-E46-regression	30545d5	complete	4.04	0	4.06	-	10_passed_checksum_and_receipt	context-decode-regression.log
 D1-E52-arithmetic	d6adae4	complete	1.9	0	1.9	-	forecast_only_9_to_11_GPUh_no_student	pilot-projection.log
+D1-E46-draw-pilot-29-0	d6adae4	complete	170.89	0.052	187	29	4_slates_2048_roots_659242_tokens	context-generation/contextdraw-pilot-29-0.done
+D1-E46-draw-large-29-0	d6adae4	complete	230.14	0.0702	253	29	4_slates_2048_roots_655401_tokens	context-generation/contextdraw-large-29-0.done
+D1-E46-draw-large-41-0	d6adae4	complete	232.32	0.0712	256	41	4_slates_2048_roots_642970_tokens	context-generation/contextdraw-large-41-0.done
+D1-E46-draw-pilot-41-0	d6adae4	complete	176.13	0.0537	193	41	4_slates_2048_roots_665952_tokens	context-generation/contextdraw-pilot-41-0.done
+D1-E47-pilot-29-0	6cdf138	complete	4526.25	0	228.47	29	197_verified_551_active	integrated/pilot-29-0.json
+D1-E41-verify41	e592584	complete	43134.19	0	1486.69	41	512_sites_8_slates	repeat-check/41.json
+D1-E46-draw-pilot-29-1	d6adae4	complete	174.74	0.0533	192	29	4_slates_2048_roots_663357_tokens	context-generation/contextdraw-pilot-29-1.done
+D1-E46-draw-large-29-1	d6adae4	complete	232.98	0.0713	257	29	4_slates_2048_roots_662781_tokens	context-generation/contextdraw-large-29-1.done
+D1-E47-large-29-0	6cdf138	complete	4649.39	0	545.34	29	199_verified_546_active	integrated/large-29-0.json
+D1-E46-draw-large-41-1	d6adae4	complete	234.08	0.0718	259	41	4_slates_2048_roots_653385_tokens	context-generation/contextdraw-large-41-1.done
+D1-E47-large-41-0	6cdf138	complete	4042.58	0	417.53	41	156_verified_496_active	integrated/large-41-0.json
+D1-E46-draw-pilot-41-1	d6adae4	complete	164.94	0.0499	180	41	4_slates_2048_roots_665596_tokens	context-generation/contextdraw-pilot-41-1.done
+D1-E47-pilot-41-0	6cdf138	complete	3877.4	0	245.59	41	151_verified_490_active	integrated/pilot-41-0.json
+D1-E48-score	8c58c53	complete	3539.82	0	1829.13	29,41	4_models_227_matched_12202_targets	oracle-names/report.json
