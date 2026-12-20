@@ -29,4 +29,5 @@ for c in $CK; do srch sv2c0_p1 $c '"k": 1'; done
 for rep in a b; do for c in $CK; do srch sv2c0_s3$rep $c '"reexpand": 2.0'; done; done
 for c in $CK; do case $c in sv2c0_R_*) for r in 6 2; do srch sv2c0_r$r $c "\"reexpand\": 2.0, \"r_test\": $r"; done;; esac; done
 date > $R/SV2_C0EVAL_DONE
+$PY scripts/sv2_c0_analysis.py > $R/c0_analysis.log 2>&1 || fail "C0 analysis script failed"
 echo "C0 evaluation searches complete; analysis next." | mail -s "[LVR] C0 evaluation searches done" work@sirawit.space
