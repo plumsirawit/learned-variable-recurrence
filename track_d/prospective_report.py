@@ -55,16 +55,28 @@ def report(groups):
     out=dict(controls=controls,skip=len(skip),union=len(baseline),
              finish=Counter(x['first']['why'] for x in skip_checks),students={})
     for group in groups:
-        if group not in ('selected','joint'):
+        if group not in ('selected','joint','kernel','long'):
             raise ValueError('unknown group')
         sizes=('pilot','large')
-        recipes=['T','C'] if group=='selected' else ['repeat','narrow','broad']
+        recipes={'selected':['T','C'],'joint':['repeat','narrow','broad'],
+                 'kernel':['fixed','expanded'],'long':['long']}[group]
+        if group=='long':
+            sizes=('pilot',)
         keys=[s+'-'+r for s in sizes for r in recipes]
         for seed in SEEDS:
             arg=group+'-'+str(seed)
             info,events=results(rows,arg,keys,baseline)
             pairs=[(s+'-'+recipes[-1],s+'-'+r) for s in sizes for r in recipes[:-1]]
-            pairs.extend(('large-'+r,'pilot-'+r) for r in recipes)
+            if len(sizes)==2:
+                pairs.extend(('large-'+r,'pilot-'+r) for r in recipes)
+            if group in ('kernel','long'):
+                prior_keys=[s+'-'+r for s in ('pilot','large') for r in ('repeat','narrow','broad')]
+                _,prior=results(rows,'joint-'+str(seed),prior_keys,baseline)
+                events.update(prior)
+                if group=='kernel':
+                    pairs.extend((s+'-'+r,s+'-broad') for s in sizes for r in recipes)
+                else:
+                    pairs.extend(('pilot-long',s+'-broad') for s in ('pilot','large'))
             effects={}
             for x,y in pairs:
                 if blocked():

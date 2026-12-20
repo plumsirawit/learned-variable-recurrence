@@ -10,11 +10,18 @@ wait_for_track_d_receipt() {
   done
 }
 wait_for_track_d_receipt ../capacity/panel/transitions-v1/prospective-controls.json
-for family in selected joint; do
+case "${1:-initial}" in
+  initial) families="selected joint" ;;
+  extended) families="kernel long"; wait_for_track_d_receipt ../prospective-joint.json ;;
+  *) exit 2 ;;
+esac
+for family in $families; do
   group="prospective-$family"
   case "$family" in
     selected) wait_for_track_d_receipt ../pretrain-final.json ;;
     joint) wait_for_track_d_receipt ../disjoint/joint-pilot-41.eval ;;
+    kernel) wait_for_track_d_receipt ../kernel-summary.json ;;
+    long) wait_for_track_d_receipt ../joint-extended.json ;;
   esac
   for seed in 29 41; do
     if ! test -s "../capacity/panel/transitions-v1/$group-$seed.json"; then

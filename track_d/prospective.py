@@ -94,14 +94,20 @@ def plans(group,seed):
             check(spec)
             runs[spec[0]+'-'+spec[1]]=name(*spec)
         return runs
-    if group!='joint':
+    if group=='kernel':
+        from . import kernel_fit as joint
+        modes=joint.MODES
+    elif group in ('joint','long'):
+        from . import joint_fit as joint
+        modes=('long',) if group=='long' else MODES
+    else:
         raise ValueError('group')
-    from . import joint_fit as joint
     meta,data=joint.inputs(seed,'cpu')
     del data
     runs={}
-    for size in ('pilot','large'):
-        for mode in MODES:
+    sizes=('pilot',) if group=='long' else ('pilot','large')
+    for size in sizes:
+        for mode in modes:
             joint.check(size,seed,mode,meta)
             runs[size+'-'+mode]=joint.name(size,seed,mode)
     return runs
