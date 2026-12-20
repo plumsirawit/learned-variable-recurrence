@@ -15,3 +15,29 @@ Authorize internally at most 1.5 medium GPU-hours of additional inference, withi
 ## Reproduction
 
 Run `THREADS=1 CORES=15 bash track_d/cpu.sh track_d.deferred_tree prepare` on CPU. This reconstructs all E47 opening scripts from the identical source prefixes, checks their costs and unmodified acceptance and prepares the same eligible residual prompts for all four width-by-data conditions. The counts were 823 / 925 prompts out of 1,024, with seven unusable headers and 194 / 92 earlier successes. Run `bash track_d/deferred_series.sh sample` and `bash track_d/deferred_series.sh check` as separate processes. Only the former queues GPU work. Its final prerequisites are the last E53 fit receipt and the last E49 sample receipt. Per sampling ticket require 550 seconds of guard and limit the generation loop to 480 seconds. Support hashes include exact batch membership, checkpoint bytes, prompts and seeds. Alternate width order. Reuse the original symbolic cache read-only. Use the private deferred cache for new keys.
+
+## Final E57 results
+
+[Full aggregate curves, independent runs, paired comparisons and costs](../evidence/E57.json) contain no model inputs. Both panels and all failures remain in the 1,024 denominator. The symbolic comparator uses E47's two orders. The second order has a much weaker opening, so it is important to show both. Orders change with the seed, precluding attribution of between-restart differences solely to training randomness.
+
+| Policy | Separate runs 29 / 41 | Opening union | Verified union | Outside 242-site portfolio | Any open step | Confirmed total calls | Tokens | Replay seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Symbolic | 214 / 122 | 210 | 227 | 15 | 632 | 16,344 | 0 | 51,156 |
+| 11M compact | 218 / 149 | 217 | 238 | 27 | 626 | 16,494 | 1,065,142 | 52,063 |
+| 38M compact | 220 / 156 | 217 | 247 | 34 | 643 | 16,649 | 1,095,884 | 53,711 |
+| 11M broad | 221 / 156 | 218 | 245 | 32 | 640 | 16,578 | 1,080,751 | 53,731 |
+| 38M broad | 221 / 165 | 220 | 245 | 33 | 638 | 16,469 | 1,080,475 | 54,215 |
+
+Open steps are intermediate probe observations. Count only accepted completions as proofs. The four hybrids added 21, 30, 27 and 25 solutions beyond their respective opening unions versus 17 for the symbolic search. Relative to the symbolic union the paired gains / losses were 16 / 5, 26 / 6, 23 / 5 and 23 / 5. File bootstrap 95% intervals for net differences were [0.00, 2.37], [0.84, 3.21], [0.59, 2.94] and [0.68, 2.92] percentage points. The hybrids share symbolic actions, retrieval and a finisher. Neural actions appeared in only 19, 28, 27 and 29 accepted paths. Changes in ordering can also change coverage.
+
+The 38M minus 11M contrast on compact data was +9 (20 wins, 11 losses, −0.30 to +2.04 points), on broad data zero (16 wins, 16 losses, −1.08 to +1.15). The broad minus compact contrast was +7 at 11M (−0.63 to +1.92) and −2 at 38M (−1.05 to +0.71). Results support complementarity with the fixed symbolic search on these development sites. They leave the width effect uncertain. Neither this study nor E47 isolates an independent causal effect of feedback against a matched number of fresh root-only samples.
+
+| Global cap, mean across 100 orderings | Symbolic | 11M compact | 38M compact | 11M broad | 38M broad |
+|---|---:|---:|---:|---:|---:|
+| 15,890 probes | 227 | 236.16 | 243.20 | 242.21 | 243.58 |
+| 16,344 calls including acceptance | 227 | 235.90 | 242.72 | 241.81 | 243.14 |
+| 50,000 sequential replay seconds | 222.08 | 228.84 | 230.30 | 228.17 | 226.30 |
+| 1,083,858 generated tokens | — | 238 | 244.51 | 245 | 245 |
+| 150 trillion parameter-positions | — | 238 | 79.60 | 245 | 80.07 |
+
+Each cap is applied separately. Reordering the same sites measures budget sensitivity. These 100 replays are not independent replications. The broader-policy ordering reverses with elapsed time versus calls. The work proxy charges repeated padded prompt processing, so expensive policies exhaust the cap before visiting many sites. It measures neither FLOPs exactly nor mathematical skill conditional on a visited problem. The 242-site historical union also uses a different budget. Actual incremental E57 charges were .4044 GPU hours and 18.35 measured CPU hours including preparation, checks, reporting and reuse of exact script verdicts. Earlier symbolic and training costs remain in E47 and E53. Sequential replay times recharge shared calls in full.
