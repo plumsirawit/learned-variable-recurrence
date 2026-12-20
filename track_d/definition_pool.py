@@ -141,6 +141,7 @@ def audit():
     atomic(OUT/'sources.json',json.dumps(refs))
     atomic(OUT/'audit.json',json.dumps(summary))
     print(summary)
+    return torch.frombuffer(ids,dtype=torch.int16)
 
 
 if __name__=='__main__':
