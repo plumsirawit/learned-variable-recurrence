@@ -22,6 +22,12 @@ Sirawit Pongnakintr raises the **cumulative medium-scale investigation cap to 12
 
 Prioritize E17 verification, E19 density and diversity controls, tuned paired pretraining replications, width-aware optimization against conventional AdamW and joint data, exposure, capacity and compute comparisons. Assess verified intermediate transitions, actual proof utility and costs. Keep screened corpus work and coordination with Science v2 active. The operator may stop uninformative experiments early. Include an evidence-based assessment and proposed recipe, data and compute budget for a possible later 100–150M pilot in the interim report.
 
+### Owner resource and private transfer update · 20 December 2026, 01:00 UTC
+
+The owner confirms science has moved to Swart. Track D may use available Ribeiro GPU time without holding capacity for science. Keep isolated lock acquisition and release, workload checks, CPU and memory limits, STOP, PAUSE, deadline and the 12-hour cumulative medium cap. No additional training machine is authorized. Science coordination continues via branch handoffs.
+
+The owner separately approved a private transfer to the owner's Swart account of only the eight B1-E14 inference models and their required alphabet. No optimizer states, training data or unrelated files. No Track D experiments on Swart. No public release.
+
 ### Historical planning notice (superseded for D0 and D1 only)
 
 > **ON HOLD · 18 December 2026 · Planning only**
