@@ -15,3 +15,7 @@ One greedy action per policy, existing character encoder and CPU FP32 generator 
 ## Site freeze · 01:26 UTC
 
 Manifest digest ba9ad08471c69122f7ee533bdf15cd89c8d70342fe369da267f4080e1d0adcd3. Of 5,847 rows, 3,104 were prior or repeated, and 1,459 had unsupported headers. The new 512 leave 772 eligible sites outside this replication. All 173 represented files appeared earlier. This design measures transfer to additional sites in familiar files. It does not estimate transfer to untouched modules.
+
+## Controls before model comparison
+
+All 512 probes ran. The finisher by itself solved 50. The full control union solved **75/512**. The first identifier action produced 224 audited changed open states, 14 direct proofs and 35 with the follow-up. Aesop produced 183, 44 and 50 respectively. One site can contribute to several arms. Of 688 unique candidate open transitions, 641 were confirmed, 41 had admission warnings and six produced other errors. Four additional fresh CLI spot checks of the first four flagged aesop cases reproduced the declaration warning verbatim. An open goal with a warning receives no credit. No direct or postlude check timed out. The complete control sweep including the finisher and open audit took 436.14 wall seconds and 14,070.39 CPU seconds.

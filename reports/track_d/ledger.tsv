@@ -247,3 +247,8 @@ D1-E24-names	8998c5d	complete	5490.34	0	1150.21	-	49_root_5_state	restart-names.
 D1-E24-controls	8998c5d	complete	3.93	0	3.93	-	77_union	restart-controls.json
 D1-E25-full	098a11f	complete	5989.79	0	151.53	-	1945_agree	lean-recheck.log
 D1-E27-freeze	17cfb36	complete	6.22	0	6.24	-	512_dev_sites	prospective/sites.json
+D1-E20-confirm29	95963c3	complete	795.36	0.2264	815	29	3_fits	pretrain-confirm29.log
+D1-E20-reference	95963c3	complete	655.91	0.1869	673	29	2_fits	pretrain-reference.log
+D1-E27-controls	17cfb36	complete	14070.39	0	436.14	-	75_union	prospective-controls.log
+D1-E27-baseline	71fefc6	complete	5.16	0	5.17	-	512_sites	prospective-baseline.json
+D1-E27-warnings	17cfb36	complete	11.52	0	11.56	-	4_warnings_reproduced	check-e27-warnings2.log
