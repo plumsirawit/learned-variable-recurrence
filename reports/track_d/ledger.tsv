@@ -454,3 +454,7 @@ D1-E49-regression	59dc909	complete	4.59	0	4.6	-	E46_preflight	context-regression
 D1-E49-tests	59dc909	complete	13.82	0	14.32	-	113_passed	tests-e49.log
 D1-E50-smoke	a0faa4a	complete	5.31	0	5.38	-	199_raw_pairs	subterms-smoke.log
 D1-E50-sample	a0faa4a	complete	79.36	0	22.03	-	15350_raw_pairs	subterms-sample.log
+D1-E50-sample-pool	c8adeed	complete	13.95	0	13.99	-	10771_screened_4283904_positions	subterm-pool-sample.log
+D1-E50-tests	c8adeed	complete	2.1	0	2.11	-	2_passed_markers_and_offsets	subterms-tests.log
+D1-E47-symbol-29-1	9254a9c	complete	8126.42	0	177.58	29	209_verified	integrated/symbol-29-1.json
+D1-E47-symbol-29-2	9254a9c	complete	6269.46	0	126.31	29	214_verified	integrated/symbol-29-2.json
