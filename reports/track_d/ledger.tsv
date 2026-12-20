@@ -420,3 +420,6 @@ D1-E43-additional	769150b	complete	41713.37	0	2010.07	-	230_suffix_verified	kern
 D1-E45-supply	715614a	complete	102.59	0	102.65	-	14439_sites_3571_hits	visible-names.log
 D1-E46-data	b33315c	complete	10.07	0	10.08	-	14439_human_1074_verified	context-generation/data.json
 D1-E46-panel	3782be7	complete	13.67	0	13.68	-	474_466_nonempty	context-generation/panels.json
+D1-E42-16384	334d00a	complete	200457.31	0	6146.0	-	342_additional_paired	group-supply-16384.log
+D1-E43b-additional	0a45a0f	complete	5216.87	0	316.27	-	730_open_states	kernel-states-additional.log
+D1-E44-additional	8210ead	complete	7557.59	0	317.7	-	156_branches_7_scripts	state-retrieval-additional.log

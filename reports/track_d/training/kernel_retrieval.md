@@ -63,3 +63,16 @@ First and last slot cumulative hits out of 512 sites. Values are main / addition
 The full mix gained ten and lost zero versus recent on main, then gained seven and lost one on additional. File intervals were [0.72,3.35] and [0.19,2.28] percentage points. The latter comparison had paired exact p = .070 across the eight discordant sites. Against header overlap the mixed gains were six and three. These are many exploratory comparisons. **Most additional coverage came from including apply.** Full versus name-only apply found exactly the same number of extra sites outside the broad symbolic union. The evidence for improved kernel retrieval is stronger than the evidence for marginal new proofs.
 
 The runs took 38,764.77 / 41,713.37 CPU seconds in 1,578.58 / 2,010.07 wall seconds under shared load. The additional panel passed 230 independent suffix checks. Apply encountered one timeout slot on main and nine across strategies on additional. Timeouts are counted as failures, including repeated appearances of cached scripts. Simp had no recorded timeout.
+
+## State-transition audit
+
+Of 778 apparent changes on the second panel, 730 yielded a fresh ordinary open state. Exclude 44 with admission warnings and four with other errors. Two probes timed out and 13 had no eligible proposal. Reproduce the full diagnostic with `bash track_d/kernel_transitions.sh`. Main and additional cost 5,459.44 and 5,216.87 CPU seconds in 329.57 and 316.27 wall seconds.
+
+| At eight proposals | Apparent application | Confirmed open | Open then closed by postlude | Still open and site unsolved |
+|---|---|---|---|---|
+| Apply recent | 42 / 45 | 36 / 35 | 6 / 5 | 30 / 29 |
+| Apply full | 58 / 59 | 44 / 42 | 6 / 7 | 38 / 35 |
+| Simp recent | 145 / 144 | 103 / 106 | 18 / 11 | 77 / 92 |
+| Simp full | 155 / 159 | 111 / 120 | 21 / 13 | 82 / 103 |
+
+Count a site once per column. An applicable action can close or leave a goal unchanged. A site can have a different action that closes it directly. Increasing coverage of open states leaves a substantial gap to verified success. See [E44](../scaling/state_retrieval.md) for a bounded two-step comparison.
