@@ -17,6 +17,14 @@ class Config:
     context: int = 256
 
 
+MAX_STUDENT_PARAMETERS = 50_000_000
+
+
+def parameter_count(c):
+    """Tied readout, bias-free linear layers and two norms per block."""
+    return c.width * (c.vocab + 1 + c.depth * (4*c.width + 3*c.hidden + 2))
+
+
 class Block(nn.Module):
     def __init__(self, c):
         super().__init__()
@@ -47,6 +55,8 @@ class Block(nn.Module):
 class Decoder(nn.Module):
     def __init__(self, c):
         super().__init__()
+        if parameter_count(c) > MAX_STUDENT_PARAMETERS:
+            raise ValueError('Track D student exceeds the 50M ceiling')
         head = c.width // c.heads
         if c.width % c.heads or head % 2:
             raise ValueError('need even head dimension')

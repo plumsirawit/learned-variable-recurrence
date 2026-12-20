@@ -14,7 +14,8 @@ from .gpu_fit import Guard, fit, pack
 from .mixed import check_lock, pids
 
 OUT=ROOT/'capacity'
-BUDGET_SECONDS=12*3600  # Section 0, 19 December 21:12 UTC. Includes prior charges.
+BUDGET_HOURS=28  # Section 0, 20 December 16:15 UTC. Includes all prior charges.
+BUDGET_SECONDS=BUDGET_HOURS*3600
 ARMS={'reference':('pilot',12000),'large':('large',12000),'compute':('large',3556),
       'more-large':('large',24000),'more-reference':('pilot',24000),
       'v1-large':('large',12000),'v1-reference':('pilot',12000)}

@@ -10,7 +10,25 @@ class Capacity(unittest.TestCase):
     def test_billing(self):
         with patch('track_d.capacity.usage',return_value=[
                 dict(name='d1-char-wide-T',rc=0,gpu_h=.2),dict(name='d1-e14-x',rc=1,gpu_h=.3)]):
-            self.assertEqual(remaining(),43200-1800-124)
+            self.assertEqual(remaining(),100800-1800-124)
+
+    def test_extension_keeps_history(self):
+        prior=[dict(name='d1-char-wide-T',rc=0,gpu_h=10.55)]
+        prior.extend(dict(name='d1-medium-example',rc=0,gpu_h=0) for _ in range(57))
+        with patch('track_d.capacity.usage',return_value=prior):
+            self.assertAlmostEqual(remaining(),62584)
+            prior.append(dict(name='d1-medium-failed',rc=1,gpu_h=.2))
+            self.assertAlmostEqual(remaining(),61862)
+
+    def test_student_ceiling(self):
+        from .model import Config, Decoder, parameter_count
+        c=Config()
+        self.assertEqual(parameter_count(c),sum(p.numel() for p in Decoder(c).parameters()))
+        large=Config(width=768,heads=12,hidden=2048,depth=16)
+        self.assertGreater(parameter_count(large),100_000_000)
+        with patch('torch.nn.Embedding') as embedding,self.assertRaisesRegex(ValueError,'50M'):
+            Decoder(large)
+        embedding.assert_not_called()
 
     def test_amended_scope(self):
         import json

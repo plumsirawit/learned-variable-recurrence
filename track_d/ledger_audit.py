@@ -78,14 +78,14 @@ def reconcile(data,turns):
 
 if __name__=='__main__':
     start()
-    from .capacity import usage
+    from .capacity import BUDGET_HOURS,usage
     turns=[t for line in (COORD/'usage.jsonl').read_text().splitlines()
            if (t:=json.loads(line))['agent']=='codex']
     medium=usage()
     if not all(t in turns for t in medium):
         raise ValueError('usage changed')
     result=reconcile((REPORTS/'ledger.tsv').read_bytes(),turns)
-    for name,group,limit in [('medium',medium,12),('depth',[t for t in turns if t['name'].startswith('d0-depth-')],9)]:
+    for name,group,limit in [('medium',medium,BUDGET_HOURS),('depth',[t for t in turns if t['name'].startswith('d0-depth-')],9)]:
         s=sum(Decimal(str(t['gpu_h'])) for t in group)
         if s>limit:
             raise ValueError('charge above limit')

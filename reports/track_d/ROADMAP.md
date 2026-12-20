@@ -92,3 +92,9 @@ The [E29 inventory](datasets/kernel_text.md) adds 44.35M positions of alternativ
 ## 20 December · Using earlier names
 
 [Kernel dependency selection](training/kernel_retrieval.md) supplied an inexpensive ordering for earlier theorems. [Two-step search](scaling/state_retrieval.md) exposed substantial repeated states. [E46](training/context_generation.md) follows E41 with matched human and verified targets across goal-only and augmented input, without new architecture. Recheck transfer to first-action validity, confirmed open states, verified completions and incremental yield before considering further spending.
+
+## 20 December · 28-hour amendment
+
+Finish E41 and E46 on the two existing development panels. Then test whether the same policies gain from live Lean feedback and independent restarts at matched calls, inference work and elapsed time. Compare lexical and symbolic search, context interventions and an explicitly privileged premise diagnostic. Retain independent cold verification and separate CPU costs. In parallel, quantify net new screened positions from source, definitions, states and dependencies, including overlap and usable yields. Revisit self-improvement only with evidence for diverse new trajectories. Prepare a larger pilot on paper. The current student ceiling is 50M.
+
+Report the interim evidence on 21 December in the morning, Zurich time. Reassess at each paired comparison and leave time for the closing audit before 22 December 02:44 UTC.
