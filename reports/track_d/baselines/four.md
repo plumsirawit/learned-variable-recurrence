@@ -15,3 +15,17 @@ The second draws required 666,998 / 627,782 generated tokens at 302 / 280 tokens
 ## Third draw · 20 December
 
 The third draws alone verified 86 Distill and 100 RL, at 690,271 and 638,206 generated tokens. Exclusive time was .6073 and .6029 hours, verifier CPU 684.36 and 702.45 seconds. Primary cumulative coverage was 117 and 127, rising to 136 and 140 with automation. RL gained 18 and lost eight relative to Distill with 109 shared. Paired exact p = .076, descriptive only. After the second draw the third added seven and five sites respectively over the automation union. The third draws returned no extracted code on 103 and 91 sites respectively, the largest failure class. Without the earlier rechecked slot, the two prospective draws reached 105 and 114, or 127 and 132 combined with automation. These local development results do not establish reproduction of published test scores.
+
+## Four-slot result · 04:05 UTC
+
+| Draws on all 244 Valid problems | Verified | Extra over automation | Union | Generated tokens |
+|---|---:|---:|---:|---:|
+| Distill 1–4 | 117 | 42 | 136 | 2,711,191 |
+| RL 1–4 | 129 | 47 | 141 | 2,531,712 |
+| Two each | 126 | 45 | 139 | 2,609,881 |
+| Distill 2–4 prospective | 111 | 38 | 132 | 2,028,118 |
+| RL 2–4 prospective | 123 | 43 | 137 | 1,899,684 |
+
+RL won 19 sites and lost seven relative to Distill at four slots. Paired exact p = .029 before any multiple-comparison adjustment. Two each gained four and lost seven compared with RL alone. Distill's fourth draw verified 91 but contributed zero new theorems. RL's fourth verified 101, two new overall, only one new beyond automation. These draws cost .5951 / .5888 exclusive hours, 666.47 / 679.34 Lean CPU seconds and 670,849 / 633,696 tokens. Across the six new tickets E5 consumed 3.6377 exclusive hours. The fourth draw produced no code in 102 / 90 cases. Additional independent samples at the same length may have diminishing value.
+
+The independently reconstructed [E6 depth curves](depth.md) agree on all full-panel totals at two and four. If an oracle skipped all automation hits and stopped after an earlier verified success, offered four-slot token counts would fall to 1,742,412 / 1,614,752. This retrospective calculation does not predict realized batched wall time. On the first 64 validation cases the two models solved 28 / 31 and both reached 34 with automation. This is the smaller denominator for the conditional extension.

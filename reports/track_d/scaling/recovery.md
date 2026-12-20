@@ -13,3 +13,9 @@ The initial training and calibration panels were identical. At step one the grad
 ## E28b · Deterministic repeat
 
 Keep E28 immutable and repeat in three fresh processes with torch deterministic algorithms required and cuBLAS workspace :4096:8. No change to other tickets, model, data, learning rate, seeds, stops or optimizer. Inspect step one, the first stage and final states. If unsupported, report the limitation. Successful equality would apply to these pinned builds and settings alone. Charge at most three .05-hour turns within the cap.
+
+## Deterministic result · 04:08 UTC
+
+**Exact recovery succeeded.** The three E28b turns consumed .0190 exclusive hours. All 74 model tensors matched exactly at the phase boundary and again at completion. All 222 final optimizer tensors, both RNG states, exposure counters and step counts matched. Calibration losses were 2.87155008 at the boundary and 1.79983008 at completion on both paths. The continuous training loop took 17.78 CPU seconds versus 17.06 in E28. Process startup, data load and checkpoint writes are separate. This is too short for a throughput claim.
+
+For a future pilot requiring bitwise reproducibility, configure the deterministic backend before CUDA initialization and test again at the intended shape. The default path suffices for operational continuation with numerical drift. Keep the already frozen comparisons on their original backend. The paired initializations and training data are controlled there but they cannot be treated as bit-identical reruns.

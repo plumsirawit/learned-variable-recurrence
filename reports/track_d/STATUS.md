@@ -83,3 +83,7 @@ The owner moved science to Swart and lifted earlier CPU and memory limits. Maint
 ## 20 December 02:42 UTC · First day
 
 See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) confirmed the applicability pattern on 512 additional sites. Larger C gained four and five strict proofs, with one and zero extra beyond automation compared with smaller C. [Three Kimina draws](baselines/four.md) reached 117/127 on Valid. E21b confirmation is active. Completed usage 13.2805 GPU hours overall and 5.6878 of 12 medium. Latest science review through 1dd577e. No authorization change.
+
+## 04:15 UTC · Recovery, width and baseline depth
+
+[38M recovery](scaling/recovery.md) finished with exact phase and final model, optimizer and RNG state under deterministic GPU execution. The default path showed differences at step one, before checkpoint interruption. [E21b](scaling/width.md) improved activation alignment and clipping but failed to improve applicability or strict verified coverage on confirmation. Retain standard AdamW. [Kimina local coverage at four](baselines/four.md) reached 117/129, rising to 136/141 with automation. The fourth draw added zero and one proof to the respective automation unions. [E6](baselines/depth.md) will pilot batch 32 after E23 training. E24 has started. Completed GPU usage through E28b was 14.6898 overall and 5.9132 cumulative medium hours.
