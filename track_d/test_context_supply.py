@@ -61,3 +61,25 @@ class TestContextSupply(unittest.TestCase):
         self.assertEqual(d['hit_absent'],1)
         self.assertEqual(d['pred_new'],2)
         self.assertEqual(d['hit_new'],1)
+
+    def test_adapted_alphabet(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from .decode import validate_alphabet,sha
+        with tempfile.TemporaryDirectory() as d,patch('track_d.decode.ROOT',Path(d)):
+            root=Path(d)
+            (root/'alphabet.json').write_bytes(b'original')
+            (root/'x').mkdir()
+            stats=dict(step=5)
+            (root/'x/summary.json').write_text(json.dumps(stats))
+            spec=dict(objective='all_actions',alphabet=sha(b'original'))
+            torch.save(dict(stats=stats,spec=spec),root/'x/last.pt')
+            validate_alphabet('x')
+            (root/'alphabet.json').write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'alphabet drift'):
+                validate_alphabet('x')
+            (root/'x/summary.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError,'receipt'):
+                validate_alphabet('x')

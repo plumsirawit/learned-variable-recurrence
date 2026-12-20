@@ -63,6 +63,18 @@ def decode(model,alphabet,goals,seed,stop,limit=128):
     return results,len(raw)*len(generated)
 
 
+def validate_alphabet(run):
+    meta=json.loads((ROOT/run/'summary.json').read_text())
+    if 'alphabet' not in meta:
+        # Adaptations save training statistics separately from their specification.
+        state=torch.load(ROOT/run/'last.pt',map_location='cpu',weights_only=True)
+        if state['stats']!=meta or state['spec'].get('objective')!='all_actions':
+            raise ValueError('mismatched adaptation receipt')
+        meta=state['spec']
+    if meta['alphabet']!=sha((ROOT/'alphabet.json').read_bytes()):
+        raise ValueError('alphabet drift')
+
+
 def main(plans=None,budget=1550,*,support_fn=support,output=OUT,view=None):
     start()
     check_lock()
@@ -86,9 +98,7 @@ def main(plans=None,budget=1550,*,support_fn=support,output=OUT,view=None):
         current=rows if view is None else view(arm,rows)
         if guard.stop():
             raise SystemExit('stopped')
-        meta=json.loads((ROOT/run/'summary.json').read_text())
-        if meta['alphabet']!=sha((ROOT/'alphabet.json').read_bytes()):
-            raise ValueError('alphabet drift')
+        validate_alphabet(run)
         folder=output/arm
         folder.mkdir(exist_ok=True,parents=True)
         checkpoint=sha((ROOT/run/'last.pt').read_bytes())

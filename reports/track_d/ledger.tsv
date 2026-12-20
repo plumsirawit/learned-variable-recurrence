@@ -469,3 +469,9 @@ D1-E50-overlap	ac79410	complete	62.46	0	62.5	29	31700199_new32_210850304_combine
 D1-E51-build	ac79410	complete	32.94	0	26.47	-	86612_swapped_blocks_2_seeds	obligation-build.log
 D1-E51-audit	ac79410	complete	23.41	0	22.12	-	identical_indices_non_kernel_and_calibration	obligation-verify.log
 D1-E46-fit-pilot-29	a0faa4a	complete	97.24	0.028	101	29	2_fits_1536_steps	context-generation/contextfit-pilot-29.done
+D1-E41-verify29	e592584	complete	46269.39	0	1270.62	29	512_sites_8_slates	repeat-check/29.json
+D1-E46-fit-large-29	a0faa4a	complete	218.31	0.0619	223	29	2_fits_1536_steps	context-generation/contextfit-large-29.done
+D1-E46-fit-large-41	a0faa4a	complete	217.82	0.0619	223	41	2_fits_1536_steps	context-generation/contextfit-large-41.done
+D1-E46-fit-pilot-41	a0faa4a	complete	97.94	0.0281	102	41	2_fits_1536_steps	context-generation/contextfit-pilot-41.done
+D1-E46-metadata	a0faa4a	aborted	NA	0.0007	2	29	pre_sample_missing_alphabet_summary	contextdraw-pilot-29-0.log
+D1-E46-regression	30545d5	complete	4.04	0	4.06	-	10_passed_checksum_and_receipt	context-decode-regression.log
