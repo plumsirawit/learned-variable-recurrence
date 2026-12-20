@@ -36,6 +36,12 @@ def source(r):
 
 def inspect(r,attempt):
     text,names = source(r)
+    return inspect_source(r,attempt,text,names,DEST)
+
+
+def inspect_source(r,attempt,text,names,folder):
+    if sha(text.encode())!=r['sha256'] or not names or not all(re.fullmatch(r"[\w.']+",s) for s in names):
+        raise ValueError('source drift or malformed query')
     code = text+'\n'+''.join('set_option pp.fullNames true in\n#print axioms '+s+'\n' for s in names)
     project = SHARED/'lean/prover'
     libs = sorted(project.glob('.lake/packages/*/.lake/build/lib/lean'))
@@ -44,7 +50,7 @@ def inspect(r,attempt):
     runtime = dict(runner='docker',memory_mb=32768,project_dir=str(project),lean_path=list(map(str,libs)))
     env = dict(toolchain='leanprover/lean4:v4.37.0-rc2')
     key = sha(json.dumps([code,TAU,REV,image(),env,runtime,attempt]).encode())
-    path = DEST/(key+'.json')
+    path = folder/(key+'.json')
     if path.exists():
         return json.loads(path.read_text())
     t = time.monotonic()
