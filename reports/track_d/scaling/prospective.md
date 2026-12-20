@@ -42,3 +42,22 @@ At 38M versus 11M with C, strict totals increased by four and five. Intervals we
 ## Extension frozen before E29b and E23 long training
 
 Keep these 512 development sites and the same 75-site control union for both seeds. Compare kernel-expanded with kernel-fixed and each with the cached broad, separately at both widths. Also compare 11M broad-long with cached 11M and 38M broad. Reconstruct all reference events from the original slates and audit records by site. Retain the same file bootstrap and declaration exclusions. These sites have already contributed to E20 and E23 evaluation. The purpose is to check sensitivity to site selection within development. Launch with `bash track_d/prospective_watch.sh extended` alongside the main watchers.
+
+## E23 main on the same 512 additional sites · 06:29 UTC
+
+Each cell shows seed 29 / 41. No direct or postlude timeouts. All diagnostic probes ran. Extra counts exclude the 75-site symbolic union. Four to 14 declaration mentions per arm were suppressed before replay.
+
+| Student | Parsed | Applicable | Changed | Direct | Strict | Extra |
+|---|---:|---:|---:|---:|---:|---:|
+| 11M repeated C | 464 / 463 | 110 / 62 | 89 / 55 | 15 / 6 | 31 / 11 | 3 / 1 |
+| 11M narrow | 447 / 477 | 90 / 78 | 80 / 65 | 5 / 9 | 22 / 20 | 1 / 1 |
+| 11M broad | 458 / 459 | 82 / 79 | 67 / 72 | 10 / 4 | 29 / 17 | 4 / 2 |
+| 38M repeated C | 485 / 474 | 96 / 73 | 79 / 59 | 13 / 11 | 27 / 24 | 2 / 1 |
+| 38M narrow | 478 / 451 | 101 / 71 | 86 / 56 | 12 / 8 | 31 / 22 | 2 / 0 |
+| 38M broad | 469 / 435 | 91 / 78 | 78 / 68 | 10 / 7 | 28 / 24 | 0 / 2 |
+
+Repeated C versus E20 short C raised applicability by 36 / 10 sites at 11M and 17 / 8 at 38M. Strict differences were +14 / −2 and +6 / +6. The corresponding extra differences were +2 / 0 and 0 / 0. The more stable improvement is the ability to apply a tactic.
+
+Broad minus narrow strict totals were +7 / −3 and −3 / +2. All intervals included zero. The four decreases on the first panel did **not** replicate in direction. Larger minus smaller strict totals were −4 / +13 for repeated C, +9 / +2 for narrow and −1 / +7 for broad. Two of these six file intervals excluded zero, with no correction for multiple comparisons. Extra gains were −1 / 0, +1 / −1 and −4 / 0. The larger models' predictive advantage does not yet imply a reliable increase in marginal proof yield.
+
+The two sweeps used 11,806.70 / 11,978.31 CPU seconds over 460.45 / 412.36 elapsed seconds. The original watcher read a partial trailing command after its script was extended in place while it ran. Both evaluations and the report exited successfully before that shell error. Recomputing the report independently from the receipts reproduced it byte for byte. Keep active shell scripts unchanged until exit.

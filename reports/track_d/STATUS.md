@@ -95,3 +95,7 @@ See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) conf
 ## 06:19 UTC · Exposure and diversity
 
 [E23](scaling/joint.md) completed all twelve main fits. More exposure to the same C pool improved applicability in all four pairs. Expanding mixed block diversity at fixed exposure improved action loss but produced one to ten fewer strict completions per pair. A second panel is in verification. E6 is sampling, with E29b and the E23 matched padded compute extension next. Completed usage through E23 main is 16.6147 GPU hours overall, 7.8381 medium and 239.04 recorded CPU hours.
+
+## 06:29 UTC · Development sensitivity
+
+[E27](scaling/prospective.md) completed the E23 main replication. Repeated exposure again improved applicability, while the four losses in broad versus narrow proof counts did not replicate consistently. [E30](scaling/curriculum_search.md) is scheduled to compare both streams of eight attempts for every E23 and E29b policy against common controls. Completed usage 245.65 reported CPU hours, 16.6147 GPU hours overall, 7.8381 medium. No additional evaluation splits opened.

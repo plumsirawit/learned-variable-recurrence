@@ -301,3 +301,6 @@ D1-E23-large29-eval	5939dc7	complete	8462.71	0	849.43	29	3_evaluated	joint-large
 D1-E23-large41-eval	5939dc7	complete	8505.24	0	882.89	41	3_evaluated	joint-large-41-eval.log
 D1-E23-pilot41-eval	5939dc7	complete	6633.53	0	441.24	41	3_evaluated	joint-pilot-41-eval.log
 D1-E23-report	8998c5d	complete	13.86	0	13.86	29,41	12_new_and_4_prior	joint-main.json
+D1-E27-joint29	5dd5a01	complete	11806.70	0	460.45	29	6_models	prospective-joint-29.log
+D1-E27-joint41	5dd5a01	complete	11978.31	0	412.36	41	6_models	prospective-joint-41.log
+D1-E27-joint-report	5c19082	complete	10.99	0	11.00	29,41	12_models_rechecked	prospective-joint.json
