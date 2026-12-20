@@ -309,3 +309,5 @@ D1-E31-all	e23f987	complete	291.80	0	51.83	-	32494_ranges	definitions-all.log
 D0-E6-Distill-5	9b4b855	complete	2255.41	0.4502	1620	-	244_attempted	depth-Distill-5.log
 D1-E31-audit	9395887	complete	9.72	0	9.58	-	10260_declarations	definitions-audit.log
 D1-E31b	45716bb	complete	33.10	0	24.58	29,41	3_tail_lengths	tail-supply.log
+D0-E6-RL-5	9b4b855	complete	2276.91	0.4416	1590	-	244_attempted	depth-RL-5.log
+D0-E6-report5	9b4b855	complete	6.23	0	6.24	-	verified_117_133	depth-5.json
