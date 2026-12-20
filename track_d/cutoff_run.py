@@ -7,7 +7,7 @@ import sys
 import time
 
 from .control import ROOT, start, atomic, blocked, COORD
-from .cutoffs import OUT, FOUR, SEEDS, uniform, cohorts
+from .cutoffs import OUT, FOUR, SEEDS, uniform, cohorts, policy, DEPTH, allowance
 from .data import sha
 from .mixed import check_lock,pids
 from .valid import candidate, files
@@ -49,8 +49,11 @@ def main(job):
     _,kind,mode=job.split('-')
     if kind not in ('Distill','RL') or mode not in ('restart','continue',*SEEDS):
         raise ValueError('unknown comparison')
-    dest=(FOUR if mode in SEEDS else OUT)/f'{kind}-{mode}'
-    dest.mkdir(exist_ok=True)
+    folder,size,count=policy(mode)
+    if folder==DEPTH and (not (ROOT/'four-report-4.json').exists() or allowance()<600):
+        raise SystemExit('E5 or budget')
+    dest=folder/f'{kind}-{mode}'
+    dest.mkdir(exist_ok=True,parents=True)
     if (dest/'summary.json').exists():
         raise SystemExit('already finished')
     resumed=(dest/'started').exists()
@@ -58,7 +61,7 @@ def main(job):
     import torch
     from transformers import AutoTokenizer,AutoModelForCausalLM,StoppingCriteria,StoppingCriteriaList
     from .gpu_fit import Guard
-    guard=Guard(3120)
+    guard=Guard(min(3120,allowance()) if folder==DEPTH else 3120)
     if torch.cuda.device_count()!=1:
         raise SystemExit('device count')
     torch.cuda.set_per_process_memory_fraction(.75)
@@ -69,6 +72,8 @@ def main(job):
     digest=sha(json.dumps(cases).encode())
     if digest!=json.loads(((FOUR if mode in SEEDS else OUT)/'audit.json').read_text())[kind]['digest']:
         raise ValueError('cohort drift')
+    cases=cases[:count]
+    digest=sha(json.dumps(cases).encode())
     model=AutoModelForCausalLM.from_pretrained(ROOT/kind,local_files_only=True,trust_remote_code=False,
                                                dtype=torch.bfloat16).eval().cuda()
     torch.cuda.synchronize()
@@ -80,10 +85,10 @@ def main(job):
 
     jobs=[]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for off in range(0,len(cases),16):
+        for off in range(0,len(cases),size):
             if guard.stop():
                 raise SystemExit('interrupted')
-            group=cases[off:off+16]
+            group=cases[off:off+size]
             seed=SEEDS.get(mode,20261224)+off
             batch=dest/f'batch-{off}.json'
             if not batch.exists():

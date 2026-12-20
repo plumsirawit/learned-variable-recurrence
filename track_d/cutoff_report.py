@@ -2,7 +2,7 @@
 from collections import Counter
 import json
 from .control import ROOT, start
-from .cutoffs import OUT, FOUR, SEEDS, cohorts
+from .cutoffs import OUT, FOUR, SEEDS, cohorts, policy
 from .data import sha
 from .metrics import paired
 from .valid import files,FIXED
@@ -24,7 +24,9 @@ def solved(kind):
 
 
 def arm(kind,mode,cases,tok):
-    dest=(FOUR if mode in SEEDS else OUT)/f'{kind}-{mode}'
+    folder,size,count=policy(mode)
+    dest=folder/f'{kind}-{mode}'
+    cases=cases[:count]
     meta=json.loads((dest/'summary.json').read_text())
     if meta['job']!=f'cutoff-{kind}-{mode}' or meta['n']!=len(cases):
         raise ValueError('wrong comparison')
@@ -33,13 +35,13 @@ def arm(kind,mode,cases,tok):
     costs=Counter()
     markers={}
     peak=0
-    for off in range(0,len(cases),16):
+    for off in range(0,len(cases),size):
         batch=json.loads((dest/f'batch-{off}.json').read_text())
         if batch['digest']!=digest or batch['seed']!=SEEDS.get(mode,20261224)+off or batch['mode']!=mode:
             raise ValueError('stale generation')
         costs['gen_s']+=batch['gen_s']
         peak=max(peak,batch['peak_bytes'])
-        for case,row in zip(cases[off:off+16],batch['rows'],strict=True):
+        for case,row in zip(cases[off:off+size],batch['rows'],strict=True):
             p=case['name']
             ids=row['ids']
             text=tok.decode(ids,skip_special_tokens=True)

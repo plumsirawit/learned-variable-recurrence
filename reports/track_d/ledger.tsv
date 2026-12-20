@@ -269,3 +269,4 @@ D1-E28-1	d9fb1a0	complete	20.76	0.0090	32	29	reference_and_step49	recovery/1.jso
 D1-E28-2	d9fb1a0	complete	8.59	0.0053	19	29	step157	recovery/2.json
 D1-E28-3	d9fb1a0	complete	6.50	0.0046	17	29	step240	recovery/3.json
 D1-E28-audit	d9fb1a0	numerical_drift	4.18	0	3.59	29	74_of_74_tensors_differ	recovery/comparison.json
+D0-E6-recheck	5f8a590	complete	5.13	0	5.13	-	identical_E5_through_3	e6-reference.json

@@ -10,7 +10,26 @@ from .data import sha
 
 OUT=ROOT/'cutoffs'
 FOUR=ROOT/'valid-four'
-SEEDS={f'draw{k}':20261219+1000*k for k in (2,3,4)}
+DEPTH=ROOT/'depth'
+SEEDS={f'draw{k}':20261219+1000*k for k in range(2,33)}
+
+
+def policy(mode):
+    if mode in ('restart','continue'):
+        return OUT,16,None
+    if mode not in SEEDS:
+        raise ValueError('unknown mode')
+    n=int(mode[4:])
+    if n<=4:
+        return FOUR,16,244
+    return DEPTH,32,244 if n<=8 else 64
+
+
+def allowance():
+    from .control import COORD
+    turns=[r for line in (COORD/'usage.jsonl').read_text().splitlines()
+           if (r:=json.loads(line))['agent']=='codex' and r['name'].startswith('d0-depth-')]
+    return 9*3600-sum(3600*r['gpu_h']+2 for r in turns)-120
 
 
 def uniform(kind,tok):
