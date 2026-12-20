@@ -15,8 +15,9 @@ for TP in "$@"; do
   N=$(basename $P); OUT=$OUTR/${TR}_$N
   [ -e $OUT/DONE ] && continue
   mkdir -p $OUT
-  for S in $(seq 0 15); do
-    SPEC="{\"policy\": \"$P\", \"track\": \"$TR\", \"thms\": \"dev_theorems.jsonl\", \"only\": \"/tmp/lvr-spongn/mathlib_ds/p2_dev800.jsonl\", \"files\": 100000, \"seed\": 0, \"shard\": $S, \"nshards\": 16, \"k\": 8, \"temp\": 1.0, \"max_exp\": 32, \"max_s\": 120, \"tac_timeout\": 10, \"states\": \"${STATES:-v1}\", \"restart_guard\": ${GUARD:-true}, \"name\": \"dev_$N\", \"out\": \"$OUT\"${EXTRA:+, $EXTRA}}"
+  NSH=${NSH:-16}
+  for S in $(seq 0 $((NSH - 1))); do
+    SPEC="{\"policy\": \"$P\", \"track\": \"$TR\", \"thms\": \"dev_theorems.jsonl\", \"only\": \"/tmp/lvr-spongn/mathlib_ds/p2_dev800.jsonl\", \"files\": 100000, \"seed\": 0, \"shard\": $S, \"nshards\": $NSH, \"k\": 8, \"temp\": 1.0, \"max_exp\": 32, \"max_s\": 120, \"tac_timeout\": 10, \"states\": \"${STATES:-v1}\", \"restart_guard\": ${GUARD:-true}, \"name\": \"dev_$N\", \"out\": \"$OUT\"${EXTRA:+, $EXTRA}}"
     /tmp/lvr-spongn/venv/bin/python scripts/m4_search.py "$SPEC" > $OUT/shard_$S.log 2>&1 &
   done
   wait
