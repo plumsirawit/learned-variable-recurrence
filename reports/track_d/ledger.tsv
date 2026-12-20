@@ -378,3 +378,9 @@ D1-E38-screen	f6d7d0a	complete	1.35	0	1.36	-	7_closures	tau-closure-screen.log
 D1-E38-pilot	f6d7d0a	complete	0.13	0	2.81	-	18_checks	tau-closure-pilot.log
 D1-E38-closure	f6d7d0a	complete	0.55	0	27.60	-	14_verified_builds_including_pilot	tau-closure-all.log
 D1-E38-yield	8e78541	complete	2.01	0	2.02	-	51_new_named_28243_positions	tau-closure-yield.log
+D0-E6-Distill-7	9b4b855	complete	2408.04	0.4584	1650	-	244_attempted	depth-Distill-7.log
+D0-E6-RL-7	9b4b855	complete	2500.73	0.462	1664	-	244_attempted	depth-RL-7.log
+D0-E6-RL-8	9b4b855	complete	2442.63	0.4599	1656	-	244_attempted	depth-RL-8.log
+D0-E6-Distill-8	9b4b855	complete	2331.64	0.4569	1645	-	244_attempted	depth-Distill-8.log
+D0-E6-report8	9b4b855	complete	9.96	0	9.97	-	verified_123_138	depth-8.json
+D0-E7-reconcile	e4ab9bb	complete	9.92	0	9.93	-	matched_prospective_122_134	depth-budget.json

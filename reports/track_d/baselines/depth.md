@@ -17,3 +17,21 @@ Both tickets finished with zero failures of the coordination process, no resume 
 At five draws Distill stayed at 117, including 42 outside automation. RL rose to 133, including 50 outside automation. RL alone solved 20, Distill alone four and both 113. Their separate automation unions reached 136 and 144. Distill added zero at a cost of 690,686 generated tokens. RL added four overall and three beyond automation at 632,852 tokens, or 210,951 generated tokens per additional proof beyond automation. Simulated symbolic-first early stopping reduces RL's marginal bill to 359,989 tokens (119,996 per additional proof). This is a local Valid readout. It does not reproduce the published test setting.
 
 Proceed with the prespecified full eight draws. The next six tickets project to 2.68 GPU hours. The additional 24 draws on 64 sites would require 96 batches, roughly 5.5 hours at observed long-batch speeds. That is close to the nine-hour limit even without teardown. Reassess after eight, with 16 as a possible stopping point. Use `bash track_d/depth_after_search.sh` to run after the E30 sampling series.
+
+## Eight draws · 12:26 UTC
+
+The local checker verified the following sites on the full 244-problem validation panel. The fixed symbolic union covers 94. Each Distill or RL row includes the rechecked first draw unless explicitly excluded.
+
+| Allocation | Solved | Beyond symbolic | Combined | Generated tokens | Simulated residual tokens with early exit |
+|---|---:|---:|---:|---:|---:|
+| Distill ×8 | 123 | 47 | 141 | 5,500,890 | 3,302,095 |
+| RL ×8 | 138 | 54 | 148 | 5,056,204 | 3,021,168 |
+| Four each, Distill first | 136 | 52 | 146 | 5,242,903 | 3,126,594 |
+| Distill draws 2–8 | 122 | 47 | 141 | 4,817,817 | 2,952,680 |
+| RL draws 2–8 | 134 | 51 | 145 | 4,424,176 | 2,726,410 |
+
+At eight, Distill reached 50.4% (Wilson 44.2–56.6%) and RL 56.6% (50.3–62.6%). RL gained 17 and lost two paired sites, nominal exact p = .00073. The balanced mix gained two and lost four against RL, p = .69. These multiple comparisons are exploratory. Draws five through eight added 6 / 9 verified sites and 5 / 7 beyond automation at 1.8244 / 1.8256 exclusive GPU hours. That is approximately 558k / 361k actual tokens or 21.9 / 15.6 exclusive GPU minutes per incremental proof beyond automation. Lean children consumed 2,873 / 3,279 CPU seconds. Compared with the earlier four, the simulated symbolic-first early-exit token cost for each marginal extra falls to 312k / 201k.
+
+Across 976 attempts per model in these four new draws the outcomes were 335 / 399 verified, 426 / 351 without code, 32 / 46 unsupported, 57 / 60 forbidden, 4 / 4 changed statements, 121 / 116 Lean errors and 1 / 0 timeouts. Peak allocation stayed below 18.22 GB. Every ticket completed without a resume. See [matched budgets](budgets.md) for the wholly prospective comparison.
+
+**Decision.** At four and eight, the fixed 64-case subset rose from 28 to 30 and 31 to 34, respectively. All five gains were beyond automation. Extend to 16 only, after E37 GPU scoring. Sixteen more two-batch tickets at about 435 seconds each project to 1.93 hours, well inside the remaining 5.35 E6 hours. The full 32 extension at 64 cases is currently projected to exceed the nine-hour ceiling. Reassess incremental yield and cost after 16. Never select the next cases by outcomes. Reproduce via `bash track_d/depth_after_policy.sh`.
