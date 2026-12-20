@@ -28,3 +28,9 @@ All 66,972 source identities matched. After exclusions, 36,992 first goals enter
 | Plus header features | 756 | 1,058 | 1,321 | 1,488 | .640 |
 
 The full selector raised first-hit rate from 41.3% to 47.2% versus recency. The fit MRR was .630. This passes the gate for proof checking. The serialized fit and identities are bound by SHA-256 in `track_d/kernel_actions.py`. Run `bash track_d/kernel_actions.sh` after rebuilding. The two panels share the fixed orderers, with no updates on proofs.
+
+## E43b · Does a proposed action move the goal?
+
+Before reading E43 proof results, freeze a state-transition diagnostic for the same 8-slot slates. Reconstruct candidate identities. Probe all unique eligible apply and simp actions at each site with the E14 rollback diagnostic. Only allowlisted scripts that pass the declaration and header checks may reach the probe. Independently check every apparent changed state in a fresh uninstrumented process. Require only unsolved-goal messages at the expected site, preserve their text privately and exclude admissions or other errors. Changed states can be harder than their parent. Never award proof credit from the probe or a remaining-goals message.
+
+Report sites with an apparent application, a confirmed open state, and an open state whose original script went on to close under the postlude. Also count unsolved sites with a retained state for possible multistep work, excluding any postlude success in that slate. Use one, two, four and eight slots. Retain failed or timed-out probes as missing evidence in the full site denominator. Completion still requires all E43 cold checks. No new training.
