@@ -427,3 +427,4 @@ D1-amend28	6c1f6a6	authorized	0	0	0	-	cap28_prior10.5500_58_tickets_no_reset_max
 D1-cap28-tests	71a5346	complete	12.79	0	13.23	-	107_passed_62584_guarded_seconds	tests-amend.log
 D1-E47-plumbing	e592584	complete	546.67	0	21.64	-	192_paths_49_open_8_verified	search-lean-test.log
 D1-E47-tests	6cdf138	complete	2.09	0	2.1	-	3_passed_eligibility_frontier_and_budget	search-tree-tests.log
+D1-E48-inventory	c11c0df	complete	9.11	0	9.11	-	326_local_227_length_matched_72_missed	oracle-names.log
