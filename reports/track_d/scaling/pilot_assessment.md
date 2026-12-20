@@ -31,3 +31,7 @@ Keep the larger pilot deferred. With a 12,000-step action stage the existing poo
 ## 20 December · After matched compute and the kernel pilot
 
 The E29b interaction favored width on applicable actions. Additional proof counts over automation were variable and the larger model did not consistently benefit from including the new text at all. The 11M model with longer exposure to E23 broad gained slightly on raw verified counts at approximate padded compute parity but consumed about 49% more device time. Neither result warrants a 100–150M launch. E34's fixed-slate ranking is a more promising near-term use of these models. Compare ranking against stronger controls and the cost of simply making more Lean calls before increasing scale.
+
+## 20 December · Verified alternative supervision
+
+Defer a 100–150M run. [E37](../training/local_policy.md) used 925 audit-passing goals. On a new 256-site panel, 33 of 37 possible first-slot wins and 7 of 8 possible wins beyond automation were already available to a cheap exact-spelling rule. Neither the [linear ranker](../training/pair_control.md) nor any of the 16 adaptations improved on the 33. Larger models had higher in-sample pair accuracy. No width advantage in proof yield appeared. The proposal set limits this diagnostic. Continuing to optimize these same 8-name lists as the primary outcome would have little power to resolve scaling. Measure access to nonlocal names, multiple action types and viable proof trajectories next. Preserve the E30 repeated-exposure contrast as a separate question.
