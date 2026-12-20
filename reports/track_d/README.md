@@ -38,6 +38,10 @@ Sirawit Pongnakintr raises the cumulative medium-scale allowance to **28 exclusi
 
 Finish E41 and E46, then prioritize integrated multistep proof search and comparisons at matched Lean calls, inference and elapsed budgets. Investigate names, types, local information, verified trajectories, screened corpus expansion and pilot infrastructure. Compare practical gains over simple controls. Do not duplicate Claude's architectural work. Preserve negative evidence. Report to the owner on the morning of 21 December in Zurich. Avoid spending the allowance merely to reach the cap.
 
+### Owner closeout order · 20 December 2026, 21:29 UTC
+
+Finish only the remaining registered E53, E57, E58, E59 and E61 work, necessary evaluations and recovery checks within the existing limits. Do not initiate E62 or any additional experiments. Close early on completion, report to the owner, checkpoint and stop. Prepare an internal publication-oriented evidence handoff to Science. Clarify the 501 reserves from existing manifests and provenance alone. Preserve the independent confirmation design and all closed evaluations. The 114M demonstrator and 1B campaign remain deferred. No new compute, extension, publication or other authorization.
+
 ### Historical planning notice (superseded for D0 and D1 only)
 
 > **ON HOLD · 18 December 2026 · Planning only**
