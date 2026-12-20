@@ -414,3 +414,4 @@ D1-E37-rescore-large-29	9d8c9e6	complete	40.69	0.0151	54	29	five_policies_3_pane
 D1-E37-rescore-large-41	9d8c9e6	complete	40.88	0.0152	54	41	five_policies_3_panels	local-policy/rescore-large-41.done
 D1-E37-rescore-pilot-41	9d8c9e6	complete	15.21	0.0063	23	41	five_policies_3_panels	local-policy/rescore-pilot-41.done
 D1-E44-main	8210ead	complete	6629.14	0	375.45	-	113_branches_13_scripts	state-retrieval-main.log
+D1-E37-readout	b6539ff	complete	53.43	0	53.46	-	256_new_1024_secondary	local-policy/results.json

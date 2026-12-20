@@ -38,3 +38,20 @@ Run `bash track_d/policy_readout.sh` for the final join. It waits for all four s
 ## Fit and numerical reconciliation · 14:27 UTC
 
 All 16 continuations ran for 512 steps, starting from the exact four approved E20 C parents. Four guarded fit tickets cost .1254 GPU hours, four scoring tickets .0430. The two 11M family loops took 67.54 / 67.48 seconds including checkpoints, 38M 149.58 / 149.41. CPU seconds for scoring cover per-panel scoring loops. Fit and rescore ledgers exclude general job bootstrap from CPU but include it in the exclusive charge. The early occupied-device abort and bounded availability request add .0068 hours separately. FP32 original parent CPU versus GPU scoring on the two earlier panels agreed on every ordering, with maximum absolute summed loss discrepancy below .000058 across all eight comparisons. The E37 label seal can now open.
+
+## Results · 14:30 UTC
+
+On the 256 newly opened sites, the 40-site automation union left **only eight** further sites that any of these proposals could solve. At full depth the 37-site recency slate and automation together reached 48. The first-slot counts below give verified / beyond automation. Each experiment uses the same proposal set. See [all depths, verification costs and secondary panels](local_policy.tsv).
+
+| Selector | Unadapted | Ordinary S | Selected human H | Verified V | Pairwise P |
+|---|---|---|---|---|---|
+| 11M seed 29 | 31 / 5 | 31 / 5 | 32 / 6 | 33 / 7 | 33 / 7 |
+| 11M seed 41 | 31 / 7 | 31 / 7 | 33 / 7 | 33 / 7 | 33 / 7 |
+| 38M seed 29 | 32 / 5 | 31 / 4 | 33 / 6 | 33 / 6 | 33 / 6 |
+| 38M seed 41 | 28 / 5 | 28 / 6 | 32 / 6 | 31 / 6 | 31 / 6 |
+
+The lexical exact-match control gave 33 / 7, name pieces 29 / 5, recency 23 / 4 and shortest 24 / 3. At the first slot **no neural policy exceeded exact matching**. P tied exact on counts in three runs, each swapping three successes for three failures. The last P run gained one and lost three. The paired file intervals all included zero. Per-run P minus ordinary S was +2, +2, +2 and +3 in table order, while V minus selected human H was +1, 0, 0 and −1. P versus V gave identical totals. Most of the gain versus S is compatible with choosing the training goals. Neither the verified replacement nor pairwise loss provides a clear marginal benefit. At two slots exact matching reached 34, V and P each 35 and the strongest human H 36. At eight slots all policies necessarily tied.
+
+**Optimization and cost.** P reached 97.9–99.1% on the last 128 training steps' pair comparisons versus 96.1–97.4% for V. These are sampled training pairs. The stronger training score did not translate into a primary coverage advantage. S had 457,692 / 462,006 action targets, H 450,610 / 456,736 and V and P 398,262 / 404,400 across the two seeds. The shared negative rows contained 110,606 / 110,258 tokens. Each fit used 8,388,608 padded positions. Peak allocated memory was about 3.1 / 6.0 GB at 11M / 38M. Scoring the new panel's 1,901 representable proposals took about .65–.79 / 1.75–1.83 GPU seconds per policy plus common setup. The more expensive part was Lean. The new panel's verification and confirmation took 10,468.40 CPU seconds in 244.14 elapsed. There were 116 verified candidate slots, 1,775 Lean errors, 157 empty or invalid slots and no timeouts. Simulated four-slot early exit required 889 calls for exact matching versus 886 for 11M seed 29 P. The timing difference at that scale is small compared with contention and training costs.
+
+**Secondary readouts.** P reached 59–61 versus 56 lexical on the main 512 roots and 50–52 versus 49 lexical on the additional 512. The unadapted ranges were 60–61 and 49–53. Neither secondary comparison supports a consistent improvement from P over ordinary supervision. Changing which actions are available, as in E39, has shown more promise than adapting a model to rank these eight candidates. This is specific to local premise selection.
