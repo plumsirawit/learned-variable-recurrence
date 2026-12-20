@@ -18,7 +18,7 @@ SEEDS=(29,41)
 MODES=('repeat','narrow','broad')
 
 
-def choose(quiet=False):
+def choose(quiet=False,*,next_panel=False):
     past={(r['file'],r['decl_line']) for r,p in panel(1312)+roots()}
     for d in ('replicate','direct'):
         past.update((r['file'],r['line']) for r in read(ROOT/d/'sites.json'))
@@ -49,6 +49,10 @@ def choose(quiet=False):
         rows.append((r,p))
     if len(rows)<1024 or len({key(r) for r,p in rows})!=len(rows):
         raise ValueError(('not enough sites',len(rows)))
+    if next_panel:
+        if len(rows)<1280:
+            raise ValueError('insufficient untouched development sites')
+        extra=rows[512:768]
     counts['remaining']=len(rows)-512
     rows=rows[:512]
     files={r['file'] for r,p in rows}
@@ -68,7 +72,7 @@ def choose(quiet=False):
     else:
         OUT.mkdir(exist_ok=True)
         atomic(path,json.dumps(manifest))
-    return rows
+    return extra if next_panel else rows
 
 
 def follow(rows):
