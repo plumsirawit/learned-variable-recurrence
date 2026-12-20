@@ -111,6 +111,7 @@ case "${1:-mixed}" in
   typefit-pilot-29|typefit-large-29|typefit-large-41|typefit-pilot-41) hours=0.16; module=track_d.type_adapt; job="d1-medium-$1" ;;
   contextfit-pilot-29|contextfit-large-29|contextfit-large-41|contextfit-pilot-41) hours=0.16; module=track_d.context_adapt; job="d1-medium-$1" ;;
   contextdraw-pilot-29-[01]|contextdraw-large-29-[01]|contextdraw-large-41-[01]|contextdraw-pilot-41-[01]) hours=0.16; module=track_d.context_draws; job="d1-medium-$1" ;;
+  defer-pilot-29-compact-[012]|defer-pilot-29-broad-[012]|defer-pilot-41-compact-[012]|defer-pilot-41-broad-[012]|defer-large-29-compact-[012]|defer-large-29-broad-[012]|defer-large-41-compact-[012]|defer-large-41-broad-[012]) hours=0.16; module=track_d.deferred_draw; job="d1-medium-$1" ;;
   tree-pilot-29-[12]|tree-large-29-[12]|tree-large-41-[12]|tree-pilot-41-[12]) hours=0.16; module=track_d.search_draw; job="d1-medium-$1" ;;
   repeatcheck-29|repeatcheck-41) hours=0.3; module=track_d.repeat_check; job="d1-medium-$1" ;;
   curricula-29-[01]|curricula-41-[01]) hours=0.5; module=track_d.curriculum_draws; job="d1-medium-$1" ;;

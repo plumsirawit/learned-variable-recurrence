@@ -9,7 +9,7 @@ from .restarts import digest,read
 from .search_tree import ARMS,SEEDS,cohort,tag,PANELS,OUT,request
 
 
-def validate(s,r,p):
+def validate(s,r,p,*,directory=None):
     reachable={r['goal']:[]}
     closed=False
     for j,node in enumerate(s['history']):
@@ -18,7 +18,8 @@ def validate(s,r,p):
         for c in node['calls']:
             path=node['path']+[c['tac']]
             key=request(r,p,path)[0]
-            rec=read(OUT/'checks'/(key+'.json'))
+            base=OUT if directory is None else directory(key)
+            rec=read(base/'checks'/(key+'.json'))
             if closed or key!=c['key'] or key!=rec['key'] or rec['seconds']!=c['seconds']:
                 raise ValueError('wrong call')
             why=rec['why']
