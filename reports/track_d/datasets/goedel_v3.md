@@ -1,0 +1,5 @@
+# E60 · Goedel-Prover-V3 feasibility
+
+Use only the pinned training files, data card and attribution information under local quarantine. The registered E53–E58 experiments and E59 queue are unchanged. No external commands, tools, shell histories, generation code or Lean snippets in this dataset will be executed by the audit. No new inference or training here. No validation data from V3 or locked project tasks. Keep all row-level material private.
+
+Measure groups, tasks, distinct attempts, segments, training and total tokens, policy difficulty counts and overlap within and across rounds. Attempt to recover statements only from early, unmodified-looking challenge file observations. Treat partial, ambiguous or missing recoveries as unknown. Check names and normalized statement overlap with permitted Mathlib development and MiniF2F Valid references only. Screen for benchmark markers. Quarantine the complete family on any risk or uncertain provenance. Rely on neither the logged tool result nor a success flag for proof credit. Count the possibility of short extraction separately from independent verification.
