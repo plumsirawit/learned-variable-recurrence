@@ -540,3 +540,13 @@ D1-E51-summary	30545d5	complete	7.65	0	7.67	29,41	12_arms_10_contrasts	obligatio
 D1-E55-build	2b5447e	complete	0.86	0	0.88	-	Lean_module	branch-build.log
 D1-E55-sanity	2b5447e	complete	11.36	0	11.52	-	3_slates_rollback_ok	branch-demo.log
 D1-E54-pilot	d751096	complete	9290.62	0	324.36	17,29	812_eligible_208_paired_2_added_stop	postlude-supply/report-1024.json
+D1-E53-pilot-29-compact	9912a91	complete	824.62	0.2343	844	29	264394795_labels	longfit-pilot-29-compact/summary.json
+D1-audit-1842	fd6f258	complete	68.64	0	68.77	-	137_turns_1128_verified_files	audit1842.json
+D1-E55-slice	2b5447e	complete	1985.99	0	102.85	29	256_nodes_2_orders	branching/slice.json
+D1-E55-single	2b5447e	complete	3616.78	0	95.42	29	1191_fresh_individual_probes	branching/single.json
+D1-E55-full	2b5447e	complete	6930.46	0	189.97	29	1850_nodes_214_proposed_closures	branching/full.json
+D1-E56-plan	b1af7b2	complete	0.3	0	0.31	-	20197_frame	external/tau-strata/plan.json
+D1-E56-fetch	b1af7b2	complete	15.46	0	249.64	-	320_files_4312685_bytes	external/tau-strata/inventory.json
+D1-E56-screen	b1af7b2	complete	13.81	0	13.82	-	133_modules_543520_positions	external/tau-strata/screen.json
+D1-E57-prepare	9f9832f	complete	10.21	0	10.8	29,41	823_925_residuals	deferred-prep.log
+D1-E57-tests	9f9832f	complete	13.17	0	13.54	-	123_tests_passed	tests-deferred.log

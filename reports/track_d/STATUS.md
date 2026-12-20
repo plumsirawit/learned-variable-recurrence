@@ -177,3 +177,9 @@ The two E41 generation tickets used .2487 hours in total. CPU verification conti
 * [E51](scaling/obligations.md) increased strict success against whole terms by +2 / +9 at 11M and +4 / +2 at 38M, with no increase in additional wins at 38M. The width difference varied from +14 to +2. The long mixed E53 comparison continues.
 * [E54](training/postlude_supply.md) found only two additional training roots after matched retrieval, human and heuristic failures. Stop this acquisition at the pilot. No RLVR.
 * [E55](scaling/branching.md) is checking how accurately a single Lean elaboration can test all alternatives at a node. No proof credit without clean replay. Reviewed main through aa18e9d. The science team is running recurrence searches independently.
+
+## 18:48 UTC · Verification and supply
+
+[E55](scaling/branching.md) cut wall time 1.86× on a fresh search slice, retaining all known closures. Some intermediate states fail clean elaboration. Use only for screening. [E56](datasets/strata.md) projects 32.90M screened lexical positions in five subjects or 2.97M from modules without Tau imports. No new external training. [E57](scaling/deferred.md) will compare both E53 widths and pools with independent restarts, invoking generation only after four symbolic misses. It waits for the preceding fit and sample receipts. All 123 CPU tests passed.
+
+At 18:42 UTC the snapshot audit reconciled 137 completed Track D tickets, 12.5368 medium GPU-hours of 28, 5.6059 D0 depth hours of 9, 26.9193 hours across all categories, 2,574,746 measured CPU seconds and three unmeasured control or interrupted records. 1,128 private files totaling 61,936,687,135 bytes passed their hashes. The next E53 training turn was in progress and is excluded.
