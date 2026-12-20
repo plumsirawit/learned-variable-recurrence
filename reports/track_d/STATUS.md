@@ -151,3 +151,9 @@ The 23-second lock interval is conservatively charged as .0063 medium GPU hours 
 ## 16:15 UTC · Owner amendment
 
 Medium allowance raised to 28 cumulative exclusive GPU hours. The 58 earlier charges total 10.5500 hours including the abort and readiness check. Remaining 17.4500 before guard reserves. No budget reset. Deadline unchanged at 22 December 02:44 UTC, operational cutoff 02:39. Training above 50M is excluded. The next owner assessment is planned for 21 December around 08:00 CET.
+
+## 16:29 UTC · Resource reconciliation and live search
+
+The 28-hour runtime and audit guards agree. A pre-E41 snapshot covering 105 completed tickets and 447 ledger entries reconciled 24.9325 total GPU hours, of which 10.5500 are medium and 5.6059 are separately capped D0 E6. CPU receipts total at least 608.33 core-hours through that snapshot, excluding two previously unmeasured entries and work in flight. All 989 distinct manifest paths matched, 50,643,894,657 bytes. Oversized student allocation is blocked before creating weights. The amendment passed 107 tests.
+
+[Kimina Valid](baselines/depth.md) stopped at 16 draws on the frozen 64. E41 and E46 follow. [E47](scaling/integrated.md) is running a retrieval-only search concurrently on CPU. Its first six-action expansion at seed 29 reached 196 / 1024 verified roots, leaving 556 with distinct states on the frontier. [E48](training/oracle_names.md) and [E49](training/type_context.md) preflights established 227 comparable name interventions and 901 development sites with earlier theorem snippets.
