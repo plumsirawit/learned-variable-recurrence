@@ -115,8 +115,14 @@ def run(rows,arg):
     else:
         group,seed=arg.split('-')
         slates=[{} for r in rows]
-        for label,model in plans(group,int(seed)).items():
+        from .cpu_decode import launch
+        runs=plans(group,int(seed))
+        launch(list(runs.values()),'prospective')
+        for label,model in runs.items():
             predictions=generate(model,rows,list(range(len(rows))),output=OUT)
+            receipt=read(OUT/(model+'.cpu.json'))
+            if receipt['mode']!='prospective' or receipt['hash']!=sha(json.dumps(predictions).encode()):
+                raise ValueError('parallel prediction mismatch')
             for i,s in enumerate(slates):
                 s[label]=predictions[i][0][0]
     removed=Counter()
