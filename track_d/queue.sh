@@ -66,6 +66,16 @@ if [ "${1:-}" = cutoff-RL-continue ] && test -e "$DROOT/priority-capacity" && ! 
   fi
   python3 -c 'from track_d.control import start; start()'
 fi
+if test -e "$DROOT/priority-recovery" && [ "${1:-}" = cutoff-RL-draw4 ]; then
+  for turn in 1 2 3; do
+    if ! test -s "$DROOT/recovery/$turn.json"; then
+      bash track_d/queue.sh "recovery-$turn" >> "$DROOT/recovery-$turn.log" 2>&1
+    fi
+    test -s "$DROOT/recovery/$turn.json"
+  done
+  THREADS=2 CORES=12-13 /usr/bin/time -v bash track_d/cpu.sh track_d.recovery report >> "$DROOT/recovery-report.log" 2>&1
+  python3 -c 'from track_d.control import start; start()'
+fi
 module=track_d.mixed
 job="d0-${1:-mixed}"
 case "${1:-mixed}" in
@@ -75,6 +85,7 @@ case "${1:-mixed}" in
   cutoff-Distill-draw[234]|cutoff-RL-draw[234]) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   cutoff-Distill-restart|cutoff-Distill-continue|cutoff-RL-continue|cutoff-RL-restart) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   terminal) hours=0.5; module=track_d.terminal_fit; job=d1-e13-fit ;;
+  recovery-[123]) hours=0.05; module=track_d.recovery; job="d1-medium-$1" ;;
   restart-29|restart-41) hours=0.5; module=track_d.restart_decode; job="d1-medium-$1" ;;
   joint-pilot-29|joint-pilot-41|joint-large-pair-29|joint-large-pair-41|joint-large-repeat-29|joint-large-repeat-41|joint-pilot-long-29|joint-pilot-long-41)
     hours=0.5; module=track_d.joint_fit; job="d1-medium-$1" ;;
