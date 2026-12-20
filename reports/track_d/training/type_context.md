@@ -1,0 +1,13 @@
+# E49 · Does an earlier theorem statement help free generation?
+
+Select the first name in the E45 interleaved list having a usable earlier E43 theorem header. Use only the text before its proof separator, flatten whitespace, show up to 128 encoded positions including name and delimiters, leave the original goal visible, and mark truncated headers with an ellipsis. The suffix prioritizes conclusions over initial binders. The control contains the identical name and a question mark for every encoded header position. This isolates additional mathematical content at identical input length and identical label offsets. It does not separate type structure from useful new identifiers in those types. The string extraction can miss an earlier theorem or retain only a fragment of a complex binder. Treat these as source snippets. Never load the target proof into context. Retain E45 names in both arms if no header fits.
+
+| Frozen panel | Full header | Truncated | Unchanged | Prefix positions |
+|---|---:|---:|---:|---:|
+| Training | 9,336 | 3,357 | 1,746 | 1,140,509 |
+| Main | 328 | 126 | 58 | 41,637 |
+| Additional | 318 | 129 | 65 | 41,319 |
+
+Use E46 parent weights, exact action targets, schedule, learning rates, two widths and two seeds. No specialized architecture. Treat E46 G and L as additional controls on mask distribution shift and on trading multiple names for one statement. Primary comparison is typed versus masked. Report held-out human action likelihood and at least one paired generation stream of Lean verification if the input intervention affects prediction. Use the same two panels, with no human-premise intervention. Preserve negative results. The two E49 arms share the same fallback even when the goal has no context space. No pilot above 50M.
+
+Build the input inventory via `THREADS=1 CORES=12-13 bash track_d/cpu.sh track_d.type_context`. E49 uses exactly the existing training files and E45 site membership. Inputs are independent of the action labels and internal to the workspace.
