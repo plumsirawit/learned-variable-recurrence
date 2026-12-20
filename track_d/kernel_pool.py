@@ -96,8 +96,13 @@ def pool():
     blocks=data.unfold(0,513,512)
     n=len(blocks)
     keys=[row.tobytes() for row in blocks[:,:512].numpy()]
-    if len(set(keys))!=n:
-        raise ValueError('duplicate input block')
+    # Different continuations can share an input. Retain the first full input only.
+    first={}
+    for i,key in enumerate(keys):
+        first.setdefault(key,i)
+    keep=list(first.values())
+    selected=json.dumps(keep)
+    atomic(OUT/'blocks.json',selected)
     text=json.dumps(refs)
     atomic(OUT/'sources.json',text)
     tmp=OUT/'pool.tmp'
@@ -105,7 +110,8 @@ def pool():
     tmp.replace(OUT/'pool.pt')
     summary=dict(inputs=inputs,manifest=V2,reader=manifest['template'],alphabet=rich['alphabet'],
                  refs_sha=sha(text.encode()),data_sha=sha((OUT/'pool.pt').read_bytes()),counts=tally,
-                 files=len(files_seen),tokens=len(stream),blocks=n,positions=n*512,
+                 files=len(files_seen),tokens=len(stream),raw_blocks=n,blocks=len(keep),positions=len(keep)*512,
+                 index_sha=sha(selected.encode()),
                  p50=lengths[len(lengths)//2],p95=lengths[int(.95*len(lengths))],
                  over512=sum(n>512 for n in lengths))
     atomic(OUT/'pool.json',json.dumps(summary,indent=2))

@@ -19,9 +19,12 @@ def main():
     if sha((OUT/'pool.pt').read_bytes())!=m['data_sha'] or m['alphabet']!=load(RICH/'summary.json')['alphabet']:
         raise ValueError('data drift')
     data=torch.load(OUT/'pool.pt',weights_only=True,map_location='cpu')
-    rows=data.unfold(0,513,512)[:,:512]
+    keep=load(OUT/'blocks.json',m['index_sha'])
+    rows=data.unfold(0,513,512)[keep,:512]
     unique=spans(rows)
     blocks={v.tobytes() for v in rows.numpy()}
+    if len(blocks)!=len(keep):
+        raise ValueError("duplicate")
     result=dict(positions=rows.numel(),distinct32=len(unique),distinct512=len(blocks),by_seed={})
     for seed in (29,41):
         if blocked():
