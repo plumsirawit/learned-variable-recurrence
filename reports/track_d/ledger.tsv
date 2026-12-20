@@ -227,3 +227,7 @@ D1-E19-29-eval	096448e	complete	9924.21	0	1834.27	29	6x512	density-29-eval.log
 D1-E19-29-audit	096448e	complete	262.59	0	69.27	29	transitions	density-29-audit.log
 D1-E19-29-report	702928d	complete	6.63	0	6.64	29	reconciled	density-29-report.log
 D0-E5-RL-2	b14e6db	complete	3029.15	0.6266	2255	-	244_attempted	four-RL-2.log
+D1-E20-grid3	95963c3	complete	936.59	0.2661	958	17	4_fits	pretrain-tune3.log
+D1-E20-grid6	95963c3	complete	937.38	0.2660	958	17	4_fits	pretrain-tune6.log
+D1-E20-17-eval	95963c3	complete	7019.54	0	1335.08	17	3_new_selected	pretrain-17-eval.log
+D1-E14-export	cd13336	complete	10.50	0	10.31	-	8_inference_and_alphabet	science-export.log

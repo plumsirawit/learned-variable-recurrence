@@ -63,7 +63,7 @@ def decode(model,alphabet,goals,seed,stop,limit=128):
     return results,len(raw)*len(generated)
 
 
-def main(plans=None,budget=1550):
+def main(plans=None,budget=1550,*,support_fn=support,output=OUT):
     start()
     check_lock()
     if pids():
@@ -74,7 +74,7 @@ def main(plans=None,budget=1550):
     torch.cuda.set_per_process_memory_fraction(.65)
     torch.set_float32_matmul_precision('highest')
     alphabet=read()
-    rows,ids=support()
+    rows,ids=support_fn()
     if plans is None:
         plans=[]
         for arm in NEURAL:
@@ -88,7 +88,7 @@ def main(plans=None,budget=1550):
         meta=json.loads((ROOT/run/'summary.json').read_text())
         if meta['alphabet']!=sha((ROOT/'alphabet.json').read_bytes()):
             raise ValueError('alphabet drift')
-        folder=OUT/arm
+        folder=output/arm
         folder.mkdir(exist_ok=True,parents=True)
         checkpoint=sha((ROOT/run/'last.pt').read_bytes())
         model=load(run).cuda()

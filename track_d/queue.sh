@@ -75,6 +75,7 @@ case "${1:-mixed}" in
   cutoff-Distill-draw[234]|cutoff-RL-draw[234]) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   cutoff-Distill-restart|cutoff-Distill-continue|cutoff-RL-continue|cutoff-RL-restart) hours=1.0; module=track_d.cutoff_run; export LEAN_NUM_THREADS=1 ;;
   terminal) hours=0.5; module=track_d.terminal_fit; job=d1-e13-fit ;;
+  restart-29|restart-41) hours=0.5; module=track_d.restart_decode; job="d1-medium-$1" ;;
   joint-pilot-29|joint-pilot-41|joint-large-pair-29|joint-large-pair-41|joint-large-repeat-29|joint-large-repeat-41|joint-pilot-long-29|joint-pilot-long-41)
     hours=0.5; module=track_d.joint_fit; job="d1-medium-$1" ;;
   transfer-tune|transfer-confirm) hours=0.5; module=track_d.transfer; job="d1-medium-$1" ;;
