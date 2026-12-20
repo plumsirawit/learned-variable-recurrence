@@ -42,13 +42,14 @@ def summarize(order,recs,base):
     return results,events
 
 
-def report(key):
+def report(key,context="true"):
     start()
     folder=CACHE/key
     audited=read(folder/'audit-suffix.json')
     base=set(audited['baseline'])
     raw=read(folder/'recent.json')
-    info,cases=prepare(key)
+    info,cases=prepare(key,context)
+    label=key if context=="true" else context+"-"+key
     if (audited['sites']!=digest([r['site'] for r in info]) or
         raw['actions']!=digest({str(i):r['acts'] for i,r in enumerate(info)}) or
         set(audited['outcomes'])!={'verified'}):
@@ -104,7 +105,7 @@ def report(key):
                 if blocked():
                     raise SystemExit('stopped')
                 run=model_name(seed,size,mode)
-                tag=f'{key}-{seed}-{size}-{mode}'
+                tag=f'{label}-{seed}-{size}-{mode}'
                 rec=read(OUT/(tag+'.json'))
                 h=sha((ROOT/run/'last.pt').read_bytes())
                 v=rec['values']
@@ -115,8 +116,11 @@ def report(key):
                     raise ValueError('invalid scoring')
                 means=[[x/n if x is not None else None for n,x in zip(a,b)] for a,b in zip(lens,v)]
                 out['arms'][tag]=dict(mean=evaluate(means),total=evaluate(v),cpu_s=rec['cpu_s'],wall_s=rec['wall_s'])
-    atomic(OUT/(key+'-report.json'),json.dumps(out))
+    dest=OUT/(label+'-report.json')
+    if dest.exists() and read(dest)!=out:
+        raise ValueError('summary drift')
+    atomic(dest,json.dumps(out))
 
 
 if __name__=='__main__':
-    report(sys.argv[1])
+    report(*sys.argv[1:])
