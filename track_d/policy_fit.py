@@ -72,6 +72,10 @@ def train(model,data,ids,spec,folder,guard,pause_at=0):
             torch.cuda.set_rng_state(ck['cuda_rng'])
         del ck
     steps=spec['steps']
+    supervised=spec.get('objective')=='all_actions'
+    if supervised and spec['arm'] not in ('G','L'):
+        raise ValueError('not a context arm')
+    active=32 if supervised else 24
     if ids.shape!=(steps,32) or steps<4 or stats['step']>steps:
         raise ValueError('schedule mismatch')
     if cuda:
@@ -88,13 +92,17 @@ def train(model,data,ids,spec,folder,guard,pause_at=0):
         opt.zero_grad(set_to_none=True)
         with torch.autocast(device_type=data.device.type,dtype=torch.bfloat16,enabled=cuda):
             logits=model(x)
-        total,metrics=criterion(logits.float(),y,spec['arm']=='P')
+        if supervised:
+            total=F.cross_entropy(logits.float().transpose(1,2),y)
+            metrics=torch.stack([total.detach(),total.new_zeros(()),total.new_zeros(())])
+        else:
+            total,metrics=criterion(logits.float(),y,spec['arm']=='P')
         del logits
         total.backward()
         norm=torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
         opt.step()
         values[:3]+=metrics
-        values[3:]+=torch.stack([norm,(norm>1).float(),y[:24].ne(-100).sum(),y[24:].ne(-100).sum()])
+        values[3:]+=torch.stack([norm,(norm>1).float(),y[:active].ne(-100).sum(),y[active:].ne(-100).sum()])
         halt=guard.stop() or i==pause_at
         if halt or i%128==0 or i==steps:
             seq=values.tolist()
@@ -108,6 +116,8 @@ def train(model,data,ids,spec,folder,guard,pause_at=0):
             stats['contended']=guard.failed
             summary=dict(step=i,lr=lr,nll=seq[0]/k,diagnostic_rank=seq[1]/k,accuracy=seq[2]/k,
                          grad=seq[3]/k,clipped=seq[4]/k)
+            if supervised:
+                del summary['diagnostic_rank'],summary['accuracy']
             stats['records'].append(summary)
             if cuda:
                 stats['peak_bytes']=max(stats['peak_bytes'],torch.cuda.max_memory_allocated())

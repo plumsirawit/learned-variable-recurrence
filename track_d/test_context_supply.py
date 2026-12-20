@@ -19,3 +19,27 @@ class TestContextSupply(unittest.TestCase):
         self.assertEqual(x[0],y[0][7:])
         with self.assertRaises(ValueError):
             paired(a,'z'*384,'rfl','[rule]\n')
+
+    def test_resume_all_labels(self):
+        from copy import deepcopy
+        from pathlib import Path
+        import tempfile
+        from .model import Decoder,Config
+        from .test_policy import Guard
+        from .policy_fit import train
+        torch.manual_seed(165)
+        m=Decoder(Config(vocab=16,width=16,depth=1,heads=2,hidden=32,context=8))
+        data=torch.randint(16,(8,2,8))
+        indices=torch.randint(8,(4,32))
+        spec=dict(steps=4,parent_sha='toy',arm='L',lr=.001,objective='all_actions')
+        with tempfile.TemporaryDirectory() as d:
+            a,b=Path(d)/'a',Path(d)/'b'
+            train(deepcopy(m),data,indices,spec,a,Guard())
+            with self.assertRaises(SystemExit):
+                train(deepcopy(m),data,indices,spec,b,Guard(),pause_at=2)
+            stats=train(deepcopy(m),data,indices,spec,b,Guard())
+            self.assertEqual(stats['targets'],4*32*8)
+            self.assertEqual(stats['neg'],0)
+            self.assertNotIn('accuracy',stats['records'][-1])
+            x,y=[torch.load(p/'last.pt',weights_only=True) for p in (a,b)]
+            self.assertTrue(all(torch.equal(v,y['model'][k]) for k,v in x['model'].items()))
