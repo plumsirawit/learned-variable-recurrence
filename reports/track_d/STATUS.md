@@ -1,4 +1,4 @@
-# Track D · 19 December 2026, 21:24 UTC
+# Track D · 20 December 2026, 00:10 UTC
 
 D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadmap](ROADMAP.md) · [Ledger](ledger.tsv) · [Runbook](../../track_d/README.md)
 
@@ -71,3 +71,7 @@ Independent AdamW tuning is material. At .0003, 38M led 11M by four and eight pr
 ## 22:43 UTC · eight slots and exposure controls
 
 [E14d](scaling/sampling.md) shows weak matched-data gains at eight attempts and a clear penalty for fewer 38M updates. [E17](training/recipes.md) finished all twelve stage and final evaluations. Stage-one mixed supervision produced no verified multiline responses. E15 S29 provisionally meets the acquisition gate and S17 does not. E19 training started under the shared lock. Completed Track D usage was 9.5438 hours including the second uniform Distill draw, with 3.7879 hours charged to the medium investigation before E19. The [joint study](scaling/joint.md) now excludes supervised goal prompts from its 48.97M-position mixed pool. [Larger pilot assessment](scaling/pilot_assessment.md) recommends deferral. No change to the protected sets or 72-hour deadline.
+
+## 20 December 00:10 UTC · density replication completed
+
+[Two-seed E19](training/density.md) found 65/74 audited applicable actions after formal pretraining versus 30/45 with imitation alone. Subsampling the formal labels to match action counts gave 25/43 and repeating a quarter of the formal source gave 50/54. The 11M pretrained policies supplied 2/5 new proofs beyond automation. [E15](training/novel.md) found 16 new training roots beyond human, identifier and four fixed actions across 24,576 generator attempts. Keep RL deferred. [Kimina two-slot coverage](baselines/four.md) was 107/119 Distill/RL, 129/135 with automation. The E20 rate grid started. Completed spend before its first ticket was 4.1964 of 12 exclusive medium hours and 10.5789 hours overall. Upstream science reviewed through ec32f29. The final S3 handoff supports independent restart controls at matched call count.
