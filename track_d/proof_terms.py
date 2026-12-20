@@ -37,17 +37,17 @@ def batches():
     return [rows[i:i+BATCH] for i in range(0,len(rows),BATCH)]
 
 
-def program(group):
+def program(group,template=TEMPLATE):
     imports='\n'.join('import '+'.'.join('«'+p+'»' for p in mod.split('.')) for mod,r,o in group)
     labels=json.dumps([m for m,r,o in group],ensure_ascii=False)
-    return TEMPLATE.read_text().replace('-- APPROVED_IMPORTS',imports).replace('-- APPROVED_NAMES',labels)
+    return template.read_text().replace('-- APPROVED_IMPORTS',imports).replace('-- APPROVED_NAMES',labels)
 
 
-def collect(j,group):
+def collect(j,group,*,out=OUT,template=TEMPLATE):
     if blocked():
         raise SystemExit('paused')
-    dest=OUT/f'batch-{j}.json'
-    code=program(group)
+    dest=out/f'batch-{j}.json'
+    code=program(group,template)
     key=sha(json.dumps([V2,group,code,REV,str(LEAN)]).encode())
     if dest.exists():
         data=load(dest)
@@ -56,7 +56,7 @@ def collect(j,group):
         return data['stats']
     src={mod:lines(rel,oid) for mod,rel,oid in group}
     t=time.monotonic()
-    with tempfile.NamedTemporaryFile('w',suffix='.lean',dir=OUT) as f:
+    with tempfile.NamedTemporaryFile('w',suffix='.lean',dir=out) as f:
         f.write(code)
         f.flush()
         p=subprocess.run(['prlimit','--as=34359738368','--',LEAN,'-j1',f.name],
@@ -66,6 +66,7 @@ def collect(j,group):
     modules={}
     stats=Counter()
     records=[]
+    actual=Counter()
     for line in p.stdout.splitlines():
         if line.startswith('TRACK_D_MODULE '):
             _,mod,count=line.split()
@@ -78,13 +79,17 @@ def collect(j,group):
             a,b,c,d=r['range']
             if not (1<=a<=c<=len(source) and 0<=b<len(source[a-1]) and 0<=d<=len(source[c-1])):
                 raise ValueError('bad declaration range')
-            if not all(isinstance(q,str) for q in r['premises']):
-                raise ValueError('non-name')
+            if template==TEMPLATE:
+                if not all(isinstance(q,str) for q in r['premises']):
+                    raise ValueError('non-name')
+                stats['with_premises']+=bool(r['premises'])
+                stats['edges']+=len(r['premises'])
+            elif r['kind'] not in ('def','inductive'):
+                raise ValueError('unexpected constant')
+            actual[r['module']]+=1
             records.append(r)
             stats['terms']+=1
-            stats['with_premises']+=bool(r['premises'])
-            stats['edges']+=len(r['premises'])
-    if set(src)!=set(modules) or sum(modules.values())!=len(records):
+    if set(src)!=set(modules) or any(actual[k]!=n for k,n in modules.items()):
         raise ValueError('incomplete extraction')
     stats.update(modules=len(modules))
     stats['seconds']=time.monotonic()-t

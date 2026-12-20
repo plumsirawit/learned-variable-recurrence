@@ -1,0 +1,5 @@
+# E31 · Mathematical definitions and prose inside the train frontier
+
+The rich streams used theorem statements, proofs, states and tactics. Measure an additional kind of formal pretraining material before claiming the screened library is exhausted. Read only defnInfo and inductInfo names and source ranges from the same 3,760 v2 training modules as E16. Require original source blob identity, a matching user-facing name span and a supported header. Count documentation attached to selected definitions independently. Do not read dependencies as extra sources or add content from test, reserve or competition files. Use the original pinned Mathlib Apache-2.0 provenance. No new training decision.
+
+Six preselected E29 smoke groups yielded 1,354 ranges in 136 modules over 3.78 seconds on six single-threaded processes. Some names are generated constants and some spans refer to aliases or generated definitions. Inspect all 157 groups, filter by form and contamination, then report distinct positions with the existing alphabet and the amount repeated across corpora.
