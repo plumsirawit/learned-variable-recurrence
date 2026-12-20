@@ -36,7 +36,12 @@ def rows():
 
 def generated(tag,tasks):
     seed=int(tag.split('-')[2])
-    _,run,base=next(z for z in plans(seed) if z[0]==tag)
+    if tag.split('-')[1] in ('T','C'):
+        trials=plans(seed)
+    else:
+        from .curriculum_draws import plans as extended
+        trials=extended(seed,int(tag.split('-')[3]))
+    _,run,base=next(z for z in trials if z[0]==tag)
     checkpoint=sha((ROOT/run/'last.pt').read_bytes())
     keys=list(tasks)
     result={}

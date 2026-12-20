@@ -76,3 +76,7 @@ Use the [24-hour review](interim_24h.md) as the next decision point. Complete th
 ## 20 December · Proof-artifact test
 
 The [E29 inventory](datasets/kernel_text.md) adds 44.35M positions of alternative renderings of the E16 theorem pool. The [E29b curriculum comparison](scaling/kernel.md) tests fixed pool replacement and expansion to 93.32M positions at identical exposure and common supervision. Charge all E29b fits to the medium-scale budget. Run after E23 main and the E6 batch pilot. Keep external ports separate.
+
+## 20 December · Search after longer pretraining
+
+[E30](scaling/curriculum_search.md) extends the same eight-attempt comparison to the full E23 and E29b grid, including equal padded compute. Budget about .84 exclusive GPU hours within the medium ceiling, plus CPU checks. The larger development panel remains separate.
