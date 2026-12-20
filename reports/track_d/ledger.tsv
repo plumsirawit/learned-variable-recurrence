@@ -326,3 +326,14 @@ D1-E33-suffix-main	0c31a03	complete	966.64	0	29.88	-	337_of_337	local-suffix-mai
 D1-E33-suffix-additional	0c31a03	complete	841.45	0	25.41	-	281_of_281	local-suffix-additional.log
 D1-E33-E24-margins	0c31a03	complete	47.85	0	47.87	29,41	114_control_union	local-e24b.log
 D1-E29b-large41	7977abd	complete	1322.15	0.3749	1349	41	2_fits	kernel-large-41.log
+D1-E29b-pilot41	7977abd	complete	582.72	0.1658	597	41	2_fits	kernel-pilot-41.log
+D1-E29b-large41-eval	7977abd	complete	7467.87	0	779.34	41	2_evaluated	kernel-large-41-eval.log
+D1-E29b-pilot41-eval	7977abd	complete	5002.68	0	306.08	41	2_evaluated	kernel-pilot-41-eval.log
+D1-E29b-summary	7977abd	complete	11.37	0	11.38	29,41	8_fits_4_references	kernel-summary.json
+D1-E23-long29	41e34e8	complete	984.80	0.2791	1005	29	32394_updates	joint-pilot-long-29.log
+D1-E23-long29-eval	41e34e8	complete	3624.95	0	300.17	29	1_evaluated	joint-long-29-eval.log
+D1-E27-kernel29	5c19082	complete	8758.57	0	371.69	29	4_models	prospective-kernel-29.log
+D1-E27-kernel41	5c19082	complete	8895.71	0	403.21	41	4_models	prospective-kernel-41.log
+D1-E27-kernel-summary	5c19082	complete	13.73	0	13.74	29,41	8_models	prospective-kernel.json
+D1-E29b-interaction	424ccad	complete	11.18	0	11.19	29,41	paired_by_file	kernel-interaction.json
+D1-E34-main-report	c96bb9f	complete	24.44	0	24.65	29,41	12_rankers	prefix-main.log
