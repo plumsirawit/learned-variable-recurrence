@@ -351,3 +351,4 @@ D1-E34-additional-report	e86aff4	complete	25.37	0	25.38	29,41	12_rankers	prefix-
 D1-E34-table	e86aff4	complete	19.26	0	19.27	29,41	both_panels	prefix-initial.tsv
 D1-E35	1e94b1b	complete	12.09	0	12.10	-	4_controls_2_panels	lexical-rank.log
 D1-E36-256	292be88	complete	7403.68	0	145.53	-	17_extra_paired	supply-local-256.log
+D1-E36-confirm256	094a260	complete	55.46	0	30.21	-	18_scripts_17_sites	confirm-local-256.log
