@@ -13,3 +13,23 @@ All proof and applicability comparisons use development only. Preserve per-seed 
 ## Control outcome · 20 December 01:24 UTC
 
 On the 512 roots, identifier coverage was 35/44/49/49 at 1/2/4/8 slots, using 1,262 unique first checks and 68 repeats at eight slots. On 188 supplied second states, coverage was 2/2/4/5 with 683 checks and five repeats. Of these five, three were new beyond the earlier 74-site union. Use **77** as the overall automation union when counting new theorem sites. One of 1,945 first checks timed out. An independent full re-execution with the [new worker profile](lean_throughput.md) reproduced every verdict.
+
+## Verified results · 05:12 UTC
+
+The [full table](restarts.tsv) reports both streams for each seed and the paired comparisons. Branch r is the original 512-site panel, s the 188 second states. Conditional rows restrict both strategies to those 188 sites. Pilot means 11.33M. For each pair the named policy comes first, with signed differences relative to its comparator. Eight-slot root success and additional coverage over the **77**-site control union follow. Each pair of numbers represents streams zero and one on a single training seed.
+
+| Policy | Seed 29 | Extra | Seed 41 | Extra | First checks across four runs per extra occurrence |
+|---|---:|---:|---:|---:|---:|
+| 11M T | 40 / 51 | 3 / 2 | 39 / 39 | 3 / 2 | 1,081 |
+| 11M C | 57 / 59 | 6 / 9 | 49 / 51 | 5 / 4 | 449 |
+| 38M T | 42 / 46 | 4 / 3 | 40 / 48 | 6 / 5 | 594 |
+| 38M C | 57 / 57 | 7 / 6 | 50 / 50 | 7 / 6 | 411 |
+
+First checks count the distinct eligible scripts each policy would independently send without early exit. The denominator includes repeated coverage across runs. Each success has a separately charged repeat. This ratio excludes training and generation. Every script here uses the postlude, including when the initial tactic might already close the goal. The strict E20 path first tried direct closure. Its counts can differ.
+
+* **C versus T.** At eight root slots C gained 17 / 8 / 10 / 12 solves at 11M, 15 / 11 / 10 / 2 at 38M. Truncating each pair to the smaller available unique call count separately per site left gains of 15 / 6 / 12 / 15 and 12 / 14 / 10 / 4. The paired file intervals excluded zero for six of these eight comparisons. The same training seeds and sites are reused, so the eight effects are correlated. The consistent direction and magnitude support dense formal supervision.
+* **Capacity.** At eight slots 38M C minus 11M C was 0 / −2 / +1 / −1. At matched unique calls it was 0 / +3 / +5 / 0. All four matched intervals covered zero. The matched extra gains outside controls were 0 / −2 / +3 / +2. The small call-efficiency difference alone does not pay for the larger training and inference bill.
+* **Second state.** For the eight first-stream policies across both seeds, using only the supplied single-goal state lost 3–6 successes against root attempts at the same unique calls. Splitting 4+4 between root and state lost 3 / 1 / 1 / 2 at seed 29 and 1 / 1 / 2 / 0 at seed 41. The ordering is 11M T, 11M C, 38M T, 38M C. No split improved coverage outside automation. The second-state 38M C slates still contributed 1 / 1 / 1 / 2 proofs beyond automation at eight slots. State extraction itself cost 469.85 aggregate seconds in E14c and is excluded from these call counts. This comparison tests one specific supplied opener. Other multistep strategies remain open.
+* **Restart and mixing.** Compared with the original eight slots at matched calls, same-policy 4+4 restarts ranged from −5 to +7 total solves. Seven of eight had nonpositive additional coverage changes outside automation. Size mixing had no positive extra change. Mixing C with T reduced the C policy by 7–12 solves on the four comparisons. Each restart deliberately duplicated the greedy slot. Do not attribute this to general search quality.
+
+The two tickets generated 1,702,353 / 1,966,786 tokens in 486.96 / 548.30 measured sampling seconds. Exclusive charge .1437 / .1613 hours. CPU replay consumed 56,494.23 / 53,856.50 CPU seconds in 1,241.25 / 1,291.21 wall seconds, including exact-script caching between arms. Across the identifier and model runs, 42,604 unique scripts led to 42,182 Lean failures, six timeouts and 416 two-pass acceptances. Those are script counts. Several accepted scripts can solve one theorem. Retain the simple root-sampling reference.
