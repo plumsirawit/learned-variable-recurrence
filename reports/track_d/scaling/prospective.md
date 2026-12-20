@@ -1,0 +1,13 @@
+# E27 · Replication on additional development roots
+
+Freeze before new-site selection or any new-site outcome. Repeated curriculum decisions have used the same 512 E14 roots. The aim here is to estimate sensitivity to the site sample. This is still development data. The science program may also have used these modules. It is not an independent locked evaluation.
+
+## Panel and hypotheses
+
+Select 512 unused dev theorem sites by the hash of the complete row prefixed with E27/. Exclude the 3,104 earlier Track D sites, repeated normalized goals and unbalanced or unsupported source prefixes. Keep at least 512 other usable sites outside this experiment. No training, rate selection, checkpoint selection, model choice or new search budget from this readout. No access to locked data, no new GPU time. Report overlap at the source-file level. Preserve exact original statements.
+
+Primary comparison at each width is the E20 selected C minus selected T difference in strict verified coverage with a common follow-up, individually at seeds 29 and 41. Estimate how much each gains beyond a fixed automation union. Allow only the existing three conventional Lean axioms, exclude the declaration token, and require two fresh successes before proof credit. Secondary comparisons include the width difference, direct success, parse rate, audited applicability and changed open states. For E23 evaluate all three fixed-exposure recipes at both widths on the same new sites, with broad minus narrow controlling positions and mixture, then broad minus repeat. No outcome-dependent substitutions. Use descriptive paired file-cluster intervals within seed, disclose discordant counts and avoid treating repeated seeds as independent theorems. Report uncertainty including near-zero effects.
+
+## Fixed protocol
+
+One greedy action per policy, existing character encoder and CPU FP32 generator at the original thread count. No replacements. Retain malformed and unsupported proposals in denominators. Use existing E14 Lean grammar, diagnostic rollback probe, independent cold checks and open-transition audit. A changed goal is only a progress proxy. Exclude actions mentioning the declaration before checks and count them separately. Include aesop, grind, simp, the four E14 identifier slots and the postlude without an opener. Include automatic follow-up credit separately from self-contained closures. Charge shared verifications once. Run the control and student phases separately with the measured verifier pool, retaining all timeout and failure counts. Do not use timing differences across worker configurations as evidence of model quality.
