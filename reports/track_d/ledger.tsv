@@ -243,3 +243,7 @@ D1-E26-rest	4d193ad	complete	3.06	0	13.04	-	72_pass_client_cpu	tau-rest.log
 D1-E26-confirm	4d193ad	complete	3.09	0	13.71	-	72_pass_client_cpu	tau-confirm.log
 D1-E26-parse	ee89b0c	format_rejected	1.87	0	1.87	-	wrapped_axiom_list	tau-yield.log
 D1-E26-yield	ee89b0c	complete	7.14	0	7.15	-	154228_positions	tau-yield2.log
+D1-E24-names	8998c5d	complete	5490.34	0	1150.21	-	49_root_5_state	restart-names.log
+D1-E24-controls	8998c5d	complete	3.93	0	3.93	-	77_union	restart-controls.json
+D1-E25-full	098a11f	complete	5989.79	0	151.53	-	1945_agree	lean-recheck.log
+D1-E27-freeze	17cfb36	complete	6.22	0	6.24	-	512_dev_sites	prospective/sites.json

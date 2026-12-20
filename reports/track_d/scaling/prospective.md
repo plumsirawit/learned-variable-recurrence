@@ -11,3 +11,7 @@ Primary comparison at each width is the E20 selected C minus selected T differen
 ## Fixed protocol
 
 One greedy action per policy, existing character encoder and CPU FP32 generator at the original thread count. No replacements. Retain malformed and unsupported proposals in denominators. Use existing E14 Lean grammar, diagnostic rollback probe, independent cold checks and open-transition audit. A changed goal is only a progress proxy. Exclude actions mentioning the declaration before checks and count them separately. Include aesop, grind, simp, the four E14 identifier slots and the postlude without an opener. Include automatic follow-up credit separately from self-contained closures. Charge shared verifications once. Run the control and student phases separately with the measured verifier pool, retaining all timeout and failure counts. Do not use timing differences across worker configurations as evidence of model quality.
+
+## Site freeze · 01:26 UTC
+
+Manifest digest ba9ad08471c69122f7ee533bdf15cd89c8d70342fe369da267f4080e1d0adcd3. Of 5,847 rows, 3,104 were prior or repeated, and 1,459 had unsupported headers. The new 512 leave 772 eligible sites outside this replication. All 173 represented files appeared earlier. This design measures transfer to additional sites in familiar files. It does not estimate transfer to untouched modules.

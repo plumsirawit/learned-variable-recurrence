@@ -179,3 +179,7 @@ THREADS=1 CORES=12 bash track_d/cpu.sh track_d.tau_screen
 for phase in pair six rest confirm; do bash track_d/port_pilot.sh order "$phase" || break; done
 THREADS=1 CORES=12 bash track_d/cpu.sh track_d.tau_yield
 ```
+
+E25b replays the entire original E24 identifier control after its receipt exists. Run `LVR_D_CPU_POOL=1 THREADS=1 CORES=16-20 bash track_d/cpu.sh track_d.lean_recheck`. Reuse the measured profile only on the recorded host.
+
+E27 uses additional dev sites. Run `THREADS=1 CORES=12 bash track_d/cpu.sh track_d.prospective freeze`, then `THREADS=5 CORES=6-11 bash track_d/cpu.sh track_d.prospective controls`. The companion `bash track_d/prospective_watch.sh` waits for the completed E20 and E23 evaluation receipts. Run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.prospective_report selected joint` for the combined readout after both stages.
