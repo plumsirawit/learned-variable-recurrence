@@ -46,3 +46,5 @@ The independent native CLI path took 663.70 s for 151 positive decisions includi
 ## Update after E31
 
 The [kernel text](kernel_text.md) and [definition inventory](definitions.md) together give a possible 96.54M dense input positions on the **short** supervised tail. Of the additional definition text, around one million positions come from prose. This remains largely a set of reformulations of a fixed training library. Rebuild eligibility for a longer supervised tail before projecting token reuse. The [54-worker verifier](../scaling/lean_throughput.md) improved full identifier replay throughput by 7.74×. A different workload, particularly untrusted external source requiring container isolation, needs its own measured profile.
+
+E31b has now measured the longer-tail exclusions. At 12,000 supervised steps [75.17M positions](definitions.md) remain even with relaxed proportions. Plan for 25–50M additional screened positions to reach 100–125M at that tail length. Treat that volume as a planning assumption conditional on effectiveness. Fit the attainable corpus and report extra passes if acquisition falls short.
