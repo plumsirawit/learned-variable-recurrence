@@ -25,3 +25,20 @@ If the likelihood check across the available headers warrants a transfer test, r
 ## Transfer decision · 18:33 UTC
 
 Both models trained on snippets beat their own masked controls in main-panel human likelihood at both seeds. Differences in matched training and inference NLL are small, about .003–.006. At inference the models trained on masks also score better when supplied real headers in all four comparisons. Cross-interventions are distribution shifts. Run one paired generation stream on each panel. Freeze this decision before the remaining additional likelihood results. The serial E53 queue checks for the local type-release decision at the end of each complete pair and waits for all likelihood results before issuing E49 generation requests.
+
+## Crossed likelihood
+
+For rows where an earlier header fits and the human target is representable, score four policy and input combinations. Columns list training / inference contexts. M denotes an equal-length question-mark mask and T a source snippet. Lower is better. Main has 432 labels, 18,278 target tokens. Additional has 413 labels, 18,090 tokens.
+
+| Panel, width, seed | M/M | M/T | T/M | T/T |
+|---|---:|---:|---:|---:|
+| Main 11M 29 | .65549 | .64921 | .68617 | .64957 |
+| Main 11M 41 | .66116 | .65632 | .68006 | .65611 |
+| Main 38M 29 | .64422 | .63592 | .73128 | .64163 |
+| Main 38M 41 | .64858 | .63948 | .70711 | .64397 |
+| Additional 11M 29 | .65806 | .65067 | .68716 | .65137 |
+| Additional 11M 41 | .66472 | .65879 | .68811 | .65779 |
+| Additional 38M 29 | .65266 | .64199 | .73154 | .64663 |
+| Additional 38M 41 | .64679 | .63753 | .70563 | .64323 |
+
+The matched T/T versus M/M comparison favors real headers in all eight cells. Supplying a header at inference to the mask-trained model also improves all eight, outperforming the typed model on real context in six, including all four 38M cells. The typed models lose much more under mask substitution, particularly at 38M. The interventions differ in distribution shift and lexical information. These data cannot distinguish copying missing identifiers from understanding a theorem type. They do not establish a proof improvement. The CPU likelihood pass used 6,857.63 CPU seconds and 3,499.29 elapsed. The four paired generation tickets used .2337 exclusive GPU-hours.

@@ -66,8 +66,9 @@ def fit(job,*,arms=ARMS,data_fn=inputs,run_key=key,output=OUT,bind=BIND):
         if sum(p.numel() for p in model.parameters())!=spec['params']:
             raise ValueError('parameters')
         folder=ROOT/run_key(size,seed,arm)
-        stats=train(model,data[arm].cuda(),ids.cuda(),spec,folder,guard)
-        if (stats['positions']!=STEPS*32*512 or stats['targets']!=meta['exposure'][s]['targets']
+        rows=ids[arm] if isinstance(ids,dict) else ids
+        stats=train(model,data[arm].cuda(),rows.cuda(),spec,folder,guard)
+        if (stats['positions']!=STEPS*32*512 or stats['targets']!=meta['exposure'][s].get(arm,meta['exposure'][s])['targets']
             or stats['neg'] or stats['contended']):
             raise ValueError('non-matching fit')
         del model

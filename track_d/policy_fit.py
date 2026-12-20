@@ -73,7 +73,7 @@ def train(model,data,ids,spec,folder,guard,pause_at=0):
         del ck
     steps=spec['steps']
     supervised=spec.get('objective')=='all_actions'
-    if supervised and spec['arm'] not in ('G','L','masked','typed'):
+    if supervised and spec['arm'] not in ('G','L','masked','typed','uniform','same'):
         raise ValueError('not a context arm')
     active=32 if supervised else 24
     if ids.shape!=(steps,32) or steps<4 or stats['step']>steps:

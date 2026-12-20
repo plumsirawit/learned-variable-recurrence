@@ -550,3 +550,10 @@ D1-E56-fetch	b1af7b2	complete	15.46	0	249.64	-	320_files_4312685_bytes	external/
 D1-E56-screen	b1af7b2	complete	13.81	0	13.82	-	133_modules_543520_positions	external/tau-strata/screen.json
 D1-E57-prepare	9f9832f	complete	10.21	0	10.8	29,41	823_925_residuals	deferred-prep.log
 D1-E57-tests	9f9832f	complete	13.17	0	13.54	-	123_tests_passed	tests-deferred.log
+D1-E53-pilot-29-broad	9912a91	complete	821.6	0.233	839	29	264394795_labels	longfit-pilot-29-broad/summary.json
+D1-E53-eval-pilot-29	9912a91	complete	5148.28	0	267.35	29	2_arms_512_roots	exposure/longfit-pilot-29.eval
+D1-E49-conditional	c0b6903	complete	6857.63	0	3499.29	29,41	16_arms_crossed_2_contexts	type-context/likelihood.json
+D1-E49-draw-pilot-29	c0b6903	complete	159.92	0.0484	174	29	4_slates_2048_roots_654323_tokens	type-context/typedraw-pilot-29.done
+D1-E49-draw-large-29	c0b6903	complete	215.39	0.066	237	29	4_slates_2048_roots_658512_tokens	type-context/typedraw-large-29.done
+D1-E49-draw-pilot-41	c0b6903	complete	165.55	0.0502	180	41	4_slates_2048_roots_667125_tokens	type-context/typedraw-pilot-41.done
+D1-E49-draw-large-41	c0b6903	complete	225.89	0.0691	249	41	4_slates_2048_roots_652203_tokens	type-context/typedraw-large-41.done

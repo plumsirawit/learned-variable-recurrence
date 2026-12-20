@@ -1,4 +1,4 @@
-"""Export aggregate verification counts only for E41 and E46."""
+"""Export aggregate verification counts only for E41, E46, E49 and E58."""
 import csv
 import sys
 from .control import start
@@ -17,6 +17,19 @@ def reports(mode):
                 arms={k[:-2]:v for k,v in d['arms'].items() if k.endswith('-'+str(j))}
                 pairs={k.split(' stream')[0]:v for k,v in d['pairs'].items() if k.endswith('stream'+str(j))}
                 yield 'additional',seed,j,arms,pairs
+    elif mode in ('labels','types'):
+        if mode=='types':
+            from .type_draw import OUT,SIGNATURE
+        else:
+            from .label_check import OUT,SIGNATURE
+        for label in PANELS:
+            for seed in (29,41):
+                name=f'report-{seed}-0.json' if mode=='types' else f'combined-{seed}.json'
+                d=read(OUT/label/name)
+                if (d['inputs']!=SIGNATURE or seed!=d['seed'] or
+                    (mode=='types' and (set(d['suffix'])!={'verified'} or d['j']!=0))):
+                    raise ValueError('invalid report')
+                yield label,seed,0,d['arms'],d['pairs']
     elif mode=='context':
         for label in PANELS:
             for seed in (29,41):
@@ -41,7 +54,7 @@ def export(mode,table):
     else:
         raise ValueError('unknown table')
     for label,seed,j,arms,pairs in reports(mode):
-        if len(arms)!=4 or len(pairs)!=4:
+        if (len(arms),len(pairs))!=((6,6) if mode=='labels' else (4,4)):
             raise ValueError('incomplete grid')
         if table=='arms':
             for arm,v in arms.items():
