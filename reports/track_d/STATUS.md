@@ -115,3 +115,7 @@ See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) conf
 ## 09:51 UTC · Stronger control and supervised adaptation
 
 [E35](scaling/lexical_ranking.md) showed that exact name matching in the goal closes most of the first-slot gap to E34 at very low CPU cost. [E36](training/local_supply.md) found 111 training roots in 2,048 with a verified alternative outside both plain controls and a failed competitor. All 129 qualifying successes passed the independent check. Complete the 16,384 training-root inventory. [E37](training/local_policy.md) is queued behind it and D0 draw eight, conditional on data checks and the GPU guard. E30 generation took .9008 exclusive hours with CPU verification in progress. Total completed GPU hours 20.0432, including 10.3748 medium. Science reviewed through 134ba54.
+
+## 11:00 UTC · External dependency pilot
+
+[E38](datasets/tau_closure.md) passed both independent builds for seven two-module Tau Ceti closures. Counting only new targets adds 51 theorems and 28,243 code positions. This small, selected sample stays quarantined. E36 has passed the halfway point on training roots and E30 has completed both first streams. Kimina through draw six reached 119 Distill and 135 RL on 244 validation problems. Completed usage 20.9642 exclusive GPU hours overall, 10.3748 medium, 348.66 recorded CPU hours. No change on main through 134ba54.

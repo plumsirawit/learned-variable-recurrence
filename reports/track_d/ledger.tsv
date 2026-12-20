@@ -377,3 +377,4 @@ D1-E30-41-0-check	52d7ede	complete	71963.99	0	3489.25	41	11_policies	curricula-4
 D1-E38-screen	f6d7d0a	complete	1.35	0	1.36	-	7_closures	tau-closure-screen.log
 D1-E38-pilot	f6d7d0a	complete	0.13	0	2.81	-	18_checks	tau-closure-pilot.log
 D1-E38-closure	f6d7d0a	complete	0.55	0	27.60	-	14_verified_builds_including_pilot	tau-closure-all.log
+D1-E38-yield	8e78541	complete	2.01	0	2.02	-	51_new_named_28243_positions	tau-closure-yield.log

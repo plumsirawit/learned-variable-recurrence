@@ -80,3 +80,7 @@ The [E29 inventory](datasets/kernel_text.md) adds 44.35M positions of alternativ
 ## 20 December · Search after longer pretraining
 
 [E30](scaling/curriculum_search.md) extends the same eight-attempt comparison to the full E23 and E29b grid, including equal padded compute. Budget about .84 exclusive GPU hours within the medium ceiling, plus CPU checks. The larger development panel remains separate.
+
+## 20 December · Verified alternatives and external supply
+
+[E36](training/local_supply.md) mines training-only alternatives under the E33 control. [E37](training/local_policy.md) compares matched supervised, verified and preference updates with E35 lexical controls at fixed call budgets. Preserve the held-back development remainder. [E38](datasets/tau_closure.md) tested offline external dependency builds. Their small incremental yield favors improving direct supervision on the existing screened pool over bulk acquisition from this slice. Next reconcile E30 and D0 depth returns before allocating more GPU time.
