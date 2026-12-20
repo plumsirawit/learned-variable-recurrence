@@ -448,3 +448,7 @@ D0-E6-Distill-16	9b4b855	complete	585.39	0.1246	449	-	64_attempted	depth-Distill
 D0-E6-report16	9b4b855	complete	11.58	0	11.59	-	verified_36_35	depth-16.json
 D1-audit16	a769665	complete	56.48	0	56.55	-	105_tickets_989_files_no_drift	audit-depth-16.json
 D1-E47-symbol-29-0	9254a9c	complete	19746.49	0	384.63	29	196_verified_556_active	integrated/symbol-29-0.json
+D1-E49-bundle	59dc909	complete	10.75	0	10.76	-	15513_rows_matched_labels	type-supply.log
+D1-E49-preflight	59dc909	complete	3.53	0	3.55	-	2_seeds_equal_lengths	type-adapt.log
+D1-E49-regression	59dc909	complete	4.59	0	4.6	-	E46_preflight	context-regression.log
+D1-E49-tests	59dc909	complete	13.82	0	14.32	-	113_passed	tests-e49.log

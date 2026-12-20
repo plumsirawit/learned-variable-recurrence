@@ -41,7 +41,7 @@ def inputs(seed):
     return meta,bundle['data'],ids
 
 
-def fit(job):
+def fit(job,*,arms=ARMS,data_fn=inputs,run_key=key,output=OUT,bind=BIND):
     start()
     check_lock()
     _,size,s=job.split('-')
@@ -50,13 +50,13 @@ def fit(job):
         raise SystemExit('unavailable')
     guard=Guard(min(remaining(),480))
     torch.cuda.set_per_process_memory_fraction(.65)
-    meta,data,ids=inputs(seed)
+    meta,data,ids=data_fn(seed)
     source,h=parent(seed,size)
     lr=peak(size)/10
     cfg=torch.load(ROOT/source/'last.pt',map_location='cpu',weights_only=True)['spec']['config']
     checks={}
     begin,cpu=time.monotonic(),time.process_time()
-    for arm in (ARMS if seed==29 else ARMS[::-1]):
+    for arm in (arms if seed==29 else arms[::-1]):
         if guard.stop():
             raise SystemExit('stopped')
         torch.manual_seed(seed)
@@ -65,7 +65,7 @@ def fit(job):
                   objective='all_actions',parent=source,parent_sha=h,data_sha=meta['sha256'],alphabet=meta['alphabet'])
         if sum(p.numel() for p in model.parameters())!=spec['params']:
             raise ValueError('parameters')
-        folder=ROOT/key(size,seed,arm)
+        folder=ROOT/run_key(size,seed,arm)
         stats=train(model,data[arm].cuda(),ids.cuda(),spec,folder,guard)
         if (stats['positions']!=STEPS*32*512 or stats['targets']!=meta['exposure'][s]['targets']
             or stats['neg'] or stats['contended']):
@@ -74,7 +74,7 @@ def fit(job):
         checks[arm]=sha((folder/'last.pt').read_bytes())
     if guard.stop():
         raise SystemExit('stopped')
-    atomic(OUT/(job+'.done'),json.dumps(dict(parent=h,manifest=BIND,checkpoints=checks,
+    atomic(output/(job+'.done'),json.dumps(dict(parent=h,manifest=bind,checkpoints=checks,
            wall=time.monotonic()-begin,cpu=time.process_time()-cpu)))
 
 
