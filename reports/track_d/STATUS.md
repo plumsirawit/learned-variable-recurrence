@@ -171,3 +171,9 @@ The two E41 generation tickets used .2487 hours in total. CPU verification conti
 * [E46](training/context_generation.md) finished. Earlier names improved eight-slot coverage in 15 of 16 paired runs. There was no improvement beyond the wider symbolic portfolio in aggregate.
 * [E47](scaling/integrated.md) verified 227 symbolic, 232 at 11M and 235 at 38M on 1,024 sites. Only +3 at the larger width, interval −0.47 to +1.03 percentage points. Each width added 20 from feedback. [Handoff](../handoff/engineering_to_science/2026-12-20_integrated.md).
 * [E51](scaling/obligations.md) finished all four fits and passed the optimization safety check. CPU replay continues. [E53](scaling/exposure.md) has started with two independently reconstructed, nested training pools. An earlier audit filename was restored from backup and its hashes checked. [E52](scaling/pilot_assessment.md) remains arithmetic only. No pilot above 50M.
+
+## 18:41 UTC · Subgoals and alternative proof supply
+
+* [E51](scaling/obligations.md) increased strict success against whole terms by +2 / +9 at 11M and +4 / +2 at 38M, with no increase in additional wins at 38M. The width difference varied from +14 to +2. The long mixed E53 comparison continues.
+* [E54](training/postlude_supply.md) found only two additional training roots after matched retrieval, human and heuristic failures. Stop this acquisition at the pilot. No RLVR.
+* [E55](scaling/branching.md) is checking how accurately a single Lean elaboration can test all alternatives at a node. No proof credit without clean replay. Reviewed main through aa18e9d. The science team is running recurrence searches independently.

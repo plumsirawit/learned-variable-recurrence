@@ -532,3 +532,11 @@ D1-E51-pilot-29	30545d5	complete	291.76	0.0842	304	29	108701721_labels	obligatio
 D1-E51-large-29	30545d5	complete	664.0	0.1896	682	29	108701721_labels	obligation-large-29/summary.json
 D1-E51-large-41	30545d5	complete	663.62	0.1895	682	41	108706581_labels	obligation-large-41/summary.json
 D1-E51-pilot-41	30545d5	complete	291.77	0.0838	302	41	108706581_labels	obligation-pilot-41/summary.json
+D1-E51-eval-pilot-29	30545d5	complete	4160.99	0	440.85	29	512_sites_22_strict_3_additional	obligations/obligation-pilot-29.eval
+D1-E51-eval-large-29	30545d5	complete	5424.29	0	766.36	29	512_sites_36_strict_6_additional	obligations/obligation-large-29.eval
+D1-E51-eval-pilot-41	30545d5	complete	3789.58	0	343.96	41	512_sites_26_strict_6_additional	obligations/obligation-pilot-41.eval
+D1-E51-eval-large-41	30545d5	complete	4699.44	0	510.92	41	512_sites_28_strict_4_additional	obligations/obligation-large-41.eval
+D1-E51-summary	30545d5	complete	7.65	0	7.67	29,41	12_arms_10_contrasts	obligations/report.json
+D1-E55-build	2b5447e	complete	0.86	0	0.88	-	Lean_module	branch-build.log
+D1-E55-sanity	2b5447e	complete	11.36	0	11.52	-	3_slates_rollback_ok	branch-demo.log
+D1-E54-pilot	d751096	complete	9290.62	0	324.36	17,29	812_eligible_208_paired_2_added_stop	postlude-supply/report-1024.json
