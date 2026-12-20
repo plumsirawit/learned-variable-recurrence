@@ -15,3 +15,16 @@ The file split uses the hash of E43/ followed by the training path modulo ten, r
 **Proof readout.** Compare the four orderings on both earlier panels, separately for single-name apply and single-name simp, with the E24 postlude and eight slots. No backfilling or access to the target name during ranking. Apply the common safety and declaration checks after proposing. Empty slots and failures remain in the denominator. Require original cold acceptance twice and suffix replay. Report total, marginal over the original and E33 unions, cost and paired file intervals at one and eight. As a combined eight-slot policy, interleave the first four suggestions of each tactic, starting with apply. Use E39 All 4 separately to measure complementarity. The panels are development diagnostics. Do not use the sealed E37 sites. Report any disagreement between success at predicting kernel dependencies and utility as a first action.
 
 Rebuild the training sample and models via `THREADS=1 CORES=10-11 bash track_d/cpu.sh track_d.kernel_selector`. The features use earlier headers up to their first assignment. They can misparse local bindings, notation or scoped names. Without a full namespace resolver this is an inexpensive source-text approximation. Do not credit a proposed name without a proof check.
+
+## Training-file assessment · 13:34 UTC
+
+All 66,972 source identities matched. After exclusions, 36,992 first goals entered the dependency inventory. At least one identifiable earlier premise occurred for 19,734 of those. The two-class criterion retained 17,539 fitting sites from 1,874 files, with 651,937 positive versus unused comparisons. Holdout comprised 1,601 sites in 192 other files. These conditional slates have a positive by construction. They do not estimate retrieval performance on arbitrary goals.
+
+| Ranking on held-out training files | Hit 1 | Hit 2 | Hit 4 | Hit 8 | MRR |
+|---|---:|---:|---:|---:|---:|
+| Most recent | 662 | 923 | 1,149 | 1,362 | .570 |
+| Lexical overlap | 638 | 926 | 1,208 | 1,417 | .572 |
+| Eight name features | 667 | 955 | 1,201 | 1,426 | .583 |
+| Plus header features | 756 | 1,058 | 1,321 | 1,488 | .640 |
+
+The full selector raised first-hit rate from 41.3% to 47.2% versus recency. The fit MRR was .630. This passes the gate for proof checking. The serialized fit and identities are bound by SHA-256 in `track_d/kernel_actions.py`. Run `bash track_d/kernel_actions.sh` after rebuilding. The two panels share the fixed orderers, with no updates on proofs.

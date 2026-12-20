@@ -401,3 +401,4 @@ D1-E40-fit	155691f	complete	5.23	0	5.24	-	6304_pairs	pair-control-train.log
 D1-E39-main	4ada6de	complete	35855.5	0	803.73	-	six_policies	premise-groups-main.log
 D1-E39-additional	4ada6de	complete	38041.1	0	882.81	-	six_policies	premise-groups-additional.log
 D1-E42-2048	334d00a	complete	28134.07	0	664.33	-	43_new_paired	group-supply-2048.log
+D1-E43-fit	04957bc	complete	87.17	0	87.21	-	17539_fit_1601_hold	kernel-selector/training.json
