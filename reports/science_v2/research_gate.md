@@ -27,6 +27,8 @@ Applied together with the existing rules:
 
 ## 2. Data closure and test-exposure ledger (for publication planning)
 
+**Superseded 20 Dec ~23:00 by `exposure_register.md`** (cross-agent, reconciled with Track D). Two corrections to the table below: miniF2F Valid is *heavily* exposed (Track D D0 runs), and the Track C reserves are *not independent* of Science training (they are train-split files).
+
 **Closed until a separately frozen final confirmation is approved:** miniF2F-test, the Mathlib locked test
 (4,680 theorems) and the 501 Track C reserve files. All new work uses development data only (710 searchable dev
 theorems, harness v2; synthetic dev splits).
@@ -39,10 +41,9 @@ theorems, harness v2; synthetic dev splits).
 | miniF2F Test (244) | 16–18 Dec | v0/v1 neural search; portfolio + grind (93); BFS-Prover-V2-7B (127); Goedel-Prover-V2-8B pass@8 (152; union 163) | Baselines and our policies were reported on it. No training or tuning used it. |
 | miniF2F Valid (244) | 16 Dec | portfolio + grind (91) only | Lightly exposed (symbolic baseline only). |
 | synthetic LVR suites (v1/v2) | 11–15 Dec | locked IID/OOD tests behind `LVR_OPEN_TEST=1`, opened per preregistered study | Procedural holdouts; per-study disclosure in preregistration.md. |
-| Track C reserves (501 files) | — | never opened | Pristine. |
+| Track C reserves (501 files) | — | contents never opened | NOT independent: train-split files, inside all Science training (see exposure_register.md §2). |
 
-Planning consequence: any confirmatory claim in a paper needs either the Track C reserves or a fresh,
-date-separated Mathlib slice (theorems added after our snapshot), frozen before use. The Mathlib locked test and
+Planning consequence: any confirmatory claim in a paper needs a fresh, date-separated Mathlib slice (the reserves do not qualify) (theorems added after our snapshot), frozen before use. The Mathlib locked test and
 miniF2F-test results are reported as "previously exposed" wherever they appear.
 
 ## 3. Gate applied to the pending proposals
