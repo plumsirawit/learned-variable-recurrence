@@ -27,6 +27,11 @@ def child(group,run,mode):
         rows=roots()
         folder=ROOT/'cpu-decoder-test'
         ids=list(range(32))
+    elif mode=='kernel':
+        from .joint_eval import support
+        from .capacity import OUT as folder
+        rows=support()
+        ids=list(range(len(rows)))
     elif mode=='prospective':
         from .prospective import choose, OUT as folder
         rows=choose(quiet=True)
