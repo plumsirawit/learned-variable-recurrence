@@ -1,5 +1,5 @@
 """E24 paired development sites and strict two-pass replay of candidate slates."""
-from concurrent.futures import ThreadPoolExecutor
+from .lean_workers import LeanPool
 from collections import Counter
 import json
 import sys
@@ -96,7 +96,7 @@ def study(tag,tasks,actions):
         jobs.clear()
     # Limit live prefix copies. Submit each script once, even across sites.
     seen=set()
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with LeanPool(max_workers=5) as pool:
         for k,task in tasks.items():
             if blocked():
                 raise SystemExit('paused')
@@ -109,7 +109,7 @@ def study(tag,tasks,actions):
                 if v and v[0] not in seen:
                     jobs[v[0]]=v
                     seen.add(v[0])
-            if len(jobs)>=200:
+            if len(jobs)>=(1024 if pool.limits else 200):
                 flush(pool)
                 print(tag,len(slots),len(seen),round(time.monotonic()-begin),flush=True)
         flush(pool)

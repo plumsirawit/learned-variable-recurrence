@@ -1,6 +1,6 @@
 """Fresh E14 sites. Diagnostic application and separate clean verification."""
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from .lean_workers import LeanPool
 import json
 import resource
 import sys
@@ -129,7 +129,7 @@ def study(rows,tag,slates,workers=6):
         return evaluate(i,*rows[i],slates[i],folder)
 
     records=[]
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with LeanPool(max_workers=workers) as pool:
         for r in pool.map(work,range(len(rows))):
             if r is None:
                 raise SystemExit('paused')

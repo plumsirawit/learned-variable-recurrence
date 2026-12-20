@@ -1,6 +1,7 @@
 """Secondary E14 audit. Only ordinary remaining goals count as an open transition."""
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from .lean_workers import LeanPool
+import fcntl
 import json
 import os
 import subprocess
@@ -84,12 +85,15 @@ def audit(tag,rows):
             arms.setdefault(arm,[]).append((i,status,key))
     def work(key):
         dest=CACHE/(key+'.json')
-        if not dest.exists():
-            t=time.monotonic()
-            outcome=check(*jobs[key])
-            atomic(dest,json.dumps(dict(outcome=outcome,seconds=time.monotonic()-t)))
-        return read(dest)['outcome']
-    with ThreadPoolExecutor(max_workers=4) as pool:
+        # Independent studies can request an identical action at the same site.
+        with (CACHE/('.audit-'+key[:2]+'.lock')).open('ab') as slot:
+            fcntl.flock(slot,fcntl.LOCK_EX)
+            if not dest.exists():
+                t=time.monotonic()
+                outcome=check(*jobs[key])
+                atomic(dest,json.dumps(dict(outcome=outcome,seconds=time.monotonic()-t)))
+            return read(dest)['outcome']
+    with LeanPool(max_workers=4) as pool:
         outcomes=dict(zip(jobs,pool.map(work,jobs),strict=True))
     result={arm:{str(i):dict(probe=status,audit=outcomes[k]) for i,status,k in lst}
             for arm,lst in arms.items()}

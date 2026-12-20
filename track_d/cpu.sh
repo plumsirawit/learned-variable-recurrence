@@ -6,4 +6,10 @@ cd "$DROOT/repo"
 export CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 HF_HOME="$DROOT/hf" XDG_CACHE_HOME="$DROOT/cache" TORCH_HOME="$DROOT/torch"
 export PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=${THREADS:-8} MKL_NUM_THREADS=${THREADS:-8}
+# Inference retains the original affinity and numerical thread count.
+# The measured profile applies only to single-threaded verifier subprocesses.
+case "${1:-}" in
+  track_d.pretrain_eval|track_d.transfer_eval|track_d.joint_eval|track_d.restarts)
+    if test -s "$DROOT/lean-throughput/profile.json"; then export LVR_D_CPU_POOL=1; fi ;;
+esac
 exec nice -n 10 taskset -c "${CORES:-8-15}" "$DROOT/env/bin/python" -u -m "$@"

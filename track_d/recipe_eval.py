@@ -1,6 +1,6 @@
 """E17 paired evaluation on the fixed E14 roots, including whole-response checks."""
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from .lean_workers import LeanPool
 import json
 import sys
 import time
@@ -70,7 +70,7 @@ def whole(rows, raw, tag):
             results[run] = ('multi' if result['first']['why']=='verified' and
                             (result['again'] or {}).get('why')=='verified' else 'failed')
         return results
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with LeanPool(max_workers=4) as pool:
         result = list(pool.map(check,range(len(rows))))
     atomic(folder/'whole.json',json.dumps(result))
     print(tag, {k:Counter(d.get(k,'other') for d in result) for k in raw[0]},flush=True)
