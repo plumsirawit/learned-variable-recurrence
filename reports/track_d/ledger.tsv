@@ -386,3 +386,6 @@ D0-E6-report8	9b4b855	complete	9.96	0	9.97	-	verified_123_138	depth-8.json
 D0-E7-reconcile	e4ab9bb	complete	9.92	0	9.93	-	matched_prospective_122_134	depth-budget.json
 D1-audit34-parser	085219c	parser_failed	1.94	0	1.95	-	NA_cpu_unhandled	ledger-34.log
 D1-audit34	085219c	complete	53.41	0	53.60	-	877_files_79_turns	ledger-34b.json
+D1-E30-41-1-check	52d7ede	complete	64079.4	0	3862.28	41	11_policies	curricula-41-1.json
+D1-E30-29-1-check	52d7ede	complete	54946.63	0	3199.76	29	11_policies	curricula-29-1.json
+D1-E36-16384	292be88	complete	374481.08	0	10080.0	-	940_extra_paired	supply-local-16384.log
