@@ -53,3 +53,11 @@ class TestContextSupply(unittest.TestCase):
         self.assertEqual(d['main'][0]['goal'],'g')
         with self.assertRaises(ValueError):
             tag('test','large',41,'L',1)
+
+    def test_copy_counts(self):
+        from .context_diagnostics import copies
+        d=copies('rw [x, x, name]', 'rw [name, x, name]', {'x'}, {'name'})
+        self.assertEqual(d['hit'],2)
+        self.assertEqual(d['hit_absent'],1)
+        self.assertEqual(d['pred_new'],2)
+        self.assertEqual(d['hit_new'],1)
