@@ -30,7 +30,9 @@ def model_name(seed,size,mode):
     return pretrain.name(*spec)
 
 
-def prepare(key):
+def prepare(key,context="true"):
+    if context not in ('true','shift','empty'):
+        raise ValueError('unsupported context')
     rows=panel(key)
     info=[]
     cases=[]
@@ -39,9 +41,10 @@ def prepare(key):
         if blocked():
             raise SystemExit('paused')
         acts=propose(r,p,i)[0]['recent']
-        info.append(dict(site=digest(r,p),acts=acts,goal=r['goal']))
+        goal={'true':r['goal'],'empty':'','shift':rows[(i+257)%512][0]['goal']}[context]
+        info.append(dict(site=digest(r,p),acts=acts,goal=goal))
         for j,t in enumerate(acts):
-            if t and (v:=alpha.example(r['goal'],t)):
+            if t and (v:=alpha.example(goal,t)):
                 cases.append((i,j,v))
     return info,sorted(cases,key=lambda v:len(v[2][0]))
 
@@ -81,7 +84,9 @@ if __name__=='__main__':
     if torch.get_num_threads()!=3:
         raise ValueError('use three CPU threads')
     OUT.mkdir(exist_ok=True)
-    for key in PANELS:
-        info,cases=prepare(key)
-        for mode in MODES:
-            score(key,info,cases,int(sys.argv[1]),sys.argv[2],mode)
+    for context in sys.argv[3:] or ['true']:
+        for key in PANELS:
+            info,cases=prepare(key,context)
+            label=key if context=='true' else context+'-'+key
+            for mode in MODES:
+                score(label,info,cases,int(sys.argv[1]),sys.argv[2],mode)
