@@ -20,14 +20,26 @@ pool configs/sv2_c0_lr3.jsonl sv2-c0-lr3 6
 pool configs/sv2_c0_seed2.jsonl sv2-c0-seed2 6
 date > $R/SV2_TRAIN_DONE
 CK=$(python3 -c "import json;d=json.load(open('reports/science_v2/c0_lr_selection.json'));[print(d[f][s]) for f in ['D4','D8','R','G4'] for s in ['s1','s2']]")
+# Budget guard (owner, 20 Dec 15:0x: C0 cap raised to 36 GPU-h on swart). Logged C0 GPU-h + 0.7 h unlogged
+# debug/benchmark time + 1.2 h headroom for the next search must stay <= 36; otherwise stop and report.
+budget_ok() { python3 -c "
+import json
+t = sum(d.get('gpu_h', 0) for d in map(json.loads, open('/tmp/lvr-spongn/coordination/usage.jsonl'))
+        if d['name'].startswith('sv2') and d['start'] >= '2026-12-20')
+print('C0 GPU-h so far', round(t + 0.7, 2)); raise SystemExit(0 if t + 0.7 + 1.2 <= 36 else 1)"; }
 srch() {  # srch TAG RUN EXTRA
   [ -e $P2/dev_$1/auto_$2/DONE ] && return
+  budget_ok || fail "C0 budget guard: next search $1 $2 would exceed 36 GPU-h; stopped before it"
   $G --name "sv2c0-$1-$2" --hours 2 --isolated -- env NOWAIT=1 NSH=32 STATES=prefix GUARD=true EXTRA="$3" bash scripts/p2_dev.sh $1 auto:$R/$2
   [ -e $P2/dev_$1/auto_$2/DONE ] || fail "search $1 $2"
 }
+# Priority order (20 Dec): pass@1 -> S3 run a -> R at r = 6 (elasticity gate iii) -> S3 run b -> R at r = 2.
+RCK=$(for c in $CK; do case $c in sv2c0_R_*) echo $c;; esac; done)
 for c in $CK; do srch sv2c0_p1 $c '"k": 1'; done
-for rep in a b; do for c in $CK; do srch sv2c0_s3$rep $c '"reexpand": 2.0'; done; done
-for c in $CK; do case $c in sv2c0_R_*) for r in 6 2; do srch sv2c0_r$r $c "\"reexpand\": 2.0, \"r_test\": $r"; done;; esac; done
+for c in $CK; do srch sv2c0_s3a $c '"reexpand": 2.0'; done
+for c in $RCK; do srch sv2c0_r6 $c '"reexpand": 2.0, "r_test": 6'; done
+for c in $CK; do srch sv2c0_s3b $c '"reexpand": 2.0'; done
+for c in $RCK; do srch sv2c0_r2 $c '"reexpand": 2.0, "r_test": 2'; done
 date > $R/SV2_C0EVAL_DONE
 $PY scripts/sv2_c0_analysis.py > $R/c0_analysis.log 2>&1 || fail "C0 analysis script failed"
-echo "C0 evaluation searches complete; analysis next." | mail -s "[LVR] C0 evaluation searches done" work@sirawit.space
+echo "C0 evaluation searches complete; analysis in reports/science_v2/c0_results.json." | mail -s "[LVR] C0 evaluation searches done" work@sirawit.space

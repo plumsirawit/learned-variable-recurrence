@@ -196,3 +196,20 @@ bag-of-edges MLP ≤ 30% for h ≥ 2.
     (reports/capacity.md).
 - v2-B (after v2-A): learned depth policy (Gate I-A) with trace pretraining; Gate II/III only if
   Gate I passes H2a.
+
+## Science v2 C0 amendment: compute cap (2026-12-20 15:08 CET)
+
+The owner authorized raising the cumulative C0 budget from 20 to 36 GPU-h on swart, within the reservation ending
+22 Dec 2026. Scope to finish: the architecture comparisons (D4, D8, R, G4), independent seeds (2), verified-proof
+evaluation (pass@1, 2 S3 runs per checkpoint) and the R test-time depth sweep (r in {2, 6} vs r_bar = 3).
+Existing controls are unchanged: dev-NLL selection, the same lr grid per family, paired seeds, 710 dev theorems
+with harness v2, searches with the GPU alone, and the locked test and protected splits untouched. C1 stays subject to
+separate review.
+
+Execution changes, made before any search ran:
+- The searches are reordered by priority: pass@1, S3 run a, R at r = 6 (gate iii), S3 run b, R at r = 2.
+- A budget guard stops the chain before a search if logged C0 GPU-h + 0.7 h unlogged debug time + 1.2 h headroom
+  would exceed 36.
+- Searches use 32 CPU shards (swart has 128 cores; 16 on ribeiro) for every arm.
+- Runs started after 03:50 use per-block torch.compile: G4 and D4 lr selection, all 3e-3 runs and seed 2. This
+  is numerically equivalent up to bf16 noise (600-step benchmark: dev NLL 1.348 vs 1.355 eager).
