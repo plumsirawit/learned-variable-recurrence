@@ -1,8 +1,8 @@
-# Track D · 20 December 2026, 00:10 UTC
+# Track D · 20 December 2026, 01:15 UTC
 
 D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadmap](ROADMAP.md) · [Ledger](ledger.tsv) · [Runbook](../../track_d/README.md)
 
-**Current finding.** [Formal pretraining](training/recipes.md) improved action NLL at both widths. At 11M it increased applicability from 30 to 65 of 512, with two new proofs over controls. At 38M applicability moved from 33 to 39 with zero new proofs. Single seed. [Density](training/density.md), [AdamW replication](scaling/pretrain.md) and [width controls](scaling/width.md) follow under the amended cumulative 12-hour cap.
+**Current finding.** [E19](training/density.md) replicated higher action applicability with dense formal targets at 11M. [E20](scaling/pretrain.md) is testing a rate-sensitive 38M recovery on two further seeds. [E25](scaling/lean_throughput.md) validated 54 concurrent CPU checks. No increase to the 12-hour medium budget or the 72-hour cycle.
 
 ## Baselines
 

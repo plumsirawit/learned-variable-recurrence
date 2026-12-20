@@ -158,3 +158,15 @@ For E23, only after the E5 and prior medium tickets have released and the run de
 For the authorized E14 private handoff only, `THREADS=2 CORES=16-17 bash track_d/cpu.sh track_d.science_export` checks the eight original checkpoint digests and the alphabet, exports only inference state and validates exact FP32 equality. This step is local. The [Swart handoff](../reports/handoff/engineering_to_science/2026-12-20_swart.md) records actual transfer status.
 
 E24 requires the original E14 and E14c manifests. Run `THREADS=1 CORES=16-20 bash track_d/cpu.sh track_d.restarts names` once, then `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.restart_report` for controls. Run `bash track_d/next_series.sh` as the sole continuation of the existing E5 series. It waits for the final D0 report, executes one E24 generation ticket per confirmation seed, then invokes the main E23 series. Do not start an additional GPU series. CPU companions are `bash track_d/restart_watch.sh` and `bash track_d/joint_watch.sh main` on separate cores. Use `bash track_d/transfer_watch.sh` to summarize E20 after the final audit, then evaluate E21b. E24 uses disjoint replay cores and waits for generation receipts. Preserve caches and logs to resume.
+
+For the E25 CPU-only replay on this Ribeiro topology, use the following in a fresh artifact root containing the E14 and E17 inputs. The installer checks the measurements and refuses to overwrite a profile.
+
+```bash
+THREADS=1 CORES=0-15,21-29,34-63 bash track_d/cpu.sh track_d.lean_throughput 6 12 24 40 54
+THREADS=1 CORES=0-15,21-29,34-63,64-79,85-93,98-127 bash track_d/cpu.sh track_d.lean_throughput 72-smt 90-smt 54-repeat 40-repeat
+THREADS=1 CORES=6-11 bash track_d/cpu.sh track_d.lean_profile
+LVR_D_CPU_POOL=1 THREADS=1 CORES=6-11 bash track_d/cpu.sh track_d.lean_throughput 54-pool
+THREADS=1 CORES=10-11 bash track_d/cpu.sh unittest track_d/test_*.py
+```
+
+The shared limit affects only the opt-in CPU verifiers. Leave the profile immutable while any verifier is running. Reassess on any change in workload or host topology.

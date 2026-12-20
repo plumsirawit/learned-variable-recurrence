@@ -231,3 +231,7 @@ D1-E20-grid3	95963c3	complete	936.59	0.2661	958	17	4_fits	pretrain-tune3.log
 D1-E20-grid6	95963c3	complete	937.38	0.2660	958	17	4_fits	pretrain-tune6.log
 D1-E20-17-eval	95963c3	complete	7019.54	0	1335.08	17	3_new_selected	pretrain-17-eval.log
 D1-E14-export	cd13336	complete	10.50	0	10.31	-	8_inference_and_alphabet	science-export.log
+D0-E5-RL-3	b14e6db	complete	2854.54	0.6029	2170	-	244_attempted	four-RL-3.log
+D1-E25-physical	5939dc7	complete	2184.72	0	166.67	-	800_agree	lean-throughput.log
+D1-E25-smt	5939dc7	complete	2153.13	0	70.00	-	640_agree	lean-throughput-smt.log
+D1-E25-pool	5939dc7	complete	467.11	0	18.60	-	160_agree	lean-throughput-pool.log
