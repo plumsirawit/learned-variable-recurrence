@@ -40,3 +40,26 @@ Report sites with an apparent application, a confirmed open state, and an open s
 On the original panel all 292 positive scripts passed fresh suffix checks. At eight slots full versus recency reached 14 versus 8 with apply, 48 versus 45 with simp, and 55 versus 45 with interleaving. Full apply had four sites beyond E33 plus E39 All 4. Full simp added zero there. Four of the 14 apply proofs fell outside that larger portfolio, so even a low standalone rate can add useful coverage. Among the full apply successes, six had a confirmed open state before the automatic finisher. The corresponding count for simp was 21.
 
 E43b confirmed 879 open transitions of 963 apparent changes across proposals, excluding 84 with admission warnings. Three probes timed out and 19 had no eligible action. On sites unsolved by the relevant eight slots, full apply yielded 15 confirmed single-goal openings on ten sites. Full simp yielded 348 openings on 82 sites but only 98 distinct printed states counting each site separately. This is a large gap between an apparent opportunity to act and a distinct opportunity. A printed goal match cannot establish kernel-state equivalence. The second panel is still running.
+
+## Two-panel proof comparison
+
+First and last slot cumulative hits out of 512 sites. Values are main / additional. Each mixed arm takes four proposals of each tactic, interleaving them. New sites are beyond E33 plus E39 All 4, a more expensive combined portfolio.
+
+| Method | First | At eight | Beyond original controls | New sites |
+|---|---|---|---|---|
+| Apply recent | 4 / 7 | 8 / 13 | 2 / 9 | 1 / 8 |
+| Apply overlap | 2 / 5 | 10 / 15 | 6 / 9 | 3 / 7 |
+| Apply names | 6 / 6 | 11 / 15 | 5 / 10 | 4 / 9 |
+| Apply full | 6 / 7 | 14 / 16 | 7 / 11 | 4 / 9 |
+| Simp recent | 33 / 24 | 45 / 32 | 21 / 10 | 0 / 0 |
+| Simp overlap | 34 / 21 | 47 / 33 | 21 / 10 | 0 / 0 |
+| Simp names | 34 / 24 | 45 / 32 | 21 / 9 | 0 / 0 |
+| Simp full | 35 / 25 | 48 / 35 | 24 / 11 | 0 / 0 |
+| Mixed recent | 4 / 7 | 45 / 37 | 19 / 16 | 1 / 7 |
+| Mixed overlap | 2 / 5 | 49 / 40 | 22 / 17 | 2 / 7 |
+| Mixed names | 6 / 6 | 47 / 38 | 21 / 17 | 2 / 7 |
+| Mixed full | 6 / 7 | 55 / 43 | 25 / 18 | 3 / 7 |
+
+The full mix gained ten and lost zero versus recent on main, then gained seven and lost one on additional. File intervals were [0.72,3.35] and [0.19,2.28] percentage points. The latter comparison had paired exact p = .070 across the eight discordant sites. Against header overlap the mixed gains were six and three. These are many exploratory comparisons. **Most additional coverage came from including apply.** Full versus name-only apply found exactly the same number of extra sites outside the broad symbolic union. The evidence for improved kernel retrieval is stronger than the evidence for marginal new proofs.
+
+The runs took 38,764.77 / 41,713.37 CPU seconds in 1,578.58 / 2,010.07 wall seconds under shared load. The additional panel passed 230 independent suffix checks. Apply encountered one timeout slot on main and nine across strategies on additional. Timeouts are counted as failures, including repeated appearances of cached scripts. Simp had no recorded timeout.
