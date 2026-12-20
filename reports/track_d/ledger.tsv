@@ -425,3 +425,4 @@ D1-E43b-additional	0a45a0f	complete	5216.87	0	316.27	-	730_open_states	kernel-st
 D1-E44-additional	8210ead	complete	7557.59	0	317.7	-	156_branches_7_scripts	state-retrieval-additional.log
 D1-amend28	6c1f6a6	authorized	0	0	0	-	cap28_prior10.5500_58_tickets_no_reset_max50M	reports/track_d/README.md
 D1-cap28-tests	71a5346	complete	12.79	0	13.23	-	107_passed_62584_guarded_seconds	tests-amend.log
+D1-E47-plumbing	e592584	complete	546.67	0	21.64	-	192_paths_49_open_8_verified	search-lean-test.log
