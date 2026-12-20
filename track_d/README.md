@@ -185,3 +185,5 @@ E25b replays the entire original E24 identifier control after its receipt exists
 E27 uses additional dev sites. Run `THREADS=1 CORES=12 bash track_d/cpu.sh track_d.prospective freeze`, then `THREADS=5 CORES=6-11 bash track_d/cpu.sh track_d.prospective controls`. The companion `bash track_d/prospective_watch.sh` waits for the completed E20 and E23 evaluation receipts. Run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.prospective_report selected joint` for the combined readout after both stages.
 
 For the E27 decoder check use `THREADS=5 CORES=0-5 bash track_d/cpu.sh track_d.cpu_decode test` after the seed 29 E20 evaluation. Verify earlier CPU records against concurrent inference on four checkpoints.
+
+After the completed E20 readout run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.pretrain_table` for the TSV. Each phase has a first and last probe. The phase mean and endpoint metrics repeat on both lines.

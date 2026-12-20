@@ -542,3 +542,7 @@ ec7c74e5ab4c93ff7892ed95ff702c6bcbd188ff0d80095c196b342c483372ac  cpu-decoder-te
 4ed3291a862c0a9ba43d1d743b9aa255a6fd3427b565ad6eb6e900ed51424f9b  cpu-decoder-test/pretrain-large-C-29-3.cpu.json
 0c59626546925febb35a35e6f8395e04cd9891ec7c7a08de9b263bceb923a8d0  cpu-decoder-test/pretrain-large-T-29-3.cpu.json
 10537ce4092ceaf3e5d23a57817650f364073df72bbd6d6f1e083add43b07406  cpu-decoder-test/pretrain-pilot-T-29-6.cpu.json
+3c8f317005bc6431e353f3b48a882c28c74f93e0f1cb323bf6315966d4a30a49  valid-four/Distill-draw3/summary.json
+2756032d5f0d8ebd689cbf880a4218a10ce19f4c180d6ba2cbf8d202e97f4f2f  four-report-3.json
+d2b50ee1a960cfbe52307ef50abb7ec3596eb48d9fde858ab28b444607c17149  pretrain-final.json
+7011b71f51479fc1e9904c92c6c02a6fcfbf5d1e11d745f3f8a8c93283069c74  capacity/panel/transitions-v1/pretrain-41.json
