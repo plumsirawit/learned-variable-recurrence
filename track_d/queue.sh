@@ -104,6 +104,8 @@ case "${1:-mixed}" in
   kernel-pilot-29|kernel-pilot-41|kernel-large-29|kernel-large-41) hours=0.5; module=track_d.kernel_fit; job="d1-medium-$1" ;;
   policy-pilot-29|policy-large-29|policy-large-41|policy-pilot-41) hours=0.3; module=track_d.policy_fit; job="d1-medium-$1" ;;
   rescore-pilot-29|rescore-large-29|rescore-large-41|rescore-pilot-41) hours=0.3; module=track_d.policy_score; job="d1-medium-$1" ;;
+  contextfit-pilot-29|contextfit-large-29|contextfit-large-41|contextfit-pilot-41) hours=0.16; module=track_d.context_adapt; job="d1-medium-$1" ;;
+  contextdraw-pilot-29-[01]|contextdraw-large-29-[01]|contextdraw-large-41-[01]|contextdraw-pilot-41-[01]) hours=0.16; module=track_d.context_draws; job="d1-medium-$1" ;;
   repeatcheck-29|repeatcheck-41) hours=0.3; module=track_d.repeat_check; job="d1-medium-$1" ;;
   curricula-29-[01]|curricula-41-[01]) hours=0.5; module=track_d.curriculum_draws; job="d1-medium-$1" ;;
   restart-29|restart-41) hours=0.5; module=track_d.restart_decode; job="d1-medium-$1" ;;

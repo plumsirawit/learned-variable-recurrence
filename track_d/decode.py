@@ -63,7 +63,7 @@ def decode(model,alphabet,goals,seed,stop,limit=128):
     return results,len(raw)*len(generated)
 
 
-def main(plans=None,budget=1550,*,support_fn=support,output=OUT):
+def main(plans=None,budget=1550,*,support_fn=support,output=OUT,view=None):
     start()
     check_lock()
     if pids():
@@ -83,6 +83,7 @@ def main(plans=None,budget=1550,*,support_fn=support,output=OUT):
             run,=[s for s in report['selected'] if s.startswith(arm+'-')]
             plans.append((arm,run,20261220))
     for arm,run,base in plans:
+        current=rows if view is None else view(arm,rows)
         if guard.stop():
             raise SystemExit('stopped')
         meta=json.loads((ROOT/run/'summary.json').read_text())
@@ -94,7 +95,7 @@ def main(plans=None,budget=1550,*,support_fn=support,output=OUT):
         model=load(run).cuda()
         for off in range(0,len(ids),8):
             group=ids[off:off+8]
-            goals=[rows[i][0]['goal'] for i in group]
+            goals=[current[i][0]['goal'] for i in group]
             seed=base+off
             dest=folder/f'batch-{off}.json'
             key=sha(json.dumps([arm,checkpoint,goals,seed]).encode())

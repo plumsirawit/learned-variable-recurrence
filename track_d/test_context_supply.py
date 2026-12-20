@@ -43,3 +43,13 @@ class TestContextSupply(unittest.TestCase):
             self.assertNotIn('accuracy',stats['records'][-1])
             x,y=[torch.load(p/'last.pt',weights_only=True) for p in (a,b)]
             self.assertTrue(all(torch.equal(v,y['model'][k]) for k,v in x['model'].items()))
+
+    def test_prompt_view(self):
+        from .context_draws import view,tag
+        d={'main':[dict(goal='g',context='[x]\n')]}
+        for arm,goal in [('G','g'),('L','[x]\ng')]:
+            name=tag('main','large',41,arm,1)
+            self.assertEqual(view(name,d)['0'][0]['goal'],goal)
+        self.assertEqual(d['main'][0]['goal'],'g')
+        with self.assertRaises(ValueError):
+            tag('test','large',41,'L',1)
