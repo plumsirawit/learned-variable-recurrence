@@ -354,3 +354,9 @@ D1-E36-256	292be88	complete	7403.68	0	145.53	-	17_extra_paired	supply-local-256.
 D1-E36-confirm256	094a260	complete	55.46	0	30.21	-	18_scripts_17_sites	confirm-local-256.log
 D1-E36-2048	292be88	complete	47687.53	0	1397.72	-	111_extra_paired	supply-local-2048.log
 D1-E36-confirm2048	094a260	complete	282.66	0	127.71	-	129_scripts_111_sites	confirm-local-2048.log
+D1-E30-29-0	52d7ede	complete	740.61	0.2196	790	29	2428357_tokens	curricula-29-0.log
+D1-E30-41-0	52d7ede	complete	761.70	0.2279	820	41	2694935_tokens	curricula-41-0.log
+D1-E30-41-1	52d7ede	complete	770.84	0.2304	829	41	2710425_tokens	curricula-41-1.log
+D1-E30-29-1	52d7ede	complete	746.48	0.2229	803	29	2456128_tokens	curricula-29-1.log
+D1-E37-pilot	dd7607c	complete	17.48	0	17.59	-	108_possible_pairs	local-policy-smoke.log
+D1-E37-inputs	dd7607c	complete	15.48	0	15.51	-	9307_candidates	policy-slates.log

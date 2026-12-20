@@ -111,3 +111,7 @@ See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) conf
 ## 08:54 UTC · Matched training and useful ranking
 
 [E23 long](scaling/joint.md) recovered predictive quality at 11M and gained one to four proofs relative to 38M broad across panels, with 49% higher elapsed training time. [E29b](scaling/kernel.md) shows a width gap in applicability but an uncertain kernel curriculum effect on proofs. [E34](scaling/prefix_ranking.md) improved first-slot coverage on both panels across all twelve models at roughly the same verification calls, with no clear width winner. E34b negative controls and E30 sampling are in progress. Completed usage 19.1424 GPU hours overall, 9.4740 medium and 285.61 recorded CPU hours.
+
+## 09:51 UTC · Stronger control and supervised adaptation
+
+[E35](scaling/lexical_ranking.md) showed that exact name matching in the goal closes most of the first-slot gap to E34 at very low CPU cost. [E36](training/local_supply.md) found 111 training roots in 2,048 with a verified alternative outside both plain controls and a failed competitor. All 129 qualifying successes passed the independent check. Complete the 16,384 training-root inventory. [E37](training/local_policy.md) is queued behind it and D0 draw eight, conditional on data checks and the GPU guard. E30 generation took .9008 exclusive hours with CPU verification in progress. Total completed GPU hours 20.0432, including 10.3748 medium. Science reviewed through 134ba54.
