@@ -127,4 +127,5 @@ case "$job" in
     left=$(THREADS=1 CORES=30 bash track_d/cpu.sh track_d.capacity remaining)
     if test "$left" -lt 180; then echo "Insufficient medium-scale budget" >&2; exit 2; fi ;;
 esac
+python3 -m track_d.idle
 exec taskset -c 30-33 python3 "$LVR_COORD/gpucoord.py" run --agent codex --name "$job" --hours "$hours" --isolated --sentinel-dir "$PWD" -- "$DROOT/env/bin/python" -u -m "$module" "${1:-mixed}"
