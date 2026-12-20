@@ -1,0 +1,42 @@
+{
+ "B": 4,
+ "T": 512,
+ "R_train_E_r": 2.9775120077156494,
+ "D4": {
+  "n_params": 5072320,
+  "block_apps": 4,
+  "fwd_flops_per_token": 12731520.0,
+  "train_flops_per_token": 39505280.0
+ },
+ "D8": {
+  "n_params": 10004160,
+  "block_apps": 8,
+  "fwd_flops_per_token": 25183360.0,
+  "train_flops_per_token": 78171520.0
+ },
+ "R_r2": {
+  "n_params": 5072320,
+  "block_apps": 6,
+  "fwd_flops_per_token": 18957440.0,
+  "train_flops_per_token": 58838400.0
+ },
+ "R_r3": {
+  "n_params": 5072320,
+  "block_apps": 8,
+  "fwd_flops_per_token": 25183360.0,
+  "train_flops_per_token": 78171520.0
+ },
+ "R_r6": {
+  "n_params": 5072320,
+  "block_apps": 14,
+  "fwd_flops_per_token": 43861120.0,
+  "train_flops_per_token": 136170880.0
+ },
+ "G4": {
+  "n_params": 5072320,
+  "block_apps": 4,
+  "fwd_flops_per_token": 12731520.0,
+  "train_flops_per_token": 39505280.0
+ },
+ "R_train_flops_per_token_expected": 77736756.94660757
+}
