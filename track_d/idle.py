@@ -11,7 +11,11 @@ def busy():
                                        timeout=10,text=True).strip()
     if sample('compute-apps=pid'):
         return True
-    return int(sample('gpu=utilization.gpu'))>5
+    if int(sample('gpu=utilization.gpu'))<=5:
+        return False
+    # Utilization is sampled over an interval and can outlive a finished job.
+    time.sleep(3)
+    return bool(sample('compute-apps=pid')) or int(sample('gpu=utilization.gpu'))>5
 
 
 def wait(sample=busy,sleep=time.sleep):
@@ -21,7 +25,7 @@ def wait(sample=busy,sleep=time.sleep):
         if blocked():
             raise SystemExit('stopped')
         if not (COORD/'PAUSE_GPU').exists() and not sample():
-            if not waiting:
+            if not waiting and not blocked() and not (COORD/'PAUSE_GPU').exists():
                 return
             sleep(10)
             if not blocked() and not (COORD/'PAUSE_GPU').exists() and not sample():

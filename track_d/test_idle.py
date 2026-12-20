@@ -17,3 +17,14 @@ class TestIdle(unittest.TestCase):
     def test_pause(self,blocked,start):
         with self.assertRaises(SystemExit):
             idle.wait(lambda: False)
+
+    @patch.object(idle.time,'sleep')
+    @patch.object(idle.subprocess,'check_output')
+    def test_lag(self,query,sleep):
+        query.side_effect=['','95','','0']
+        self.assertFalse(idle.busy())
+        sleep.assert_called_once_with(3)
+        query.side_effect=['','95','1234']
+        self.assertTrue(idle.busy())
+        query.side_effect=['1234']
+        self.assertTrue(idle.busy())
