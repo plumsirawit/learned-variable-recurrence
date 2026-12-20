@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-20 01:54 CET: **On swart.** Data copy verified (25 GB, checksums OK, run dirs complete); venv + CUDA, Lean/Mathlib REPL and a CPU search shard OK. Missing: the 8 Track D E14 checkpoints (cannot ssh to ribeiro). The swart GPU is shared with another user's long training run (16.7 GB, 100% util), so search isolation is not available. Details: reports/MIGRATION_ribeiro_to_swart.md.
 - 2026-12-20 01:49 CET: **MACHINE MOVE ribeiro → swart (owner).** My ribeiro chains are stopped (E14 search 1 of 8 done; C0 throughput not started). Copy plan and first steps: reports/MIGRATION_ribeiro_to_swart.md.
 - 2026-12-19 23:56 CET: Daily summary emailed; backup /tmp/lvr-spongn/backups/lvr-20261219.tar.gz (432 MB, sha256 a15e8df9...). C0 throughput and E14 chains still share-gated (claude 0.51).
 - 2026-12-19 23:06 CET: **S3 CONCLUDED (R = 2, pre-registered).** Re-expandable search 140 / 153 (mean 146.5) vs C 87.7 (p < 5e-6) at 7.9x Lean calls and ~16x wall time. Budget-matched: a mixed-policy portfolio of independent runs wins (>= 164 at ~8 runs, half the wall time); pure same-policy restarts roughly tie (~143, extrapolated). Recommendation to Track D: restart/diversify when the frontier empties; compare search changes against budget-matched repeats (handoff search_budget.md, now FINAL).

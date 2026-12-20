@@ -60,3 +60,21 @@ That is about 27 GB in all. Check free space in swart's /tmp first.
 3. venv: import torch and check torch.cuda.is_available(). Run a CPU bf16 smoke test and one tiny m4_search shard
    (GPU-job preflight rule).
 4. tmux session lvr-jobs on swart. Resume the loop from reports/STATUS.md.
+
+## Arrival check on swart (2026-12-20 01:54 CET)
+- The repo is clean and in sync with origin/main. Memory is present (NFS home).
+- /tmp/lvr-spongn is 25 GB, matching the planned copy.
+  - Per-directory sizes match ribeiro (runs_m4 1.1G, runs_p2 49M, premises 1.9G, lean 3.4G, venv 3.6G, backups 7.4G, …).
+  - Backups lvr-20261218/19 pass sha256 -c.
+  - S3, R-tok and E14 run dirs are complete (710 results per policy, DONE present).
+- venv: Python 3.12.3, torch 2.15.0+cu132, CUDA available (L40S).
+- Lean REPL + import Mathlib: OK. A CPU m4_search shard with policy rtok_C_lr0.001 (prefix states, +auto) ran with rc 0.
+- coordination/ on swart: ribeiro history moved to coordination/ribeiro_archive/; targets reset to science-only.
+- **Missing:** the 8 Track D E14 checkpoints (/tmp/lvr-spongn/track-d/*/last.pt). These are needed for the
+  remaining 7 B1-E14 searches. Swart cannot ssh to ribeiro (no key), so they must be copied from the ribeiro side
+  or via the owner.
+- Intentionally not copied: models/ (Goedel 8B), pipcache/, venv_vllm/. Also not copied: the stray /tmp copy of
+  setup_lean.sh (the repo has scripts/setup_lean.sh).
+- **Swart GPU is shared with another user:** a training process of another account has run for ~29 h, using 16.7 GB
+  and 100% utilization. About 29 GB is free. Wall-clock search results on swart are therefore not isolated, and
+  they are not comparable with ribeiro timings until this is resolved with the owner.
