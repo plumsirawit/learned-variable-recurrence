@@ -452,3 +452,5 @@ D1-E49-bundle	59dc909	complete	10.75	0	10.76	-	15513_rows_matched_labels	type-su
 D1-E49-preflight	59dc909	complete	3.53	0	3.55	-	2_seeds_equal_lengths	type-adapt.log
 D1-E49-regression	59dc909	complete	4.59	0	4.6	-	E46_preflight	context-regression.log
 D1-E49-tests	59dc909	complete	13.82	0	14.32	-	113_passed	tests-e49.log
+D1-E50-smoke	a0faa4a	complete	5.31	0	5.38	-	199_raw_pairs	subterms-smoke.log
+D1-E50-sample	a0faa4a	complete	79.36	0	22.03	-	15350_raw_pairs	subterms-sample.log
