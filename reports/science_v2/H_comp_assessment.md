@@ -108,3 +108,49 @@ Candidate: extend the v2-D braid/AC rewriting environment (verifier, P/W heads, 
 3. **Ask Track D** (handoff, not a request to build anything new): whether their Goedel-V3 import can expose
    helper-lemma boundaries (statement, proof span) per trajectory. That is all tier 2 would need from them.
 4. **Compute:** tier 1 ≈ 2–4 GPU-h. I will propose it with C1 for review; it is not under the C0 authorization.
+
+## 6. Prioritization gate (added 20 Dec ~22:30, after the external audit; research_gate.md)
+
+1. **Mechanism.** Whether weight-tied iteration plus procedure-level supervision gives *systematic* reuse of learned
+   procedures, i.e. generalization to unseen combinations rather than interpolation within seen ones.
+2. **Scale relevance and reversal risks.**
+   - **For:** composition of known lemmas into new proofs is the central difficulty of research-level proving, and
+     agentic provers (Goedel-V3) already produce helper-lemma decompositions. A positive result would say which
+     supervision format to extract from such data.
+   - **Against, and the reasons it may reverse:**
+     1. Large dense models may learn composition from data diversity alone. Many synthetic compositional gaps close
+        with scale and diversity, so a small-model architecture effect may not survive.
+     2. Our earlier synthetic wins (v2-C, D2c) relied on locality and hand-coded structure. Synthetic procedure
+        libraries make composition boundaries explicit in a way Lean proofs do not.
+     3. D1 showed recurrence does not help when the bottleneck is error compounding, which is a large part of
+        long Lean proofs.
+3. **Decision changed.**
+   - A tier-1 positive with a clear interaction would justify asking Track D for helper-lemma boundaries and a
+     tier-2 Lean test.
+   - A tier-1 null would archive the recurrence side of H-comp. The supervision side would continue inside B2, and
+     no Track D work would be requested.
+   - If tier 1 cannot discriminate (both architectures at ceiling or floor), it changes nothing. That risk must be
+     removed in the pilot by calibrating difficulty first.
+4. **Cost and stopping.**
+   - Tier 1: ≤ 4 GPU-h, 3 seeds.
+   - Stop after a ≤ 0.5 GPU-h calibration if no k achieves 20–80% for D × s0 (no discriminating regime).
+   - Otherwise one full run, then the pre-specified verdict in §4.
+
+**Independent research value.**
+- The part that B2 and C1 do not already cover is the **held-out-composition split**. Neither B2 (objectives on
+  natural dev data) nor C1 (scaling on natural dev data) separates in-distribution difficulty from compositional
+  novelty.
+- If C0 shows no R advantage, H-comp's architecture factor has low prior. Its supervision factor can then be tested
+  more cheaply as a B2 arm with a composition-stratified dev analysis. That uses no new compute: only a re-analysis
+  of B2's searches, grouping dev theorems by whether their proofs combine tactic families seen apart.
+
+**Limits of synthetic transfer (to state in any request):**
+1. Procedure identity is given in the synthetic domain but must be inferred in Lean.
+2. The synthetic verifier is exact and cheap; Lean feedback is slower and partial.
+3. Small alphabets and fixed move sets favour local, recurrent inductive biases, so a win may reflect the domain's
+   locality (as in D2c), not composition.
+4. Effect sizes on synthetic tasks have not predicted Lean effect sizes in this programme: the v2-C successes did not
+   transfer as prover gains.
+
+**Current request: none.** H-comp is re-assessed after C0 and B2. The cheapest informative step is the zero-compute
+composition-stratified analysis of B2's dev searches.
