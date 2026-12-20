@@ -99,3 +99,7 @@ See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) conf
 ## 06:29 UTC · Development sensitivity
 
 [E27](scaling/prospective.md) completed the E23 main replication. Repeated exposure again improved applicability, while the four losses in broad versus narrow proof counts did not replicate consistently. [E30](scaling/curriculum_search.md) is scheduled to compare both streams of eight attempts for every E23 and E29b policy against common controls. Completed usage 245.65 reported CPU hours, 16.6147 GPU hours overall, 7.8381 medium. No additional evaluation splits opened.
+
+## 07:19 UTC · Reference-assisted actions and data planning
+
+[Human identifiers](scaling/action_support.md) supplied to simp added 62 strict proofs per panel over automation, versus 5 / 4 using only the subset visible in the model input. This diagnostic uses reference labels. [E33](scaling/local_retrieval.md) tests deployable earlier-file retrieval. [E31b](datasets/definitions.md) puts distinct dense input supply for the proposed 12,000-step tail at 75.17M before final effectiveness selection. The larger pilot remains deferred. [Kimina](baselines/depth.md) reached 117 / 133 on Valid at five draws, with eight queued. E29b first pair completed. Completed spend 17.6695 GPU hours overall, 8.0011 medium and 252.63 recorded CPU hours. Science review through 134ba54.

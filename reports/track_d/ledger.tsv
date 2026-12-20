@@ -313,3 +313,5 @@ D0-E6-RL-5	9b4b855	complete	2276.91	0.4416	1590	-	244_attempted	depth-RL-5.log
 D0-E6-report5	9b4b855	complete	6.23	0	6.24	-	verified_117_133	depth-5.json
 D1-E32-main	b643d41	complete	7078.17	0	197.53	-	128_human_62_name_extras	action-support-main.log
 D1-E32-additional	b643d41	complete	7418.92	0	258.37	-	111_human_62_name_extras	action-support-additional.log
+D1-E29b-pilot29	7977abd	complete	572.80	0.1630	586	29	2_fits	kernel-pilot-29.log
+D1-E29b-pilot29-eval	7977abd	complete	5164.24	0	330.25	29	2_evaluated	kernel-pilot-29-eval.log
