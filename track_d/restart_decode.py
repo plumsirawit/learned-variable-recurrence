@@ -42,6 +42,10 @@ def generated(tag,tasks):
         from .curriculum_draws import plans as extended
         trials=extended(seed,int(tag.split('-')[3]))
     _,run,base=next(z for z in trials if z[0]==tag)
+    return read_batches(tag,tasks,run,base,OUT)
+
+
+def read_batches(tag,tasks,run,base,folder):
     checkpoint=sha((ROOT/run/'last.pt').read_bytes())
     keys=list(tasks)
     result={}
@@ -50,7 +54,7 @@ def generated(tag,tasks):
         group=keys[off:off+8]
         goals=[tasks[k][1]['goal'] for k in group]
         key=sha(json.dumps([tag,checkpoint,goals,base+off]).encode())
-        batch=read(OUT/tag/f'batch-{off}.json')
+        batch=read(folder/tag/f'batch-{off}.json')
         if (batch['key']!=key or batch['checkpoint']!=checkpoint or batch['ids']!=group or
             batch['seed']!=base+off or batch['run']!=run or batch['arm']!=tag):
             raise ValueError('draw mismatch')
