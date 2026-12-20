@@ -252,3 +252,6 @@ D1-E20-reference	95963c3	complete	655.91	0.1869	673	29	2_fits	pretrain-reference
 D1-E27-controls	17cfb36	complete	14070.39	0	436.14	-	75_union	prospective-controls.log
 D1-E27-baseline	71fefc6	complete	5.16	0	5.17	-	512_sites	prospective-baseline.json
 D1-E27-warnings	17cfb36	complete	11.52	0	11.56	-	4_warnings_reproduced	check-e27-warnings2.log
+D1-E20-confirm41	95963c3	complete	938.26	0.2665	960	41	4_fits	pretrain-confirm41.log
+D1-E20-29-eval	5939dc7	complete	13669.88	0	1266.95	29	3_selected_2_reference	pretrain-29-eval.log
+D1-E27-decode-test	5dd5a01	complete	160.52	0	16.31	29	128_records_identical	cpu-decoder-test.log

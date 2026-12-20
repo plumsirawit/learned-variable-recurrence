@@ -19,3 +19,7 @@ Manifest digest ba9ad08471c69122f7ee533bdf15cd89c8d70342fe369da267f4080e1d0adcd3
 ## Controls before model comparison
 
 All 512 probes ran. The finisher by itself solved 50. The full control union solved **75/512**. The first identifier action produced 224 audited changed open states, 14 direct proofs and 35 with the follow-up. Aesop produced 183, 44 and 50 respectively. One site can contribute to several arms. Of 688 unique candidate open transitions, 641 were confirmed, 41 had admission warnings and six produced other errors. Four additional fresh CLI spot checks of the first four flagged aesop cases reproduced the declaration warning verbatim. An open goal with a warning receives no credit. No direct or postlude check timed out. The complete control sweep including the finisher and open audit took 436.14 wall seconds and 14,070.39 CPU seconds.
+
+## CPU generation
+
+In E20 seed 29, the three selected checkpoints took about 576 wall seconds in serial generation and metrics compared with 106 s in the shared root-check sweep. For E27 use an independent CPU subprocess per checkpoint, still at five threads, batch 16, FP32 and the same greedy decoder. The first 32 E14 sites at each of four seed 29 checkpoints reproduced all 128 earlier records exactly in 16.31 s total wall time, 160.52 CPU s including process setup. Assign 4–6 disjoint six-core groups per sweep. No overlap with the four reserved training cores. Require matching per-model prediction digests before submitting the verification slate.
