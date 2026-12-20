@@ -72,3 +72,7 @@ The [owner amendment](README.md) supersedes the four-hour ceiling and earlier cl
 ## 20 December · Second day
 
 Use the [24-hour review](interim_24h.md) as the next decision point. Complete the paired [fresh-site replication](scaling/prospective.md), E21b, D0-E5, [E24](scaling/restarts.md) and [E23](scaling/joint.md). Validate recovery at realistic width under the same medium budget. Keep external data quarantined. Extend data or search only if expected information per unit time justifies the cost. Report automation-conditional successes and raw verified results separately. Preserve the original cycle end, common lock and protections on reserved evaluations.
+
+## 20 December · Proof-artifact test
+
+The [E29 inventory](datasets/kernel_text.md) adds 44.35M positions of alternative renderings of the E16 theorem pool. The [E29b curriculum comparison](scaling/kernel.md) tests fixed pool replacement and expansion to 93.32M positions at identical exposure and common supervision. Charge all E29b fits to the medium-scale budget. Run after E23 main and the E6 batch pilot. Keep external ports separate.

@@ -280,3 +280,9 @@ D1-E29-smoke	0a32d97	complete	4.69	0	4.87	-	20_rendered	kernel-smoke.log
 D1-E29-sample	0a32d97	complete	34.51	0	10.59	-	2044_retained	kernel-sample.log
 D1-E29-inventory	0a32d97	complete	947.30	0	200.51	-	66972_sources	kernel-all.log
 D1-E29-check	3739289	duplicates	19.85	0	20.08	-	11_duplicates	kernel-pool.log
+D1-E29-pool	86b4da7	complete	20.67	0	20.92	-	86612_unique_blocks	kernel-pool2.log
+D1-E29-overlap	86b4da7	complete	9.72	0	9.91	-	0_shared_blocks	kernel-overlap.log
+D1-E29b-build	7977abd	complete	39.23	0	22.78	29,41	2_schedules	kernel-plan.log
+D1-E29b-audit	7977abd	complete	12.48	0	11.53	29,41	reassembled	kernel-audit.log
+D1-E23-pilot29	8998c5d	complete	872.80	0.2478	892	29	3_fits	joint-pilot-29.log
+D1-E23-pilot29-eval	5939dc7	complete	7938.55	0	804.75	29	3_evaluated	joint-pilot-29-eval.log
