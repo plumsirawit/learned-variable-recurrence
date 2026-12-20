@@ -27,8 +27,8 @@ Then copy only the 8 Track D E14 checkpoints the B1-E14 searches read (read-only
 
     for n in wide-T-10 capacity-large-17-10 capacity-reference-29-10 capacity-large-29-10 \
              wide-T-3 capacity-large-17-3 capacity-reference-29-3 capacity-large-29-3; do
-      mkdir -p /tmp/lvr-spongn/track-d/\$n
-      rsync -a ribeiro:/tmp/lvr-spongn/track-d/\$n/last.pt /tmp/lvr-spongn/track-d/\$n/
+      mkdir -p /tmp/lvr-spongn/track-d/$n
+      rsync -a ribeiro:/tmp/lvr-spongn/track-d/$n/last.pt /tmp/lvr-spongn/track-d/$n/
     done
 
 That is about 27 GB in all. Check free space in swart's /tmp first.
