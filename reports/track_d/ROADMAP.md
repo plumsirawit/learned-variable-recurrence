@@ -88,3 +88,7 @@ The [E29 inventory](datasets/kernel_text.md) adds 44.35M positions of alternativ
 ## 20 December · Matched cost and second-panel replication
 
 [D0-E7](baselines/budgets.md) reconciled seven prospective draws under token, padded position and time budgets. Continue only the planned subset at 16. Prioritize [E37](training/local_policy.md) with the [linear control](training/pair_control.md), then [E41](scaling/replicate_search.md) if the guard permits. [E39](scaling/premise_groups.md) will estimate whether grouping more names is a cheaper option. Reassess pilot evidence against actual marginal costs.
+
+## 20 December · Using earlier names
+
+[Kernel dependency selection](training/kernel_retrieval.md) supplied an inexpensive ordering for earlier theorems. [Two-step search](scaling/state_retrieval.md) exposed substantial repeated states. [E46](training/context_generation.md) follows E41 with matched human and verified targets across goal-only and augmented input, without new architecture. Recheck transfer to first-action validity, confirmed open states, verified completions and incremental yield before considering further spending.
