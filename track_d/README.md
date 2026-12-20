@@ -1,5 +1,7 @@
 # Track D runbook
 
+**Current owner authorization, 20 December 2026 at 16:15 UTC.** D0/D1 only on Ribeiro through 22 December 02:44 UTC. The cumulative medium budget is 28 exclusive GPU-hours including prior charges. Student training is capped at 50M parameters. Preserve the common lock, workload checks, all safety controls and evaluation boundaries. Full available CPU and RAM are authorized. Historical lower limits below are superseded. See [Section 0](../reports/track_d/README.md).
+
 Use the independent clone in /tmp/lvr-spongn/track-d/repo only during the [authorized cycle](../reports/track_d/README.md). Run from its root. Private environment created with Python 3.12.3 via `python3 -m venv --without-pip ../env`. Its site-packages/readonly.pth points at the host venv_vllm Python 3.12 site-packages for read-only use. Set PYTHONDONTWRITEBYTECODE=1. Torch 2.14.0, Transformers 5.25.1, NumPy 2.3.5. All caches and results stay outside Git. CPU scripts use affinity and bounded threads. Host EPYC 7763, 64 cores, 503 GiB RAM, L40S 46068 MiB. Lean and data revisions are in the data register.
 
 ```bash
@@ -131,7 +133,7 @@ THREADS=2 CORES=6-8 bash track_d/cpu.sh track_d.density_audit
 
 Launch `bash track_d/density_series.sh` once in the Track D tmux namespace. It waits for the last D0-E5 report and submits serial, isolated GPU tickets. The companion `bash track_d/density_watch.sh` waits for E17 CPU completion and the matching training receipt before evaluating. Run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.density_report 17` or use 29 to rebuild each result from cached verification. Preserve the data files for resume.
 
-The 21:12 UTC amendment gives E19 priority after Distill draw 2 when `priority-density` exists under the Track D artifact root. Its normal post-E5 waiter skips completed seeds. The amended 12-hour cap includes the original tickets, E19 and all new tickets prefixed `d1-medium-`. Check remaining guarded seconds with `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.capacity remaining`. Use one serial queue only.
+The 21:12 UTC amendment gives E19 priority after Distill draw 2 when `priority-density` exists under the Track D artifact root. Its normal post-E5 waiter skips completed seeds. The current 28-hour cap includes the original tickets, E19 and all new tickets prefixed `d1-medium-`. Check remaining guarded seconds with `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.capacity remaining`. Use one serial queue only.
 
 ## E20 tuned paired replication
 

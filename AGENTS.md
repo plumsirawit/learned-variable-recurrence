@@ -1,5 +1,7 @@
 # Track D engineering
 
+**Current owner authorization, 20 December 2026 at 16:15 UTC.** D0/D1 only on Ribeiro through 22 December 02:44 UTC. The cumulative medium budget is 28 exclusive GPU-hours including prior charges. Student training is capped at 50M parameters. Preserve the common lock, workload checks, all safety controls and evaluation boundaries. Full available CPU and RAM are authorized. Historical lower limits below are superseded. See [Section 0](reports/track_d/README.md).
+
 Only D0 and D1 are active under [Section 0](reports/track_d/README.md). Follow its limits, check the deadline and controls before work, and write only to the independent Track D workspace and branch. Keep locked evaluations and Track C reserves closed. Never commit data, weights, contacts or secrets. Send owner milestones privately using the authorized reporting route. No additional agents.
 
 ## Historical instructions on track-d-plan (superseded within Section 0)

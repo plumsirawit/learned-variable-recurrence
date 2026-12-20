@@ -147,3 +147,7 @@ The 23-second lock interval is conservatively charged as .0063 medium GPU hours 
 ## 15:38 UTC · Proof supply and action representation
 
 [E42](training/group_supply.md) added 342 distinct paired training prompts, bringing the union to 1,282, for 63.5 incremental CPU hours. [E43](training/kernel_retrieval.md) improved earlier theorem selection on a conditional training-file holdout. Using apply added 4 / 9 sites beyond an enlarged local simp portfolio. [E44](scaling/state_retrieval.md) found only one / zero net gains beyond the broad union from conditioning mixed search on the changed state. [E45](training/visible_names.md) recovered 3,571 sites with a missing human argument. [E46](training/context_generation.md) will test whether those inputs help verified free generation. Main reviewed through 095db41. Completed tickets sum to 24.0862 GPU hours, including 10.5500 medium. Depth draws after eight will enter the ledger on full stage reconciliation. CPU ledger 605.60 hours through E42–45 and E46 preflight.
+
+## 16:15 UTC · Owner amendment
+
+Medium allowance raised to 28 cumulative exclusive GPU hours. The 58 earlier charges total 10.5500 hours including the abort and readiness check. Remaining 17.4500 before guard reserves. No budget reset. Deadline unchanged at 22 December 02:44 UTC, operational cutoff 02:39. Training above 50M is excluded. The next owner assessment is planned for 21 December around 08:00 CET.

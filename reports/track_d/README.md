@@ -32,6 +32,12 @@ The owner separately approved a private transfer to the owner's Swart account of
 
 Sirawit Pongnakintr authorizes full available CPU, RAM and GPU capacity on Ribeiro, lifting the former 24-core and 160 GiB limits. Optimize parallel Lean throughput while preserving verification integrity. Respect other workloads, machine limits, the common GPU lock and safety checks. This changes available parallelism only. The cumulative 12-hour medium budget, student scope, evaluation protections, STOP and PAUSE controls and cycle deadline remain unchanged. Claude operates independently on Swart.
 
+### Owner budget and overnight priorities · 20 December 2026, 16:15 UTC
+
+Sirawit Pongnakintr raises the cumulative medium-scale allowance to **28 exclusive GPU-hours** inclusive of all prior charges. The 58 completed medium tickets through E37 used 10.5500 hours, leaving 17.4500 before rounding and shutdown reserves. This replaces the 12-hour ceiling only. Codex may use all available Ribeiro CPU, RAM and GPU capacity under existing locks, pause and stop controls and independent workload checks. The deadline stays **22 December 2026 at 02:44 UTC**. No training students above **50,000,000 parameters** without separate explicit approval. A 100–150M pilot remains a design exercise only. Keep D0/D1 boundaries, existing baseline sub-budgets, protected splits and all 501 reserves. No extra machines, reservations, agents or publication.
+
+Finish E41 and E46, then prioritize integrated multistep proof search and comparisons at matched Lean calls, inference and elapsed budgets. Investigate names, types, local information, verified trajectories, screened corpus expansion and pilot infrastructure. Compare practical gains over simple controls. Do not duplicate Claude's architectural work. Preserve negative evidence. Report to the owner on the morning of 21 December in Zurich. Avoid spending the allowance merely to reach the cap.
+
 ### Historical planning notice (superseded for D0 and D1 only)
 
 > **ON HOLD · 18 December 2026 · Planning only**
