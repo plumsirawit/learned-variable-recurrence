@@ -583,3 +583,4 @@ D1-E53-large-41-broad	9912a91	complete	1877.63	0.5313	1913	41	264422373_labels	l
 D1-E61-panel	dda0c39	complete	13562.46	0	393.08	-	1792_roots_1024_dual_failures	fresh/panel.json
 D1-E61-preflight	7898c9d	complete	11.28	0	11.28	-	569_files_1024_roots_4_policies	fresh-preflight.log
 D1-E61-tests	7898c9d	complete	14.53	0	15.0	-	129_tests_passed	tests-fresh.log
+D1-E53-large-41-compact	9912a91	complete	1873.73	0.5297	1907	41	264422373_labels	longfit-large-41-compact/summary.json
