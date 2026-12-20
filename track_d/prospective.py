@@ -18,7 +18,7 @@ SEEDS=(29,41)
 MODES=('repeat','narrow','broad')
 
 
-def choose():
+def choose(quiet=False):
     past={(r['file'],r['decl_line']) for r,p in panel(1312)+roots()}
     for d in ('replicate','direct'):
         past.update((r['file'],r['line']) for r in read(ROOT/d/'sites.json'))
@@ -55,7 +55,8 @@ def choose():
     counts.update(files=len(files),shared_files=len(files&{f for f,n in past}))
     manifest=[dict(file=r['file'],line=r['decl_line'],digest=sha(p.encode()),goal=sha(r['goal'].encode()))
               for r,p in rows]
-    print(counts,sha(json.dumps(manifest).encode()),flush=True)
+    if not quiet:
+        print(counts,sha(json.dumps(manifest).encode()),flush=True)
     if sha(json.dumps(manifest).encode())!='ba9ad08471c69122f7ee533bdf15cd89c8d70342fe369da267f4080e1d0adcd3':
         raise ValueError('site hash drift')
     path=OUT/'sites.json'
