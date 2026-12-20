@@ -43,10 +43,11 @@ def generated(label,size,seed,arm,j,inputs):
     return read_batches(name,tasks,run,base,OUT)
 
 
-def verify(label,seed,j):
+def verify(label,seed,j,*,inputs_fn=support,arms=ARMS,output=OUT,signature=FROZEN,
+           generate=generated,make_tag=tag):
     start()
     rows=panel(label)
-    inputs,keys=support()
+    inputs,keys=inputs_fn()
     sig=[digest(r,p) for r,p in rows]
     if sig!=[v['site'] for v in inputs[label]] or [r['goal'] for r,p in rows]!=[v['goal'] for v in inputs[label]]:
         raise ValueError('goal drift')
@@ -54,18 +55,18 @@ def verify(label,seed,j):
     symbol,group,portfolio=controls(label,identity)
     tasks={k:(int(k),*rows[int(k)],'') for k in keys}
     sites={i:r for i,(r,p) in enumerate(rows)}
-    folder=OUT/label
+    folder=output/label
     jobs={}
     policies={}
-    results=dict(identity=identity,inputs=FROZEN,seed=seed,j=j,base=len(symbol),portfolio=len(portfolio),
+    results=dict(identity=identity,inputs=signature,seed=seed,j=j,base=len(symbol),portfolio=len(portfolio),
                  group=score_group(label),arms={},pairs={})
     for size in SIZES:
-        for arm in ARMS:
+        for arm in arms:
             if blocked():
                 raise SystemExit('paused')
             key=f'{size}-{arm}'
-            name=tag(label,size,seed,arm,j)
-            acts,gen=generated(label,size,seed,arm,j,inputs)
+            name=make_tag(label,size,seed,arm,j)
+            acts,gen=generate(label,size,seed,arm,j,inputs)
             if not (folder/(name+'.json')).exists():
                 study(name,tasks,acts,folder,panels=[identity])
             p=policies[key]=reconstruct(folder,name,acts,tasks,identity,jobs)
@@ -78,7 +79,8 @@ def verify(label,seed,j):
     if len(jobs)!=check_results['verified']:
         raise ValueError('suffix disagreement')
     results['suffix']=check_results
-    for x,y in [('pilot-L','pilot-G'),('large-L','large-G'),('large-L','pilot-L'),('large-G','pilot-G')]:
+    left,right=arms
+    for x,y in [(s+'-'+right,s+'-'+left) for s in SIZES]+[('large-'+m,'pilot-'+m) for m in (right,left)]:
         a,b=policies[x],policies[y]
         results['pairs'][x+' vs '+y]=dict(first=compare(sites,winners(a,1),winners(b,1)),
             slots=compare(sites,winners(a),winners(b)),calls=matched(a,b,sites,symbol),

@@ -29,3 +29,13 @@ class Types(unittest.TestCase):
         self.assertEqual(mode,2)
         self.assertEqual(len(a.encode(u)),len(a.encode(v)))
         self.assertLessEqual(len(a.encode(v)),128)
+
+    def test_type_view(self):
+        from .type_draw import view,tag
+        d={'main':[dict(masked='[x ???]g',typed='[x Nat]g',goal='g')]}
+        for arm in ('typed','masked'):
+            name=tag('main','pilot',41,arm,0)
+            self.assertEqual(view(name,d)['0'][0]['goal'],d['main'][0][arm])
+        self.assertEqual(d['main'][0]['goal'],'g')
+        with self.assertRaises(ValueError):
+            tag('locked','pilot',41,'typed',0)

@@ -490,3 +490,4 @@ D1-E47-large-41-0	6cdf138	complete	4042.58	0	417.53	41	156_verified_496_active	i
 D1-E46-draw-pilot-41-1	d6adae4	complete	164.94	0.0499	180	41	4_slates_2048_roots_665596_tokens	context-generation/contextdraw-pilot-41-1.done
 D1-E47-pilot-41-0	6cdf138	complete	3877.4	0	245.59	41	151_verified_490_active	integrated/pilot-41-0.json
 D1-E48-score	8c58c53	complete	3539.82	0	1829.13	29,41	4_models_227_matched_12202_targets	oracle-names/report.json
+D1-E49-decoder-tests	7fa685b	complete	14.78	0	15.21	-	117_passed_context_verifier	tests-typedraw.log
