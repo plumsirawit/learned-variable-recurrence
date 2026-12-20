@@ -262,3 +262,10 @@ D1-E27-selected29	5dd5a01	complete	9077.32	0	436.92	29	4_models	prospective-sele
 D1-E27-selected41	5dd5a01	complete	8518.27	0	397.80	41	4_models	prospective-selected-41.log
 D1-E27-summary	71fefc6	complete	8.60	0	8.61	-	8_models	prospective-selected.json
 D1-E21b-grid	5dd5a01	complete	982.15	0.2795	1007	17	3_fits	transfer-tune.log
+D1-E21b-confirm	5dd5a01	complete	655.75	0.1875	675	29,41	2_fits	transfer-confirm.log
+D1-E21b-eval	5dd5a01	complete	11532.94	0	958.66	17,29,41	3_models	transfer/results.json
+D0-E5-Distill-4	b14e6db	complete	2791.47	0.5951	2143	-	244_attempted	four-Distill-4.log
+D1-E28-1	d9fb1a0	complete	20.76	0.0090	32	29	reference_and_step49	recovery/1.json
+D1-E28-2	d9fb1a0	complete	8.59	0.0053	19	29	step157	recovery/2.json
+D1-E28-3	d9fb1a0	complete	6.50	0.0046	17	29	step240	recovery/3.json
+D1-E28-audit	d9fb1a0	numerical_drift	4.18	0	3.59	29	74_of_74_tensors_differ	recovery/comparison.json

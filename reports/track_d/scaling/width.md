@@ -35,3 +35,16 @@ Freeze before launch. Run Transfer C at 38.24M using the same seed-17 grid as E2
 Stop if nonfinite, contaminated or outside the cumulative guard. Also skip the two confirmation fits if even the best Transfer calibration NLL is more than 10% above the best standard 38M C value. This is a cost-saving futility rule. A skipped confirmation cannot exclude delayed benefits or improved proofs. Reserve about 1,700 seconds for all five fits before overhead. Keep all remaining time for corpus, exposure and evaluation work unless results justify further optimizer study.
 
 The three E21b seed 17 calibration NLLs were .66534 / .66258 / .65604 in ascending peak-rate order. The best Transfer run used .001, the small C peak. It trailed the standard 38M C calibration value .64278 by 2.06%, inside the prespecified 10% futility threshold. Continue on 29 and 41. Charge .2795 exclusive hours for tuning.
+
+## E21b confirmation · retain conventional AdamW
+
+| Seed | 38M C | Dev NLL | Applicable | Changed | Strict | Extra | Clipped tail | Final block RMS |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 17 | Standard | .6771 | 62 | 49 | 20 | 1 | 77% | 1.34 |
+| 17 | Transfer | .6991 | 56 | 43 | 19 | 3 | 12% | 4.04 |
+| 29 | Standard | .6852 | 82 | 67 | 24 | 6 | 71% | 1.36 |
+| 29 | Transfer | .6950 | 61 | 48 | 21 | 3 | 10% | 4.08 |
+| 41 | Standard | .6815 | 55 | 44 | 18 | 2 | 78% | 1.35 |
+| 41 | Transfer | .6941 | 55 | 48 | 14 | 2 | 13% | 3.97 |
+
+Transfer aligned the final block RMS more closely with 11M C (3.99 / 3.80 on 29 / 41) and substantially reduced clipping. Yet its calibration-selected recipe underperformed conventional AdamW on dev NLL for every seed. Strict proof deltas were −3 and −4 on the confirmations with file intervals [−2.38, 1.15] and [−2.30, .62] percentage points. Coverage outside automation also failed to improve. Retain standard .0003 at 38M and .001 at 11M for E23 C. This rejects promotion of the specific joint adjustment in this range. It gives no general result on μP. Confirmation adds .1875 GPU hours and evaluation cost 11,532.94 CPU seconds over all three new policies. Total E21b GPU consumption .4670 hours.
