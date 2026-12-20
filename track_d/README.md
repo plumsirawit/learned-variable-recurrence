@@ -170,3 +170,12 @@ THREADS=1 CORES=10-11 bash track_d/cpu.sh unittest track_d/test_*.py
 ```
 
 The shared limit affects only the opt-in CPU verifiers. Leave the profile immutable while any verifier is running. Reassess on any change in workload or host topology.
+
+Reproduce [E26](../reports/track_d/datasets/tau_order.md) in a fresh output directory with the E22 pinned Git tree, libraries and private Docker adapter present. Use the full sequence only on the reviewed manifest. The two preliminary container timings must agree on every outcome and the six-worker trial must be faster before proceeding.
+
+```bash
+THREADS=1 CORES=12 bash track_d/cpu.sh track_d.tau_order
+THREADS=1 CORES=12 bash track_d/cpu.sh track_d.tau_screen
+for phase in pair six rest confirm; do bash track_d/port_pilot.sh order "$phase" || break; done
+THREADS=1 CORES=12 bash track_d/cpu.sh track_d.tau_yield
+```

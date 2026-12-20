@@ -235,3 +235,11 @@ D0-E5-RL-3	b14e6db	complete	2854.54	0.6029	2170	-	244_attempted	four-RL-3.log
 D1-E25-physical	5939dc7	complete	2184.72	0	166.67	-	800_agree	lean-throughput.log
 D1-E25-smt	5939dc7	complete	2153.13	0	70.00	-	640_agree	lean-throughput-smt.log
 D1-E25-pool	5939dc7	complete	467.11	0	18.60	-	160_agree	lean-throughput-pool.log
+D1-E26-order	a28290e	complete	7.32	0	143.27	-	192_files	tau-order.log
+D1-E26-screen	4d193ad	complete	1.51	0	1.52	-	84_screened	tau-screen.log
+D1-E26-pair	4d193ad	complete	0.65	0	6.60	-	12_pass_client_cpu	tau-pair.log
+D1-E26-six	4d193ad	complete	1.00	0	2.86	-	12_pass_client_cpu	tau-six.log
+D1-E26-rest	4d193ad	complete	3.06	0	13.04	-	72_pass_client_cpu	tau-rest.log
+D1-E26-confirm	4d193ad	complete	3.09	0	13.71	-	72_pass_client_cpu	tau-confirm.log
+D1-E26-parse	ee89b0c	format_rejected	1.87	0	1.87	-	wrapped_axiom_list	tau-yield.log
+D1-E26-yield	ee89b0c	complete	7.14	0	7.15	-	154228_positions	tau-yield2.log

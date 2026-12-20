@@ -1,4 +1,4 @@
-# Track D · 20 December 2026, 01:15 UTC
+# Track D · 20 December 2026, 01:21 UTC
 
 D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadmap](ROADMAP.md) · [Ledger](ledger.tsv) · [Runbook](../../track_d/README.md)
 
@@ -75,3 +75,7 @@ Independent AdamW tuning is material. At .0003, 38M led 11M by four and eight pr
 ## 20 December 00:10 UTC · density replication completed
 
 [Two-seed E19](training/density.md) found 65/74 audited applicable actions after formal pretraining versus 30/45 with imitation alone. Subsampling the formal labels to match action counts gave 25/43 and repeating a quarter of the formal source gave 50/54. The 11M pretrained policies supplied 2/5 new proofs beyond automation. [E15](training/novel.md) found 16 new training roots beyond human, identifier and four fixed actions across 24,576 generator attempts. Keep RL deferred. [Kimina two-slot coverage](baselines/four.md) was 107/119 Distill/RL, 129/135 with automation. The E20 rate grid started. Completed spend before its first ticket was 4.1964 of 12 exclusive medium hours and 10.5789 hours overall. Upstream science reviewed through ec32f29. The final S3 handoff supports independent restart controls at matched call count.
+
+## 20 December 01:21 UTC · full Ribeiro availability
+
+The owner moved science to Swart and lifted earlier CPU and memory limits. Maintain the common GPU lock and all existing research budgets. [E25](scaling/lean_throughput.md) increased fixed-panel replay throughput from 2.27 to 10.56 checks/s without a changed verdict. [E26](datasets/tau_order.md) confirmed 361 additional named theorems twice locally. The 154k positions are too few to materially extend pretraining. Keep the data separate. E20 seed 17 at selected rates recovered 12 verified 38M pretrained sites relative to .001, with one new strict success beyond automation. Confirmation is running. Reviewed upstream through 4bf17b7.
