@@ -15,7 +15,7 @@ from .restarts import candidate,read,digest
 def rename(prefix,r,key):
     s=prefix.splitlines(keepends=True)
     line=r['decl_line']-1
-    fresh='trackDCheck'+key[:24]
+    fresh=r['decl']+'_trackDCheck'+key[:24]
     target=r['decl']
     pos=re.match(r'^(?:theorem|lemma) +'+re.escape(target)+r'(?=[\s:({\[])',s[line])
     if not pos or fresh in prefix:
@@ -29,7 +29,7 @@ def check(folder,item):
     if blocked():
         raise SystemExit('stopped')
     key,(r,p,script)=item
-    path=folder/'fresh'/(key+'.json')
+    path=folder/'suffix'/(key+'.json')
     prefix,decl=rename(p,r,key)
     context=digest(prefix,decl,script)
     if not path.exists():
@@ -45,7 +45,7 @@ def audit(key):
     start()
     rows=panel(key)
     folder=OUT/key
-    (folder/'fresh').mkdir(exist_ok=True)
+    (folder/'suffix').mkdir(exist_ok=True)
     arms={k:read(folder/(k+'.json')) for k in ARMS}
     summary=read(folder/'report.json')
     jobs={}
@@ -76,7 +76,7 @@ def audit(key):
     union=base.union(*outcome.values())
     report=dict(outcomes=Counter(checks.values()),sites=summary['sites'],winners=outcome,
                 baseline=sorted(base),union=sorted(union))
-    atomic(folder/'audit.json',json.dumps(report))
+    atomic(folder/'audit-suffix.json',json.dumps(report))
     print(report['outcomes'],len(union))
     if (len(union)!=summary['union'] or any(len(outcome[k])!=summary['arms'][k]['prefix'][-1] for k in ARMS)
         or set(checks.values())!={'verified'}):
