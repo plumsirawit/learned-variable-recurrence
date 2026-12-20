@@ -400,3 +400,4 @@ D1-E37-guard	dd7607c	occupied_before_cuda	NA	0.0005	1	29	external_gpu_job	policy
 D1-E40-fit	155691f	complete	5.23	0	5.24	-	6304_pairs	pair-control-train.log
 D1-E39-main	4ada6de	complete	35855.5	0	803.73	-	six_policies	premise-groups-main.log
 D1-E39-additional	4ada6de	complete	38041.1	0	882.81	-	six_policies	premise-groups-additional.log
+D1-E42-2048	334d00a	complete	28134.07	0	664.33	-	43_new_paired	group-supply-2048.log
