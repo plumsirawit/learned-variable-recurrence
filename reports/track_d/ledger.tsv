@@ -369,3 +369,11 @@ D1-E34b-empty-additional	e86aff4	complete	25.76	0	25.77	29,41	12_rankers	prefix-
 D1-E34b-shift-main	e86aff4	complete	24.16	0	24.36	29,41	12_rankers	prefix-shift-main.log
 D1-E34b-shift-additional	e86aff4	complete	27.45	0	27.91	29,41	12_rankers	prefix-shift-additional.log
 D1-E34b-table	694963a	complete	23.18	0	23.19	29,41	paired_curves	prefix-controls.tsv
+D0-E6-RL-6	9b4b855	complete	2516.48	0.4621	1663	-	244_attempted	depth-RL-6.log
+D0-E6-Distill-6	9b4b855	complete	2349.00	0.4589	1652	-	244_attempted	depth-Distill-6.log
+D0-E6-report6	9b4b855	complete	8.57	0	8.58	-	verified_119_135	depth-6.json
+D1-E30-29-0-check	52d7ede	complete	67011.18	0	2355.36	29	11_policies	curricula-29-0.json
+D1-E30-41-0-check	52d7ede	complete	71963.99	0	3489.25	41	11_policies	curricula-41-0.json
+D1-E38-screen	f6d7d0a	complete	1.35	0	1.36	-	7_closures	tau-closure-screen.log
+D1-E38-pilot	f6d7d0a	complete	0.13	0	2.81	-	18_checks	tau-closure-pilot.log
+D1-E38-closure	f6d7d0a	complete	0.55	0	27.60	-	14_verified_builds_including_pilot	tau-closure-all.log
