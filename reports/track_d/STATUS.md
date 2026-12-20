@@ -189,3 +189,9 @@ At 18:42 UTC the snapshot audit reconciled 137 completed Track D tickets, 12.536
 [E49](training/type_context.md) real snippets improved matched human likelihood in all eight comparisons. Eight-way verified counts changed by −9 at 11M and +4 at 38M summed over the same 1,024 roots and two seeds. All matched-call intervals include zero. Keep earlier names as reference. [E58](training/label_control.md) will test the contribution of verified action replacements relative to same-prompt human supervision and uniform human sampling.
 
 [E53](scaling/exposure.md) seed 29 main plus additional results were 70 / 72 strict successes for 11M compact / broad and 68 / 57 for 38M. The larger broad model achieved the lowest action holdout NLL (.6024) despite the lowest proof count. Wait for seed 41 and the E57 search before interpreting the width difference. Dense-to-action calibration worsened briefly on broad data at both sizes.
+
+## 20:45 UTC · V3 and student selection
+
+[E60](datasets/goedel_v3.md) reconciled 998.92M released training positions with 571.72M assistant-loss tokens and only 1,204 task IDs. Of 1,164 groups 163 passed preliminary flags. The limited extractor found no whole proof tail fitting the action budget on those groups. No V3 proof credit or training. Prioritize [matched local procedures and adaptive selection](training/distillation.md). [E61](training/fresh.md) is screening training failures for fresh stochastic student sampling without touching E54 roots.
+
+[E59a](scaling/transfer_rate.md) seed 29 broad increased from 12 to 40 strict completions with supervised action training at 11M and 15 to 26 at 38M. Both policies improved. The larger policy's smaller increase merits the registered optimization control.

@@ -568,3 +568,14 @@ D1-E53-large-29-compact	9912a91	complete	1877.82	0.5313	1912	29	264394795_labels
 D1-E53-large-29-broad	9912a91	complete	1873.42	0.5294	1906	29	264394795_labels	longfit-large-29-broad/summary.json
 D1-E53-eval-large-29	9912a91	complete	6344.87	0	478.31	29	2_arms_512_roots	exposure/longfit-large-29.eval
 D1-E53-additional-29	9912a91	complete	8819.48	0	396.73	29	4_arms_512_roots	exposure/additional-29.eval
+D1-E60-pilot	ae0a07b	complete	1.13	0	5.11	-	214711041_train_bytes_plus_notices	gv3-pilot.log
+D1-E60-both	ae0a07b	complete	2.73	0	4.92	-	375733632_new_train_bytes	gv3-both.log
+D1-E60-audit-pilot	ae0a07b	complete	3.41	0	3.42	-	128_segments	gv3-audit-pilot.log
+D1-E60-audit-full	ae0a07b	complete	160.9	0	160.92	-	7426_segments_1204_task_ids	gv3-audit-full.log
+D1-E60-overlap	ae0a07b	complete	2.67	0	2.67	-	4392_dev_headers_244_valid	gv3-overlap.log
+D1-E60-windows	ae0a07b	complete	50.62	0	50.64	-	0_admitted_pairs	gv3-windows.log
+D1-E60-tests	ae0a07b	complete	0.12	0	0.13	-	3_tests_passed	gv3-tests.log
+D1-E59-tail-guard	d208784	complete	3.85	0	3.85	-	4_recovery_tests	tail-guard.log
+D1-E59-tests-tail	d208784	complete	13.78	0	14.13	-	125_tests_passed	tests-tail.log
+D1-E59a-pilot-29	9a05b0d	complete	4229.21	0	237.6	29	2_boundary_checkpoints_512_roots	exposure/densecheck-pilot-29.json
+D1-E59a-large-29	9a05b0d	complete	5662.42	0	491.9	29	2_boundary_checkpoints_512_roots	exposure/densecheck-large-29.json
