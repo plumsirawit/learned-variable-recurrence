@@ -119,3 +119,9 @@ See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) conf
 ## 11:00 UTC · External dependency pilot
 
 [E38](datasets/tau_closure.md) passed both independent builds for seven two-module Tau Ceti closures. Counting only new targets adds 51 theorems and 28,243 code positions. This small, selected sample stays quarantined. E36 has passed the halfway point on training roots and E30 has completed both first streams. Kimina through draw six reached 119 Distill and 135 RL on 244 validation problems. Completed usage 20.9642 exclusive GPU hours overall, 10.3748 medium, 348.66 recorded CPU hours. No change on main through 134ba54.
+
+## 12:29 UTC · Resource reconciliation and full Valid pass at eight
+
+[D0-E6](baselines/depth.md) reached 123 / 138 of 244 on Valid and 141 / 148 with automation. [D0-E7](baselines/budgets.md) found 119 / 131 at three hours using only draws after the checker freeze. The 64-site extension to 16 waits for the E37 GPU turns. [E39](scaling/premise_groups.md) and [E40](training/pair_control.md) add symbolic and linear ranking controls. Main reviewed through 23f8b1a.
+
+At 06a4333 the SHA-256 audit matched all 877 unique files across 886 manifest entries (45,332,681,593 bytes). The ledger charge distribution matched the 79 completed Track D tickets one for one by amount including repeats. No overlapping Track D intervals. D0 consumed 11.3990 exclusive GPU hours, D1 11.4024, medium 10.3748 of 12, E6 3.65 of 9. CPU totals are partial. The 385-row snapshot records 351.36 CPU hours with D1-E0-control unmeasured and unfinished verification excluded. Audit via `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.ledger_audit` after reconciling any new GPU tickets. The initial audit parser rejected the missing CPU value. The corrected audit lists unmeasured rows separately.
