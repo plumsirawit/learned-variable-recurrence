@@ -511,3 +511,7 @@ D1-E47-report	c11c0df	complete	25.38	0	25.83	29,41	227_symbol_232_pilot_235_larg
 D1-E49-fit-pilot-29	a0faa4a	complete	96.97	0.028	100	29	2_fits_1536_steps	type-context/typefit-pilot-29.done
 D1-E49-fit-large-29	a0faa4a	complete	218.99	0.0622	223	29	2_fits_1536_steps	type-context/typefit-large-29.done
 D1-E47-costs	c0b6903	complete	3.17	0	3.2	29,41	100_global_orders_17_20_20_feedback	integrated/costs.json
+D1-E53-plan	4d8d459	complete	76.22	0	66.51	-	250003456_dense_2_seeds	exposure-plan.log
+D1-E53-audit	4d8d459	complete	61.73	0	63.22	-	40.91M_and_163.64M_nested	long-audit.log
+D1-E49-fit-large-41	a0faa4a	complete	219.01	0.0621	223	41	2_fits_1536_steps	type-context/typefit-large-41.done
+D1-E49-fit-pilot-41	a0faa4a	complete	98.18	0.0283	102	41	2_fits_1536_steps	type-context/typefit-pilot-41.done
