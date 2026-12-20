@@ -87,3 +87,7 @@ See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) conf
 ## 04:15 UTC · Recovery, width and baseline depth
 
 [38M recovery](scaling/recovery.md) finished with exact phase and final model, optimizer and RNG state under deterministic GPU execution. The default path showed differences at step one, before checkpoint interruption. [E21b](scaling/width.md) improved activation alignment and clipping but failed to improve applicability or strict verified coverage on confirmation. Retain standard AdamW. [Kimina local coverage at four](baselines/four.md) reached 117/129, rising to 136/141 with automation. The fourth draw added zero and one proof to the respective automation unions. [E6](baselines/depth.md) will pilot batch 32 after E23 training. E24 has started. Completed GPU usage through E28b was 14.6898 overall and 5.9132 cumulative medium hours.
+
+## 05:14 UTC · Matched proof search
+
+[E24](scaling/restarts.md) favored dense formal pretraining consistently at matched unique Lean calls, with no reliable pretrained width ordering. Rerouting half of the attempts to the supplied second state gave zero to three fewer solves on the conditional panel. [E29](datasets/kernel_text.md) added 44.35M positions in distinct blocks from existing mathematical declarations. The [fixed and expanded](scaling/kernel.md) training schedules passed independent reconstruction. E23 is running. Completed spend through the first 38M E23 pair is 15.6187 GPU hours overall, 6.8421 medium. Science reviewed through 134ba54.
