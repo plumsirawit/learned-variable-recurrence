@@ -1,5 +1,6 @@
 """E28. Induce normal checkpoint stops on both sides of the optimizer reset."""
 import json
+import os
 import sys
 import torch
 
@@ -12,9 +13,11 @@ from .mixed import check_lock, pids
 from .recipe_data import PHASE, audit
 from .recipe_fit import train
 
-OUT=ROOT/'recovery'
-REF='recovery-continuous'
-RUN='recovery-interrupted'
+DETERMINISTIC=os.environ.get('TRACK_D_DETERMINISTIC')=='1'
+PREFIX='recoverydet' if DETERMINISTIC else 'recovery'
+OUT=ROOT/PREFIX
+REF=PREFIX+'-continuous'
+RUN=PREFIX+'-interrupted'
 N=240
 BOUNDARY=96
 CUTS=(0,49,157,N)
@@ -58,6 +61,10 @@ def main(stage):
     guard=Guard(min(125,remaining()))
     if guard.stop() or torch.cuda.device_count()!=1 or not torch.cuda.is_bf16_supported():
         raise SystemExit('coordination or GPU')
+    if DETERMINISTIC:
+        if os.environ.get('CUBLAS_WORKSPACE_CONFIG')!=':4096:8':
+            raise ValueError('missing cuBLAS workspace')
+        torch.use_deterministic_algorithms(True)
     torch.cuda.set_per_process_memory_fraction(.65)
     OUT.mkdir(exist_ok=True)
     receipt=OUT/f'{stage}.json'
@@ -141,4 +148,7 @@ if __name__=='__main__':
     if sys.argv[1]=='report':
         report()
     else:
-        main(int(sys.argv[1].split('-')[1]))
+        job,stage=sys.argv[1].split('-')
+        if job!=PREFIX:
+            raise ValueError('mode mismatch')
+        main(int(stage))
