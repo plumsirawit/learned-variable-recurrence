@@ -28,6 +28,10 @@ The owner confirms science has moved to Swart. Track D may use available Ribeiro
 
 The owner separately approved a private transfer to the owner's Swart account of only the eight B1-E14 inference models and their required alphabet. No optimizer states, training data or unrelated files. No Track D experiments on Swart. No public release.
 
+### Owner CPU and RAM amendment · 20 December 2026, 01:07 UTC
+
+Sirawit Pongnakintr authorizes full available CPU, RAM and GPU capacity on Ribeiro, lifting the former 24-core and 160 GiB limits. Optimize parallel Lean throughput while preserving verification integrity. Respect other workloads, machine limits, the common GPU lock and safety checks. This changes available parallelism only. The cumulative 12-hour medium budget, student scope, evaluation protections, STOP and PAUSE controls and cycle deadline remain unchanged. Claude operates independently on Swart.
+
 ### Historical planning notice (superseded for D0 and D1 only)
 
 > **ON HOLD · 18 December 2026 · Planning only**
