@@ -80,7 +80,7 @@ def verify(data,folder=OUT):
     return dict(why=why,check_s=first['seconds'],repeat_s=(again or {}).get('seconds',0.))
 
 
-def study(tag,tasks,actions,folder=OUT):
+def study(tag,tasks,actions,folder=OUT,panels=None):
     dest=folder/(tag+'.json')
     if dest.exists():
         raise ValueError('already completed')
@@ -117,7 +117,7 @@ def study(tag,tasks,actions,folder=OUT):
     for key in seen:
         r=read(folder/'checks'/(key+'.json'))
         counts[r['first']['why']]+=1
-    atomic(dest,json.dumps(dict(tag=tag,panels=[FIRST,SECOND],actions=digest(actions),slots=slots,
+    atomic(dest,json.dumps(dict(tag=tag,panels=panels or [FIRST,SECOND],actions=digest(actions),slots=slots,
                                counts=counts,wall_s=time.monotonic()-begin)))
     print(tag,len(slots),counts,flush=True)
 
