@@ -458,3 +458,14 @@ D1-E50-sample-pool	c8adeed	complete	13.95	0	13.99	-	10771_screened_4283904_posit
 D1-E50-tests	c8adeed	complete	2.1	0	2.11	-	2_passed_markers_and_offsets	subterms-tests.log
 D1-E47-symbol-29-1	9254a9c	complete	8126.42	0	177.58	29	209_verified	integrated/symbol-29-1.json
 D1-E47-symbol-29-2	9254a9c	complete	6269.46	0	126.31	29	214_verified	integrated/symbol-29-2.json
+D1-E41-draw29	e592584	complete	403.44	0.1219	439	29	8_slates_4096_roots_1324385_tokens	repeat-check/29.done
+D1-E41-draw41	e592584	complete	419.34	0.1268	457	41	8_slates_4096_roots_1484825_tokens	repeat-check/41.done
+D1-E47-symbol-41-0	9254a9c	complete	17632.58	0	458.5	41	121_verified	integrated/symbol-41-0.json
+D1-E47-symbol-41-1	9254a9c	complete	4857.46	0	153.77	41	122_verified	integrated/symbol-41-1.json
+D1-E47-symbol-41-2	9254a9c	complete	2212.57	0	62.09	41	122_verified	integrated/symbol-41-2.json
+D1-E50-all	c8adeed	complete	2278.22	0	482.18	-	457637_raw_pairs_54936_parents	subterms-all.log
+D1-E50-pool	ac79410	complete	96.97	0	97.09	-	326577_screened_135673856_positions	subterm-pool-all.log
+D1-E50-overlap	ac79410	complete	62.46	0	62.5	29	31700199_new32_210850304_combined	subterm-overlap.log
+D1-E51-build	ac79410	complete	32.94	0	26.47	-	86612_swapped_blocks_2_seeds	obligation-build.log
+D1-E51-audit	ac79410	complete	23.41	0	22.12	-	identical_indices_non_kernel_and_calibration	obligation-verify.log
+D1-E46-fit-pilot-29	a0faa4a	complete	97.24	0.028	101	29	2_fits_1536_steps	context-generation/contextfit-pilot-29.done

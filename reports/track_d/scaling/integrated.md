@@ -21,3 +21,7 @@ Calls are ranked by their zero-based index minus parent depth, with generation o
 ### Matched budgets
 
 Compute results with `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.search_report`. The report independently traverses every visited path and checks its cache key, reachability from the actual goal, status, timing and replay count. Use aggregate sampled token caps 256 / 512 / 1024 / 2048 and 1 / 2 / 3 / 6 scheduled nodes. Each neural expansion decodes an eight-way slate. The padded inference proxy counts parameters times actual batched positions, including eight prompt copies and excluding the last sampled token which never enters a forward pass. Use 100 / 200 / 400 / 800 billion parameter-positions. The proxy omits attention and hardware efficiency. Use measured elapsed caps 15 / 30 / 60 / 120 seconds as a separate view. Combined caps include two fresh acceptance compiles. Equal caps need not yield equal use when a frontier empties or a proof succeeds.
+
+## Symbolic reference
+
+The first search verified 196 / 209 / 214 of 1,024 after the successive expansions. There were 556, 384 and 264 unresolved roots with a nonempty frontier. The second order yielded 121 / 122 / 122, with 405 / 167 / 125 remaining active. This second order puts off standalone automation. It added 13 to the stronger order, reaching **227** (120 main, 107 additional). Treat the second order as one component of a portfolio. It would be a weak standalone reference. Compare against the stronger first search as well as the combined result.

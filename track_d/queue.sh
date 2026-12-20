@@ -101,6 +101,7 @@ case "${1:-mixed}" in
   recoverydet-[123]) hours=0.05; module=track_d.recovery; job="d1-medium-$1"
     export TRACK_D_DETERMINISTIC=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 ;;
   recovery-[123]) hours=0.05; module=track_d.recovery; job="d1-medium-$1" ;;
+  obligation-pilot-29|obligation-large-29|obligation-large-41|obligation-pilot-41) hours=0.4; module=track_d.obligation_fit; job="d1-medium-$1" ;;
   kernel-pilot-29|kernel-pilot-41|kernel-large-29|kernel-large-41) hours=0.5; module=track_d.kernel_fit; job="d1-medium-$1" ;;
   policy-pilot-29|policy-large-29|policy-large-41|policy-pilot-41) hours=0.3; module=track_d.policy_fit; job="d1-medium-$1" ;;
   rescore-pilot-29|rescore-large-29|rescore-large-41|rescore-pilot-41) hours=0.3; module=track_d.policy_score; job="d1-medium-$1" ;;
