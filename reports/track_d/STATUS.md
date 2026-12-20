@@ -133,3 +133,9 @@ At 06a4333 the SHA-256 audit matched all 877 unique files across 886 manifest en
 ## 13:11 UTC · Resource conflict outside project
 
 The first E37 ticket stopped at 12:48 UTC before CUDA initialization. A different Unix account had a GPU workload on Ribeiro. E6 was already complete by 12:26. No interference or contaminated timings. Count .0005 hours against all applicable totals. The launcher now waits outside the shared lock with 120-second intervals while occupied, then uses the original lock and guards. No change to the deadline. Owner notified. E36 and E39 are complete and E40 scoring is frozen. E37 outcomes remain sealed. Total 22.8019 exclusive hours, 10.3753 medium.
+
+## 14:15 UTC · Device released after readiness request
+
+The owner relayed that the other user's GPU jobs have a voluntary handoff wrapper and requested a release signal. After confirming the same account, process and ample free memory, a single readiness check retained an empty CUDA primary context under the ordinary project lock. No GPU kernel, training, evaluation or process signal. The other process disappeared from NVIDIA's GPU list within 20 seconds. Our check immediately released its context. At 14:15:22 UTC the GPU showed 0 MiB in use. This timing is consistent with demand detection. It does not prove the trigger or tell us whether the other job paused or finished. Keep all workload and lock checks unchanged. This specific permission does not extend to other users.
+
+The 23-second lock interval is conservatively charged as .0063 medium GPU hours despite making no benchmark measurement. Total charges 22.8082 including 10.3816 medium. E43 dependency retrieval reached .640 MRR versus .570 by recency on conditional held-out training sites. E42–44 CPU work continues. Main reviewed through b884251.
