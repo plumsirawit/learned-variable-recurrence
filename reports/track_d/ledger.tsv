@@ -392,3 +392,11 @@ D1-E36-16384	292be88	complete	374481.08	0	10080.0	-	940_extra_paired	supply-loca
 D1-E30-margins	d0e429f	complete	106.21	0	106.25	-	114_controls	local-e30.log
 D1-E41-discovery	453b021	launch_failed	0.05	0	0.05	-	namespace_package	tests-e41.log
 D1-E41-tests	453b021	complete	15.68	0	16.21	-	87_passed	tests-e41b.log
+D1-E36-confirm16384	094a260	complete	2390.19	0	908.3	-	1092_scripts_940_sites	confirm-local-16384.log
+D1-E37-data	dd7607c	complete	31.68	0	31.13	-	925_sites	local-policy-prepare.log
+D1-E37-panel	dd7607c	complete	9932.38	0	221.31	-	256_sealed	policy-panel.log
+D1-E37-confirm	dd7607c	complete	536.02	0	22.83	-	256_sealed	policy-confirm.log
+D1-E37-guard	dd7607c	occupied_before_cuda	NA	0.0005	1	29	external_gpu_job	policy-pilot-29.log
+D1-E40-fit	155691f	complete	5.23	0	5.24	-	6304_pairs	pair-control-train.log
+D1-E39-main	4ada6de	complete	35855.5	0	803.73	-	six_policies	premise-groups-main.log
+D1-E39-additional	4ada6de	complete	38041.1	0	882.81	-	six_policies	premise-groups-additional.log

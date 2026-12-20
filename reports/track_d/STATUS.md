@@ -129,3 +129,7 @@ At 06a4333 the SHA-256 audit matched all 877 unique files across 886 manifest en
 ## 12:45 UTC · Sampling after longer exposure
 
 [E30](scaling/curriculum_search.md) found small width gains after repeated formal exposure. The 38M − 11M matched-call counts were +1, +8, +8 and +5, each interval spanning zero. Fixed eight-slot differences were 0, +4, +5 and 0. Only one to four new proofs per 38M run remained after E33. [E41](scaling/replicate_search.md) is queued to check the exposure result on the additional 512 sites with a fixed call limit. E36 produced 940 candidate training pairs before confirmation. E37 outcomes remain sealed. GPU accounting unchanged since 12:29. All 87 Track D CPU tests passed using explicit module names after discovery failed on the namespace package.
+
+## 13:11 UTC · Resource conflict outside project
+
+The first E37 ticket stopped at 12:48 UTC before CUDA initialization. A different Unix account had a GPU workload on Ribeiro. E6 was already complete by 12:26. No interference or contaminated timings. Count .0005 hours against all applicable totals. The launcher now waits outside the shared lock with 120-second intervals while occupied, then uses the original lock and guards. No change to the deadline. Owner notified. E36 and E39 are complete and E40 scoring is frozen. E37 outcomes remain sealed. Total 22.8019 exclusive hours, 10.3753 medium.
