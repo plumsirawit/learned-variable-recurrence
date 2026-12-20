@@ -63,3 +63,18 @@ Use the **revised**, disjoint pools above. The larger pool is three times the si
 ## Padded compute extension decision
 
 Proceed on the already frozen 11M broad schedule for both seeds after E29b. The decline in 11M broad calibration NLL between step 3,200 and 5,600 (.705 to .646 and .706 to .645) then small reversal by 6,400 argues for checking excess repetition. The late plateau makes the gain uncertain. Final action NLL and applicability improved in the repeated-C comparison, and the [matched restart controls](restarts.md) are complete. The point is to compare additional training at smaller width under the same approximate FLOPs as 38M. Freeze before any look at the longer models. Report aggregate repeated passes, timing, optimizer trajectory, controls and proof coverage. The shared guard had about four exclusive hours remaining after E23 main. E29b is projected at 1.1 hours and the extended comparison at .55 hours.
+
+## Equal padded compute · 08:54 UTC
+
+Both 11M long fits completed. [Extended diagnostics](joint-extended.tsv). Charge .5564 additional GPU hours. Dense exposure rose to 478,314,496 predictions (9.77 nominal passes) followed by the same 3,200 supervised updates as 38M broad. The padded 6ND approximation gives 36.0838 versus 36.0842 PFLOP per fit. The estimate omits quadratic attention. For sequence length 512, the two attention matrix products including backward add about 4.70 / 2.97 PFLOP at 11M / 38M if kernels skip the upper triangle, or 9.39 / 5.94 with full square products. These are estimates from layer count, width and padded sequence length, excluding elementwise and optimizer costs. Loop times were 990 / 984 s for 11M versus 666 / 663 s for 38M. Approximate matching on padded FLOPs used about 49% more GPU time for 11M. This is not an equal-wall-time comparison.
+
+| Panel and fit | Applicable | Changed | Direct | Strict | Extra |
+|---|---|---|---|---|---|
+| Main 11M long | 95 / 91 | 75 / 77 | 17 / 11 | 34 / 26 | 6 / 3 |
+| Main 38M broad | 91 / 81 | 67 / 67 | 19 / 9 | 31 / 25 | 6 / 4 |
+| Additional 11M long | 95 / 89 | 79 / 76 | 11 / 8 | 32 / 25 | 1 / 0 |
+| Additional 38M broad | 91 / 78 | 78 / 68 | 10 / 7 | 28 / 24 | 0 / 2 |
+
+Across the two seeds and two panels, longer-trained 11M gained 3 / 1 and 4 / 1 strict completions compared with the shorter 38M fit. Every corresponding paired file interval included zero. The extra differences were 0 / −1 and +1 / −2. Relative to ordinary 11M broad it gained 4 / 10 and 3 / 8 strict completions, with no increase in additional coverage. Main panel action NLL fell to .625 / .620 for 11M long versus .631 / .628 for 38M broad. The last dense-stage calibration loss for the long fits rose from a low of .625 / .631 to .681 / .703 before SFT. The subsequent imitation phase reduced action loss again. This reversal is consistent with excessive repetition or a mismatch between dense training and the action readout. The schedule does not establish a unique cause.
+
+The longer 11M schedule recovers predictive quality, with little practical gain over 38M broad despite a larger actual time bill. Use both matched-data and actual device cost in planning. Retain the shorter 11M schedule for inexpensive ranking experiments. Do not infer a monotone capacity effect from raw NLL.

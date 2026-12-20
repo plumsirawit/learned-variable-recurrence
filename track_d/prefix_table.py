@@ -31,16 +31,16 @@ def table(controls,output):
         recent=winners([list(range(8)) for row in lens],slate)
         short=ordered(lens)
         def rows(tag,criterion,curve,cost=None,left=None,right=None):
-            contrast=['']*3
+            contrast=['-']*3
             if left is not None:
                 if len(left)!=curve[0]['total']:
                     raise ValueError('first-slot mismatch')
                 contrast=[len(left)-len(right),*[round(f,3) for f in interval(sites,left,right)]]
             for k,r in zip((1,2,4,8),curve,strict=True):
-                seconds=round(r['seconds'],3) if 'seconds' in r else ''
-                tab.writerow([key,tag,criterion,k,round(r['total'],4),round(r['extra'],4),r.get('calls',''),
-                              r.get('early',''),seconds,*([round(cost[x],3) for x in ('cpu_s','wall_s')] if cost else ['','']),
-                              *(contrast if k==1 else ['']*3)])
+                seconds=round(r['seconds'],3) if 'seconds' in r else '-'
+                tab.writerow([key,tag,criterion,k,round(r['total'],4),round(r['extra'],4),r.get('calls','-'),
+                              r.get('early','-'),seconds,*([round(cost[x],3) for x in ('cpu_s','wall_s')] if cost else ['-','-']),
+                              *(contrast if k==1 else ['-']*3)])
         truth=read(OUT/(key+'-report.json'))
         for policy in ('random','recent','shortest'):
             rows(policy,'reference',truth[policy])

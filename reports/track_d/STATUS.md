@@ -107,3 +107,7 @@ See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) conf
 ## 07:55 UTC · Local context
 
 [E33](scaling/local_retrieval.md) added 38 / 22 development proofs over the 74 / 75 symbolic controls by using earlier declarations from the same file. Recency was competitive with header similarity. All 618 distinct successes compiled again with fresh suffixed names. The post hoc E24 control union now covers 114 sites and absorbs most neural additions. [E34](scaling/prefix_ranking.md) asks whether a student can save Lean calls by ranking the fixed recency slates. Both E29b 38M pairs finished. Completed usage 18.4202 exclusive GPU hours overall and 8.7518 medium. No new science handoff on main through 134ba54.
+
+## 08:54 UTC · Matched training and useful ranking
+
+[E23 long](scaling/joint.md) recovered predictive quality at 11M and gained one to four proofs relative to 38M broad across panels, with 49% higher elapsed training time. [E29b](scaling/kernel.md) shows a width gap in applicability but an uncertain kernel curriculum effect on proofs. [E34](scaling/prefix_ranking.md) improved first-slot coverage on both panels across all twelve models at roughly the same verification calls, with no clear width winner. E34b negative controls and E30 sampling are in progress. Completed usage 19.1424 GPU hours overall, 9.4740 medium and 285.61 recorded CPU hours.

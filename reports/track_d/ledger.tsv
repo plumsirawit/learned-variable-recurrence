@@ -337,3 +337,15 @@ D1-E27-kernel41	5c19082	complete	8895.71	0	403.21	41	4_models	prospective-kernel
 D1-E27-kernel-summary	5c19082	complete	13.73	0	13.74	29,41	8_models	prospective-kernel.json
 D1-E29b-interaction	424ccad	complete	11.18	0	11.19	29,41	paired_by_file	kernel-interaction.json
 D1-E34-main-report	c96bb9f	complete	24.44	0	24.65	29,41	12_rankers	prefix-main.log
+D1-E23-long41	41e34e8	complete	979.07	0.2773	999	41	32394_updates	joint-pilot-long-41.log
+D1-E23-long41-eval	41e34e8	complete	3490.89	0	200.57	41	1_evaluated	joint-long-41-eval.log
+D1-E23-extension	41e34e8	complete	14.84	0	14.84	29,41	extended_grid	joint-extended.json
+D1-E27-long29	5c19082	complete	3372.33	0	153.76	29	1_model	prospective-long-29.log
+D1-E27-long41	5c19082	complete	3317.29	0	169.95	41	1_model	prospective-long-41.log
+D1-E27-long-summary	5c19082	complete	8.45	0	8.46	29,41	2_models	prospective-long.json
+D1-E34-29-pilot	aae81ad	complete	2614.56	0	1106.21	29	6_sweeps	rank-29-pilot.log
+D1-E34-41-pilot	aae81ad	complete	2178.91	0	836.80	41	6_sweeps	rank-41-pilot.log
+D1-E34-29-large	aae81ad	complete	6251.40	0	2706.46	29	6_sweeps	rank-29-large.log
+D1-E34-41-large	aae81ad	complete	6138.98	0	2654.94	41	6_sweeps	rank-41-large.log
+D1-E34-additional-report	e86aff4	complete	25.37	0	25.38	29,41	12_rankers	prefix-additional.log
+D1-E34-table	e86aff4	complete	19.26	0	19.27	29,41	both_panels	prefix-initial.tsv
