@@ -237,7 +237,9 @@ class TacGen(nn.Module):
         bl = list(self.blocks)
         return bl[:a] + bl[a:a + b] * r + bl[a + b:]
 
-    def block_apps(self):
+    def block_apps(self, eval_depth=False):
+        if eval_depth and self.loop:
+            return self.loop["pre"] + self.loop["core"] * self.r_eval + self.loop["coda"]
         return len(self.block_seq())
 
     def set_r(self, rng):
@@ -408,13 +410,29 @@ def main():
             exs = [enc(*random.choice(tr), vocab) for _ in range(bs)]
         if m.loop and sp["loop"].get("rand", True):
             m.set_r(rrng)
-        with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
-            if PTR:
-                ll, nt = ptr_nll(m, exs, dev); loss = -ll / nt
-            else:
-                ids, tgt = batchify(exs, dev)
-                loss = F.cross_entropy(m(ids).float().view(-1, len(vocab) + 4), tgt.view(-1), ignore_index=-100)
-        opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
+        opt.zero_grad()
+        # Memory guard (swart, 20 Dec): deep sampled r (up to 2*rbar) OOMs a 0.3 VRAM share. Split the batch into
+        # micro-batches with a whole-batch token-sum normalisation, so the gradient equals the full-batch one.
+        nmb = 1 if PTR else max(1, math.ceil(m.block_apps() / sp.get("apps_per_mb", 8)))
+        if nmb == 1:
+            with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
+                if PTR:
+                    ll, nt = ptr_nll(m, exs, dev); loss = -ll / nt
+                else:
+                    ids, tgt = batchify(exs, dev)
+                    loss = F.cross_entropy(m(ids).float().view(-1, len(vocab) + 4), tgt.view(-1), ignore_index=-100)
+            loss.backward()
+        else:
+            chunks = [exs[i::nmb] for i in range(nmb)]
+            bts = [batchify(c, dev) for c in chunks]
+            ntot = sum(int((t != -100).sum()) for _, t in bts); lsum = 0.0
+            for ids, tgt in bts:
+                with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
+                    l = F.cross_entropy(m(ids).float().view(-1, len(vocab) + 4), tgt.view(-1), ignore_index=-100,
+                                        reduction="sum") / ntot
+                l.backward(); lsum += float(l.detach())
+            loss = torch.tensor(lsum)
+        torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step()
         if st % sp.get("eval_every", 5000) == 0 or st == steps:
             m.eval()
             with torch.no_grad(), torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
@@ -436,7 +454,7 @@ def main():
                    "s": round(time.time() - t0)}
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
     torch.save(m.state_dict(), out / "weights.pt")
-    (out / "result.json").write_text(json.dumps({"spec": sp, "n_params": n_params, "block_apps_eval": m.block_apps(), "final": rec, "n_train": len(tr), "n_extra": len(extra),
+    (out / "result.json").write_text(json.dumps({"spec": sp, "n_params": n_params, "block_apps_eval": m.block_apps(eval_depth=True), "final": rec, "n_train": len(tr), "n_extra": len(extra),
                                                  "train_s": round(time.time() - t0)}, indent=1))
 
 
