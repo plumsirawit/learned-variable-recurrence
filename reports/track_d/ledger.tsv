@@ -293,3 +293,11 @@ D1-E24-replay41	098a11f	complete	53856.50	0	1291.21	41	8_slates	restarts/41.done
 D1-E24-report29	8998c5d	complete	23.25	0	23.27	29	matched_calls	restart-29-report.json
 D1-E24-report41	8998c5d	complete	23.44	0	23.45	41	matched_calls	restart-41-report.json
 D1-E23-largepair29	8998c5d	complete	1325.96	0.3761	1355	29	2_fits	joint-large-pair-29.log
+D1-E23-largerepeat29	8998c5d	complete	660.09	0.1874	674	29	1_fit	joint-large-repeat-29.log
+D1-E23-largerepeat41	8998c5d	complete	661.75	0.1880	677	41	1_fit	joint-large-repeat-41.log
+D1-E23-largepair41	8998c5d	complete	1320.69	0.3738	1345	41	2_fits	joint-large-pair-41.log
+D1-E23-pilot41	8998c5d	complete	871.48	0.2468	889	41	3_fits	joint-pilot-41.log
+D1-E23-large29-eval	5939dc7	complete	8462.71	0	849.43	29	3_evaluated	joint-large-29-eval.log
+D1-E23-large41-eval	5939dc7	complete	8505.24	0	882.89	41	3_evaluated	joint-large-41-eval.log
+D1-E23-pilot41-eval	5939dc7	complete	6633.53	0	441.24	41	3_evaluated	joint-pilot-41-eval.log
+D1-E23-report	8998c5d	complete	13.86	0	13.86	29,41	12_new_and_4_prior	joint-main.json

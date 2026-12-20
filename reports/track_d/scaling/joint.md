@@ -38,3 +38,28 @@ The new broad mixture uses **48,973,824 positions** with 23,913 distinct formal 
 Proceed with the three main 9,600-step treatments at both widths and both seeds after E5, E20 and E21b training, within the cumulative cap. E19 showed repeated-quarter C cost 15 / 20 applicable actions versus full C at identical dense token count and that densely packed H can transfer. The revised disjoint comparison tests whether adding distinct goal states helps at fixed exposure. Retain the E20 C learning rate per width and ordinary AdamW throughout. Monitor stability, changing training exposure, device throughput and projected remaining time. Apply the E17 development protocol and strict declaration-token sensitivity, same fixed and name controls, and matched paired file intervals.
 
 The matched-compute 11M extension is conditional on completing the main matrix with stable trajectories and sufficient budget. It addresses whether extra updates can substitute for the bigger model. Use the exact broad data source and tail. If the main matrix saturates early on the broad corpus, prioritize multistep evaluation over more repeats. Decide before run inspection of the extension. Account for the deployment diagnostic separately under the same cap.
+
+## E23 main · 20 December 06:16 UTC
+
+Use the **revised**, disjoint pools above. The larger pool is three times the size of narrow. Every new fit consumed exactly 104,857,600 dense labels followed by 3,844,121 / 3,848,981 action targets, for 157,286,400 padded positions. Repeated C gives 6.42 nominal passes over the formal stream. Narrow and broad give 6.42 / 2.14 passes over the mixtures. Calibration choices were inherited from E20. Each cell gives seed 29 / seed 41 on the original 512-site panel. [Complete diagnostics and timings](joint.tsv).
+
+| Width and first stage | Dev NLL | Applicable | Changed open | Strict with follow-up | Extra over 74 |
+|---|---|---|---|---|---|
+| 11M short C | .718 / .717 | 74 / 44 | 56 / 36 | 26 / 12 | 5 / 1 |
+| 11M repeated C | .649 / .649 | 95 / 60 | 76 / 49 | 33 / 20 | 7 / 3 |
+| 11M narrow | .663 / .665 | 97 / 87 | 83 / 72 | 32 / 26 | 5 / 3 |
+| 11M broad | .657 / .661 | 97 / 67 | 81 / 56 | 30 / 16 | 6 / 3 |
+| 38M short C | .685 / .681 | 82 / 55 | 67 / 44 | 24 / 18 | 6 / 2 |
+| 38M repeated C | .629 / .624 | 108 / 72 | 86 / 57 | 36 / 22 | 6 / 6 |
+| 38M narrow | .639 / .641 | 90 / 79 | 74 / 61 | 32 / 27 | 6 / 6 |
+| 38M broad | .631 / .628 | 91 / 81 | 67 / 67 | 31 / 25 | 6 / 4 |
+
+**More exposure helped.** Repeating the same C pool at four times the dense labels improved applicability by 21 / 16 at 11M and 26 / 17 at 38M. Strict solves gained 7 / 8 and 12 / 4. This also doubles total padded positions, changes the learning-rate schedule and increases training cost. Strict proof intervals included or touched zero. Extra paired differences beyond automation were +2 / +2 and 0 / +4. Repeated C at 38M averaged 664 s per fit versus 291 s at 11M and yielded twelve versus ten extra proof occurrences over the two seeds. It remains the simpler candidate for a longer exposure baseline.
+
+**More variety at fixed exposure did not establish a proof gain.** At 11M, broad minus narrow changed strict proof counts by −2 / −10. At 38M it changed them by −1 / −2. The seed 41 difference at 11M was the only one with a paired file interval excluding zero [−3.9, −.2] percentage points. Dev action NLL improved in all four cases. Increasing block diversity in this already reused theorem pool can improve prediction without improving sampled proof completions. E19's smaller repeat control was more extreme. Neither result supports a universal reuse threshold.
+
+**Capacity remains uncertain.** Larger minus smaller strict totals were +3 / +2 on repeated C, 0 / +1 on narrow and +1 / +9 on broad. Larger models have lower held-out action NLL throughout, and higher actual compute. Padded throughput was 536–541k positions/s at 11M and 236–237k at 38M with 3.26 and 6.24 GB peak allocation. All twelve fits completed without detected contention. Charge 1.6199 exclusive GPU hours. Evaluation used 31,540.03 CPU seconds before summary and the separate prospective replication.
+
+## Padded compute extension decision
+
+Proceed on the already frozen 11M broad schedule for both seeds after E29b. The decline in 11M broad calibration NLL between step 3,200 and 5,600 (.705 to .646 and .706 to .645) then small reversal by 6,400 argues for checking excess repetition. The late plateau makes the gain uncertain. Final action NLL and applicability improved in the repeated-C comparison, and the [matched restart controls](restarts.md) are complete. The point is to compare additional training at smaller width under the same approximate FLOPs as 38M. Freeze before any look at the longer models. Report aggregate repeated passes, timing, optimizer trajectory, controls and proof coverage. The shared guard had about four exclusive hours remaining after E23 main. E29b is projected at 1.1 hours and the extended comparison at .55 hours.

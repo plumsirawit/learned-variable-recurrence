@@ -27,3 +27,7 @@ for arm in $order; do
     /usr/bin/time -v bash track_d/cpu.sh track_d.joint_eval "$size" "$seed" >> "../$tag-eval.log" 2>&1
   fi
 done
+if test "$1" = long; then
+  THREADS=1 CORES=10 /usr/bin/time -v bash track_d/cpu.sh track_d.joint_eval extended > ../joint-extended.tmp 2>> ../joint-extended.log
+  mv ../joint-extended.tmp ../joint-extended.json
+fi

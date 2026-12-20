@@ -91,3 +91,7 @@ See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) conf
 ## 05:14 UTC · Matched proof search
 
 [E24](scaling/restarts.md) favored dense formal pretraining consistently at matched unique Lean calls, with no reliable pretrained width ordering. Rerouting half of the attempts to the supplied second state gave zero to three fewer solves on the conditional panel. [E29](datasets/kernel_text.md) added 44.35M positions in distinct blocks from existing mathematical declarations. The [fixed and expanded](scaling/kernel.md) training schedules passed independent reconstruction. E23 is running. Completed spend through the first 38M E23 pair is 15.6187 GPU hours overall, 6.8421 medium. Science reviewed through 134ba54.
+
+## 06:19 UTC · Exposure and diversity
+
+[E23](scaling/joint.md) completed all twelve main fits. More exposure to the same C pool improved applicability in all four pairs. Expanding mixed block diversity at fixed exposure improved action loss but produced one to ten fewer strict completions per pair. A second panel is in verification. E6 is sampling, with E29b and the E23 matched padded compute extension next. Completed usage through E23 main is 16.6147 GPU hours overall, 7.8381 medium and 239.04 recorded CPU hours.
