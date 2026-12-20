@@ -12,6 +12,7 @@ export PYTHONPATH="$DROOT/proto-ribeiro/src" TMPDIR="$DROOT/external" CUDA_VISIB
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 module=track_d.port_pilot
 cpus=11
+if [ "${1:-}" = closure ]; then module=track_d.tau_compile; cpus=11; shift; fi
 if [ "${1:-}" = order ]; then module=track_d.tau_replay; cpus=0-5; shift; fi
 if [ "${1:-}" = tau ]; then module=track_d.tau_port; shift; fi
 if [ "${1:-}" = native ]; then module=track_d.port_confirm; shift; fi
