@@ -384,3 +384,5 @@ D0-E6-RL-8	9b4b855	complete	2442.63	0.4599	1656	-	244_attempted	depth-RL-8.log
 D0-E6-Distill-8	9b4b855	complete	2331.64	0.4569	1645	-	244_attempted	depth-Distill-8.log
 D0-E6-report8	9b4b855	complete	9.96	0	9.97	-	verified_123_138	depth-8.json
 D0-E7-reconcile	e4ab9bb	complete	9.92	0	9.93	-	matched_prospective_122_134	depth-budget.json
+D1-audit34-parser	085219c	parser_failed	1.94	0	1.95	-	NA_cpu_unhandled	ledger-34.log
+D1-audit34	085219c	complete	53.41	0	53.60	-	877_files_79_turns	ledger-34b.json
