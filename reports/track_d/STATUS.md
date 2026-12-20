@@ -1,8 +1,8 @@
-# Track D · 20 December 2026, 01:21 UTC
+# Track D · 20 December 2026, 02:42 UTC
 
 D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadmap](ROADMAP.md) · [Ledger](ledger.tsv) · [Runbook](../../track_d/README.md)
 
-**Current finding.** [E19](training/density.md) replicated higher action applicability with dense formal targets at 11M. [E20](scaling/pretrain.md) is testing a rate-sensitive 38M recovery on two further seeds. [E25](scaling/lean_throughput.md) validated 54 concurrent CPU checks. No increase to the 12-hour medium budget or the 72-hour cycle.
+**[24-hour assessment](interim_24h.md)** · [E20](scaling/pretrain.md) replicated the formal pretraining benefit for audited applicability at **both** widths. 38M C minus 11M C yielded −2 / +6 strict proofs across confirmation seeds. Continue data and multistep experiments at the current sizes. Defer 100–150M. [E25](scaling/lean_throughput.md) reduced full identifier replay time by 7.74× with identical outcomes.
 
 ## Baselines
 
@@ -79,3 +79,7 @@ Independent AdamW tuning is material. At .0003, 38M led 11M by four and eight pr
 ## 20 December 01:21 UTC · full Ribeiro availability
 
 The owner moved science to Swart and lifted earlier CPU and memory limits. Maintain the common GPU lock and all existing research budgets. [E25](scaling/lean_throughput.md) increased fixed-panel replay throughput from 2.27 to 10.56 checks/s without a changed verdict. [E26](datasets/tau_order.md) confirmed 361 additional named theorems twice locally. The 154k positions are too few to materially extend pretraining. Keep the data separate. E20 seed 17 at selected rates recovered 12 verified 38M pretrained sites relative to .001, with one new strict success beyond automation. Confirmation is running. Reviewed upstream through 4bf17b7.
+
+## 20 December 02:42 UTC · First day
+
+See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) confirmed the applicability pattern on 512 additional sites. Larger C gained four and five strict proofs, with one and zero extra beyond automation compared with smaller C. [Three Kimina draws](baselines/four.md) reached 117/127 on Valid. E21b confirmation is active. Completed usage 13.2805 GPU hours overall and 5.6878 of 12 medium. Latest science review through 1dd577e. No authorization change.

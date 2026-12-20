@@ -68,3 +68,7 @@ The [owner amendment](README.md) supersedes the four-hour ceiling and earlier cl
 1. Complete E17 and E19. Repeat formal pretraining at both sizes with equal learning-rate grids, within-size calibration and fresh paired seeds. Audit held-out performance, proof transitions and cost per extra proof against cheap controls.
 2. Check whether width affects the optimizer and tied readout beyond the observed first-batch scale difference. Couple a small diagnostic to a principled control. Measure the effect against the best conventional AdamW reference.
 3. Separate additional unique source from extra passes on identical examples, using the existing screen before opening more sources. Keep the external corpus quarantined until eligible. Compare fixed exposure with matched padded compute and account for actual time. Include a conditional later-pilot recommendation at 24 hours.
+
+## 20 December · Second day
+
+Use the [24-hour review](interim_24h.md) as the next decision point. Complete the paired [fresh-site replication](scaling/prospective.md), E21b, D0-E5, [E24](scaling/restarts.md) and [E23](scaling/joint.md). Validate recovery at realistic width under the same medium budget. Keep external data quarantined. Extend data or search only if expected information per unit time justifies the cost. Report automation-conditional successes and raw verified results separately. Preserve the original cycle end, common lock and protections on reserved evaluations.

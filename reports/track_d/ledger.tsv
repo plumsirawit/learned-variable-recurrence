@@ -258,3 +258,7 @@ D1-E27-decode-test	5dd5a01	complete	160.52	0	16.31	29	128_records_identical	cpu-
 D0-E5-Distill-3	b14e6db	complete	2849.22	0.6073	2186	-	244_attempted	four-Distill-3.log
 D1-E20-41-eval	5939dc7	complete	8917.68	0	838.96	41	4_selected	pretrain-41-eval.log
 D1-E20-report	95963c3	complete	8.44	0	8.45	-	14_evaluated	pretrain-final.json
+D1-E27-selected29	5dd5a01	complete	9077.32	0	436.92	29	4_models	prospective-selected-29.log
+D1-E27-selected41	5dd5a01	complete	8518.27	0	397.80	41	4_models	prospective-selected-41.log
+D1-E27-summary	71fefc6	complete	8.60	0	8.61	-	8_models	prospective-selected.json
+D1-E21b-grid	5dd5a01	complete	982.15	0.2795	1007	17	3_fits	transfer-tune.log

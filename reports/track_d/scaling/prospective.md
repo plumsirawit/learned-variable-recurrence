@@ -23,3 +23,18 @@ All 512 probes ran. The finisher by itself solved 50. The full control union sol
 ## CPU generation
 
 In E20 seed 29, the three selected checkpoints took about 576 wall seconds in serial generation and metrics compared with 106 s in the shared root-check sweep. For E27 use an independent CPU subprocess per checkpoint, still at five threads, batch 16, FP32 and the same greedy decoder. The first 32 E14 sites at each of four seed 29 checkpoints reproduced all 128 earlier records exactly in 16.31 s total wall time, 160.52 CPU s including process setup. Assign 4–6 disjoint six-core groups per sweep. No overlap with the four reserved training cores. Require matching per-model prediction digests before submitting the verification slate.
+
+## E20 replication on 512 new sites
+
+The same 75-site control union applies to both seeds. Changed counts exclude direct successes. Strict counts include the fixed postlude. No additional fine-tuning or sampling. Each pair of values shows seed 29 / seed 41.
+
+| Student | Parsed | Applicable | Changed | Direct | Strict | Extra |
+|---|---:|---:|---:|---:|---:|---:|
+| 11M T | 468 / 438 | 47 / 32 | 37 / 24 | 4 / 4 | 10 / 9 | 0 / 1 |
+| 11M C | 445 / 419 | 74 / 52 | 61 / 41 | 7 / 6 | 17 / 13 | 1 / 1 |
+| 38M T | 449 / 423 | 52 / 36 | 39 / 30 | 7 / 5 | 15 / 7 | 1 / 1 |
+| 38M C | 460 / 454 | 79 / 65 | 63 / 58 | 9 / 7 | 21 / 18 | 2 / 1 |
+
+C improved applicability by 27 / 20 at 11M and 27 / 29 at 38M. All four within-seed file intervals excluded zero. The primary strict C minus T effects were +7 / +4 at 11M with 95% intervals [−.69, 3.15] / [−.42, 2.03] percentage points, and +6 / +11 at 38M with intervals [−.42, 2.82] / [.67, 3.73]. Only one of four intervals excluded zero. E20 and E27 use the same policies, with different theorem sites in overlapping files.
+
+At 38M versus 11M with C, strict totals increased by four and five. Intervals were [−.77, 2.40] / [−.44, 2.55] points. Outside the automation union, the net differences were +1 and zero. Larger capacity may be useful, but this measurement has little power for that endpoint. Parse totals include the effect of excluding six to 13 declaration mentions per arm before replay. All diagnostic probes ran and zero direct or postlude checks timed out. The two evaluation sweeps used 9,077.32 / 8,518.27 CPU seconds and 436.92 / 397.80 wall seconds.
