@@ -23,3 +23,18 @@ The CPU toy replay resumed from a dense checkpoint, stopped after eight action u
 ## E59a results
 
 At 11M the dense-to-final strict counts on 512 main roots were 14→39 and 5→24 for compact, 12→40 and 8→30 for broad (seeds 29 and 41). At 38M these were 6→33 and 10→31 for compact, 15→26 and 16→32 for broad. All eight improved in absolute coverage. The 38M broad dense checkpoints already admit 59 and 64 actions, rising to 86 and 90. [Paired gains, losses, file intervals and parent hashes](../evidence/E59a.json) are recorded separately. This is the effect of the additional action phase including its training budget. The dense checkpoint had already seen action-formatted text.
+
+## E59b results
+
+[Exact evidence](../evidence/E59b.json) contains the two arms for both widths, seeds and panels, with paired outcomes and the optimizer probes. Here each entry runs from the E53 broad reference to one-quarter of its action peak. Each pair shares its own dense checkpoint. NLL is the action holdout on the main panel. Clipping is over the 12,000 supervised steps.
+
+| Width, seed | Main strict | Additional | Outside basic controls | Applicable | Changed | NLL | Clipped |
+|---|---|---|---|---|---|---|---|
+| 11M, 29 | 40→30 | 32→37 | 11→7 | 234→192 | 194→162 | .60438→.60429 | .96%→10.99% |
+| 11M, 41 | 30→26 | 29→25 | 7→4 | 181→161 | 138→132 | .60511→.59759 | 1.45%→13.13% |
+| 38M, 29 | 26→31 | 31→35 | 9→8 | 177→208 | 151→181 | .60241→.64943 | 24.93%→100% |
+| 38M, 41 | 32→36 | 32→37 | 11→9 | 189→186 | 159→154 | .59448→.63201 | 23.02%→100% |
+
+The 38M change adds nine strict completions on each seed while worsening holdout NLL. Main and additional 95% paired file intervals in percentage points were [−1.03, 3.11] and [−1.11, 2.75] on 29, [−1.25, 2.69] and [−0.91, 3.09] on 41. At 11M totals fell five and eight. Only the main 11M seed-29 contrast excluded zero (−3.61 to −0.38). The larger model clipped **every** supervised update at the lower peak. Mean pre-clip gradient norms were 1.659 / 1.626 versus .954 / .947. The lower peak also reduced terminal training probe NLL from .326 / .306 to .252 / .237. This is consistent with a changed optimization and generalization tradeoff. A lower rate cannot be assumed to correct clipping or improve useful transfer.
+
+Outside the 149-site comparator union every contrast was negative. Preserve the 11M .001 and 38M .0003 AdamW controls. Do not select a new rate from these panels or claim a replicated capacity law. Four incremental tails charged .6687 exclusive GPU hours. E59b used 6.92 measured CPU hours including evaluation. Dense training charges stay in E53. Subtracted the recorded inherited CPU and target counters for each tail.

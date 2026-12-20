@@ -653,3 +653,13 @@ D1-E58-check-main-29	8b9bb80	complete	19515.76	0	485.93	29	6_arms_512_roots	labe
 D1-E58-check-main-41	8b9bb80	complete	17144.93	0	413.59	41	6_arms_512_roots	label-control/main/combined-41.json
 D1-E58-check-additional-29	8b9bb80	complete	20569.79	0	519.9	29	6_arms_512_roots	label-control/additional/combined-29.json
 D1-E58-check-additional-41	8b9bb80	complete	18031.58	0	458.87	41	6_arms_512_roots	label-control/additional/combined-41.json
+D1-E59b-fit-pilot-29	d208784	complete	358.99	0.1035	372	29	14391339_new_labels	tailfit-pilot-29/summary.json
+D1-E59b-fit-large-29	d208784	complete	815.81	0.2322	836	29	14391339_new_labels	tailfit-large-29/summary.json
+D1-E59b-fit-large-41	d208784	complete	814.76	0.2318	835	41	14418917_new_labels	tailfit-large-41/summary.json
+D1-E59b-fit-pilot-41	d208784	complete	353.6	0.1012	365	41	14418917_new_labels	tailfit-pilot-41/summary.json
+D1-E59b-eval-29	d208784	complete	10993.3	0	667.43	29	4_arms_1024_roots	transfer-peak/tailrate-29.json
+D1-E59b-eval-41	d208784	complete	11583.48	0	886.49	41	4_arms_1024_roots	transfer-peak/tailrate-41.json
+D1-E61-draw-pilot-29	7898c9d	complete	82.88	0.0251	91	29	1_slates_1024_roots_331631_tokens	fresh/fresh-pilot-29.done
+D1-E61-draw-large-29	7898c9d	complete	110.99	0.0337	121	29	1_slates_1024_roots_320647_tokens	fresh/fresh-large-29.done
+D1-E61-draw-large-41	7898c9d	complete	114.33	0.0348	125	41	1_slates_1024_roots_319325_tokens	fresh/fresh-large-41.done
+D1-E61-draw-pilot-41	7898c9d	complete	84.46	0.0258	93	41	1_slates_1024_roots_332909_tokens	fresh/fresh-pilot-41.done
