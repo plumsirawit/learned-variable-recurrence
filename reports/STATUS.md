@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-20 01:59 CET: **Full priority on swart (owner).** We may use all CPU/RAM/GPU; dquell's job (yield.sh, nice 19) is lower priority and yields by itself when we touch the GPU (confirmed: gone within seconds). C0 chain started (lvr-jobs:c0, scripts/sv2_c0_chain.sh): throughput, 4 arms × 400 steps, on the GPU alone, then lr selection, 8 runs in waves of 3. B1-E14 still blocked on the 8 Track D checkpoints. Owner away overnight; loop continues autonomously.
 - 2026-12-20 01:54 CET: **On swart.** Data copy verified (25 GB, checksums OK, run dirs complete); venv + CUDA, Lean/Mathlib REPL and a CPU search shard OK. Missing: the 8 Track D E14 checkpoints (cannot ssh to ribeiro). The swart GPU is shared with another user's long training run (16.7 GB, 100% util), so search isolation is not available. Details: reports/MIGRATION_ribeiro_to_swart.md.
 - 2026-12-20 01:49 CET: **MACHINE MOVE ribeiro → swart (owner).** My ribeiro chains are stopped (E14 search 1 of 8 done; C0 throughput not started). Copy plan and first steps: reports/MIGRATION_ribeiro_to_swart.md.
 - 2026-12-19 23:56 CET: Daily summary emailed; backup /tmp/lvr-spongn/backups/lvr-20261219.tar.gz (432 MB, sha256 a15e8df9...). C0 throughput and E14 chains still share-gated (claude 0.51).
