@@ -1,4 +1,31 @@
-# D0 and D1 decision order
+# Track D · Decision roadmap
+
+## Owner direction · 20 December 2026, 21:13 UTC
+
+Finish the registered work through E61. The current cycle ends 22 December 02:44 UTC. The 28 exclusive medium GPU-hour allowance includes all prior charges. No additional experiment, 114M training, reservation, external release, agent or protected evaluation is activated here. The allowance is a ceiling. The historical entries below record successive research decisions.
+
+## Three deliverables
+
+| Deliverable | Decision and evidence | Exit condition |
+|---|---|---|
+| 1. Findings possible on current resources | Establish how supervision, proof checks, context, width and feedback change verified utility per unit of cost. Preserve conflicting evidence and report selection history. | Reproducible internal manuscript material, paired results and failure analyses. Label repeatedly used development data exploratory. Prepare [fresh confirmation](confirmation.md) on paper. Publication needs separate approval. |
+| 2. Validated 100–150M demonstrator | A bounded capacity test can reveal a ranking reversal as the model becomes able to use longer actions or richer context. No requirement to surpass automation at 11M or 38M. | Separate owner authorization, tested memory and throughput at target shape, matched 38M controls, two seeds, verified proof replay and recovery, and a defensible decision to continue or stop. See [pilot design](scaling/pilot_assessment.md). This remains an unvalidated proposal. |
+| 3. Competitive 1B scratch prover | Determine whether a funded data and compute programme can deliver verified theorem success within a declared serving budget. Track random initialization and use of teacher supervision as separate properties. | Independent corpus and compute allocation, end-to-end rehearsal, licensable lineage, preregistered comparison and clean independent confirmation. See [resource scenarios](scaling/campaign.md). No assurance of competitiveness or authorization to train or release. |
+
+## Required decision record for future proposals
+
+1. Specify the engineering choice or scientific conclusion that changes on each outcome. Name the cheaper control, the smallest informative effect, and the condition to stop. Explain how the decision changes allocation to the demonstrator or 1B campaign.
+2. State why the mechanism might transfer or reverse ordering at larger capacity, longer exposure or higher search budget. Identify the measurement that could distinguish those explanations.
+3. Estimate incremental exclusive GPU-hours, CPU verification, acquisition and unique examples. Rank expected decision value per GPU-hour while showing absolute CPU and data bottlenecks. Prior investment is sunk.
+4. Freeze families repeatedly tied by symbolic or linear controls. Reopen only with a documented material change in supervision, data diversity, capacity, representation or objective. A new seed or slightly different optimizer alone is insufficient. Continue to measure inexpensive controls.
+5. Keep all locked data and reserves closed. Record how earlier development and benchmark exposure constrain the claim. Define a fresh confirmation strategy and provenance checks before selecting candidates.
+
+## Current allocation
+
+Finish E53 and its registered E57 multistep readout, E58 controlled label transfer, E59 checkpoint transfer, and E61 fresh acquisition. Prioritize decisions about adaptive supervision and verified teacher procedures on fresh evidence. Defer any further implementation to a decision record and appropriate authorization. The current controls remain part of measurement. Repeated local ranking, header-length and architecture variants have no place in this queue.
+
+## Historical D0 and D1 decision order
+
 
 1. D0-E0. Instrument the four shortest miniF2F Valid files (bytes, filename tie break). This deliberately easy stratum checks whether each 0.6B model can return extractable, independently checked proofs within 1024 generated tokens. One sample, seed 17, FP32 CPU, batch four, temperature 0.6, p 0.95, k 20, EOS as shipped. Use the individual card system texts and formal-only input ending in by. Compare bare norm_num, decide and their union. Count all files. Success means at least one verified model output and accurate attribution of failures. Preserve zero results.
 2. Expand to a deterministic mixed validation panel. Separate prompt, runtime and budget changes. Measure prefixes 1/4/8/32 only as affordable. Freeze time, token and verification budgets before any test proposal. Keep locked sets closed.
