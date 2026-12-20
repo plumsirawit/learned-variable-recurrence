@@ -360,3 +360,12 @@ D1-E30-41-1	52d7ede	complete	770.84	0.2304	829	41	2710425_tokens	curricula-41-1.
 D1-E30-29-1	52d7ede	complete	746.48	0.2229	803	29	2456128_tokens	curricula-29-1.log
 D1-E37-pilot	dd7607c	complete	17.48	0	17.59	-	108_possible_pairs	local-policy-smoke.log
 D1-E37-inputs	dd7607c	complete	15.48	0	15.51	-	9307_candidates	policy-slates.log
+D1-E34b-29-large	424ccad	complete	9759.26	0	4411	29	12_sweeps	rank-negative-29-large.log
+D1-E34b-41-large	424ccad	complete	9358.63	0	4205	41	12_sweeps	rank-negative-41-large.log
+D1-E34b-29-pilot	424ccad	complete	2723.68	0	1070.53	29	12_sweeps	rank-negative-29-pilot.log
+D1-E34b-41-pilot	424ccad	complete	2679.52	0	1070.35	41	12_sweeps	rank-negative-41-pilot.log
+D1-E34b-empty-main	e86aff4	complete	23.86	0	24.24	29,41	12_rankers	prefix-empty-main.log
+D1-E34b-empty-additional	e86aff4	complete	25.76	0	25.77	29,41	12_rankers	prefix-empty-additional.log
+D1-E34b-shift-main	e86aff4	complete	24.16	0	24.36	29,41	12_rankers	prefix-shift-main.log
+D1-E34b-shift-additional	e86aff4	complete	27.45	0	27.91	29,41	12_rankers	prefix-shift-additional.log
+D1-E34b-table	694963a	complete	23.18	0	23.19	29,41	paired_curves	prefix-controls.tsv
