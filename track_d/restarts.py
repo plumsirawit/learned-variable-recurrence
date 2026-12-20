@@ -57,11 +57,11 @@ def candidate(task,text):
     return digest(p,r['decl'],script,32),p,r['decl'],script
 
 
-def verify(data):
+def verify(data,folder=OUT):
     if blocked():
         raise SystemExit('stopped')
     key,p,name,script=data
-    dest=OUT/'checks'/(key+'.json')
+    dest=folder/'checks'/(key+'.json')
     if not dest.exists():
         first=_compile(p,name,script,address_gib=32)
         again=None
@@ -80,18 +80,18 @@ def verify(data):
     return dict(why=why,check_s=first['seconds'],repeat_s=(again or {}).get('seconds',0.))
 
 
-def study(tag,tasks,actions):
-    dest=OUT/(tag+'.json')
+def study(tag,tasks,actions,folder=OUT):
+    dest=folder/(tag+'.json')
     if dest.exists():
         raise ValueError('already completed')
-    (OUT/'checks').mkdir(exist_ok=True,parents=True)
+    (folder/'checks').mkdir(exist_ok=True,parents=True)
     jobs={}
     slots={}
     begin=time.monotonic()
     def flush(pool):
         if not jobs:
             return
-        for _ in pool.map(verify,jobs.values()):
+        for _ in pool.map(lambda data: verify(data,folder),jobs.values()):
             pass
         jobs.clear()
     # Limit live prefix copies. Submit each script once, even across sites.
@@ -115,7 +115,7 @@ def study(tag,tasks,actions):
         flush(pool)
     counts=Counter()
     for key in seen:
-        r=read(OUT/'checks'/(key+'.json'))
+        r=read(folder/'checks'/(key+'.json'))
         counts[r['first']['why']]+=1
     atomic(dest,json.dumps(dict(tag=tag,panels=[FIRST,SECOND],actions=digest(actions),slots=slots,
                                counts=counts,wall_s=time.monotonic()-begin)))
