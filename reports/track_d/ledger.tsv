@@ -405,3 +405,12 @@ D1-E43-fit	04957bc	complete	87.17	0	87.21	-	17539_fit_1601_hold	kernel-selector/
 D1-E43-main	769150b	complete	38764.77	0	1578.58	-	292_suffix_verified	kernel-actions-main.log
 D1-E43b-main	0a45a0f	complete	5459.44	0	329.57	-	879_open_states	kernel-states-main.log
 D1-E37-readiness	8210ead	complete	2.67	0.0063	23	-	context_only_device_free	request-readiness.log
+D1-E37-policy-pilot-29	8210ead	complete	68.36	0.0199	72	29	four_512_step_fits	local-policy/policy-pilot-29.done
+D1-E37-policy-large-29	9d8c9e6	complete	150.31	0.0428	154	29	four_512_step_fits	local-policy/policy-large-29.done
+D1-E37-policy-large-41	9d8c9e6	complete	149.41	0.0428	154	41	four_512_step_fits	local-policy/policy-large-41.done
+D1-E37-policy-pilot-41	9d8c9e6	complete	67.71	0.0199	71	41	four_512_step_fits	local-policy/policy-pilot-41.done
+D1-E37-rescore-pilot-29	9d8c9e6	complete	15.36	0.0064	23	29	five_policies_3_panels	local-policy/rescore-pilot-29.done
+D1-E37-rescore-large-29	9d8c9e6	complete	40.69	0.0151	54	29	five_policies_3_panels	local-policy/rescore-large-29.done
+D1-E37-rescore-large-41	9d8c9e6	complete	40.88	0.0152	54	41	five_policies_3_panels	local-policy/rescore-large-41.done
+D1-E37-rescore-pilot-41	9d8c9e6	complete	15.21	0.0063	23	41	five_policies_3_panels	local-policy/rescore-pilot-41.done
+D1-E44-main	8210ead	complete	6629.14	0	375.45	-	113_branches_13_scripts	state-retrieval-main.log
