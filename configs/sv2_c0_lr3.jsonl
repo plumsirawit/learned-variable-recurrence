@@ -1,0 +1,4 @@
+{"seed": 1, "track": "auto", "steps": 30000, "bs": 64, "warmup": 1000, "eval_every": 5000, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "L": 4, "lr": 0.003, "name": "sv2c0_D4_lr0.003_s1", "compile": true}
+{"seed": 1, "track": "auto", "steps": 30000, "bs": 64, "warmup": 1000, "eval_every": 5000, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "L": 8, "lr": 0.003, "name": "sv2c0_D8_lr0.003_s1", "compile": true}
+{"seed": 1, "track": "auto", "steps": 30000, "bs": 64, "warmup": 1000, "eval_every": 5000, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "loop": {"pre": 1, "core": 2, "coda": 1, "r": 3}, "lr": 0.003, "name": "sv2c0_R_lr0.003_s1", "compile": true}
+{"seed": 1, "track": "auto", "steps": 30000, "bs": 64, "warmup": 1000, "eval_every": 5000, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "L": 4, "gmask": {"band": 16}, "lr": 0.003, "name": "sv2c0_G4_lr0.003_s1", "compile": true}
