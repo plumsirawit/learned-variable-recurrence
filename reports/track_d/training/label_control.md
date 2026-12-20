@@ -25,3 +25,18 @@ Rebuilt all 1,074 alternative action rows and all corresponding original human a
 The verified label change reduces selected-slot labels by about 36% and total labels by about 4%. The optimizer averages over all action tokens in each step. Matching steps and prompts still changes gradient weighting.
 
 Reproduce with CPU modules `track_d.label_control` then `track_d.label_fit preflight`. Use `bash track_d/label_series.sh fit` and `bash track_d/label_series.sh check` independently. Only fit submits GPU work after the last E57 inference receipt. Use explicit 550-second guard checks and 480-second internal limits, with one isolated ticket per fit pair and per generation pass. The original control's output files are read-only. Generate paired and per-arm TSV with `track_d.free_table labels pairs` and `track_d.free_table labels arms` under the same CPU wrapper.
+
+## E58 results
+
+| Width, seed | Uniform / Same / Verified, 8 slots | Verified − Same at matched calls | Outside 149-site controls, U / S / V | Outside 242-site portfolio, U / S / V |
+|---|---:|---:|---:|---:|
+| 11M, 29 | 108 / 111 / 120 | +13 | 16 / 20 / 24 | 3 / 2 / 2 |
+| 11M, 41 | 110 / 117 / 129 | +14 | 17 / 20 / 28 | 2 / 1 / 2 |
+| 38M, 29 | 106 / 108 / 130 | +29 | 16 / 16 / 28 | 4 / 3 / 4 |
+| 38M, 41 | 113 / 114 / 128 | +15 | 18 / 19 / 26 | 2 / 3 / 2 |
+
+Each row sums two 512-site panels. The same 1,024 sites recur across rows. [Counts and costs](../evidence/E58-arms.tsv) and [paired comparisons](../evidence/E58-pairs.tsv) retain panel resolution. Same minus Uniform was +3, +7, +2 and +1 at eight slots, versus +9, +12, +22 and +14 for Verified minus Same. At equal eligible checks per site Same minus Uniform was +1, +9, −2 and −2. No claim of matching generation tokens or wall time.
+
+Verified minus Same was positive on all eight width, seed and panel comparisons at eight slots. File intervals excluded zero in three of eight (main 11M seed 41 and both additional 38M seeds). For example, at 38M seed 29 the panels differed by +6 and +16, with intervals [0.00, 2.57] and [1.60, 4.73] percentage points. At matched calls four of eight intervals exclude zero. These are correlated comparisons on reused development data with no multiplicity adjustment.
+
+The retrieval-derived alternatives transfer to the fixed closure task. The count outside the broader automation union changes by 0, +1, +1 and −1. Many alternatives teach actions already available to that portfolio. The label change also shortens targets and changes weighting. These results support testing short verified procedures with controls in future work. They cannot establish an advantage for external teachers, reinforcement learning or a new problem distribution. Incremental charges were .4092 GPU hours and 21.30 CPU hours including the control adaptation, new generation and checks. Original Verified receipts remain charged to E46.
