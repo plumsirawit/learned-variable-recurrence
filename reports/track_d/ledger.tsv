@@ -315,3 +315,13 @@ D1-E32-main	b643d41	complete	7078.17	0	197.53	-	128_human_62_name_extras	action-
 D1-E32-additional	b643d41	complete	7418.92	0	258.37	-	111_human_62_name_extras	action-support-additional.log
 D1-E29b-pilot29	7977abd	complete	572.80	0.1630	586	29	2_fits	kernel-pilot-29.log
 D1-E29b-pilot29-eval	7977abd	complete	5164.24	0	330.25	29	2_evaluated	kernel-pilot-29-eval.log
+D1-E29b-large29	7977abd	complete	1325.45	0.3758	1353	29	2_fits	kernel-large-29.log
+D1-E29b-large29-eval	7977abd	complete	6554.34	0	534.94	29	2_evaluated	kernel-large-29-eval.log
+D1-E33-main	ef9a1df	complete	20219.07	0	435.10	-	112_union	local-retrieval-main.log
+D1-E33-additional	ef9a1df	complete	21865.18	0	473.30	-	97_union	local-retrieval-additional.log
+D1-E33-rename-main	7e44753	diagnostic_mismatch	966.17	0	28.98	-	333_of_337	local-audit-main.log
+D1-E33-rename-additional	7e44753	diagnostic_mismatch	842.58	0	25.56	-	260_of_281	local-audit-additional.log
+D1-E33-margin-stop	0c31a03	stopped	3.03	0	3.03	-	rename_disagreement	local-e24.log
+D1-E33-suffix-main	0c31a03	complete	966.64	0	29.88	-	337_of_337	local-suffix-main.log
+D1-E33-suffix-additional	0c31a03	complete	841.45	0	25.41	-	281_of_281	local-suffix-additional.log
+D1-E33-E24-margins	0c31a03	complete	47.85	0	47.87	29,41	114_control_union	local-e24b.log
