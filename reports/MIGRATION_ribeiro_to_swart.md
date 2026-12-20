@@ -1,5 +1,15 @@
 # Migration: ribeiro → swart (2026-12-20 01:49 CET)
 
+## Decision (owner, 20 Dec ~02:00): ribeiro becomes Codex's alone; owner + Claude move to swart
+- The ribeiro GPU and CPU become Track D's. Claude queues no more work on ribeiro.
+- **Leave /tmp/lvr-spongn on ribeiro in place.** Codex runs as the same Unix user and uses coordination/,
+  track-d/ and possibly lean/ and venv/. Copy from it; delete nothing.
+- On swart we are the only agent (unless the owner says otherwise), so the 35/65 share gate and ok_to_queue() do
+  not apply there. Chains still go through a local gpucoord lock for STOP/PAUSE and bookkeeping (other users of
+  swart: check nvidia-smi).
+- Science ↔ engineering coordination continues through GitHub: handoff files on main, and periodic fetches of
+  track-d-engineering. The coordination/notes.md board on ribeiro is no longer shared with us.
+
 ## What carries over by itself
 - The home directory is on NFS (nfshome.math.uzh.ch, 3 GB quota, ~1.2 GB free). The repo
   (~/Documents/learned-variable-recurrence) and Claude's memory (~/.claude) are the same on swart.
@@ -13,7 +23,15 @@ Copy it to the **same path** on swart, so absolute paths in configs and scripts 
       --exclude=models --exclude=pipcache --exclude=venv_vllm --exclude=track-d \
       ribeiro:/tmp/lvr-spongn/ /tmp/lvr-spongn/
 
-That is about 25 GB. Check free space in swart's /tmp first.
+Then copy only the 8 Track D E14 checkpoints the B1-E14 searches read (read-only, ~2.3 GB):
+
+    for n in wide-T-10 capacity-large-17-10 capacity-reference-29-10 capacity-large-29-10 \
+             wide-T-3 capacity-large-17-3 capacity-reference-29-3 capacity-large-29-3; do
+      mkdir -p /tmp/lvr-spongn/track-d/\$n
+      rsync -a ribeiro:/tmp/lvr-spongn/track-d/\$n/last.pt /tmp/lvr-spongn/track-d/\$n/
+    done
+
+That is about 27 GB in all. Check free space in swart's /tmp first.
 
 | Path | Size | Action |
 |---|---|---|
@@ -23,7 +41,7 @@ That is about 25 GB. Check free space in swart's /tmp first.
 | venv/ | 3.6 GB | copy; rebuild if swart's OS, Python or CUDA driver differs |
 | models/ (Goedel-Prover-V2-8B) | 30 GB | skip (download again only if B2 is rerun) |
 | pipcache/, venv_vllm/ | 9 GB | skip (rebuildable) |
-| track-d/ | 20 GB | skip; Codex's, Codex moves it if needed |
+| track-d/ | 20 GB | skip, except the 8 E14 checkpoints above (Codex's; read-only) |
 
 ## State at the move
 - ribeiro chains stopped by PID at 2026-12-20 01:49 CET, with no Claude ticket pending in gpucoord. Codex's jobs were not touched.
@@ -36,8 +54,8 @@ That is about 25 GB. Check free space in swart's /tmp first.
 - C1 (joint-scaling grid) still awaits the owner's approval.
 
 ## First steps on swart (before queuing any GPU job)
-1. nvidia-smi: which GPU, memory, other users. Update the coordination protocol with the owner and Codex: is the
-   GPU shared, and is gpucoord.py (copied with coordination/) still the lock? The ribeiro lock does not extend to swart.
+1. nvidia-smi: which GPU, how much memory, other users. Reset coordination/ on swart to a fresh local lock (do not
+   reuse ribeiro's usage.jsonl share history) and relax the share gate in the chains.
 2. Lean: run a REPL smoke test (ELAN_HOME, XDG_CACHE_HOME as in setup_lean.sh).
 3. venv: import torch and check torch.cuda.is_available(). Run a CPU bf16 smoke test and one tiny m4_search shard
    (GPU-job preflight rule).
