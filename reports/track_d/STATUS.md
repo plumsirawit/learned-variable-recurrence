@@ -103,3 +103,7 @@ See the [interim assessment](interim_24h.md). [E27](scaling/prospective.md) conf
 ## 07:19 UTC · Reference-assisted actions and data planning
 
 [Human identifiers](scaling/action_support.md) supplied to simp added 62 strict proofs per panel over automation, versus 5 / 4 using only the subset visible in the model input. This diagnostic uses reference labels. [E33](scaling/local_retrieval.md) tests deployable earlier-file retrieval. [E31b](datasets/definitions.md) puts distinct dense input supply for the proposed 12,000-step tail at 75.17M before final effectiveness selection. The larger pilot remains deferred. [Kimina](baselines/depth.md) reached 117 / 133 on Valid at five draws, with eight queued. E29b first pair completed. Completed spend 17.6695 GPU hours overall, 8.0011 medium and 252.63 recorded CPU hours. Science review through 134ba54.
+
+## 07:55 UTC · Local context
+
+[E33](scaling/local_retrieval.md) added 38 / 22 development proofs over the 74 / 75 symbolic controls by using earlier declarations from the same file. Recency was competitive with header similarity. All 618 distinct successes compiled again with fresh suffixed names. The post hoc E24 control union now covers 114 sites and absorbs most neural additions. [E34](scaling/prefix_ranking.md) asks whether a student can save Lean calls by ranking the fixed recency slates. Both E29b 38M pairs finished. Completed usage 18.4202 exclusive GPU hours overall and 8.7518 medium. No new science handoff on main through 134ba54.
