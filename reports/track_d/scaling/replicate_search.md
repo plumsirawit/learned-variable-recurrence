@@ -1,0 +1,10 @@
+# E41 · Repeating the training exposure contrast on additional roots
+
+## Freeze before any new generation
+
+E30's matched-call improvement under repeated formal exposure at 38M was larger than the improvement at fixed slots. It could depend on the original sample or the call matching rule. Use a separate D1 experiment on the 512 additional E27 development sites with E33 site digest `3835dbd0be4aee02f01ee81210d3ea15bb4028435163692a988c8c8d0438b145`. Earlier greedy answers exist on these sites. The contrast and budget come from E30. No new selection from E27, E37 or E39 results. Leave the 516 withheld roots untouched. No checkpoint optimization.
+
+* Run both C and repeated C for both 11M and 38M at paired seeds 29 and 41, with the two E24 sampling streams, no supplied second states. Keep all 512 sites, the same grammar, temperature, single greedy plus seven sampled actions, postlude and fresh Lean acceptance twice. Also require an independent suffix replay on every positive script. Fail closed on a disagreement.
+* Report coverage at 1, 2, 4, 8, resource costs and paired file intervals. Primary comparisons are repeated versus short at fixed eight slots and equal unique calls within each width. Compare 38M versus 11M within each schedule. Report differences beyond the 75 controls and the 97-site union from E33 separately. No second-step proposal union in this panel. Do not treat four streams as four independent training seeds.
+* Extra diagnostic for a deployable policy is a fixed cap on first two and first four distinct eligible calls from the same eight slots. No further generation or backfilling. This removes the need for a competing slate to set each site's stopping rule. Include early successes and exhausted slates.
+* Charge all inference to the medium ceiling. Two 8-slate tickets are projected at about .24 exclusive GPU hours using the E30 rate on 512 instead of 700 sites. Expect 20–30 CPU hours with exact cache reuse. Run after E37 and D0's 16-slot check only if the remaining medium allowance including reserves is sufficient. Use E25 admission controls throughout. No full-cycle extension.

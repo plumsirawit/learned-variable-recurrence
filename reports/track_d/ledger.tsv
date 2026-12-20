@@ -389,3 +389,4 @@ D1-audit34	085219c	complete	53.41	0	53.60	-	877_files_79_turns	ledger-34b.json
 D1-E30-41-1-check	52d7ede	complete	64079.4	0	3862.28	41	11_policies	curricula-41-1.json
 D1-E30-29-1-check	52d7ede	complete	54946.63	0	3199.76	29	11_policies	curricula-29-1.json
 D1-E36-16384	292be88	complete	374481.08	0	10080.0	-	940_extra_paired	supply-local-16384.log
+D1-E30-margins	d0e429f	complete	106.21	0	106.25	-	114_controls	local-e30.log
