@@ -35,3 +35,23 @@ The E29b interaction favored width on applicable actions. Additional proof count
 ## 20 December · Verified alternative supervision
 
 Defer a 100–150M run. [E37](../training/local_policy.md) used 925 audit-passing goals. On a new 256-site panel, 33 of 37 possible first-slot wins and 7 of 8 possible wins beyond automation were already available to a cheap exact-spelling rule. Neither the [linear ranker](../training/pair_control.md) nor any of the 16 adaptations improved on the 33. Larger models had higher in-sample pair accuracy. No width advantage in proof yield appeared. The proposal set limits this diagnostic. Continuing to optimize these same 8-name lists as the primary outcome would have little power to resolve scaling. Measure access to nonlocal names, multiple action types and viable proof trajectories next. Preserve the E30 repeated-exposure contrast as a separate question.
+
+## E52 · Arithmetic update after E50
+
+**Design only.** The current cap of 50M is enforced by the decoder before allocation. Run `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.pilot_projection` for the no-allocation projection. Read four completed fit summaries per width, both E23 broad and E29b expanded, using the median throughput including checkpoint saves. All figures below are conditional planning estimates. They confer no authorization.
+
+For the 113,688,576-parameter configuration above and paired 38M controls use 15,259 dense steps (250,003,456 predictions) followed by 12,000 action steps (196,608,000 padded slots). The combined exposure is about 304.65 PFLOP per candidate using 6ND. The action stage may provide only 14.4M actual labels. [E50](../datasets/subterms.md) raises the available dense ceiling to 210.85M at seed 29, so one pass through every block plus 19% repetition could supply that dense stage. That would place excessive weight on intermediate proof terms without evidence of utility. Use 100–125M or more distinct screened positions in a mixture validated first at the authorized sizes. Recheck individual source repetition and actual action-tail exclusions. Avoid treating 210.85M as independent information.
+
+| Future component | From 11M arithmetic efficiency | From 38M arithmetic efficiency |
+|---|---:|---:|
+| Candidate padded positions per second | 53,152 | 78,800 |
+| Approximate peak allocation, GiB | 14.59 | 12.49 |
+| Two 113.69M fits, GPU hours | 4.67 | 3.15 |
+| Two matched-data 38M fits | 1.06 | 1.06 |
+| Short learning rate screens and recovery | 0.44 | 0.32 |
+| Core subtotal | 6.17 | 4.53 |
+| Optional additional 38M matched-6ND pair | 3.15 | 3.15 |
+
+The estimates assume similar arithmetic efficiency within each reference column. Peak scales the observed non-parameter allocation by width times depth and adds 16 bytes per parameter for FP32 weights, gradients and two optimizer moments. Data residency, fusion, attention kernels and allocator behavior can change this. The candidate state is approximately 1.27 GiB. Allow 2.97 GiB per candidate run for an old and temporary optimizer state plus the saved first stage. Retain at least 24 GiB of free scratch for paired checkpoints and diagnostic runs on top of corpus storage.
+
+If separately approved, start with the AdamW reference. Compare three 1,200-update rates per width around the smaller validated peak with a matched selection rule and a 600-update recovery allowance per width. This allowance covers a short uninterrupted control and the same trajectory split at interruption. Repeat the E28b deterministic test including optimizer, RNG and phase-boundary identity before the full schedule. Abandon or revise the projection if unstable, if peak exceeds the configured process limit, or if measured speed cannot support paired evaluation. Preserve at least 20% timing headroom. Allow three additional GPU hours for paired generation and feedback, then reassess after measured E47 costs. This gives a provisional **9–11 GPU hours** for the core study. Equal-6ND controls at 81,050 steps each would add roughly 3.15 hours before headroom. Plan CPU verification separately. The resource forecast alone is insufficient to start.

@@ -475,3 +475,4 @@ D1-E46-fit-large-41	a0faa4a	complete	217.82	0.0619	223	41	2_fits_1536_steps	cont
 D1-E46-fit-pilot-41	a0faa4a	complete	97.94	0.0281	102	41	2_fits_1536_steps	context-generation/contextfit-pilot-41.done
 D1-E46-metadata	a0faa4a	aborted	NA	0.0007	2	29	pre_sample_missing_alphabet_summary	contextdraw-pilot-29-0.log
 D1-E46-regression	30545d5	complete	4.04	0	4.06	-	10_passed_checksum_and_receipt	context-decode-regression.log
+D1-E52-arithmetic	d6adae4	complete	1.9	0	1.9	-	forecast_only_9_to_11_GPUh_no_student	pilot-projection.log
