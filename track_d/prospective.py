@@ -98,7 +98,10 @@ def plans(group,seed):
             check(spec)
             runs[spec[0]+'-'+spec[1]]=name(*spec)
         return runs
-    if group=='exposure':
+    if group=='tailrate':
+        from . import tail_fit as joint
+        modes=joint.ARMS
+    elif group=='exposure':
         from . import long_fit as joint
         modes=joint.ARMS
     elif group=='kernel':

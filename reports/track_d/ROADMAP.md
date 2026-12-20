@@ -98,3 +98,10 @@ The [E29 inventory](datasets/kernel_text.md) adds 44.35M positions of alternativ
 Finish E41 and E46 on the two existing development panels. Then test whether the same policies gain from live Lean feedback and independent restarts at matched calls, inference work and elapsed time. Compare lexical and symbolic search, context interventions and an explicitly privileged premise diagnostic. Retain independent cold verification and separate CPU costs. In parallel, quantify net new screened positions from source, definitions, states and dependencies, including overlap and usable yields. Revisit self-improvement only with evidence for diverse new trajectories. Prepare a larger pilot on paper. The current student ceiling is 50M.
 
 Report the interim evidence on 21 December in the morning, Zurich time. Reassess at each paired comparison and leave time for the closing audit before 22 December 02:44 UTC.
+
+## 20 December · Evening priorities
+
+* Close [joint scaling](scaling/exposure.md) with both paired seeds. Keep E53's supervised labels, exposure and reported losses intact. Compare [search after symbolic misses](scaling/deferred.md) at fixed probes, actual generation budgets and measured costs.
+* Check the [dense boundary and lower action peak](scaling/transfer_rate.md) for optimization loss during transfer. Measure how much [replacing human targets](training/label_control.md) contributes beyond prompt selection. The [pilot of historical generator supply](training/postlude_supply.md) failed its gate. Do not start RL on those examples.
+* Keep clean certificates. The [saved-state probe](scaling/branching.md) may screen training slates. Discard its unconfirmed states. Estimate future external data with the [five-subject survey](datasets/strata.md), explicitly separating lexical intake from clean local verification.
+* Reassess [pilot readiness](scaling/pilot_assessment.md) against the two current widths, the quality and repetition of the available text, paired proof outcomes and the full cost of both fitting and serving. No student above 50M.

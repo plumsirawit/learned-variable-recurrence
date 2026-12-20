@@ -84,7 +84,7 @@ def panels(model, inputs):
 
 
 def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak=.001, mode='standard',
-          schedule=(PHASE,STEPS)):
+          schedule=(PHASE,STEPS), branch=None):
     test = toy is not None
     if test:
         cfg, phase, steps, folder = toy
@@ -115,6 +115,12 @@ def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak
     if mode!='standard':
         spec['width_mode'] = mode
 
+    if branch is not None:
+        source,identity,dense_peak = branch
+        if sha(source.read_bytes()) != identity:
+            raise ValueError('dense checkpoint drift')
+        spec.update(dense_parent=identity,dense_peak=dense_peak)
+
     def optimizer():
         parameters = groups(model,ratios) if ratios else model.parameters()
         return torch.optim.AdamW(parameters, betas=(.9,.95), weight_decay=.1, fused=not test)
@@ -132,6 +138,19 @@ def train(size, arm, bundle, meta, guard, *, toy=None, seed=SEED, run=None, peak
         torch.set_rng_state(state['rng'])
         if not test:
             torch.cuda.set_rng_state(state['cuda_rng'])
+        del state
+    elif branch is not None:
+        # The reference already resets AdamW at the dense boundary. Reuse weights only.
+        state = torch.load(source, weights_only=True, map_location='cpu')
+        expected = {k:v for k,v in spec.items() if k not in ('dense_parent','dense_peak')}
+        expected.update(steps=phase,lr=dense_peak)
+        stats = state['stats']
+        if (state['spec'] != expected or stats['step']!=phase or stats['contended']
+                or stats['records'][-1]['step']!=phase):
+            raise ValueError('unmatched dense parent')
+        model.load_state_dict(state['model'])
+        stats['inherited'] = {k:stats[k] for k in ('wall_s','cpu_s','targets','nonpad','positions',
+                                                    'setup_s','peak_bytes','save_s')}
         del state
     else:
         stats['initial'] = panels(model, bundle['panels'])

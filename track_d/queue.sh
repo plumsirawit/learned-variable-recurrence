@@ -102,6 +102,8 @@ case "${1:-mixed}" in
     export TRACK_D_DETERMINISTIC=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 ;;
   recovery-[123]) hours=0.05; module=track_d.recovery; job="d1-medium-$1" ;;
   obligation-pilot-29|obligation-large-29|obligation-large-41|obligation-pilot-41) hours=0.4; module=track_d.obligation_fit; job="d1-medium-$1" ;;
+  tailfit-pilot-29|tailfit-pilot-41) hours=0.22; module=track_d.tail_fit; job="d1-medium-$1" ;;
+  tailfit-large-29|tailfit-large-41) hours=0.37; module=track_d.tail_fit; job="d1-medium-$1" ;;
   longfit-pilot-29-compact|longfit-pilot-29-broad|longfit-pilot-41-compact|longfit-pilot-41-broad) hours=0.42; module=track_d.long_fit; job="d1-medium-$1" ;;
   longfit-large-29-compact|longfit-large-29-broad|longfit-large-41-compact|longfit-large-41-broad) hours=0.80; module=track_d.long_fit; job="d1-medium-$1" ;;
   kernel-pilot-29|kernel-pilot-41|kernel-large-29|kernel-large-41) hours=0.5; module=track_d.kernel_fit; job="d1-medium-$1" ;;
