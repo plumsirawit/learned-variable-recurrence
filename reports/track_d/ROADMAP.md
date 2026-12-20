@@ -84,3 +84,7 @@ The [E29 inventory](datasets/kernel_text.md) adds 44.35M positions of alternativ
 ## 20 December · Verified alternatives and external supply
 
 [E36](training/local_supply.md) mines training-only alternatives under the E33 control. [E37](training/local_policy.md) compares matched supervised, verified and preference updates with E35 lexical controls at fixed call budgets. Preserve the held-back development remainder. [E38](datasets/tau_closure.md) tested offline external dependency builds. Their small incremental yield favors improving direct supervision on the existing screened pool over bulk acquisition from this slice. Next reconcile E30 and D0 depth returns before allocating more GPU time.
+
+## 20 December · Matched cost and second-panel replication
+
+[D0-E7](baselines/budgets.md) reconciled seven prospective draws under token, padded position and time budgets. Continue only the planned subset at 16. Prioritize [E37](training/local_policy.md) with the [linear control](training/pair_control.md), then [E41](scaling/replicate_search.md) if the guard permits. [E39](scaling/premise_groups.md) will estimate whether grouping more names is a cheaper option. Reassess pilot evidence against actual marginal costs.
