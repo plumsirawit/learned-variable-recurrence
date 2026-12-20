@@ -1,5 +1,8 @@
 # Track D · Decision roadmap
 
+**Closed 20 December 2026 at 23:45 UTC.** [Final report](FINAL.md). The owner-directed closeout is complete. Prior operating permissions and queue instructions below are historical. Do not resume work without renewed owner authorization. Keep all protected evaluations closed.
+
+
 ## Owner direction · 20 December 2026, 21:13 UTC
 
 Finish the registered work through E61. The current cycle ends 22 December 02:44 UTC. The 28 exclusive medium GPU-hour allowance includes all prior charges. No additional experiment, 114M training, reservation, external release, agent or protected evaluation is activated here. The allowance is a ceiling. The historical entries below record successive research decisions.

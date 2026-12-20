@@ -1,0 +1,31 @@
+{
+  "ledger": "5a623c65ce93749deb2b3fb21259d4447860762385e91b3e5eccfe9dbbce0356",
+  "rows": 669,
+  "tickets": 188,
+  "cpu_s": 2973498.69,
+  "missing_cpu": [
+    "D1-E0-control",
+    "D1-E37-guard",
+    "D1-E46-metadata"
+  ],
+  "hours": {
+    "D0": 13.3549,
+    "D1": 18.2174
+  },
+  "total_h": 31.5723,
+  "medium": {
+    "tickets": 141,
+    "hours": 17.1898
+  },
+  "depth": {
+    "tickets": 24,
+    "hours": 5.6059
+  },
+  "artifacts": {
+    "manifest": "2d735328f4debb7746510b7497b6bef6995ff9d251698608aad463bd57732e19",
+    "rows": 1348,
+    "files": 1331,
+    "bytes": 69200161566,
+    "drift": []
+  }
+}

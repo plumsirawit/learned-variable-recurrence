@@ -1,5 +1,8 @@
 # Track D — Open Lean prover
 
+**Closed 20 December 2026 at 23:45 UTC.** [Final report](FINAL.md). The owner-directed closeout is complete. Prior operating permissions and queue instructions below are historical. Do not resume work without renewed owner authorization. Keep all protected evaluations closed.
+
+
 ## 0. Activation · D0 and D1 only
 
 Sirawit Pongnakintr authorized Codex on 19 December 2026 for one bounded cycle on UZH I-MATH Ribeiro. Use the first machine inspection rounded down to the minute as the start, 19 Dec 02:44 UTC to 22 Dec 02:44 UTC (72 hours maximum), subject to earlier STOP or loss of access. Interim report at 24 hours. Checkpoint, report and stop by expiry.

@@ -1,5 +1,8 @@
 # Track D engineering
 
+**Closed 20 December 2026 at 23:45 UTC.** [Final report](reports/track_d/FINAL.md). The owner-directed closeout is complete. Prior operating permissions and queue instructions below are historical. Do not resume work without renewed owner authorization. Keep all protected evaluations closed.
+
+
 **Owner closeout, 20 December 2026 at 21:29 UTC.** Complete only registered E53, E57, E58, E59 and E61 and their necessary checks, report, checkpoint and stop early. No E62 or additional experiments. Keep reserves closed.
 
 **Underlying owner limits, 20 December 2026 at 16:15 UTC.** D0/D1 only on Ribeiro through 22 December 02:44 UTC. The cumulative medium budget is 28 exclusive GPU-hours including prior charges. Student training is capped at 50M parameters. Preserve the common lock, workload checks, all safety controls and evaluation boundaries. Full available CPU and RAM are authorized. Historical lower limits below are superseded. See [Section 0](reports/track_d/README.md).

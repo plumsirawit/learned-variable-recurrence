@@ -1,5 +1,8 @@
 # Track D runbook
 
+**Closed 20 December 2026 at 23:45 UTC.** [Final report](../reports/track_d/FINAL.md). The owner-directed closeout is complete. Prior operating permissions and queue instructions below are historical. Do not resume work without renewed owner authorization. Keep all protected evaluations closed.
+
+
 **Current owner authorization, 20 December 2026 at 16:15 UTC.** D0/D1 only on Ribeiro through 22 December 02:44 UTC. The cumulative medium budget is 28 exclusive GPU-hours including prior charges. Student training is capped at 50M parameters. Preserve the common lock, workload checks, all safety controls and evaluation boundaries. Full available CPU and RAM are authorized. Historical lower limits below are superseded. See [Section 0](../reports/track_d/README.md).
 
 Use the independent clone in /tmp/lvr-spongn/track-d/repo only during the [authorized cycle](../reports/track_d/README.md). Run from its root. Private environment created with Python 3.12.3 via `python3 -m venv --without-pip ../env`. Its site-packages/readonly.pth points at the host venv_vllm Python 3.12 site-packages for read-only use. Set PYTHONDONTWRITEBYTECODE=1. Torch 2.14.0, Transformers 5.25.1, NumPy 2.3.5. All caches and results stay outside Git. CPU scripts use affinity and bounded threads. Host EPYC 7763, 64 cores, 503 GiB RAM, L40S 46068 MiB. Lean and data revisions are in the data register.

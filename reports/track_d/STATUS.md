@@ -1,6 +1,13 @@
-# Track D · 20 December 2026, 02:42 UTC
+# Track D · Closed 20 December 2026 at 23:45 UTC
 
-D0/D1 active until 22 December 02:44 UTC at latest. [Scope](README.md) · [Roadmap](ROADMAP.md) · [Ledger](ledger.tsv) · [Runbook](../../track_d/README.md)
+**[Final report](FINAL.md) · [Science handoff](../handoff/engineering_to_science/2026-12-21_evidence.md) · [Reconciliation](evidence/reconciliation.json)**
+
+E53, E57, E58, E59 and E61 complete. E61 reached six distinct training sites across four policies. No EI continuation. The 141 medium GPU tickets used 17.1898 of 28 hours. All 1,331 private artifact hashes passed. The queue exited, the GPU was released and Track D STOP is set. No E62, larger training, reserve access or new execution. Historical entries below describe earlier decisions.
+
+## Historical status · 20 December 2026, 02:42 UTC
+
+
+[Scope](README.md) · [Roadmap](ROADMAP.md) · [Ledger](ledger.tsv) · [Runbook](../../track_d/README.md)
 
 **[24-hour assessment](interim_24h.md)** · [E20](scaling/pretrain.md) replicated the formal pretraining benefit for audited applicability at **both** widths. 38M C minus 11M C yielded −2 / +6 strict proofs across confirmation seeds. Continue data and multistep experiments at the current sizes. Defer 100–150M. [E25](scaling/lean_throughput.md) reduced full identifier replay time by 7.74× with identical outcomes.
 

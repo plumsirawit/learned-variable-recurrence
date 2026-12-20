@@ -663,3 +663,8 @@ D1-E61-draw-pilot-29	7898c9d	complete	82.88	0.0251	91	29	1_slates_1024_roots_331
 D1-E61-draw-large-29	7898c9d	complete	110.99	0.0337	121	29	1_slates_1024_roots_320647_tokens	fresh/fresh-large-29.done
 D1-E61-draw-large-41	7898c9d	complete	114.33	0.0348	125	41	1_slates_1024_roots_319325_tokens	fresh/fresh-large-41.done
 D1-E61-draw-pilot-41	7898c9d	complete	84.46	0.0258	93	41	1_slates_1024_roots_332909_tokens	fresh/fresh-pilot-41.done
+D1-E61-check-pilot-29	7898c9d	complete	11691.14	0	359.82	29	3_roots_4_pairs_4_strings	fresh/verified-pilot-29.json
+D1-E61-check-large-29	7898c9d	complete	9771.83	0	247.0	29	4_roots_5_pairs_5_strings	fresh/verified-large-29.json
+D1-E61-check-large-41	7898c9d	complete	10062.73	0	311.53	41	4_roots_8_pairs_8_strings	fresh/verified-large-41.json
+D1-E61-check-pilot-41	7898c9d	complete	9549.78	0	238.32	41	2_roots_5_pairs_5_strings	fresh/verified-pilot-41.json
+D1-E61-combine	7898c9d	complete	7.81	0	7.82	29,41	6_roots_14_pairs_14_actions	fresh/combined.json
