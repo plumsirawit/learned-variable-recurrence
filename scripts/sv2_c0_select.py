@@ -47,7 +47,7 @@ def main():
             assert len(pts) == 2, (f, pts.keys())
             best = min(pts, key=lambda lr: pts[lr][0])
             new = 3e-3 if best == max(pts) else 1e-4
-            s = dict(pts[best][1]); s["lr"] = new; s["name"] = f"sv2c0_{f}_lr{new:g}_s1"
+            s = dict(pts[best][1]); s["compile"] = True; s["lr"] = new; s["name"] = f"sv2c0_{f}_lr{new:g}_s1"
             lines.append(json.dumps(s))
             print(f, {k: v[0] for k, v in pts.items()}, "->", new)
         (REPO / "configs/sv2_c0_lr3.jsonl").write_text("\n".join(lines) + "\n")
@@ -58,7 +58,7 @@ def main():
             assert len(pts) == 3, (f, pts.keys())
             best = min(pts, key=lambda lr: pts[lr][0])
             edge = best in (min(pts), max(pts))
-            s = dict(pts[best][1]); s["seed"] = 2; s["name"] = f"sv2c0_{f}_lr{best:g}_s2"
+            s = dict(pts[best][1]); s["compile"] = True; s["seed"] = 2; s["name"] = f"sv2c0_{f}_lr{best:g}_s2"
             lines.append(json.dumps(s))
             rep[f] = {"nll_by_lr": {f"{k:g}": v[0] for k, v in sorted(pts.items())}, "best_lr": best,
                       "best_at_edge": edge, "s1": pts[best][1]["name"], "s2": s["name"]}

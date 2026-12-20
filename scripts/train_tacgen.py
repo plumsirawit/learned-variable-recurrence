@@ -383,6 +383,9 @@ def main():
     enc = (lambda g, t, v: encode_ptr(g, t, v)) if PTR else encode
     assert not (sp.get("gmask") and (PTR or TOK is not None)), "gmask is defined for plain characters"
     m = model_from_spec(sp, len(vocab) + 4, vocab).to(dev)
+    if sp.get("compile"):                        # speed (20 Dec): compile each block in place; state-dict keys unchanged
+        for b in m.blocks:
+            b.compile(dynamic=True)
     rrng = random.Random(sp["seed"] + 1000)      # family R depth sampler; separate stream keeps data order identical
     if sp.get("init"):                           # P2: fine-tune from an existing run's weights
         m.load_state_dict(torch.load(Path(sp["init"]) / "weights.pt", map_location=dev))
