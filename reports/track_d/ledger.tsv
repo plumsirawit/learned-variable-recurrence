@@ -557,3 +557,14 @@ D1-E49-draw-pilot-29	c0b6903	complete	159.92	0.0484	174	29	4_slates_2048_roots_6
 D1-E49-draw-large-29	c0b6903	complete	215.39	0.066	237	29	4_slates_2048_roots_658512_tokens	type-context/typedraw-large-29.done
 D1-E49-draw-pilot-41	c0b6903	complete	165.55	0.0502	180	41	4_slates_2048_roots_667125_tokens	type-context/typedraw-pilot-41.done
 D1-E49-draw-large-41	c0b6903	complete	225.89	0.0691	249	41	4_slates_2048_roots_652203_tokens	type-context/typedraw-large-41.done
+D1-E58-plan	8b9bb80	complete	5.25	0	5.26	29,41	925_prompts_1074_labels	label-control/plan.json
+D1-E58-preflight	8b9bb80	complete	5.18	0	5.18	29,41	4_parents_1024_prompts	label-preflight.log
+D1-E58-tests	8b9bb80	complete	14.85	0	15.46	-	124_tests_passed	tests-label.log
+D1-E49-verify-main-29	c0b6903	complete	18942.81	0	449.41	29	512_roots_176_suffix	type-context/main/report-29-0.json
+D1-E49-verify-additional-29	c0b6903	complete	19941.73	0	492.94	29	512_roots_178_suffix	type-context/additional/report-29-0.json
+D1-E49-verify-main-41	c0b6903	complete	16325.92	0	390.94	41	512_roots_199_suffix	type-context/main/report-41-0.json
+D1-E49-verify-additional-41	c0b6903	complete	17072.57	0	433.4	41	512_roots_168_suffix	type-context/additional/report-41-0.json
+D1-E53-large-29-compact	9912a91	complete	1877.82	0.5313	1912	29	264394795_labels	longfit-large-29-compact/summary.json
+D1-E53-large-29-broad	9912a91	complete	1873.42	0.5294	1906	29	264394795_labels	longfit-large-29-broad/summary.json
+D1-E53-eval-large-29	9912a91	complete	6344.87	0	478.31	29	2_arms_512_roots	exposure/longfit-large-29.eval
+D1-E53-additional-29	9912a91	complete	8819.48	0	396.73	29	4_arms_512_roots	exposure/additional-29.eval

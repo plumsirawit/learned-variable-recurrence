@@ -42,3 +42,18 @@ For rows where an earlier header fits and the human target is representable, sco
 | Additional 38M 41 | .64679 | .63753 | .70563 | .64323 |
 
 The matched T/T versus M/M comparison favors real headers in all eight cells. Supplying a header at inference to the mask-trained model also improves all eight, outperforming the typed model on real context in six, including all four 38M cells. The typed models lose much more under mask substitution, particularly at 38M. The interventions differ in distribution shift and lexical information. These data cannot distinguish copying missing identifiers from understanding a theorem type. They do not establish a proof improvement. The CPU likelihood pass used 6,857.63 CPU seconds and 3,499.29 elapsed. The four paired generation tickets used .2337 exclusive GPU-hours.
+
+## Proof results · 20 December 20:28 UTC
+
+The likelihood improvements do not consistently translate to verification. For 11M the header minus mask differences at eight proposals were −1, −3, −4, −1. For 38M the differences were −1, +4, +6, −5. Each file interval includes zero. Matching eligible calls per root gives −1, −3, −5, 0 at 11M and +1, +4, +4, −4 at 38M. All these paired intervals also include zero. The aggregate 38M and 11M typed counts tie despite the larger model's likelihood advantage.
+
+| 2,048 site-seed outcomes per arm | First | Two | Four | Eight | Beyond original | Beyond broad | Eligible calls | Sampled tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11M mask | 137 | 163 | 198 | 255 | 51 | 4 | 9,782 | 662,184 |
+| 11M type | 136 | 156 | 196 | 246 | 50 | 4 | 9,724 | 659,264 |
+| 38M mask | 136 | 165 | 192 | 242 | 46 | 11 | 9,322 | 657,176 |
+| 38M type | 138 | 171 | 198 | 246 | 48 | 13 | 9,316 | 653,539 |
+
+These are sums over two seeds on the same 1,024 roots. Both seeds see identical sites. The slightly higher marginal yield at 38M is also present in the mask control. Keep the E46 short name list as the simpler reference. The data leave open better ways of selecting or representing a type, especially when the statement prefix was truncated.
+
+All 721 suffix checks across reports agreed. The four verification jobs consumed 72,283.03 CPU seconds and 1,766.69 summed wall seconds. New training and generation together consumed .4143 exclusive GPU-hours. See [arm results](type-arms.tsv) and [paired results](type-pairs.tsv), reproduced via the CPU wrapper with `track_d.free_table types arms` and `track_d.free_table types pairs`.

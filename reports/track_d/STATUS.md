@@ -183,3 +183,9 @@ The two E41 generation tickets used .2487 hours in total. CPU verification conti
 [E55](scaling/branching.md) cut wall time 1.86× on a fresh search slice, retaining all known closures. Some intermediate states fail clean elaboration. Use only for screening. [E56](datasets/strata.md) projects 32.90M screened lexical positions in five subjects or 2.97M from modules without Tau imports. No new external training. [E57](scaling/deferred.md) will compare both E53 widths and pools with independent restarts, invoking generation only after four symbolic misses. It waits for the preceding fit and sample receipts. All 123 CPU tests passed.
 
 At 18:42 UTC the snapshot audit reconciled 137 completed Track D tickets, 12.5368 medium GPU-hours of 28, 5.6059 D0 depth hours of 9, 26.9193 hours across all categories, 2,574,746 measured CPU seconds and three unmeasured control or interrupted records. 1,128 private files totaling 61,936,687,135 bytes passed their hashes. The next E53 training turn was in progress and is excluded.
+
+## 20:29 UTC · Type contexts and first longer pair
+
+[E49](training/type_context.md) real snippets improved matched human likelihood in all eight comparisons. Eight-way verified counts changed by −9 at 11M and +4 at 38M summed over the same 1,024 roots and two seeds. All matched-call intervals include zero. Keep earlier names as reference. [E58](training/label_control.md) will test the contribution of verified action replacements relative to same-prompt human supervision and uniform human sampling.
+
+[E53](scaling/exposure.md) seed 29 main plus additional results were 70 / 72 strict successes for 11M compact / broad and 68 / 57 for 38M. The larger broad model achieved the lowest action holdout NLL (.6024) despite the lowest proof count. Wait for seed 41 and the E57 search before interpreting the width difference. Dense-to-action calibration worsened briefly on broad data at both sizes.
