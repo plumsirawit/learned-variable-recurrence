@@ -165,3 +165,9 @@ The two E41 generation tickets used .2487 hours in total. CPU verification conti
 ## 17:30 UTC · Confirmation and oracle diagnostic
 
 [E41](scaling/replicate_search.md) confirmed the positive exposure direction on the additional panel at 38M. Matched Lean calls yielded +4 / +8 / +4 / +8, with all file intervals including zero. At eight slots the width difference on repeated C averaged +2.75 of 512. [E48](training/oracle_names.md) found a .156–.160 nat reduction with a relevant earlier human argument versus a matched decoy. All four models benefit similarly. These privileged inputs were used only for likelihood. [E46](training/context_generation.md) finished both generation streams including recovery of a receipt lookup failure. Verification continues alongside [E47](scaling/integrated.md) child sampling.
+
+## 18:34 UTC · First integrated readout
+
+* [E46](training/context_generation.md) finished. Earlier names improved eight-slot coverage in 15 of 16 paired runs. There was no improvement beyond the wider symbolic portfolio in aggregate.
+* [E47](scaling/integrated.md) verified 227 symbolic, 232 at 11M and 235 at 38M on 1,024 sites. Only +3 at the larger width, interval −0.47 to +1.03 percentage points. Each width added 20 from feedback. [Handoff](../handoff/engineering_to_science/2026-12-20_integrated.md).
+* [E51](scaling/obligations.md) finished all four fits and passed the optimization safety check. CPU replay continues. [E53](scaling/exposure.md) has started with two independently reconstructed, nested training pools. An earlier audit filename was restored from backup and its hashes checked. [E52](scaling/pilot_assessment.md) remains arithmetic only. No pilot above 50M.

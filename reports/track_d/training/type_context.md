@@ -21,3 +21,7 @@ Use the same CPU wrapper with modules `track_d.type_supply` and `track_d.type_ad
 ### Paired proof evaluation plan
 
 If the likelihood check across the available headers warrants a transfer test, run `bash track_d/type_verify.sh sample` and `bash track_d/type_verify.sh verify` separately. Use only stream zero, identical to the E46 first sampling stream, across all 1,024 original roots. Four isolated tickets with the same internal 480-second bound. The common E46 evaluation now accepts explicit context adapters. The original arguments and paired contrasts are preserved by default. The new masks and snippets never enter the Lean environment. Compare first-action and eight-slot proof yield, equal eligible calls and incremental coverage beyond the symbolic union.
+
+## Transfer decision · 18:33 UTC
+
+Both models trained on snippets beat their own masked controls in main-panel human likelihood at both seeds. Differences in matched training and inference NLL are small, about .003–.006. At inference the models trained on masks also score better when supplied real headers in all four comparisons. Cross-interventions are distribution shifts. Run one paired generation stream on each panel. Freeze this decision before the remaining additional likelihood results. The serial E53 queue checks for the local type-release decision at the end of each complete pair and waits for all likelihood results before issuing E49 generation requests.

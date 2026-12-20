@@ -30,3 +30,37 @@ Use the original rollback probe on unique greedy actions at each site after excl
 ## Fit and generation recovery · 16:59 UTC
 
 All eight adaptations completed in four uncontended tickets totalling .1799 GPU hours. The initial pilot-29 decoding request stopped before emitting a batch. The statistics-only adaptation summary omitted the alphabet hash that the base-training summary normally provides. Charge .0007 GPU hours to the failed ticket, CPU unmeasured. For these adaptations the decoder now requires exact equality between saved statistics and the receipt, the all-action objective and a matching alphabet checksum in the immutable checkpoint specification. All eight actual checkpoints passed CPU preflight along with ten regression tests, including deliberate checksum and receipt changes. Relaunched from the original seed and first prompt using the same completed weights at 16:59:33 UTC.
+
+## E46 outcome · Both development panels
+
+Retrieved names helped free action prediction, applicability and closure. They **did not improve coverage beyond the larger retrieval portfolio** in these runs. A useful interpretation is that learned generation can recover some of the cheap retrieval wins earlier. An improvement over the budget-matched search with that retrieval available is the more demanding target.
+
+### First proposals
+
+Each row sums 2,048 observations from two 512-site panels and two training seeds. Use stream zero only. NLL is averaged over eligible action labels. Applied is a successful rollback probe including unchanged goals. Open requires a changed state and an independent ordinary unsolved-goals report. Verified credits only fully confirmed scripts. New hits are exact human argument tokens supplied by the list and missing from the visible goal, using the same list-based classification even for G.
+
+| Policy | NLL | Parsed | Applied | Open | Open then verified | Verified | New hits / predicted |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 11M G | .7084 | 1,908 | 424 | 341 | 67 | 121 | 28 / 96 |
+| 11M L | .6453 | 1,917 | 486 | 381 | 78 | 146 | 90 / 602 |
+| 38M G | .7008 | 1,960 | 460 | 369 | 70 | 127 | 25 / 89 |
+| 38M L | .6354 | 1,947 | 517 | 415 | 84 | 148 | 78 / 494 |
+
+There were 682 supplied missing human tokens per row. Supplying names increases recall, with a large increase in unmatched copy attempts. Alternate actions can also be correct. Of all 6,774 missing human arguments, exact matches rise from 72 to 117 at 11M and from 83 to 121 at 38M. Removing the list at inference raises L NLL to .7182 / .7031. The name intervention improved independently confirmed open states in seven of eight panel, width and seed comparisons. The exception was additional 11M seed 29, down four. The smaller reference did not clip in the recorded fitting windows. At 38M G / L clipped 54.3% / 44.5% and 63.3% / 56.9% at the two seeds. The larger L policy produces more applicable first proposals but only two more verified outcomes than smaller L in this table.
+
+### Eight attempts
+
+The table sums over both sampling streams. Each row therefore contains 4,096 observations including repeated cases and duplicate greedy first draws. The broader comparison uses a union of 242 sites across both panels. The original comparison uses 149 sites. Neither is a matched-cost control here. See [E47](../scaling/integrated.md) for a direct search budget comparison.
+
+| Policy | k1 | k2 | k4 | k8 | Extra over original | Extra over broader | Calls | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11M G | 242 | 300 | 371 | 454 | 73 | 15 | 19,497 | 1,326,830 |
+| 11M L | 292 | 350 | 409 | 509 | 108 | 10 | 19,045 | 1,327,317 |
+| 38M G | 254 | 312 | 379 | 471 | 88 | 17 | 18,745 | 1,302,288 |
+| 38M L | 296 | 358 | 418 | 520 | 111 | 16 | 18,270 | 1,312,249 |
+
+L minus G at eight slots gained on 15 comparisons and tied on one. The mean improvements per 512 roots were 6.88 and 6.13 at 11M and 38M. When truncating both policies to the same number of distinct eligible checks per site, the mean differences were 5.50 and 6.13. The matched-call file intervals exclude zero on only three of these 16 comparisons. The width contrast with L was +2, −4, −8, −3 on main, then +8, +9, +7, 0 on additional, at fixed eight slots. Every corresponding matched-call interval includes zero. Do not treat streams from the same fit as independent evidence.
+
+### Resources
+
+Four training tickets took .1799 GPU hours, eight generation tickets .4934, and the failed pre-sampling check .0007. Total .6740 exclusive GPU hours. Peak generation allocations stayed below 1.38 / 2.68 GB. Verification consumed 150,434.84 CPU seconds, greedy transition checks 4,913.01 and likelihood 6,700.09. The eight reports contain 1,651 suffix checks counting repeated scripts across reports. All passed. The full timings and intervals are in the [arm](context-arms.tsv) and [paired](context-pairs.tsv) tables from `THREADS=1 CORES=12 bash track_d/cpu.sh track_d.free_table context arms` and `pairs`.
