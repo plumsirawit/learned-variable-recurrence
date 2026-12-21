@@ -208,5 +208,45 @@
     "subset": "7f3987186443b027b77409965be34bbbeeb304e2f32f28d88b7b03d99ad768f4",
     "retained": 0,
     "uses": []
+  },
+  "longstd": {
+    "offer": {
+      "batch_id": "e-screen-longstd-20261221-01",
+      "distinct_structural": 237,
+      "files": [
+        {
+          "bytes": 1053126,
+          "path": "screen.jsonl.gz",
+          "rows": 237,
+          "sha256": "e2249cacc3851637e5a0daca1b80b2acec516923d5093cd8d1a3ec69e097bd46",
+          "uncompressed_bytes": 2421619,
+          "uncompressed_sha256": "35cc33fcf420282734e341f8b910bd97d6b1aa66fc33a7c959428049e424afcc"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "677a06be79c0bb8a0bf80a73dd06187faeaad2a0",
+      "projection_sha256": "22c6811957f7da16ba042f168021e61fb1ac3b115720117ede5fe868d5de5825",
+      "roles": {
+        "proof_supervision": 237
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "f7c1b691af9661741939f1d09f4b94ca270a62ef805158bf0953703f3b65edd1",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "c49c3a0b756b295073a35f41cfbe805ca9d652420410e6641307b65754ca05c8",
+    "comparison": "4fa278fbf470c371ef44e68fc8a00da1363b5fb13d2b402807419ad52594d486",
+    "outcomes": {
+      "hold": 11,
+      "screen_negative": 226
+    },
+    "audit_families": 226,
+    "subset": "24610f062dc538dadbb10fd6d9c226236aa95f428127b5825af94451ad2b9d23",
+    "retained": 226,
+    "uses": []
   }
 }

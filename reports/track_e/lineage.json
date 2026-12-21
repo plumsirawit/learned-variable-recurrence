@@ -103,12 +103,128 @@
   },
   "screened_offers": {
     "register": "screening2.json",
-    "sha256": "eeb56d549a0fc0613cadafca2069e8bc9522940fea12741d15d4fc180b8b830b",
+    "sha256": "9eaefdaded58c52bc21df8cb4aa0d098ac2c2fad1a9c12cf5e41032cf88ebe93",
     "representation": "digest_only",
     "eligibility": "unapproved producer drafts. No student uses.",
     "student_uses": [],
     "review": "evidence2.json",
     "review_digest": "01cb5349f43720931705e833cd025e4d424e5e970bb3faca2b37d63838efca69",
-    "source_policy": "candidate-only Apache-2.0 notices and root license bytes checked. No commissioned generation. Preserve modifications, known upstream assistance and teacher status."
+    "source_policy": "candidate-only Apache-2.0 notices and root license bytes checked. No commissioned generation. Preserve modifications, known upstream assistance and teacher status.",
+    "third_crosswalk": {
+      "manifest": "1ab22c0fd777d167efcdaa884a7ad65e540e096e82b30043ae1d91cfa5efdd46",
+      "result": {
+        "affine": {
+          "bound": 245
+        },
+        "fields": {
+          "bound": 177,
+          "hold_pipe": 2,
+          "lexical_pass": 9,
+          "proof_bytes": 383,
+          "reconstructed": 11
+        },
+        "init": {
+          "bound": 3420,
+          "context": 11,
+          "hold_pipe": 81,
+          "lexical_pass": 2808,
+          "proof_bytes": 139289,
+          "reconstructed": 2889
+        },
+        "local": {
+          "boundary_matches": 4173,
+          "combined": 4173,
+          "eligible_draft_bytes": 203263,
+          "fields_hold_pipe": 2,
+          "fields_lexical_pass": 9,
+          "init_hold_pipe": 76,
+          "init_lexical_pass": 2760,
+          "lexical_and_boundary": 3739,
+          "longstd_hold_pipe": 5,
+          "longstd_lexical_pass": 161,
+          "range_hold_ellipsis": 310,
+          "range_hold_pipe": 10,
+          "range_lexical_pass": 201,
+          "source_profile": 4173,
+          "stdmap_hold_pipe": 31,
+          "stdmap_lexical_pass": 608,
+          "type_matches": 4347,
+          "unresolved": 174
+        },
+        "longstd": {
+          "bound": 237,
+          "hold_pipe": 5,
+          "lexical_pass": 221,
+          "proof_bytes": 41547,
+          "reconstructed": 226
+        },
+        "range": {
+          "bound": 823,
+          "context": 15,
+          "hold_ellipsis": 310,
+          "hold_pipe": 10,
+          "lexical_pass": 201,
+          "proof_bytes": 10366,
+          "reconstructed": 521
+        },
+        "stdmap": {
+          "bound": 703,
+          "hold_pipe": 31,
+          "lexical_pass": 669,
+          "proof_bytes": 27017,
+          "reconstructed": 700
+        }
+      }
+    }
+  },
+  "original_proof_01": {
+    "manifest": "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3",
+    "decision": {
+      "admitted": 2870,
+      "audit": "efd9136268161bdc18ed66d96727463fce93661d8fba3c78c6ffd7dac0b3850e",
+      "batch": "e-original-init-20261221-01",
+      "duplicate_text": 19,
+      "files": {
+        "ancestry.jsonl": "9efd1b74f91aa2db18d2ba1ca39aa05b0b143b2db9ee3bf7c7845f69b74b7448",
+        "direct.jsonl": "f495e40f13b21f9de67a5f336fe28163281da41aac57e7284e37bbe8bad2ecfd"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 52831,
+          "input": 124135,
+          "records": 2870
+        },
+        "duplicate_text": {
+          "answer": 423,
+          "input": 762,
+          "records": 19
+        },
+        "outside_positive_subset": {
+          "answer": 8595,
+          "input": 22783,
+          "records": 531
+        }
+      },
+      "lexical_hold": 0,
+      "offer": "4a07a0c97677dc03a49fadce7967f86c9c0bed9793c438da5db6d94970923d96",
+      "operators": 81,
+      "parser": "430550bac1f301aeaee67c41cde5ed236a2e806947bff86e3673d9edb540c6b8",
+      "producer": "1ab3bc4001fe912d1cf8a11c899d8a77e0a0772a",
+      "release": false,
+      "replay": "54d243b401771c8b93dc3e20411f111c4f09f145de4e865804fbc500612a9398",
+      "retained": 2889,
+      "review": "GREEN",
+      "rights": "c4aab8105e6123fb8c3b5726c43e0abe11432241b0a1b3220c4ad0876221abaa",
+      "subset": "35d3296f00192d2e0478f41c9c449841727e62ac64ff412aee3d49acb12562ea",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 3420,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Exact original declaration bytes only. Retain upstream attribution, license and modification records in the pinned source graph. No commissioned teacher. Software and weights separate. Internal proof candidates only.",
+    "status": "candidate"
   }
 }

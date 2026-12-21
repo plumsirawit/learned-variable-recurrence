@@ -21,6 +21,7 @@ SLOTS = {
     "fields": "additional0",
     "stdmap": "additional1",
     "affine": "additional2",
+    "longstd": "additional3",
 }
 AXIOMS = {"Classical.choice", "propext", "Quot.sound"}
 
@@ -63,22 +64,24 @@ def archive(directory, expected, name, n):
 
 
 def receipt(q):
+    return digest(receipt_object(q))
+
+
+def receipt_object(q):
     ev = q["evidence"]
     row = q["row"]
-    return digest(
-        dict(
-            example_id=q["example_id"],
-            handle=ev["handle"],
-            binding=digest(ev),
-            row=digest(row),
-            syntax=row["syntax"],
-            source=q["source_id"],
-            role=ev["role"],
-            checks=row["local_receipt"]["evidence"],
-            compiled=row["compiled_keys"],
-            dependencies=ev["dependencies"],
-            uses=[],
-        )
+    return dict(
+        example_id=q["example_id"],
+        handle=ev["handle"],
+        binding=digest(ev),
+        row=digest(row),
+        syntax=row["syntax"],
+        source=q["source_id"],
+        role=ev["role"],
+        checks=row["local_receipt"]["evidence"],
+        compiled=row["compiled_keys"],
+        dependencies=ev["dependencies"],
+        uses=[],
     )
 
 
@@ -359,6 +362,12 @@ def run(private, candidate, base, manifest):
     for c in [
         *archive(private / "evidence_a", MANIFEST, "crosswalk.json.xz", 3),
         *archive(private / "evidence_b", SECOND, "crosswalk2.json.xz", 2),
+        *archive(
+            private / "evidence_c",
+            "1ab22c0fd777d167efcdaa884a7ad65e540e096e82b30043ae1d91cfa5efdd46",
+            "crosswalk3.json.xz",
+            1,
+        ),
     ]:
         (label,) = [tag for tag in SLOTS if registry[tag]["offer"]["batch_id"] == c["batch"]]
         check(label not in result)
