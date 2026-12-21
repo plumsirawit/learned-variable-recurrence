@@ -1,0 +1,35 @@
+{
+  "target": 126642432,
+  "smoke": 42152448,
+  "observed": [
+    {
+      "end": 32,
+      "throughput": 457900.2251713635,
+      "clips": 31,
+      "steps": 32,
+      "peak": 4162846720
+    },
+    {
+      "end": 40,
+      "throughput": 390349.43553914136,
+      "clips": 2,
+      "steps": 8,
+      "peak": 4162846720
+    },
+    {
+      "end": 52,
+      "throughput": 57002.369506795796,
+      "clips": 12,
+      "steps": 12,
+      "peak": 4162846720
+    }
+  ],
+  "steps": 393,
+  "predictions": 38633472,
+  "tail": 25807,
+  "wall_s_30pct": 674.4218097054406,
+  "gpu_h_30pct": 0.5620181747545339,
+  "half_rate_gpu_h": 1.1240363495090677,
+  "sft_updates": 480,
+  "dense_rate_projection": 144941.25567001462
+}

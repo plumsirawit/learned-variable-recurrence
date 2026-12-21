@@ -1,0 +1,1 @@
+{"whole": 15924, "exact_bodies": 12610, "dense_states": 61826, "sft_states": 26658, "action_roots": 8421, "action_lengths": {"two_to_five": 3741, "one": 3440, "six_plus": 1240}, "ordered_head_patterns": 2762, "largest_pattern": 1438, "segments_reconstructed": 3090, "multiple_proofs_per_statement": 0}

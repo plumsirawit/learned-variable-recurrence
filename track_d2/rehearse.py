@@ -1,7 +1,4 @@
 """Bounded three-rank rehearsal only. Never create a demonstrator here."""
-if __name__ == "__main__":
-    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
-
 
 from dataclasses import asdict
 import json
@@ -15,41 +12,63 @@ import torch.distributed as dist
 import torch.multiprocessing as mp
 from torch.nn import functional as F
 
-from track_d.model import Decoder, parameter_count
+from track_d.model import Config, Decoder, parameter_count
 from .guard import check
-from .bpe import evidence
+from .f2_data import evidence, F as HOME
 from .corpus import sha
-from .frontier import W
-from .mix import read
-from .train import shape, stream, supervise, publish, ordered_mean, compare
-from .schedule import length
+from .train import stream, publish, ordered_mean, compare
+from .f2_pack import length, validate
 
 GLOBAL = 98304
 WORLD = 3
 CUTS = (32, 40, 52)
-SEED = 29
+SEED = 20261221
+STORE = HOME / "packed"
+
+
+def shape(context):
+    vocab = evidence("packed")["vocab"]
+    return Config(vocab, 512, 8, 12 if vocab <= 16384 else 10, 1376, context)
+
+
+def supervise(examples, length, c):
+    tokens = torch.full((len(examples), length + 1), c["pad"], dtype=torch.long)
+    y = torch.full_like(tokens[:, 1:], -100)
+    for j, ids in enumerate(examples):
+        if (
+            len(ids) > length + 1
+            or ids[0] not in (c["whole"], c["segment"], c["action"])
+            or ids[-1] != c["eos"]
+            or ids.count(c["response"]) != 1
+        ):
+            raise ValueError("bad formal channel")
+        split = ids.index(c["response"])
+        if (
+            split <= 1
+            or split >= len(ids) - 2
+            or any(t < 0 or t >= c["bos"] for t in ids[1:split] + ids[split + 1 : -1])
+        ):
+            raise ValueError("unexpected control or empty field")
+        tokens[j, : len(ids)] = torch.tensor(ids)
+        y[j, split : len(ids) - 1] = tokens[j, split + 1 : len(ids)]
+    return tokens[:, :-1], y
 
 
 def controls():
     check()
-    info = evidence("mix")
-    if (
-        sha(W / "mixed.bin") != info["sha"]
-        or sha(W / "mixed.idx") != info["idx"]
-        or sha(W / "supervised.json") != evidence("supervised")["sha"]
-        or sha(W / "bpe/tokenizer.json") != evidence("bpe")["sha"]
-    ):
-        raise ValueError("input drift")
-    read("simple", evidence("targets"))
+    info = validate()
+    if info["dense_positions"] <= 40 * GLOBAL:
+        raise ValueError("insufficient distinct stream")
     return dict(
+        representation="F2",
         model=asdict(shape(4096)),
         seed=SEED,
         world=WORLD,
         global_dense=GLOBAL,
         cuts=list(CUTS),
         init="random",
-        algorithm="ordered-bf16-v1",
-        identities={k: evidence(k)["sha"] for k in ("mix", "targets", "supervised", "bpe")},
+        algorithm="ordered-bf16-F2-v1",
+        identities=dict(tokenizer=info["tokenizer"], records=info["records"], files=info["files"]),
         source=sha(__file__),
         torch=str(torch.__version__),
     )
@@ -67,7 +86,7 @@ def cursor(step, blocks):
     )
 
 
-def batches(step, rank, device, data, labels, blocks):
+def batches(step, rank, device, data, labels, blocks, codes):
     if step < CUTS[1]:
         width = 2048 if step < CUTS[0] else 4096
         offset = step * GLOBAL if width == 2048 else len(data) - 1 - (CUTS[1] - step) * GLOBAL
@@ -82,7 +101,7 @@ def batches(step, rank, device, data, labels, blocks):
         for i in range(0, len(local), batch):
             rows = local[i : i + batch]
             ids = [labels[off : off + size + 1].tolist() for _, off, size, *_ in rows]
-            x, y = supervise(ids, n)
+            x, y = supervise(ids, n, codes)
             if (y != -100).sum().item() != sum(x[3] for x in rows):
                 raise ValueError("loss mask")
             yield x.to(device), y.to(device), denom
@@ -122,10 +141,12 @@ def worker(rank, dest, part, resume, stop, spec):
         "nccl", init_method=(dest / part).as_uri(), rank=rank, world_size=WORLD, device_id=dev
     )
     try:
-        data = np.memmap(W / "mixed.bin", mode="r", dtype="<u2")
-        labels = np.memmap(W / "tokens/simple.bin", mode="r", dtype="<u2")
-        schedule = json.loads((W / "supervised.json").read_text())
-        blocks = schedule[:11] + [max(schedule, key=length)]
+        data = np.memmap(STORE / "dense.bin", mode="r", dtype="<u2")
+        labels = np.memmap(STORE / "sft.bin", mode="r", dtype="<u2")
+        schedule = json.loads((STORE / "schedule.json").read_text())
+        codes = evidence("packed")["controls"]
+        longest = max(schedule, key=length)
+        blocks = [b for b in schedule if b != longest][:11] + [longest]
         base = Decoder(shape(4096)).to(dev)
         opt = optimizer(base)
         begin, parent = (
@@ -152,7 +173,7 @@ def worker(rank, dest, part, resume, stop, spec):
             for group in opt.param_groups:
                 group["lr"] = lr
             opt.zero_grad(set_to_none=True)
-            for x, y, denom in batches(step, rank, dev, data, labels, blocks):
+            for x, y, denom in batches(step, rank, dev, data, labels, blocks, codes):
                 with torch.autocast("cuda", torch.bfloat16):
                     logits = base(x)
                     loss = F.cross_entropy(logits.flatten(0, 1), y.flatten(), reduction="sum")
@@ -215,7 +236,6 @@ def worker(rank, dest, part, resume, stop, spec):
 
 
 def run(dest):
-    raise RuntimeError("Historical image disabled under F2")
     if os.environ.get("D2_GUARD") != "active" or parameter_count(shape(4096)) > 50_000_000:
         raise RuntimeError("guard required")
     spec = controls()

@@ -9,7 +9,7 @@ from .bpe import evidence
 from .budget import projection
 from .frontier import split
 from .intake import select
-from .pack import BOS, EOS, RESPONSE
+from .f2_bpe import RESERVED
 from .rehearse import batches, cursor, rate
 from .replay import accepted, prefix
 from .schedule import groups
@@ -48,6 +48,8 @@ class Ready(unittest.TestCase):
         self.assertEqual(select("mpmath_mpmath", "mpmath/libmp/libelefun.py", {}), "code")
 
     def test_global_denominator(self):
+        codes = dict(zip(RESERVED, range(8184, 8192)))
+        BOS, EOS, RESPONSE = codes["action"], codes["eos"], codes["response"]
         labels = []
         block = []
         for i in range(8):
@@ -56,7 +58,7 @@ class Ready(unittest.TestCase):
             labels.extend(row)
         count = 0
         for rank in range(3):
-            for x, y, n in batches(40, rank, "cpu", None, np.array(labels), [block]):
+            for x, y, n in batches(40, rank, "cpu", None, np.array(labels), [block], codes):
                 self.assertEqual(n, 44)
                 self.assertTrue(torch.all(y[:, :2] == -100))
                 count += int((y != -100).sum())

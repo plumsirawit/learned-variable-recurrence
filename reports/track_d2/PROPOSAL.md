@@ -5,3 +5,42 @@ Random initialization. Keep the modular dense decoder, RoPE, causal SDPA, RMSNor
 Choose the data budget from **distinct checked mathematical coverage** and marginal verified outcomes, with a separately reported reuse schedule. The former 2–5B target is withdrawn. The first demonstrator is a feasibility experiment. It cannot establish competitive performance. More code volume, lower validation loss or many variants of one proof cannot establish theorem-solving ability. No 1B run.
 
 Prioritize direct declaration and proof completion, an auxiliary state-to-action channel and a measured amount of typed proof-term modelling. Subgoal views can extend feedback density but share theorem parents. Defer next-state labels until exact transition pairs are available. Premise prediction requires declaration-time visibility and leakage-safe hard negatives. New proofs of existing goals need strategy-level diversity tracking. Only checked formal products of offline teachers can enter. Disclose every teacher and keep explanations out. No training of an autoformalizer, teacher or RL policy here.
+
+## Owner decision requested · one private feasibility run
+
+Approve **one fresh seed (29), 126,642,432 parameters**, capped at **2 aggregate GPU-hours** on the three reserved L40S (40 minutes wall including startup, duplicate preflight and recovery), **12 CPU-hours** and **40 GiB** additional local storage. No run has been started, queued or budgeted against a future reservation. The existing 50M guard remains active. A separately reviewed size-specific runner and charge entry are required after approval. This request covers training and integrity checks only. There is no evaluation access, release, teacher generation or scaling authorization implied.
+
+**Question.** Can the same dense decoder perform a complete deterministic formal pass, transition to supervised proof prediction and recover at demonstrator scale within measured resource bounds? Gradient clipping, a limited supply of genuinely different theorems, missing local context, a high proportion of subterms and variable target lengths may dominate at this size. A clean run establishes feasibility and produces a candidate for later matched evaluation. It cannot establish the value of additional capacity by itself.
+
+### Fixed recipe
+
+Use [manifest 1](f2/packed.json), [data audit](DATA.md) and the [CPU execution trace](f2/plan.json). No previous model, tokenizer, optimizer, embedding or cache reuse. Reconstruct the fresh 8,192-ID F2 tokenizer by the committed hash. Tied embedding, width 768, 12 heads, 17 blocks, FFN 2,048, RoPE up to 4,096. FP32 parameters and AdamW states, BF16 autocast, no dropout. Fused AdamW with betas 0.9 and 0.95, epsilon 1e-8, weight decay 0.1 and global norm clip 1 after ordered gradient averaging.
+
+1. Three replicas. Run 393 dense updates, each four accumulations of four 2,048-token sequences per rank. Each update has 98,304 next-token targets, contiguous noncycling windows with EOS delimiters and causal attention across documents. Warm up linearly for 20 steps to 3e-4 and cosine decay to 3e-5. The last 25,807 possible predictions are unused. Do not wrap the stream.
+2. Publish the dense parent and reset AdamW. Keep the trained weights. Warm up for 24 updates to 3e-5 and cosine decay to 3e-6. Use the exact 480-block schedule, up to 96 examples globally per update and at most 8,192 padded inputs per microbatch per rank. Normalize by the global count of answer and EOS labels in each update. No recycling, oversampling, truncation or free-text prompt. Mask the formal prefix and padding.
+3. Stop at update 873. The [dry run](../../track_d2/f2_plan.py) exercised every rank and microbatch on CPU without allocating a student, comparing all dense targets to the pinned stream and verifying 15,333 supervised rows per rank. Preserve its learning-rate, batch and data hashes. Per-stage receipts reference the parent, vocabulary, corpus, code, environment, rank topology, initial seed, optimizer, RNG, step and exact next data position.
+
+| Dense target including controls | Predictions |
+|---|---:|
+| Theorem source | 2,682,303 |
+| Definitions | 516,105 |
+| State and action | 7,868,928 |
+| Terms | 6,248,106 |
+| Subterms | 21,318,030 |
+| **Total** | **38,633,472** |
+
+Follow with 1,259,126 masked labels including EOS. This pass touches 40,149 dense parents. The largest 1% by position count account for 3,804,927 predictions (9.85%). Subterms alone contribute 55.2%. There are only 0.305 dense predictions per parameter, including controls and substantial shared structure. Treat this as an explicit constraint. Preserve raw supervised targets separately from overlapping continuations. A second epoch needs a new decision.
+
+### Costs and stopping rules
+
+[Reference](f2/gpu.jsonl) and [cost model](f2/cost.json). The 42.15M uninterrupted path delivered 457,900 predictions/s at 2,048, 390,349 at 4,096 and 57,002 supervised labels/s. Peak reserved memory was 3.88 GiB per GPU. The 126M forecast uses inverse parameter scaling from the slowest measured 2,048 segment, 144,941 predictions/s. Apply the same size ratio to the slowest SFT seconds per update and slowest save. Allow 16 duplicate dense updates and 13 saves plus 30% overhead. Estimate 674 s wall, **0.562 aggregate GPU-hours**, or 1.124 at half rate. Actual target memory, communication, start latency and optimization are unmeasured. A FP32 weights and two-moment checkpoint needs roughly 1.42 GiB plus metadata. Keep all receipts and images.
+
+* Before starting require the owner decision, exact host and hashes, current reservation with at least 50 minutes left, 40 GiB free above existing reserves, a fresh run ID and uncontested devices under the voluntary protocol. Enforce actual earlier expiry and the local cutoff. Stop on STOP, unexpected occupant, reservation risk or projected budget overrun. No signals to other users.
+* Use 16 dense steps as the uninterrupted preflight, then independently reproduce them from the same random seed with a cold restart at step 8. Require identical model, optimizer, RNG and cursor at 16. Charge the duplicate 1,572,864 predictions explicitly and discard that trajectory from mathematical exposure accounting. Continue only one trajectory. Save at dense 100, 200, 300 and 393, then supervised 100, 200, 300, 400 and 480, plus one possible pause. Resume only from a checksummed compatible image within the cap.
+* Stop for a nonfinite loss, gradient, weight or optimizer state, misaligned targets, wrong lineage, changed assumptions, unsupported input, peak reservation over 85% of any device, or verification failure. Pause for review if over 95 of any 100 consecutive post-warmup gradients in a stage exceed norm 1. The short smoke clipped 31/32, 2/8 and 12/12 steps respectively. This does not establish optimizer stability. No automatic learning-rate change, rerun or selection on training loss.
+
+### Subsequent capability gate
+
+Before student scoring, freeze 512 fresh eligible development families outside training, vocabulary fit, demonstrations and retrieval. Use a custodian's blind exclusion and dependency audit, group variants, and record every exposure. The 213 withheld file identities and earlier panels do not constitute independent confirmation. Keep all named reserves sealed. No unrestricted execution of model-generated Lean. Require an isolated worker with immutable imports, statement, namespace and assumptions, command containment, resource limits and axiom checks. The current cold harness accepts trusted demonstrations and fixed tactics only.
+
+Compare the frozen model, a fixed symbolic-only sequence and a declared hybrid on identical tasks and hardware. Cap each arm per theorem at 16 proposals, 4,096 aggregate proposed BPE positions and 90 s wall including verification, with first exhausted limit binding. Charge duplicates, exceptions and rejected candidates. Expose only F2 inputs. Count successes only after original and fresh-name cold prefix checks. Record paired gains and losses over symbolic, verified solve rate, timeouts, cost per new theorem and family-clustered uncertainty. Freeze the selection rule before opening development. Require a separate untouched post-cutoff confirmation set and owner gate for claims. No result from this run authorizes 1B.

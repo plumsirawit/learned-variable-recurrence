@@ -73,3 +73,21 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T01:32:24+00:00	ready-matched	8.13	8.12	0	matched frozen pretraining inputs
 2026-12-21T01:33:01+00:00	ready-review	1.9	1.89	0	byte alignment, one per statement and Pset identities
 2026-12-21T01:34:17+00:00	ready-lineage	27.13	27.2	0	field-level archive provenance
+2026-12-21T01:45:22+00:00	f2-input	11.85	11.86	0	3547 training files, 213 withheld
+2026-12-21T01:45:55+00:00	f2-canary	9.48	35.29	0	16 parser passes
+2026-12-21T01:49:48+00:00	f2-parsed	229.16	7113.78	0	3547 AST pairs, 59330 eligible
+2026-12-21T01:51:52+00:00	f2-cert	320.16	5365.79	0	17464 paired module proofs
+2026-12-21T01:52:50+00:00	f2-challenge	41.64	650.18	0	64 paired cold successes, 11 symbolic roots, four negatives rejected
+2026-12-21T01:53:12+00:00	f2-records	77.49	77.45	0	48612 statement keys
+2026-12-21T01:53:17+00:00	f2-bpe	5.16	19.99	0	stopped at 32k capacity on sparse fit
+2026-12-21T01:54:02+00:00	f2-full_bpe	17.79	102.91	0	full eligible minus diagnostic, select 8192
+2026-12-21T01:54:08+00:00	f2-rebuild	6.57	32.82	0	byte-identical vocabulary
+2026-12-21T01:54:36+00:00	f2-packed	27.51	91.29	0	38659280 dense positions, 45999 SFT rows
+2026-12-21T01:54:55+00:00	f2-audit	6.14	6.95	0	masks, split, windows passed
+2026-12-21T01:55:54+00:00	f2-gpu	49.47	122.45	147.66	42.15M F2 control and exact restarted replicate
+2026-12-21T01:56:07+00:00	f2-recover	5.09	6.68	0	four images finite and bound to receipts
+2026-12-21T01:56:31+00:00	f2-diversity	1.76	1.76	0	single trajectory census
+2026-12-21T02:00:10+00:00	f2-overlap	11.75	11.74	0	18791650 dense positions in repeated 32-grams
+2026-12-21T02:00:48+00:00	f2-plan	3.61	3.6	0	CPU-only schedule, no target allocation
+2026-12-21T02:01:08+00:00	f2-segments	1.73	1.72	0	3090 continuations reconstruct, one proof per key
+2026-12-21T02:01:12+00:00	f2-indices	6.04	6.88	0	index offsets and all loss masks verified

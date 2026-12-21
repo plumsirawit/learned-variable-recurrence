@@ -1,6 +1,7 @@
-> **RETIRED.** Pre-F2 reconstruction record only. Never run these commands to produce F2 assets.
+# D2 · F2 reproduction on zahedi
 
-# D2 reproduction on zahedi
+Use only the formal path below. The [historical runbook](https://github.com/plumsirawit/learned-variable-recurrence/blob/f0d500e/track_d2/README.md) is retained for audit. Never rerun retired builders or use old student state. The D2 QUARANTINE marker, previous measurements, artifacts and STOP files stay in place.
+
 
 Owner-authorized D2 only. [Decisions and caps](../reports/track_d2/ROADMAP.md) and [current limits](../reports/track_d2/STATUS.md) apply. Run from this checkout on the D2 branch. Never source the historical queue or alter either historical STOP. No one-command campaign exists. All data paths below are private, host-local and disposable only by owner decision.
 
@@ -24,47 +25,81 @@ python -m pip freeze | diff -u track_d2/environment.lock -
 python -c 'import torch; print(torch.__version__,torch.version.git_version)'
 ```
 
-[Inventory](environment.lock) records observed packages. Require 2.16.0+cu132, build 3136e671b6655d0fc6b0ac390914ce030fdb473c. For a new clean environment install those exact distributions including the CUDA build and verify import identity. No wheel mirror is implied. Stock host Lean is obsolete. Use [the pinned Linux archive](https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst) under D. Before extraction verify SHA256 21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6. The compiler commit is 97c12b4b3a30da846df0acb6ea9bedffa21428ea. Docker Server 28.3.2 was visible. No external Lean or agent commands are authorized by this smoke.
+[Inventory](environment.lock) records observed packages. Require 2.16.0+cu132, build 3136e671b6655d0fc6b0ac390914ce030fdb473c. For a new clean environment install those exact distributions including the CUDA build and verify import identity. No wheel mirror is implied. Stock host Lean is obsolete. Use [the pinned Linux archive](https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst) under D. Before extraction verify SHA256 21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6. The compiler commit is 97c12b4b3a30da846df0acb6ea9bedffa21428ea. Docker Server 28.3.2 was visible. The checker is for trusted library sources and fixed controls only.
 
 ## Restore
 
 Follow [MIGRATION](../reports/track_d/MIGRATION.md) with only meta, accounting and receipts-00. The isolated rclone binary came from the authenticated Ubuntu package 1.60.1+dfsg-3ubuntu0.24.04.6 extracted via dpkg-deb under D/tools. Use the existing private gdrive remote. Keep the key in shared home and never log or copy it to Git. Verify pinned ciphertext **before** decryption using the linked restore.sh. In the current tree use R=$D/d01-15d592d.Er56d1uL, otherwise use its fresh printed path. Verify both STOP files against the historical digest. Unpack only selected-train-traces.tar into a new D/traces, verify the 3,760 nested files from that directory with sha256sum -c against the bundled selected-train-traces.sha256, then remove write permission on the restored and trace trees. Never use this as a D2 output directory. No D1 checkpoint required.
 
-## Reconstruction order
+Use the read-only raw source and compiler setup below on an empty host only. The fixed paths and Lean search path digest are part of the pin. If a fresh restore suffix differs, create the alias named in frontier.A only if absent. Never redirect an existing directory. Restore bundles 02 and 03 separately with the verified meta and accounting ciphertexts under W/bundles. Only the approved Mathlib raw blobs, D1 training identities, checked formal traces and decoded term renderings can supply model text. The compiler checkout supplies imports only.
 
-These commands describe a **fresh** build. The recorded build stopped its first global duplicate pass and hardlinked completed shard indexes into screen2 for the corrected pass. Current code does both in one call. The audit and selection modules expect the exact filenames below. Launch bounded invocations only with adequate headroom and record each using GNU time -v, including failures. Check the active reservation before each invocation, set a timeout shorter than remaining time with a five-minute margin, and stop CPU tasks on D2 STOP. GPU checks run in the guard. Shell examples assume an active allocation. The CPU pipeline never grants training admission.
+~~~bash
+set -euo pipefail
+umask 077
+export D=/tmp/spongn/d2
+export R="$D/d01-15d592d.Er56d1uL" W="$D/ready" L="$D/lean-4.37.0-rc2-linux" F="$D/f2"
+export PATH="$D/env/bin:$L/bin:$PATH"
+export OMP_NUM_THREADS=4 RAYON_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1
+python -c 'from track_d2.guard import check; check()'
+# Only on an empty rebuild, after the first restore and trace verification above
+timeout 320 python -m track_d2.allowlist "$R/artifacts/data-v2/trace_manifest.json" "$D/eligible.git"
+mkdir -m700 "$W" "$W/bundles"
+# Populate only the named verified ciphertexts before this restore
+bash reports/track_d/migration/restore.sh "$W/bundles" "$W/bundles" bundles-02 bundles-03
+(
+  cd "$W"
+  export XDG_CACHE_HOME="$W/cache" MATHLIB_CACHE_DIR="$W/cache/mathlib" LEAN_NUM_THREADS=12
+  git clone -q --depth 1 --branch v4.37.0-rc2 --no-checkout https://github.com/leanprover-community/mathlib4.git runtime
+  cd runtime
+  test "$(git rev-parse HEAD)" = "$(cat "$R/meta/MATHLIB_COMMIT")"
+  git checkout -q HEAD -- Cache lakefile.lean lake-manifest.json lean-toolchain LICENSE Mathlib.lean Mathlib
+  timeout 1200 lake exe cache get Mathlib
+  lake env printenv LEAN_PATH > ../lean.path
+)
+python -c 'from track_d2.replay import runtime; assert runtime()==9'
+~~~
 
-```bash
-v="$R/artifacts/data-v2"
-lean="$D/lean-4.37.0-rc2-linux/bin/lean"
-tok="$D/tok/16384.json"
-timeout 1200 bash track_d2/fetch.sh "$D/papers"
-timeout 360 python -m track_d2.corpus "$v/pairs.json" "$D/papers/00000_arxiv-papers.jsonl.gz" "$D/tok"
-timeout 300 python -m track_d2.pack formal "$v/pairs.json" "$tok" "$D/formal"
-timeout 1500 python -m track_d2.screen "$D/papers" "$D/screen2" > "$D/screen.log"
-RAYON_NUM_THREADS=1 timeout 3200 python -m track_d2.pack prose "$D/screen2" "$tok" "$D/prose" > "$D/prose.log"
-timeout 300 python -m track_d2.audit "$D"
-timeout 500 python -m track_d2.select "$D"
-timeout 350 python -m track_d2.streaming "$D"
-timeout 320 python -m track_d2.allowlist "$v/trace_manifest.json" "$D/eligible.git"
-timeout 240 python -m track_d2.library "$v/trace_manifest.json" "$D/eligible.git" "$tok" "$D/library"
-timeout 200 python -m track_d2.lean_bench "$lean"
-python -m unittest track_d2.test_system
-python -m track_d2.plan
-```
+The runtime checks the compiler, dependency revisions, search path, manifests and top-level olean. It does not attest every cached binary. Keep the working build untouched. For all reconstruction commands use a bounded timeout shorter than remaining reservation minus at least five minutes, check STOP and record GNU time -v privately. Compare the last JSON line of each stage with the [frozen receipts](../reports/track_d2/f2) excluding elapsed time. Stop on drift, never replace expected hashes to force acceptance. Job names correspond to the [ledger](../reports/track_d2/ledger.tsv). Use the same thread counts. The live host needs no reconstruction.
 
-## Smoke and restart
+## Fresh F2 build
 
-Use the host CUDA environment. The ordinary sandbox hides devices. The guard takes a private flock, reserves the worst case in gpu.jsonl, checks the host and cutoff, and exits on a new workload. Only the specifically authorized low-priority account can trigger a short empty-context request. Never signal other users. A crash leaves an outstanding charge. Reconcile before any retry. The same lock and ceiling cover both commands.
+~~~bash
+mkdir -m700 "$F"
+lean -c "$F/parser.c" track_d2/F2.lean
+leanc -O2 -DNDEBUG -c -o "$F/parser.o" "$F/parser.c"
+cc -o "$F/parse" "$F/parser.o" -L"$L/lib/lean" -lleanshared -Wl,-rpath,"$L/lib/lean"
+echo "da427b08a917d6144de1904008e2c679fde0209a9ec1d3e0dcec5bea9db08a01  $F/parse" | sha256sum -c -
+timeout 300 python -c "from track_d2.frontier import inventory, ROOT; inventory(ROOT/'f2/input')"
+timeout 240 python -m track_d2.f2_scan sample
+timeout 3600 python -m track_d2.f2_scan
+timeout 3600 python -m track_d2.f2_replay
+timeout 600 python -m track_d2.f2_challenge
+timeout 900 python -m track_d2.f2_data
+timeout 1200 python -m track_d2.f2_bpe
+timeout 300 python -m track_d2.f2_bpe repeat
+timeout 600 python -m track_d2.f2_pack
+~~~
 
-```bash
-python -m track_d2.guard
-python -m track_d2.guard recovery
-# T is the first command's newly printed private ticket directory
-timeout 240 python -m track_d2.sft "$T/single-2048.pt" "$D/formal" "$D/sft-new"
-timeout 120 python -m track_d2.pipeline "$D/jobs-new.sqlite" "$lean" "$T/single-2048.pt" "$tok"
-```
+Link with the system C compiler and the pinned shared Lean runtime. The initial static build could not use the required parser extensions reliably. Use the final fitting partition directly. The historical undersized fitting attempt was preserved separately. All outputs are private and write-once. Never feed a failed build into another stage.
 
-The benchmark writes immutable step images. There is no overwrite of a committed generation. A partial image or missing or incorrect receipt is unusable. Keep old generations. Resume from a verified complete parent into a new name with identical stream, model, software, world, batch, accumulation, seed and schedule. The recovery suite demonstrates this in fresh processes. Use the ordered path for exact distributed recovery. Plain DDP failed equality. All ranks use identical RNG in this dropout-free model. Future stochastic layers, samplers or uneven ranks require separate per-rank state. Checkpoint publication is synchronous. Generation and cold checking can consume committed parents independently using pipeline.py, which only permits a fixed trusted synthetic grammar, single verification worker and idempotent jobs. It cannot certify arbitrary output.
+## Read-only checks on the current host
 
-Rollback after any software, data or topology change requires a new smoke. Check receipt files, input hashes, counters, all optimizer tensors, gradients for finite norm and RNG identity. Stop before expiry. No automatic retries, scheduling, release or scale increase.
+Use the environment variables above from the repository root. The following checks require no GPU, development examples or network. The public unit tests and cost model need only the checkout and environment. The other checks require the private materials.
+
+~~~bash
+python -m unittest track_d2.test_system track_d2.test_ready track_d2.test_review track_d2.test_f2
+python -m track_d2.f2_cost
+python -m track_d2.f2_audit
+python -m track_d2.f2_overlap
+python -m track_d2.f2_diversity
+python -m track_d2.f2_plan
+python -m track_d2.f2_recover "$F/run-1797818112794384992"
+~~~
+
+## Recovery boundaries
+
+The only guarded GPU entrypoint is `python -m track_d2.guard f2`. The recorded rehearsal is complete. No rerun is needed. Never invoke individual workers. Before any authorized repeat verify the actual reservation, fresh run ID, cumulative GPU journal, exclusive lock and available devices. Empty contexts for the agreed low-priority jobs only, release within 60 seconds if they do not yield. Any unexpected workload, STOP, drift or inability to reserve causes a stop. Keep failed attempts in the ledger. No communications or signals to other users.
+
+The guard writes a charge reservation before taking devices. The parent process launches one control and a split trajectory in separate processes. Only accept immutable receipt-backed images at complete steps. The split path loads dense step 16, resets AdamW at step 40, saves again at 46 and ends at 52. Check the token, file, code, world size, seed, RNG and data cursor identities. Rank RNG is shared in this deterministic dropout-free configuration. The CPU inspector uses the recorded run's exact receipt chain and compares all tensors, optimizer slots, RNG state and cursor to the uninterrupted endpoint. Do not trust partial images, revert to an older objective or stitch trajectories together. New stochastic operations would require independent rank RNG coverage.
+
+An unexpected interruption is fail-stop. No automatic recovery of arbitrary runs, no resume across a changed build and no larger-model launcher. Preserve every interrupted directory, including partial files. Account for outstanding charges and revalidate available budget and artifacts before any fresh authorized attempt. The 126M plan is a CPU-only schedule and cost calculation. Its authorization is separate.
