@@ -42,3 +42,25 @@ The first SFT replay matched weights, optimizer and cursor but failed CPU RNG eq
 ### A final streaming test
 
 Read the entire proof-cue candidate index with deterministic document shuffle, checking every parent and recording document offsets. Estimate if CPU streaming can supply the three-device training rate without increasing repetitions. End after one pass, first mismatch or A limit. No gradient updates.
+
+## Readiness extension · 21 December 2026
+
+Owner requests remaining readiness, formal-first mixture and eventual authorization request. Existing host, protected populations and model limits unchanged. The following are systems and data checks, with no new capability benchmark.
+
+* D. Add independently licensed formal source and mathematical code, audit and retrain the 16k BPE on the frozen training side only. Measure final token counts, normalized overlap, repeated exposures and integrity. Formal syntax and executable reasoning should transfer better than unstructured prose, but unrelated theorem languages and excess repeats can displace useful Lean. Target at least 25% formal plus math code with explicit Lean share, prefer verified human supervision. Stop at the completed snapshots or 60 CPU hours and 150 GiB additional scratch, estimate 10 CPU h. No GPU.
+* E. Pin a compiler-only Mathlib dependency in isolation. No split materialization, no evaluation lookup, only v2 source inputs. Verify original and renamed proof bodies, source prefix fidelity, invalid controls and costs at realistic concurrency. Reserve development by whole module family before building gradients. Prefix-dependent proofs may invalidate cheaper isolated estimates. Reject uncertified rows, fail closed on a false positive. End at a full screened proof cohort or 180 CPU h including environment assembly, estimate 30 CPU h. No GPU.
+* F. Under the existing C GPU limits repeat deterministic distributed restart on final packed inputs including supervised targets. New objective masks, multiple streams and cursor offsets are material failure modes. Require exact state and usable throughput, or defer the campaign. At most 100 updates per trajectory, estimate .1 GPU h. No checkpoint carried into the proposed student.
+
+### D–F freeze before new extraction
+
+Use SHA256 of D2-v1/ plus immediate Mathlib parent directory mod 100 for family assignment. Buckets 0–4 internal holdout, 5–34 supervised, remainder dense. D1 and earlier D2 smokes may already have seen these files. Use held families only for systems calibration and later exploratory development. No independent confirmation claim. Never feed holdout rows to BPE or gradient jobs. Certify supervised bodies in a pinned original module and with a fresh name before the original declaration. Keep a separate exact cold-prefix challenge with accepted, deliberately bad, self-referential and admission cases. Record every failure. No generated text outside a closed trusted grammar. Test 1/8/24 worker batches for CPU costs. The prior automatic STOP and exclusive device guards remain in force. Choose a final mixture after eligible counts. Prefer at most four passes on meaningful formal and code text, count all alternate views separately.
+
+### E quality control and F trajectory
+
+A declaration can pass both replays with a nested assignment or structure field at the first separator. Exclude ambiguous prompts before supervision. Check a fixed training-only sample of 128 retained roots by lowest declaration hash in both cold prefixes, plus the first 24 with rfl, simp, aesop and grind, one attempt each, and fresh recheck on apparent closure. Reject failed certifications. This tests the harness and batching shortcut only. Do not score a development panel. Report omission and false-positive risks. No unrestricted generated actions.
+
+F uses seed 29, 32 updates at 2,048, 8 at 4,096, then 12 masked human updates with new optimizer. Compare against a fresh-process recovery in the 2,048 and supervised phases. Compare complete states, count clips and peak memory. No recipe selection from losses.
+
+The first challenge passed 128 original prefixes but failed seven literal fresh renames. All seven failures were name-sensitive to_additive or to_dual attributes. Retain the original name components with a unique suffix in an exact cold prefix, changing only the declaration name. Repeat the entire control and symbolic set once. The batched checks do not move those attributes onto duplicates. Keep both results and quarantine residual failures.
+
+The all-training NFKC and casefold comparison found eight shared statement keys across dense and SFT candidates. Exclude their supervised parents, affecting one otherwise retained row. Keep the D2 internal holdout untouched. The first length sort co-batched 4,109 repeated whole rows. Use two sweeps with each whole label once per sweep and deterministic disjoint halves of the remaining labels. No updates on the preliminary manifest. Use the first eleven batches plus the longest as the final rehearsal, with the 4,096 phase sampling the end of the stream.
