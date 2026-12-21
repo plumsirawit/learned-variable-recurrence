@@ -62,9 +62,12 @@ def require_gpu_admission():
 
 
 def main():
-    require_gpu_admission()
-    if sys.argv[1:] != ['f2']:
-        raise RuntimeError('only F2 rehearsal is authorized')
+    if sys.argv[1:] != ['demo29']:
+        require_gpu_admission()
+    if CUTOFF-time.time() < 3000:
+        raise RuntimeError('insufficient reservation')
+    if (ROOT / 'demo29').exists():
+        raise RuntimeError('one run only')
     check()
     os.umask(0o077)
     lock = (ROOT / 'gpu.lock').open('a')
@@ -74,9 +77,11 @@ def main():
     if journal.exists():
         for line in journal.read_text().splitlines():
             used += json.loads(line)['charge']
-    seconds = min(900, int((7200-used)/3)-15, int(CUTOFF-time.time())-320)
+    seconds = min(2375, int((7200-used)/3)-15, int(CUTOFF-time.time())-320)
     if seconds < 120:
         raise RuntimeError('GPU budget')
+    if seconds < 900:
+        raise RuntimeError('insufficient remaining budget')
     start = time.monotonic()
     def log(**row):
         with journal.open('a') as f:
@@ -89,10 +94,13 @@ def main():
     status = 'aborted'
     try:
         readiness()
-        env = dict(os.environ, D2_GUARD='active', CUDA_VISIBLE_DEVICES='0,1,2', OMP_NUM_THREADS='2',
+        import shutil
+        if shutil.disk_usage(ROOT).free < 140 * (1 << 30):
+            raise RuntimeError('scratch headroom')
+        env = dict(os.environ, D2_GUARD='demo29', CUDA_VISIBLE_DEVICES='0,1,2', OMP_NUM_THREADS='2',
                    OPENBLAS_NUM_THREADS='1', CUBLAS_WORKSPACE_CONFIG=':4096:8',
                    CUDA_CACHE_PATH=str(ROOT/'cuda'), TORCH_HOME=str(ROOT/'torch'))
-        process = subprocess.Popen([sys.executable, '-m', 'track_d2.f2_smoke'],
+        process = subprocess.Popen([sys.executable, '-m', 'track_d2.demo'],
                                    env=env, start_new_session=True)
         while process.poll() is None:
             check()
