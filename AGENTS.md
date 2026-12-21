@@ -1,3 +1,7 @@
+## 21 December 2026 · Independent comparison authorized in scope
+
+The owner approved the [single frozen 3,431-record comparison](reports/track_e/pilot_scope.json). This supersedes earlier pending-comparison wording only. Use the existing candidate manifest 607d8dc6 exactly once, offline, within seven days of approval, only through an owner-designated independent custodian. Require owner approval of final code and snapshot digests before execution. Separate benchmark-side authority is required for missing keys and manual review. No protected access for this worktree, training operators, teachers or models. No new agents, training, scoring, adoption or release. Continue synthetic and candidate-side engineering. Keep all historical evidence and STOP markers.
+
 > [Revalidated positive pilot](reports/track_e/lineage.json) · Both historical decisions pass. One immutable offer, three supervision alternatives, no adoption. [Rights](reports/track_e/RIGHTS.md) · [Roadmap](reports/track_e/ROADMAP.md)
 
 ## Owner amendment · 21 December 2026 05:31 UTC · Effective immediately

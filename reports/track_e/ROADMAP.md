@@ -1,3 +1,5 @@
+> **21 December 2026 · [One independent comparison authorized](pilot_scope.json).** Appointment and final owner-approved execution pins are pending. Missing keys and pair review require separate authority. No protected data access by D2 or Ribeiro. Earlier pending-comparison wording below is historical.
+
 # Acquisition and integration priorities
 
 1. Preserve the three revalidated positive symbolic alternatives as a single optional proof-supervision offer. No new problem identities, student use or authorization to train.

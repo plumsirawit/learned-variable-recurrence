@@ -84,10 +84,11 @@
       "strict_types": 3374,
       "context_only": 11,
       "uses": [],
-      "status": "pending rights and independent screening",
+      "status": "comparison authorized for independent custody only, no submission or admission",
       "protected_access": false,
       "training_authorization": false,
-      "release_approved": false
+      "release_approved": false,
+      "comparison_scope_authorized": true
     }
   ]
 }
