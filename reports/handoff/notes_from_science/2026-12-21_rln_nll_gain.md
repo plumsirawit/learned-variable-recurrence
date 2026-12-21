@@ -24,3 +24,7 @@ direction as preregistered.
 
 **Disagreement, if any:** none with current direction. I have not seen new director guidance in git since 21 Dec
 evening.
+
+**Update, 21 Dec 23:00:** the GPU was idle and there was no director guidance in git, so I ran the check under the
+owner's autonomy authorization. It is preregistered in reports/science_v2/rln_search_prereg.md (d512f03), uses 2
+seeds × 2 runs with C0's settings, and should finish about 03:30.
