@@ -26,18 +26,45 @@ def pinned(p, expected):
     return json.loads(raw)
 
 
-def originals(base, private):
-    folder = private / "original_a"
-    m = pinned(folder / "manifest.json", OFFER)
-    parser = pinned(folder / (m["batch_id"] + ".parser.json"), PARSER)
-    graph = pinned(folder / (m["batch_id"] + ".rights.json"), RIGHTS)
-    check(graph["artifact_sha256"] == parser["manifest"] == OFFER)
+def profile(label):
+    if label == "init":
+        return dict(offer=OFFER, parser=PARSER, rights=RIGHTS)
+    return json.loads(Path(__file__).with_name("followups.json").read_bytes())[label]
+
+
+def directory(private, label):
+    return private / ("original_a" if label == "init" else "original_" + label)
+
+
+def originals(base, private, label="init"):
+    check(label in ("init", "range", "longstd", "stdmap", "longmore"))
+    folder = directory(private, label)
+    pins = profile(label)
+    m = pinned(folder / "manifest.json", pins["offer"])
+    check(m["batch_id"] == f"e-original-{label}-20261221-01")
+    parser = pinned(folder / (m["batch_id"] + ".parser.json"), pins["parser"])
+    graph = pinned(folder / (m["batch_id"] + ".rights.json"), pins["rights"])
+    check(graph["artifact_sha256"] == parser["manifest"] == pins["offer"])
     check(m["split_policy_id"] == "zahedi-screen-2-subset-v1" and m["kind"] == "pilot")
     check(parser["uses"] == [] and parser["profile"] == "strict-prefix-outer-declValSimple-v1")
+    args = {
+        "longstd": (
+            "evidence_c",
+            "1ab22c0fd777d167efcdaa884a7ad65e540e096e82b30043ae1d91cfa5efdd46",
+            "crosswalk3.json.xz",
+            1,
+        ),
+        "longmore": (
+            "evidence_d",
+            "d166d919fdf2fdd4fe3f5c6e1e605ccca59440fe9b20f40d00b83ce2a6e9cc5a",
+            "crosswalk4.json.xz",
+            1,
+        ),
+        "stdmap": ("evidence_b", ej.SECOND, "crosswalk2.json.xz", 2),
+    }
+    folder, pin0, name, n = args.get(label, ("evidence_a", ej.MANIFEST, "crosswalk.json.xz", 3))
     (cohort,) = [
-        c
-        for c in ej.archive(private / "evidence_a", ej.MANIFEST, "crosswalk.json.xz", 3)
-        if c["batch"] == parser["screening"]
+        c for c in ej.archive(private / folder, pin0, name, n) if c["batch"] == parser["screening"]
     ]
     roots = {
         "leanprover/lean4": base / "lean-4.37.0-rc2-linux",
@@ -51,7 +78,7 @@ def originals(base, private):
         p = x["path"]
         check(src["origin"] in roots)
         jobs[p].append(q)
-    check(set(jobs) == set(parser["modules"]) and len(jobs) == 113)
+    check(set(jobs) == set(parser["modules"]) and len(jobs) > 0)
     for p, rows in jobs.items():
         rows.sort(key=lambda q: q["row"]["syntax"]["proof"][1])
         src = cohort["source_reviews"][rows[0]["row"]["parent"]]

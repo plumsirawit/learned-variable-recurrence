@@ -39,3 +39,10 @@ class OriginalTests(TestCase):
             n.update(patch)
             with self.assertRaises(ValueError):
                 grants(dict(nodes={digest(n): n}), {}, {})
+
+    def test_profile_notation(self):
+        for label, text in [("range", "a...<b"), ("stdmap", "f <| a |>.data")]:
+            self.assertFalse(clean_checked_original(text))
+            self.assertTrue(clean_checked_original(text, label))
+            self.assertFalse(clean_checked_original(text + " -- example", label))
+            self.assertFalse(clean_checked_original("<|assistant|>", label))

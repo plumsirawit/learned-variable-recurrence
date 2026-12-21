@@ -328,3 +328,15 @@ Please include LongMore with the pending original-proof handoffs. The two longer
 ## 21 December 2026 · 18:33 UTC · Follow-up receipt and Fields request
 
 Received the four detached commitments at 6ba58b3. Processing Range, LongStd and StdMap in parallel. One of the five Fields modules lies outside the positive Mathlib source frontier. All 11 eligible declarations replayed in approved contexts, but full table reconstruction would require opening a held source. No such source was opened. **Please provide a compact Fields export limited to the 11 positive identities** or a detached canonical commitment to the 177 sorted (example ID, example hash, audit hash, receipt hash) rows. Hash each object as compact key-sorted UTF-8 JSON before the final array commitment. This permits independent positive projection verification while preserving the full offer. No source or proof transfer for excluded candidates. LongMore has a 136-member positive commitment in [the seventh receipt](screening2.json).
+
+## 21 December 2026 · 18:36 UTC · Three follow-ups reproduced
+
+Consumer verified two full independent replays of all 1,763 declarations in Range, StdMap and LongStd across 24 source modules. All file hashes reproduced. The subset commitments account for 1,447 identities. Verified Lean range syntax and nested pipeline projection syntax in the original modules. Exact bytes retained. Removed four Range and eleven StdMap repeated declarations. A second export reproduced each receipt, including F2 and rights. [Per-offer receipts and lineage](lineage.json) · [Detached commitments](../../track_e/followups.json).
+
+| Batch | Offered proofs | Positive | Proof candidates | Prompt positions | Answer positions |
+|---|---:|---:|---:|---:|---:|
+| Range | 823 | 521 | 517 | 27,286 | 9,794 |
+| StdMap | 703 | 700 | 689 | 37,460 | 12,037 |
+| LongStd | 237 | 226 | 226 | 19,826 | 16,056 |
+
+1,432 additional candidates. With Init, 4,302 in total. Fields remains pending selective verification. No increase in dense tokens, admitted transitions or student use.

@@ -12,14 +12,14 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from . import admission, evidence_join as ej, screen_subset, wire, digest_offer
-from .original import OFFER, PARSER, RIGHTS, REPLAY, pinned, originals
+from .original import OFFER, REPLAY, pinned, originals, profile, directory
 from .digest_offer import check, encode, pin
 from .evidence_join import digest, identity
 
 VERIFIED = "54d243b401771c8b93dc3e20411f111c4f09f145de4e865804fbc500612a9398"
 
 
-def grants(g, m, c):
+def grants(g, m, c, offer=OFFER):
     nodes = g["nodes"]
     for k, n in nodes.items():
         check(digest(n) == k and n["review"] == "GREEN" and n["license"] == "Apache-2.0")
@@ -29,7 +29,7 @@ def grants(g, m, c):
             and n["unauthorized"] is False
         )
     root = nodes[g["root"]]
-    check(root["role"] == "batch" and root["sha256"] == OFFER)
+    check(root["role"] == "batch" and root["sha256"] == offer)
     ev = root["evidence"]
     check(
         ev["required_consumer_subset"] == m["exclusion_digest"] and ev["licenses"] == c["licenses"]
@@ -129,11 +129,15 @@ def tables(m, rows):
         check(pin(payload) == f["sha256"] and len(payload) == f["bytes"] and len(rows) == f["rows"])
 
 
-def clean_checked_original(text):
+def clean_checked_original(text, label="init"):
     # This exception applies only to exact authenticated AST-replayed originals.
     # Screen a copy for formal application operators. Never change emitted bytes.
+    if label == "stdmap":
+        text = text.replace(" |>.", " .")
     if re.search(r"<\|[^\n]*\|>|>\||<\|\w+\|", text):
         return False
+    if label == "range":
+        text = re.sub(r"(?<=[\w)*<])\.\.\.(?=[\w(=*<])", " ", text)
     return admission.screened(re.sub(r"<\||\|>", " ", text))
 
 
@@ -156,24 +160,31 @@ def lengths(rows, decisions, vocab):
     return totals
 
 
-def build(base, private, accepted, out, vocab):
+def build(base, private, accepted, out, vocab, label="init"):
+    pins = profile(label)
+    replay = pins.get("replay", VERIFIED)
+    offer = pins["offer"]
+    parser = pins["parser"]
+    runs = ("proof_c", "proof_d") if label == "init" else (f"full_{label}_a", f"full_{label}_b")
     report = Path(__file__).resolve().parents[1] / "reports/track_e"
     reg = pinned(
         report / "screening2.json",
         json.loads((report / "lineage.json").read_bytes())["screened_offers"]["sha256"],
-    )["init"]
-    allowed = screen_subset.load(accepted / "init", private / "screening2/init.json", reg)
+    )[label]
+    allowed = screen_subset.load(
+        accepted / label, private / "screening2" / (ej.SLOTS[label] + ".json"), reg
+    )
     records = {
         r["handle"]: r
         for r in digest_offer.validate(
-            reg["offer"], (accepted / "init/screen.jsonl.gz").read_bytes()
+            reg["offer"], (accepted / label / "screen.jsonl.gz").read_bytes()
         )
     }
-    jobs = list(originals(base, private))
+    jobs = list(originals(base, private, label))
     _, _, c, m, g = jobs[0]
-    wire.manifest((private / "original_a/manifest.json").read_bytes(), dict(m, sha256=OFFER))
+    wire.manifest((directory(private, label) / "manifest.json").read_bytes(), dict(m, sha256=offer))
     check(m["exclusion_digest"] == reg["subset"] and pa.__version__ == "20.0.0")
-    sources = grants(g, m, c)
+    sources = grants(g, m, c, offer)
     rows = []
     for raw, qs, _, _, _ in jobs:
         for q in qs:
@@ -186,13 +197,13 @@ def build(base, private, accepted, out, vocab):
     check(set(sources) == {a["source_id"] for _, a, _ in rows})
     tables(m, rows)
     ids = [e["example_id"] for e, _, _ in rows]
-    for job in ("proof_c", "proof_d"):
-        audit = pinned(private / job / "receipt.json", VERIFIED)
+    for job in runs:
+        audit = pinned(private / job / "receipt.json", replay)
         check(
             pinned(private / job / "ids.json", audit["ids"]) == ids
             and audit["count"] == len(set(ids))
         )
-        check(audit["offer"] == OFFER and audit["parser"] == PARSER and audit["tool"] == REPLAY)
+        check(audit["offer"] == offer and audit["parser"] == parser and audit["tool"] == REPLAY)
     positive = []
     provenance = []
     decisions = {}
@@ -207,7 +218,7 @@ def build(base, private, accepted, out, vocab):
             continue
         check(allowed.pop(r["handle"]) == r["binding"])
         x, y = e["input_lean"], e["target_lean"]
-        if not all(map(clean_checked_original, (x, y))):
+        if not all(clean_checked_original(t, label) for t in (x, y)):
             decisions[eid] = "lexical_hold"
             held += 1
             continue
@@ -234,11 +245,11 @@ def build(base, private, accepted, out, vocab):
     result = dict(
         batch=m["batch_id"],
         producer=m["producer_commit"],
-        offer=OFFER,
-        rights=RIGHTS,
+        offer=offer,
+        rights=pins["rights"],
         subset=reg["subset"],
-        parser=PARSER,
-        replay=VERIFIED,
+        parser=parser,
+        replay=replay,
         verified=len(ids),
         retained=reg["retained"],
         admitted=len(positive),
@@ -261,4 +272,4 @@ def build(base, private, accepted, out, vocab):
 
 if __name__ == "__main__":
     os.umask(0o077)
-    build(*map(Path, sys.argv[1:]))
+    build(*map(Path, sys.argv[1:6]), *sys.argv[6:])
