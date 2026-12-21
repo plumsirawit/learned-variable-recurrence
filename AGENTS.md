@@ -1,3 +1,7 @@
+## 21 December 2026 · Frozen corpus verification and repacking renewed
+
+The owner renewed frozen-corpus verification and repacking for the existing reservation only. [Current supply](reports/track_d2/SUPPLY.md) and the [reproduction procedure](track_d2/README.md) apply. Use the reservation guard with the 30 December 22:55 UTC ceiling or earlier stop. Keep the 21 December job cutoffs, cumulative ledger, STOPs and revocations intact. Revalidate both frozen v7 copies and every E role grant, compare staged and fresh builds, and use new immutable destinations for changed inputs. No training, new fit, protected scoring, release, scheduler changes or revival of expired jobs.
+
 ## 21 December 2026 · Production reporting
 
 Record active services, elapsed time, progress, compute use, automatic successors and stop conditions, accepted growth by objective, blockers and actual reasoning scheduler status in subsequent GitHub handoffs. Distinguish background workers from autonomous research. Local open-weight teacher production is authorized under current limits for eligible screened training inputs only. Keep attempts quarantined pending verification, provenance, F2 and distinct objective grants. No student run, scoring, release or delegation. Respect existing STOPs and reservation boundaries.

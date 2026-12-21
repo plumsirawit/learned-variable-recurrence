@@ -472,3 +472,32 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T23:13:01+00:00	intake-aggregate	1.31	1.30	0	Public receipts only, zero pack growth
 2026-12-21T23:13:30+00:00	intake-d2-tests	2.37	2.37	0	93 D2 tests passed including role and revocation controls
 2026-12-21T23:14:26+00:00	intake-reproduce	1.30	1.29	0	Intake byte comparison and lineage pins agree
+2026-12-21T23:18:22+00:00	long-grants	0.14	0.12	0	Two paired grant intakes and 13th evidence crosswalk
+2026-12-21T23:18:53+00:00	long-decisions	0.12	0.12	0	Both pairs agreed and passed lineage checks
+2026-12-21T23:18:53+00:00	long-export	0.35	0.72	0	Two copies of four role exports for 53 verified proofs
+2026-12-21T23:19:16+00:00	long-e-tests	1.50	1.49	0	37 E tests passed
+2026-12-21T23:20:04+00:00	frozen-renewed	4.35	6.41	0	Renewed preflight, frozen v7 and prior 28 E role decisions
+2026-12-21T23:20:55+00:00	frozen-pair	12.78	40.15	0	Concurrent rebuilds, 12.75 and 12.78 wall seconds, 178 matching shards
+2026-12-21T23:21:27+00:00	frozen-views	4.54	6.82	0	Three matched pre-holdout views on both stores
+2026-12-21T23:21:28+00:00	frozen-supply	6.03	8.15	0	All roles and 33 cohorts with interior rank cursors
+2026-12-21T23:21:55+00:00	frozen-prefix	1.43	1.43	0	Read all chunks across five manifests and checked 148 identical prior chunks
+2026-12-21T23:21:59+00:00	frozen-recovery	5.32	7.67	0	Three read-only frozen base restart cuts, 36 negatives, no weights
+2026-12-21T23:23:07+00:00	frozen-lengths	4.67	6.84	0	Both whole-proof copies produced identical length census
+2026-12-21T23:23:08+00:00	frozen-census-repeat	5.98	8.05	0	Byte-identical current census with updated reporting code
+2026-12-21T23:23:30+00:00	frozen-tests-initial	2.34	2.33	0	One fixture created an ancestor STOP directory and blocked its drift check. Preserved guard
+2026-12-21T23:23:39+00:00	frozen-tests	2.35	2.34	0	Separated marker fixtures. All 97 D2 tests passed
+2026-12-21T23:25:04+00:00	mid-stage	0.27	0.25	0	Three nested cohorts and 14th evidence crosswalk
+2026-12-21T23:25:13+00:00	custody-mida_a	1.77	22.16	0	intake complete, eight-core ceiling plus one second
+2026-12-21T23:25:13+00:00	custody-midb_a	1.78	22.22	0	intake complete, eight-core ceiling plus one second
+2026-12-21T23:25:13+00:00	custody-midpilot_a	1.74	21.91	0	intake complete, eight-core ceiling plus one second
+2026-12-21T23:25:20+00:00	custody-midpilot_result	6.75	61.96	0	compare complete, eight-core ceiling plus one second
+2026-12-21T23:25:24+00:00	custody-mida_result	10.76	94.06	0	compare complete, eight-core ceiling plus one second
+2026-12-21T23:25:24+00:00	custody-midb_result	10.77	94.18	0	compare complete, eight-core ceiling plus one second
+2026-12-21T23:25:27+00:00	custody-thirtysix_a	2.74	29.88	0	selection complete, eight-core ceiling plus one second
+2026-12-21T23:25:30+00:00	custody-thirtysix_b	2.74	29.90	0	selection complete, eight-core ceiling plus one second
+2026-12-21T23:25:58+00:00	mid-verify	2.64	41.76	0	Concurrent 2.58 and 2.64 seconds at eight-core ceilings, two replays agreed on six proofs
+2026-12-21T23:26:18+00:00	mid-verify-recovery	0.38	0.38	0	Pinned draft recovered without Lean restart
+2026-12-21T23:26:20+00:00	mid-e-tests	1.47	1.47	0	37 consumer tests passed
+2026-12-21T23:27:06+00:00	mid-census	6.11	8.37	0	36 cohorts, six pending drafts, snapshot unchanged
+2026-12-21T23:27:11+00:00	previous-intake-recovery	1.40	1.40	0	Historical intake reproduced from fc88561 and 8749e4e
+2026-12-21T23:27:40+00:00	mid-d2-tests	2.35	2.34	0	97 D2 tests passed including both published receipt lineages

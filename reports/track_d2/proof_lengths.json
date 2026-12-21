@@ -1,0 +1,75 @@
+{
+  "eos_in_budget": true,
+  "groups": {
+    "all": {
+      "labels": 599539,
+      "labels_in_over_1024": 1418,
+      "labels_in_over_128": 121558,
+      "labels_in_over_256": 43767,
+      "labels_in_over_512": 9634,
+      "over_1024": 1,
+      "over_128": 565,
+      "over_2048_context": 0,
+      "over_256": 116,
+      "over_512": 14,
+      "records": 19698
+    },
+    "direct": {
+      "labels": 401188,
+      "labels_in_over_1024": 1418,
+      "labels_in_over_128": 111689,
+      "labels_in_over_256": 42652,
+      "labels_in_over_512": 9634,
+      "over_1024": 1,
+      "over_128": 507,
+      "over_2048_context": 0,
+      "over_256": 112,
+      "over_512": 14,
+      "records": 12044
+    },
+    "long_lean": {
+      "labels": 6247,
+      "labels_in_over_1024": 0,
+      "labels_in_over_128": 3461,
+      "labels_in_over_256": 581,
+      "labels_in_over_512": 0,
+      "over_1024": 0,
+      "over_128": 19,
+      "over_2048_context": 0,
+      "over_256": 2,
+      "over_512": 0,
+      "records": 53
+    },
+    "mathlib_wave": {
+      "labels": 3044,
+      "labels_in_over_1024": 0,
+      "labels_in_over_128": 267,
+      "labels_in_over_256": 267,
+      "labels_in_over_512": 0,
+      "over_1024": 0,
+      "over_128": 1,
+      "over_2048_context": 0,
+      "over_256": 1,
+      "over_512": 0,
+      "records": 144
+    },
+    "prior_e": {
+      "labels": 189060,
+      "labels_in_over_1024": 0,
+      "labels_in_over_128": 6141,
+      "labels_in_over_256": 267,
+      "labels_in_over_512": 0,
+      "over_1024": 0,
+      "over_128": 38,
+      "over_2048_context": 0,
+      "over_256": 1,
+      "over_512": 0,
+      "records": 7457
+    }
+  },
+  "pre_holdout": true,
+  "release": false,
+  "scoring": false,
+  "snapshot": "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0",
+  "training": false
+}

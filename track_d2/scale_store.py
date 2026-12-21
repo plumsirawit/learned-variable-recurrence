@@ -11,10 +11,10 @@ from time import monotonic
 
 import numpy as np
 from tokenizers import Tokenizer
-from . import shards, screened_verify
+from . import shards, screened_verify, frozen
 from .shards import require
 from .corpus import sha
-from .custody_run import ROOT, OUT, active, private, runtime
+from .custody_run import ROOT, OUT, private, runtime
 from .f2_data import formal
 from .f2_pack import packed_batch
 
@@ -49,13 +49,28 @@ def paths(label):
             "domainfunctions",
             "domaincollections",
             "domainorders",
+            "widetopology",
+            "widecardinality",
+            "wideproducts",
+            "wideordered",
+            "widerings",
+            "wideorder0",
+            "wideorder1",
+            "wideorder2",
+            "extscalars",
+            "extstructures",
+            "extlattice",
+            "nestpilot",
+            "nestb",
+            "distlongpilot",
+            "distlongb",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")
 
 
 def guard():
-    active()
+    frozen.guard()
     for p in (BASE, E, *(p for label in OFFERS for p in paths(label))):
         require(not any((p / k).exists() for k in ("STOP", "REVOKED")))
     lineage = ROOT.parent / "lvr-track-e/reports/track_e/lineage.json"
@@ -179,7 +194,7 @@ def verify_read(root, pin, m):
 
 
 def build(label):
-    require(label in ("scale_o", "scale_p"))
+    require(label in ("scale_q", "scale_r"))
     m, e = verified()
     tok = Tokenizer.from_file(str(BASE / "tokenizer.json"))
     files = [BASE / "direct.jsonl", *(paths(k)[0] / "direct.jsonl" for k in OFFERS)]
@@ -198,14 +213,19 @@ def build(label):
         format="formal-f2-v1",
         loader=sha(Path(shards.__file__)),
         builder=sha(Path(__file__)),
+        verifier=sha(Path(screened_verify.__file__)),
+        frozen=sha(Path(frozen.__file__)),
+        registry=sha(Path(__file__).with_name("positive_proofs.json")),
         training=False,
         release=False,
     )
     parents = [screened_verify.CURRENT, *(r["pin"] for r in OFFERS.values())]
     root = ROOT / label
+    previous = parents[:REGISTRY["previous_parents"]]
+    require(sha256(shards.encode(previous)).hexdigest() == REGISTRY["previous_prefix"])
     start = monotonic()
-    if label == "scale_o" and not (root / "catalog.sqlite").exists():
-        first, _ = shards.append(root, config, parents[:-10], blocks, guard)
+    if label == "scale_q" and not (root / "catalog.sqlite").exists():
+        first, _ = shards.append(root, config, previous, blocks, guard)
         print("base", first, flush=True)
     pin, doc = shards.append(root, config, parents, blocks, guard)
     t = monotonic()

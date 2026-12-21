@@ -6,16 +6,16 @@ import json
 from . import screened_pack, data_recovery as d, response_balance, value_verify
 from .corpus import sha
 from .green_verify import reconcile
-from .night import OUT, active
+from .night import OUT
 from .release import stamp, authorize
-from .v4_audit import pair
+from .frozen import pair, guard as active
 from .amended import load
 
 CURRENT = "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e"
 
 
 def confirm(folder):
-    trees = pair(folder, OUT / "screened_b")
+    trees = pair(folder)
     m = load(folder / "manifest.json")
     g = load(folder / "lineage.json")
     receipt = load(folder / "receipt.json")
@@ -64,6 +64,7 @@ def confirm(folder):
             value_verify.require_syntax(graph, key)
     if reconcile(folder, folder, m) != receipt["checks"]:
         raise ValueError("mask")
+    active()
     return trees, m
 
 

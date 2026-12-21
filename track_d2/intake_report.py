@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from .shards import encode, require
-from .supply_live import load, pending_math, sha
+from .supply_live import load, pending_math, sha, distribution_counts as drafts
 
 ROOT = Path(__file__).resolve().parents[1] / "reports/track_d2"
 CONSUMER = "8749e4ed09d2455432e3b4ed704739538905ad919411c4064338932d2ada5e69"
@@ -46,32 +46,14 @@ def paired(graph, reg, vocab):
     return totals, pins
 
 
-def drafts(review, reg):
-    require(not review["uses"] and not review["training_authorization"] and not review["release"])
-    require(review["admitted"] == 0 and review["draft"].keys() == reg.keys())
-    counts, outcomes = Counter(), Counter()
-    for name, entry in reg.items():
-        draft = review["draft"][name]
-        require(draft["register"] == review["sha256"] and draft["evidence"] == review["evidence"])
-        require(not entry["uses"] and not draft["uses"] and draft["admitted"] == 0)
-        require(sum(entry["outcomes"].values()) == entry["offer"]["roles"]["proof_supervision"])
-        require(set(draft["inventory"]) == {"replayed"})
-        inv = draft["inventory"]["replayed"]
-        require(inv["records"] == entry["retained"] <= entry["outcomes"]["screen_negative"])
-        require(all(type(inv[k]) is int and inv[k] > 0 for k in ("input", "answer")))
-        counts.update(inv)
-        outcomes.update(entry["outcomes"])
-    return counts, outcomes
-
-
-def report(reports):
+def report(reports, root=ROOT):
     graph = reports / "lineage.json"
     require(sha(graph) == GRAPH)
     g = load(graph)
-    base = load(ROOT / "supply.json")
-    frozen = load(ROOT / "lineage.json")["incremental_candidate"]
+    base = load(root / "supply.json")
+    frozen = load(root / "lineage.json")["incremental_candidate"]
     require(
-        sha(ROOT / "supply.json") == frozen["census"] and base["snapshot"] == frozen["snapshot"]
+        sha(root / "supply.json") == frozen["census"] and base["snapshot"] == frozen["snapshot"]
     )
     old, new = (reports / f"screening{i}.json" for i in (6, 7))
     screen = base["screened"]
@@ -109,4 +91,4 @@ def report(reports):
 if __name__ == "__main__":
     import sys
 
-    print(json.dumps(report(Path(sys.argv[1])), indent=2, sort_keys=True))
+    print(json.dumps(report(*map(Path, sys.argv[1:])), indent=2, sort_keys=True))

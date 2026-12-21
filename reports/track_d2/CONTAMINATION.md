@@ -59,3 +59,7 @@ Fourteen isolated intakes and comparisons completed. Audited all 452 negative fa
 ## 21 December 2026 · Thirty-three cohorts
 
 Append distlongpilot and distlongb in [screening7 order](https://github.com/plumsirawit/learned-variable-recurrence/blob/8749e4e/reports/track_e/screening7.json). Both isolated comparisons finished. All 53 negative families received the automated retrieval audit. Eight holds. No manual exposure, model use or scoring. Selections thirtythree_a and thirtythree_b reproduced all earlier files and agreed on receipt 075459c9dd4b3e9befc8b742ed5a2fdcc7b532f3d7e7007c9f70cf71242b9352. [Exposure log](exposure2.json). Only the affirmative selections proceeded to original-context checking. Separate grants pending.
+
+## 21 December 2026 · Thirty-six cohorts
+
+Append midpilot, mida and midb after distlongb in [screening8 order](https://github.com/plumsirawit/learned-variable-recurrence/blob/3727d15/reports/track_e/screening8.json). Three isolated comparisons completed and all 22 negative families received the retrieval audit. Of 156 offered, keep 98 broad overlaps and 36 ambiguous cases excluded. Six survived after 16 earlier structural matches. The selections thirtysix_a and thirtysix_b reproduced every prior file and agreed on receipt 0bac30805b3a0622f35af5410c70af340ff6876cb9c245aa004473223d915ead. No manual pair review, scoring or exposure to student pipelines. Current grants pending. [Log](exposure2.json)

@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59"
+SNAPSHOT = "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0"
 
 
 def load(p):
@@ -17,12 +17,13 @@ def load(p):
 
 def transitions():
     proof = Path(__file__).resolve().parents[1] / "reports/track_d2/night"
+    store.guard()
     link, old = current_actions.traces()
     require(link == load(proof / "actions5.json")["chain"])
     require(
         sha(store.OUT / "syntax_trace_c/receipt.json") == load(proof / "actions6.json")["extra"]
     )
-    extra = current_actions.new()
+    extra = store.frozen.extra_chains(load(proof / "actions6.json")["extra"])
     require(not extra.keys() & old.keys())
     old.update(extra)
     lengths = []
@@ -110,10 +111,28 @@ def pending_math(reg, review, tokenizer):
     return pending
 
 
+def distribution_counts(review, reg):
+    require(not review["uses"] and not review["training_authorization"] and not review["release"])
+    require(review["admitted"] == 0 and review["draft"].keys() == reg.keys())
+    counts, outcomes = Counter(), Counter()
+    for name, entry in reg.items():
+        draft = review["draft"][name]
+        require(draft["register"] == review["sha256"] and draft["evidence"] == review["evidence"])
+        require(not entry["uses"] and not draft["uses"] and draft["admitted"] == 0)
+        require(sum(entry["outcomes"].values()) == entry["offer"]["roles"]["proof_supervision"])
+        require(set(draft["inventory"]) == {"replayed"})
+        inv = draft["inventory"]["replayed"]
+        require(inv["records"] == entry["retained"] <= entry["outcomes"]["screen_negative"])
+        require(all(type(inv[k]) is int and inv[k] > 0 for k in ("input", "answer")))
+        counts.update(inv)
+        outcomes.update(entry["outcomes"])
+    return counts, outcomes
+
+
 def census():
     m, e = store.verified()
-    folder = store.ROOT / "scale_o"
-    other = store.ROOT / "scale_p"
+    folder = store.ROOT / "scale_q"
+    other = store.ROOT / "scale_r"
     require(sha(folder / SNAPSHOT) == sha(other / SNAPSHOT) == SNAPSHOT)
     doc = load(folder / SNAPSHOT)
     require(
@@ -123,6 +142,10 @@ def census():
     require(
         doc["config"]["loader"] == sha(Path(shards.__file__))
         and doc["config"]["builder"] == sha(Path(store.__file__))
+        and doc["config"]["verifier"] == sha(Path(store.screened_verify.__file__))
+        and doc["config"]["frozen"] == sha(Path(store.frozen.__file__))
+        and doc["config"]["registry"]
+        == sha(Path(store.__file__).with_name("positive_proofs.json"))
     )
     for _, _, key, _ in doc["chunks"]:
         require(sha(other / key) == key)
@@ -163,6 +186,18 @@ def census():
     wave_reg = load(waves)
     require(reg.keys().isdisjoint(wave_reg))
     reg.update(wave_reg)
+    long_path = reports / "screening7.json"
+    long_review = ledger["screening7"]
+    require(sha(long_path) == long_review["sha256"])
+    long_reg = load(long_path)
+    require(reg.keys().isdisjoint(long_reg))
+    reg.update(long_reg)
+    mid_path = reports / "screening8.json"
+    mid_review = ledger["screening8"]
+    require(sha(mid_path) == mid_review["sha256"])
+    mid_reg = load(mid_path)
+    require(reg.keys().isdisjoint(mid_reg))
+    reg.update(mid_reg)
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -176,22 +211,45 @@ def census():
         review["replay"]["register"] == sha(register)
         and review["vocab_measurement"] == m["tokenizer"]
     )
-    projected = pending_math(domain_reg, domain_review, m["tokenizer"])
-    projected.update(pending_math(wave_reg, wave_review, m["tokenizer"]))
     drafts = Counter()
-    for label, entry in (domain_reg | wave_reg).items():
-        if not entry["retained"]:
-            require(label not in e and "source_" + label not in e)
+    for entries, cohort_review in (
+        (domain_reg, domain_review),
+        (wave_reg, wave_review),
+        (mid_reg, mid_review),
+    ):
+        projected = pending_math(entries, cohort_review, m["tokenizer"])
+        pending = Counter()
+        for label, entry in entries.items():
+            if not entry["retained"]:
+                require(label not in e and "source_" + label not in e)
+                continue
+            expected = cohort_review["draft"]["inventory"][label]["verified"]
+            if label in e:
+                require(
+                    "source_" + label in e and e[label]["inventory"] == {"admitted": expected}
+                )
+                require(
+                    e[label]["replay"]
+                    == e["source_" + label]["replay"]
+                    == cohort_review["draft"]["replay"]
+                )
+                projected.subtract(expected)
+            else:
+                require("source_" + label not in e)
+                pending.update(expected)
+        require(projected == pending)
+        drafts.update(pending)
+    # Draft receipts stay non-admitting. Confirm each later grant separately.
+
+    distribution_counts(long_review, long_reg)
+    for name in long_reg:
+        expected = long_review["draft"][name]
+        if name not in e:
+            require("source_" + name not in e)
+            drafts.update(expected["inventory"]["replayed"])
             continue
-        cohort_review = domain_review if label in domain_reg else wave_review
-        expected = cohort_review["draft"]["inventory"][label]["verified"]
-        if label in e:
-            require("source_" + label in e and e[label]["inventory"] == {"admitted": expected})
-            projected.subtract(expected)
-        else:
-            require("source_" + label not in e)
-            drafts.update(expected)
-    require(projected == drafts)
+        require(e[name]["inventory"] == {"admitted": expected["inventory"]["replayed"]})
+        require(e[name]["replay"] == e["source_" + name]["replay"] == expected["replay"])
     for name, counts in review["draft_inventory"].items():
         require(
             name != "init"
@@ -253,6 +311,8 @@ def census():
             distribution_register=sha(distribution),
             domain_register=sha(domains),
             wave_register=sha(waves),
+            long_register=sha(long_path),
+            mid_register=sha(mid_path),
             diagnostic_only=diagnostic["graphs"],
             outcomes=outcomes,
             retained=retained,
@@ -274,6 +334,17 @@ def census():
             unmeasured_held_domains=sum(
                 r["offer"]["roles"]["proof_supervision"] - r["retained"]
                 for r in domain_reg.values()
+            ),
+            unmeasured_held_waves=sum(
+                r["offer"]["roles"]["proof_supervision"] - r["retained"]
+                for r in wave_reg.values()
+            ),
+            unmeasured_held_mid=sum(
+                r["offer"]["roles"]["proof_supervision"] - r["retained"] for r in mid_reg.values()
+            ),
+            unmeasured_held_long=sum(
+                r["offer"]["roles"]["proof_supervision"] - r["retained"]
+                for r in long_reg.values()
             ),
             unmeasured_held_fields=reg["fields"]["offer"]["roles"]["proof_supervision"]
             - reg["fields"]["retained"],
@@ -300,7 +371,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 7.629208819009364
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 8.150715415016748
         ),
         training=False,
         scoring=False,

@@ -65,8 +65,8 @@ def inspect(root):
 if __name__ == "__main__":
     os.umask(0o077)
     scale_store.verified()
-    results = inspect(scale_store.ROOT / "scale_o")
-    require(results == inspect(scale_store.ROOT / "scale_p"))
+    results = inspect(scale_store.ROOT / "scale_q")
+    require(results == inspect(scale_store.ROOT / "scale_r"))
     print(
         json.dumps(
             dict(root=supply_live.SNAPSHOT, views=results, training=False, release=False),

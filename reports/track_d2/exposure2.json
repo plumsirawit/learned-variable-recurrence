@@ -620,6 +620,56 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "midpilot": {
+      "receipt": "65473dfc9a63ea458120a8cf1988033946a7133cd76095df949afbb48108a923",
+      "candidate": "ae2756c0da2d7944af60c09cf1c5b9303f1f36853e1b335f194c32566d6df01f",
+      "audit_families": 0,
+      "audit_members": 0,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 4,
+          "target_overlap": 27
+        }
+      },
+      "negative_families": 0,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "mida": {
+      "receipt": "3afc14b7a9b296932e094bb7e57e12c0a5b3bab523eceed2a54684c3f873eb12",
+      "candidate": "da0560b91b8f25ee67d9e691413cd2a7361f37c1d7f085046fa076459a23c6d8",
+      "audit_families": 11,
+      "audit_members": 11,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 7,
+          "screen_negative": 11,
+          "target_overlap": 44
+        }
+      },
+      "negative_families": 11,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "midb": {
+      "receipt": "577cd52ee30c117b586d34e8450599550f68b04f3c0cb4193271e293077d6cd0",
+      "candidate": "594f264478a9f8863533353398a6bebbddd8d7acee0c093656280956e7d61ad5",
+      "audit_families": 11,
+      "audit_members": 11,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 25,
+          "screen_negative": 11,
+          "target_overlap": 27
+        }
+      },
+      "negative_families": 11,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -734,6 +784,19 @@
     },
     "additional30": {
       "proof_supervision": 43
+    },
+    "additional31": {
+      "all_base_matches": 2
+    },
+    "additional32": {
+      "all_base_matches": 13,
+      "matched_negative": 7,
+      "proof_supervision": 4
+    },
+    "additional33": {
+      "all_base_matches": 23,
+      "matched_negative": 9,
+      "proof_supervision": 2
     },
     "additional4": {
       "proof_supervision": 136
@@ -1907,6 +1970,94 @@
       "end_utc": "2026-12-21T23:10:17+00:00",
       "exit": 0,
       "audit": "49a7c3130ccdf959298fd9a902ff4b1b165710c89fd1da654822d7724e2e8490",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "midpilot_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T23:25:12+00:00",
+      "end_utc": "2026-12-21T23:25:13+00:00",
+      "exit": 0,
+      "audit": "32a81950f9aeafb3b7572ee03d8bb5c2a78600d8e4b8982baada4feadd7145d2",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "midpilot_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T23:25:13+00:00",
+      "end_utc": "2026-12-21T23:25:20+00:00",
+      "exit": 0,
+      "audit": "1ffb82df6848cd505fd20d669d07c07c7a6e0f202d0a7a907e4e466984a000ed",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "mida_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T23:25:12+00:00",
+      "end_utc": "2026-12-21T23:25:13+00:00",
+      "exit": 0,
+      "audit": "5e917280707a968baafd57812a1f3c36c07f97f628aa08236b6065f0df950706",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "mida_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T23:25:13+00:00",
+      "end_utc": "2026-12-21T23:25:24+00:00",
+      "exit": 0,
+      "audit": "896ffd446a5f7600d4f46a8aa747c2b0c1d09d5401608d6c63023616b4e99f85",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "midb_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T23:25:12+00:00",
+      "end_utc": "2026-12-21T23:25:13+00:00",
+      "exit": 0,
+      "audit": "f0ce522d17ea2823f53e15cabff9ae2d77b23657926b09a25dda9c374f0eae8a",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "midb_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T23:25:13+00:00",
+      "end_utc": "2026-12-21T23:25:24+00:00",
+      "exit": 0,
+      "audit": "c46acad4fb3047d6ceb01f2dbe3c1f1cc2d7f88a7519144ea3ba7bbfa834a4e3",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "thirtysix_a",
+      "task": "selection",
+      "start_utc": "2026-12-21T23:25:24+00:00",
+      "end_utc": "2026-12-21T23:25:27+00:00",
+      "exit": 0,
+      "audit": "2e596c12165d2698143f1b96f81f669191ae10ffb30f54bac7f3edbacea2a3d5",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "thirtysix_b",
+      "task": "selection",
+      "start_utc": "2026-12-21T23:25:27+00:00",
+      "end_utc": "2026-12-21T23:25:30+00:00",
+      "exit": 0,
+      "audit": "65859b233ab0db9e17266cc5ce1518fde833ac47e3533032a9e19c87f615fabc",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
