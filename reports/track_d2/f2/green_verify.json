@@ -1,0 +1,20 @@
+{
+  "manifest": "fe6a7b2c68cd6b88f8881a202a69dbe529c44c5174d9901dbb9a6629fb9d0641",
+  "verified": {
+    "recurring": 135730,
+    "whole": 14791,
+    "segment": 2881,
+    "source": 30873,
+    "definition": 7029,
+    "labels": 712212
+  },
+  "rows": 55574,
+  "steps": 30,
+  "tail": 21260,
+  "full_batch_predictions": 2949120,
+  "predictions_per_parameter": {
+    "46000000": 0.06411130434782608,
+    "126642432": 0.02328698172820939,
+    "1000000000": 0.00294912
+  }
+}

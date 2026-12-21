@@ -1,5 +1,11 @@
 # D2 · F2 admission register
 
+## Active GREEN direct candidate · 21 December
+
+Use the [rights decisions](RIGHTS.md), [graph index](lineage.json), [new pack](f2/green.json) and [verification](f2/green_verify.json). Direct theorem declarations 30,873 and definitions 7,029 provide 2,932,479 content tokens. There are 2,970,381 dense positions after controls. Exact recurring 32-token spans cover 135,730 content positions (4.63%). Supervision provides 14,791 whole bodies and 2,881 matched continuations. Across both there are 694,540 answer positions and 712,212 labels including EOS across 185 updates. Hold back trace actions and derived renderings. Separate Track E pilot adds three eligible alternatives to existing roots, unmerged. No new student initialization. The old inventory below is retained for audit and cannot be used as the current supply.
+
+## Historical inventory
+
 Only formal Lean is eligible, including meaningful identifiers and notation. All student-visible fields are covered, even masked prompts, retrieved premises, intermediate states, repair feedback, tokenizer training strings and held-out evaluation prompts. No prose, explanatory comments, docstrings, ambiguous literals, free-text diagnostics, assistant messages, non-Lean code, anonymous renaming of mathematical vocabulary or prose-trained token IDs. Audit fields never become text inputs. Unknown records stay outside. Independent evidence for a declaration and its proof does not establish fidelity of an informal translation.
 
 Reuse the checksummed training-only v2 raw Lean blobs, immutable traces and formal renderer sources after fresh screening. Do not reuse old tokenizer outputs or the general compiler checkout as training input. Pin Mathlib 0c200c9b54fe785fbaeea52be8f47c60245788bc, Lean 4.37.0-rc2 and locked dependencies. Preserve Apache-2.0 attribution, notices and modification records privately. No redistribution clearance. The earlier private [provenance audit](ACQUISITION.md) remains a reference only. No external corpus is automatically F2 eligible.

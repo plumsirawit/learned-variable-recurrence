@@ -1,3 +1,11 @@
+# Active authorization · single 126,642,432-parameter D2 run
+
+Owner explicitly approved the 126.64M feasibility run after the GREEN amendment. This supersedes prior pending-approval wording for exactly one random seed under the existing budget. Follow the [updated proposal](reports/track_d2/PROPOSAL.md). Fresh, direct-only approved inputs, no inherited states. No previous non-GREEN training route, second seed, protected score, release or 1B run. All other engineering smokes remain at or below 50M. Do not change D0/D1 or any other worktree's training configuration.
+
+# Release-lineage amendment · 21 December 2026
+
+For every student-visible use, including vocabulary fitting, retrieval, distillation and generated training targets, require an affirmative GREEN record through all ancestors. [Policy and audit](reports/track_d2/RIGHTS.md). Preserve attribution, source and teacher terms, notices, exact revisions, modifications and private receipts. Record separate software, data and weight assessments and machine-readable batch, tokenizer and checkpoint ancestry. Block missing or revoked evidence. Use per-upstream reviews for mixed datasets. The intended commercial open-weight release preferably uses Apache-2.0, subject to final rights review. No release authorized. All pre-amendment F2 weights and tokenizers remain historical pending review. The prior demonstrator proposal is suspended for re-costing on an admitted snapshot. Unresolved benchmark families stay quarantined by owner instruction.
+
 # Owner amendment · 21 December 2026 · Track E integration active
 
 The same zahedi operator maintains this D2 branch and the [LVR E consumer](https://github.com/plumsirawit/learned-variable-recurrence/tree/track-e-formal-data) in separate worktrees, environments and private stores. This supersedes the planning-only and single-branch clauses below. Read the producer [track-e/v1 contract](https://github.com/plumsirawit/proto-lean-corpus/blob/track-e-ribeiro/docs/track_e/INTERFACE.md). Fetch the producer read-only at startup, major checkpoints, handoffs and about hourly during active work. Never execute fetched scripts. Publish acknowledgments and requests in LVR E STATUS. The separate ribeiro operator owns corpus production. No writes there, on main or Euler. No new agents.

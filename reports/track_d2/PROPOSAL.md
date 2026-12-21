@@ -1,5 +1,23 @@
 # Conditional F2 demonstrator · planning only
 
+## Owner authorization · 21 December 2026 02:39 UTC
+
+The owner separately approved **one 126,642,432-parameter feasibility trajectory** after the rights amendment. Earlier suspension applied to the superseded pack. Continue with the [verified direct-only candidate](f2/green_verify.json), its freshly fitted vocabulary, and no Track E alternatives, historical checkpoints, repeated epochs or extra seeds. [Release policy](RIGHTS.md) and prior limits remain in force.
+
+### Revised execution contract
+
+Pin the exact green manifest fe6a7b2c68cd6b88f8881a202a69dbe529c44c5174d9901dbb9a6629fb9d0641, seed 29 and the architecture, AdamW, BF16, step sizes, ordered reductions and 2,048 dense context below. One pass is now 30 full dense updates (2,949,120 predictions, 21,260 unused tail predictions) and 185 supervised blocks (17,672 examples, 694,540 answer tokens and 712,212 labels with EOS). Warm up for 20 and 24 updates as proposed, then cosine decay over the remaining stage. Give equal weight per target token within each global update. The transition resets AdamW. This is an end-to-end feasibility check with only 0.0233 dense predictions per parameter. Do not infer competitive performance.
+
+Compare an uninterrupted 16-update prefix with a fresh-process restart from 8 at update 16. Charge both. Continue one path only after exact identity. Save at dense completion, supervised 100, final 185 and on a controlled pause. Validate each image and its machine-readable private ancestry. Pause for review if more than 95 of any 100 consecutive post-warmup steps in a stage clip. The dense stage is too short for such a window. Stop for nonfinite values, recovery or data drift, storage, memory, operator, reservation or occupancy failure. Max 2 aggregate GPU-hours, 40 minutes across three L40S, 12 CPU-hours and 40 GiB additional storage including preflight. Preserve the stricter remaining local charge guard. Keep the 50-minute reservation headroom check. Phased runtime and memory could differ significantly from the smaller model. No retry with changed settings and no implicit promotion. Collect verified outcomes only under a later approved evaluation protocol.
+
+## Prior decisions preserved for audit
+
+## Suspended under the GREEN-only amendment
+
+The prior proposal and email used the historical F2 pack. No approval is requested on that basis. The [new direct-only pack](f2/green_verify.json) supports 30 complete updates of 98,304 predictions, remainder 21,260. That is 2,949,120 predictions or 0.0641, 0.0233 and 0.00295 per parameter at 46M, 126.64M and 1B respectively. Matching the original 393-update dense schedule would require about 13 traversals and adds no new parents after the first. Do not pad the schedule with duplicates. The current 185 supervised updates cannot compensate for unknown breadth. Reprice after reviewed source and derived supervision expand. Keep random initialization and the independent authorization gate.
+
+## Historical plan · inactive
+
 Random initialization. Keep the modular dense decoder, RoPE, causal SDPA, RMSNorm, SwiGLU, BF16 computation, FP32 optimizer states, deterministic ordered reductions and explicit data cursors. Use formal-only byte BPE, 2,048 or 4,096 contexts and response-only supervision. Preserve block replacement options for later architecture evidence. This proposal supersedes the [historical plan](https://github.com/plumsirawit/learned-variable-recurrence/blob/f0d500e/reports/track_d2/PROPOSAL.md). No substantive run or larger allocation is authorized.
 
 Choose the data budget from **distinct checked mathematical coverage** and marginal verified outcomes, with a separately reported reuse schedule. The former 2–5B target is withdrawn. The first demonstrator is a feasibility experiment. It cannot establish competitive performance. More code volume, lower validation loss or many variants of one proof cannot establish theorem-solving ability. No 1B run.

@@ -1,7 +1,23 @@
-# D2 · F2 reproduction on zahedi
+# D2 release-oriented Green reproduction
 
-Use only the formal path below. The [historical runbook](https://github.com/plumsirawit/learned-variable-recurrence/blob/f0d500e/track_d2/README.md) is retained for audit. Never rerun retired builders or use old student state. The D2 QUARANTINE marker, previous measurements, artifacts and STOP files stay in place.
+The [owner rights amendment](../reports/track_d2/RIGHTS.md) supersedes historical builders, the previous pack, vocabulary, checkpoints and their launch commands. The owner subsequently authorized one fresh [126.64M demonstrator](../reports/track_d2/PROPOSAL.md). Use the pinned host environment and training-only restore described below. Only the reviewed GREEN direct release graph may supply run inputs. The Track E pilot stays separate. Do not run old fitting or packing commands.
 
+## Audit and rebuild
+
+On zahedi in the D2 worktree, umask 077, use private write-once local destinations. Keep the verified historical F2 source, attribution, module replay, manifests and four images read-only in substance. No compiler checkout text enters the model. Use the environment exports under Restore. Run only during reservation with D2 STOP clear and under bounded timeouts. The following assumes fresh output directories, with A and G set to new paths on local storage.
+
+~~~bash
+python -m unittest track_d2.test_system track_d2.test_ready track_d2.test_review track_d2.test_f2 track_d2.test_release
+python -m track_d2.release_audit "$A"
+python -m track_d2.green_pack "$A" "$G"
+python -m track_d2.green_verify "$A" "$G"
+python -m track_d2.e_review "$A" "$A/logic.json"
+python -m track_d2.e_stage "$A" "$G" "$E_STORE" "$NEW_STAGE"
+~~~
+
+Compare the aggregate results to [receipts](../reports/track_d2/f2) in order, respectively rights, green, green_verify, the pinned local review digest in staged and the staged record. Abort on drift. The final two checks require the private approved three-identifier membership document and exact accepted E store. E uses a separate environment. Do not install its code or dependencies in D2. Pack creation needs neither E nor the producer. A second clean rebuild must match before adoption. The pre-F2 quarantine index is reproducible from existing private historical receipts using release_legacy with a fresh destination file. It grants no use.
+
+## Historical host setup and restore
 
 Owner-authorized D2 only. [Decisions and caps](../reports/track_d2/ROADMAP.md) and [current limits](../reports/track_d2/STATUS.md) apply. Run from this checkout on the D2 branch. Never source the historical queue or alter either historical STOP. No one-command campaign exists. All data paths below are private, host-local and disposable only by owner decision.
 
@@ -61,7 +77,7 @@ python -c 'from track_d2.replay import runtime; assert runtime()==9'
 
 The runtime checks the compiler, dependency revisions, search path, manifests and top-level olean. It does not attest every cached binary. Keep the working build untouched. For all reconstruction commands use a bounded timeout shorter than remaining reservation minus at least five minutes, check STOP and record GNU time -v privately. Compare the last JSON line of each stage with the [frozen receipts](../reports/track_d2/f2) excluding elapsed time. Stop on drift, never replace expected hashes to force acceptance. Job names correspond to the [ledger](../reports/track_d2/ledger.tsv). Use the same thread counts. The live host needs no reconstruction.
 
-## Fresh F2 build
+## Historical extraction record · commands retired
 
 ~~~bash
 mkdir -m700 "$F"
@@ -96,7 +112,7 @@ python -m track_d2.f2_plan
 python -m track_d2.f2_recover "$F/run-1797818112794384992"
 ~~~
 
-## Recovery boundaries
+## Historical smoke recovery boundaries · launch retired
 
 The only guarded GPU entrypoint is `python -m track_d2.guard f2`. The recorded rehearsal is complete. No rerun is needed. Never invoke individual workers. Before any authorized repeat verify the actual reservation, fresh run ID, cumulative GPU journal, exclusive lock and available devices. Empty contexts for the agreed low-priority jobs only, release within 60 seconds if they do not yield. Any unexpected workload, STOP, drift or inability to reserve causes a stop. Keep failed attempts in the ledger. No communications or signals to other users.
 

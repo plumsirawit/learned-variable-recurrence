@@ -1,5 +1,20 @@
 # D2 formal-only operating plan · 21 December 2026
 
+## Owner authorization · 21 December 2026 02:39 UTC
+
+The owner separately approved **one 126,642,432-parameter feasibility trajectory** after the rights amendment. Earlier suspension applied to the superseded pack. Continue with the [verified direct-only candidate](f2/green_verify.json), its freshly fitted vocabulary, and no Track E alternatives, historical checkpoints, repeated epochs or extra seeds. [Release policy](RIGHTS.md) and prior limits remain in force.
+
+## Prior decisions preserved for audit
+
+## Current decision order · release amendment
+
+1. Apply the [release graph](RIGHTS.md) to every upstream work, operation and descendant. Keep the 129 flagged files and all previous student states on hold. Keep unresolved theorem families out.
+2. Recover screened proof transitions and terms by establishing the specific rights and transformation lineage of the actual contributing artifacts. Prioritize verified new proofs and low-overlap direct Lean source. Do not restore the old stream by default.
+3. Use the independent E worktree for private, digest-bound batches. Integrate only a named accepted projection into a fresh version. Preserve the current direct pack and historical branch. No fixture, teacher prose or raw diagnostics in any model-visible channel.
+4. Rebudget a demonstrator when genuine eligible supply supports a defensible pass. The old request is suspended. Require new authorization for substantive 100–150M training. Keep the 50M ceiling, no 1B training, reservation guard and closed evaluation rules.
+
+## Earlier decisions
+
 ## Current mandate · 21 December 2026 02:10 UTC
 
 Track E is active under the owner amendment. The same zahedi operator owns the [integration worktree](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/reports/track_e/STATUS.md) and this separate D2 worktree. The producer on ribeiro is read-only here. The [first request](https://github.com/plumsirawit/learned-variable-recurrence/commit/2b5ec7cdb03c509f692f3f867b0126170dc9a260e4f43e1e631b0f7e3a0dcac9) supersedes the draft wire schema. No E snapshot or student adoption. All historical planning-only statements below refer to the period before this amendment. Preserve the F2 training freeze and the pending authorization gate.
@@ -37,3 +52,7 @@ H–K preparation completed. See [receipts and limitations](DATA.md), [recovery]
 3. **Evaluation isolation.** Trusted checker controls are operational. Before model-generated Lean, validate process isolation and command containment, freeze the fresh family panel and receive blind exclusions. Preserve matched symbolic-only budgets. No independent confirmation without an untouched custodian split.
 4. **Objective choice.** Keep the first run fixed. Decide on full before/after state prediction after transition alignment, premise prediction after declaration-time dependency auditing and subgoal generation after validating that each generated subgoal contributes to a closed parent. Use additional verified solves at equal budget to decide. Defer EI and RLVR while independent student positives and reward diversity are unknown.
 5. **Scale and release.** Require measured marginal improvement, bounded repetition, recovery at target size and separate origin and rights review before larger proposals. Keep the block interface extensible. No work on C0 or E.
+
+## N · Release lineage amendment, 21 December 2026 02:26 UTC
+
+Suspend the old fit and GPU entrypoints. Provenance failures can invalidate every descendant even at small scale. Audit every contributing upstream training blob and private notice, classify ambiguous origin separately and bind all four recovery images. Construct a fresh, direct-source-only candidate from positively reviewed Mathlib spans with separately checked headers, frozen membership, exact source bytes, original proof lineage and F2 checks. Omit generated renderings and trace transformations with unresolved secondary rights. Fit an independent 8,192-ID tokenizer twice only if the reviewed parent set passes. This may reduce supply and worsen compression. Decide between a revised direct-only feasibility pass and recovering derived views based on the count. Estimate below one CPU-hour, cap 4 CPU-hours, 10 GiB new local, zero GPU. Stop on drift, missing rights, irreversibility or budget. Preserve prior evidence.

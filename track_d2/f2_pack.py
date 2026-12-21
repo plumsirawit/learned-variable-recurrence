@@ -9,7 +9,7 @@ import numpy as np
 from .corpus import batches, sha
 from .frontier import check, digest
 from .f2_data import F, DENSE, evidence
-from .f2_bpe import load, records
+from .f2_bpe import load
 
 
 def packed_batch(tok, controls, batch):
@@ -41,8 +41,10 @@ def schedule(items):
 
 def pack():
     check()
-    tok, c = load()
-    dest = F / "packed"
+    raise RuntimeError("Historical F2 repacking is disabled under release policy")
+
+
+def pack_to(dest, tok, c, examples_iter, source, tokenizer, vocab_size):
     dest.mkdir(mode=0o700)
     stats = defaultdict(Counter)
     examples = []
@@ -51,7 +53,7 @@ def pack():
     pos = 0
     line = 0
     with (dest / "sft.bin").open("xb") as f, (dest / "sft.idx").open("x") as idx:
-        for batch in batches(records(), 256):
+        for batch in batches(examples_iter, 256):
             check()
             for k, uid, ids, n, m in packed_batch(tok, c, batch):
                 line += 1
@@ -92,13 +94,12 @@ def pack():
             print(i, k, uid, cursor, len(raw), file=idx)
             raw.tofile(f)
             cursor += len(raw)
-    size = evidence("bpe")["choice"]
     receipt = dict(
         representation="F2",
         schema=1,
-        records=evidence("records")["sha"],
-        tokenizer=evidence("rebuild")["sha"],
-        vocab=size,
+        records=source,
+        tokenizer=tokenizer,
+        vocab=vocab_size,
         controls=c,
         files={p.name: sha(p) for p in sorted(dest.iterdir())},
         channels=stats,
@@ -110,7 +111,7 @@ def pack():
         padded=sum(length(b) * len(b) for b in blocks),
         longest=max(map(length, blocks)),
     )
-    print(json.dumps(receipt))
+    return receipt
 
 
 def validate():

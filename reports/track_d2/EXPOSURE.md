@@ -1,5 +1,7 @@
 # D2 formal exposure · 21 December 2026
 
+**Historical census.** This analysis predates the release amendment. The [current GREEN pack](f2/green_verify.json) is much smaller. See [updated decision](PROPOSAL.md).
+
 [Recompute](../../track_d2/f2_exposure.py) with the pinned environment and private pack using `python -m track_d2.f2_exposure`. [Receipt](f2/exposure.json). No training, model allocation or protected split access. Run once on CPU and compare the pack digest before counting. Restrict to predicted positions 1 through 38,633,472, omitting the initial context token and final tail. Count exact 32-token windows independently in each prefix. Never span fields, controls or document boundaries. “Recurring” counts the union of target positions in overlapping windows encountered before, including within a single field. Count theorem parents touched by any view separately from complete source declarations. This differs from the [inventory](DATA.md) view order.
 
 | Dense updates | Predictions | Theorem parents touched | Complete source theorems | Direct positions | Recurring / content |

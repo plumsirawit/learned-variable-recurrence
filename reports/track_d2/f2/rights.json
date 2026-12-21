@@ -1,0 +1,52 @@
+{
+  "files": {
+    "GREEN": 2771,
+    "YELLOW": 129
+  },
+  "causes": {
+    "reviewed_header": 2771,
+    "origin_review": 125,
+    "extra_notice": 3,
+    "notice_review": 1
+  },
+  "retained": {
+    "whole": 14791,
+    "segment": 2881,
+    "source": 30873,
+    "definition": 7029
+  },
+  "held": {
+    "action": 26985,
+    "whole": 1133,
+    "segment": 209,
+    "state": 62622,
+    "definition": 437,
+    "source": 1815,
+    "term": 26742,
+    "subterm": 151125
+  },
+  "distinct_parents": 52693,
+  "contributing_files": 2771,
+  "lineage_sha256": "7669471efde82e86f6413fe16bf2512d0b9a0e97a2fd27bd734192f43d5dc1f2",
+  "direct": "a3682b8ada564f1d06693863e9c71a6413b6b77eb6edf165fc2dd18fa350c3b4",
+  "direct_bytes": 18349356,
+  "checkpoints": {
+    "e9ca47ee6e6dca35759fd626646b49cbaa1c9b4accf1c1f4b4889273ec46a0d9": "05ba30c60ed79b5571112bf3b64de8ba09e76b3c025122d45ca70a0a8f55d79b",
+    "66cf38f20251758508e5a3aea3c617c4800b0cfef2b9c1051540cc5fac79c311": "fcc9052ecb7839b4a9cd200cad45b046a81ffcf9315e71f19a186f5a1c56a93f",
+    "593fc85902d5541462d03669b01ded87ffd3d9aed1daa3505e98d487d05819e0": "83dfb5f4c3fcdace557e229f51b4b188c03f26f2cf03fcf0f27e5116d972d9ff",
+    "bc5c6ccc3a5821d41248a938fc46f9417e26b5f09a132fd55a5524632e74aec4": "3ee69204b2a38eab5c1f628d1890dcc8efcf23ce969f55a16e4f2bb5d7e802e9"
+  },
+  "tokenizers": {
+    "formal_bpe/16384.json": "aac808219ae45a8078664d30558da1ddabfeb5898a6efa38c2e76f299c8ee65d",
+    "formal_bpe/32768.json": "5bbd093efd2aa97aff399c92aeb54f86457f90ef7ae7b85e19cb0840728954d6",
+    "formal_bpe/8192.json": "ca59b281669dad5f2c95c3a46769270653b688ba2b1c77f1f5cd25b5e98998c8",
+    "formal_bpe/rebuilt.json": "ca59b281669dad5f2c95c3a46769270653b688ba2b1c77f1f5cd25b5e98998c8",
+    "vocabs/16384.json": "1c09df0e41aebea6c15f2c3064240ef8905da2ae73e1c8796ce0b0fd86f24f97",
+    "vocabs/8192.json": "53c4eb066a61c9ea5b7b9228665e121240632492213d61c5bc24e0c3c781d2c3"
+  },
+  "legacy_f2": "YELLOW",
+  "grants": "dd533b99557628b48a56e85e48dd31b4997fb8e60d719847ab5ce25834cabd15",
+  "notices": "ac25d0b29e97889adc3e047bd4e450ffc88d8374d89c5a3f2deba7c8263564ac",
+  "register": "6a519ac3846dda4312a7368296e489294bd745a5c77a63056d765d12927a29bb",
+  "release_approved": false
+}

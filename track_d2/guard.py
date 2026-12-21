@@ -57,7 +57,12 @@ def readiness():
     raise RuntimeError('GPU still in use, releasing contexts')
 
 
+def require_gpu_admission():
+    raise RuntimeError('Historical F2 pack blocked by release lineage. No admitted GPU run.')
+
+
 def main():
+    require_gpu_admission()
     if sys.argv[1:] != ['f2']:
         raise RuntimeError('only F2 rehearsal is authorized')
     check()

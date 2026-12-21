@@ -28,7 +28,12 @@ def records():
             yield k, uid, x, y
 
 
+def retired():
+    raise RuntimeError("Historical F2 tokenizer fitting is disabled by the rights amendment")
+
+
 def fit(texts, n):
+    retired()
     check()
     tok = Tokenizer(models.BPE())
     tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
@@ -76,6 +81,7 @@ def measure(tok, texts, names):
 
 
 def main(repeat):
+    retired()
     check()
     if not repeat:
         (F / "formal_bpe").mkdir(mode=0o700)

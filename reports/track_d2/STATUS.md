@@ -1,5 +1,19 @@
 # D2 · formal-only mathematical learning · 21 December 2026
 
+## Owner authorization · 21 December 2026 02:39 UTC
+
+The owner separately approved **one 126,642,432-parameter feasibility trajectory** after the rights amendment. Earlier suspension applied to the superseded pack. Continue with the [verified direct-only candidate](f2/green_verify.json), its freshly fitted vocabulary, and no Track E alternatives, historical checkpoints, repeated epochs or extra seeds. [Release policy](RIGHTS.md) and prior limits remain in force.
+
+## Prior decisions preserved for audit
+
+## Current status · 21 December 2026 02:37 UTC
+
+The [GREEN-only amendment](RIGHTS.md) supersedes earlier release and training recommendations. **The earlier 126M request is suspended.** No authorization is requested on the old corpus. The new direct-only candidate contains 2,932,479 dense content tokens and 14,791 whole proofs. It does not yet support the old schedule without heavy repetition. Fresh 8,192-ID BPE and all 55,574 examples reproduced. Original mixed-shard and F2 assets preserved and blocked from reuse. [Machine-readable index](lineage.json). No new GPU charge or student checkpoint.
+
+Track E integration active. [Consumer acknowledgments](https://github.com/plumsirawit/learned-variable-recurrence/blob/57c85d8/reports/track_e/STATUS.md) cover the synthetic fixture and real proof pilot. Two imports and two [D2 projections](f2/staged.json) matched. Three current-family symbolic alternatives staged separately for supervised use only. Zero new statement keys. No producer scripts executed. No training or automatic adoption. Owner confirmed no general blind exclusion register. Five of the next 60 private positive IDs are held for rights review. Remaining work prioritizes trace provenance, alternate proofs beyond cheap automation and genuinely new families with safe exclusions.
+
+## Historical decisions and prior snapshots
+
 ## Current mandate · 21 December 2026 02:10 UTC
 
 Track E is active under the owner amendment. The same zahedi operator owns the [integration worktree](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/reports/track_e/STATUS.md) and this separate D2 worktree. The producer on ribeiro is read-only here. The [first request](https://github.com/plumsirawit/learned-variable-recurrence/commit/2b5ec7cdb03c509f692f3f867b0126170dc9a260e4f43e1e631b0f7e3a0dcac9) supersedes the draft wire schema. No E snapshot or student adoption. All historical planning-only statements below refer to the period before this amendment. Preserve the F2 training freeze and the pending authorization gate.

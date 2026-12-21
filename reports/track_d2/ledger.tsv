@@ -94,3 +94,15 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T02:11:30+00:00	f2-exposure	29.66	29.64	0	four prefix censuses, no gradients
 2026-12-21T02:15:44+00:00	f2-member	1.77	1.76	0	60 existing training-only anchors
 2026-12-21T02:17:37+00:00	f2-corepilot	7.94	7.85	0	three approved headers, 18 paired-path checks
+2026-12-21T02:27:29+00:00	f2-audit_release	9.62	9.61	0	2900 training files, 2771 positive source reviews
+2026-12-21T02:28:47+00:00	f2-review_logic	6.04	6.05	0	18 original, alternative and core checks bound to positive sources
+2026-12-21T02:29:28+00:00	f2-green_pack	5.84	22.21	0	rejected manifest, vocabulary field shadowed by last row length
+2026-12-21T02:29:41+00:00	f2-green_v2	5.8	21.58	0	corrected manifest, two tokenizer fits, direct-only pack
+2026-12-21T02:32:32+00:00	f2-stage	1.45	1.43	0	E pilot staged for proof supervision only
+2026-12-21T02:33:26+00:00	f2-legacy_review	0.09	0.08	0	stopped before inventory, old receipt location corrected
+2026-12-21T02:33:42+00:00	f2-legacy_full	11.08	11.08	0	29 pre-F2 checkpoint hashes and 42 batch roots quarantined
+2026-12-21T02:35:04+00:00	f2-release_rebuild	10.13	10.11	0	independent attribution and graph rebuild matched
+2026-12-21T02:34:56+00:00	f2-stage_repeat	1.5	1.49	0	second store produced identical projection
+2026-12-21T02:35:38+00:00	f2-green_rebuild	6.05	22.81	0	second clean pack and lineage matched
+2026-12-21T02:36:09+00:00	f2-green_verify	5.2	12.22	0	all masks passed, summary counter overwritten by example ID
+2026-12-21T02:36:23+00:00	f2-green_count	5.28	13.54	0	corrected census and checked 55574 examples
