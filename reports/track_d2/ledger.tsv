@@ -113,3 +113,10 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T02:48:58+00:00	demo_complete	15.01	26.77	0	all seven images finite and linked
 2026-12-21T02:49:50+00:00	demo_final_slots	14.31	22.78	0	all seven image counters and moments verified
 2026-12-21T02:50:18+00:00	demo_coverage	1.6	1.59	0	exposure and training-only parent audit
+2026-12-21T03:00:04+00:00	night-pilot	13.84	53.39	0	name parser missed printed universes, no use
+2026-12-21T03:00:31+00:00	night-pilot2	13.04	53.86	0	unsupported formatting option, no use
+2026-12-21T03:01:01+00:00	night-pilot3	22.08	103.78	0	32 paired training parents passed
+2026-12-21T03:02:31+00:00	night-balance	2.72	2.71	0	first offline balanced schedule, every label preserved
+2026-12-21T03:03:22+00:00	night-balance2	3.42	3.41	0	two independent grouping alternatives, full mask census
+2026-12-21T03:05:29+00:00	night-transition_pilot	12.01	51.62	0	16 approved supervised files, 488 steps held for audit
+2026-12-21T03:06:03+00:00	night-transition_test	4.19	4.07	0	3 positive steps and 5 expected rejections
