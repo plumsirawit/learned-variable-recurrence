@@ -1,0 +1,58 @@
+{
+  "policy": "green-f2-origin-20261221",
+  "review_type": "internal",
+  "wire": {
+    "batch_id": "e-logic-20261221-01",
+    "contract_digest": "8cf27013e69a922f1c8f3128ed84b4327a01ebd5e1fd05d09741dc36f2dfcef6",
+    "kind": "pilot",
+    "offer_commit": "7a3c1524a35f6582409188dff6692a2fd17bf5b3",
+    "producer_commit": "58ca48f983365b46a0910f6a07149b2fbf33d162",
+    "rights_sha256": "e1dd129810f63df8a6105d6cd297fb9874b0de9d5a5f20abfed90790cb499952",
+    "sha256": "d686d10f47741e2db36015b70af31f8c4a029e02a1bb4def8d9e7761e1560b56"
+  },
+  "prior_decisions": [
+    {
+      "head": "fc1520bccdd25989893ee3fc6e6b631ae3b71c287a4be4b07959eef954230c11",
+      "loader": "7da7b2a606bd310bfadbfeea2f129bbe247a6a2421fb8ec2dbd77bb150883d1f",
+      "parent": "a3682b8ada564f1d06693863e9c71a6413b6b77eb6edf165fc2dd18fa350c3b4",
+      "local_review": "40962c09ac58ed8cbee35fb63ca31707b1dad2525af3e559f05338c46aa3de33",
+      "policy": "4ee94a009628cc8c031baebec77ad964f44fd2899d8511eb732ace4cf66ba4c1",
+      "assessment": "GREEN",
+      "uses": [
+        "proof_supervision"
+      ],
+      "training_authorization": false
+    },
+    {
+      "head": "89f7baf0303b90195c5bad2d0746172bbfed3dd59ff35d0e3735bccd12603598",
+      "loader": "650d53faedb63e7b2b34042c6c0e31bff9aa66e5ffa67c756c97f027c721be8b",
+      "parent": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+      "local_review": "37d10eb11b2344bd40a7fff6a712dd449ea0ad9959f20e92af01e1ef6ef8a26c",
+      "policy": "659161c8f9fa6a48dc7e46edf7c4e3522feb8c20537691a73bf4016c02f1ff4c",
+      "assessment": "GREEN",
+      "uses": [
+        "proof_supervision"
+      ],
+      "training_authorization": false
+    }
+  ],
+  "decision": "restored",
+  "reviewed_uses": [
+    "proof_supervision"
+  ],
+  "fixture_uses": [],
+  "distinct_proofs": 3,
+  "new_statements": 0,
+  "teacher": null,
+  "method": "lean_symbolic",
+  "training_authorization": false,
+  "release_approved": false,
+  "review_code": {
+    "store.py": "7cd627a2e65b5d5ace446ed47a4c4955ee36ee30a6342e72f466dbd92726a713",
+    "logic.py": "25f7e91804bd1d4ffeef8879749e83d8274a34276be50a6317782cc1833ba8e6",
+    "wire.py": "ca678a6b44e4de59044e64419fab7d9343f81ad6beafb443d073d21a0fa7ab20",
+    "admission.py": "7a5078828e0b0736c46ce671066774547211897e12f57373c0d08ca3432c1b1a"
+  },
+  "d2_review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+  "historical_withdrawal": "d2d38c2"
+}

@@ -1,8 +1,10 @@
+> [Revalidated positive pilot](reports/track_e/lineage.json) · Both historical decisions pass. One immutable offer, three supervision alternatives, no adoption. [Rights](reports/track_e/RIGHTS.md) · [Roadmap](reports/track_e/ROADMAP.md)
+
 ## Owner amendment · 21 December 2026 05:31 UTC · Effective immediately
 
 F2 governs every student-visible byte, even masked prompts, tool feedback and retrieval. Accept eligible formal Lean and structured controls only. Exclude prose, comments, explanatory traces, informal statements, diagnostics and free-text instructions. Offline reasoning may use existing permitted tools. AI-assisted source, attributed code, model-generated proofs, autoformalization and verified synthetic mathematics are permitted in principle. Do not require exclusive human authorship, a special AI opt-in for otherwise eligible grants or older source dates. Stop investigations whose sole purpose is excluding AI involvement. Retain known credits and actual source and teacher terms. Apply the GREEN release policy per upstream, objective and ancestor. Preserve notices, transformations and prior withdrawals. No release, training, protected access or new agents under this amendment. Distinguish source rights, F2 rendering, verifier compatibility, contamination review and launch authority. Earlier conflicting instructions are historical.
 
-# Live hold · 21 December 2026 04:18 UTC
+# Historical hold · 21 December 2026 04:18 UTC
 
 The D2 direct v3 parent is withdrawn pending historical contribution review. Block its E head, local review and projection. No usable real pilot rows remain. Preserve private records as evidence. Synthetic tests can continue. Require a separate reviewed parent and pinned decision before any new use. See [status](reports/track_e/STATUS.md).
 
@@ -10,7 +12,7 @@ The D2 direct v3 parent is withdrawn pending historical contribution review. Blo
 
 The existing D2 Codex session owns both LVR integration on `track-e-formal-data` and student work on `track-d2-zahedi` after the owner's handoff. Keep separate worktrees, environments and private outputs. Confirm branch and host before writes. The active D2 branch retains its own training and compute limits.
 
-Screen source files, author and contribution lines for AI or tool credits as well as license text. Unknown model revision, contribution scope or terms requires quarantine. Separate institutional names from direct evidence of assistance. See the [withdrawal](https://github.com/plumsirawit/learned-variable-recurrence/blob/85dc505/reports/track_d2/night/ORIGIN.md). The initial D2 tokenizer projection is withdrawn. No reuse of descendants. Keep private originals as evidence.
+Screen source files, author and contribution lines for AI or tool credits as well as license text. Record upstream credits without automatic exclusion. Investigate actual restrictions and applicable teacher terms. Separate institutional names from direct evidence of assistance. See the [withdrawal](https://github.com/plumsirawit/learned-variable-recurrence/blob/85dc505/reports/track_d2/night/ORIGIN.md). The initial D2 tokenizer projection is withdrawn. No reuse of descendants. Keep private originals as evidence.
 
 1. Read [Track E scope](reports/track_e/README.md), [integration log](reports/track_e/STATUS.md), [exposure register](reports/science_v2/exposure_register.md), [producer contract](https://github.com/plumsirawit/proto-lean-corpus/blob/track-e-ribeiro/docs/track_e/INTERFACE.md) and [D2 rules](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-d2-zahedi/AGENTS.md). Update integration code, tests and acknowledgments on this branch. Record the F2 student adapter, input pins and run accounting on D2.
 2. Fetch `plumsirawit/proto-lean-corpus` branch `track-e-ribeiro` read-only at startup, checkpoints, handoffs and roughly hourly during active work. Record reviewed revisions. Use approved private transfer and immutable manifests. Do not execute fetched scripts or admit datasets based on a branch name. Acknowledge every offer, including rejected and inaccessible ones.

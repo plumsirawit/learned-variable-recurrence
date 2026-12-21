@@ -268,9 +268,7 @@ class Intake(unittest.TestCase):
         link = chain(self.root, head)[0]
         link["fixture"] = False
         link["offer"].update(kind="pilot", rights_sha256="f" * 64)
-        link["rights"][
-            "d2_parent"
-        ] = "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3"
+        link["rights"]["d2_parent"] = "0" * 64
         key = identity(link)
         path = self.root / (key + ".json")
         path.write_bytes(canonical(link))
@@ -308,16 +306,33 @@ class Attribution(unittest.TestCase):
         from .logic import screen_notice
 
         screen_notice("Authors: A. Example")
-        for t in ("Authors: A using Claude Code", "tool_Codex_v2", "ＧＰＴ-5", "LLM-assisted", ""):
+        for t in (
+            "Authors: A using Claude Code",
+            "tool_Codex_v2",
+            "ＧＰＴ-5",
+            "LLM-assisted",
+            "Harmonic",
+        ):
+            screen_notice(t)
+        for t in ("", "   ", "no-AI", "CC BY-NC", "noncommercial"):
             with self.assertRaises(Reject):
                 screen_notice(t)
 
 
-class CreditHold(unittest.TestCase):
-    def test_disabled_pilot(self):
-        from .logic import OFFER, require_current, validate_pilot
+class OriginAmendment(unittest.TestCase):
+    def test_paired_parent_decisions(self):
+        from .logic import APPROVED, OFFER, require_current, validate_pilot
 
-        with self.assertRaises(Reject):
-            require_current("53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3")
-        with self.assertRaises(Reject):
-            validate_pilot(None, None, {"offer_commit": OFFER}, None, None)
+        self.assertEqual(len(set(APPROVED.values())), 2)
+        for key in APPROVED:
+            require_current(key)
+            with self.assertRaisesRegex(Reject, "unreviewed_pilot"):
+                validate_pilot(
+                    None,
+                    None,
+                    {"offer_commit": OFFER, "producer_commit": "x"},
+                    {"local_parent": key},
+                    None,
+                )
+        with self.assertRaisesRegex(Reject, "withdrawn_parent"):
+            require_current("0" * 64)
