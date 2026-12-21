@@ -1,0 +1,9 @@
+{"source": "common-pile/libretexts", "path": "00000_libretext.json.gz", "bytes": 163702378, "sha": "eee45504dab26b692653943a8528ead0d0361bce3b5255ed07b69da3fbd3c984"}
+{"source": "common-pile/libretexts", "path": "README.md", "bytes": 2494, "sha": "d5d9c79c1beb3e9b5ea5906a2879e985cee64031e81a54f73e6a9769fc49e9e4"}
+{"source": "common-pile/pressbooks", "path": "00000_pressbooks.json.gz", "bytes": 247301311, "sha": "67d1135ad65d3c1f2f4d88d44ad35d37a4e381cb518c1bd878e4d2c350c9ff21"}
+{"source": "common-pile/pressbooks", "path": "00001_pressbooks.json.gz", "bytes": 174453169, "sha": "cd3a484605b52654a3a1b022bd125091fa15739b243d8b9967c97454e1227c41"}
+{"source": "common-pile/pressbooks", "path": "README.md", "bytes": 2400, "sha": "a8e1e33b5d871cec24574ff28a67519780b045de03800287e8976698715eb6c3"}
+{"source": "microsoft/orca-math-word-problems-200k", "path": "README.md", "bytes": 6914, "sha": "8bb74b7e56f580bc92850c70a2fa05365c0f355ebe76da74901e66ecc63b5b84"}
+{"source": "microsoft/orca-math-word-problems-200k", "path": "data/train-00000-of-00001.parquet", "bytes": 84248748, "sha": "38513af71b04e2f710c6cd98f750bf72a87b7a4da1804caaa76f898585c1cfaf"}
+{"source": "nvidia/OpenMathInstruct-2", "path": "README.md", "bytes": 6408, "sha": "8d0513c2f85e6ee1258f109017c2565f638cc10a72f1ffbee34ab8601c0dc199"}
+{"source": "nvidia/OpenMathInstruct-2", "path": "data/train-00000-of-00032.parquet", "bytes": 236568045, "sha": "55bae5fa27c8956ab996a94d82fdcda683a650d0a16fe9ee6d26c831adc31087"}

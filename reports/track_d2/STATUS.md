@@ -1,3 +1,5 @@
+> **RETIRED · PRE-F2 EVIDENCE ONLY.** Superseded by the 21 December owner directive. No proposal, recipe, experiment, transfer, training or evaluation in this archive is active. Preserve for audit only.
+
 # Track D2 · zahedi · 21 December 2026
 
 **Keep the 125.85M campaign gated.** The from-scratch systems path works through 46.35M. Candidate text volume now clears the low end of the target. The remaining risks are formal proof supply, rights and contamination review, and end-to-end Mathlib evaluation. No prover quality or competitive performance is established.

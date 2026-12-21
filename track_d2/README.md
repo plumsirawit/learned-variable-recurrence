@@ -1,3 +1,5 @@
+> **RETIRED.** Pre-F2 reconstruction record only. Never run these commands to produce F2 assets.
+
 # D2 reproduction on zahedi
 
 Owner-authorized D2 only. [Decisions and caps](../reports/track_d2/ROADMAP.md) and [current limits](../reports/track_d2/STATUS.md) apply. Run from this checkout on the D2 branch. Never source the historical queue or alter either historical STOP. No one-command campaign exists. All data paths below are private, host-local and disposable only by owner decision.

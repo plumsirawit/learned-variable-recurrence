@@ -19,3 +19,57 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T00:26:32+00:00	repro	64.74	170.52	0	BPE regeneration
 2026-12-21T00:26:56+00:00	sft2	17.94	42.70	0	SFT restored RNG exact
 2026-12-21T00:29:15+00:00	stream	88.05	87.79	0	shuffled candidate read and copy
+2026-12-21T00:55:09+00:00	ready-restore	25.67	35.29	0	bundles 02 and 03 verified
+2026-12-21T00:55:52+00:00	ready-installer	100.59	13.4	0	interrupted slow per-object checkout, abandoned intact
+2026-12-21T00:55:54+00:00	ready-upstream	39.54	3.91	0	nine source archive pins
+2026-12-21T00:56:54+00:00	ready-lake	61.25	676.88	0	isolated Mathlib compiler cache
+2026-12-21T00:57:02+00:00	ready-frontier	12.87	12.7	0	family split and eligible source joins
+2026-12-21T00:57:50+00:00	ready-canary	0.68	0.68	0	failed tuple/list source check before replay
+2026-12-21T00:57:55+00:00	ready-calibrate	0.67	0.66	0	failed tuple/list source check before replay
+2026-12-21T00:58:14+00:00	ready-canary2	11.68	55.37	0	73/172 certified, attribute interference
+2026-12-21T00:59:02+00:00	ready-calibrate2	59.34	140.26	0	cold prefixes 1/8/24 workers
+2026-12-21T00:59:03+00:00	ready-canary3	10.5	47.54	0	139/172 certified, moved instrumentation
+2026-12-21T00:59:55+00:00	ready-metadata	17.78	6.43	0	four metadata catalog objects
+2026-12-21T01:00:38+00:00	ready-intake	25.3	25.28	0	AFP overexcluded by blanket local notice policy
+2026-12-21T01:01:51+00:00	ready-intake2	64.88	64.84	0	per-entry BSD and subdirectory exclusions
+2026-12-21T01:01:57+00:00	ready-rights	40.17	365.27	0	catalog agreement and quality rules
+2026-12-21T01:02:17+00:00	ready-full	188.06	5240.9	0	18274/24361 certified in paired modules
+2026-12-21T01:02:31+00:00	ready-dense	28.77	28.74	0	screened and rejoined Lean views
+2026-12-21T01:02:33+00:00	ready-sft	1.87	1.87	0	preliminary labels before header exclusion
+2026-12-21T01:03:05+00:00	ready-extra	18.43	2.36	0	six mathematical code archive pins
+2026-12-21T01:03:34+00:00	ready-bpe	14.67	50.07	0	two reproducible BPE builds
+2026-12-21T01:06:12+00:00	ready-labels	10.19	10.18	0	preliminary label counts superseded
+2026-12-21T01:07:07+00:00	ready-more	43.76	43.71	0	six supplementary source screens
+2026-12-21T01:07:11+00:00	ready-simple	2.25	2.25	0	exclude 150 ambiguous boundaries
+2026-12-21T01:07:37+00:00	ready-targets	9.9	9.89	0	untruncated labels before cross-goal exclusion
+2026-12-21T01:07:45+00:00	ready-papers	104.05	2001.59	0	final BPE papers
+2026-12-21T01:07:51+00:00	ready-library	37.19	274.11	0	final BPE formal and code
+2026-12-21T01:08:10+00:00	ready-controls	29.74	593.62	0	121/128 cold pairs, seven naming errors
+2026-12-21T01:09:07+00:00	ready-suffix	29.23	587.6	0	128/128 cold pairs and 96 symbolic slots
+2026-12-21T01:10:13+00:00	ready-mix	67.37	67.24	0	frozen scheduled stream
+2026-12-21T01:10:44+00:00	ready-quality	37.82	315.83	0	40 sample strata and 8 shared keys
+2026-12-21T01:11:20+00:00	ready-schedule	1.06	1.05	0	superseded duplicate co-batching
+2026-12-21T01:11:48+00:00	ready-supervised	1.03	1.02	0	two sweeps 814 updates
+2026-12-21T01:14:11+00:00	ready-gpu	64.84	142.53	193.76	ordered recovery at 16 and 46, no target allocation
+2026-12-21T01:15:04+00:00	ready-validate	45.08	45.06	0	all packed spans and repeat counts
+2026-12-21T01:16:30+00:00	ready-checkpoint	8.3	10.01	0	CPU reload all four images and dependency pins
+2026-12-21T01:19:32+00:00	ready-arrow	2.15	1.6	0	private Arrow 20 reader
+2026-12-21T01:20:33+00:00	ready-acquire	11.47	6.48	0	one gated 401 plus 16 retrieved
+2026-12-21T01:21:14+00:00	ready-acquire_public	0.27	0.79	0	checked 16 public objects
+2026-12-21T01:23:53+00:00	ready-explanations	10.34	4.45	0	two textbooks and two solution sources
+2026-12-21T01:24:18+00:00	ready-survey	105.46	667.45	0	initial survey adapter misses multi-turn and conflates Workbook
+2026-12-21T01:25:34+00:00	ready-historical	233.57	200.41	0	two private tar checksummed
+2026-12-21T01:26:26+00:00	ready-inventory	53.13	79.49	0	two read-only header indexes
+2026-12-21T01:26:39+00:00	ready-survey2	101.82	163.86	0	corrected upstream survey
+2026-12-21T01:27:23+00:00	ready-net	4.6	4.6	0	cross-source and per-source yields
+2026-12-21T01:28:49+00:00	ready-canonical	47.27	126.9	0	archive status audit, discarded NFKC port inputs
+2026-12-21T01:29:14+00:00	ready-extend	187.03	577.49	0	four text and four formal or code sources
+2026-12-21T01:29:25+00:00	ready-canonical2	48.63	128.08	0	original scalar spelling preserved before replay
+2026-12-21T01:30:35+00:00	ready-ports	55.22	540.75	0	64 repeated ports and 32 rejected probes
+2026-12-21T01:30:40+00:00	ready-books	14.39	21.4	0	license and domain narrowing
+2026-12-21T01:31:24+00:00	ready-arms	7.71	7.69	0	first shuffled arms superseded
+2026-12-21T01:31:52+00:00	ready-paired	4.6	4.6	0	rejected shifted shared papers
+2026-12-21T01:32:13+00:00	ready-aligned	4.73	4.72	0	rejected shifted shared Lean
+2026-12-21T01:32:24+00:00	ready-matched	8.13	8.12	0	matched frozen pretraining inputs
+2026-12-21T01:33:01+00:00	ready-review	1.9	1.89	0	byte alignment, one per statement and Pset identities
+2026-12-21T01:34:17+00:00	ready-lineage	27.13	27.2	0	field-level archive provenance

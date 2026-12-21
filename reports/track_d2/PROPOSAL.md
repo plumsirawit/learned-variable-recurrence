@@ -1,3 +1,5 @@
+> **RETIRED · PRE-F2 EVIDENCE ONLY.** Superseded by the 21 December owner directive. No proposal, recipe, experiment, transfer, training or evaluation in this archive is active. Preserve for audit only.
+
 # Conditional demonstrator design
 
 **Planning only.** No authorization request yet. This changes the [historical pilot](../track_d/scaling/pilot_assessment.md) in tokenizer, context, stream size, provenance and system cost. The earlier 9–11 GPU-hour estimate cannot be carried over.

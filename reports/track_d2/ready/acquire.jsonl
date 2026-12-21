@@ -1,0 +1,16 @@
+{"source": "internlm/Lean-Workbook", "path": "README.md", "bytes": 1120, "sha": "9cf36d0a294d5efd3ab1c3ad14f9404abf7b61d32ab77c7170268e6190ef91af"}
+{"source": "internlm/Lean-Workbook", "path": "lean_workbook.json", "bytes": 94484955, "sha": "577430f83caf094f1d9b99c9a3d18d92130fa21e74939d1b528b39c1927a7b0c"}
+{"source": "internlm/Lean-Workbook", "path": "wkbk_1009.parquet", "bytes": 4600174, "sha": "80275c48d2ec0f989aadb248380f37b9da5131c48a17a7a92898f760c2c663f2"}
+{"source": "project-numina/NuminaMath-LEAN", "path": "README.md", "bytes": 5866, "sha": "560d96a2a66a8aea82f6d4628073a924de08e2301e026854aceb5fad928c55a4"}
+{"source": "project-numina/NuminaMath-LEAN", "path": "data/train-00000-of-00001.parquet", "bytes": 78426425, "sha": "cddeac3b98ad642b53e41b1751ceb7ab34ad22019d8e542b403de67ecf337bc9"}
+{"source": "Goedel-LM/Goedel-Pset-v1", "path": "LICENSE", "bytes": 58, "sha": "d16f34eb33458b59555327a1e3595afea96e86275b33b684a2ae6e13cce5ab68"}
+{"source": "Goedel-LM/Goedel-Pset-v1", "path": "README.md", "bytes": 4555, "sha": "7299a44c2c2a61dcc3a119dc70a3dcce28016140c4b925741aaecb7a2093cf09"}
+{"source": "Goedel-LM/Goedel-Pset-v1", "path": "data/train-00000-of-00004.parquet", "bytes": 206936100, "sha": "d6f58be1d73185feb1715c28f66d2d216f1f299e8174e40f63ad028d46d78b06"}
+{"source": "Goedel-LM/Goedel-Pset-v1", "path": "data/train-00001-of-00004.parquet", "bytes": 206876344, "sha": "a197e27820ac61e264ea52c02845fcd8f9169972fa267acab25134a94c0684f6"}
+{"source": "Goedel-LM/Goedel-Pset-v1", "path": "data/train-00002-of-00004.parquet", "bytes": 206705860, "sha": "1b4cd10d5fa24cefc81c61cbb39fef81f3bc50ce7a787c1c395ea4b8ac814ccc"}
+{"source": "Goedel-LM/Goedel-Pset-v1", "path": "data/train-00003-of-00004.parquet", "bytes": 206944306, "sha": "5f2a105c03ccb580966b7c03f051a4db8133e7b1deffd05495a0628830fb6ac7"}
+{"source": "Goedel-LM/SFT_dataset_v2", "path": "README.md", "bytes": 763, "sha": "dac720e53747b94db1f6b0e2332a5612ec2da5ae506feac4fae3a2cff5d46de1"}
+{"source": "Goedel-LM/SFT_dataset_v2", "path": "data/train-00048-of-00054.parquet", "bytes": 101247355, "sha": "da07112264e6d00c281d61e5e47845a9c56b2c24a0fb5f7940401f7d41bef960"}
+{"source": "openai/gsm8k", "path": "README.md", "bytes": 7935, "sha": "a17e882503578c9e324560630e31017617714ee025c87cf4fea6fd916895f3c1"}
+{"source": "openai/gsm8k", "path": "main/train-00000-of-00001.parquet", "bytes": 2306545, "sha": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"}
+{"source": "nvidia/Nemotron-CC-Math-v1", "path": "README.md", "bytes": 15230, "sha": "fb13689bb853d9e17554c0991eb2d1bd1cee718786e2efdd42ac9d0e3211e533"}

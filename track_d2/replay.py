@@ -3,13 +3,15 @@
 import argparse
 import concurrent.futures
 from collections import Counter
+from functools import lru_cache
 from hashlib import sha1
 import json
 import re
 import subprocess
 import time
 
-from .frontier import W, ROOT, NAME, MANIFEST, inputs, digest, check
+from .corpus import sha
+from .frontier import A, W, ROOT, NAME, MANIFEST, inputs, digest, check
 
 LEAN = ROOT / "lean-4.37.0-rc2-linux/bin/lean"
 LIBS = (W / "lean.path").read_text().strip() if (W / "lean.path").exists() else ""
@@ -45,10 +47,34 @@ def accepted(log, name):
     return len(rows) == 1 and (not rows[0] or {a.strip() for a in rows[0].split(",")} <= ALLOWED)
 
 
+@lru_cache(maxsize=1)
+def runtime():
+    root = W / "runtime"
+    pins = {
+        LEAN: "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+        root / "lake-manifest.json": "1248d33d3a6dcea8891d2144373c3b22d608df2f414a1efac9eb9050a8aa5b65",
+        root
+        / ".lake/build/lib/lean/Mathlib.olean": "acd329c483c336eb1b309e66cd39d0625426fe1d629f9b5091cffe6d431cc275",
+        A.parent
+        / "meta/lake-manifest.json": "04fc3dc6cfdc6478ce64e185511c0fbfea45b83c55338234e9e8c39c744357aa",
+        W / "lean.path": "049288d1f56dff3dca57f1c3e59037aebc2c9b87b3f36d9bfbe07c72c9f395ec",
+    }
+    if any(sha(p) != h for p, h in pins.items()) or LIBS != (W / "lean.path").read_text().strip():
+        raise ValueError("compiler mismatch")
+    packages = json.loads((A.parent / "meta/lake-manifest.json").read_text())["packages"]
+    for package in packages:
+        folder = root if package["name"] == "mathlib" else root / ".lake/packages" / package["name"]
+        if (
+            subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=folder, text=True).strip()
+            != package["rev"]
+        ):
+            raise ValueError("dependency drift")
+    return len(packages)
+
+
 def run(text):
     check()
-    if not LIBS or "runtime/.lake/build/lib/lean" not in LIBS:
-        raise ValueError("missing compiler environment")
+    runtime()
     start = time.monotonic()
     try:
         p = subprocess.run(

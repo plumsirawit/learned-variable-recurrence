@@ -97,7 +97,10 @@ if __name__ == '__main__':
     dest = ROOT / ('ticket-' + str(time.time_ns()))
     dest.mkdir(mode=0o700)
     print(dest, flush=True)
-    if sys.argv[1:] == ['recovery']:
+    if sys.argv[1:] == ['final']:
+        from .rehearse import run
+        run(dest)
+    elif sys.argv[1:] == ['recovery']:
         for part in ('control', 'boundary', 'restarted'):
             mp.spawn(restart_worker, args=(dest, part), nprocs=3)
         compare(dest/'control.pt', dest/'restarted.pt')

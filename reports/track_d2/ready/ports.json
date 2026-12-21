@@ -1,0 +1,1 @@
+{"seconds": 55.027979026024695, "counts": {"numinamath-lean.tar/valid": {"count": 32, "calls": 64, "twice": 32, "response_bpe": 92}, "lean-workbook.tar/valid": {"count": 32, "calls": 64, "twice": 32, "response_bpe": 66}, "lean-workbook.tar/invalid": {"count": 32, "calls": 64, "proof_failed": 32}}}

@@ -1,3 +1,5 @@
+> **RETIRED · PRE-F2 EVIDENCE ONLY.** Superseded by the 21 December owner directive. No proposal, recipe, experiment, transfer, training or evaluation in this archive is active. Preserve for audit only.
+
 # D2 data registry · 21 December 2026
 
 Private research inputs only. No release clearance, teacher labels, EI or external proof credit. A token count means positions in retained documents under the specified tokenizer. It does not count distinct mathematical ideas or vocabulary entries.
