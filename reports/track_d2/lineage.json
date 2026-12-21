@@ -279,6 +279,69 @@
       "trained": false,
       "release_approved": false,
       "hold": "night/history_hold.json"
+    },
+    "direct_v4": {
+      "assessment": "GREEN",
+      "scope": "internal history-reviewed direct spans only",
+      "manifest": "f5416467dbe8b04323c4929f709f9ca6b6b7cd4c3b4153481601e18ae9908f4c",
+      "rights": "babaa071142848b9857b9e7b5394527d0b5c4932188c998895eac27919f99fb9",
+      "source_lineage": "7e53884a5e8eb27ee6a79970b1c7f489f965fce2d1941791ee8cc01643dfa1da",
+      "source": "157c4d5d819ec55d133e0278d4a5f209b65449c89c4910fd01493cc02df6ca7e",
+      "source_revisions": [
+        "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "21b943357291f0f1f4234ca403fd24ba9124c8b3",
+        "3e19d4476334af6141c7f403eb677c336c254631",
+        "8e2ecc9911c93836f2b425b1c4eeb820dab2bfdf",
+        "96db0ceb66e5b4d468a52c4c5fc5ac57cc6f8bd9",
+        "a2f96aabcf72be9e18bece4b5c7c54fcc0c029f4",
+        "bb6ed2407f408e73db89adef20ef06b059e04ea2",
+        "be469e2569c77009e9b8039a89c86383b1ad15f1",
+        "f6f4dd59f58a71148bdfc60847bc65fb8b0f36b8"
+      ],
+      "history": "f8dd9e18ddff9a36816e557278bebc1038d19790a6d7bd515851433704a16644",
+      "tokenizer": "83c29894d3ec547a743db12dedaadee4d977c56f697b4231173cf362fdb20947",
+      "fit_ids": "adf77dec39a3fe6191668431f7a3e2efd09ee626dfcde5ca7c9bfeb1c19995a7",
+      "reviewed_uses": [
+        "dense_tokenizer_fit",
+        "dense_pretraining",
+        "whole_and_segment_supervision"
+      ],
+      "teacher": null,
+      "trained": false,
+      "training_authorization": false,
+      "release_approved": false
+    },
+    "view4_proof": {
+      "assessment": "GREEN",
+      "scope": "separate staged direct slices only",
+      "manifest": "12335da7ac0e9b234d19c337e71416c5ce2d9b55c6fb5314a69fcaa0ec28dede",
+      "rights": "2b3cda4c28e9b89b2e976645c54472ed35d5ae59f0db5186df492073b2c735d0",
+      "parent": "f5416467dbe8b04323c4929f709f9ca6b6b7cd4c3b4153481601e18ae9908f4c",
+      "source": "157c4d5d819ec55d133e0278d4a5f209b65449c89c4910fd01493cc02df6ca7e",
+      "tokenizer": "83c29894d3ec547a743db12dedaadee4d977c56f697b4231173cf362fdb20947",
+      "trained": false,
+      "teacher": null,
+      "training_authorization": false,
+      "release_approved": false,
+      "reviewed_uses": [
+        "supervision"
+      ]
+    },
+    "view4_action": {
+      "assessment": "GREEN",
+      "scope": "separate staged direct slices only",
+      "manifest": "f119b9d3dd229ac0537e90d679201fae7645fa3a8543273e365ca1017867aaf2",
+      "rights": "1f4aeef6c4a8792679dd66afb8ec34bb1e43646c9271d7569089940b92dcf844",
+      "parent": "f5416467dbe8b04323c4929f709f9ca6b6b7cd4c3b4153481601e18ae9908f4c",
+      "source": "157c4d5d819ec55d133e0278d4a5f209b65449c89c4910fd01493cc02df6ca7e",
+      "tokenizer": "83c29894d3ec547a743db12dedaadee4d977c56f697b4231173cf362fdb20947",
+      "trained": false,
+      "teacher": null,
+      "training_authorization": false,
+      "release_approved": false,
+      "reviewed_uses": [
+        "supervision"
+      ]
     }
   }
 }

@@ -332,3 +332,39 @@ class WitnessTests(unittest.TestCase):
         prefix = "-- α\n"
         a, b = span(prefix + t, t)
         self.assertEqual((prefix + t).encode()[a:b], t.encode())
+
+
+class CurrentRelease(unittest.TestCase):
+    def test_v4(self):
+        import json
+        from .f2_data import REPORT
+        from .policy_v4 import SOURCE_PIN, PACK_PIN
+        from .release import WITHDRAWN
+
+        root = REPORT.parent
+
+        def get(n):
+            return json.loads((root / "night" / (n + ".json")).read_bytes())
+
+        g, s, v, a, c, h = map(
+            get, ["green4", "sources4", "verify4", "views4", "view_check", "witnesses"]
+        )
+        d = json.loads((root / "lineage.json").read_bytes())["datasets"]
+        self.assertEqual(d["direct_v4"]["manifest"], PACK_PIN)
+        self.assertEqual(d["direct_v4"]["source_lineage"], SOURCE_PIN)
+        self.assertEqual(g["rights"], d["direct_v4"]["rights"])
+        self.assertEqual(g["records"], s["raw"])
+        self.assertEqual(v["manifest"], PACK_PIN)
+        self.assertEqual(s["parents"] + sum(s["excluded"].values()), h["parents"])
+        self.assertEqual(sum(x["keys"] for x in s["coverage"].values()), s["parents"])
+        self.assertEqual(sum(x["files"] for x in s["coverage"].values()), s["files"])
+        self.assertFalse({s["direct"], g["tokenizer"], g["records"], v["manifest"]} & WITHDRAWN)
+        self.assertEqual(a["source"], s["direct"])
+        for k in ["proof", "action"]:
+            r = d["view4_" + k]
+            self.assertFalse(r["training_authorization"] or r["release_approved"] or r["trained"])
+            self.assertEqual(r["tokenizer"], g["tokenizer"])
+            self.assertEqual(r["manifest"], c["verified"][k]["manifest"])
+            self.assertEqual(r["rights"], a["results"][k]["rights"])
+        self.assertEqual(c["verified"]["proof"]["cost"]["labels"], v["verified"]["labels"])
+        self.assertEqual(c["verified"]["action"]["cost"]["rows"], 5293)

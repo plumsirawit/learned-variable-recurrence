@@ -9,9 +9,9 @@ import numpy as np
 from tokenizers import Tokenizer
 
 from . import projection
-from .cohort3 import PACK, SOURCES, binding
+from .policy_v4 import PACK, SOURCES, binding
 from .corpus import batches, sha
-from .e_stage import verify_pack
+from .policy_v4 import verify_pack
 from .f2_pack import packed_batch
 from .night import OUT, active
 from .release import authorize, stamp

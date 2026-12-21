@@ -1,3 +1,5 @@
+> **21 December 2026 04:35 UTC · [Independent v4 candidate](night/V4.md).** Internal release-oriented review only. 1,380,517 dense content positions and 7,755 whole proofs across the approved training assignments. Separate action view. No training, scoring, retrieval, E use or release approval. No campaign request. Both earlier vocabulary lineages and seed 29 stay blocked.
+
 > **04:18 UTC · 21 December 2026 · [Direct v3 withdrawn](night/HISTORY.md).** Historical contribution credits require review. Block the source, tokenizer, fit, packs, local E decision and tokenized projection. Preserve private evidence for audit. No v3 weights exist. Seed 29 remains quarantined. No active training or scoring authorization. Require fresh source evidence, objective-specific rights and exclusion review for any successor. Earlier descriptions below are historical.
 
 # D2 · formal-only mathematical learning · 21 December 2026

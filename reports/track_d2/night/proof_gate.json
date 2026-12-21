@@ -1,0 +1,35 @@
+{
+  "lineage": "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f",
+  "inputs": "26ae098fdc39459754ca71829177ba5755db6fd3021c0a6c792e8b2c42b66e32",
+  "implementation": "4b62a044f52edea5e2f0aea0874caab866bc291596385611c42686ee7197433e",
+  "source": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+  "typed": "8c500a88f6aa5de86d085934c6bf650367457e85a6b6962c108cb3d36aa69d05",
+  "receipts": {
+    "paired_initial": "71a17c0ed5cf9c81eb8af9418e255b8e785cf8ead97a4c18be27e379e95e8874",
+    "paired_extra": "dec803ea153f64d331119970287f522fa6e47d2eb84f704000f605de45859be7",
+    "fresh_pilot": "0070edbdd4edf2699e1f1d4d6e93ccd6964086ae563b3b0c97c60d7b102001e0",
+    "fresh_all": "50fef8faa2cae6f063048c9e8e172cf8833d48ac77d8c7962f19b6dd992933a0"
+  },
+  "code": "44e798bd37f9d2a1ffa87fba07c8f5ed64d3b07c9d1738bc22c9d9b586355552",
+  "population": 15448,
+  "rights": "QUARANTINE",
+  "outcomes": {
+    "ok": 14836,
+    "no_portable_original": 553,
+    "fresh_changed_target": 56,
+    "fresh_error": 3
+  },
+  "breakdown": {
+    "pass_to_ok": 14617,
+    "pass_to_no_portable_original": 553,
+    "pass_to_fresh_changed_target": 52,
+    "error_to_ok": 10,
+    "inspection_mismatch_to_ok": 4,
+    "error_to_fresh_error": 3,
+    "inspection_mismatch_to_fresh_changed_target": 4,
+    "missing_type_to_ok": 205
+  },
+  "decisions": "74d1f2c751e6ff1629c027ff9952234be10f40c95387b4fde1b8b8d6c2394043",
+  "uses": [],
+  "release_approved": false
+}

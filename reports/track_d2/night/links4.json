@@ -1,0 +1,49 @@
+{
+  "typed": "8c500a88f6aa5de86d085934c6bf650367457e85a6b6962c108cb3d36aa69d05",
+  "default": {
+    "receipt": "ca73d3fa081b862bd385d398db59347c2f9bdac48ed95541921dec05f2d3658f",
+    "kinds": {
+      "signature": 21727
+    },
+    "parents": 11875,
+    "mismatches": 6,
+    "failed_modules": 0
+  },
+  "project": {
+    "receipt": "f79cec555dd89a77589e7923376441fd94cca0cac2b0f62f507e5f075481eab8",
+    "kinds": {
+      "signature": 21728
+    },
+    "parents": 11875,
+    "mismatches": 6,
+    "failed_modules": 0
+  },
+  "source": "157c4d5d819ec55d133e0278d4a5f209b65449c89c4910fd01493cc02df6ca7e",
+  "local": 24560,
+  "only_default": 0,
+  "only_project": 1,
+  "different_parents": 1,
+  "affected_import_parents": 19,
+  "common": 21727,
+  "stable_imported": 21657,
+  "v4": {
+    "edges": {
+      "local": 10058,
+      "dense_uses_dense": 9713,
+      "sft_uses_sft": 3821,
+      "imported": 5368,
+      "dense_uses_sft": 851,
+      "sft_uses_dense": 1041
+    },
+    "parents": 10382,
+    "distinct_premises": 7687,
+    "same_role": 9676,
+    "by_role": {
+      "dense": 6991,
+      "sft": 3391
+    }
+  },
+  "code": "dffda82ccbf3ad749da92bcb3fcd9e14b34fef8490a1d53f02323ed60a83b44b",
+  "uses": [],
+  "retrieval": false
+}

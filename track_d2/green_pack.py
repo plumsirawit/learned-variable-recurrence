@@ -6,7 +6,7 @@ import sys
 from tokenizers import Tokenizer, models, pre_tokenizers, decoders, trainers
 
 from .corpus import sha
-from .e_review import reviewed
+from .policy_v4 import reviewed
 from .f2_bpe import RESERVED
 from .f2_pack import pack_to
 from .frontier import check, digest

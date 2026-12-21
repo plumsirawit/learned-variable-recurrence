@@ -182,3 +182,17 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T04:25:41+00:00	night-credit_repeat	248.95	248.93	0	independent metadata repeat hashes identical
 2026-12-21T04:26:40+00:00	night-historical_a	28.45	28.4	0	27631 matching line-bounded declarations across historical and current source archives, no fit
 2026-12-21T04:26:56+00:00	night-historical_b	28.25	28.18	0	independent file hashes, notices, span evidence and membership identical
+2026-12-21T04:30:57+00:00	night-import_main	928.19	5401.03	0	21727 matching imported type references in default profile, 6 mismatches excluded
+2026-12-21T04:31:12+00:00	night-import_path	943.06	5548.97	0	21728 matching imported references under canonical project, 6 mismatches excluded
+2026-12-21T04:33:29+00:00	night-fresh_all	1818.97	25078.69	0	15416 more renamed cold internal signatures, 3 errors, original and fresh comparison follows
+2026-12-21T04:33:37+00:00	night-proof_a	2.31	2.3	0	14836 of 15448 portable and fresh, 56 changed internal types and 3 fresh errors
+2026-12-21T04:33:37+00:00	night-proof_b	2.32	2.32	0	second supervised reconciliation matched, historical audit only
+2026-12-21T04:34:04+00:00	night-v4a	19.74	19.87	0	independently sourced, history and role checked 27290 archived declarations
+2026-12-21T04:34:05+00:00	night-v4b	19.84	19.99	0	all files identical under second build including nine revision nodes
+2026-12-21T04:34:22+00:00	night-link_report	1.02	1.02	0	10058 same-file plus 5368 imported references at v4 endpoints, no retrieval
+2026-12-21T04:34:23+00:00	night-fit4a	2.94	8.94	0	new scratch-only 8192-ID BPE from 19008 positive dense strings, replicate and pack
+2026-12-21T04:34:24+00:00	night-fit4b	2.95	8.96	0	identical scratch vocabulary and manifest under separate build
+2026-12-21T04:34:38+00:00	night-census4	3.67	6.54	0	verified 28622 re-encodings, 323244 supervised labels and 1376256 full-batch predictions
+2026-12-21T04:34:47+00:00	night-views_a	4.21	5.73	0	two v4 views with exact proofs and separate prefix action slices from 1665 multi-step proofs
+2026-12-21T04:34:47+00:00	night-views_b	4.28	5.98	0	second independent projection matched both v4 views
+2026-12-21T04:35:00+00:00	night-view_check	6.51	8.18	0	both v4 projections, mask and rank geometry validated, no model

@@ -8,9 +8,10 @@ import sys
 from tokenizers import Tokenizer
 
 from . import proof_gate, transitions
-from .cohort3 import SOURCES, PACK, binding
+from .cohort3 import binding as audit_binding
+from .policy_v4 import SOURCES, PACK, binding
 from .corpus import sha
-from .e_stage import verify_pack
+from .policy_v4 import verify_pack
 from .f2_data import compact, formal
 from .f2_pack import pack_to
 from .frontier import digest
@@ -90,30 +91,19 @@ def population():
         or p["decisions"] != sha(base / "decisions.json")
         or p["uses"]
         or p["release_approved"]
-        or any(p[k] != v for k, v in binding().items())
+        or any(p[k] != v for k, v in audit_binding().items())
     ):
         raise ValueError("proof drift")
     decisions = json.loads((base / "decisions.json").read_bytes())
     trace, chains = traces()
     parents = json.loads((SOURCES / "direct-parents.json").read_bytes())
-    if (
-        set(decisions) != {u for u, p in parents.items() if p["role"] == "sft"}
-        or not chains.keys() <= decisions.keys()
-    ):
-        raise ValueError("membership")
-    # This intentionally conservative subset removes known exact type repeats.
-    types = {t["target"] for u, t in targets.items() if parents[u]["role"] == "dense"}
-    dense = set(types)
-    for u in sorted(decisions):
-        if decisions[u] != "ok":
-            continue
-        target = targets[u]
-        ty = target["target"]
-        if ty in types:
-            decisions[u] = "also_dense" if ty in dense else "also_sft"
-        if u in chains and chains[u]["axioms"] != target["axioms"]:
-            raise ValueError("trace axioms")
-        types.add(ty)
+    retained = {u for u, p in parents.items() if p["role"] == "sft"}
+    if not retained or any(decisions.get(u) != "ok" or u not in targets for u in retained):
+        raise ValueError("proof status")
+    decisions = {u: "ok" for u in sorted(retained)}
+    chains = {u: c for u, c in chains.items() if u in retained}
+    if any(c["axioms"] != targets[u]["axioms"] for u, c in chains.items()):
+        raise ValueError("trace axioms")
     return dict(typed=typed, proof=link, trace=trace), decisions, chains
 
 
