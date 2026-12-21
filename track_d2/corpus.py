@@ -4,7 +4,6 @@ import collections
 import gzip
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import time
@@ -23,7 +22,6 @@ BLOCK = (b'minif2f', b'mini-f2f', b'putnambench', b'putnam competition', b'mathl
 CUES = (b'theorem', b'lemma ', b' proof', b'proposition ', b'corollary', b'algorithm',
         b'equation', b'inequality', b'approximation', b'optimization', b'gradient')
 EMAIL = re.compile(r'[\w.+-]{1,128}@[\w.-]{1,128}\.[A-Za-z]{2,}')
-# Pre-bound the regex engine for very long formulae by testing only on lines with @.
 
 
 def sha(path):

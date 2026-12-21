@@ -1,0 +1,29 @@
+{
+  "parameters": 125854464,
+  "future_1b": 1029785600,
+  "dense": 2013265920,
+  "exposures": {
+    "paper": 1953965948,
+    "library": 59299972
+  },
+  "paper_margin": 177441958,
+  "train_state_gib": 1.8753776550292969,
+  "resume_gib": 1.4065332412719727,
+  "costs": {
+    "fast": {
+      "tokens_s": 177526,
+      "wall_h": 3.23,
+      "gpu_h_with_30pct": 12.59
+    },
+    "ordered": {
+      "tokens_s": 75292,
+      "wall_h": 7.61,
+      "gpu_h_with_30pct": 29.69
+    },
+    "ordered_half": {
+      "tokens_s": 37646,
+      "wall_h": 15.22,
+      "gpu_h_with_30pct": 59.37
+    }
+  }
+}

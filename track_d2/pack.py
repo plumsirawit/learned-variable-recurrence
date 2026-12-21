@@ -2,7 +2,6 @@
 import argparse
 import collections
 import json
-import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import time

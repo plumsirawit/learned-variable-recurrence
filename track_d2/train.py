@@ -1,10 +1,8 @@
 """Bounded random-init dense rehearsal. DDP ranks share a global packed cursor."""
 from contextlib import nullcontext
 from dataclasses import asdict
-import json
 import math
 import os
-from pathlib import Path
 import time
 
 import numpy as np
@@ -37,7 +35,8 @@ def supervise(examples, length):
     tokens = torch.full((len(examples), length+1), PAD, dtype=torch.long)
     y = torch.full_like(tokens[:, 1:], -100)
     for i, ids in enumerate(examples):
-        if len(ids) > length+1 or ids[-1] != EOS or ids.count(RESPONSE) != 1:
+        if (not ids or len(ids) > length+1 or ids[-1] != EOS or ids.count(RESPONSE) != 1
+                or ids.index(RESPONSE) >= len(ids)-2):
             raise ValueError('invalid supervision')
         tokens[i, :len(ids)] = torch.tensor(ids)
         first = ids.index(RESPONSE)
@@ -74,12 +73,30 @@ def restore(path, spec, model, opt, device):
     state = torch.load(path, map_location='cpu', weights_only=True)
     if spec != state['spec']:
         raise ValueError('trajectory changed')
+    if state['cursor'] != state['step']*spec['batch']*spec['accum']*spec['world']*spec['model']['context']:
+        raise ValueError('cursor mismatch')
     model.load_state_dict(state['model'])
     opt.load_state_dict(state['optimizer'])
     torch.set_rng_state(state['cpu_rng'])
     if device.type == 'cuda':
         torch.cuda.set_rng_state(state['cuda_rng'], device)
     return state['step'], digest
+
+
+def ordered_mean(model, world):
+    # Reference mode for exact recovery, trading overlap and bandwidth for fixed order.
+    grads = [p.grad for p in model.parameters()]
+    flat = torch.cat([g.view(-1) for g in grads])
+    tmp = torch.empty_like(flat)
+    total = torch.zeros_like(flat)
+    for source in range(world):
+        if dist.get_rank() == source:
+            tmp.copy_(flat)
+        dist.broadcast(tmp, src=source)
+        total.add_(tmp)
+    total.div_(world)
+    for g, chunk in zip(grads, total.split([g.numel() for g in grads])):
+        g.copy_(chunk.view_as(g))
 
 
 def fit(path, data, config, device, *, seed, steps, batch, accum=1, rank=0, world=1,
@@ -102,11 +119,12 @@ def fit(path, data, config, device, *, seed, steps, batch, accum=1, rank=0, worl
     base = factory(config).to(device)
     if sum(p.numel() for p in base.parameters()) != parameter_count(config):
         raise ValueError('unexpected architecture')
+    ordered = world > 1 and deterministic
     net = (torch.nn.parallel.DistributedDataParallel(base, device_ids=[device.index],
-            gradient_as_bucket_view=True) if world > 1 else base)
+            gradient_as_bucket_view=True) if world > 1 and not ordered else base)
     opt = torch.optim.AdamW(net.parameters(), lr=.0003, betas=(.9, .95), weight_decay=.1, fused=cuda)
     spec = dict(model=asdict(config), seed=seed, steps=steps, batch=batch, accum=accum,
-                world=world, tokenizer=TOK, source=FORMAL, deterministic=deterministic,
+                world=world, ordered=ordered, tokenizer=TOK, source=FORMAL, deterministic=deterministic,
                 device=device.type, torch=str(torch.__version__), schedule='cosine-v1', init='random')
     begin, parent = restore(resume, spec, base, opt, device) if resume else (0, None)
     if begin >= target:
@@ -135,13 +153,15 @@ def fit(path, data, config, device, *, seed, steps, batch, accum=1, rank=0, worl
         opt.zero_grad(set_to_none=True)
         for micro in range(accum):
             x, y = stream(data, (step*accum+micro)*stride, rank, batch, config.context, device)
-            ctx = net.no_sync() if world > 1 and micro+1 < accum else nullcontext()
+            ctx = net.no_sync() if world > 1 and not ordered and micro+1 < accum else nullcontext()
             with ctx:
                 with torch.autocast(device.type, torch.bfloat16, enabled=cuda):
                     logits = net(x)
                     loss = F.cross_entropy(logits.flatten(0, 1), y.flatten())
                 (loss/accum).backward()
                 del logits
+        if ordered:
+            ordered_mean(net, world)
         norms.append(float(torch.nn.utils.clip_grad_norm_(net.parameters(), 1., error_if_nonfinite=True)))
         opt.step()
     sync()

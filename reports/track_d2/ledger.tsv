@@ -1,0 +1,21 @@
+end_utc	job	wall_s	cpu_s	gpu_s	result
+2026-12-21T00:16:01+00:00	fetch	74.64	40.31	0	pinned downloads
+2026-12-21T00:16:38+00:00	tok	60.94	158.40	0	BPE 3 vocabularies
+2026-12-21T00:17:20+00:00	formal	12.86	41.71	0	screened state actions
+2026-12-21T00:18:02+00:00	screen	87.34	1124.57	0	22 scans OK, slow first global pass interrupted
+2026-12-21T00:18:28+00:00	lean	65.23	170.97	0	trusted synthetic concurrency
+2026-12-21T00:19:18+00:00	dedup	65.84	65.82	0	corrected global candidate join
+2026-12-21T00:20:45+00:00	gpu1	42.24	95.85	125.9186	single independent DDP and local recovery
+2026-12-21T00:21:49+00:00	source	4.35	7.12	0	3760 exact blobs
+2026-12-21T00:22:08+00:00	lib	0.10	0.10	0	CLI argument mismatch before build
+2026-12-21T00:22:18+00:00	lib2	5.54	15.37	0	library roundtrip
+2026-12-21T00:22:57+00:00	gpu2	24.88	63.06	73.9127	default DDP restart model drift
+2026-12-21T00:23:35+00:00	prose	257.42	5021.22	0	candidate shard tokenization
+2026-12-21T00:24:01+00:00	gpu3	22.78	57.69	67.611	ordered restart exact
+2026-12-21T00:24:32+00:00	audit	49.15	171.11	0	tier and packed audit
+2026-12-21T00:24:51+00:00	pipeline	3.31	4.05	0	synthetic queue and two cold checks per case
+2026-12-21T00:26:07+00:00	select	47.39	413.77	0	proof-cue selection
+2026-12-21T00:26:15+00:00	sft	19.50	45.17	0	SFT CPU RNG drift
+2026-12-21T00:26:32+00:00	repro	64.74	170.52	0	BPE regeneration
+2026-12-21T00:26:56+00:00	sft2	17.94	42.70	0	SFT restored RNG exact
+2026-12-21T00:29:15+00:00	stream	88.05	87.79	0	shuffled candidate read and copy

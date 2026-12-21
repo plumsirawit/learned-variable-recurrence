@@ -1,0 +1,19 @@
+{
+  "rows": 304048,
+  "candidates": 225609,
+  "bytes": 16157767797,
+  "rights_or_attribution": 17023,
+  "quality": 58103,
+  "length": 3088,
+  "exclusion": 225,
+  "kept": 225440,
+  "retained_bytes": 16149334911,
+  "near": 109,
+  "exact_or_id": 60,
+  "licenses": {
+    "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 211702,
+    "Creative Commons - Attribution - https://creativecommons.org/licenses/by/3.0/": 3968,
+    "Creative Commons Zero - Public Domain - https://creativecommons.org/publicdomain/zero/1.0/": 9770
+  },
+  "manifest_sha": "3f3208b7908ac5d78ab8419a0c3fc57a8982d8538cbb03849618463d28904d96"
+}

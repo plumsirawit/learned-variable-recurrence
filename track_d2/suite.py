@@ -1,7 +1,6 @@
 """One bounded ticket with a 3-rank NCCL group and independent rank-local models."""
 import json
 import os
-from pathlib import Path
 import sys
 import time
 

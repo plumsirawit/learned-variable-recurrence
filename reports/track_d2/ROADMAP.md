@@ -28,3 +28,17 @@ Apply the [Science gate](https://github.com/plumsirawit/learned-variable-recurre
 ### Recovery correction
 
 C failed bitwise three-process restart on default DDP despite deterministic PyTorch. Stop that path for exact resume. Test a single fixed gradient layout and explicit ordered cross-rank summation, without dynamic bucket rebuilds. Use the same eight-update/step-four restart and compare all state. A success supports this mode only and excludes its throughput from the fast DDP estimate. A failure blocks the distributed recommendation. Same C limits.
+
+### A follow-up after the initial tier counts
+
+Retain a separate index of the proof-cue tier for cost modelling. Require more restrictive benchmark markers and drop documents with any repeated aligned 2048-token window, within or across retained documents. Preserve whole documents and source offsets. Count net supply including short tails, excluding EOS. Stop at completed tier or A limits. No quality, unseen-content or rights clearance inferred.
+
+### C implementation checks
+
+The action mask and optimizer reset change usable-target accounting and can silently train on prompts. Validate with a four-update CPU branch from the random-init 46.35M smoke lineage only. Require the screened index, disjoint padding and prompt masks, two-plus-two versus uninterrupted equality and rejection of a partial save. One fixed take, up to 1 CPU h inside C, no GPU. No quality selection. Repeat tokenizer generation from scratch once within A to verify artifact identity.
+
+The first SFT replay matched weights, optimizer and cursor but failed CPU RNG equality. Loading the phase parent must also reset the RNG consumed by constructing each wrapper. Repeat the identical check once after that fix. An RNG mismatch remains a failure even with equal weights.
+
+### A final streaming test
+
+Read the entire proof-cue candidate index with deterministic document shuffle, checking every parent and recording document offsets. Estimate if CPU streaming can supply the three-device training rate without increasing repetitions. End after one pass, first mismatch or A limit. No gradient updates.
