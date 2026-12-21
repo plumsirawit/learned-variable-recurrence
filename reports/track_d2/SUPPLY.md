@@ -1,6 +1,6 @@
 # Formal data supply and processing capacity
 
-21 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/0626722/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+21 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/2b1616d/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
 **Current internal candidate.** Screened v7 plus the separately verified proof and source subsets from E. No change to v7, weights, vocabulary or prior experiment. All BPE content counts use the frozen 8,192-entry v7 vocabulary. Count distinct records once per role before repetition. A repeated token within different mathematics still occupies a position.
 
@@ -16,7 +16,13 @@ The positive selection removes identical elaborated types across objectives and 
 
 Whole proofs were Lean-verified in their recorded environments. E proof supervision uses exact original declarations, without source prefixes. No claim of standalone replay in another import context. In screened direct parents, 5,430 complete tactic chains contain 11,518 observed steps. 2,695 multistep chains contain 8,783 steps. Rechecked the original span, state continuity and completion against earlier evidence. **Zero admitted transition examples.** No proof states, records of teacher reasoning, metadata or diagnostics in the stream. Segments reuse whole proof positions. They add no independent families.
 
-## Eleven cohorts through da1236d
+## Seventeen cohorts through 7a56bb3
+
+[Latest E commitments](https://github.com/plumsirawit/learned-variable-recurrence/blob/2b1616d/reports/track_e/STATUS.md) · [Exposure receipts](exposure2.json). Cumulative screening has 1,513 conservative overlaps, 1,455 holds, 8,506 negatives and 26 context-only records. Of 8,112 retained, 595 remain diagnostic and 92 are waiting for grants. The nine proof offers below provide all current E admissions.
+
+The six new Mathlib cohorts offered 2,140 rows. Screening removed 1,270 broad overlaps and 472 holds. Another 306 of 398 screen negatives matched the existing base. Both original-context verifications reproduced all 92 remaining proofs in 21 modules. The draft adds **zero admitted positions** pending grants. Its 3,274 prompt and 1,911 answer positions cover 4.3% of offered rows. This count excludes every unselected source. The measured 5,185 positions represent about 0.21% of existing dense supply if all pass the final grant, duplication and packing checks. Prioritize independent formal developments, richer original proofs and verified procedural families. Avoid multiplying the same mathematical exposures.
+
+## Earlier eleven cohorts through da1236d
 
 [Consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/0626722/reports/track_e/STATUS.md) · [Operations](OPERATIONS.md) · [Prior supply](https://github.com/plumsirawit/learned-variable-recurrence/blob/2bf52d6/reports/track_d2/supply.json). Across eleven cohorts, 243 conservative overlaps, 983 holds and 8,108 screen negatives. After 88 earlier type repeats, 8,020 retained. Count 26 context-only separately. Of the retained identities, 595 are Incidence diagnostics only. Their groups of 298 and 297 have no student use.
 

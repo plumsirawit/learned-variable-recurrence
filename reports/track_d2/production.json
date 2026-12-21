@@ -139,5 +139,23 @@
       "rfl": 38,
       "simp": 4
     }
+  },
+  "suffix_completion": {
+    "receipt": "8af8c3802733474866983a6efd21eba2b27c958745d228482902d2f7562778d8",
+    "attempts": {
+      "rejected": 752,
+      "pass": 9
+    },
+    "parts": 256,
+    "actions": {
+      "aesop": 5,
+      "simp": 1,
+      "grind": 3
+    },
+    "positions": 117,
+    "original": 262,
+    "distinct": 8,
+    "uses": [],
+    "release": false
   }
 }

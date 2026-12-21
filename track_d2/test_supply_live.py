@@ -23,3 +23,24 @@ class CrossOfferTests(TestCase):
                     Counter(records=records, content=content, duplicates=duplicates),
                     False,
                 )
+
+
+class DomainTests(TestCase):
+    def test_pending_is_never_admitted(self):
+        from .supply_live import pending_math, load, store
+
+        reports = store.ROOT.parent / "lvr-track-e/reports/track_e"
+        if not (reports / "screening5.json").exists():
+            self.skipTest("requires companion E worktree")
+        reg = load(reports / "screening5.json")
+        review = load(reports / "lineage.json")["screening5"]
+        vocab = review["vocab_measurement"]
+        self.assertEqual(
+            pending_math(reg, review, vocab), Counter(records=92, input=3274, answer=1911)
+        )
+        for change in (dict(admitted=1), dict(uses=["source_lm"]), dict(release=True)):
+            with self.assertRaises(ValueError):
+                pending_math(reg, dict(review, **change), vocab)
+        reg["domainfinite"]["retained"] -= 1
+        with self.assertRaises(ValueError):
+            pending_math(reg, review, vocab)

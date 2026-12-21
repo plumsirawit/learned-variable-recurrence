@@ -78,6 +78,38 @@ def reconcile_visible(inventory, packed, proof):
     inventory["admitted"] = kept
 
 
+def pending_math(reg, review, tokenizer):
+    """Require the screened, replayed and post-replay inventories to reconcile."""
+    draft, post = review["draft"], review["post_replay"]
+    require(review["vocab_measurement"] == tokenizer and not review["training_authorization"])
+    require(all(x["uses"] == [] and x["admitted"] == 0 for x in (review, draft, post)))
+    require(
+        draft["register"] == review["sha256"] and not draft["release"] and not review["release"]
+    )
+    require(sha256(shards.encode(draft)).hexdigest() == post["parent"])
+    require(set(draft["selection"]) == set(reg))
+    require(
+        set(draft["inventory"])
+        == set(post["inventory"])
+        == {k for k, r in reg.items() if r["retained"]}
+    )
+    pending = Counter()
+    for label, entry in reg.items():
+        n = entry["retained"]
+        require(
+            n == draft["selection"][label]["selected"]
+            and n <= entry["outcomes"].get("screen_negative", 0)
+        )
+        require(sum(entry["outcomes"].values()) == entry["offer"]["roles"]["proof_supervision"])
+        if not n:
+            continue
+        verified = draft["inventory"][label]["verified"]
+        require(post["inventory"][label] == {"clean": verified} and n == verified["records"])
+        require(all(type(verified[k]) is int and verified[k] > 0 for k in ("input", "answer")))
+        pending.update(verified)
+    return pending
+
+
 def census():
     m, e = store.verified()
     folder = store.ROOT / "scale_m"
@@ -119,6 +151,12 @@ def census():
     new = load(distribution)
     require(reg.keys().isdisjoint(new))
     reg.update(new)
+    domains = reports / "screening5.json"
+    domain_review = ledger["screening5"]
+    require(sha(domains) == domain_review["sha256"])
+    domain_reg = load(domains)
+    require(reg.keys().isdisjoint(domain_reg))
+    reg.update(domain_reg)
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -132,7 +170,7 @@ def census():
         review["replay"]["register"] == sha(register)
         and review["vocab_measurement"] == m["tokenizer"]
     )
-    drafts = Counter()
+    drafts = pending_math(domain_reg, domain_review, m["tokenizer"])
     for name, counts in review["draft_inventory"].items():
         require(
             name != "init"
@@ -192,6 +230,7 @@ def census():
             cohorts=len(reg),
             additional_register=sha(latest),
             distribution_register=sha(distribution),
+            domain_register=sha(domains),
             diagnostic_only=diagnostic["graphs"],
             outcomes=outcomes,
             retained=retained,
