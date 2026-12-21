@@ -28,3 +28,9 @@ Require a trusted external head digest. Before returning any selected parent, in
 Withdrawal is enforced before opening any withdrawn real evidence. Preserve missing, damaged, superseded or revoked snapshots for investigation. Restore only verified immutable copies to a separate private store. Never advance from incomplete evidence or reuse an earlier loader to bypass a current hold. The implementation rereads all selected batches, which is suitable for bounded pilots. Measure the cumulative cost before long chains.
 
 Run `python -m unittest track_e.test_intake track_e.test_subset_fixture` for the intake and synthetic subset checks. [subset_fixture.py](subset_fixture.py) simulates externally pinned decisions in a closed mock namespace. It never grants a use or reads protected material. No production interface is authorized by this rehearsal.
+
+## Independent comparison return path
+
+The [offline verifier](pilot_receipt.py) is separate from Parquet intake. Run `/usr/bin/python3 -m unittest track_e.test_pilot_receipt` in the zahedi system Python 3.12.3 environment with the distribution's cryptography 41.0.7. Keep the PyArrow-only environment unchanged. In an isolated environment containing both dependencies run the full suite with `python -m unittest discover -s track_e -t .`. Do not use these test keys, fixture handles or clocks for real decisions.
+
+[Protocol and limitations](../reports/track_e/PILOT.md). No protected data reader, training allowlist or enabled wire profile. A verified signature supplies only evidence for subsequent review.
