@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53"
+SNAPSHOT = "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91"
 
 
 def load(p):
@@ -61,10 +61,27 @@ def coverage(root, doc):
     return totals
 
 
+def reconcile_visible(inventory, packed, proof):
+    """Separate duplicates dropped during append from earlier within-offer holds."""
+    count = packed["records"]
+    answer = packed["labels"] - count if proof else 0
+    require(0 <= answer <= packed["content"])
+    kept = Counter(records=count, input=packed["content"] - answer, answer=answer)
+    received = inventory["admitted"]
+    require(kept <= received)
+    removed = received - kept
+    require(removed["records"] == packed["duplicates"])
+    if removed["records"]:
+        inventory["cross_offer_duplicate"] = removed
+    else:
+        require(not removed)
+    inventory["admitted"] = kept
+
+
 def census():
     m, e = store.verified()
-    folder = store.ROOT / "scale_k"
-    other = store.ROOT / "scale_l"
+    folder = store.ROOT / "scale_m"
+    other = store.ROOT / "scale_n"
     require(sha(folder / SNAPSHOT) == sha(other / SNAPSHOT) == SNAPSHOT)
     doc = load(folder / SNAPSHOT)
     require(
@@ -97,6 +114,11 @@ def census():
         and diagnostic["admitted"] == 0
         and diagnostic["graphs"] == reg["incidence"]["retained"]
     )
+    distribution = reports / "screening4.json"
+    require(sha(distribution) == ledger["screening4"]["sha256"])
+    new = load(distribution)
+    require(reg.keys().isdisjoint(new))
+    reg.update(new)
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -137,6 +159,9 @@ def census():
         for role, r in v["inventory"].items():
             inv.setdefault(role, Counter()).update(r)
         added.update(doc["totals"][i]["whole"])
+    reconcile_visible(inv, added, True)
+    reconcile_visible(sources, extra, False)
+    require(added["duplicates"] == extra["duplicates"] and added["content"] == extra["content"])
     require(
         inv["admitted"]["records"] == added["records"]
         and inv["admitted"]["answer"] + added["records"] == added["labels"]
@@ -166,6 +191,7 @@ def census():
         screened=dict(
             cohorts=len(reg),
             additional_register=sha(latest),
+            distribution_register=sha(distribution),
             diagnostic_only=diagnostic["graphs"],
             outcomes=outcomes,
             retained=retained,
@@ -209,7 +235,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 6.798709250986576
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 7.21429277502466
         ),
         training=False,
         scoring=False,

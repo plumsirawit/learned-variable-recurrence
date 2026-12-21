@@ -376,3 +376,9 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T20:10:19+00:00	distribution-replays	35.17	390.48	0	Parallel double original-context checks of 672 and 431 positives at eight-core ceiling per group
 2026-12-21T20:10:39+00:00	parent-queue-delta	250	1741.43	0	Active, cumulative CPU 21735.01 seconds
 2026-12-21T20:10:39+00:00	alternative-audit-delta	250	0.06	0	Active, cumulative CPU 7.84 seconds
+2026-12-21T20:38:52+00:00	replay-distribution-grants	32.26	350.08	0	Two full replays per cohort on disjoint eight-core sets charged at ceiling
+2026-12-21T20:38:59+00:00	replay-grant-exports	2.45	15.23	0	Proof and LM views for two cohorts, built twice
+2026-12-21T20:40:15+00:00	distribution-pack-mn	11.96	36.28	0	Incremental and fresh copies, 138 shards, five cross-offer repeats excluded per role
+2026-12-21T20:40:35+00:00	distribution-census-views	6.04	14.60	0	Verified both stores, interior recovery cursors and three pre-holdout views
+2026-12-21T20:41:26+00:00	parent-queue-delta	1847	12526.32	0	Active, cumulative CPU 34261.33 seconds
+2026-12-21T20:41:26+00:00	alternative-audit-delta	1847	0.44	0	Active, cumulative CPU 8.28 seconds

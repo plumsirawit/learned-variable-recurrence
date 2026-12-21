@@ -1,5 +1,5 @@
 {
-  "consumer": "6d8a9b4405c802b2a58372c10dd758fbb420e3c6b4a4fde8fe99e4d4afb4b260",
+  "consumer": "06267224dc84c3cbf9a293f217682f59aa5f5ab767124652bc88bcd75c39dd5e",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -70,6 +70,26 @@
       "key": "source_volume",
       "commitment": "5ad3fd15816bdfce60f7f795521fdc61d422e989a040c57024cd73d78a867dfd",
       "pin": "1b43fe669c2f611389d76a4d0dad19c8a537458e9b2986a9c06c150390f84702"
+    },
+    "replaycore": {
+      "key": "proof_replaycore",
+      "commitment": "2bade8944139aee47d253e4c056d1a252a2d00e23ad7cc25081d8e4efb5a31ec",
+      "pin": "51c4e8460ad0a2bc6a53cb6bbc09e90a685e520799d92008557a3055c3554abd"
+    },
+    "source_replaycore": {
+      "key": "source_replaycore",
+      "commitment": "87687d14b550c74708a91a6824ab0b34219adff7bd1aa8b3accebed0414be31c",
+      "pin": "5f23c9ea1589c422b3f93fb42a121c4ee703eda753a6c138c68fd532372987bb"
+    },
+    "replaypartial": {
+      "key": "proof_replaypartial",
+      "commitment": "7b9063260b05117437784ff733844c327fe27e8ab8aec88bd4163a38e495071f",
+      "pin": "0828775afdea2f29137f5bac12c1e957c6921839112cb1ab69007cdb0e37214d"
+    },
+    "source_replaypartial": {
+      "key": "source_replaypartial",
+      "commitment": "52996bce0e4587babfa16db9c21a8a262f7f83a3321758a6554bf7da424076c8",
+      "pin": "c4343c2153e97a2705716c6004ba874fa3b278d4e6d2f8146844f891578644f4"
     }
   }
 }
