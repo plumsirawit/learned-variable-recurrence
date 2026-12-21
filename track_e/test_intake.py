@@ -222,6 +222,76 @@ class Intake(unittest.TestCase):
         with self.assertRaisesRegex(Reject, "unreviewed_pilot"):
             self.load(batch)
 
+    def test_parent_bytes_required_even_if_next_offer_missing(self):
+        batch = fixture(self.base)
+        head = self.load(batch)["head"]
+        missing = (self.base / "missing", *fixture(self.base, "next")[1:])
+        self.assertEqual(self.load(missing, head)["head"], head)
+        manifest = parse((batch[0] / "manifest.json").read_bytes())
+        pins = [batch[1]["sha256"], identity(batch[1]), identity(batch[2])]
+        pins.extend(f["sha256"] for f in manifest["files"])
+        for h in pins:
+            with self.subTest(digest=h):
+                live = self.root / (h + ".blob")
+                held = self.base / h
+                live.rename(held)
+                with self.assertRaisesRegex(Reject, "unavailable_evidence"):
+                    self.load(missing, head)
+                held.rename(live)
+                data = live.read_bytes()
+                live.write_bytes(bytes([data[0] ^ 1]) + data[1:])
+                with self.assertRaisesRegex(Reject, "evidence_digest"):
+                    self.load(batch, head)
+                live.write_bytes(data)
+                self.assertEqual(len(chain(self.root, head)), 1)
+
+    def test_changed_decision_even_with_rehashed_snapshot(self):
+        head = self.load(fixture(self.base))["head"]
+        for field in ["records", "rights", "accepted"]:
+            link = chain(self.root, head)[0]
+            if field == "records":
+                link[field][0]["input_lean"] = "changed"
+            elif field == "rights":
+                link[field]["uses"] = ["proof"]
+            else:
+                link[field]["proof"] = 200
+            key = identity(link)
+            path = self.root / (key + ".json")
+            path.write_bytes(canonical(link))
+            path.chmod(0o600)
+            with self.assertRaisesRegex(Reject, "decision_drift"):
+                chain(self.root, key)
+
+    def test_withdrawal_before_evidence_and_missing_input(self):
+        batch = fixture(self.base)
+        head = self.load(batch)["head"]
+        link = chain(self.root, head)[0]
+        link["fixture"] = False
+        link["offer"].update(kind="pilot", rights_sha256="f" * 64)
+        link["rights"][
+            "d2_parent"
+        ] = "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3"
+        key = identity(link)
+        path = self.root / (key + ".json")
+        path.write_bytes(canonical(link))
+        path.chmod(0o600)
+        with self.assertRaisesRegex(Reject, "withdrawn_parent"):
+            self.load((self.base / "missing", *batch[1:]), key)
+        with self.assertRaisesRegex(Reject, "unavailable_parent"):
+            self.load((self.base / "missing", *batch[1:]), "0" * 64)
+
+    def test_parent_file_access_and_batch_binding(self):
+        batch = fixture(self.base)
+        head = self.load(batch)["head"]
+        entry = self.root / ("id-" + batch[1]["batch_id"])
+        entry.chmod(0o644)
+        with self.assertRaisesRegex(Reject, "unsafe_file"):
+            chain(self.root, head)
+        entry.chmod(0o600)
+        entry.write_bytes(b"0" * 64)
+        with self.assertRaisesRegex(Reject, "id_binding"):
+            chain(self.root, head)
+
     def test_receipt_identity(self):
         first = self.load(fixture(self.base))
         rows = chain(self.root, first["head"])[0]
