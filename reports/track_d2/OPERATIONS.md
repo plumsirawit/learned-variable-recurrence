@@ -1,3 +1,9 @@
+## 21 December 2026 · 23:43 UTC · Six admitted and 23 pending grants
+
+[Consumer 4f542c4](https://github.com/plumsirawit/learned-variable-recurrence/commit/4f542c4) matched both copies of four new role decisions. The first export stopped before writing when one matching profile was unpacked as seven entries. Required one match and extracted that entry. Both repeats succeeded. The [two store builds](SUPPLY.md) took 12.89 and 12.98 seconds concurrently, 41.00 CPU seconds combined. Verified all 178 old chunks in both prior copies, staged prefix and both final copies. Six additional Mathlib proofs yielded 540 dense positions and six distinct new answers. Frozen v7, vocabulary and earlier assignments are unchanged.
+
+[Three comparisons](CONTAMINATION.md) ran in parallel. Four disjoint eight-core replay tasks checked both new selections twice in 2.24 seconds or less. No new eligibility from those 23 drafts until grants. The [producer](https://github.com/plumsirawit/proto-lean-corpus/commit/7f85d48) reported two active CPU workers on ribeiro. All zahedi receipt hashes match and services are inactive. No GPU work or queued run. Next priority is detached grant validation on delivery. Eighth same-thread review confirmed at 23:37:35 UTC, next opportunity 00:07 UTC, unchanged expiry. 84.62 of 100 CPU hours charged. 98 D2 and 37 E tests passed. No owner action needed.
+
 ## 21 December 2026 · 23:28 UTC · Owner renewal and 178-shard rebuild
 
 **Scope.** The failed 23:11 preflight remains in the [ledger](ledger.tsv). The owner renewed only frozen verification and repacking under the existing reservation. The [new guard](../../track_d2/frozen.py) binds the v7 tree pair, checks the original trace receipts and honors the reservation deadline, disk reserve, private ownership, STOPs and revocations. The day-specific guards, expired search queue, prior snapshots, seed 29 and scheduler are unchanged. No model, new tokenizer fit, protected scoring or release.

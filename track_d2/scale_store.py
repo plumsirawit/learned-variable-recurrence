@@ -20,6 +20,8 @@ from .f2_pack import packed_batch
 
 REGISTRY = json.loads(Path(__file__).with_name("positive_proofs.json").read_bytes())
 OFFERS = REGISTRY["offers"]
+STAGED, FRESH = REGISTRY["stores"]
+require(STAGED != FRESH and all(re.fullmatch(r"scale_[a-z]+", n) for n in (STAGED, FRESH)))
 E_REV = REGISTRY["consumer"]
 E = ROOT.parent / "lvr-e-private"
 BASE = OUT / "screened_a"
@@ -62,6 +64,8 @@ def paths(label):
             "extlattice",
             "nestpilot",
             "nestb",
+            "mida",
+            "midb",
             "distlongpilot",
             "distlongb",
         )
@@ -194,7 +198,7 @@ def verify_read(root, pin, m):
 
 
 def build(label):
-    require(label in ("scale_q", "scale_r"))
+    require(label in (STAGED, FRESH))
     m, e = verified()
     tok = Tokenizer.from_file(str(BASE / "tokenizer.json"))
     files = [BASE / "direct.jsonl", *(paths(k)[0] / "direct.jsonl" for k in OFFERS)]
@@ -224,7 +228,7 @@ def build(label):
     previous = parents[:REGISTRY["previous_parents"]]
     require(sha256(shards.encode(previous)).hexdigest() == REGISTRY["previous_prefix"])
     start = monotonic()
-    if label == "scale_q" and not (root / "catalog.sqlite").exists():
+    if label == STAGED and not (root / "catalog.sqlite").exists():
         first, _ = shards.append(root, config, previous, blocks, guard)
         print("base", first, flush=True)
     pin, doc = shards.append(root, config, parents, blocks, guard)

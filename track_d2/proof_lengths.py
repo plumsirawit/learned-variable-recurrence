@@ -29,8 +29,10 @@ def inspect(root):
     )
     groups = ["direct"]
     for i, name in enumerate(store.OFFERS, 1):
-        if i < store.REGISTRY["previous_parents"]:
+        if i < 29:  # First 14 paired grants are the pre-wave baseline.
             groups.append("prior_e")
+        elif name in ("mida", "midb"):
+            groups.append("nested_mathlib")
         elif name.startswith("distlong"):
             groups.append("long_lean")
         else:
@@ -62,6 +64,6 @@ def inspect(root):
 
 if __name__ == "__main__":
     store.verified()
-    result = inspect(store.ROOT / "scale_q")
-    require(result == inspect(store.ROOT / "scale_r"))
+    result = inspect(store.ROOT / store.STAGED)
+    require(result == inspect(store.ROOT / store.FRESH))
     print(json.dumps(result, sort_keys=True, indent=2))

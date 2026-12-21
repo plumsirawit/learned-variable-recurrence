@@ -501,3 +501,25 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T23:27:06+00:00	mid-census	6.11	8.37	0	36 cohorts, six pending drafts, snapshot unchanged
 2026-12-21T23:27:11+00:00	previous-intake-recovery	1.40	1.40	0	Historical intake reproduced from fc88561 and 8749e4e
 2026-12-21T23:27:40+00:00	mid-d2-tests	2.35	2.34	0	97 D2 tests passed including both published receipt lineages
+2026-12-21T23:38:35+00:00	mid-grants	0.14	0.13	0	Four detached role commitments
+2026-12-21T23:38:55+00:00	front-extra-intake	0.44	0.41	0	166 digest records and two crosswalks
+2026-12-21T23:39:05+00:00	custody-extralanef_a	1.78	22.26	0	intake complete, eight-core ceiling plus one second
+2026-12-21T23:39:05+00:00	custody-frontordera_a	1.74	21.93	0	intake complete, eight-core ceiling plus one second
+2026-12-21T23:39:05+00:00	custody-frontorderb_a	1.77	22.13	0	intake complete, eight-core ceiling plus one second
+2026-12-21T23:39:12+00:00	custody-frontorderb_result	6.79	62.31	0	compare complete, eight-core ceiling plus one second
+2026-12-21T23:39:16+00:00	custody-extralanef_result	10.74	93.96	0	compare complete, eight-core ceiling plus one second
+2026-12-21T23:39:17+00:00	custody-frontordera_result	11.77	102.18	0	compare complete, eight-core ceiling plus one second
+2026-12-21T23:39:20+00:00	custody-thirtynine_a	2.74	29.89	0	selection complete, eight-core ceiling plus one second
+2026-12-21T23:39:23+00:00	custody-thirtynine_b	2.74	29.91	0	selection complete, eight-core ceiling plus one second
+2026-12-21T23:39:34+00:00	mid-first	0.14	0.16	0	Selection stopped before writing on one-match unpacking error
+2026-12-21T23:39:42+00:00	mid-decisions	0.13	0.13	0	Matched six proof and source declarations
+2026-12-21T23:39:42+00:00	mid-exports	0.29	0.73	0	Fixed match extraction. Both copies of four role decisions agreed
+2026-12-21T23:40:18+00:00	front-extra-replay	2.24	66.32	0	Four eight-core ceilings times 2.17, 2.24, 1.93 and 1.95 seconds
+2026-12-21T23:40:41+00:00	front-draft-recovery	0.32	0.31	0	Receipt and filter matched
+2026-12-21T23:40:43+00:00	front-extra-e-tests	1.49	1.48	0	37 consumer tests passed
+2026-12-21T23:41:41+00:00	mid-pack	12.98	41.00	0	Staged and fresh builds of 182 shards in 12.89 and 12.98 seconds
+2026-12-21T23:41:58+00:00	mid-lengths	4.75	6.84	0	Whole proof lengths and EOS labels agreed
+2026-12-21T23:41:58+00:00	mid-study	4.55	6.62	0	Pre-holdout role views agreed
+2026-12-21T23:41:59+00:00	front-extra-census	6.12	8.22	0	39 cohorts, 23 drafts outside both stores
+2026-12-21T23:42:21+00:00	mid-prefix	1.41	1.41	0	All 178 old chunks identical across five manifests
+2026-12-21T23:42:55+00:00	front-extra-tests	2.34	2.34	0	98 D2 tests passed including paired roles and evidence drift

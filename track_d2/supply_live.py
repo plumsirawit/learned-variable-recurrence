@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0"
+SNAPSHOT = "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb"
 
 
 def load(p):
@@ -131,8 +131,8 @@ def distribution_counts(review, reg):
 
 def census():
     m, e = store.verified()
-    folder = store.ROOT / "scale_q"
-    other = store.ROOT / "scale_r"
+    folder = store.ROOT / store.STAGED
+    other = store.ROOT / store.FRESH
     require(sha(folder / SNAPSHOT) == sha(other / SNAPSHOT) == SNAPSHOT)
     doc = load(folder / SNAPSHOT)
     require(
@@ -198,6 +198,16 @@ def census():
     mid_reg = load(mid_path)
     require(reg.keys().isdisjoint(mid_reg))
     reg.update(mid_reg)
+    front_path = reports / "screening9.json"
+    extra_path = reports / "screening10.json"
+    front_review, extra_review = ledger["screening9"], ledger["screening10"]
+    front_reg, extra_reg = load(front_path), load(extra_path)
+    for path, batch, decisions in (
+        (front_path, front_reg, front_review),
+        (extra_path, extra_reg, extra_review),
+    ):
+        require(sha(path) == decisions["sha256"] and reg.keys().isdisjoint(batch))
+        reg.update(batch)
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -216,6 +226,7 @@ def census():
         (domain_reg, domain_review),
         (wave_reg, wave_review),
         (mid_reg, mid_review),
+        (front_reg, front_review),
     ):
         projected = pending_math(entries, cohort_review, m["tokenizer"])
         pending = Counter()
@@ -241,15 +252,16 @@ def census():
         drafts.update(pending)
     # Draft receipts stay non-admitting. Confirm each later grant separately.
 
-    distribution_counts(long_review, long_reg)
-    for name in long_reg:
-        expected = long_review["draft"][name]
-        if name not in e:
-            require("source_" + name not in e)
-            drafts.update(expected["inventory"]["replayed"])
-            continue
-        require(e[name]["inventory"] == {"admitted": expected["inventory"]["replayed"]})
-        require(e[name]["replay"] == e["source_" + name]["replay"] == expected["replay"])
+    for distribution_review, batch in ((long_review, long_reg), (extra_review, extra_reg)):
+        distribution_counts(distribution_review, batch)
+        for name in batch:
+            expected = distribution_review["draft"][name]
+            if name not in e:
+                require("source_" + name not in e)
+                drafts.update(expected["inventory"]["replayed"])
+                continue
+            require(e[name]["inventory"] == {"admitted": expected["inventory"]["replayed"]})
+            require(e[name]["replay"] == e["source_" + name]["replay"] == expected["replay"])
     for name, counts in review["draft_inventory"].items():
         require(
             name != "init"
@@ -313,6 +325,8 @@ def census():
             wave_register=sha(waves),
             long_register=sha(long_path),
             mid_register=sha(mid_path),
+            front_register=sha(front_path),
+            extra_register=sha(extra_path),
             diagnostic_only=diagnostic["graphs"],
             outcomes=outcomes,
             retained=retained,
@@ -341,6 +355,14 @@ def census():
             ),
             unmeasured_held_mid=sum(
                 r["offer"]["roles"]["proof_supervision"] - r["retained"] for r in mid_reg.values()
+            ),
+            unmeasured_held_front=sum(
+                r["offer"]["roles"]["proof_supervision"] - r["retained"]
+                for r in front_reg.values()
+            ),
+            unmeasured_held_extra=sum(
+                r["offer"]["roles"]["proof_supervision"] - r["retained"]
+                for r in extra_reg.values()
             ),
             unmeasured_held_long=sum(
                 r["offer"]["roles"]["proof_supervision"] - r["retained"]
@@ -371,7 +393,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 8.150715415016748
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 8.270699156972114
         ),
         training=False,
         scoring=False,

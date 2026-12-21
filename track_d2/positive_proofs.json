@@ -1,5 +1,5 @@
 {
-  "consumer": "e61e783cd394239f5e901d81c996e7a4237c24854831aa032a8dfd896950ac62",
+  "consumer": "4f542c442c0c6b4174d9e55b7b18c7cedb29c2152583025995d05e44c46f0521",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -290,8 +290,32 @@
       "key": "source_distlongb",
       "commitment": "c2dd6f265ced1f95d126718f2a972a3324e1ff107fa214d51a51a4f4f53f515f",
       "pin": "6b7540b7e30b20e5f70ba4a1e742769d86c187ff69a3a9bdace579e46d007e8b"
+    },
+    "mida": {
+      "key": "proof_mida",
+      "commitment": "9fdf7b5c1e7e34f6ae8dda98ebec56c41e41065630196ba4f8158e1046eddfd1",
+      "pin": "abd872a53d5500e4dc4a5d453752f068bd462251fde466f7939d0d9ca4671260"
+    },
+    "source_mida": {
+      "key": "source_mida",
+      "commitment": "c5037f98e713006a18e9703e69df1ff24b32621975f62086145a9f728b849acb",
+      "pin": "e31652f22fb0334034de6e668906becaafa5019af9470ca9537a30adee689dd1"
+    },
+    "midb": {
+      "key": "proof_midb",
+      "commitment": "ce246ea36a7a10d7689e02efa7d852d318001ddb386c32c3b48fc3484ea2076d",
+      "pin": "59bbc9179f3ec9d69aa57476b1f998e77adf21a50cd9b71505825095f215e812"
+    },
+    "source_midb": {
+      "key": "source_midb",
+      "commitment": "0c77ee0da682b775afa10826040e26aea4c383b47eceff1d7f8904963f831117",
+      "pin": "a222c06e274ba0a2e88a6c020b1a068e08a140609d0d242c1354e597471e3a7b"
     }
   },
-  "previous_parents": 29,
-  "previous_prefix": "607f3bf2d1f3d4b1f8348db9549a3b894da3b4e0c1fe26dd7d6cf8a5ac1ca2c1"
+  "previous_parents": 59,
+  "previous_prefix": "db96e67e9ba310acd2bbbb96547c463723f251a4fc2358e898ea783f3b8d99c6",
+  "stores": [
+    "scale_s",
+    "scale_t"
+  ]
 }

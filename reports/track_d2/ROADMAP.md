@@ -1,3 +1,7 @@
+## 21 December 2026 · 23:43 UTC · 39 screened cohorts
+
+Use [e07d43df](SUPPLY.md) for planning. Check the requested grants for four order theory and 19 Lean distribution proofs and continue independent screening as the producer finishes its remaining modules. Preserve all 182 chunks and earlier assignments. Track substantive answer yield and new families separately. No student training. [Queue and scheduler](STATUS.md).
+
 ## 21 December 2026 · 23:28 UTC · Verification renewed and pack restored
 
 1. Use [snapshot dd403499](SUPPLY.md) for planning. Preserve 197 additions and all earlier snapshots. [Renewal scope](../../AGENTS.md) covers frozen verification and repacking through the existing reservation. All earlier day-scoped workers stay closed.

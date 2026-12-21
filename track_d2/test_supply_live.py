@@ -89,3 +89,29 @@ class WaveSupply(TestCase):
         review["post_replay"]["inventory"]["nestpilot"]["clean"]["answer"] += 1
         with self.assertRaises(ValueError):
             pending_math(reg, review, vocab)
+
+
+class DualIntake(TestCase):
+    def test_held_drafts_and_grants(self):
+        from pathlib import Path
+        from .supply_live import distribution_counts, load, pending_math, store
+
+        reports = store.ROOT.parent / "lvr-track-e/reports/track_e"
+        if not (reports / "screening10.json").exists():
+            self.skipTest("requires companion E worktree")
+        g = load(reports / "lineage.json")
+        census = load(Path(__file__).resolve().parents[1] / "reports/track_d2/supply.json")
+        front = load(reports / "screening9.json")
+        extra = load(reports / "screening10.json")
+        math = pending_math(front, g["screening9"], census["tokenizer"])
+        lean, _ = distribution_counts(g["screening10"], extra)
+        self.assertEqual(math + lean, Counter(records=23, input=995, answer=2895))
+        self.assertEqual(
+            {k for k in store.OFFERS if not k.startswith("source_")},
+            {k.removeprefix("source_") for k in store.OFFERS if k.startswith("source_")},
+        )
+        self.assertNotIn("midpilot", store.OFFERS)
+        self.assertNotIn("frontorder1", store.OFFERS)
+        g["screening10"]["draft"]["extralane5"]["evidence"] = "changed"
+        with self.assertRaises(ValueError):
+            distribution_counts(g["screening10"], extra)
