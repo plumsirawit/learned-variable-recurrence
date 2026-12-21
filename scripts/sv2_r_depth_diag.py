@@ -69,6 +69,7 @@ R = a.rmax
 nll_sum = {r: [] for r in range(1, R + 1)}
 dyn = {t: {"rel_step": 0.0, "cos": 0.0, "rel_2step": 0.0} for t in range(1, R + 1)}
 norm = {t: 0.0 for t in range(0, R + 1)}
+pre_ln = {t: 0.0 for t in range(1, R + 1)}
 ntok = 0
 t0 = time.time()
 with torch.no_grad():
@@ -83,6 +84,7 @@ with torch.no_grad():
             for b in bl[pre:pre + core]:
                 x = b(x, m.rope)
             if L.get("ln"):
+                pre_ln[t] += float(x[on].norm(dim=-1).sum())          # carried state before the carried LN (descriptive)
                 x = m.loop_ln(x)
             hs.append(x)
             y = x
@@ -107,9 +109,10 @@ for t in dyn:
     for k in dyn[t]:
         dyn[t][k] /= ntok
 norm = {t: v / ntok for t, v in norm.items()}
+pre_ln = {t: v / ntok for t, v in pre_ln.items()}
 per_ex = {r: [v / c for v, c in zip(nll_sum[r], chars)] for r in nll_sum}
 nll_by_r = {r: sum(nll_sum[r]) / sum(chars) for r in nll_sum}
-out = {"run": str(run), "n": len(exs), "rmax": R, "r_bar": L["r"], "nll_by_r": nll_by_r, "dyn": dyn, "norm": norm,
+out = {"run": str(run), "n": len(exs), "rmax": R, "r_bar": L["r"], "nll_by_r": nll_by_r, "dyn": dyn, "norm": norm, "norm_pre_carried_ln": pre_ln if L.get("ln") else None,
        "per_example": per_ex, "meta": [list(meta[i]) for i in idx], "tac_chars": chars, "train_logged_nll": json.loads((run / "result.json").read_text())["final"]["dev_nll_char"],
        "nll_seconds": round(time.time() - t0)}
 print({r: round(v, 4) for r, v in nll_by_r.items()}, f"{time.time() - t0:.0f}s", flush=True)
