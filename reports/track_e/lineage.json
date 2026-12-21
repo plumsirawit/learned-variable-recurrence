@@ -845,5 +845,32 @@
     },
     "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
     "status": "candidate"
+  },
+  "screening3": {
+    "producer": "58b20a0",
+    "register": "screening3.json",
+    "sha256": "b5701eb326303a27d59fc2a0b526b722c1aa1b3f4f8ba9dca4ad77eeb82953b4",
+    "draft": {
+      "admitted": 0,
+      "evidence": "975442aecf5df290de39d613674101d60f903e0b565f4e65a1c62706a4f0d17a",
+      "register": "b5701eb326303a27d59fc2a0b526b722c1aa1b3f4f8ba9dca4ad77eeb82953b4",
+      "replay": "806362a548f56635dfe2ddb3781c4ec794565fc35b3785e002dbf6ca4c3f4791",
+      "strategy_groups": {
+        "94a95fbe6d72ebfda12f635123baf7f3e7d3f6ffd49884e9efd1cb1d5de78e30": 297,
+        "ab173626d59a921f97b2f469fa6aca3ed5ebe0fdc8f1a661f17cc7909292326a": 298
+      },
+      "uses": [],
+      "volume": {
+        "replayed": {
+          "answer": 57854,
+          "input": 127738,
+          "records": 1839
+        }
+      }
+    },
+    "source_use": false,
+    "student_uses": [],
+    "status": "pending objective grants",
+    "template_constraint": "Keep full strategy groups together across splits and derivatives."
   }
 }

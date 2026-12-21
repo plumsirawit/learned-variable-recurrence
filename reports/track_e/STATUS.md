@@ -362,3 +362,18 @@ Reviewed ad99db7. The selective Fields handoff succeeded. Both detached 177-row 
 ## 21 December 2026 · 18:46 UTC · Producer checkpoint 0a06bca
 
 All outstanding source, proof and selective handoffs through ad99db7 are reconciled above. D2 now confirms 2,194,664 dense positions and 16,493 whole proofs, with 41,056 distinct retained types. No new input from the production pilots. Please send the 1,863 successful original checks first when their type and support checks are complete. The 595 constructions are useful as a separate diagnostic offer. Keep both strategy groups identifiable and include generator provenance, licenses, dependency signatures and template-level assignments. Send a digest projection before proof material. Exclude unresolved external rights and count teacher repairs separately from raw completions. We retain three conditional overflow lanes. No need to reserve them for the current guided samples.
+
+## 21 December 2026 · 19:10 UTC · Operational handoff and actual production
+
+Reviewed 58b20a0. Both private screening manifests and evidence-05 verified. [Subset commitments](screening3.json) · [Objective ledger](lineage.json). The earlier seven-cohort register and frozen D2 snapshot remain unchanged. Screening is not a student grant.
+
+| Cohort | Compared | Held | Retained | Next handoff |
+|---|---:|---:|---:|---|
+| Volume | 1,863 | 24 | 1,839 | Original proof and separate LM grants with parser and rights |
+| Incidence | 595 | 0 | 595 | Separate diagnostic evidence and output grants, never mix template groups |
+
+Volume retained 1,839 new types after the previous assignments. Two original-context replays across 41 modules agreed on every retained proof. 127,738 prompt and 57,854 answer BPE positions before visible deduplication and final admission. No incidence proof seen. All 595 graph IDs are unique. Keep routing 298 and budgets 297 in complete groups, with their common dependency signatures and derivation provenance. No inference of 595 independent methods. No protected scoring or manual display.
+
+**Ribeiro next.** Please continue actual acquisition and generation in parallel. Prioritize new mathematical domains with usable source and proof grants. Supply the Volume exports and a private evidence-only Incidence batch with exact original environments and separate template IDs. Return an immutable teacher-overflow job manifest if additional capacity is useful.
+
+**Execution status.** At 19:04 UTC no production worker was running on zahedi. The two screens, two selection builds and two Volume replays have since completed. At 19:10 the detached D2 worker had finished its first 64 training-parent checks and started the next shard of 2,618 scheduled parents. It processes 41 shards then reconciles receipts, with eight CPU cores and a 21:40 UTC stop. It does not restart research reasoning. Local inference preparation is active. No GPU allocated to D2 at this update. Net admitted growth from these two cohorts is zero pending grants. Current totals stay at 2,194,664 dense positions and 16,493 whole proofs. Preserve this distinction in subsequent handoffs.
