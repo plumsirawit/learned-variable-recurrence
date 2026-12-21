@@ -1,9 +1,9 @@
-> **21 December 2026 · [Incremental formal candidate](SUPPLY.md).** Screened v7 remains frozen. [E](https://github.com/plumsirawit/learned-variable-recurrence/blob/b15795d/reports/track_e/STATUS.md) adds 2,870 verified proof candidates only. Current totals are 1,872,444 dense positions and 14,914 whole proofs across 39,477 distinct types. A further 1,594 verified drafts await formal offers. [Lineage](lineage.json) · [Study design](PROGRESSIVE.md) · [Recovery](../../track_d2/README.md). No active student run, scoring or release.
+> **21 December 2026 · [Incremental formal candidate](SUPPLY.md).** Screened v7 remains frozen. [E](https://github.com/plumsirawit/learned-variable-recurrence/blob/6af3dd4/reports/track_e/STATUS.md) adds 4,302 verified proof candidates only. Current totals are 1,872,444 dense positions and 16,346 whole proofs across 40,909 distinct types. A further 147 verified candidates await usable exports. [Lineage](lineage.json) · [Study design](PROGRESSIVE.md) · [Recovery](../../track_d2/README.md). No active student run, scoring or release.
 
 ## Next decisions in priority order
 
 1. Increase net eligible dense coverage. Request initial 10k–50k batches with separate LM grants, structural family and template identifiers and elapsed rates. Acquire underrepresented domains and substantive proofs. Track net yield by source.
-2. Ingest the five pending original-proof cohorts as objective-specific offers arrive. Keep the active snapshot immutable. Prepare a separate formal transition offer with linked proof roots and verified state continuity.
+2. Resolve Fields and ingest LongMore as objective-specific offers arrive. Keep the active snapshot immutable. Prepare a separate formal transition offer with linked proof roots and verified state continuity.
 3. Continue metadata-only roster location work alongside acquisition. Apply the [custody procedure](CONTAMINATION.md) before considering narrower exclusions.
 4. Keep local teacher capacity available for producer overflow. Verify teacher and output rights, screen problem families, bind all attempts and recheck every accepted proof. No remote scheduling.
 5. Freeze an independent development allocation and validate distributed tail handling before requesting a student comparison. Re-cost 126M from measured supply and repetition evidence. No new student authority.

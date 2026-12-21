@@ -1,4 +1,4 @@
-> **21 December 2026 · [Incremental formal candidate](SUPPLY.md).** Screened v7 remains frozen. [E](https://github.com/plumsirawit/learned-variable-recurrence/blob/b15795d/reports/track_e/STATUS.md) adds 2,870 verified proof candidates only. Current totals are 1,872,444 dense positions and 14,914 whole proofs across 39,477 distinct types. A further 1,594 verified drafts await formal offers. [Lineage](lineage.json) · [Study design](PROGRESSIVE.md) · [Recovery](../../track_d2/README.md). No active student run, scoring or release.
+> **21 December 2026 · [Incremental formal candidate](SUPPLY.md).** Screened v7 remains frozen. [E](https://github.com/plumsirawit/learned-variable-recurrence/blob/6af3dd4/reports/track_e/STATUS.md) adds 4,302 verified proof candidates only. Current totals are 1,872,444 dense positions and 16,346 whole proofs across 40,909 distinct types. A further 147 verified candidates await usable exports. [Lineage](lineage.json) · [Study design](PROGRESSIVE.md) · [Recovery](../../track_d2/README.md). No active student run, scoring or release.
 
 # First recurring screens and D2 candidate v7
 

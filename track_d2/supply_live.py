@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "6549b17b225b8ee2c0d45a21da2f993f24e66e6b5b8976bee6f85332221febdd"
+SNAPSHOT = "531f561ca3647d88410614dbc31fd8d4cb4bd7d6a0736ec474f749a3c5b010e4"
 
 
 def load(p):
@@ -63,11 +63,14 @@ def coverage(root, doc):
 
 def census():
     m, e = store.verified()
-    folder = store.ROOT / "scale_c"
-    other = store.ROOT / "scale_d"
+    folder = store.ROOT / "scale_e"
+    other = store.ROOT / "scale_f"
     require(sha(folder / SNAPSHOT) == sha(other / SNAPSHOT) == SNAPSHOT)
     doc = load(folder / SNAPSHOT)
-    require(doc["parents"] == [store.screened_verify.CURRENT, store.E_PIN])
+    require(
+        doc["parents"]
+        == [store.screened_verify.CURRENT, *(r["pin"] for r in store.OFFERS.values())]
+    )
     require(
         doc["config"]["loader"] == sha(Path(shards.__file__))
         and doc["config"]["builder"] == sha(Path(store.__file__))
@@ -79,14 +82,16 @@ def census():
     register = reports / "screening2.json"
     ledger = load(reports / "lineage.json")
     require(sha(register) == ledger["screened_offers"]["sha256"])
-    require(ledger["original_proof_01"]["decision"] == e)
+    for name, r in e.items():
+        require(ledger[store.OFFERS[name]["key"]]["decision"] == r)
     reg = load(register)
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
         outcomes.update(offer["outcomes"])
         retained += offer["retained"]
-    require(reg["init"]["subset"] == e["subset"] and reg["init"]["retained"] == e["retained"])
+    for name, r in e.items():
+        require(reg[name]["subset"] == r["subset"] and reg[name]["retained"] == r["retained"])
     review = ledger["screened_offers"]["fourth_crosswalk"]
     require(
         review["replay"]["register"] == sha(register)
@@ -98,10 +103,15 @@ def census():
             name != "init"
             and counts["records"] == reg[name]["retained"] == review["counts"][name]["verified"]
         )
-        drafts.update(counts)
-    require(drafts["records"] == retained - e["retained"] == review["replay"]["count"])
-    inv = e["inventory"]
-    added = doc["totals"][1]["whole"]
+        if name not in e:
+            drafts.update(counts)
+    require(drafts["records"] == retained - sum(r["retained"] for r in e.values()))
+    inv = {}
+    added = Counter()
+    for i, (name, v) in enumerate(e.items(), 1):
+        for role, r in v["inventory"].items():
+            inv.setdefault(role, Counter()).update(r)
+        added.update(doc["totals"][i]["whole"])
     require(
         inv["admitted"]["records"] == added["records"]
         and inv["admitted"]["answer"] + added["records"] == added["labels"]
@@ -115,7 +125,7 @@ def census():
         snapshot=SNAPSHOT,
         parents=doc["parents"],
         e_consumer=store.E_REV,
-        producer=e["producer"],
+        producer={k: v["producer"] for k, v in e.items()},
         tokenizer=m["tokenizer"],
         register=sha(register),
         shards=len(doc["chunks"]),
@@ -127,13 +137,13 @@ def census():
             cohorts=len(reg),
             outcomes=outcomes,
             retained=retained,
-            awaiting_offer=retained - e["retained"],
+            pending_projection=drafts["records"],
             draft_only=drafts,
             review_revision="b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5",
         ),
         proof_supply=dict(
             inventory=inv,
-            verified_original=e["verified"],
+            verified_original=sum(v["verified"] for v in e.values()),
             offered_content=content,
             added_content=added["content"],
             excluded_content=content - added["content"],
@@ -149,7 +159,7 @@ def census():
         teacher_generation_per_hour=None,
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 5.671446157968603
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 6.038810608966742
         ),
         training=False,
         scoring=False,

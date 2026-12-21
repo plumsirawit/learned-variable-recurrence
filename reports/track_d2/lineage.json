@@ -583,6 +583,229 @@
     "exposure_claim": "conservative superset identity, no benchmark membership inference"
   },
   "incremental_candidate": {
+    "snapshot": "531f561ca3647d88410614dbc31fd8d4cb4bd7d6a0736ec474f749a3c5b010e4",
+    "parents": [
+      "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+      "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3",
+      "ab5943db569aff13819707b886417aaa0014fb5fe969ce3012ea6c80cf504d7c",
+      "029b2ec763d0ce72bad60339563e15e34c609bd8b5fa65136afe239a7f776ada",
+      "36b82ecfa59e406ba289fe7457320198a99ae899abec6b3e2b8c4dd2d89fd40f"
+    ],
+    "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "consumer": "6af3dd416222a1dd87af378010cb50de3a5cb2e14385371f9695158ad09910bc",
+    "producer": {
+      "init": "1ab3bc4001fe912d1cf8a11c899d8a77e0a0772a",
+      "longstd": "6fd23d8ba1f081c18a046696a3787047792b5b97",
+      "range": "fd589045186c63c2b6961738f13f5d83999aece8",
+      "stdmap": "fd589045186c63c2b6961738f13f5d83999aece8"
+    },
+    "evidence": {
+      "init": {
+        "manifest": "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3",
+        "decision": {
+          "admitted": 2870,
+          "audit": "efd9136268161bdc18ed66d96727463fce93661d8fba3c78c6ffd7dac0b3850e",
+          "batch": "e-original-init-20261221-01",
+          "duplicate_text": 19,
+          "files": {
+            "ancestry.jsonl": "9efd1b74f91aa2db18d2ba1ca39aa05b0b143b2db9ee3bf7c7845f69b74b7448",
+            "direct.jsonl": "f495e40f13b21f9de67a5f336fe28163281da41aac57e7284e37bbe8bad2ecfd"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 52831,
+              "input": 124135,
+              "records": 2870
+            },
+            "duplicate_text": {
+              "answer": 423,
+              "input": 762,
+              "records": 19
+            },
+            "outside_positive_subset": {
+              "answer": 8595,
+              "input": 22783,
+              "records": 531
+            }
+          },
+          "lexical_hold": 0,
+          "offer": "4a07a0c97677dc03a49fadce7967f86c9c0bed9793c438da5db6d94970923d96",
+          "operators": 81,
+          "parser": "430550bac1f301aeaee67c41cde5ed236a2e806947bff86e3673d9edb540c6b8",
+          "producer": "1ab3bc4001fe912d1cf8a11c899d8a77e0a0772a",
+          "release": false,
+          "replay": "54d243b401771c8b93dc3e20411f111c4f09f145de4e865804fbc500612a9398",
+          "retained": 2889,
+          "review": "GREEN",
+          "rights": "c4aab8105e6123fb8c3b5726c43e0abe11432241b0a1b3220c4ad0876221abaa",
+          "subset": "35d3296f00192d2e0478f41c9c449841727e62ac64ff412aee3d49acb12562ea",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 3420,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Exact original declaration bytes only. Retain upstream attribution, license and modification records in the pinned source graph. No commissioned teacher. Software and weights separate. Internal proof candidates only.",
+        "status": "candidate"
+      },
+      "range": {
+        "manifest": "ab5943db569aff13819707b886417aaa0014fb5fe969ce3012ea6c80cf504d7c",
+        "decision": {
+          "admitted": 517,
+          "audit": "de5984797a0e6be22a336ce3581b666e4e6267ab00052ff39837e404d373d24e",
+          "batch": "e-original-range-20261221-01",
+          "duplicate_text": 4,
+          "files": {
+            "ancestry.jsonl": "0c81fc6b591ab92a0781f6c0831f08006ed4b5fc1e75751e94cf99ba5141a324",
+            "direct.jsonl": "8f6ad6d78d8a5be5a3ab64d67fee37feb03606a2a9cf68810a846141672858a0"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 9794,
+              "input": 27286,
+              "records": 517
+            },
+            "duplicate_text": {
+              "answer": 195,
+              "input": 338,
+              "records": 4
+            },
+            "outside_positive_subset": {
+              "answer": 6492,
+              "input": 16857,
+              "records": 302
+            }
+          },
+          "lexical_hold": 0,
+          "offer": "f33a2daabcd0671d1e3a83263578572994955e3ba7c0727a7e2bc85eaa5a252b",
+          "operators": 318,
+          "parser": "406d023636307338a0b0324e68cf50633995b75424be176ce4e1cd0672277be5",
+          "producer": "fd589045186c63c2b6961738f13f5d83999aece8",
+          "release": false,
+          "replay": "de586fed1df29957f0b028ae525dc93ee2b4d7ee8901fd368547174965801f75",
+          "retained": 521,
+          "review": "GREEN",
+          "rights": "4439b7067d1f885d51d29671f1f95ffdd7a368f9c787bdfe979d5bec3e00c1b6",
+          "subset": "cd6b526f476ea6c54fe008b72663b54887665dc50c1f6db7bbf10026f82be723",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 823,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Exact original declaration bytes only. Retain upstream attribution, license and modification records in the pinned source graph. No commissioned teacher. Software and weights separate. Internal proof candidates only.",
+        "status": "candidate"
+      },
+      "stdmap": {
+        "manifest": "029b2ec763d0ce72bad60339563e15e34c609bd8b5fa65136afe239a7f776ada",
+        "decision": {
+          "admitted": 689,
+          "audit": "e8445b8604ed8def4d92574cb43551d3435ef53632f71f147714a57f3624da1a",
+          "batch": "e-original-stdmap-20261221-01",
+          "duplicate_text": 11,
+          "files": {
+            "ancestry.jsonl": "ebe8d2b104f824783724d98f78e9b11d389aa8c194bae0851647cc910768dcfe",
+            "direct.jsonl": "039a33f78da7ebb7981c0667863a07f135bd59f0750736147c4fb63f3869e006"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 12037,
+              "input": 37460,
+              "records": 689
+            },
+            "duplicate_text": {
+              "answer": 135,
+              "input": 304,
+              "records": 11
+            },
+            "outside_positive_subset": {
+              "answer": 40,
+              "input": 138,
+              "records": 3
+            }
+          },
+          "lexical_hold": 0,
+          "offer": "acd57a993af31d7b4a7d7d043edec4617eea4d6da0c4d04306717e264e19625b",
+          "operators": 31,
+          "parser": "6c851988d6b4b785510c3039d1fbe1504e487e266c16e52d3c3e0e130a0d3fcb",
+          "producer": "fd589045186c63c2b6961738f13f5d83999aece8",
+          "release": false,
+          "replay": "59014e9474fdecf1ff6be379cc0e2bbf47b0f18cb4aa224038491843213fc727",
+          "retained": 700,
+          "review": "GREEN",
+          "rights": "6eb972932f441ce00ba2e48697378e78c63512dc4067306a9cf5ab193af752af",
+          "subset": "066c69ea734ff1eae5ff6316b1c56e4d3197e03d841c7760dc90ea6b879b1a18",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 703,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Exact original declaration bytes only. Retain upstream attribution, license and modification records in the pinned source graph. No commissioned teacher. Software and weights separate. Internal proof candidates only.",
+        "status": "candidate"
+      },
+      "longstd": {
+        "manifest": "36b82ecfa59e406ba289fe7457320198a99ae899abec6b3e2b8c4dd2d89fd40f",
+        "decision": {
+          "admitted": 226,
+          "audit": "45f990d8cc04ca4272011e0d47fcfc46251851ddb927031fd09cff5621d85f37",
+          "batch": "e-original-longstd-20261221-01",
+          "duplicate_text": 0,
+          "files": {
+            "ancestry.jsonl": "95b9de50353b71e1db042967d9f8c776eefe7ffd4ad5a4613d44e7f123d5cc8e",
+            "direct.jsonl": "b0ba4401be291fd320b63b45c2788f2c78329617e8a6e0e8262b6c7c9bd7f8c5"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 16056,
+              "input": 19826,
+              "records": 226
+            },
+            "outside_positive_subset": {
+              "answer": 1445,
+              "input": 1079,
+              "records": 11
+            }
+          },
+          "lexical_hold": 0,
+          "offer": "5e920c372d5e0ae46e4c87fb9a7d26d192096671295853d1254f34e25c3618f1",
+          "operators": 5,
+          "parser": "f918937155c8b1f82b01ab0ca776fee7808ede4d4b07131c14d44d75a636856a",
+          "producer": "6fd23d8ba1f081c18a046696a3787047792b5b97",
+          "release": false,
+          "replay": "79d1868bb32176603095f490a2a23aade27ce0cda0cdb9af1ddb32075d5ef0db",
+          "retained": 226,
+          "review": "GREEN",
+          "rights": "12258305a6a63e7bd97562bf6cefa37ba66bb5291462d0766371c7a41d334e22",
+          "subset": "24610f062dc538dadbb10fd6d9c226236aa95f428127b5825af94451ad2b9d23",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 237,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Exact original declaration bytes only. Retain upstream attribution, license and modification records in the pinned source graph. No commissioned teacher. Software and weights separate. Internal proof candidates only.",
+        "status": "candidate"
+      }
+    },
+    "census": "1326189fc32fb8caf924ab1d1cfdc65cbb15e57ae59741e58865656686210fb0",
+    "teacher": null,
+    "modifications": "Original declaration bytes with exact syntax boundary. Remove repeated visible text. Frozen v7 tokenization. Per-file attributed upstream licenses retained in the E graph.",
+    "direct_parent": "screened v7, unchanged",
+    "software": "separate",
+    "weights": null,
+    "training_authorization": false,
+    "release_approved": false
+  },
+  "initial_proof_append": {
     "snapshot": "6549b17b225b8ee2c0d45a21da2f993f24e66e6b5b8976bee6f85332221febdd",
     "parents": [
       "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",

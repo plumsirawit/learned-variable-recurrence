@@ -18,39 +18,56 @@ from .custody_run import ROOT, OUT, active, private, runtime
 from .f2_data import formal
 from .f2_pack import packed_batch
 
-E_PIN = "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3"
-E_REV = "5d8e4f7ed43c72b5158f07b6cc19c81951056a8dbf7e4ca623cd001f7fd46140"
-E_LINEAGE = "88e1d9cc4ad0acea1b5c21c8e5debd6dc382b99c63ebe00a7e2254ae22012372"
+REGISTRY = json.loads(Path(__file__).with_name("positive_proofs.json").read_bytes())
+OFFERS = REGISTRY["offers"]
+E_REV = REGISTRY["consumer"]
 E = ROOT.parent / "lvr-e-private"
 BASE = OUT / "screened_a"
 ROLES = ["source", "whole", "segment"]
 
 
+def paths(label):
+    if label == "init":
+        return (E / "admit_b", E / "admit_c")
+    require(label in ("range", "longstd", "longmore", "stdmap", "fields"))
+    return (E / f"admit_{label}_c", E / f"admit_{label}_d")
+
+
 def guard():
     active()
-    for p in (BASE, E, E / "admit_b", E / "admit_c"):
+    for p in (BASE, E, *(p for label in OFFERS for p in paths(label))):
         require(not any((p / k).exists() for k in ("STOP", "REVOKED")))
     lineage = ROOT.parent / "lvr-track-e/reports/track_e/lineage.json"
     graph = json.loads(lineage.read_bytes())
-    require(sha256(shards.encode(graph["original_proof_01"])).hexdigest() == E_LINEAGE)
-    require(E_PIN not in graph.get("revoked", []))
+    for entry in OFFERS.values():
+        review = graph[entry["key"]]
+        require(sha256(shards.encode(review)).hexdigest() == entry["commitment"])
+        require(review["status"] == "candidate" and review["manifest"] == entry["pin"])
+        require(entry["pin"] not in graph.get("revoked", []))
 
 
 def verified():
     guard()
     runtime()
     _, m = screened_verify.confirm(BASE)
-    for folder in (E / "admit_b", E / "admit_c"):
-        receipt = private(folder / "manifest.json")
-        require(sha(receipt) == E_PIN)
-        e = json.loads(receipt.read_bytes())
-        require(
-            e["review"] == "GREEN" and e["uses"] == ["proof_supervision"] and e["teacher"] is None
-        )
-        require(not e["training"] and not e["release"] and e["vocab_measurement"] == m["tokenizer"])
-        for k, pin in e["files"].items():
-            require(sha(private(folder / k)) == pin)
-    return m, e
+    admitted = {}
+    for label, entry in OFFERS.items():
+        for folder in paths(label):
+            receipt = private(folder / "manifest.json")
+            require(sha(receipt) == entry["pin"])
+            e = json.loads(receipt.read_bytes())
+            require(
+                e["review"] == "GREEN"
+                and e["uses"] == ["proof_supervision"]
+                and e["teacher"] is None
+            )
+            require(
+                not e["training"] and not e["release"] and e["vocab_measurement"] == m["tokenizer"]
+            )
+            for k, pin in e["files"].items():
+                require(sha(private(folder / k)) == pin)
+        admitted[label] = e
+    return m, admitted
 
 
 def valid(row, i):
@@ -58,7 +75,14 @@ def valid(row, i):
     require(k in (["whole"] if i else ROLES) and sha256((x + y).encode()).hexdigest() == uid)
     for text in [x, y] if k != "source" else [x]:
         # Only the pinned, replayed original E offer has operator exceptions.
-        require(formal(re.sub(r"<\||\|>", "f", text) if i else text))
+        if i:
+            label = list(OFFERS)[i - 1]
+            text = re.sub(r"<\||\|>", "f", text)
+            if label == "range":
+                text = re.sub(r"(?<=[\w)*<])\.\.\.(?=[\w(=*<])", "ff", text)
+            if label == "stdmap":
+                text = text.replace("]'h'", "]h")
+        require(formal(text))
     require(bool(y) == (k != "source"))
 
 
@@ -114,14 +138,16 @@ def verify_read(root, pin, m):
 
 
 def build(label):
-    require(label in ("scale_c", "scale_d"))
+    require(label in ("scale_e", "scale_f"))
     m, e = verified()
     tok = Tokenizer.from_file(str(BASE / "tokenizer.json"))
-    paths = [BASE / "direct.jsonl", E / "admit_b/direct.jsonl"]
+    files = [BASE / "direct.jsonl", *(paths(k)[0] / "direct.jsonl" for k in OFFERS)]
 
     def blocks(i, pos):
-        yield from stream(paths[i], i, tok, m["controls"], pos)
-        require(sha(paths[i]) == [m["records"], e["files"]["direct.jsonl"]][i])
+        yield from stream(files[i], i, tok, m["controls"], pos)
+        require(
+            sha(files[i]) == [m["records"], *(r["files"]["direct.jsonl"] for r in e.values())][i]
+        )
 
     config = dict(
         roles=ROLES,
@@ -133,11 +159,11 @@ def build(label):
         training=False,
         release=False,
     )
-    parents = [screened_verify.CURRENT, E_PIN]
+    parents = [screened_verify.CURRENT, *(r["pin"] for r in OFFERS.values())]
     root = ROOT / label
     start = monotonic()
-    if label == "scale_c":
-        first, _ = shards.append(root, config, parents[:1], blocks, guard)
+    if label == "scale_e" and not (root / "catalog.sqlite").exists():
+        first, _ = shards.append(root, config, parents[:2], blocks, guard)
         print("base", first, flush=True)
     pin, doc = shards.append(root, config, parents, blocks, guard)
     t = monotonic()

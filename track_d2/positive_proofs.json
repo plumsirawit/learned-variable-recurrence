@@ -1,0 +1,25 @@
+{
+  "consumer": "6af3dd416222a1dd87af378010cb50de3a5cb2e14385371f9695158ad09910bc",
+  "offers": {
+    "init": {
+      "key": "original_proof_01",
+      "commitment": "88e1d9cc4ad0acea1b5c21c8e5debd6dc382b99c63ebe00a7e2254ae22012372",
+      "pin": "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3"
+    },
+    "range": {
+      "key": "proof_range",
+      "commitment": "a795aed8ff1a20740005ba02184f7f83264456c24bfcea37d4082bb97e22d2ba",
+      "pin": "ab5943db569aff13819707b886417aaa0014fb5fe969ce3012ea6c80cf504d7c"
+    },
+    "stdmap": {
+      "key": "proof_stdmap",
+      "commitment": "4e8a13ccbb8abafd09a37890206ce33088b286f77aec532364e38ee270794596",
+      "pin": "029b2ec763d0ce72bad60339563e15e34c609bd8b5fa65136afe239a7f776ada"
+    },
+    "longstd": {
+      "key": "proof_longstd",
+      "commitment": "8a6157473af353981bf00d79ba5e2926afd76886865334454abec1cc6caba311",
+      "pin": "36b82ecfa59e406ba289fe7457320198a99ae899abec6b3e2b8c4dd2d89fd40f"
+    }
+  }
+}
