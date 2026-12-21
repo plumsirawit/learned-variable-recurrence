@@ -1,3 +1,5 @@
+> **21 December 2026 · [Morning handoff](night/MORNING.md).** Internal eligibility restored under the AI-origin amendment. The [pilot request](CONTAMINATION.md) is limited to the 3,431 staged entries in producer manifest 607d8dc6. No protected materials opened and no new training, scoring or release.
+
 > **21 December 2026 · [Current coverage and producer request](night/COVERAGE.md).** The [v6 candidate](night/SYNTAX.md) has 6,844 complete tactic chains. All 11,420 tested boundaries in 3,446 multi-step proofs matched. The proposed 3,431-member Init and Batteries audit requires [separate approval](CONTAMINATION.md). Zero new families or model uses authorized.
 
 > **21 December 2026 · [Syntax-corrected candidate v6](night/SYNTAX.md).** 3,060,919 dense content tokens, 15,074 portable proofs and 729,858 labels including overlaps. Seed 29 remains closed. Its original masks counted 1,385 statement tokens in 32 proof responses. No F2 or licensing breach established by that finding. No student scoring or protected access. [Training-only calibration](night/CALIBRATION.md) · [Limited access proposal](CONTAMINATION.md).
