@@ -103,9 +103,12 @@
   },
   "screened_offers": {
     "register": "screening2.json",
-    "sha256": "a548c8a86ef48e72457bd84c37e2a3d38ca7381300e186b9d4d562f7481f73ac",
+    "sha256": "eeb56d549a0fc0613cadafca2069e8bc9522940fea12741d15d4fc180b8b830b",
     "representation": "digest_only",
-    "eligibility": "pending objective-specific rights and local evidence",
-    "student_uses": []
+    "eligibility": "unapproved producer drafts. No student uses.",
+    "student_uses": [],
+    "review": "evidence2.json",
+    "review_digest": "01cb5349f43720931705e833cd025e4d424e5e970bb3faca2b37d63838efca69",
+    "source_policy": "candidate-only Apache-2.0 notices and root license bytes checked. No commissioned generation. Preserve modifications, known upstream assistance and teacher status."
   }
 }

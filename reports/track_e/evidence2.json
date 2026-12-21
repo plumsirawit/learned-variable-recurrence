@@ -1,0 +1,95 @@
+{
+  "schema": "evidence-review/1",
+  "producer": [
+    "c82ccca",
+    "44b1355"
+  ],
+  "inputs": [
+    {
+      "manifest": "08715e2f72aae94ff582b66cb42964c196a425f58cff20371b0a5b9bf454a78f",
+      "files": [
+        {
+          "bytes": 3121004,
+          "path": "crosswalk.json.xz",
+          "sha256": "0d673a934d0eff1fe10fbf72f948700eeda5251123f09f4501d4993ce0e72e9d",
+          "uncompressed_bytes": 21843306,
+          "uncompressed_sha256": "ebee0df77f038235375f38f333232841495bde3e1f7d2adb39f913463a5be7a1"
+        }
+      ],
+      "uses": []
+    },
+    {
+      "manifest": "708785d0d251a5b9982cdb01f6502aa69ba5f67dd4508886a07dc241d8c27a1e",
+      "files": [
+        {
+          "bytes": 705328,
+          "path": "crosswalk2.json.xz",
+          "sha256": "1a967b7ff446e62f84c00e428def833bd9e79ed3d66a84463ddd4fa0591342b1",
+          "uncompressed_bytes": 7213226,
+          "uncompressed_sha256": "0fc388a5f09c6d2d0cc6965c77a7d6be9d3af8970cc994bcf6b549336c79ac8b"
+        }
+      ],
+      "uses": []
+    }
+  ],
+  "checks": {
+    "affine": {
+      "bound": 245
+    },
+    "fields": {
+      "bound": 177,
+      "hold_pipe": 2,
+      "lexical_pass": 9,
+      "proof_bytes": 383,
+      "reconstructed": 11
+    },
+    "init": {
+      "bound": 3420,
+      "context": 11,
+      "hold_pipe": 81,
+      "lexical_pass": 2808,
+      "proof_bytes": 139289,
+      "reconstructed": 2889
+    },
+    "local": {
+      "boundary_matches": 4007,
+      "combined": 4007,
+      "eligible_draft_bytes": 171377,
+      "fields_hold_pipe": 2,
+      "fields_lexical_pass": 9,
+      "init_hold_pipe": 76,
+      "init_lexical_pass": 2760,
+      "lexical_and_boundary": 3578,
+      "range_hold_ellipsis": 310,
+      "range_hold_pipe": 10,
+      "range_lexical_pass": 201,
+      "source_profile": 4007,
+      "stdmap_hold_pipe": 31,
+      "stdmap_lexical_pass": 608,
+      "type_matches": 4121,
+      "unresolved": 114
+    },
+    "range": {
+      "bound": 823,
+      "context": 15,
+      "hold_ellipsis": 310,
+      "hold_pipe": 10,
+      "lexical_pass": 201,
+      "proof_bytes": 10366,
+      "reconstructed": 521
+    },
+    "stdmap": {
+      "bound": 703,
+      "hold_pipe": 31,
+      "lexical_pass": 669,
+      "proof_bytes": 27017,
+      "reconstructed": 700
+    }
+  },
+  "consumer": "990c8aef73e89071c64dd919370b1d7902838f699a4a61e468a9bfe1fb3a1675",
+  "observer": "931b0341c412118566038701203b31a173f4e80173e0ab0d78c22c5e344b2959",
+  "reserved_input": null,
+  "training_authorization": false,
+  "release_approved": false,
+  "student_uses": []
+}

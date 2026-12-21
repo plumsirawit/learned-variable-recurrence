@@ -42,3 +42,9 @@ The [offline verifier](pilot_receipt.py) is separate from Parquet intake. Run `/
 ### Recurring screening metadata only
 
 Run `python -m track_e.digest_offer ABSOLUTE_PRIVATE_FOLDER PUBLISHED_MANIFEST_SHA256` with the GitHub commitment from the reviewed producer revision. The private directory holds exactly the manifest and one gzip file. Verify the producer ancestry, source revisions, original staging and review evidence separately. The commitment returned for the sorted (handle, binding, family, role) tuples must join the D2 receipt. Partition large transfers into independent immutable batches before the 512 MiB decoded file bound. There is no student loader or admission path for this metadata. Retain the older one-off receipt only as historical synthetic evidence.
+
+### Private evidence review
+
+The five-cohort snapshot is pinned by [the register](../reports/track_e/screening2.json). The check uses local source files on zahedi. Verify the D2 host guard, STOP files, revision and runtime pins first. Build CheckStatement.lean using the pinned Lean compiler with C output and leanc -rdynamic -O2. The private executable checksum is fixed in evidence_join.py. Use an empty private destination for rebuilds and retain prior binaries. A changed build needs a new verified pin.
+
+Run the evidence_join module with arguments for the private E store, candidate-only sidecar directory, pinned D2 runtime root and training frontier manifest. It expects evidence_a and evidence_b directories containing the corresponding immutable producer commitments, and private positive subsets in screening2. It emits aggregate counts. The worker receives candidate declarations only after positive subset selection and source byte verification. It runs without network or a writable training mount, parses command boundaries without executing the source and reads compiled theorem types. Draft joins do not create training records. Never concatenate this metadata with student data.
