@@ -29,6 +29,16 @@ class Demo(unittest.TestCase):
         self.assertTrue(clipped([2.0] * 154, 154))
         self.assertFalse(clipped([2.0] * 149 + [0.9] * 5, 154))
 
+    def test_review(self):
+        from .demo import review_alarm
+
+        self.assertFalse(review_alarm([2.0] * 155, 155))
+        self.assertTrue(review_alarm([2.0] * 154 + [22.0], 155))
+        self.assertTrue(review_alarm([2.0] * 135 + [5.0] * 20, 155))
+        self.assertTrue(review_alarm([2.0] * 55 + [0.0] * 1 + [2.0] * 95 + [0.0] * 4 + [2.0], 156))
+        with self.assertRaises(ValueError):
+            review_alarm([2.0] * 154, 154)
+
     def test_safety(self):
         finite = torch.stack(torch._foreach_norm([torch.ones(2, 3), torch.zeros(())], float("inf")))
         self.assertTrue(bool(torch.isfinite(finite).all()))

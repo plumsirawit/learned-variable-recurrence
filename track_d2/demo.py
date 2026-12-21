@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 import subprocess
 import time
+import sys
+from statistics import median
 
 import numpy as np
 import torch
@@ -258,7 +260,16 @@ def save(name, spec, step, g, schedule, previous, images, model, opt, norms):
     return key
 
 
-def worker(rank, phase, parent, stop, spec):
+def review_alarm(norms, end):
+    # A new crossing is a new episode. For the reviewed, ongoing episode,
+    # monitor both peak and central tendency on every additional update.
+    if end <= 154 or end > LAST or len(norms) != end:
+        raise ValueError("outside reviewed interval")
+    crossing = clipped(norms, end) and not clipped(norms[:-1], end - 1)
+    return crossing or norms[-1] > 21.31 or median(norms[-20:]) > 4.66
+
+
+def worker(rank, phase, parent, stop, spec, prior_spec=None):
     guard()
     g, m, schedule = plan()
     dev = torch.device("cuda", rank)
@@ -278,7 +289,7 @@ def worker(rank, phase, parent, stop, spec):
         images = {}
         norms = []
         if parent:
-            state, images, prev = read_image(parent, spec, g, schedule)
+            state, images, prev = read_image(parent, prior_spec or spec, g, schedule)
             begin = state["step"]
             base.load_state_dict(state["model"])
             opt.load_state_dict(state["optimizer"])
@@ -286,6 +297,8 @@ def worker(rank, phase, parent, stop, spec):
             torch.cuda.set_rng_state(state["cuda_rng"], dev)
             norms = state["norms"]
             del state
+        if prior_spec and (begin != 154 or parent != "pause" or phase != "completed" or stop != LAST):
+            raise ValueError("wrong continuation")
         if not begin < stop <= LAST:
             raise ValueError("stage")
         limit = torch.cuda.get_device_properties(dev).total_memory * 0.85
@@ -324,7 +337,7 @@ def worker(rank, phase, parent, stop, spec):
             if not bool(finite) or int(peak[1]) > limit:
                 raise ValueError("state or memory")
             end = step + 1
-            pause = clipped(norms, end)
+            pause = review_alarm(norms, end) if prior_spec else clipped(norms, end)
             if rank == 0:
                 print(
                     json.dumps(
@@ -337,6 +350,7 @@ def worker(rank, phase, parent, stop, spec):
                             seconds=time.monotonic() - start,
                             peak=peak.tolist(),
                             pause=pause,
+                            clip_window=clipped(norms, end),
                         )
                     ),
                     flush=True,
@@ -344,7 +358,11 @@ def worker(rank, phase, parent, stop, spec):
             if end == stop or end in (DENSE, DENSE + 100) or pause:
                 dist.barrier(device_ids=[rank])
                 if rank == 0:
-                    name = "pause" if pause else phase if end == stop else "step" + str(end)
+                    name = (
+                        ("alarm" if prior_spec else "pause")
+                        if pause
+                        else phase if end == stop else "step" + str(end)
+                    )
                     prev = save(name, spec, end, g, schedule, prev, images, base, opt, norms)
                 dist.barrier(device_ids=[rank])
             if pause:
@@ -373,5 +391,36 @@ def run():
     print(json.dumps(dict(outcome="review" if (DEST / "pause.pt").exists() else "finished")), flush=True)
 
 
+def continuation():
+    guard()
+    spec = specification()
+    old = json.loads((DEST / "spec.json").read_bytes())
+    review = Path("reports/track_d2/demo/clip_review.json")
+    signed = json.loads(Path("reports/track_d2/demo/pause.json").read_bytes())
+    if (
+        old != signed["spec"]
+        or old["git"] != "8d15d0b875a093cbf4b7ddc1dcac39d1960890de8bd721bc4aa51f1bbd9331b2"
+        or sha(DEST / "pause.pt") != "2b8b1df9676148a7b413256323441a44fe8a72dbdae8cd36c80c92722b858899"
+        or sha(DEST / "pause.rights.json")
+        != "fd743df305c99bb74f0f7be73e282e3bb787dcbc545de752333f30affe43852d"
+        or sha(ROOT / "demo29.log") != signed["raw_log_sha256"]
+        or not signed["all_finite"]
+        or sha(review) != "c5830d43fec6cb6f661b36589dab15756aa2ebf23568274b7d28b58bb0e2f869"
+    ):
+        raise ValueError("reviewed parent or decision drift")
+    if {**spec, "software": old["software"], "git": old["git"]} != old:
+        raise ValueError("training specification drift")
+    spec.update(review=sha(review), original=old["git"])
+    write(DEST / "reviewed.json", spec)
+    print(json.dumps(dict(continuation=spec)), flush=True)
+    mp.spawn(worker, args=("completed", "pause", LAST, spec, old), nprocs=WORLD)
+    print(json.dumps(dict(outcome="review" if (DEST / "alarm.pt").exists() else "finished")), flush=True)
+
+
 if __name__ == "__main__":
-    run()
+    if sys.argv[1:] == ["reviewed"]:
+        continuation()
+    elif not sys.argv[1:]:
+        run()
+    else:
+        raise ValueError("unknown invocation")

@@ -1,0 +1,27 @@
+{
+  "windows": [
+    {
+      "clips": 50,
+      "median_norm": 2.3104785680770874,
+      "max_norm": 10.6549072265625,
+      "weighted_training_loss": 4.44311952588444
+    },
+    {
+      "clips": 50,
+      "median_norm": 2.330052375793457,
+      "max_norm": 6.480380058288574,
+      "weighted_training_loss": 4.3522703665194555
+    }
+  ],
+  "sft_1_to_100": {
+    "relative_l2": 0.0206174532656042,
+    "max_tensor_relative_l2": 0.08870955102966041
+  },
+  "sft_101_to_124": {
+    "relative_l2": 0.0035608538320609463,
+    "max_tensor_relative_l2": 0.018461640918240013
+  },
+  "slots": 104,
+  "counter": 124,
+  "lr": 1.1486262458121061e-05
+}

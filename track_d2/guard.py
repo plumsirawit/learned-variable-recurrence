@@ -62,11 +62,12 @@ def require_gpu_admission():
 
 
 def main():
-    if sys.argv[1:] != ['demo29']:
+    continuation = sys.argv[1:] == ['demo29-reviewed']
+    if not continuation and sys.argv[1:] != ['demo29']:
         require_gpu_admission()
     if CUTOFF-time.time() < 3000:
         raise RuntimeError('insufficient reservation')
-    if (ROOT / 'demo29').exists():
+    if (ROOT / 'demo29').exists() != continuation or (ROOT/'demo29'/'reviewed.json').exists():
         raise RuntimeError('one run only')
     check()
     os.umask(0o077)
@@ -82,6 +83,8 @@ def main():
         raise RuntimeError('GPU budget')
     if seconds < 900:
         raise RuntimeError('insufficient remaining budget')
+    if continuation:
+        seconds = min(seconds, 300)
     start = time.monotonic()
     def log(**row):
         with journal.open('a') as f:
@@ -100,7 +103,8 @@ def main():
         env = dict(os.environ, D2_GUARD='demo29', CUDA_VISIBLE_DEVICES='0,1,2', OMP_NUM_THREADS='2',
                    OPENBLAS_NUM_THREADS='1', CUBLAS_WORKSPACE_CONFIG=':4096:8',
                    CUDA_CACHE_PATH=str(ROOT/'cuda'), TORCH_HOME=str(ROOT/'torch'))
-        process = subprocess.Popen([sys.executable, '-m', 'track_d2.demo'],
+        args = ['reviewed'] if continuation else []
+        process = subprocess.Popen([sys.executable, '-m', 'track_d2.demo', *args],
                                    env=env, start_new_session=True)
         while process.poll() is None:
             check()
