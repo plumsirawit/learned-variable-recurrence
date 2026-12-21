@@ -1,6 +1,10 @@
+## 21 December 2026 · Recurring custody amendment, effective immediately
+
+The existing zahedi operator is the designated D2/E screening custodian and technical administrator. [Current procedure](reports/track_d2/CONTAMINATION.md) supersedes older administrative gates. Prepare and match answer-free benchmark statements and types only in an isolated deterministic process. Log automated access and any necessary manual review of suspicious answer-free pairs. No screening material in student, training, generation or retrieval paths. No benchmark scoring, optimizing, training campaigns or weight release. Keep uncertainty quarantined and admit only verified GREEN F2 candidates with provenance and a clean screen. Ribeiro owns acquisition and verification. No separate agents, host, appointment, one-shot limit, seven-day window or individual batch approval. Preserve STOPs and hardware limits.
+
 ## Current supervision layout · 21 December 2026
 
-Use [syntax-confirmed v6](reports/track_d2/night/SYNTAX.md) and its verifier for further internal data planning. Earlier masks are historical. Bind the proof boundary to the outer Lean value operator and reject unresolved cases. This adds no training, release or evaluation authority. [Calibration](reports/track_d2/night/CALIBRATION.md) used training assignments only. Independent protected screening still requires the [specific owner decision](reports/track_d2/CONTAMINATION.md).
+Use [syntax-confirmed v6](reports/track_d2/night/SYNTAX.md) and its verifier for further internal data planning. Earlier masks are historical. Bind the proof boundary to the outer Lean value operator and reject unresolved cases. This adds no training, release or evaluation authority. [Calibration](reports/track_d2/night/CALIBRATION.md) used training assignments only. Apply the current custody amendment.
 
 ## Owner amendment · 21 December 2026 05:31 UTC · Effective immediately
 

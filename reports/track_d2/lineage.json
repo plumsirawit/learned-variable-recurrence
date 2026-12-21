@@ -554,5 +554,14 @@
     "protected_access": false,
     "training_authorization": false,
     "release_approved": false
+  },
+  "screening_policy": {
+    "authority": "owner-zahedi-recurring-2026-12-21",
+    "policy": "CONTAMINATION.md",
+    "manual": "necessary suspicious answer-free pairs with exposure record only",
+    "student_visible": false,
+    "protected_scoring": false,
+    "training_authorization": false,
+    "release_approved": false
   }
 }
