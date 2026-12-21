@@ -1,0 +1,2 @@
+{"seed": 1, "track": "auto", "steps": 30000, "bs": 64, "warmup": 1000, "eval_every": 5000, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "loop": {"pre": 1, "core": 2, "coda": 1, "r": 3, "ln": true}, "lr": 0.001, "name": "rln_s1_R_ln_lr0.001_s1", "compile": true}
+{"seed": 2, "track": "auto", "steps": 30000, "bs": 64, "warmup": 1000, "eval_every": 5000, "goal_max": 1200, "device": "cuda", "threads": 2, "vram_frac": 0.3, "loop": {"pre": 1, "core": 2, "coda": 1, "r": 3, "ln": true}, "lr": 0.001, "name": "rln_s1_R_ln_lr0.001_s2", "compile": true}

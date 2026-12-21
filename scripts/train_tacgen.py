@@ -212,6 +212,8 @@ class TacGen(nn.Module):
             L = loop["pre"] + loop["core"] + loop["coda"]
             self.r_now = self.r_eval = loop["r"]
         self.blocks = nn.ModuleList(Block(d, h, ffn) for _ in range(L))
+        if loop and loop.get("ln"):               # 21 Dec (interface series): LayerNorm the carried state after each core pass
+            self.loop_ln = nn.LayerNorm(d)
         self.ln = nn.LayerNorm(d)
         self.head = nn.Linear(d, nv, bias=False)
         self.head.weight = self.emb.weight
@@ -301,8 +303,21 @@ class TacGen(nn.Module):
             if self.struct is not None:
                 cau = cau & self.struct_mask(ids)
             mask = (cau | torch.eye(T, dtype=torch.bool, device=ids.device)[None])[:, None]
-        for b in self.block_seq():
-            x = b(x, self.rope, mask=mask) if mask is not None else b(x, self.rope)
+        if self.loop and self.loop.get("ln"):
+            a, nb = self.loop["pre"], self.loop["core"]; bl = list(self.blocks)
+            r = self.r_now if self.training else self.r_eval
+            run = lambda b, x: b(x, self.rope, mask=mask) if mask is not None else b(x, self.rope)
+            for b in bl[:a]:
+                x = run(b, x)
+            for _ in range(r):
+                for b in bl[a:a + nb]:
+                    x = run(b, x)
+                x = self.loop_ln(x)
+            for b in bl[a + nb:]:
+                x = run(b, x)
+        else:
+            for b in self.block_seq():
+                x = b(x, self.rope, mask=mask) if mask is not None else b(x, self.rope)
         x = self.ln(x)
         return (self.head(x), x) if hidden else self.head(x)
 

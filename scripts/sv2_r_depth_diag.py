@@ -82,6 +82,8 @@ with torch.no_grad():
         for t in range(1, R + 1):
             for b in bl[pre:pre + core]:
                 x = b(x, m.rope)
+            if L.get("ln"):
+                x = m.loop_ln(x)
             hs.append(x)
             y = x
             for b in bl[pre + core:]:
