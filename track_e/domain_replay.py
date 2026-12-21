@@ -29,7 +29,14 @@ WAVE_EVIDENCE = [
 MID = "c12f117a989089adef32b15d9ccac48d51c639e34274c142783a1c3133bd4cf1"
 MID_DRAFT = "73a84e0f3eb2bef9ee571268053f6002fd56bdb7e0cb2540f7ba16b52274047f"
 MID_EVIDENCE = [("n", 14, 3, "9b69e7051e1205fbc04df81467104c55a329bc8e90ed81c3f1f82c1e974b1945")]
+FRONT = "9a09aaca2602ee14f0112fb72d95b96be51255c6db3d7467168a363118fb6608"
+FRONT_DRAFT = "0f797caf1340f1e5a4002be4e4ce2c8e1ffa6f7c9c170e37bcac2e4253858fbf"
+FRONT_EVIDENCE = [
+    ("o", 15, 2, "757ebe94f0a3e38b4923be891a4c274534a46c925bf1f2827a0ba5f014defc5b")
+]
 WAVE_ALIASES = {
+    "frontorder0": "frontordera",
+    "frontorder1": "frontorderb",
     "wideorder0": "wideordera",
     "wideorder1": "wideorderb",
     "wideorder2": "wideorderc",
@@ -75,6 +82,7 @@ def selected_rows(folder, private, slot, entry, cohort, seen):
 
 def run(base, private, accepted, manifest, vocab, dest, profile="domain"):
     profiles = {
+        "front": (FRONT, FRONT_EVIDENCE, 34, "screening9.json"),
         "domain": (REGISTER, EVIDENCE, 9, "screening5.json"),
         "wave": (WAVES, WAVE_EVIDENCE, 15, "screening6.json"),
         "mid": (MID, MID_EVIDENCE, 31, "screening8.json"),
@@ -133,11 +141,15 @@ def run(base, private, accepted, manifest, vocab, dest, profile="domain"):
             work,
             dict(register=register, frontier=ej.FRONTIER, profile=profile + "-draft", uses=[]),
         )
-    if profile == "mid":
+    if profile in ("mid", "front"):
         from .original import REPLAY
 
-        audit = pinned(receipt, MID_DRAFT)
-        check(audit["tool"] == REPLAY and audit["profile"] == "mid-draft" and audit["uses"] == [])
+        audit = pinned(receipt, MID_DRAFT if profile == "mid" else FRONT_DRAFT)
+        check(
+            audit["tool"] == REPLAY
+            and audit["profile"] == profile + "-draft"
+            and audit["uses"] == []
+        )
         check(not audit["differences"] and audit["modules"] == {"ok": len(work)})
     elif profile == "wave":
         from .original import REPLAY

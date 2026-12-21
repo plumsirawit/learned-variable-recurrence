@@ -19,9 +19,18 @@ LONG_EVIDENCE = "b53cffb9136eb96ab8983a26d2ba09947dde7f355561e284ea280af21cc7c49
 LONG_SLOTS = {"distlongpilot": 29, "distlongb": 30}
 
 
+EXTRA_REGISTER = "d39ccb2c07449d13aedcf6a002976f6e20be27cb2bfc29960cac52625d2d0e37"
+EXTRA_EVIDENCE = "cf156b4331af2666e5c13b91b999225f215ea26b7b77a7c105ca50841d65e02b"
+EXTRA_SLOTS = {"extralane5": 36}
+
+
 def run(base, private, accepted, vocab, dest, label):
     reports = Path(__file__).resolve().parents[1] / "reports/track_e"
-    if label in LONG_SLOTS:
+    if label in EXTRA_SLOTS:
+        slots, total, register, evidence = EXTRA_SLOTS, 19, EXTRA_REGISTER, EXTRA_EVIDENCE
+        reg = pinned(reports / "screening10.json", register)
+        cohorts = ej.archive(private / "evidence_p", evidence, "crosswalk16.json.xz", 1)
+    elif label in LONG_SLOTS:
         slots, total, register, evidence = LONG_SLOTS, 53, LONG_REGISTER, LONG_EVIDENCE
         reg = pinned(reports / "screening7.json", register)
         cohorts = ej.archive(private / "evidence_m", evidence, "crosswalk13.json.xz", 2)
@@ -35,7 +44,7 @@ def run(base, private, accepted, vocab, dest, label):
     check(set(by_batch) == {r["offer"]["batch_id"] for r in reg.values()})
     seen = set()
     for name, slot in slots.items():
-        folder = accepted / name
+        folder = accepted / ("extralanef" if name == "extralane5" else name)
         entry = reg[name]
         selected = screen_subset.load(
             folder, private / f"screening2/additional{slot}.json", entry

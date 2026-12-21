@@ -6,7 +6,7 @@ import os
 import sys
 
 from .digest_offer import check, pin
-from .domain_replay import REGISTER, WAVES, WAVE_DRAFT
+from .domain_replay import REGISTER, WAVES, WAVE_DRAFT, MID, MID_DRAFT
 from .original import pinned, profile
 from .selective import DOMAIN_DRAFT, long_draft, dist
 
@@ -81,6 +81,15 @@ def reconcile(private, group="domain"):
         reg = pinned(reports / "screening7.json", dist.LONG_REGISTER)
         check(reg.keys() == dist.LONG_SLOTS.keys())
         records, grants = 53, 4
+    elif group == "mid":
+        register, replay = MID, MID_DRAFT
+        producer = "63a812919dd4e78feda09182b26661ce48f6c7f1"
+        reg = pinned(reports / "screening8.json", register)
+        draft = pinned(
+            private / "mid_a/result.json",
+            "9159d42ef8790b7c1649de8faebeac903d6c95fbd4bad8af7ca0c505be84f0da",
+        )
+        records, grants = 6, 4
     elif group == "wave":
         register, replay = WAVES, WAVE_DRAFT
         producer = "2be35105454da4ff73642cd6f6971014732c4237"

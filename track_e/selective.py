@@ -58,39 +58,39 @@ def selection(private, accepted, label):
         )
         check(len(allowed) == len(ids) == reg["retained"] and not reg["uses"])
         return result["replay"], ids, reg, cohort, allowed
-    wave_entries = pinned(reports / "screening6.json", domains.WAVES)
-    wave = label in wave_entries
-    if wave:
-        check(wave_entries[label]["retained"] > 0)
-        draft, jobs, kind = domains.WAVE_DRAFT, ("waves_a", "waves_b"), "wave-draft"
-        slot = list(wave_entries).index(label) + 15
-    elif label == "fields":
+    if label == "fields":
         draft, jobs, kind = DRAFT, ("draft_a", "draft_b"), "draft"
         slot = 0
     else:
-        draft, jobs, kind = DOMAIN_DRAFT, ("domains_a", "domains_b"), "domain-draft"
-        entries = pinned(reports / "screening5.json", domains.REGISTER)
-        check(label in entries and entries[label]["retained"] > 0)
-        slot = list(entries).index(label) + 9
+        profiles = [
+            (5, domains.REGISTER, domains.EVIDENCE, 9, DOMAIN_DRAFT, "domains", "domain"),
+            (6, domains.WAVES, domains.WAVE_EVIDENCE, 15, domains.WAVE_DRAFT, "waves", "wave"),
+            (8, domains.MID, domains.MID_EVIDENCE, 31, domains.MID_DRAFT, "mid", "mid"),
+        ]
+        matches = []
+        for number, registry, files, start, receipt, directory_name, scope in profiles:
+            entries = pinned(reports / f"screening{number}.json", registry)
+            if label in entries:
+                matches.append((entries, registry, files, start, receipt, directory_name, scope))
+        check(len(matches) == 1)
+        entries, register, evidence, first, draft, name, scope = matches[0]
+        check(entries[label]["retained"] > 0)
+        jobs, kind = (name + "_a", name + "_b"), scope + "-draft"
+        slot = list(entries).index(label) + first
     for job in jobs:
+        check(not any((private / job / flag).exists() for flag in ("STOP", "REVOKED")))
         audit = pinned(private / job / "receipt.json", draft)
         check(audit["tool"] == REPLAY and audit["profile"] == kind and not audit["uses"])
         ids = set(pinned(private / job / "ids.json", audit["ids"]))
         check(len(ids) == audit["count"])
-    if wave:
-        check(audit["frontier"] == ej.FRONTIER and audit["register"] == domains.WAVES)
-        reg = wave_entries[label]
-        cohort = domains.sources(private, wave_entries, domains.WAVE_EVIDENCE)[
-            reg["offer"]["batch_id"]
-        ]
-    elif label == "fields":
+    if label == "fields":
         reg = pinned(reports / "screening2.json", audit["register"])[label]
         archive = ej.archive(private / "evidence_a", ej.MANIFEST, "crosswalk.json.xz", 3)
         (cohort,) = [c for c in archive if c["batch"] == reg["offer"]["batch_id"]]
     else:
-        check(audit["frontier"] == ej.FRONTIER and audit["register"] == domains.REGISTER)
+        check(audit["frontier"] == ej.FRONTIER and audit["register"] == register)
         reg = entries[label]
-        cohort = domains.sources(private, entries)[reg["offer"]["batch_id"]]
+        cohort = domains.sources(private, entries, evidence)[reg["offer"]["batch_id"]]
     allowed = screen_subset.load(
         accepted / domains.WAVE_ALIASES.get(label, label),
         private / f"screening2/additional{slot}.json",
