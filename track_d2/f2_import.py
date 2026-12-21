@@ -1,4 +1,4 @@
-"""Track E contract v1. Untrusted rows never flow to tokenization upon receipt."""
+"""Retired proto-f2 draft. No track-e/v1 intake through this module."""
 
 from hashlib import sha256
 import json
@@ -7,7 +7,7 @@ import re
 from .f2_data import CHANNELS, formal, goal
 
 # Only D2 may pin an export after split, rights, origin, parser and certificate review.
-# An empty registry is intentional while E is inactive.
+# Keep this historical schema permanently closed.
 APPROVED = frozenset()
 HASH = re.compile("[a-f0-9]{64}")
 

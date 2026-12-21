@@ -1,5 +1,15 @@
 # D2 formal-only operating plan · 21 December 2026
 
+## Current mandate · 21 December 2026 02:10 UTC
+
+Track E is active under the owner amendment. The same zahedi operator owns the [integration worktree](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/reports/track_e/STATUS.md) and this separate D2 worktree. The producer on ribeiro is read-only here. The [first request](https://github.com/plumsirawit/learned-variable-recurrence/commit/2b5ec7cdb03c509f692f3f867b0126170dc9a260e4f43e1e631b0f7e3a0dcac9) supersedes the draft wire schema. No E snapshot or student adoption. All historical planning-only statements below refer to the period before this amendment. Preserve the F2 training freeze and the pending authorization gate.
+
+L · Measure incremental direct source, distinct theorem and repeated 32-token coverage at partial and full pass lengths on the frozen F2 training stream. Repetition may help optimization even when it adds no new families, so measure exposure only and reserve learning claims for matched Lean outcomes. Use CPU only, estimate below 0.1 CPU-hour, cap one CPU-hour and 8 GiB RAM. Stop at one pass, drift or budget. Price alternative exposure schedules for 46M, 126M and 1B without fitting weights.
+
+M · Consume only the pinned E projection after independent D2 review. Validate against the existing parent register and frozen tokenizer, test unavailable and corrupt inputs and rollback before adopting a version. Keep source, problems, proofs, continuations and checked transitions separate. No automatic tokenizer refit. Monitor producer at checkpoints and hourly while active. Continue evaluation isolation and proof engineering independently.
+
+## Historical F2 reset and standing constraints
+
 Owner amendment adopts Hypothesis B and F2 as design constraints. No comparison with language transfer. [Track E scope](https://github.com/plumsirawit/learned-variable-recurrence/blob/8eb0536/reports/track_e/README.md) is planning only. Prior [operating history](https://github.com/plumsirawit/learned-variable-recurrence/blob/f0d500e/reports/track_d2/ROADMAP.md) is superseded. D2 only, Codex alone, zahedi during the 21–31 December owner reservation. Retain the conservative end before 00:00 Zurich on 31 December unless an earlier actual expiry applies. No other agents, paid services, destructive cleanup, releases, main changes, C0 interference or protected evaluation access. No substantive campaign without owner approval. Keep the 50M student ceiling. No 1B run.
 
 ## F2 preregistration before compute

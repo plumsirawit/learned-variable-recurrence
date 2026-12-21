@@ -1,0 +1,58 @@
+{
+  "manifest": "007f0c9cc74f51fc910169812ab0f75660bf72614e303fb7826d765a22f7f3f6",
+  "prefixes": [
+    {
+      "predictions": 9633792,
+      "content": 9533086,
+      "recurring": 3330806,
+      "direct_positions": 800987,
+      "theorem_parents": 23573,
+      "complete_theorems": 8194,
+      "distinct_32": 5322672
+    },
+    {
+      "predictions": 19267584,
+      "content": 19065846,
+      "recurring": 8007997,
+      "direct_positions": 1588271,
+      "theorem_parents": 29227,
+      "complete_theorems": 16317,
+      "distinct_32": 9810058
+    },
+    {
+      "predictions": 28901376,
+      "content": 28598130,
+      "recurring": 13225879,
+      "direct_positions": 2365048,
+      "theorem_parents": 31784,
+      "complete_theorems": 24417,
+      "distinct_32": 13955644
+    },
+    {
+      "predictions": 38633472,
+      "content": 38227871,
+      "recurring": 18770636,
+      "direct_positions": 3158276,
+      "theorem_parents": 32688,
+      "complete_theorems": 32671,
+      "distinct_32": 17972304
+    }
+  ],
+  "scenarios": {
+    "46000000": {
+      "predictions_per_parameter": 0.8398580869565218,
+      "passes_for_one_position_per_parameter": 1.1906773483884647,
+      "additional_positions_at_one": 7366528
+    },
+    "126642432": {
+      "predictions_per_parameter": 0.305059460639543,
+      "passes_for_one_position_per_parameter": 3.2780494592875318,
+      "additional_positions_at_one": 88008960
+    },
+    "1000000000": {
+      "predictions_per_parameter": 0.038633472,
+      "passes_for_one_position_per_parameter": 25.88429018235793,
+      "additional_positions_at_one": 961366528
+    }
+  }
+}

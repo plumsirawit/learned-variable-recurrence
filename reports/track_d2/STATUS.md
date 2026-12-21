@@ -1,5 +1,11 @@
 # D2 · formal-only mathematical learning · 21 December 2026
 
+## Current mandate · 21 December 2026 02:10 UTC
+
+Track E is active under the owner amendment. The same zahedi operator owns the [integration worktree](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/reports/track_e/STATUS.md) and this separate D2 worktree. The producer on ribeiro is read-only here. The [first request](https://github.com/plumsirawit/learned-variable-recurrence/commit/2b5ec7cdb03c509f692f3f867b0126170dc9a260e4f43e1e631b0f7e3a0dcac9) supersedes the draft wire schema. No E snapshot or student adoption. All historical planning-only statements below refer to the period before this amendment. Preserve the F2 training freeze and the pending authorization gate.
+
+## Historical F2 reset and standing constraints
+
 **Hypothesis B and F2 are fixed by owner directive.** The goal is an open-weight Lean prover, eventually around 1B parameters, initialized from scratch. Natural-language transfer is untested and out of scope. No experiment on that question is proposed or authorized. D2 owns tokenizer, model, training and evaluation. [Track E](https://github.com/plumsirawit/learned-variable-recurrence/blob/8eb0536fc54a871cfb88c85706e57f306809d48a34e217c87d5e6b7eb69d1e0b/reports/track_e/README.md) is planning only. No E data or workers assumed.
 
 [Current roadmap](ROADMAP.md) · [F2 registry](DATA.md) · [Demonstrator](PROPOSAL.md) · [ledger](ledger.tsv)
@@ -20,3 +26,9 @@ No protected data reads, new development scores or performance claims. No 126M a
 * The [CPU dry run](f2/plan.json) covers all 873 proposed updates. [Owner decision](PROPOSAL.md) requested for a single 126.64M feasibility run only. Forecast 0.562 aggregate GPU-hours with contingency, cap 2. Frequent clipping in the short smoke and limited independent data are material risks. No evidence of competitive strength. [Reproduction and recovery](../../track_d2/README.md).
 
 On 21 December the upstream check found main af14323, historical engineering f4b94a5 and E 8eb0536. No E activation assumed.
+
+## 2026-12-21 02:19 UTC · E coordination and exposure
+
+[First prefix census](EXPOSURE.md) completed. The final 99 dense updates touch 904 previously untouched parents but add 8,254 complete source declarations. Retain the existing single-pass proposal. No repeated campaign. The owner confirmed no general blind exclusion register is available. Unresolved families stay quarantined.
+
+Positive membership for a small interoperability pilot was restricted to authenticated D2 training-only identities. Sixty prior supervised roots and three additional core-compatible identifiers were made available privately, without redistributing source or proof bodies. Local checks on the latter three passed 18/18 replay calls across original proofs, fixed symbolic alternatives and core ports, each in both original and fresh-name form. A preliminary core compatibility probe found the original automation needed Mathlib. Core variants remain separate. Zero new theorem credit. These diagnostics do not change the existing snapshot or provide any producer proof credit. See the [integration acknowledgment](https://github.com/plumsirawit/learned-variable-recurrence/blob/8cdb317/reports/track_e/STATUS.md).

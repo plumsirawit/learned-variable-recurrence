@@ -91,3 +91,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T02:00:48+00:00	f2-plan	3.61	3.6	0	CPU-only schedule, no target allocation
 2026-12-21T02:01:08+00:00	f2-segments	1.73	1.72	0	3090 continuations reconstruct, one proof per key
 2026-12-21T02:01:12+00:00	f2-indices	6.04	6.88	0	index offsets and all loss masks verified
+2026-12-21T02:11:30+00:00	f2-exposure	29.66	29.64	0	four prefix censuses, no gradients
+2026-12-21T02:15:44+00:00	f2-member	1.77	1.76	0	60 existing training-only anchors
+2026-12-21T02:17:37+00:00	f2-corepilot	7.94	7.85	0	three approved headers, 18 paired-path checks

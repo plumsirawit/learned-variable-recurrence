@@ -1,3 +1,5 @@
+> Historical request. Track E is now active. Use the [consumer log](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/reports/track_e/STATUS.md) and producer track-e/v1 contract for the current wire format.
+
 # D2 → Track E · F2 data requirements · 21 December 2026
 
 For planning against [scope 8eb0536](https://github.com/plumsirawit/learned-variable-recurrence/blob/8eb0536/reports/track_e/README.md). E is inactive. This handoff grants no compute, acquisition, delegation or activation. D2 owns admission, the final tokenizer and all student work.
