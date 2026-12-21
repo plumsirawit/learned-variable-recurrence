@@ -419,3 +419,40 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T22:13:07+00:00	math-views-census	5.95	14.38	0	Three reader ranks, pre-holdout views and cursor checks
 2026-12-21T22:13:32+00:00	math-final-census	5.91	7.85	0	Current build throughput and unmeasured counts reconciled
 2026-12-21T22:14:17+00:00	math-final-tests	2.34	2.33	0	90 D2 tests passed including current lineage pins
+2026-12-21T22:38:21+00:00	wide-archives-nine-eleven	2.55	2.48	0	Three crosswalks, 2999 received
+2026-12-21T22:38:28+00:00	custody-widecardinality_a	1.79	22.29	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:28+00:00	custody-wideordered_a	1.74	21.94	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:28+00:00	custody-wideproducts_a	1.76	22.10	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:28+00:00	custody-widetopology_a	1.79	22.32	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:40+00:00	custody-widecardinality_result	11.79	102.33	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:38:40+00:00	custody-wideordered_result	11.75	101.97	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:38:40+00:00	custody-wideproducts_result	11.77	102.15	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:38:40+00:00	custody-widetopology_result	11.77	102.18	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:38:42+00:00	custody-wideordera_a	1.78	22.27	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:42+00:00	custody-wideorderb_a	1.74	21.93	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:42+00:00	custody-wideorderc_a	1.77	22.17	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:42+00:00	custody-widerings_a	1.80	22.39	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:54+00:00	custody-wideordera_result	11.78	102.27	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:38:54+00:00	custody-wideorderb_result	11.74	101.96	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:38:54+00:00	custody-wideorderc_result	11.78	102.25	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:38:54+00:00	custody-widerings_result	11.77	102.15	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:38:56+00:00	custody-extlattice_a	1.74	21.93	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:56+00:00	custody-extscalars_a	1.78	22.27	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:38:56+00:00	custody-extstructures_a	1.77	22.17	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:39:06+00:00	custody-extlattice_result	10.74	93.95	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:39:07+00:00	custody-extscalars_result	11.76	102.08	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:39:07+00:00	custody-extstructures_result	11.78	102.25	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:39:11+00:00	nested-archive-twelve	0.31	0.30	0	165 nested-assignment candidates
+2026-12-21T22:39:18+00:00	custody-nestpilot_a	1.74	21.92	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:39:19+00:00	custody-nesta_a	1.77	22.17	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:39:19+00:00	custody-nestb_a	1.78	22.21	0	intake complete, eight-core ceiling plus one second
+2026-12-21T22:39:29+00:00	custody-nestb_result	10.76	94.06	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:39:29+00:00	custody-nestpilot_result	10.75	93.97	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:39:30+00:00	custody-nesta_result	11.79	102.31	0	compare complete, eight-core ceiling plus one second
+2026-12-21T22:39:33+00:00	custody-thirtyone_a	2.74	29.90	0	selection complete, eight-core ceiling plus one second
+2026-12-21T22:39:36+00:00	custody-thirtyone_b	2.74	29.89	0	selection complete, eight-core ceiling plus one second
+2026-12-21T22:40:28+00:00	wave-replays	12.06	189.60	0	Two passes over 43 selected modules, eight-core ceilings for 11.64 and 12.06 seconds
+2026-12-21T22:41:10+00:00	wave-consumer-tests	1.50	1.50	0	36 E tests passed
+2026-12-21T22:41:26+00:00	wave-recovery	7.42	7.41	0	Four selective joins and exact replay receipt recovery, no Lean rerun
+2026-12-21T22:42:16+00:00	wave-census	5.90	7.86	0	31 cohorts, no change to either frozen store
+2026-12-21T22:42:47+00:00	wave-d2-tests	2.32	2.31	0	91 D2 tests passed

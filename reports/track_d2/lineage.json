@@ -1903,7 +1903,7 @@
         "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
       }
     },
-    "census": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14",
+    "census": "b3958ec46355936d07a1d892186a045595fecfaa2dd057e5019489923a9e99a8",
     "teacher": null,
     "modifications": "Original declaration bytes with exact syntax boundary. Remove repeated visible text. Frozen v7 tokenization. Per-file attributed upstream licenses retained in the E graph.",
     "direct_parent": "screened v7, unchanged",
@@ -1932,6 +1932,10 @@
           "revision": "c8b54cf"
         }
       }
+    },
+    "initial_census": {
+      "revision": "3ee72e4",
+      "sha256": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14"
     }
   },
   "initial_proof_append": {
@@ -2193,5 +2197,21 @@
       "revision": "c8b54cf",
       "sha256": "d673610f2b6ff44e9dda28c9f16f226db5dfe01f4ba4e2e3dfb3097ed668db2e"
     }
+  },
+  "screening6": {
+    "consumer": "c29b8c01b5ba8d222069a95c0f648ecd7a935e40fe2ffc11b2932bd1c590271b",
+    "register": "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44",
+    "producer": "c2684d6",
+    "received": 3164,
+    "replayed": 144,
+    "draft": {
+      "answer": 2900,
+      "input": 5251,
+      "records": 144
+    },
+    "training_authorization": false,
+    "release_approved": false,
+    "uses": [],
+    "admitted": 0
   }
 }

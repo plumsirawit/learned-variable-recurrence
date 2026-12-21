@@ -157,6 +157,12 @@ def census():
     domain_reg = load(domains)
     require(reg.keys().isdisjoint(domain_reg))
     reg.update(domain_reg)
+    waves = reports / "screening6.json"
+    wave_review = ledger["screening6"]
+    require(sha(waves) == wave_review["sha256"])
+    wave_reg = load(waves)
+    require(reg.keys().isdisjoint(wave_reg))
+    reg.update(wave_reg)
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -171,12 +177,14 @@ def census():
         and review["vocab_measurement"] == m["tokenizer"]
     )
     projected = pending_math(domain_reg, domain_review, m["tokenizer"])
+    projected.update(pending_math(wave_reg, wave_review, m["tokenizer"]))
     drafts = Counter()
-    for label, entry in domain_reg.items():
+    for label, entry in (domain_reg | wave_reg).items():
         if not entry["retained"]:
             require(label not in e and "source_" + label not in e)
             continue
-        expected = domain_review["draft"]["inventory"][label]["verified"]
+        cohort_review = domain_review if label in domain_reg else wave_review
+        expected = cohort_review["draft"]["inventory"][label]["verified"]
         if label in e:
             require("source_" + label in e and e[label]["inventory"] == {"admitted": expected})
             projected.subtract(expected)
@@ -244,6 +252,7 @@ def census():
             additional_register=sha(latest),
             distribution_register=sha(distribution),
             domain_register=sha(domains),
+            wave_register=sha(waves),
             diagnostic_only=diagnostic["graphs"],
             outcomes=outcomes,
             retained=retained,

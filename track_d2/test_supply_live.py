@@ -71,3 +71,21 @@ class PublishedReceipts(TestCase):
             entry = active["evidence"][label]
             self.assertEqual(sha256(encode(entry)).hexdigest(), offer["commitment"])
             self.assertEqual(entry["manifest"], offer["pin"])
+
+
+class WaveSupply(TestCase):
+    def test_pending_does_not_modify_frozen_pack(self):
+        from .supply_live import pending_math, load, store
+
+        reports = store.ROOT.parent / "lvr-track-e/reports/track_e"
+        if not (reports / "screening6.json").exists():
+            self.skipTest("requires companion E worktree")
+        reg = load(reports / "screening6.json")
+        review = load(reports / "lineage.json")["screening6"]
+        vocab = review["vocab_measurement"]
+        self.assertEqual(
+            pending_math(reg, review, vocab), Counter(records=144, input=5251, answer=2900)
+        )
+        review["post_replay"]["inventory"]["nestpilot"]["clean"]["answer"] += 1
+        with self.assertRaises(ValueError):
+            pending_math(reg, review, vocab)

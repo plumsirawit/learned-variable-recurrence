@@ -169,20 +169,25 @@
   "scoring": false,
   "screened": {
     "additional_register": "b5701eb326303a27d59fc2a0b526b722c1aa1b3f4f8ba9dca4ad77eeb82953b4",
-    "cohorts": 17,
+    "cohorts": 31,
     "diagnostic_only": 595,
     "distribution_register": "2d32a8e1886aa3c9efc37c60fab63e8e27d7f9a2b9c906c2d25586dc559204df",
     "domain_register": "6051596115fc1e5245c2a14cf3e8e7f9fcce45910e7ee359f5d96212d254404b",
-    "draft_only": {},
+    "draft_only": {
+      "answer": 2900,
+      "input": 5251,
+      "records": 144
+    },
     "outcomes": {
       "context": 26,
-      "hold": 1455,
-      "screen_negative": 8506,
-      "target_overlap": 1513
+      "hold": 2211,
+      "screen_negative": 8958,
+      "target_overlap": 3469
     },
-    "pending_projection": 0,
-    "retained": 8112,
-    "review_revision": "b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5"
+    "pending_projection": 144,
+    "retained": 8256,
+    "review_revision": "b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5",
+    "wave_register": "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44"
   },
   "shards": 148,
   "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",

@@ -16,7 +16,13 @@ The positive selection removes identical elaborated types across objectives and 
 
 Whole proofs were Lean-verified in their recorded environments. E proof supervision uses exact original declarations, without source prefixes. No claim of standalone replay in another import context. In screened direct parents, 5,430 complete tactic chains contain 11,518 observed steps. 2,695 multistep chains contain 8,783 steps. Rechecked the original span, state continuity and completion against earlier evidence. **Zero admitted transition examples.** No proof states, records of teacher reasoning, metadata or diagnostics in the stream. Segments reuse whole proof positions. They add no independent families.
 
-## Seventeen screened cohorts through b006fee
+## Thirty-one screened cohorts through c2684d6
+
+[Latest E handoff](https://github.com/plumsirawit/learned-variable-recurrence/blob/c29b8c0/reports/track_e/STATUS.md) · [Exposure receipts](exposure2.json). Across the full register there are 3,469 conservative overlaps, 2,211 holds, 8,958 negatives and 26 context-only records. The 8,256 retained include 595 diagnostics, 144 verified drafts awaiting separate grants and 7,517 previously reviewed declarations. No change to the frozen 148-shard snapshot.
+
+Of 3,164 new offers, 1,956 hit broad exclusions, 756 remain unresolved and 308 matched previous base types. Both original-context passes verified the remaining 144 across 43 modules. These 5,251 prompt and 2,900 answer positions are pending. The two longer nested-assignment proofs contribute 345 answer positions. This small sample warrants tracking verified answer yield by acquisition method. Only 4.55% of these offers reached the draft inventory. No new eligible tokens, transition examples or student uses.
+
+## Historical seventeen screened cohorts through b006fee
 
 [Latest E commitments](https://github.com/plumsirawit/learned-variable-recurrence/blob/268d9e1/reports/track_e/STATUS.md) · [Exposure receipts](exposure2.json). Cumulative screening has 1,513 conservative overlaps, 1,455 holds, 8,506 negatives and 26 context-only records. Of 8,112 retained, 595 remain diagnostic. The 7,517 remaining records yield 7,457 declarations after 60 lexical or duplication exclusions. No outstanding grant on a positive projection.
 
