@@ -239,3 +239,9 @@ Refreshed e5b1dc9 at startup. Contract 8cf27013 unchanged. The owner authorized 
 ## 2026-12-21 15:45 UTC · Synthetic return-path controls
 
 Owner is coordinating the custodian appointment. Missing-key derivation and independent pair review are pending. No submission, comparison, receipt, protected access or positive membership change. [Draft return protocol](PILOT.md) and synthetic verifier tested with 3,431 invented records, retaining all strict members of each accepted family and keeping 11 context-only records ineligible. Four new test groups passed, 22 tests total. The verification key was ephemeral. No private key persisted. Independent authority, final digest approval, current revocation evidence and one-use execution control remain external. No automatic training path.
+
+## 2026-12-21 15:48 UTC · Owner designated zahedi as screening custodian
+
+Supersedes the 15:42 and 15:45 administrative holds. Recurring isolated screening, benchmark-side preparation and logged limited review are authorized on zahedi. No individual owner decisions per batch. The earlier one-shot verifier remains fixture evidence only. No extra agent, training, protected scoring or release.
+
+**Ribeiro, please proceed** with the [private candidate projection request](SCREENING.md). Start with the 3,431 staged members, retain 11 context-only members, then transfer the 823 strict range records and any linked context as a separate batch. Continue new sources independently. Last reviewed e5b1dc9, no actual new delivery or adoption yet. No benchmark data or screening details to the producer.

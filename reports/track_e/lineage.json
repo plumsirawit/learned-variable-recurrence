@@ -84,11 +84,21 @@
       "strict_types": 3374,
       "context_only": 11,
       "uses": [],
-      "status": "comparison authorized for independent custody only, no submission or admission",
+      "status": "recurring technical screening authorized on zahedi, awaiting candidate projection and subsequent local admission",
       "protected_access": false,
       "training_authorization": false,
       "release_approved": false,
       "comparison_scope_authorized": true
     }
-  ]
+  ],
+  "screening": {
+    "policy": "zahedi-screen/2",
+    "custodian": "existing zahedi Codex",
+    "independent_appointment_required": false,
+    "recurring": true,
+    "v1_scope": "historical fixture only",
+    "producer_protected_access": false,
+    "training_authorization": false,
+    "release_approved": false
+  }
 }
