@@ -332,7 +332,8 @@ def smoke():
         m.step = spy
         outs = rollout(m, m.encode(A, Bt), lv, y1h, eps, arm == "C", 4)
         loss = sum(F.cross_entropy(lg.reshape(-1, 10), Y.reshape(-1), ignore_index=-100) for lg in outs) / 4; loss.backward()
-        nog = [n for n, p in m.named_parameters() if p.grad is None or float(p.grad.abs().sum()) == 0]
+        nog = [n for n, p in m.named_parameters() if (p.grad is None or float(p.grad.abs().sum()) == 0)
+               and not (arm == "C" and n.startswith("ln_h."))]     # C never reads memory: ln_h unused by design
         assert not nog, (arm, nog)
         assert (arm == "C") == all(v == 0 for v in seen_h[1:]), (arm, seen_h)
         print(arm, "levels row0", lv[0].tolist(), "grad ok, memory carried" if arm != "C" else "grad ok, memory reset")
@@ -369,6 +370,58 @@ def profile(steps=200):
     print(f"profile: {dt * 1000:.1f} ms/step at bs 256 -> 20k steps = {20000 * dt / 3600:.3f} h per run", flush=True)
 
 
+# ---------------- analysis (decision rule frozen in the preregistration) ----------------
+def analyze():
+    arms, seeds = "ABCD", (17, 18, 19)
+    E = {(a, sd): json.loads((ROOT / f"dn_{a}_s{sd}" / "eval.json").read_text()) for a in arms for sd in seeds
+         if (ROOT / f"dn_{a}_s{sd}" / "eval.json").exists()}
+    missing = [f"{a}{sd}" for a in arms for sd in seeds if (a, sd) not in E]
+    rng = np.random.default_rng(0); NB = 2000
+    P = lambda a, sd, r, n="16": np.array(E[(a, sd)]["sizes"][n]["per_item"][str(r)], float)
+    out = {"missing": missing, "em": {}, "primary": {}, "contrasts_at8": {}, "gain_diff_4to8": {}}
+    for a in arms:
+        for n in map(str, SIZES):
+            out["em"][f"{a}_n{n}"] = {r: [E[(a, sd)]["sizes"][n]["em"][str(r)] for sd in seeds if (a, sd) in E] for r in READ}
+
+    def boot(fn):                                         # paired item bootstrap (same items across arms/updates)
+        n = len(P("D", seeds[0], 4)); idx = rng.integers(0, n, (NB, n))
+        vals = np.array([fn(ix) for ix in idx]); return [float(np.quantile(vals, .05)), float(np.quantile(vals, .95))]
+
+    ok = all((a, sd) in E for a in arms for sd in seeds)
+    if ok:
+        d48 = [P("D", sd, 8).mean() - P("D", sd, 4).mean() for sd in seeds]
+        out["primary"] = {"D_gain_4to8_per_seed": d48, "mean": float(np.mean(d48)),
+                          "ci90": boot(lambda ix: np.mean([P("D", sd, 8)[ix].mean() - P("D", sd, 4)[ix].mean() for sd in seeds])),
+                          "D_lost_initially_correct_per_seed": [E[("D", sd)]["sizes"]["16"]["r2w_4to8"] for sd in seeds],
+                          "D_gained_per_seed": [E[("D", sd)]["sizes"]["16"]["w2r_4to8"] for sd in seeds]}
+        for x in "ABC":
+            c = [P("D", sd, 8).mean() - P(x, sd, 8).mean() for sd in seeds]
+            g = [(P("D", sd, 8).mean() - P("D", sd, 4).mean()) - (P(x, sd, 8).mean() - P(x, sd, 4).mean()) for sd in seeds]
+            out["contrasts_at8"][f"D-{x}"] = {"per_seed": c, "mean": float(np.mean(c)), "n_pos": int(sum(v > 0 for v in c)),
+                                            "ci90": boot(lambda ix: np.mean([P("D", sd, 8)[ix].mean() - P(x, sd, 8)[ix].mean() for sd in seeds]))}
+            out["gain_diff_4to8"][f"D-{x}"] = {"per_seed": g, "mean": float(np.mean(g))}
+        prom = (out["primary"]["mean"] >= 0.05 and all(out["contrasts_at8"][f"D-{x}"]["mean"] >= 0.03 for x in "ABC")
+                and all(out["contrasts_at8"][f"D-{x}"]["n_pos"] >= 2 for x in "ABC"))
+        leak = all(E[k]["sizes"]["16"]["leakage_check_identical"] for k in E)
+        out["leakage_all_identical"] = leak
+        out["verdict"] = "inconclusive (leakage check failed)" if not leak else ("promising" if prom else "mixed or negative")
+        out["by_L_n16"] = {a: {b: {r: float(np.mean([E[(a, sd)]["sizes"]["16"]["em_by_L"][b][str(r)] for sd in seeds])) for r in READ}
+                               for b in E[(a, seeds[0])]["sizes"]["16"]["em_by_L"]} for a in arms}
+        out["perturb_n16"] = {a: {k: float(np.mean([E[(a, sd)]["sizes"]["16"]["perturb"][k] for sd in seeds]))
+                                  for k in E[(a, seeds[0])]["sizes"]["16"]["perturb"]} for a in arms}
+        out["compute_control_n16"] = {a: {"traj16_em16": float(np.mean([E[(a, sd)]["sizes"]["16"]["em"]["16"] for sd in seeds])),
+                                          "restart4x4_vote_em": float(np.mean([E[(a, sd)]["sizes"]["16"]["restart4x4_vote_em"] for sd in seeds])),
+                                          "single_traj_em4": float(np.mean([E[(a, sd)]["sizes"]["16"]["em"]["4"] for sd in seeds]))} for a in arms}
+        out["wall_s_16updates_n16"] = {a: float(np.mean([E[(a, sd)]["sizes"]["16"]["wall_s_16"] for sd in seeds])) for a in arms}
+    else:
+        out["verdict"] = "inconclusive (missing runs)"
+    (REPO / "reports/science_v2/denoising_pilot_results.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
+    print(json.dumps({k: out[k] for k in ("missing", "verdict", "primary", "contrasts_at8", "gain_diff_4to8") if k in out}, indent=1, default=float))
+    for a in arms:
+        for n in map(str, SIZES):
+            print(a, n, {r: [round(v, 3) for v in vs] for r, vs in out["em"][f"{a}_n{n}"].items()})
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "smoke":
@@ -381,3 +434,5 @@ if __name__ == "__main__":
         train(json.loads(sys.argv[2]))
     elif cmd == "eval":
         eval_run(sys.argv[2])
+    elif cmd == "analyze":
+        analyze()

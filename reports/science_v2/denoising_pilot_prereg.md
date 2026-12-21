@@ -171,3 +171,33 @@ cap covers all of A–D × 3 seeds. Its details would be frozen in an amendment 
 - **Stop rules:** stop if checks fail or the full primary comparison cannot fit the cap. Cumulative usage is logged
   and the next job is forecast before launch. The swart reservation end (22 Dec) overrides all estimates.
 - **No:** learned codecs, Lean, scaling, C1, learned halting or further compute without review.
+
+## Amendment 1: feasibility results and committed cost (before any scored run)
+
+**Feasibility checks:**
+- Smoke checks pass: codec round trip, reference arithmetic (C-ADD/C-EXPR self-check), gradient flow in all arms,
+  memory reset in C only, deterministic noise stream, and tiny-batch overfit (arm D, 32 examples: blind EM 1.0 at 4
+  and 8 updates).
+- One **test-only** fix: the gradient-flow assertion now exempts arm C's memory LayerNorm (ln_h), which arm C never
+  reads by design. Model and arm semantics are unchanged.
+- The frozen decision-rule analysis (`analyze`) and the run chain (scripts/dn_chain.sh) were added. No change to the
+  frozen design.
+
+**Panels:** pinned, sha256 32efec4aac4882986db4191ff58a6059492d8ec5d4307ee7b73588b65101a9e5.
+- n = 16: L bins 0–2 / 3–5 / 6–8 / ≥ 9, 250 each.
+- n = 8: the ≥ 9 bin is unfillable and topped up with natural draws.
+
+**Profile:** 25.0 ms per step at bs 256 on the L40S (shared with another user's job), i.e. 0.139 GPU-h per 20k-step
+run.
+
+**Committed cost:**
+
+| item | GPU-h |
+|---|---|
+| S = 20,000 steps (unchanged) | |
+| 12 runs, 4 concurrent in one gpucoord ticket | ≈ 1.7 (worst case: serial) |
+| evaluation of 12 runs | ≈ 0.2 |
+| feasibility already used | ≈ 0.05 |
+| **total** | **≈ 2.0 of 6** |
+
+CPU so far ≈ 0.5 of 48 core-h. This fits the cap with ≥ 0.5 GPU-h reserved for scoring.
