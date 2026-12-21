@@ -1,0 +1,29 @@
+{
+  "manifest": "1c2507f42ad3182eb32c2c90bc6fb1e08cc8c59c8c033301597838309423f13e",
+  "trees": "2de9559004b3da9eeec1738789eed8108b042d7660dc683a64656a21ba2a7a3b",
+  "code": [
+    "33bdaa33875fc3085ac845549b43ab49891ddbdc4bff4b8c491b3d20ae58d393",
+    "8d595192b25b3f5f1fbf1d6411c2b3dcc1d42803a1a8380b9d7c9e3050bfeaa6",
+    "cde33b8f5aee73a8aba6267f0a94defddb61c4feed6d0ab395a073f30672f440"
+  ],
+  "history": "f8f5abae847c6577e4ebe9c62e0e1d70ecf2db4a9ec8b5d52f424487e8356801",
+  "cuts": [
+    31,
+    32,
+    126
+  ],
+  "cursor": {
+    "completed": 220,
+    "dense": 3100521,
+    "supervised": 188,
+    "labels": 729858
+  },
+  "negative": 36,
+  "legacy_rejected": 2,
+  "tail": 53097,
+  "min_labels": 2726,
+  "max_labels": 4631,
+  "weights": false,
+  "training_authorization": false,
+  "release_approved": false
+}

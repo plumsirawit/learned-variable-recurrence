@@ -1,0 +1,41 @@
+{
+  "code": "0e32ffac7fa90572ea7efe055edc8b5d2d60b2f3d3f9a2032c84155831ecfc90",
+  "input": "5eb0b30c60031051dbdfd07fbff3cc6eb39d702fdb4de0004bbae5a76567aafd",
+  "evidence": "9ef5612aacad644f47cff99e953afed2590b53ce2155284d54cba120d3bff95f",
+  "current_theorems": 47963,
+  "modules": 2694,
+  "complete_types": 47935,
+  "incomplete": 3,
+  "shifted": 97,
+  "controls": 48,
+  "checked": 148,
+  "rechecked": "f5fc0f9a63c263167f004c8d71e93f1a97291fc687d784a8f0d88fa0c3fb9f09",
+  "shifts": "11b92e056ea2a1c5a84b6f75a829ac8b782b07be1a82ac4567d609a51df3c245",
+  "family_collisions": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "collision_groups": 0,
+  "affected": {
+    "v2": {
+      "whole": 32,
+      "answer_bytes_outside_proof": 4091,
+      "source": 64,
+      "incomplete_source": 3
+    },
+    "v3": {
+      "whole": 32,
+      "answer_bytes_outside_proof": 4091,
+      "source": 65,
+      "incomplete_source": 3
+    },
+    "v5": {
+      "whole": 32,
+      "answer_bytes_outside_proof": 4091,
+      "source": 65,
+      "incomplete_source": 3
+    },
+    "extra": {}
+  },
+  "uses": [],
+  "protected_inputs": 0,
+  "training_authorization": false,
+  "release_approved": false
+}

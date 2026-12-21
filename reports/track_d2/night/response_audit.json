@@ -1,0 +1,30 @@
+{
+  "v2": {
+    "manifest": "fe6a7b2c68cd6b88f8881a202a69dbe529c44c5174d9901dbb9a6629fb9d0641",
+    "tokenizer": "fa13d75adb2d746440ee826c9286764e9b2859aec16a58a2aec0ee1b22f4a8b3",
+    "before": 508206,
+    "corrected": 506821,
+    "affected": {
+      "whole": 32,
+      "statement_labels": 1385,
+      "actual_proof_labels": 1757,
+      "bytes": 4091
+    }
+  },
+  "v3": {
+    "manifest": "4ee45a30553171191db8581dbf3237359f64bb9babd8b50cd33c3ed402992261",
+    "tokenizer": "03abf138e7637f28f6b03412239efef4ad88ca4091763537be9c143def0b97fe",
+    "before": 534317,
+    "corrected": 532932,
+    "affected": {
+      "whole": 32,
+      "statement_labels": 1385,
+      "actual_proof_labels": 1757,
+      "bytes": 4091
+    }
+  },
+  "bounds": "6a69a59fd8c9920ee7a450960cb9fcd4afe7e1fb1cf9f534416fc50d6d293c5b",
+  "code": "60bfc1edc61aa4f9e8df56042a5b945df5ce7b0a40890581dd98d6043fb754ad",
+  "training_authorization": false,
+  "release_approved": false
+}

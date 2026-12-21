@@ -1,0 +1,82 @@
+{
+  "manifest": "1c2507f42ad3182eb32c2c90bc6fb1e08cc8c59c8c033301597838309423f13e",
+  "code": "72ff6f9d1ee21b9a08b4e6d458b99523cdc6c940c8987f86341ead67011e6bc8",
+  "rights": "818d722b9a5ad314231dc6cb67562281a72d298a16d7637333fb1cbe5f44e00d",
+  "tokenizer": "03abf138e7637f28f6b03412239efef4ad88ca4091763537be9c143def0b97fe",
+  "direct": "c984a376d6e18b9e5c95f62fa720499770c00e49490d944a02ea17c9c6f1a278",
+  "records": "56fc4756bd9e50ee0bc157fe434679b89f5c12e0ba8af7ac11efa2dcc3d1b8a6",
+  "parents": [
+    "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+    "d86ab03d6881f5862d66b4723d8373469cbf002ea4f8dd038df3bed7b943b8e1"
+  ],
+  "parent_count": 54677,
+  "shifts": {
+    "moved_whole": 32,
+    "rekeyed_source": 65
+  },
+  "omitted": {
+    "unresolved": 3
+  },
+  "ancestry_checks": 50,
+  "proof_gate": "6a69a59fd8c9920ee7a450960cb9fcd4afe7e1fb1cf9f534416fc50d6d293c5b",
+  "channels": {
+    "source": {
+      "records": 32249,
+      "content": 2575080,
+      "positions": 2607329
+    },
+    "whole": {
+      "records": 15074,
+      "content": 1161677,
+      "fit2048": 15074,
+      "fit4096": 15074,
+      "answer": 521471,
+      "loss": 536545,
+      "processed": 1191825,
+      "different_answers": 12034
+    },
+    "definition": {
+      "records": 7354,
+      "content": 485839,
+      "positions": 493193
+    },
+    "segment": {
+      "records": 2936,
+      "content": 473942,
+      "fit2048": 2936,
+      "fit4096": 2936,
+      "answer": 190377,
+      "loss": 193313,
+      "processed": 479814,
+      "different_answers": 2894
+    },
+    "state": {},
+    "term": {},
+    "subterm": {}
+  },
+  "updates": 188,
+  "dense": 3060919,
+  "checks": {
+    "manifest": "1c2507f42ad3182eb32c2c90bc6fb1e08cc8c59c8c033301597838309423f13e",
+    "verified": {
+      "recurring": 140068,
+      "source": 32249,
+      "whole": 15074,
+      "definition": 7354,
+      "segment": 2936,
+      "labels": 729858
+    },
+    "rows": 57613,
+    "steps": 31,
+    "tail": 53097,
+    "full_batch_predictions": 3047424,
+    "predictions_per_parameter": {
+      "46000000": 0.06624834782608696,
+      "126642432": 0.024063214452483037,
+      "1000000000": 0.003047424
+    }
+  },
+  "track_e_included": false,
+  "training_authorization": false,
+  "release_approved": false
+}

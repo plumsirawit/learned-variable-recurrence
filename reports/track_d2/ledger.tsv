@@ -254,3 +254,13 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T06:13:03+00:00	night-role_b	319.02	1852.78	0	Independent project replay repeated exact records
 2026-12-21T06:13:07+00:00	night-role_a	322.88	1898.07	0	Original project proof replay on 612 exceptions, 553 pass both names
 2026-12-21T06:13:15+00:00	night-role_report	3.22	3.22	0	Rebound 612 decisions to source, historical and current role and label counts
+2026-12-21T06:21:08+00:00	night-value_all	551.47	5165.63	0	Lean outer assignment and syntax leaves on 47,963 assigned theorems with 3 incomplete surface headers
+2026-12-21T06:21:23+00:00	night-bound_check	5.02	5.01	0	Stopped on incorrect assumption that inventory order equaled compiler order
+2026-12-21T06:21:24+00:00	night-screen_calibrate	5.04	5.03	0	Stopped on same source-order check before matching
+2026-12-21T06:23:32+00:00	night-screen_calibrate2	99.11	99.07	0	5,000 by 5,000 training-only calibration plus 25 repeats and 125 exhaustive cross-checks
+2026-12-21T06:23:37+00:00	night-bound_check2	105.21	356.9	0	148 exact replays and early boundary impact by historical version in source order
+2026-12-21T06:24:22+00:00	night-syntax_a	33.46	44.54	0	Separate syntax-corrected candidate with 54,677 parents and 50 revoked-ancestor rejections
+2026-12-21T06:24:23+00:00	night-syntax_b	33.82	44.53	0	Independent byte-identical syntax-corrected candidate
+2026-12-21T06:25:10+00:00	night-syntax_verify	31.19	41.62	0	Independent paired-tree, data and CPU rank cursor check with three restores and 36 negatives, two old layouts blocked
+2026-12-21T06:25:31+00:00	night-response_audit	1.74	1.73	0	32 early response starts and 1,385 statement labels in each of the v2 and v3 historical layouts
+2026-12-21T06:27:33+00:00	night-sample12	83.67	83.64	0	Precommitted private sample of 12 training-side referrals, no protected input or proof payload

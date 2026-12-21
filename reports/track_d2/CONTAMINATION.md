@@ -2,6 +2,8 @@
 
 **Awaiting specific owner authorization.** No protected set was opened. The [fixture](night/screen_fixture.json) uses invented symbols and synthetic identities only. This document grants no access. Continue acquisition, source review, Lean replay and private inventory while awaiting a decision. Preserve unresolved families separately from any student, tokenizer, retrieval or teacher training stream.
 
+**Calibration update, 21 December.** [Already exposed Mathlib pairs](night/CALIBRATION.md) exercised the syntax, structural and near-match channels. The 5,000-by-5,000 rehearsal referred 302 queries and 394 pairs. All 25 additional same-type controls were recovered structurally and six by surface similarity. The 12-case manual follow-up included ordinary shared notation as well as close variants. These observations give a review-load estimate on one training library only. Keep the proposed triggers provisional and subject to independent calibration. All protected material remains sealed.
+
 ## Exact decision requested
 
 Use one joint request with [Ribeiro 19d5768](https://github.com/plumsirawit/proto-lean-corpus/blob/19d5768/docs/track_e/EXCLUSIONS.md). Authorize **one nonadaptive, offline pilot** by one owner-designated independent custodian in an isolated account. Freeze up to 5,000 current Init and Batteries declarations, one manifest and one run within seven days of approval. The owner must name the custodian and approve code and snapshot digests before execution. Access expires after seven days. No retroactive benchmark comparison of earlier packs under this permission.

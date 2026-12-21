@@ -1,0 +1,40 @@
+{
+  "source": "5eb0b30c60031051dbdfd07fbff3cc6eb39d702fdb4de0004bbae5a76567aafd",
+  "code": "a24633c6f98a0185ad942b574cc31cdc0c50eb7e01c568b6ae473155634d82b0",
+  "rows": 47963,
+  "incomplete": 3,
+  "split": "989bbdcef18820c2f073ebb941f1af86c527bf2bf988e64e41fab82a89249ccd",
+  "reference": 5000,
+  "probes": 5000,
+  "repeat_controls": {
+    "structural": 25,
+    "literal": 0,
+    "near_surface": 6,
+    "near_tree": 25
+  },
+  "queries": {
+    "literal": 0,
+    "no_typed_windows": 0,
+    "any": 302,
+    "surface": 32,
+    "surface_jaccard": 29,
+    "surface_containment": 12,
+    "tree": 283,
+    "tree_jaccard": 188,
+    "tree_containment": 261,
+    "any_jaccard": 205
+  },
+  "pairs": {
+    "surface_jaccard": 30,
+    "surface_containment": 12,
+    "tree_jaccard": 211,
+    "tree_containment": 348,
+    "any_jaccard": 229,
+    "any": 394
+  },
+  "max_hits": 14,
+  "exhaustive_queries": 125,
+  "protected_inputs": 0,
+  "uses": [],
+  "authorization": false
+}

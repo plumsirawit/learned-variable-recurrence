@@ -185,6 +185,17 @@
           "fresh_changed_target": 56,
           "fresh_error": 3
         }
+      },
+      "response_audit": {
+        "boundary_receipt": "6a69a59fd8c9920ee7a450960cb9fcd4afe7e1fb1cf9f534416fc50d6d293c5b",
+        "early_response_starts": 32,
+        "statement_bytes_counted_as_proof": 4091,
+        "training_authorization": false,
+        "statement_labels": 1385,
+        "original_whole_answer_positions": 508206,
+        "whole_proof_positions": 506821,
+        "original_labels": 712212,
+        "adjacent_statement_proof_merge": false
       }
     }
   },
@@ -234,7 +245,8 @@
       "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
       "full_pack_portable": false,
       "teacher": null,
-      "historical_hold": "night/withdrawal.json"
+      "historical_hold": "night/withdrawal.json",
+      "layout_status": "historical_only"
     },
     "rejected_pack": {
       "status": "QUARANTINE",
@@ -341,7 +353,8 @@
         "uses": [],
         "training_authorization": false,
         "release_approved": false
-      }
+      },
+      "layout_status": "historical_only"
     },
     "e_logic_v3": {
       "pins": {
@@ -460,7 +473,8 @@
       "teacher": null,
       "trained": false,
       "track_e": false,
-      "notice_register": "c9708795c3493340793343b95b6a1aab58ed21bc2f4cc5b3d5f99cc6c50be761"
+      "notice_register": "c9708795c3493340793343b95b6a1aab58ed21bc2f4cc5b3d5f99cc6c50be761",
+      "layout_status": "historical_only"
     },
     "extension_v5": {
       "policy": "green-f2-origin-20261221",
@@ -488,7 +502,40 @@
       "records": "d58867f483244bf7bb5d0b13348535c61aa46f22252633d0fb35be81db955b86",
       "parents": 562,
       "excluded": {},
-      "disposition": "separate additive inventory only"
+      "disposition": "separate additive inventory only",
+      "layout_status": "historical_only"
+    },
+    "syntax_v6": {
+      "manifest": "1c2507f42ad3182eb32c2c90bc6fb1e08cc8c59c8c033301597838309423f13e",
+      "rights": "818d722b9a5ad314231dc6cb67562281a72d298a16d7637333fb1cbe5f44e00d",
+      "tokenizer": "03abf138e7637f28f6b03412239efef4ad88ca4091763537be9c143def0b97fe",
+      "direct": "c984a376d6e18b9e5c95f62fa720499770c00e49490d944a02ea17c9c6f1a278",
+      "records": "56fc4756bd9e50ee0bc157fe434679b89f5c12e0ba8af7ac11efa2dcc3d1b8a6",
+      "parents": [
+        "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+        "d86ab03d6881f5862d66b4723d8373469cbf002ea4f8dd038df3bed7b943b8e1"
+      ],
+      "proof_gate": "6a69a59fd8c9920ee7a450960cb9fcd4afe7e1fb1cf9f534416fc50d6d293c5b",
+      "training_authorization": false,
+      "release_approved": false,
+      "omitted": {
+        "unresolved": 3
+      },
+      "policy": "green-f2-origin-20261221",
+      "assessment": "GREEN",
+      "revision": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+      "license": "Apache-2.0",
+      "tokenizer_parent": "4ee45a30553171191db8581dbf3237359f64bb9babd8b50cd33c3ed402992261",
+      "reviewed_uses": [
+        "dense_pretraining",
+        "portable_whole_segment"
+      ],
+      "teacher": null,
+      "trained": false,
+      "track_e": false,
+      "modification": "Outer proof-value boundary for response masking and family keys. Same declaration bytes. Three incomplete source headers omitted.",
+      "role": "new untrained candidate",
+      "portability_only": true
     }
   },
   "effective_policy": "green-f2-origin-20261221",
