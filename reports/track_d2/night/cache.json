@@ -1,0 +1,28 @@
+{
+  "code": "d91ad8522fbb9920623da7959fba2cbe6e9f027af35be5bed2c7d15983781228",
+  "pins": {
+    "bound_pilot": "275597a033ce75ecc307ff461bf7bd0d097194e99493e6d09df3dd6c4d82ddce",
+    "bound_rest": "febf60ea6ecefe1406390d3dfce5d55be10d57ead191ce0a74a493d46a6d748d",
+    "cache_pilot": "31499d6b0a69a01f4ef727fe6a202dc70c3089dfafef1b33905fc4bb2c6e7f9c",
+    "cache_rest": "a7f9f90a01ca5d3e427efb98dd337c0141dbeb873fe76278c098093ce8af6662"
+  },
+  "counts": {
+    "matched": 1665
+  },
+  "actions": {
+    "both_matched": 5293
+  },
+  "matched_parents": 1665,
+  "matched_events": 5293,
+  "chain": "5c1458206d98811767294f97aaf312c4bc21e7f63d0859ab21db3d8bebf1fa8d",
+  "uses": [],
+  "release_approved": false,
+  "cold": {
+    "wall_seconds": 675.23,
+    "cpu_seconds": 7837.56
+  },
+  "cached": {
+    "wall_seconds": 222.57,
+    "cpu_seconds": 2572.99
+  }
+}

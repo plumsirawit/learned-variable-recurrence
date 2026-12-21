@@ -97,3 +97,15 @@ The imports-only check matched 85 of 7,755 proof texts. A failure might arise be
 ## 04:53 UTC · Current coverage and repetition request
 
 Use only the verified v4 pack and eligible assignment keys. Break down formal supply by Mathlib source directory. Separate theorem types, whole bodies, terminal actions, syntax-kind sequences and overlaps. Compare dense with supervised content, keeping direct source bytes separate from different tokenizer boundaries and repeated targets. Estimate how much independent supply the alternative views can add. No family reassignment, source expansion, new lookup index or model use. Bound to one CPU hour within the existing cap.
+
+## 04:56 UTC · Later action replay without the next action
+
+For the 1,665 v4 multi-step parents, check the exact proof prefix at each action boundary with the next action and all later text withheld from the Lean subprocess. Append only a fixed failing stop probe. Require the actual tactic's syntax range, parent binding, goal count and displayed state. Pair against the prior contiguous complete-proof evidence. Keep terminal proof checking separate. Use synthetic controls first, a 64-event pilot, then up to 12 workers and 12 CPU hours within the total cap. Record unmatched and ambiguous results. This is verifier evidence, never a projection of rendered states, diagnostics or file prefixes to the model. No generated actions or additional inputs.
+
+## 04:58 UTC · Amortize verifier startup within one trusted theorem
+
+The first 64 independent action probes matched. Test a private Lean process per trusted parent. Parse its earlier file once. Save the frontend state immediately before the declaration and reprocess the truncated command at each action from that state. Send the first prefix and then only the additional text required for the next boundary, waiting for each reply first. No streaming of the final action. Compare hashes, counts and parent binding with the independent cold observations on the identical 1,665 parents. Use 12 CPU workers and up to eight CPU hours within the same total envelope. Measure replay time and discrepancies for this workload only. Do not authorize untrusted proposals or accept proofs via this unsolved-state probe. Preserve failures, require branching controls, and never reuse a state between different theorems.
+
+## 05:09 UTC · Import-specific axiom controls
+
+Ribeiro reports Lean 4.24 represents some imported theorems as signatures and needs additional axiom checks. Independently check the pinned 4.37.0-rc2 build on private synthetic files. Include direct proof, public re-export and transitive dependency on an unsupported axiom. Compare CLI and structural evidence. No real imports beyond Init, no model-visible output, no enrollment or changes to the trusted runtime. Cap at one core, five minutes.

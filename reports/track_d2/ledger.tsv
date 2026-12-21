@@ -213,3 +213,13 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T04:53:47+00:00	night-initial_rest	587.47	4561.7	0	3225 remaining answer-blind initial displays matched with exact prefix, no model
 2026-12-21T04:54:15+00:00	night-detached_rest	306.17	2251.92	0	3225 imports-only answer-blind probes, 40 displayed matches and 53 differences, no model
 2026-12-21T04:54:20+00:00	night-context_summary	1.6	1.59	0	Joined six private receipts. 85 of 7755 proofs matched detached. All 3289 root displays paired with exact prefix, 41 imports-only
+2026-12-21T04:56:44+00:00	night-boundary_build	1.83	1.7	0	Built fixed skip action observer against exact pinned initial probe
+2026-12-21T04:57:39+00:00	night-bound_pilot	10.84	92.45	0	64 independent cold action boundaries matched, 7 controls
+2026-12-21T04:58:42+00:00	night-cached_build	2.02	1.9	0	Compiled per-parent Lean sequential streaming probe
+2026-12-21T04:59:32+00:00	night-cache_pilot	6.54	41.59	0	32 multi-step parents matched step by step, five controls
+2026-12-21T05:03:11+00:00	night-cache_rest	216.03	2531.4	0	All 1633 remaining cached parents matched streamed prefixes. No final action or student use
+2026-12-21T05:08:46+00:00	night-bound_rest	664.39	7745.11	0	All 5229 remaining independent action states matched, no next action to verifier
+2026-12-21T05:08:50+00:00	night-boundary_report	1.36	1.36	0	5293 verified observation hashes, including 451 with multiple open goals
+2026-12-21T05:08:51+00:00	night-cache_report	1.39	1.38	0	Matched all prefixes and observations with fresh processes. Timings include both pilots
+2026-12-21T05:09:38+00:00	night-axpilot	3.0	2.92	0	Synthetic direct and transitive imported axiom checks in 2 modes on local compiler
+2026-12-21T05:09:46+00:00	night-axreplica	2.98	2.9	0	Second check exactly matched all 8 paired synthetic dispositions
