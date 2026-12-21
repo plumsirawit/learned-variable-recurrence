@@ -264,3 +264,11 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T06:25:10+00:00	night-syntax_verify	31.19	41.62	0	Independent paired-tree, data and CPU rank cursor check with three restores and 36 negatives, two old layouts blocked
 2026-12-21T06:25:31+00:00	night-response_audit	1.74	1.73	0	32 early response starts and 1,385 statement labels in each of the v2 and v3 historical layouts
 2026-12-21T06:27:33+00:00	night-sample12	83.67	83.64	0	Precommitted private sample of 12 training-side referrals, no protected input or proof payload
+2026-12-21T06:32:08+00:00	night-syntax_trace_a	17.87	73.99	0	Additional 275 corrected and supplemental supervision parents, 108 complete tactic chains
+2026-12-21T06:32:08+00:00	night-syntax_trace_b	17.83	71.9	0	Independent replication of 22 modules
+2026-12-21T06:32:37+00:00	night-syntax_trace_c	18.01	73.93	0	Repeat after action receipt binding, identical 108 chains
+2026-12-21T06:32:38+00:00	night-syntax_trace_d	18.09	71.98	0	Replication with new action driver
+2026-12-21T06:33:43+00:00	night-current_replay	60.45	326.08	0	Both replay modes agreed on 162 new multi-action boundaries, 12 control cases
+2026-12-21T06:34:20+00:00	night-current_supply_a	32.86	41.73	0	Coverage and response reuse analysis of v6, all 15074 proof parents
+2026-12-21T06:34:20+00:00	night-current_supply_b	33.13	42.22	0	Reproduced coverage counts and action receipts byte for byte
+2026-12-21T06:35:08+00:00	night-type_control	2.28	2.25	0	Public synthetic constant agreed with producer, six consumer controls yielded five type keys

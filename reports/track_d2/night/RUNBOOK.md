@@ -1,4 +1,8 @@
-> **Historical v4 runbook.** Use [current v5](AMENDMENT.md) for the active candidate. Retain historical build order for evidence only. Discontinue origin-only investigations.
+## Current check for the untrained v6 inventory
+
+Use the guarded private environment described below. On the authorized date, use `python -m track_d2.value_verify` from the D2 worktree for a read-only check. Compare with [the aggregate receipt](syntax_verify.json). This requires both complete immutable candidate stores, v5 and its extra package, original assignments, private checks, operator-boundary receipts and restored tokenizer ancestry. It re-encodes every example, tests all three rank cursors in one process, and never opens a model image. A receipt mismatch or missing input is a stop for this procedure. No recovery from a historical pack with the wrong label split. See [construction](SYNTAX.md) for empty output stores. Neither path authorizes training or release.
+
+> **Historical v4 runbook.** Use [syntax-confirmed v6](SYNTAX.md) for the active candidate and [the amendment](AMENDMENT.md) for rights. Retain historical build order for evidence only. Discontinue origin-only investigations.
 
 # Reproduce the untrained v4 candidate
 

@@ -15,6 +15,8 @@ Use one joint request with [Ribeiro 19d5768](https://github.com/plumsirawit/prot
 
 This admits some inference from missing candidate handles. For more sensitive panels, have the custodian stage a filtered immutable shard in a separate private intake store, suppress small aggregates and return only shard and policy digests. Neither procedure proves zero information leakage. No interactive lookup service is proposed.
 
+**Proposed population as of 06:35 UTC.** [Ribeiro 37c37c7](https://github.com/plumsirawit/proto-lean-corpus/blob/37c37c7/docs/track_e/PROFILES.md) offers an inventory of 3,431 linked records for this one pilot. Only 3,420 are strict proof candidates, with 3,374 type classes. Keep the other 11 context-only. Bind the exact selected member and role manifest before use. Neither the syntax receipt nor the producer mapping digest is a signed frozen exclusion decision. No approval has been assumed.
+
 ## Comparison procedure
 
 1. Freeze the candidate universe and role assignments before screening. Pin the producer, consumer, Lean toolchain, Mathlib revision, source licenses, preprocessing and tokenizer lineage. Deduplicate aliases before sampling or splitting. Preserve bibliographic IDs, contest/year/problem numbers, upstream dataset IDs, benchmark forks, translations, alternate formalizations, generated descendants and dependencies. Explicit benchmark provenance, republished answer material or a confirmed solution descendant is direct leakage. Exclude it even when a renamed statement has low similarity. Keep synthetic outputs tied to their original task.

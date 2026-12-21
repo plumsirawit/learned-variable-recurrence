@@ -1,3 +1,5 @@
+> **21 December 2026 · [Current coverage and producer request](night/COVERAGE.md).** The [v6 candidate](night/SYNTAX.md) has 6,844 complete tactic chains. All 11,420 tested boundaries in 3,446 multi-step proofs matched. The proposed 3,431-member Init and Batteries audit requires [separate approval](CONTAMINATION.md). Zero new families or model uses authorized.
+
 > **21 December 2026 · [Syntax-corrected candidate v6](night/SYNTAX.md).** 3,060,919 dense content tokens, 15,074 portable proofs and 729,858 labels including overlaps. Use the outer declaration value node. Audit all student-visible bytes and preserve per-work grants. Keep project-context evidence separate. No Track E inclusion. [Training-only calibration](night/CALIBRATION.md) · [Limited access proposal](CONTAMINATION.md).
 
 > **21 December 2026 · [Original-project evidence](night/PROJECT_ROLE.md).** Of 612 portability exceptions, 553 reproduce under their own module settings. Keep the other 59 excluded. The historical first-assignment split can place statement tokens in proof labels. Hold prior supervision layouts pending syntax checks and a separate corrected inventory. No new training or release.

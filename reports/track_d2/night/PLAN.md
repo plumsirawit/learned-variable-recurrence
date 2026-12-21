@@ -143,3 +143,7 @@ The syntax audit found some declarations whose statement contains an earlier ass
 ## 06:26 UTC · Review controls on already exposed Mathlib assignments
 
 Sample 12 training-side referrals by ordering the queries by SHA-256 over canonical JSON ["pair-review", query handle]. Select the first indexed match per query ordered by the same function. Use private formal statement tokens only for a qualitative routing review. No access to protected examples, answers, new families or unpublished benchmarks. No change to training decisions. Keep the initial aggregate at 302 out of 5,000. Review purpose is to distinguish useful similarities from stronger overlap and identify cases requiring more context. No operating threshold or clearance from a small qualitative sample. One CPU hour.
+
+## 06:31 UTC · Current action evidence and coverage
+
+Refresh topic counts and proof reuse on the corrected v6 candidate. Recheck complete tactic chains for the 243 supplemental whole proofs and the 32 corrected responses. Reuse previous action observations only under the same compiler context and source hash. Test every new multi-step prefix with the sequential and cold probes and keep source, response, chain, verified boundary and alternative counts distinct. Report per-directory deficits and actual label costs to the producer. No student-visible state or context changes, no new objective, no generation or training. At most 16 CPU workers, six CPU hours, under the original total cap.

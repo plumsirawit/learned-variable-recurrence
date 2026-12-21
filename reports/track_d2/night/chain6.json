@@ -1,0 +1,15 @@
+{
+  "manifest": "1c2507f42ad3182eb32c2c90bc6fb1e08cc8c59c8c033301597838309423f13e",
+  "code": "632e82a2aca6ed530ff1842566846ae19f997ac015ba372d055d91c6932857d7",
+  "probe": "106c01193ba7974d670a469586928c0e1acc9d43f48e1238c814452b1100c8f8",
+  "modules": 22,
+  "requested": 275,
+  "rows": "3545867bfdc7db608144b3ea9b35eb35c901035b7533801507fc898302466528",
+  "counts": {
+    "chain": 108,
+    "filter": 23
+  },
+  "uses": [],
+  "training_authorization": false,
+  "release_approved": false
+}
