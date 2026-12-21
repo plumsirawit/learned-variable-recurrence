@@ -41,13 +41,38 @@ def run(base, private, accepted, vocab, dest):
         )
     strategy = groups(records["incidence"], selected["incidence"])
     (c,) = ej.archive(private / "evidence_e", EVIDENCE, "crosswalk5.json.xz", 1)
-    offer = reg["volume"]["offer"]
+    candidates, ids = replay_selected(
+        base,
+        private,
+        dest,
+        reg["volume"],
+        records["volume"],
+        selected["volume"],
+        c,
+        REGISTER,
+        "volume",
+    )
+    result = dict(
+        strategy_groups=strategy,
+        volume=lengths(candidates, ids, vocab),
+        evidence=EVIDENCE,
+        register=REGISTER,
+        replay=pin((dest / "receipt.json").read_bytes()),
+        admitted=0,
+        uses=[],
+    )
+    (dest / "result.json").write_bytes(encode(result))
+    print(json.dumps(result))
+
+
+def replay_selected(base, private, dest, entry, records, selected, c, register, label):
+    offer = entry["offer"]
     check(
         c["batch"] == offer["batch_id"]
         and c["staging"] == offer["staging_sha256"]
         and c["projection"] == offer["projection_sha256"]
     )
-    index = {r["handle"]: r for r in records["volume"]}
+    index = {r["handle"]: r for r in records}
     root = base / "lean-4.37.0-rc2-linux"
     jobs = defaultdict(list)
     candidates = []
@@ -59,9 +84,9 @@ def run(base, private, accepted, vocab, dest):
             r["origin"] == "leanprover/lean4"
             and offer["source_revisions"][r["origin"]] == x["revision"]
         )
-        if u not in selected["volume"]:
+        if u not in selected:
             continue
-        check(selected["volume"].pop(u) == ej.digest(q["evidence"]))
+        check(selected.pop(u) == ej.digest(q["evidence"]))
         check(pin(ej.read_source(root / "LICENSE")) == r["license"])
         path = ej.source_path(x["path"], r["origin"], {r["origin"]: root}, set())
         raw = ej.read_source(path)
@@ -82,31 +107,19 @@ def run(base, private, accepted, vocab, dest):
             )
         )
         ids[eid] = "draft"
-    check(
-        not index
-        and not selected["volume"]
-        and len(ids) == len(candidates) == reg["volume"]["retained"]
-    )
+    check(not index and not selected and len(ids) == len(candidates) == entry["retained"])
     work = []
     for path, qs in sorted(jobs.items()):
         qs.sort(key=lambda q: q["row"]["syntax"]["proof"][1])
         work.append((ej.read_source(path), qs, None, None, None))
-    check_jobs(base, private, dest, work, dict(register=REGISTER, uses=[], profile="volume-draft"))
+    check_jobs(
+        base, private, dest, work, dict(register=register, uses=[], profile=label + "-draft")
+    )
     verified = set(json.loads((dest / "ids.json").read_bytes()))
     check(verified <= ids.keys())
     for eid in verified:
         ids[eid] = "replayed"
-    result = dict(
-        strategy_groups=strategy,
-        volume=lengths(candidates, ids, vocab),
-        evidence=EVIDENCE,
-        register=REGISTER,
-        replay=pin((dest / "receipt.json").read_bytes()),
-        admitted=0,
-        uses=[],
-    )
-    (dest / "result.json").write_bytes(encode(result))
-    print(json.dumps(result))
+    return candidates, ids
 
 
 if __name__ == "__main__":

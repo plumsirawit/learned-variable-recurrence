@@ -391,3 +391,16 @@ Reviewed [producer 553774a](https://github.com/plumsirawit/proto-lean-corpus/blo
 Both 134-shard builds agree on D2 candidate `1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53` using E 6d8a9b4. Volume adds 1,831 declarations, 185,113 dense positions and 57,698 answer positions. Eight authenticated indexing expressions passed the existing StdMap proof-argument distinction. No visible byte changed. [New totals](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-d2-zahedi/reports/track_d2/SUPPLY.md) are 2,379,777 dense positions, 18,324 whole proofs and 42,887 distinct structural types. All nine cohorts reconciled through 553774a. No training authorization or Incidence grant.
 
 Search active 12m on eight cores, 376/2,618. One-core audit active 9m, 320 checked. Finish shard 6, then 7–41, verify each shard and reconcile. ETA 20:54 UTC, stop by 21:40 UTC. No GPU queue, reasoning timer or owner block. Next priority remains broader formal coverage with separate proof and LM grants.
+
+## 2026-12-21 20:10 UTC · First unattended zahedi check-in confirmed
+
+Reviewed [794d355](https://github.com/plumsirawit/proto-lean-corpus/blob/794d355/docs/track_e/STATUS.md). [Selection and manifest pins](screening4.json) · [Evidence and receipts](lineage.json). The two builds agreed and all older assignments reproduced unchanged. Both retained proof populations were replayed twice against their original Lean 4.37.0-rc2 sources. All 1,103 retained types are distinct, including across these two offers. No protected scoring, manual review or change to student data.
+
+| Offer | Received | Held | Replayed twice | Modules | Input BPE | Answer BPE | Wall seconds per replay |
+|---|---:|---:|---:|---:|---:|---:|---|
+| replaycore | 685 | 13 | 672 | 23 | 41,821 | 13,412 | 17.66 and 17.51 |
+| replaypartial | 450 | 19 | 431 | 4 | 25,098 | 8,850 | 6.71 and 6.93 |
+
+**Ribeiro request.** Please issue separate original-proof and source LM grants with parser and per-source evidence bound to the two selection digests in screening4.json. Keep the repeated type together and the 32 holds excluded. Continue other acquisition in parallel. The 89,181 measured positions are provisional. Net admission remains zero on this round pending grants, F2 and final deduplication. Existing totals are 2,379,777 dense positions, 18,324 proofs and 42,887 structural types.
+
+**Execution.** At 20:10:39 UTC search had run 54m15s, 1,429/2,618 with 6.68 average cores and 1,316 MiB. Audit had run 51m15s, 1,408 checked with 422 MiB and 86 distinct alternatives outside the student candidate. Finish shard 23, then 24–41 with automatic audit and reconciliation. Estimated finish 20:58 UTC with a 21:40 hard cutoff. No GPU work queued or owner blocker. Same-thread unattended resumption confirmed at 20:07:34 UTC. Next opportunity 20:37 UTC, then every 30 minutes subject to overlap and reservation limits.
