@@ -1,3 +1,5 @@
+> **21 December 2026 · [Original-project evidence](night/PROJECT_ROLE.md).** Of 612 portability exceptions, 553 reproduce under their own module settings. Keep the other 59 excluded. The historical first-assignment split can place statement tokens in proof labels. Hold prior supervision layouts pending syntax checks and a separate corrected inventory. No new training or release.
+
 > **21 December 2026 · [V5 and separate supplement](night/EXTENSION.md).** Joint inventory of 3,061,108 dense content positions and 15,074 portable whole proofs. All 11,258 frozen v5 action observations matched. The Gloo data restart checks passed. Seed 29 is closed. [Amended rights decision](night/AMENDMENT.md) · [Limited access request](CONTAMINATION.md).
 
 > **21 December 2026 · [Amended F2 decision](night/AMENDMENT.md).** V5 has 3,039,748 dense content tokens and 14,831 portable whole proofs. Seed 29 and the earlier F2 data lineages regained internal data-rights eligibility. No new training, evaluation permission, weight clearance or release. [Current index](lineage.json) · [Limited access proposal](CONTAMINATION.md). Conflicting historical instructions below are superseded.

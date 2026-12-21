@@ -244,3 +244,13 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T06:02:08+00:00	night-supply_joint	17.7	20.74	0	disjoint supply census, cross-pack repetition and 35 supplemental revocations
 2026-12-21T06:02:27+00:00	night-action5cold	1025.35	11631.76	0	v5 additional 5,965 cold observations matched on 1,733 parents
 2026-12-21T06:02:37+00:00	night-action5_report	3.49	3.48	0	paired 11,258 v5 boundaries including 5,293 pinned prior events
+2026-12-21T06:06:58+00:00	night-role_pilot	21.34	78.17	0	Project-role pilot, 23 agreements and one known type disagreement
+2026-12-21T06:07:39+00:00	night-role_control	21.18	77.86	0	Replicated all 24 decisions and seven synthetic controls before full extension
+2026-12-21T06:08:36+00:00	night-screen_build	2.13	2.01	0	First private screening frontend
+2026-12-21T06:09:26+00:00	night-screen_trial	8.08	18.41	0	356 training headers, 205 unparsed due to initial syntax traversal
+2026-12-21T06:10:06+00:00	night-screen_pilot	8.08	18.39	0	356 training headers, three unparsed after empty leaves skipped
+2026-12-21T06:10:56+00:00	night-screen_bound	2.13	2.05	0	Outer declaration boundary and syntax ranges compiled for screening
+2026-12-21T06:11:51+00:00	night-value_pilot	8.85	19.49	0	356 training headers all resolved plus six synthetic controls
+2026-12-21T06:13:03+00:00	night-role_b	319.02	1852.78	0	Independent project replay repeated exact records
+2026-12-21T06:13:07+00:00	night-role_a	322.88	1898.07	0	Original project proof replay on 612 exceptions, 553 pass both names
+2026-12-21T06:13:15+00:00	night-role_report	3.22	3.22	0	Rebound 612 decisions to source, historical and current role and label counts

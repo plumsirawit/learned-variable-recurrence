@@ -177,7 +177,15 @@
       "scope": "existing internal checkpoint eligible by data rights, not a portable-proof-only run",
       "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
       "checkpoint_digest_set": "5b51ae9fc612bc460e7f13bc36a3a1258f7181bc141192937625554216c77329",
-      "portable_exceptions": 597
+      "portable_exceptions": 597,
+      "original_project_only_review": {
+        "receipt": "7cb88662e98ff6ba3f0e560957adc579aa8b3e5d81ec439854dfba39eb82a21c",
+        "counts": {
+          "ok": 538,
+          "fresh_changed_target": 56,
+          "fresh_error": 3
+        }
+      }
     }
   },
   "datasets": {
@@ -318,7 +326,22 @@
       },
       "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
       "full_pack_portable": false,
-      "historical_hold": "night/history_hold.json"
+      "historical_hold": "night/history_hold.json",
+      "original_project_only_review": {
+        "receipt": "7cb88662e98ff6ba3f0e560957adc579aa8b3e5d81ec439854dfba39eb82a21c",
+        "project": "2cc1d94aed8c04979a0f4267283e479fe63039d6cc348e63b4e36f3689616d4d",
+        "portable_gate": "e687c49d8132a0d6fd69ff6a885b270b57d4817caa26d573dccd08f53b9b9a39",
+        "counts": {
+          "fresh_changed_target": 56,
+          "fresh_error": 3,
+          "ok": 553
+        },
+        "additional_types": 553,
+        "projection": null,
+        "uses": [],
+        "training_authorization": false,
+        "release_approved": false
+      }
     },
     "e_logic_v3": {
       "pins": {
