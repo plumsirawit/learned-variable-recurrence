@@ -23,6 +23,7 @@ SLOTS = {
     "affine": "additional2",
     "longstd": "additional3",
     "longmore": "additional4",
+    "volume": "additional5",
 }
 AXIOMS = {"Classical.choice", "propext", "Quot.sound"}
 
@@ -376,7 +377,11 @@ def run(private, candidate, base, manifest, drafts=None):
             1,
         ),
     ]:
-        (label,) = [tag for tag in SLOTS if registry[tag]["offer"]["batch_id"] == c["batch"]]
+        (label,) = [
+            tag
+            for tag in SLOTS
+            if tag in registry and registry[tag]["offer"]["batch_id"] == c["batch"]
+        ]
         check(label not in result)
         entry = registry[label]
         m = entry["offer"]

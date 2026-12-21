@@ -1,3 +1,7 @@
+## 21 December 2026 · Production reporting
+
+Record active services, elapsed time, progress, compute use, automatic successors and stop conditions, accepted growth by objective, blockers and actual reasoning scheduler status in subsequent GitHub handoffs. Distinguish background workers from autonomous research. Local open-weight teacher production is authorized under current limits for eligible screened training inputs only. Keep attempts quarantined pending verification, provenance, F2 and distinct objective grants. No student run, scoring, release or delegation. Respect existing STOPs and reservation boundaries.
+
 ## 21 December 2026 · Formal data scale-up
 
 Parallel producer offers, sharded ingestion and local eligible open-weight teacher inference are active within reservation. Require screened GREEN input families and eligible teacher terms, formally verified outputs and provenance. No teacher reasoning, diagnostic text or screening metadata in student data. Keep objective scopes distinct, including proof-only offers. Freeze each consumer selection and publish aggregate supply and verification costs. No new student campaigns, scoring, public release, paid services or additional agents.

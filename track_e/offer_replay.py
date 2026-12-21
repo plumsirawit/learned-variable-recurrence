@@ -9,7 +9,7 @@ from .digest_offer import check
 
 
 def replay(base, private, label, dest):
-    check(label in ("longstd", "range", "stdmap", "longmore"))
+    check(label in ("longstd", "range", "stdmap", "longmore", "volume"))
     jobs = list(originals(base, private, label))
     check_jobs(
         base, private, dest, jobs, {k: v for k, v in profile(label).items() if k != "replay"}

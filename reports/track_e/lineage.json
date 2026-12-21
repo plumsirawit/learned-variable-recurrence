@@ -872,5 +872,124 @@
     "student_uses": [],
     "status": "pending objective grants",
     "template_constraint": "Keep full strategy groups together across splits and derivatives."
+  },
+  "proof_volume": {
+    "manifest": "4b13684e1677cb85f72295787f573c903aaf33a15a73b4870dc7a406a5b80ceb",
+    "decision": {
+      "admitted": 1831,
+      "audit": "2c67a1f99b99b067a99fb6c5666bd51649edfb18267fc7eaeab3d5c0cf073c28",
+      "batch": "e-original-volume-20261221-01",
+      "duplicate_text": 5,
+      "files": {
+        "ancestry.jsonl": "5d66cdd185be7c0425d5a14c990043186d290c166caa874f962fbfc11a0d72e1",
+        "direct.jsonl": "b6ae6a8d0db5e81e037cb76bd4b8277d7c5c71b65b02ae471c80225fa65eb384"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 57698,
+          "input": 127415,
+          "records": 1831
+        },
+        "duplicate_text": {
+          "answer": 101,
+          "input": 177,
+          "records": 5
+        },
+        "lexical_hold": {
+          "answer": 55,
+          "input": 146,
+          "records": 3
+        },
+        "outside_positive_subset": {
+          "answer": 763,
+          "input": 1707,
+          "records": 24
+        }
+      },
+      "lexical_hold": 3,
+      "offer": "e599038d517da57f6b0bc36be8a537ed8faf7ac0a48eaed5d504bded0f514456",
+      "operators": 78,
+      "parser": "aa470688e8722b88bfe9b48b0dac048e69f508bca62f1bdd500014925adf7e4a",
+      "producer": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
+      "release": false,
+      "replay": "3331462e95bc1d88e812d34858d6a1d4b0efef2b70e3a0b9a9973dfaede7790a",
+      "retained": 1839,
+      "review": "GREEN",
+      "rights": "972b60cddea7d44e6451b5ce2e24deaa3c0aa20c22ea0e12b1574f17a622f120",
+      "subset": "c827c404ab7d92771b28febf14a8685c0bb8ca075b508742b0d6f218e49effa2",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 1863,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Lean 4 original declaration. Retain per-file Apache-2.0 notices and upstream revisions. No vocabulary, retrieval, student run or release.",
+    "status": "candidate"
+  },
+  "source_volume": {
+    "manifest": "1b43fe669c2f611389d76a4d0dad19c8a537458e9b2986a9c06c150390f84702",
+    "decision": {
+      "admitted": 1831,
+      "audit": "967913139ee4b1cda8c890ab1b514821c421d83dd65ddb283eea2c6fccc277f7",
+      "batch": "e-source-volume-20261221-01",
+      "files": {
+        "ancestry.jsonl": "4f4300a975f2a5e7920a837171c671bc5f0f44b1e56122621b0380d2b3bc039f",
+        "direct.jsonl": "2ed586e650135811e081cfb5931b59ceeb99c455e4bd3483bdf71e85f311f0e4"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 185113,
+          "records": 1831
+        },
+        "duplicate_text": {
+          "answer": 0,
+          "input": 278,
+          "records": 5
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 201,
+          "records": 3
+        },
+        "outside_positive_subset": {
+          "answer": 0,
+          "input": 2470,
+          "records": 24
+        }
+      },
+      "offer": "5f1654ea06e615c578c832cf7df9aeec9159f17b5f72309b36883b055d75b99c",
+      "parser": "5059e921786f9822e9001f4f7d58b12ed36c8abde3b64d1813f25031dd040da7",
+      "producer": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
+      "proof_parent": "e599038d517da57f6b0bc36be8a537ed8faf7ac0a48eaed5d504bded0f514456",
+      "release": false,
+      "retained": 1839,
+      "review": "GREEN",
+      "rights": "e189844941207e8f90e1b72b791e6d12110c103952ee37b66edf845ec61b0716",
+      "subset": "c827c404ab7d92771b28febf14a8685c0bb8ca075b508742b0d6f218e49effa2",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 1863,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Lean 4 original declaration. Retain per-file Apache-2.0 notices and upstream revisions. No vocabulary, retrieval, student run or release.",
+    "status": "candidate"
+  },
+  "incidence_diagnostic": {
+    "manifest": "e5bb318309465a05c3c295b37aeaade6b4a7d03c1833c9932864f990ba77369d",
+    "register": "b5701eb326303a27d59fc2a0b526b722c1aa1b3f4f8ba9dca4ad77eeb82953b4",
+    "groups": {
+      "ab173626d59a921f97b2f469fa6aca3ed5ebe0fdc8f1a661f17cc7909292326a": 298,
+      "94a95fbe6d72ebfda12f635123baf7f3e7d3f6ffd49884e9efd1cb1d5de78e30": 297
+    },
+    "graphs": 595,
+    "uses": [],
+    "local_proof_replay": false,
+    "admitted": 0
   }
 }

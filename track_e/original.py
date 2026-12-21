@@ -37,7 +37,7 @@ def directory(private, label):
 
 
 def originals(base, private, label="init"):
-    check(label in ("init", "range", "longstd", "stdmap", "longmore"))
+    check(label in ("init", "range", "longstd", "stdmap", "longmore", "volume"))
     folder = directory(private, label)
     pins = profile(label)
     m = pinned(folder / "manifest.json", pins["offer"])
@@ -52,6 +52,12 @@ def originals(base, private, label="init"):
             "evidence_c",
             "1ab22c0fd777d167efcdaa884a7ad65e540e096e82b30043ae1d91cfa5efdd46",
             "crosswalk3.json.xz",
+            1,
+        ),
+        "volume": (
+            "evidence_e",
+            "975442aecf5df290de39d613674101d60f903e0b565f4e65a1c62706a4f0d17a",
+            "crosswalk5.json.xz",
             1,
         ),
         "longmore": (

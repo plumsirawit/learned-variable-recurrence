@@ -28,5 +28,11 @@
     "parser": "e9aff1818e9ea9d59ea2822b88752e7c23dab31fcab9e7dfcc21c8969859b241",
     "rights": "ddbae9854b3b44d95176872fa3d447b3b5de853698c38d2f575f3a284f724db9",
     "replay": "9534a0344fbc70aa33e152db34ea6e16bc11476a9dd57493cc465f1a237277e5"
+  },
+  "volume": {
+    "offer": "e599038d517da57f6b0bc36be8a537ed8faf7ac0a48eaed5d504bded0f514456",
+    "parser": "aa470688e8722b88bfe9b48b0dac048e69f508bca62f1bdd500014925adf7e4a",
+    "rights": "972b60cddea7d44e6451b5ce2e24deaa3c0aa20c22ea0e12b1574f17a622f120",
+    "replay": "3331462e95bc1d88e812d34858d6a1d4b0efef2b70e3a0b9a9973dfaede7790a"
   }
 }

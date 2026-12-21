@@ -165,9 +165,14 @@ def recover(base, private, accepted, label):
     parser = pins["parser"]
     runs = ("proof_c", "proof_d") if label == "init" else (f"full_{label}_a", f"full_{label}_b")
     report = Path(__file__).resolve().parents[1] / "reports/track_e"
+    register, key = (
+        ("screening3.json", "screening3")
+        if label == "volume"
+        else ("screening2.json", "screened_offers")
+    )
     reg = pinned(
-        report / "screening2.json",
-        json.loads((report / "lineage.json").read_bytes())["screened_offers"]["sha256"],
+        report / register,
+        json.loads((report / "lineage.json").read_bytes())[key]["sha256"],
     )[label]
     allowed = screen_subset.load(
         accepted / label, private / "screening2" / (ej.SLOTS[label] + ".json"), reg
