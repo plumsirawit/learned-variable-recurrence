@@ -1,0 +1,158 @@
+"""Verify only positive Mathlib draft declarations against assigned local source files."""
+
+from collections import Counter, defaultdict
+import os
+from pathlib import Path
+import sys
+
+from . import digest_offer, evidence_join as ej, screen_subset
+from .digest_offer import check, encode, pin
+from .original import check_jobs, pinned
+from .original_offer import lengths, clean_checked_original
+
+REGISTER = "6051596115fc1e5245c2a14cf3e8e7f9fcce45910e7ee359f5d96212d254404b"
+EVIDENCE = (
+    ("g", 7, 2, "cac2c5647cacaaab6461ff07a0c5ad8e662c8271e826d77b3fa2fdd60b1e399c"),
+    ("h", 8, 4, "513c770d6a7c4ed37ae3104bc32e4cd185688a39b3f7f817e693969b21d1f03b"),
+)
+MATH = "leanprover-community/mathlib4"
+
+
+def sources(private, reg):
+    cohorts = {}
+    for folder, i, n, evidence in EVIDENCE:
+        for c in ej.archive(
+            private / ("evidence_" + folder), evidence, f"crosswalk{i}.json.xz", n
+        ):
+            check(c["batch"] not in cohorts and not c["context_only"])
+            cohorts[c["batch"]] = c
+    check(set(cohorts) == {v["offer"]["batch_id"] for v in reg.values()})
+    return cohorts
+
+
+def selected_rows(folder, private, slot, entry, cohort, seen):
+    m = entry["offer"]
+    check(
+        m["staging_sha256"] == cohort["staging"]
+        and m["projection_sha256"] == cohort["projection"]
+        and m["batch_id"] == cohort["batch"]
+    )
+    chosen = screen_subset.load(folder, private / f"screening2/additional{slot}.json", entry)
+    records = {
+        r["handle"]: r
+        for r in digest_offer.validate(m, (folder / "screen.jsonl.gz").read_bytes())
+    }
+    for q in cohort["strict"]:
+        u = q["evidence"]["handle"]
+        rec = records.pop(u)
+        x, r, f = ej.match(q, rec, cohort)
+        check(r["origin"] == MATH and r["revision"] == m["source_revisions"][MATH])
+        if u not in chosen:
+            continue
+        check(chosen.pop(u) == ej.digest(q["evidence"]) and rec["structural"] not in seen)
+        seen.add(rec["structural"])
+        yield q, x, r, f
+    check(not records and not chosen)
+
+
+def run(base, private, accepted, manifest, vocab, dest):
+    reg = pinned(
+        Path(__file__).resolve().parents[1] / "reports/track_e/screening5.json", REGISTER
+    )
+    trusted = {p for p, _, _ in pinned(manifest, ej.FRONTIER)["inputs"]}
+    root = base / "ready/runtime"
+    license_pin = pin((root / "LICENSE").read_bytes())
+    cohorts = sources(private, reg)
+    seen = set()
+    jobs = defaultdict(list)
+    inventory = defaultdict(list)
+    tally = defaultdict(Counter)
+    for i, (label, entry) in enumerate(reg.items(), 9):
+        cohort = cohorts[entry["offer"]["batch_id"]]
+        counts = tally[label]
+        counts["selected"] = entry["retained"]
+        for q, x, r, f in selected_rows(accepted / label, private, i, entry, cohort, seen):
+            check(r["license"] == license_pin)
+            path = ej.source_path(x["path"], MATH, {MATH: root}, trusted)
+            if path is None:
+                counts["outside_frontier"] += 1
+                continue
+            raw = ej.read_source(path)
+            kind = ej.reconstruct(q, x, r, f, raw, [])
+            counts[kind] += 1
+            jobs[path].append(q)
+            a, b = x["offsets"]
+            mid = q["row"]["syntax"]["assignment"][1]
+            inventory[label].append(
+                (
+                    dict(
+                        example_id=q["example_id"],
+                        input_lean=raw[a:mid].decode(),
+                        target_lean=raw[mid:b].decode(),
+                    ),
+                    None,
+                    None,
+                )
+            )
+    check(len(seen) == sum(e["retained"] for e in reg.values()))
+    work = []
+    for path, rows in sorted(jobs.items()):
+        rows.sort(key=lambda q: q["row"]["syntax"]["proof"][1])
+        work.append((ej.read_source(path), rows, None, None, None))
+    receipt = dest / "receipt.json"
+    if not receipt.exists():
+        check_jobs(
+            base,
+            private,
+            dest,
+            work,
+            dict(register=REGISTER, frontier=ej.FRONTIER, profile="domain-draft", uses=[]),
+        )
+    audit = pinned(receipt, "7a0a0e7c4ea51df983a0ef3bcd6c926b6e6698c1de8e75ed76f57968838da0c4")
+    ids = set(pinned(dest / "ids.json", audit["ids"]))
+    check(
+        audit["register"] == REGISTER
+        and audit["frontier"] == ej.FRONTIER
+        and len(ids) == len(seen) == audit["count"]
+    )
+    labels = {e["example_id"]: "draft" for group in inventory.values() for e, _, _ in group}
+    check(ids <= labels.keys() and len(labels) == sum(map(len, inventory.values())))
+    labels.update(dict.fromkeys(ids, "verified"))
+    # Recheck the operator syntax only after authenticated local AST replay.
+    filtered = {}
+    for label, group in inventory.items():
+        verdicts = {
+            e["example_id"]: (
+                "clean"
+                if all(clean_checked_original(e[k], label) for k in ("input_lean", "target_lean"))
+                else "lexical_hold"
+            )
+            for e, _, _ in group
+        }
+        filtered[label] = lengths(group, verdicts, vocab)
+    result = dict(
+        register=REGISTER,
+        evidence=[e[-1] for e in EVIDENCE],
+        replay=pin(receipt.read_bytes()),
+        selection=tally,
+        inventory={k: lengths(v, labels, vocab) for k, v in inventory.items()},
+        uses=[],
+        admitted=0,
+        release=False,
+    )
+    target = dest / "result.json"
+    if not target.exists():
+        with target.open("xb") as f:
+            f.write(encode(result))
+    check(target.read_bytes() == encode(result))
+    post = dest / "filter.json"
+    data = encode(dict(parent=pin(target.read_bytes()), inventory=filtered, uses=[], admitted=0))
+    if not post.exists():
+        with post.open("xb") as f:
+            f.write(data)
+    check(post.read_bytes() == data)
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    run(*map(Path, sys.argv[1:]))

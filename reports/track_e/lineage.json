@@ -1244,5 +1244,137 @@
     },
     "source_policy": "Lean 4 original declaration. Preserve per-file Apache-2.0 attribution, notices, source revisions and modifications. No vocabulary fitting, retrieval, training or release grant.",
     "status": "candidate"
+  },
+  "screening5": {
+    "producer": "7a56bb3",
+    "register": "screening5.json",
+    "sha256": "6051596115fc1e5245c2a14cf3e8e7f9fcce45910e7ee359f5d96212d254404b",
+    "loader": "af9f53598a306df192813a03ca3b634fedb252b4b4f894210237ab74abc77a84",
+    "draft": {
+      "admitted": 0,
+      "evidence": [
+        "cac2c5647cacaaab6461ff07a0c5ad8e662c8271e826d77b3fa2fdd60b1e399c",
+        "513c770d6a7c4ed37ae3104bc32e4cd185688a39b3f7f817e693969b21d1f03b"
+      ],
+      "inventory": {
+        "domaincollections": {
+          "verified": {
+            "answer": 837,
+            "input": 1335,
+            "records": 34
+          }
+        },
+        "domainfinite": {
+          "verified": {
+            "answer": 260,
+            "input": 368,
+            "records": 10
+          }
+        },
+        "domainfunctions": {
+          "verified": {
+            "answer": 424,
+            "input": 863,
+            "records": 25
+          }
+        },
+        "domainlinear": {
+          "verified": {
+            "answer": 199,
+            "input": 394,
+            "records": 12
+          }
+        },
+        "domainorders": {
+          "verified": {
+            "answer": 191,
+            "input": 314,
+            "records": 11
+          }
+        }
+      },
+      "register": "6051596115fc1e5245c2a14cf3e8e7f9fcce45910e7ee359f5d96212d254404b",
+      "release": false,
+      "replay": "7a0a0e7c4ea51df983a0ef3bcd6c926b6e6698c1de8e75ed76f57968838da0c4",
+      "selection": {
+        "domaincollections": {
+          "hold_pipe": 13,
+          "lexical_pass": 21,
+          "selected": 34
+        },
+        "domainfinite": {
+          "hold_pipe": 4,
+          "lexical_pass": 6,
+          "selected": 10
+        },
+        "domainfunctions": {
+          "hold_pipe": 11,
+          "lexical_pass": 14,
+          "selected": 25
+        },
+        "domaingroups": {
+          "selected": 0
+        },
+        "domainlinear": {
+          "hold_pipe": 5,
+          "lexical_pass": 7,
+          "selected": 12
+        },
+        "domainorders": {
+          "lexical_pass": 11,
+          "selected": 11
+        }
+      },
+      "uses": []
+    },
+    "post_replay": {
+      "admitted": 0,
+      "inventory": {
+        "domaincollections": {
+          "clean": {
+            "answer": 837,
+            "input": 1335,
+            "records": 34
+          }
+        },
+        "domainfinite": {
+          "clean": {
+            "answer": 260,
+            "input": 368,
+            "records": 10
+          }
+        },
+        "domainfunctions": {
+          "clean": {
+            "answer": 424,
+            "input": 863,
+            "records": 25
+          }
+        },
+        "domainlinear": {
+          "clean": {
+            "answer": 199,
+            "input": 394,
+            "records": 12
+          }
+        },
+        "domainorders": {
+          "clean": {
+            "answer": 191,
+            "input": 314,
+            "records": 11
+          }
+        }
+      },
+      "parent": "17e3296c9678575a2c4882df2d83346d0275fb104caa7197cfc573d5015bc777",
+      "uses": []
+    },
+    "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "uses": [],
+    "admitted": 0,
+    "training_authorization": false,
+    "release": false,
+    "teacher": null,
+    "review": "Original Apache-2.0 Mathlib declarations checked against per-file credits, grant and revision. Paired local replay. Await separate proof and source grants."
   }
 }

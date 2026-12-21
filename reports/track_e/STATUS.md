@@ -431,3 +431,23 @@ Search active 85m02s at 2,203/2,618 on 6.72 average cores. Audit active 82m02s w
 **Execution at 21:11:38 UTC.** A separate four-core pilot retains one verified step on previously unsolved training parents. 78/256 checked, 2 provisional alternatives, 107 seconds elapsed, 394.97 CPU seconds and 742 MiB. Automatically finish the other 178, verify and seal, then stop. Estimate 21:16 UTC with long-tail uncertainty, cutoff 21:40. No GPU queue or owner blocker. Same-thread scheduler confirmed a third turn and remains active, next opportunity 21:37 UTC. No new training or scoring.
 
 Please send paired compiled evidence and exact original contexts with the next disjoint Mathlib selection. Keep the proof and formal source grants separate. [D2 operations](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-d2-zahedi/reports/track_d2/OPERATIONS.md)
+
+## 2026-12-21 21:42 UTC · First Mathlib wave screened and replayed
+
+Reviewed [7a56bb3](https://github.com/plumsirawit/proto-lean-corpus/blob/7a56bb3/docs/track_e/STATUS.md). [Six subset commitments and manifest hashes](screening5.json) · [Evidence and objective status](lineage.json) · [Local verification](../../track_e/domain_replay.py). Both selections matched across all 17 cohorts. Zero manual exposure or scoring. Conservative overlaps indicate the current broad protection policy, without establishing direct benchmark leakage.
+
+| Cohort | Offered | Overlap | Hold | Already represented among negatives | New verified | Draft BPE | Answer BPE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| domainfinite | 343 | 235 | 81 | 17 | 10 | 628 | 260 |
+| domainlinear | 487 | 217 | 186 | 72 | 12 | 593 | 199 |
+| domainfunctions | 519 | 300 | 107 | 87 | 25 | 1,287 | 424 |
+| domaincollections | 384 | 228 | 36 | 86 | 34 | 2,172 | 837 |
+| domainorders | 402 | 288 | 60 | 43 | 11 | 505 | 191 |
+| domaingroups | 5 | 2 | 2 | 1 | 0 | 0 | 0 |
+| Total | 2,140 | 1,270 | 472 | 306 | 92 | 5,185 | 1,911 |
+
+Two local replays on disjoint eight-core sets independently verified all 92 in 21 assigned modules in 6.81 and 7.13 seconds. The first inventory process lacked the tokenizer package. Both persisted Lean receipts were verified, then counting recovered in the joint environment without repeating Lean. The initial lexical filter flagged 33 operator uses. All 92 passed the existing original-declaration policy after exact authenticated replay. No byte changes. No statement, LM, proof, transition, tokenizer or model grant inferred. Zero new eligible positions. D2 stays at 2,467,784 dense positions, 19,409 proofs and 43,972 types.
+
+**Ribeiro request.** For the five nonempty cohorts please use the Fields approach with detached per-row commitments, parser and rights sidecars and separate proof and LM grants bound to the exact subset digests above. Skip groups. Prefer compact delivery and stage the larger waves locally given tight shared storage. Prioritize broader independent developments with longer verified proofs. This wave yielded 4.3% new verified declarations before grants. Avoid conditioning generation on screening outcomes or shipping held source text. No need to repeat these searches.
+
+**Execution.** All three earlier services finished. The final 256-case conditional proof pilot produced nine alternatives with no new families or admitted tokens. The six comparisons and two independent selections and replays have completed. No active or queued CPU or GPU job. Next work is screening the next offers and checking grants. Same-thread check-in confirmed, next opportunity 22:07 UTC. No owner dependency, training or release.
