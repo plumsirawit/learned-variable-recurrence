@@ -1,5 +1,9 @@
 # D2 · formal-only mathematical learning · 21 December 2026
 
+## 03:24 UTC · New release candidate, no training
+
+[Direct v3](night/V3.md) rebuilt twice with new fit ancestry. 3,034,966 dense content tokens, 15,448 whole proofs, 3,001 segments and 748,131 labels. No additional theorem families outside known training assignments. 58 files remain held. The old tokenizer, seed 29 and all seven images remain quarantined. The E pilot was independently rechecked and staged under v3 only. No further launch or weight release.
+
 ## 21 December 2026 03:16 UTC · Seed 29 withdrawn from the release lineage
 
 **Quarantine** applies to the old direct pack, tokenizer fit and vocabulary, all seven checkpoint images, the tokenized E projection and the first tokenized supplement. [Withdrawal](night/withdrawal.json) and [attribution findings](night/ORIGIN.md) supersede all earlier GREEN descriptions. Keep the old files and benchmark timings as historical evidence. No model use, release, scoring or retraining. No change to the independent raw E offer. Rebuild from newly screened direct training spans in a separate store. Earlier decisions follow.

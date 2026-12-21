@@ -10,7 +10,8 @@ import sys
 
 from .corpus import sha
 from .f2_data import goal, formal
-from .night import OUT, active, approved, binding
+from .night import OUT, active
+from .cohort3 import documents as approved, binding
 from .release import stamp
 from .release_audit import write
 from .replay import ALLOWED, LEAN, LIBS

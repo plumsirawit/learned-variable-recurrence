@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "whole": 15448,
+    "segment": 3001,
+    "source": 31936,
+    "definition": 7295
+  },
+  "parents": 54679,
+  "files": 2842,
+  "held_files": 58,
+  "held_reasons": {
+    "origin_review": 53,
+    "previous_origin_hold": 1,
+    "assistant_credit": 1,
+    "corporate_origin_check": 1,
+    "notice_review": 1,
+    "external_model_link": 1
+  },
+  "held": {
+    "sft": 476,
+    "dense": 923
+  },
+  "lineage_sha256": "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f",
+  "notices": "879cfcf10625da2f8d1cdc3478d8374f60fe4b29fc0dcd2d5615908cf57d77ca",
+  "grants": "dd533b99557628b48a56e85e48dd31b4997fb8e60d719847ab5ce25834cabd15",
+  "direct": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+  "records": "26ae098fdc39459754ca71829177ba5755db6fd3021c0a6c792e8b2c42b66e32",
+  "checker": "9f2e130fd88f07b77d2197d35b93141d5e2ccc1292ee2206730bada73ad5a5c2",
+  "review": "internal",
+  "assessment": "GREEN",
+  "training_approved": false,
+  "release_approved": false
+}

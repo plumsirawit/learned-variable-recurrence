@@ -3,7 +3,8 @@
 import unittest
 from .release import stamp, authorize, classify, verify_checkpoint
 from .release_audit import assessment
-from .f2_data import evidence
+from .f2_data import evidence, REPORT
+import json
 from .guard import require_gpu_admission
 from .f2_bpe import retired
 from .e_stage import PIN
@@ -77,7 +78,14 @@ class Release(unittest.TestCase):
             self.assertNotEqual(classify(lic), "GREEN")
         for lic in ("GPL", "LGPL", "AGPL", "MPL", "CC-BY-SA-4.0", "standard-arxiv", "custom"):
             self.assertEqual(classify(lic, reviewed=True), "YELLOW")
-        for lic in (None, "NONE", "CC-BY-NC-4.0", "CC-BY-ND-4.0", "no-AI", "proprietary-unauthorized"):
+        for lic in (
+            None,
+            "NONE",
+            "CC-BY-NC-4.0",
+            "CC-BY-ND-4.0",
+            "no-AI",
+            "proprietary-unauthorized",
+        ):
             self.assertEqual(classify(lic, reviewed=True), "RED")
         self.assertEqual(assessment("no-AI")[0], "RED")
         self.assertEqual(assessment("module")[0], "YELLOW")
@@ -110,6 +118,9 @@ class Release(unittest.TestCase):
         self.assertEqual(len(old["checkpoints"]), 4)
         self.assertEqual(green["tokenizer"], staged["tokenizer"])
         self.assertNotEqual(evidence("packed")["tokenizer"], green["tokenizer"])
-        self.assertEqual(staged["pins"], PIN)
+        self.assertNotEqual(staged["pins"], PIN)
+        current = json.loads((REPORT.parent / "night/staged3.json").read_bytes())
+        self.assertEqual(current["pins"], PIN)
+        self.assertNotEqual(staged["tokenizer"], current["tokenizer"])
         self.assertFalse(staged["trained"])
         self.assertEqual(staged["uses"], ["supervision"])

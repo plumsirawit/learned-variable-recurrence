@@ -6,7 +6,7 @@ import sys
 from tokenizers import Tokenizer
 
 from .corpus import sha
-from .f2_data import formal, evidence
+from .f2_data import formal, REPORT
 from .f2_pack import packed_batch
 from .e_review import reviewed
 from .frontier import check
@@ -15,21 +15,26 @@ from .release import authorize, stamp
 from .release_audit import write
 
 PIN = dict(
-    head="fc1520bccdd25989893ee3fc6e6b631ae3b71c287a4be4b07959eef954230c11",
-    loader="7da7b2a606bd310bfadbfeea2f129bbe247a6a2421fb8ec2dbd77bb150883d1f",
+    head="89f7baf0303b90195c5bad2d0746172bbfed3dd59ff35d0e3735bccd12603598",
+    loader="650d53faedb63e7b2b34042c6c0e31bff9aa66e5ffa67c756c97f027c721be8b",
     producer="58ca48f983365b46a0910f6a07149b2fbf33d162",
     offer="7a3c1524a35f6582409188dff6692a2fd17bf5b3",
     contract="8cf27013e69a922f1c8f3128ed84b4327a01ebd5e1fd05d09741dc36f2dfcef6",
     manifest="d686d10f47741e2db36015b70af31f8c4a029e02a1bb4def8d9e7761e1560b56",
     rights="e1dd129810f63df8a6105d6cd297fb9874b0de9d5a5f20abfed90790cb499952",
-    review="40962c09ac58ed8cbee35fb63ca31707b1dad2525af3e559f05338c46aa3de33",
+    review="37d10eb11b2344bd40a7fff6a712dd449ea0ad9959f20e92af01e1ef6ef8a26c",
 )
 
 
 def verify_pack(base, green):
     check()
     local = reviewed(base, "supervision")
-    meta = evidence("green")
+    meta = json.loads((REPORT.parent / "night/green3.json").read_bytes())
+    if (
+        sha(green / "manifest.json")
+        != "4ee45a30553171191db8581dbf3237359f64bb9babd8b50cd33c3ed402992261"
+    ):
+        raise ValueError("withdrawn or unknown manifest")
     if (
         json.loads((green / "manifest.json").read_bytes()) != meta
         or sha(green / "lineage.json") != meta["rights"]

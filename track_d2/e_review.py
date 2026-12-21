@@ -5,7 +5,7 @@ import json
 import sys
 
 from .corpus import sha
-from .f2_data import evidence
+from .f2_scan import REPORT
 from .f2_scan import F, read
 from .frontier import check, digest, inputs, MANIFEST, W
 from .release import stamp, authorize
@@ -16,7 +16,10 @@ MEMBERSHIP = "1e010e978e119ef78715a1d02275ea03a52648a717e7b3111f4d80e9cfd765b8"
 
 
 def reviewed(base, use):
-    if sha(base / "lineage.json") != evidence("rights")["lineage_sha256"]:
+    # The first direct pack has been withdrawn. Pin the replacement independently.
+    pin = "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f"
+    current = json.loads((REPORT.parent / "night/sources3.json").read_bytes())
+    if current["lineage_sha256"] != pin or sha(base / "lineage.json") != pin:
         raise ValueError("unrecognized lineage")
     obj = json.loads((base / "lineage.json").read_bytes())
     graph = obj["lineage"]
@@ -94,7 +97,12 @@ def review(base):
                     name=target, source_sha256=digest(script), output=log, axioms=ax
                 )
         items[uid] = dict(
-            parent=r, prompt=x + " ", target="by grind", name=name, prefix=prefix, checks=stamp(checks)
+            parent=r,
+            prompt=x + " ",
+            target="by grind",
+            name=name,
+            prefix=prefix,
+            checks=stamp(checks),
         )
     lock = W / "runtime/lake-manifest.json"
     return dict(

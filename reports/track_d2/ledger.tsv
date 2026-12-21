@@ -131,3 +131,13 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T03:14:04+00:00	night-add2	5.06	5.14	0	identical independent build, also withdrawn
 2026-12-21T03:15:14+00:00	night-supp_verify	4.37	4.36	0	2124 examples and masks checked before tokenizer withdrawal
 2026-12-21T03:15:54+00:00	night-signals1	6.32	6.32	0	45 flagged files, one explicit tool credit in the original fit
+2026-12-21T03:19:52+00:00	night-signals2	6.4	6.39	0	independent second attribution inventory matched
+2026-12-21T03:20:14+00:00	night-trace_d1	448.6	4365.69	0	dense historical audit only, blocked ancestry, no adoption
+2026-12-21T03:20:53+00:00	night-v3a	19.83	19.82	0	new direct positive register, 2842 files and 54679 parents
+2026-12-21T03:21:21+00:00	night-v3b	19.77	19.76	0	second source and notice graph byte-identical
+2026-12-21T03:21:37+00:00	night-fit3a	6.31	14.94	0	direct v3 scratch fit twice and pack
+2026-12-21T03:21:37+00:00	night-fit3b	5.63	13.36	0	independent vocabulary, packs and rights matched
+2026-12-21T03:21:59+00:00	night-census3	5.06	10.56	0	verified all 57680 rows and 748131 labels
+2026-12-21T03:22:01+00:00	night-logic3	6.79	6.67	0	fresh 18 checks on three pilot proofs and new source parent
+2026-12-21T03:23:46+00:00	night-stage3a	1.78	1.77	0	new v3 staged-only proof projection
+2026-12-21T03:23:46+00:00	night-stage3b	1.77	1.75	0	second v3 projection identical

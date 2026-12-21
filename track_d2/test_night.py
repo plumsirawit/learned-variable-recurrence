@@ -76,3 +76,46 @@ class Withdrawal(unittest.TestCase):
         self.assertTrue(set(notice["images"] + list(notice["withdrawn"].values())) <= WITHDRAWN)
         self.assertEqual(len(notice["images"]), 7)
         self.assertFalse(notice["uses"])
+
+
+class ReleaseV3(unittest.TestCase):
+    def test_sources(self):
+        import json
+        from .f2_data import REPORT
+        from .release import WITHDRAWN
+
+        d = REPORT.parent
+
+        def get(name):
+            return json.loads((d / "night" / (name + ".json")).read_bytes())
+
+        g, v, s = get("green3"), get("verify3"), get("sources3")
+        registry = json.loads((d / "lineage.json").read_bytes())
+        curr = registry["datasets"]["direct_v3"]
+        self.assertEqual(s["parents"] + sum(s["held"].values()), 56078)
+        self.assertEqual(s["files"] + s["held_files"], 2900)
+        self.assertEqual(s["held_files"], 58)
+        self.assertEqual(g["rights"], curr["rights"])
+        self.assertEqual(s["records"], g["records"])
+        self.assertEqual(v["manifest"], curr["manifest"])
+        self.assertEqual(get("staged3")["tokenizer"], g["tokenizer"])
+        self.assertFalse(curr["training_authorization"])
+        self.assertFalse(curr["trained"])
+        self.assertFalse({s["direct"], v["manifest"], g["tokenizer"]} & WITHDRAWN)
+        self.assertEqual(v["verified"]["labels"], 748131)
+
+    def test_model_attribution(self):
+        from .origin_screen import signals
+
+        for label in [
+            "Authors: A using Claude Code",
+            "α_Codex_beta",
+            "ＧＰＴ-5",
+            "AI-assisted",
+            "Harmonic",
+            "Opus",
+            "Gemini",
+            "machine_generated",
+        ]:
+            self.assertTrue(signals(label))
+        self.assertFalse(signals("theorem ordinary : True := by trivial"))

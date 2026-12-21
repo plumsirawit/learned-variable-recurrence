@@ -1,6 +1,6 @@
 # Active withdrawal · 21 December 2026 03:16 UTC
 
-[Seed 29 and all tokenized descendants of the first direct vocabulary are quarantined](../reports/track_d2/night/ORIGIN.md). The old GREEN descriptions and restore instructions below are historical. Do not override revocations to inspect, train, fit, score or stage an old pack. Preserve evidence. Check for explicit or ambiguous model contributions in addition to grants. Treat unresolved assistance as a hold. No launches under the spent 126M authorization. Standing F2, rights, closed evaluations and branch constraints continue.
+[Seed 29 and all tokenized descendants of the first direct vocabulary are quarantined](../reports/track_d2/night/ORIGIN.md). The old GREEN descriptions and restore instructions below are historical. Do not override revocations to inspect, train, fit, score or stage an old pack. Preserve evidence. Check for explicit or ambiguous model contributions in addition to grants. Treat unresolved assistance as a hold. No launches under the spent 126M authorization. Standing F2, rights, closed evaluations and branch constraints continue. Use only the [direct v3 runbook](../reports/track_d2/night/V3.md) for the new input snapshot.
 
 # D2 release-oriented Green reproduction
 
