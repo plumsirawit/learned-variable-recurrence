@@ -1,3 +1,7 @@
+## 21 December 2026 · Formal data scale-up
+
+Parallel producer offers, sharded ingestion and local eligible open-weight teacher inference are active within reservation. Require screened GREEN input families and eligible teacher terms, formally verified outputs and provenance. No teacher reasoning, diagnostic text or screening metadata in student data. Keep objective scopes distinct, including proof-only offers. Freeze each consumer selection and publish aggregate supply and verification costs. No new student campaigns, scoring, public release, paid services or additional agents.
+
 ## Effective 21 December 2026 · Recurring technical screening
 
 The owner designated the existing zahedi operator as custodian and technical administrator. Automated preparation of answer-free representations, exact, structural, approximate and family screening, limited logged review of suspicious answer-free pairs, recurring batches and admission of eligible verified GREEN formal data to a new candidate are authorized. No independent appointment, per-batch owner signoff, one-run restriction, 3,431 cap or seven-day expiry applies. Keep reservation boundaries. Screening is isolated from training, retrieval, teachers and scoring. No protected data on Ribeiro, no benchmark answers or traces in model pipelines, no tuning against protected results, no new training or release. [Current handoff](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/reports/track_e/SCREENING.md). Earlier conflicting text and the v1 receipt are historical only.
