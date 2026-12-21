@@ -1,6 +1,10 @@
+> **21 December 2026 · 19:28:24 UTC · [Volume incorporated](SUPPLY.md)** in candidate 1626a959, using [E 6d8a9b4](https://github.com/plumsirawit/learned-variable-recurrence/blob/6d8a9b4/reports/track_e/STATUS.md). Added 1,831 original proofs and 185,113 dense positions under separate grants. Totals are 2,379,777 dense positions, 18,324 proofs and 42,887 distinct theorem types. Both builds and three reader ranks agree. No pending positive projections from nine cohorts. Incidence stays diagnostic only. [Updated comparison](PROGRESSIVE.md) remains unlaunched.
+
+> **Execution.** Search active 12m, 376/2,618, 20 paired alternatives, two reference holds and one worker hold. Average 6.95 cores, current 1,218 MiB. Audit active 9m, 320 checked, 19 distinct alternatives, 38 answer positions, 7.31 CPU seconds and 422 MiB. These alternatives are outside the admitted totals. Finish shard 6, then 7–41 automatically, audit each shard and reconcile. Estimate 20:54 UTC with long-tail uncertainty, hard cutoff 21:40 UTC. No queued GPU work or scheduled reasoning. Two unsuccessful teacher pilots. Prioritize new families and richer safe formal contexts. No owner dependency. [Execution and restart details](OPERATIONS.md) · [Ledger](ledger.tsv)
+
 # Execution and autonomy · 21 December 2026
 
-## Live work at 19:20:05 UTC
+## Earlier observation at 19:20:05 UTC
 
 No persistent D2 worker was active at the 19:04 check. Two transient user services now process actual training-side evidence on zahedi. [Aggregate command](../../track_d2/operations.py) · [Pins and pilot receipts](production.json) · [Costs](ledger.tsv) · [E handoff](https://github.com/plumsirawit/learned-variable-recurrence/blob/c20996f/reports/track_e/STATUS.md)
 

@@ -1,5 +1,5 @@
 {
-  "consumer": "874a89023a4b348a78b3b4042b41e425998c32b96c4cc2477310317b7d76c98f",
+  "consumer": "6d8a9b4405c802b2a58372c10dd758fbb420e3c6b4a4fde8fe99e4d4afb4b260",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -60,6 +60,16 @@
       "key": "source_fields",
       "commitment": "93edbbc6cffd042fc6fd43992ac6557358f6ca6310fc76a03559d79f997ead79",
       "pin": "512423e62d2aa815e7a56e3bf3b794a7a604ac4297fbce5963b94e65ad2a1e96"
+    },
+    "volume": {
+      "key": "proof_volume",
+      "commitment": "a77bece9456aaa2869d0f17dd14ab54590776b61016caa69ffb8817add55c4b6",
+      "pin": "4b13684e1677cb85f72295787f573c903aaf33a15a73b4870dc7a406a5b80ceb"
+    },
+    "source_volume": {
+      "key": "source_volume",
+      "commitment": "5ad3fd15816bdfce60f7f795521fdc61d422e989a040c57024cd73d78a867dfd",
+      "pin": "1b43fe669c2f611389d76a4d0dad19c8a537458e9b2986a9c06c150390f84702"
     }
   }
 }

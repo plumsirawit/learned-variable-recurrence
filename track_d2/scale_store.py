@@ -33,7 +33,7 @@ def paths(label):
         return E / f"dense_{name}_c", E / f"dense_{name}_d"
     if label == "init":
         return (E / "admit_b", E / "admit_c")
-    require(label in ("range", "longstd", "longmore", "stdmap", "fields"))
+    require(label in ("range", "longstd", "longmore", "stdmap", "fields", "volume"))
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")
 
 
@@ -102,7 +102,7 @@ def valid(row, i):
             text = re.sub(r"<\||\|>", "f", text)
             if label == "range":
                 text = re.sub(r"(?<=[\w)*<])\.\.\.(?=[\w(=*<])", "ff", text)
-            if label == "stdmap":
+            if label in ("stdmap", "volume"):
                 text = text.replace("]'h'", "]h")
         require(formal(text))
     require(bool(y) == (k != "source"))
@@ -160,7 +160,7 @@ def verify_read(root, pin, m):
 
 
 def build(label):
-    require(label in ("scale_g", "scale_h"))
+    require(label in ("scale_k", "scale_l"))
     m, e = verified()
     tok = Tokenizer.from_file(str(BASE / "tokenizer.json"))
     files = [BASE / "direct.jsonl", *(paths(k)[0] / "direct.jsonl" for k in OFFERS)]
@@ -185,8 +185,8 @@ def build(label):
     parents = [screened_verify.CURRENT, *(r["pin"] for r in OFFERS.values())]
     root = ROOT / label
     start = monotonic()
-    if label == "scale_g" and not (root / "catalog.sqlite").exists():
-        first, _ = shards.append(root, config, parents[:7], blocks, guard)
+    if label == "scale_k" and not (root / "catalog.sqlite").exists():
+        first, _ = shards.append(root, config, parents[:-2], blocks, guard)
         print("base", first, flush=True)
     pin, doc = shards.append(root, config, parents, blocks, guard)
     t = monotonic()

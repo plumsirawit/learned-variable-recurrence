@@ -583,7 +583,7 @@
     "exposure_claim": "conservative superset identity, no benchmark membership inference"
   },
   "incremental_candidate": {
-    "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
+    "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
     "parents": [
       "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
       "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3",
@@ -597,10 +597,12 @@
       "68c67122cbe87b4103c3ab75c3f71be90d00ede8160980c294da2cc2caf332cc",
       "368887ff7fea203479983a9bd2b3d74c58d5ee08fc5ed364f7b56b813169bed0",
       "a3bbb08ced443ef22813ed29f01c2e83b3ce690f79d779e047c1e5438d6bb304",
-      "512423e62d2aa815e7a56e3bf3b794a7a604ac4297fbce5963b94e65ad2a1e96"
+      "512423e62d2aa815e7a56e3bf3b794a7a604ac4297fbce5963b94e65ad2a1e96",
+      "4b13684e1677cb85f72295787f573c903aaf33a15a73b4870dc7a406a5b80ceb",
+      "1b43fe669c2f611389d76a4d0dad19c8a537458e9b2986a9c06c150390f84702"
     ],
     "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
-    "consumer": "874a89023a4b348a78b3b4042b41e425998c32b96c4cc2477310317b7d76c98f",
+    "consumer": "6d8a9b4405c802b2a58372c10dd758fbb420e3c6b4a4fde8fe99e4d4afb4b260",
     "producer": {
       "fields": "6fd23d8ba1f081c18a046696a3787047792b5b97",
       "init": "1ab3bc4001fe912d1cf8a11c899d8a77e0a0772a",
@@ -613,7 +615,9 @@
       "source_longstd": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
       "source_range": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
       "source_stdmap": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
-      "stdmap": "fd589045186c63c2b6961738f13f5d83999aece8"
+      "source_volume": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
+      "stdmap": "fd589045186c63c2b6961738f13f5d83999aece8",
+      "volume": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e"
     },
     "evidence": {
       "init": {
@@ -1148,9 +1152,116 @@
         },
         "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
         "status": "candidate"
+      },
+      "volume": {
+        "manifest": "4b13684e1677cb85f72295787f573c903aaf33a15a73b4870dc7a406a5b80ceb",
+        "decision": {
+          "admitted": 1831,
+          "audit": "2c67a1f99b99b067a99fb6c5666bd51649edfb18267fc7eaeab3d5c0cf073c28",
+          "batch": "e-original-volume-20261221-01",
+          "duplicate_text": 5,
+          "files": {
+            "ancestry.jsonl": "5d66cdd185be7c0425d5a14c990043186d290c166caa874f962fbfc11a0d72e1",
+            "direct.jsonl": "b6ae6a8d0db5e81e037cb76bd4b8277d7c5c71b65b02ae471c80225fa65eb384"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 57698,
+              "input": 127415,
+              "records": 1831
+            },
+            "duplicate_text": {
+              "answer": 101,
+              "input": 177,
+              "records": 5
+            },
+            "lexical_hold": {
+              "answer": 55,
+              "input": 146,
+              "records": 3
+            },
+            "outside_positive_subset": {
+              "answer": 763,
+              "input": 1707,
+              "records": 24
+            }
+          },
+          "lexical_hold": 3,
+          "offer": "e599038d517da57f6b0bc36be8a537ed8faf7ac0a48eaed5d504bded0f514456",
+          "operators": 78,
+          "parser": "aa470688e8722b88bfe9b48b0dac048e69f508bca62f1bdd500014925adf7e4a",
+          "producer": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
+          "release": false,
+          "replay": "3331462e95bc1d88e812d34858d6a1d4b0efef2b70e3a0b9a9973dfaede7790a",
+          "retained": 1839,
+          "review": "GREEN",
+          "rights": "972b60cddea7d44e6451b5ce2e24deaa3c0aa20c22ea0e12b1574f17a622f120",
+          "subset": "c827c404ab7d92771b28febf14a8685c0bb8ca075b508742b0d6f218e49effa2",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 1863,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Lean 4 original declaration. Retain per-file Apache-2.0 notices and upstream revisions. No vocabulary, retrieval, student run or release.",
+        "status": "candidate"
+      },
+      "source_volume": {
+        "manifest": "1b43fe669c2f611389d76a4d0dad19c8a537458e9b2986a9c06c150390f84702",
+        "decision": {
+          "admitted": 1831,
+          "audit": "967913139ee4b1cda8c890ab1b514821c421d83dd65ddb283eea2c6fccc277f7",
+          "batch": "e-source-volume-20261221-01",
+          "files": {
+            "ancestry.jsonl": "4f4300a975f2a5e7920a837171c671bc5f0f44b1e56122621b0380d2b3bc039f",
+            "direct.jsonl": "2ed586e650135811e081cfb5931b59ceeb99c455e4bd3483bdf71e85f311f0e4"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 185113,
+              "records": 1831
+            },
+            "duplicate_text": {
+              "answer": 0,
+              "input": 278,
+              "records": 5
+            },
+            "lexical_hold": {
+              "answer": 0,
+              "input": 201,
+              "records": 3
+            },
+            "outside_positive_subset": {
+              "answer": 0,
+              "input": 2470,
+              "records": 24
+            }
+          },
+          "offer": "5f1654ea06e615c578c832cf7df9aeec9159f17b5f72309b36883b055d75b99c",
+          "parser": "5059e921786f9822e9001f4f7d58b12ed36c8abde3b64d1813f25031dd040da7",
+          "producer": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
+          "proof_parent": "e599038d517da57f6b0bc36be8a537ed8faf7ac0a48eaed5d504bded0f514456",
+          "release": false,
+          "retained": 1839,
+          "review": "GREEN",
+          "rights": "e189844941207e8f90e1b72b791e6d12110c103952ee37b66edf845ec61b0716",
+          "subset": "c827c404ab7d92771b28febf14a8685c0bb8ca075b508742b0d6f218e49effa2",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 1863,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Lean 4 original declaration. Retain per-file Apache-2.0 notices and upstream revisions. No vocabulary, retrieval, student run or release.",
+        "status": "candidate"
       }
     },
-    "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
+    "census": "8ab023fd028d84c21a18faf8784801d9cef99728e8303d9051ed18a63ab74e07",
     "teacher": null,
     "modifications": "Original declaration bytes with exact syntax boundary. Remove repeated visible text. Frozen v7 tokenization. Per-file attributed upstream licenses retained in the E graph.",
     "direct_parent": "screened v7, unchanged",
@@ -1158,8 +1269,14 @@
     "weights": null,
     "training_authorization": false,
     "release_approved": false,
-    "shared_declarations": 4449,
-    "pre_holdout_views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b"
+    "shared_declarations": 6280,
+    "pre_holdout_views": "57403bf2fbcd56d62cde702ef81d9c9a5cd16a73ec6af775437ba6c5fe833db3",
+    "previous": {
+      "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
+      "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
+      "views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b",
+      "revision": "c8b54cf"
+    }
   },
   "initial_proof_append": {
     "snapshot": "6549b17b225b8ee2c0d45a21da2f993f24e66e6b5b8976bee6f85332221febdd",

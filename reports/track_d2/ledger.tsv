@@ -357,3 +357,11 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T19:20:05+00:00	production-staging-allowance	900	900	0	Conservative additional CPU allowance for file verification, staging and tests, approximate
 2026-12-21T19:20:05+00:00	parent-queue-partial	221	1493.85	0	Running since 19:16:24, count only subsequent CPU delta at close
 2026-12-21T19:20:05+00:00	alternative-audit-partial	41	7.2	0	Running since 19:19:24, count only subsequent CPU delta at close
+2026-12-21T19:23:50+00:00	volume-offer-replays	18.06	397.32	0	Two simultaneous 11-core envelopes, 17.64 and 18.06 seconds
+2026-12-21T19:24:10+00:00	volume-export-failed	6.55	26.2	0	Four workers missing tokenizer at length inventory, no exports
+2026-12-21T19:24:21+00:00	volume-export	5.82	23.28	0	Two builds per role with the pinned tokenizer
+2026-12-21T19:26:43+00:00	volume-ij	10.81	31.32	0	Eight indexing proof arguments held in D2 lexical scan, preserved
+2026-12-21T19:27:23+00:00	volume-kl	11.42	33.06	0	Staged append and fresh build, same 134 shards
+2026-12-21T19:28:24+00:00	volume-census-views	6.04	14.10	0	Three-rank cursor checks and separate pre-holdout views
+2026-12-21T19:28:24+00:00	parent-queue-delta	499	3510.01	0	Running, cumulative CPU 5003.86 seconds
+2026-12-21T19:28:24+00:00	alternative-audit-delta	499	0.11	0	Running, cumulative CPU 7.31 seconds

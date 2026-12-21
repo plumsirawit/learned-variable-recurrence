@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a"
+SNAPSHOT = "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53"
 
 
 def load(p):
@@ -63,8 +63,8 @@ def coverage(root, doc):
 
 def census():
     m, e = store.verified()
-    folder = store.ROOT / "scale_g"
-    other = store.ROOT / "scale_h"
+    folder = store.ROOT / "scale_k"
+    other = store.ROOT / "scale_l"
     require(sha(folder / SNAPSHOT) == sha(other / SNAPSHOT) == SNAPSHOT)
     doc = load(folder / SNAPSHOT)
     require(
@@ -85,6 +85,18 @@ def census():
     for name, r in e.items():
         require(ledger[store.OFFERS[name]["key"]]["decision"] == r)
     reg = load(register)
+    latest = reports / "screening3.json"
+    require(sha(latest) == ledger["screening3"]["sha256"])
+    more = load(latest)
+    require(reg.keys().isdisjoint(more))
+    reg.update(more)
+    diagnostic = ledger["incidence_diagnostic"]
+    require(
+        diagnostic["register"] == sha(latest)
+        and diagnostic["uses"] == []
+        and diagnostic["admitted"] == 0
+        and diagnostic["graphs"] == reg["incidence"]["retained"]
+    )
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -108,7 +120,9 @@ def census():
             drafts.update(counts)
     require(
         drafts["records"]
-        == retained - sum(r["retained"] for k, r in e.items() if not k.startswith("source_"))
+        == retained
+        - diagnostic["graphs"]
+        - sum(r["retained"] for k, r in e.items() if not k.startswith("source_"))
     )
     inv = {}
     sources = {}
@@ -151,6 +165,8 @@ def census():
         transitions=transitions(),
         screened=dict(
             cohorts=len(reg),
+            additional_register=sha(latest),
+            diagnostic_only=diagnostic["graphs"],
             outcomes=outcomes,
             retained=retained,
             pending_projection=drafts["records"],
@@ -178,7 +194,8 @@ def census():
             for goal in (10000000, 50000000, 250000000, 2000000000)
         },
         observed_new_dense_per_day=None,
-        zahedi_teacher_jobs=0,
+        zahedi_teacher_jobs=2,
+        zahedi_teacher_admitted=0,
         producer_pilot=dict(
             revision="0a06bca",
             proof_attempts=16,
@@ -192,7 +209,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 6.639421966043301
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 6.798709250986576
         ),
         training=False,
         scoring=False,

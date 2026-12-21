@@ -1,26 +1,26 @@
 {
-  "dense_content": 2194664,
-  "e_consumer": "874a89023a4b348a78b3b4042b41e425998c32b96c4cc2477310317b7d76c98f",
+  "dense_content": 2379777,
+  "e_consumer": "6d8a9b4405c802b2a58372c10dd758fbb420e3c6b4a4fde8fe99e4d4afb4b260",
   "forecast_days": {
     "10000000": {
-      "100000": 78.053,
-      "1000000": 7.805,
-      "10000000": 0.781
+      "100000": 76.202,
+      "1000000": 7.62,
+      "10000000": 0.762
     },
     "2000000000": {
-      "100000": 19978.053,
-      "1000000": 1997.805,
-      "10000000": 199.781
+      "100000": 19976.202,
+      "1000000": 1997.62,
+      "10000000": 199.762
     },
     "250000000": {
-      "100000": 2478.053,
-      "1000000": 247.805,
-      "10000000": 24.781
+      "100000": 2476.202,
+      "1000000": 247.62,
+      "10000000": 24.762
     },
     "50000000": {
-      "100000": 478.053,
-      "1000000": 47.805,
-      "10000000": 4.781
+      "100000": 476.202,
+      "1000000": 47.62,
+      "10000000": 4.762
     }
   },
   "observed_new_dense_per_day": null,
@@ -37,7 +37,9 @@
     "68c67122cbe87b4103c3ab75c3f71be90d00ede8160980c294da2cc2caf332cc",
     "368887ff7fea203479983a9bd2b3d74c58d5ee08fc5ed364f7b56b813169bed0",
     "a3bbb08ced443ef22813ed29f01c2e83b3ce690f79d779e047c1e5438d6bb304",
-    "512423e62d2aa815e7a56e3bf3b794a7a604ac4297fbce5963b94e65ad2a1e96"
+    "512423e62d2aa815e7a56e3bf3b794a7a604ac4297fbce5963b94e65ad2a1e96",
+    "4b13684e1677cb85f72295787f573c903aaf33a15a73b4870dc7a406a5b80ceb",
+    "1b43fe669c2f611389d76a4d0dad19c8a537458e9b2986a9c06c150390f84702"
   ],
   "producer": {
     "fields": "6fd23d8ba1f081c18a046696a3787047792b5b97",
@@ -51,7 +53,9 @@
     "source_longstd": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
     "source_range": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
     "source_stdmap": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
-    "stdmap": "fd589045186c63c2b6961738f13f5d83999aece8"
+    "source_volume": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
+    "stdmap": "fd589045186c63c2b6961738f13f5d83999aece8",
+    "volume": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e"
   },
   "producer_pilot": {
     "admitted": 0,
@@ -65,49 +69,59 @@
     "revision": "0a06bca"
   },
   "proof_supply": {
-    "added_content": 322220,
-    "added_dense": 322220,
+    "added_content": 507333,
+    "added_dense": 507333,
     "dense_inventory": {
       "admitted": {
         "answer": 0,
-        "input": 322220,
-        "records": 4449
+        "input": 507333,
+        "records": 6280
       },
       "duplicate_text": {
         "answer": 0,
-        "input": 2157,
-        "records": 34
+        "input": 2435,
+        "records": 39
+      },
+      "lexical_hold": {
+        "answer": 0,
+        "input": 201,
+        "records": 3
       },
       "outside_positive_subset": {
         "answer": 0,
-        "input": 57429,
-        "records": 847
+        "input": 59899,
+        "records": 871
       }
     },
-    "excluded_content": 59586,
+    "excluded_content": 62535,
     "inventory": {
       "admitted": {
-        "answer": 100025,
-        "input": 222195,
-        "records": 4449
+        "answer": 157723,
+        "input": 349610,
+        "records": 6280
       },
       "duplicate_text": {
-        "answer": 753,
-        "input": 1404,
-        "records": 34
+        "answer": 854,
+        "input": 1581,
+        "records": 39
+      },
+      "lexical_hold": {
+        "answer": 55,
+        "input": 146,
+        "records": 3
       },
       "outside_positive_subset": {
-        "answer": 16572,
-        "input": 40857,
-        "records": 847
+        "answer": 17335,
+        "input": 42564,
+        "records": 871
       }
     },
-    "offered_content": 381806,
-    "shared_declarations": 4449,
+    "offered_content": 569868,
+    "shared_declarations": 6280,
     "unmeasured_held_fields": 166,
-    "verified_original": 5330
+    "verified_original": 7193
   },
-  "real_build_content_per_second": 563659,
+  "real_build_content_per_second": 604908,
   "register": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
   "release": false,
   "replay_rows_per_second": {
@@ -116,20 +130,22 @@
   },
   "scoring": false,
   "screened": {
-    "cohorts": 7,
+    "additional_register": "b5701eb326303a27d59fc2a0b526b722c1aa1b3f4f8ba9dca4ad77eeb82953b4",
+    "cohorts": 9,
+    "diagnostic_only": 595,
     "draft_only": {},
     "outcomes": {
       "context": 26,
-      "hold": 927,
-      "screen_negative": 4571,
+      "hold": 951,
+      "screen_negative": 7005,
       "target_overlap": 243
     },
     "pending_projection": 0,
-    "retained": 4483,
+    "retained": 6917,
     "review_revision": "b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5"
   },
-  "shards": 130,
-  "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
+  "shards": 134,
+  "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
   "streams": {
     "segment": {
       "answer": 138244,
@@ -139,19 +155,19 @@
     },
     "source": {
       "labels": 0,
-      "positions": 2223676,
-      "records": 29012
+      "positions": 2410620,
+      "records": 30843
     },
     "whole": {
-      "answer": 489169,
-      "distinct_answers": 12685,
-      "labels": 505662,
+      "answer": 546867,
+      "distinct_answers": 14429,
+      "labels": 565191,
       "max_answer_multiplicity": 941,
-      "positions": 1256101,
-      "records": 16493
+      "positions": 1446707,
+      "records": 18324
     }
   },
-  "structural_families": 41056,
+  "structural_families": 42887,
   "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
   "training": false,
   "transitions": {
@@ -161,5 +177,6 @@
     "multistep_steps": 8783,
     "observed_steps": 11518
   },
-  "zahedi_teacher_jobs": 0
+  "zahedi_teacher_admitted": 0,
+  "zahedi_teacher_jobs": 2
 }
