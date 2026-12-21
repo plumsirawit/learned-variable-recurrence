@@ -154,6 +154,37 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "longstd": {
+      "receipt": "4fa278fbf470c371ef44e68fc8a00da1363b5fb13d2b402807419ad52594d486",
+      "candidate": "c49c3a0b756b295073a35f41cfbe805ca9d652420410e6641307b65754ca05c8",
+      "audit_families": 226,
+      "audit_members": 226,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 11,
+          "screen_negative": 226
+        }
+      },
+      "negative_families": 226,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "longmore": {
+      "receipt": "40f56aeb5a639480fe63773c1a1d6bd775ddb236a59fba6bbb85e1e92915fc58",
+      "candidate": "acfdcb8d50e4f8076fa764f8047bea773646fbef4b74494a6cf6d5f19cbf203c",
+      "audit_families": 136,
+      "audit_members": 136,
+      "objectives": {
+        "proof_supervision": {
+          "screen_negative": 136
+        }
+      },
+      "negative_families": 136,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -167,6 +198,12 @@
     },
     "additional2": {
       "all_base_matches": 28
+    },
+    "additional3": {
+      "proof_supervision": 226
+    },
+    "additional4": {
+      "proof_supervision": 136
     },
     "base": {
       "formal_lm": 24563,
@@ -550,6 +587,94 @@
       "end_utc": "2026-12-21T16:25:06+00:00",
       "exit": 0,
       "audit": "53d9b5e2a2f28ef90341f1419608d02e646577a0bbf750918f678ceeedda6e12",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "longstd_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T18:10:47+00:00",
+      "end_utc": "2026-12-21T18:10:49+00:00",
+      "exit": 0,
+      "audit": "8ee9b72d3e9776035dbed108d5ed40451e03eae770510e0209cda6bd6c401fa7",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "longstd_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T18:10:49+00:00",
+      "end_utc": "2026-12-21T18:11:04+00:00",
+      "exit": 0,
+      "audit": "4dc8b51510f472d465578940f6f7e892eb958aa6a53cb99b4e6a3328f92c3089",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "six_a",
+      "task": "selection",
+      "start_utc": "2026-12-21T18:11:04+00:00",
+      "end_utc": "2026-12-21T18:11:06+00:00",
+      "exit": 0,
+      "audit": "86d7f348d42efdea68d175b40834a9cd89c7f2c83f5c7f583e227add4e9a2f9c",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "six_b",
+      "task": "selection",
+      "start_utc": "2026-12-21T18:11:07+00:00",
+      "end_utc": "2026-12-21T18:11:09+00:00",
+      "exit": 0,
+      "audit": "1fc7c5bdd374fcb1319b05c30cb306aa5d2edbd361c76cce34d5599c3a081969",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "longmore_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T18:25:07+00:00",
+      "end_utc": "2026-12-21T18:25:08+00:00",
+      "exit": 0,
+      "audit": "0bf7200b5f8c45cb572ff9cd7a30634060a971788f9fa8719cc5311f4e2a0cdc",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "longmore_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T18:25:08+00:00",
+      "end_utc": "2026-12-21T18:25:22+00:00",
+      "exit": 0,
+      "audit": "a986e2a2d5f09d616a744f893b66d0202fe3078cb29f1ab5fd06b7643c1f1b4d",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "seven_a",
+      "task": "selection",
+      "start_utc": "2026-12-21T18:25:22+00:00",
+      "end_utc": "2026-12-21T18:25:25+00:00",
+      "exit": 0,
+      "audit": "7caa9aeaba61445216615324daadcdf0f946c01918057f80e1df6bfc14d301b6",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "seven_b",
+      "task": "selection",
+      "start_utc": "2026-12-21T18:25:25+00:00",
+      "end_utc": "2026-12-21T18:25:28+00:00",
+      "exit": 0,
+      "audit": "b0bde232a65a929dfbf854145f211d8b1f528256fc8e2e19a41043072264e783",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []

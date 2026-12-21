@@ -309,3 +309,27 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T16:25:00+00:00	custody-affine_result	6.74	61.92	0	compare complete, charged eight-core ceiling plus one second
 2026-12-21T16:25:03+00:00	custody-expanded_a	2.74	29.92	0	selection complete, charged eight-core ceiling plus one second
 2026-12-21T16:25:06+00:00	custody-expanded_b	2.73	29.84	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T18:10:49+00:00	custody-longstd_a	1.74	21.92	0	intake complete, charged eight-core ceiling plus one second
+2026-12-21T18:11:04+00:00	custody-longstd_result	14.74	125.92	0	compare complete, charged eight-core ceiling plus one second
+2026-12-21T18:11:06+00:00	custody-six_a	2.74	29.92	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T18:11:09+00:00	custody-six_b	2.73	29.84	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T18:25:08+00:00	custody-longmore_a	1.74	21.92	0	intake complete, charged eight-core ceiling plus one second
+2026-12-21T18:25:22+00:00	custody-longmore_result	13.74	117.92	0	compare complete, charged eight-core ceiling plus one second
+2026-12-21T18:25:25+00:00	custody-seven_a	2.73	29.84	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T18:25:28+00:00	custody-seven_b	2.73	29.84	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T18:13:34+00:00	e-replay-proof_a	30	496	0	16-core ceiling. 30s allowance for earlier attempts. 2069 matches
+2026-12-21T18:14:09+00:00	e-replay-proof_b	30	496	0	16-core ceiling. 30s allowance for earlier attempts. 2069 matches
+2026-12-21T18:14:25+00:00	e-replay-proof_diff	30	496	0	16-core ceiling. 30s allowance for earlier attempts. 479 matches
+2026-12-21T18:14:59+00:00	e-replay-proof_c	30	496	0	16-core ceiling. 30s allowance for earlier attempts. 3420 matches
+2026-12-21T18:15:21+00:00	e-replay-proof_d	13.52	232.32	0	16-core ceiling. 3420 matches
+2026-12-21T18:27:35+00:00	e-replay-draft_a	23.99	399.84	0	16-core ceiling. 1594 matches
+2026-12-21T18:28:49+00:00	e-replay-draft_b	23.98	399.68	0	16-core ceiling. 1594 matches
+2026-12-21T18:29:25+00:00	e-replay-proof_e	13.47	231.52	0	16-core ceiling. 3420 matches
+2026-12-21T18:18:45+00:00	six-join	25.61	426	0	16-core allowance
+2026-12-21T18:20:20+00:00	proof-rebuild	50	120	0	Allowance including duplicate builds, duplicate-text stop and environment retries
+2026-12-21T18:23:04+00:00	storage-zero	52.98	52.92	0	Numeric storage fixture only
+2026-12-21T18:23:23+00:00	scale-ab	10.2	31.62	0	Initial double build
+2026-12-21T18:26:29+00:00	seven-join	27.59	458	0	16-core allowance
+2026-12-21T18:26:19+00:00	scale-cd	10.35	32.58	0	Per-decision pin double build
+2026-12-21T18:30:19+00:00	census-pair	11.64	15.82	0	Includes draft update
+2026-12-21T18:30:57+00:00	storage-varied	56.52	56.47	0	Uniform numeric fixture only

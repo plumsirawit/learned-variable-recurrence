@@ -1,0 +1,115 @@
+{
+  "dense_content": 1872444,
+  "e_consumer": "5d8e4f7ed43c72b5158f07b6cc19c81951056a8dbf7e4ca623cd001f7fd46140",
+  "forecast_days": {
+    "10000000": {
+      "100000": 81.276,
+      "1000000": 8.128,
+      "10000000": 0.813
+    },
+    "2000000000": {
+      "100000": 19981.276,
+      "1000000": 1998.128,
+      "10000000": 199.813
+    },
+    "250000000": {
+      "100000": 2481.276,
+      "1000000": 248.128,
+      "10000000": 24.813
+    },
+    "50000000": {
+      "100000": 481.276,
+      "1000000": 48.128,
+      "10000000": 4.813
+    }
+  },
+  "observed_new_dense_per_day": null,
+  "parents": [
+    "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+    "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3"
+  ],
+  "producer": "1ab3bc4001fe912d1cf8a11c899d8a77e0a0772a",
+  "proof_supply": {
+    "added_content": 176966,
+    "added_dense": 0,
+    "excluded_content": 32563,
+    "inventory": {
+      "admitted": {
+        "answer": 52831,
+        "input": 124135,
+        "records": 2870
+      },
+      "duplicate_text": {
+        "answer": 423,
+        "input": 762,
+        "records": 19
+      },
+      "outside_positive_subset": {
+        "answer": 8595,
+        "input": 22783,
+        "records": 531
+      }
+    },
+    "offered_content": 209529,
+    "verified_original": 3420
+  },
+  "real_build_content_per_second": 577436,
+  "register": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
+  "release": false,
+  "replay_rows_per_second": {
+    "draft": 66.44,
+    "init": 252.96
+  },
+  "scoring": false,
+  "screened": {
+    "awaiting_offer": 1594,
+    "cohorts": 7,
+    "draft_only": {
+      "answer": 47524,
+      "input": 98702,
+      "records": 1594
+    },
+    "outcomes": {
+      "context": 26,
+      "hold": 927,
+      "screen_negative": 4571,
+      "target_overlap": 243
+    },
+    "retained": 4483,
+    "review_revision": "b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5"
+  },
+  "shards": 117,
+  "snapshot": "6549b17b225b8ee2c0d45a21da2f993f24e66e6b5b8976bee6f85332221febdd",
+  "streams": {
+    "segment": {
+      "answer": 138244,
+      "labels": 140481,
+      "positions": 347796,
+      "records": 2237
+    },
+    "source": {
+      "labels": 0,
+      "positions": 1897007,
+      "records": 24563
+    },
+    "whole": {
+      "answer": 441975,
+      "distinct_answers": 11438,
+      "labels": 456889,
+      "max_answer_multiplicity": 921,
+      "positions": 1106110,
+      "records": 14914
+    }
+  },
+  "structural_families": 39477,
+  "teacher_generation_per_hour": null,
+  "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+  "training": false,
+  "transitions": {
+    "admitted_transitions": 0,
+    "complete_chains": 5430,
+    "multistep_chains": 2695,
+    "multistep_steps": 8783,
+    "observed_steps": 11518
+  }
+}

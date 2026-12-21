@@ -1,3 +1,7 @@
+## 21 December 2026 · Formal data scale-up
+
+Use the [incremental candidate](reports/track_d2/SUPPLY.md) for planning. Preserve screened v7 and the immutable E proof subset separately. Only a reviewed positive role with a pinned ancestry can enter any new snapshot. Keep recurring custody separate. Coordinate local open-weight teacher overflow with Ribeiro within reservation, eligibility, GREEN, screening and formal-only constraints. This explicitly permits eligible teacher inference. No new student training, protected scoring, release, additional agents or changes to other operators. Preserve prior results and STOPs. [Next decisions](reports/track_d2/ROADMAP.md).
+
 ## 21 December 2026 · Screened candidate v7
 
 Use [screened v7](reports/track_d2/SCREENED.md) and its verifier for current internal data planning. Earlier snapshots including v6, their vocabulary fits and seed 29 are historical for clean use. Rights restoration remains distinct from contamination review. Only frozen positive candidate handles and roles may select records for the pack. No protected materials or screening features in model, generation or retrieval inputs. Preserve every failed attempt and prior assignment. Keep scoring sealed. No model run or release. Continue recurring automated screening under the amendment below.

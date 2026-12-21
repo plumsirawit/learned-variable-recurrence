@@ -9,7 +9,7 @@ from .custody.features import h, encode
 from .corpus import sha
 from .night import active, OUT
 
-PIN = "bd2c469ba4efe867dbd3af7f8cec66065bbac9d8e1c728e672f2c816eb5f2283"
+PIN = "869c9c63622b94ca464feae44628666ddadfe1df3772541e5c2590e72d8afb85"
 
 
 def verify(path):
@@ -35,9 +35,9 @@ def immutable(p, data):
 def materialize():
     active()
     os.umask(0o077)
-    src = Z / "work/expanded_a"
+    src = Z / "work/seven_a"
     receipt = verify(src)
-    verify(Z / "work/expanded_b")
+    verify(Z / "work/seven_b")
     d = OUT / "screening2"
     d.mkdir(exist_ok=True)
     private(d)
@@ -77,6 +77,8 @@ def materialize():
         "additional0.json",
         "additional1.json",
         "additional2.json",
+        "additional3.json",
+        "additional4.json",
     ):
         immutable(e / name, (src / name).read_bytes())
     print(json.dumps(dict(allow=sha(d / "allow.json"), impact=checks)))

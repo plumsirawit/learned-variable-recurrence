@@ -578,8 +578,35 @@
     "training_authorization": false,
     "release_approved": false,
     "exposure": "exposure2.json",
-    "audit_sha256": "84b3bd68dbac36db17d22c6eb5f306bb438a3b81de3b3a3c62f4eee8e2eafe0d",
+    "audit_sha256": "c0aec4d2d76e8d6ea1f965dc65ebee4a27f7d792eaec7286a63af0d6335cb4c9",
     "previous_snapshots": "historical only for clean use including tokenizer descendants and seed 29. Rights decisions unchanged.",
     "exposure_claim": "conservative superset identity, no benchmark membership inference"
+  },
+  "incremental_candidate": {
+    "snapshot": "6549b17b225b8ee2c0d45a21da2f993f24e66e6b5b8976bee6f85332221febdd",
+    "parents": [
+      "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+      "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3"
+    ],
+    "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "consumer": "5d8e4f7ed43c72b5158f07b6cc19c81951056a8dbf7e4ca623cd001f7fd46140",
+    "producer": "1ab3bc4001fe912d1cf8a11c899d8a77e0a0772a",
+    "offer": "4a07a0c97677dc03a49fadce7967f86c9c0bed9793c438da5db6d94970923d96",
+    "rights": "c4aab8105e6123fb8c3b5726c43e0abe11432241b0a1b3220c4ad0876221abaa",
+    "proof_receipt": "54d243b401771c8b93dc3e20411f111c4f09f145de4e865804fbc500612a9398",
+    "subset": "35d3296f00192d2e0478f41c9c449841727e62ac64ff412aee3d49acb12562ea",
+    "ancestry": "9efd1b74f91aa2db18d2ba1ca39aa05b0b143b2db9ee3bf7c7845f69b74b7448",
+    "e_review": "GREEN",
+    "e_objectives": [
+      "proof_supervision"
+    ],
+    "teacher": null,
+    "modifications": "Original declaration bytes with exact syntax boundary. Remove repeated visible text. Frozen v7 tokenization. Per-file attributed upstream licenses retained in the E graph.",
+    "direct_parent": "screened v7, unchanged",
+    "software": "separate",
+    "weights": null,
+    "training_authorization": false,
+    "release_approved": false,
+    "census": "e6c1e8a8ca1a602ccb1d8a34f0fd4b5434148c61b58f2742d7e1466a2a3c12c8"
   }
 }

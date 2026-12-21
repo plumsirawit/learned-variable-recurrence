@@ -1,0 +1,161 @@
+"""Aggregate-only, pinned supply ledger. No model or protected-side inputs."""
+
+from collections import Counter
+import json
+from pathlib import Path
+from hashlib import sha256
+from . import current_actions, shards, scale_store as store
+from .corpus import sha
+from .shards import require
+
+SNAPSHOT = "6549b17b225b8ee2c0d45a21da2f993f24e66e6b5b8976bee6f85332221febdd"
+
+
+def load(p):
+    return json.loads(p.read_bytes())
+
+
+def transitions():
+    proof = Path(__file__).resolve().parents[1] / "reports/track_d2/night"
+    link, old = current_actions.traces()
+    require(link == load(proof / "actions5.json")["chain"])
+    require(
+        sha(store.OUT / "syntax_trace_c/receipt.json") == load(proof / "actions6.json")["extra"]
+    )
+    extra = current_actions.new()
+    require(not extra.keys() & old.keys())
+    old.update(extra)
+    lengths = []
+    with (store.BASE / "direct.jsonl").open("rb") as f:
+        for k, u, x, y in map(json.loads, f):
+            if k == "whole" and u in old:
+                lengths.append(len(current_actions.actions(x, y, old[u])))
+    return dict(
+        complete_chains=len(lengths),
+        observed_steps=sum(lengths),
+        multistep_chains=len(lengths) - lengths.count(1),
+        multistep_steps=sum(lengths) - lengths.count(1),
+        admitted_transitions=0,
+    )
+
+
+def coverage(root, doc):
+    totals = store.verify_read(root, SNAPSHOT, doc)
+    for role in store.ROLES:
+        for rank in range(3):
+            # Constant-memory cursor round trip at a non-shard-aligned cut.
+            def scan(cursor=None):
+                return shards.read(root, SNAPSHOT, role, rank, 3, cursor)
+
+            it = scan()
+            for _ in range(37):
+                c, _, _ = next(it)
+            for a, b in zip(it, scan(json.loads(json.dumps(c))), strict=True):
+                require(a == b)
+    answers = Counter(
+        sha256(raw[2 * start : -2]).hexdigest()
+        for _, raw, start in shards.read(root, SNAPSHOT, "whole")
+    )
+    totals["whole"]["distinct_answers"] = len(answers)
+    totals["whole"]["max_answer_multiplicity"] = max(answers.values())
+    return totals
+
+
+def census():
+    m, e = store.verified()
+    folder = store.ROOT / "scale_c"
+    other = store.ROOT / "scale_d"
+    require(sha(folder / SNAPSHOT) == sha(other / SNAPSHOT) == SNAPSHOT)
+    doc = load(folder / SNAPSHOT)
+    require(doc["parents"] == [store.screened_verify.CURRENT, store.E_PIN])
+    require(
+        doc["config"]["loader"] == sha(Path(shards.__file__))
+        and doc["config"]["builder"] == sha(Path(store.__file__))
+    )
+    for _, _, key, _ in doc["chunks"]:
+        require(sha(other / key) == key)
+    streams = coverage(folder, doc)
+    reports = store.ROOT.parent / "lvr-track-e/reports/track_e"
+    register = reports / "screening2.json"
+    ledger = load(reports / "lineage.json")
+    require(sha(register) == ledger["screened_offers"]["sha256"])
+    require(ledger["original_proof_01"]["decision"] == e)
+    reg = load(register)
+    outcomes = Counter()
+    retained = 0
+    for offer in reg.values():
+        outcomes.update(offer["outcomes"])
+        retained += offer["retained"]
+    require(reg["init"]["subset"] == e["subset"] and reg["init"]["retained"] == e["retained"])
+    review = ledger["screened_offers"]["fourth_crosswalk"]
+    require(
+        review["replay"]["register"] == sha(register)
+        and review["vocab_measurement"] == m["tokenizer"]
+    )
+    drafts = Counter()
+    for name, counts in review["draft_inventory"].items():
+        require(
+            name != "init"
+            and counts["records"] == reg[name]["retained"] == review["counts"][name]["verified"]
+        )
+        drafts.update(counts)
+    require(drafts["records"] == retained - e["retained"] == review["replay"]["count"])
+    inv = e["inventory"]
+    added = doc["totals"][1]["whole"]
+    require(
+        inv["admitted"]["records"] == added["records"]
+        and inv["admitted"]["answer"] + added["records"] == added["labels"]
+    )
+    content = sum(r["input"] + r["answer"] for r in inv.values())
+    dense = doc["totals"][0]["source"]["content"]
+    require(dense == m["dense_content"])
+    # Type identities were globally deduplicated in custody before the text filter.
+    families = streams["source"]["records"] + streams["whole"]["records"]
+    return dict(
+        snapshot=SNAPSHOT,
+        parents=doc["parents"],
+        e_consumer=store.E_REV,
+        producer=e["producer"],
+        tokenizer=m["tokenizer"],
+        register=sha(register),
+        shards=len(doc["chunks"]),
+        streams=streams,
+        dense_content=dense,
+        structural_families=families,
+        transitions=transitions(),
+        screened=dict(
+            cohorts=len(reg),
+            outcomes=outcomes,
+            retained=retained,
+            awaiting_offer=retained - e["retained"],
+            draft_only=drafts,
+            review_revision="b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5",
+        ),
+        proof_supply=dict(
+            inventory=inv,
+            verified_original=e["verified"],
+            offered_content=content,
+            added_content=added["content"],
+            excluded_content=content - added["content"],
+            added_dense=0,
+        ),
+        forecast_days={
+            str(goal): {
+                str(rate): round((goal - dense) / rate, 3) for rate in (100000, 1000000, 10000000)
+            }
+            for goal in (10000000, 50000000, 250000000, 2000000000)
+        },
+        observed_new_dense_per_day=None,
+        teacher_generation_per_hour=None,
+        replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
+        real_build_content_per_second=round(
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 5.671446157968603
+        ),
+        training=False,
+        scoring=False,
+        release=False,
+    )
+
+
+if __name__ == "__main__":
+    print(json.dumps(census(), indent=2, sort_keys=True))
