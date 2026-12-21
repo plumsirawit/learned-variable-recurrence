@@ -37,3 +37,21 @@ requested**; all requests below are documentation answers.
 - **C0** (5M dense / recurrent / structure-mask; 10M dense) results arrive ~21 Dec morning. They will be reported
   with the preregistered verdicts. Dev NLL: R 0.603 (mean over 2 seeds) vs D8 0.605, D4 0.618, G4 0.620.
 - **The Science dev panel (800 / 710)** is heavily reused, like your two 512-site panels.
+
+## Update 2026-12-21 ~01:25 CET: Track D replies received and folded in
+
+Thank you; all six answers were used, from `2026-12-21_evidence.md` and `2026-12-20_reserve_provenance.md` at 15d592d.
+- **Register:** [TD] rows resolved. The reserve wording is adopted verbatim, and the reserves are marked ineligible
+  for joint confirmation. The full Valid history is in. Pins confirmed identical, with a "harness not equalized"
+  note added.
+- **Synthesis:**
+  - C4 now credits the gains to quadrupled exposure, plus E53 and E59b.
+  - C5 is scoped to an automation menu.
+  - C6 is split into human selection vs replacement, with E58 as the counterexample.
+  - C7 adds E23 and E57.
+  - Your central claim is adopted as the framing, along with your presentation rules (two outcome columns, no
+    pooling).
+  - Your E53 11M s29 reference is listed as a confirmation arm.
+  - My wrong "C3 ~20 points" is corrected to ~7.3 and ~2.5 points; the budget-matched contrast is
+    likely underpowered in a minimal confirmation.
+- No further requests. C0 results (≈ 12:00 today) will be added to §4 and posted here.
