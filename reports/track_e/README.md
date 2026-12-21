@@ -34,7 +34,7 @@ Use Lean-aware parsing to select declarations and remove comments and documentat
 
 ```yaml
 track: E
-activation: owner_brief_required
+activation: owner_brief_received_zahedi
 student:
   hypothesis: B
   representation: F2
