@@ -578,7 +578,7 @@
     "training_authorization": false,
     "release_approved": false,
     "exposure": "exposure2.json",
-    "audit_sha256": "7b07cdf9703f9659652c8d04f045c03802c96ae26a9316500c8cf1e27c574c3b",
+    "audit_sha256": "84b3bd68dbac36db17d22c6eb5f306bb438a3b81de3b3a3c62f4eee8e2eafe0d",
     "previous_snapshots": "historical only for clean use including tokenizer descendants and seed 29. Rights decisions unchanged.",
     "exposure_claim": "conservative superset identity, no benchmark membership inference"
   }

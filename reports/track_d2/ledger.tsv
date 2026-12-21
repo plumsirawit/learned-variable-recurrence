@@ -303,3 +303,9 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T16:14:55+00:00	custody-union_a	2.85	30.8	0	selection complete, charged ceiling of 8 CPU cores times rounded wall
 2026-12-21T16:14:57+00:00	custody-union_b	2.85	30.8	0	selection complete, charged ceiling of 8 CPU cores times rounded wall
 2026-12-21T16:16:44+00:00	custody-verify_screened	5.25	7.29	0	candidate only CPU measurement
+2026-12-21T16:24:36+00:00	custody-stdmap_a	1.74	21.92	0	intake complete, charged eight-core ceiling plus one second
+2026-12-21T16:24:38+00:00	custody-affine_a	1.73	21.84	0	intake complete, charged eight-core ceiling plus one second
+2026-12-21T16:24:53+00:00	custody-stdmap_result	14.74	125.92	0	compare complete, charged eight-core ceiling plus one second
+2026-12-21T16:25:00+00:00	custody-affine_result	6.74	61.92	0	compare complete, charged eight-core ceiling plus one second
+2026-12-21T16:25:03+00:00	custody-expanded_a	2.74	29.92	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T16:25:06+00:00	custody-expanded_b	2.73	29.84	0	selection complete, charged eight-core ceiling plus one second
