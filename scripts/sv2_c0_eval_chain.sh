@@ -42,4 +42,4 @@ for c in $CK; do srch sv2c0_s3b $c '"reexpand": 2.0'; done
 for c in $RCK; do srch sv2c0_r2 $c '"reexpand": 2.0, "r_test": 2'; done
 date > $R/SV2_C0EVAL_DONE
 $PY scripts/sv2_c0_analysis.py > $R/c0_analysis.log 2>&1 || fail "C0 analysis script failed"
-echo "C0 evaluation searches complete; analysis in reports/science_v2/c0_results.json." | mail -s "[LVR] C0 evaluation searches done" work@sirawit.space
+echo "C0 evaluation searches complete; analysis in reports/science_v2/c0_results.json." | mail -s "[LVR-Claude-swart] C0 evaluation searches done" work@sirawit.space
