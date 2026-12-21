@@ -44,3 +44,30 @@ class DomainTests(TestCase):
         reg["domainfinite"]["retained"] -= 1
         with self.assertRaises(ValueError):
             pending_math(reg, review, vocab)
+
+
+class PublishedReceipts(TestCase):
+    def test_current_census_and_production_are_pinned(self):
+        from pathlib import Path
+        from .supply_live import load, sha, SNAPSHOT, store
+        from .shards import encode
+        from hashlib import sha256
+
+        root = Path(__file__).resolve().parents[1] / "reports/track_d2"
+        lineage = load(root / "lineage.json")
+        active = lineage["incremental_candidate"]
+        production = lineage["production_21"]
+        self.assertEqual(sha(root / production["receipt"]), production["sha256"])
+        self.assertEqual(sha(root / "supply.json"), active["census"])
+        self.assertEqual(sha(root / "study_views.json"), active["pre_holdout_views"])
+        census = load(root / "supply.json")
+        self.assertEqual(SNAPSHOT, active["snapshot"])
+        self.assertEqual(SNAPSHOT, census["snapshot"])
+        self.assertEqual(SNAPSHOT, load(root / "study_views.json")["root"])
+        self.assertEqual(active["consumer"], store.E_REV)
+        self.assertEqual(active["parents"], census["parents"])
+        self.assertEqual(set(store.OFFERS), set(active["evidence"]))
+        for label, offer in store.OFFERS.items():
+            entry = active["evidence"][label]
+            self.assertEqual(sha256(encode(entry)).hexdigest(), offer["commitment"])
+            self.assertEqual(entry["manifest"], offer["pin"])

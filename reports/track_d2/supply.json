@@ -1,25 +1,25 @@
 {
-  "dense_content": 2467784,
-  "e_consumer": "06267224dc84c3cbf9a293f217682f59aa5f5ab767124652bc88bcd75c39dd5e",
+  "dense_content": 2472969,
+  "e_consumer": "268d9e1d7b2c304ba17da6736aa3318a78e8f3777819f98916c07db430a4d18e",
   "forecast_days": {
     "10000000": {
-      "100000": 75.322,
-      "1000000": 7.532,
+      "100000": 75.27,
+      "1000000": 7.527,
       "10000000": 0.753
     },
     "2000000000": {
-      "100000": 19975.322,
-      "1000000": 1997.532,
+      "100000": 19975.27,
+      "1000000": 1997.527,
       "10000000": 199.753
     },
     "250000000": {
-      "100000": 2475.322,
-      "1000000": 247.532,
+      "100000": 2475.27,
+      "1000000": 247.527,
       "10000000": 24.753
     },
     "50000000": {
-      "100000": 475.322,
-      "1000000": 47.532,
+      "100000": 475.27,
+      "1000000": 47.527,
       "10000000": 4.753
     }
   },
@@ -43,9 +43,24 @@
     "51c4e8460ad0a2bc6a53cb6bbc09e90a685e520799d92008557a3055c3554abd",
     "5f23c9ea1589c422b3f93fb42a121c4ee703eda753a6c138c68fd532372987bb",
     "0828775afdea2f29137f5bac12c1e957c6921839112cb1ab69007cdb0e37214d",
-    "c4343c2153e97a2705716c6004ba874fa3b278d4e6d2f8146844f891578644f4"
+    "c4343c2153e97a2705716c6004ba874fa3b278d4e6d2f8146844f891578644f4",
+    "dcaec1866c1bef164eed0685c21adb3faae9d434f3a70a2ca8789e3aab1a0fea",
+    "1bd952e921b5910bbc02b67be4cb783e557e634919a5bb3a3ccd7ec616cfca2a",
+    "31a606da48c16a9cec8ce1dc17602d75e35e94694f28a428f595b2f45741c53a",
+    "d87f0b2dfabd89779ff12997b7c0f0a9305ea70689cb45259d8e9ca27edcabf2",
+    "c6b00afb3b07028c24baf10e43d002011bd460f1f2493f3e4cc3d9d676972964",
+    "17a72cbabc80efbe9bfc5429183b4a50af361f040b2b6c403ee874854285f587",
+    "f8021d58bf4baaa687d10c5936853c58d548d4429449efa5f28fcbf039a16fd2",
+    "c4d646b4a6f958d541b5ca5503bf31eb13e48bedd14b369fa1336d0e6b3c8b08",
+    "e16310abe3c7b398d61823cf4c56b70c3cfa912b75759a602ec8881b35897e17",
+    "66ddade01afb8426378b3aef78190d65f8865859a5f18868a8ee5266a0ab78bd"
   ],
   "producer": {
+    "domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+    "domainfinite": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+    "domainfunctions": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+    "domainlinear": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+    "domainorders": "b73d9d990a791b92656abe7aa15db5d01d009a60",
     "fields": "6fd23d8ba1f081c18a046696a3787047792b5b97",
     "init": "1ab3bc4001fe912d1cf8a11c899d8a77e0a0772a",
     "longmore": "6b58e5e3998dce6c0990e0e3ace40449f414efea",
@@ -53,6 +68,11 @@
     "range": "fd589045186c63c2b6961738f13f5d83999aece8",
     "replaycore": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
     "replaypartial": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
+    "source_domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+    "source_domainfinite": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+    "source_domainfunctions": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+    "source_domainlinear": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+    "source_domainorders": "b73d9d990a791b92656abe7aa15db5d01d009a60",
     "source_fields": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
     "source_init": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
     "source_longmore": "6b58e5e3998dce6c0990e0e3ace40449f414efea",
@@ -77,13 +97,13 @@
     "revision": "0a06bca"
   },
   "proof_supply": {
-    "added_content": 595340,
-    "added_dense": 595340,
+    "added_content": 600525,
+    "added_dense": 600525,
     "dense_inventory": {
       "admitted": {
         "answer": 0,
-        "input": 595340,
-        "records": 7365
+        "input": 600525,
+        "records": 7457
       },
       "cross_offer_duplicate": {
         "input": 212,
@@ -108,9 +128,9 @@
     "excluded_content": 66757,
     "inventory": {
       "admitted": {
-        "answer": 179692,
-        "input": 415648,
-        "records": 7365
+        "answer": 181603,
+        "input": 418922,
+        "records": 7457
       },
       "cross_offer_duplicate": {
         "answer": 47,
@@ -133,12 +153,13 @@
         "records": 903
       }
     },
-    "offered_content": 662097,
-    "shared_declarations": 7365,
+    "offered_content": 667282,
+    "shared_declarations": 7457,
+    "unmeasured_held_domains": 2048,
     "unmeasured_held_fields": 166,
-    "verified_original": 8328
+    "verified_original": 8420
   },
-  "real_build_content_per_second": 594460,
+  "real_build_content_per_second": 563490,
   "register": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
   "release": false,
   "replay_rows_per_second": {
@@ -152,23 +173,19 @@
     "diagnostic_only": 595,
     "distribution_register": "2d32a8e1886aa3c9efc37c60fab63e8e27d7f9a2b9c906c2d25586dc559204df",
     "domain_register": "6051596115fc1e5245c2a14cf3e8e7f9fcce45910e7ee359f5d96212d254404b",
-    "draft_only": {
-      "answer": 1911,
-      "input": 3274,
-      "records": 92
-    },
+    "draft_only": {},
     "outcomes": {
       "context": 26,
       "hold": 1455,
       "screen_negative": 8506,
       "target_overlap": 1513
     },
-    "pending_projection": 92,
+    "pending_projection": 0,
     "retained": 8112,
     "review_revision": "b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5"
   },
-  "shards": 138,
-  "snapshot": "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91",
+  "shards": 148,
+  "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
   "streams": {
     "segment": {
       "answer": 138244,
@@ -178,19 +195,19 @@
     },
     "source": {
       "labels": 0,
-      "positions": 2499712,
-      "records": 31928
+      "positions": 2504989,
+      "records": 32020
     },
     "whole": {
-      "answer": 568836,
-      "distinct_answers": 15400,
-      "labels": 588245,
+      "answer": 570747,
+      "distinct_answers": 15491,
+      "labels": 590248,
       "max_answer_multiplicity": 941,
-      "positions": 1537969,
-      "records": 19409
+      "positions": 1543430,
+      "records": 19501
     }
   },
-  "structural_families": 43972,
+  "structural_families": 44064,
   "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
   "training": false,
   "transitions": {

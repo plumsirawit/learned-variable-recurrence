@@ -9,7 +9,9 @@ from .shards import require
 
 def project(doc, base, role, parent_ids):
     require(doc["config"]["training"] is False and doc["config"]["release"] is False)
-    require(role in ("source", "whole") and parent_ids and len(set(parent_ids)) == len(parent_ids))
+    require(
+        role in ("source", "whole") and parent_ids and len(set(parent_ids)) == len(parent_ids)
+    )
     require(all(type(i) is int and 0 <= i < len(doc["parents"]) for i in parent_ids))
     require(all(doc["totals"][i][role]["records"] > 0 for i in parent_ids))
     chunks = [c for c in doc["chunks"] if c[0] in parent_ids and c[1] == role]
@@ -63,10 +65,11 @@ def inspect(root):
 if __name__ == "__main__":
     os.umask(0o077)
     scale_store.verified()
-    results = inspect(scale_store.ROOT / "scale_m")
-    require(results == inspect(scale_store.ROOT / "scale_n"))
+    results = inspect(scale_store.ROOT / "scale_o")
+    require(results == inspect(scale_store.ROOT / "scale_p"))
     print(
         json.dumps(
-            dict(root=supply_live.SNAPSHOT, views=results, training=False, release=False), indent=2
+            dict(root=supply_live.SNAPSHOT, views=results, training=False, release=False),
+            indent=2,
         )
     )

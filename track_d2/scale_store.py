@@ -44,6 +44,11 @@ def paths(label):
             "volume",
             "replaycore",
             "replaypartial",
+            "domainfinite",
+            "domainlinear",
+            "domainfunctions",
+            "domaincollections",
+            "domainorders",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")
@@ -79,7 +84,9 @@ def verified():
                 and e["teacher"] is None
             )
             require(
-                not e["training"] and not e["release"] and e["vocab_measurement"] == m["tokenizer"]
+                not e["training"]
+                and not e["release"]
+                and e["vocab_measurement"] == m["tokenizer"]
             )
             for k, pin in e["files"].items():
                 require(sha(private(folder / k)) == pin)
@@ -172,7 +179,7 @@ def verify_read(root, pin, m):
 
 
 def build(label):
-    require(label in ("scale_m", "scale_n"))
+    require(label in ("scale_o", "scale_p"))
     m, e = verified()
     tok = Tokenizer.from_file(str(BASE / "tokenizer.json"))
     files = [BASE / "direct.jsonl", *(paths(k)[0] / "direct.jsonl" for k in OFFERS)]
@@ -197,8 +204,8 @@ def build(label):
     parents = [screened_verify.CURRENT, *(r["pin"] for r in OFFERS.values())]
     root = ROOT / label
     start = monotonic()
-    if label == "scale_m" and not (root / "catalog.sqlite").exists():
-        first, _ = shards.append(root, config, parents[:-4], blocks, guard)
+    if label == "scale_o" and not (root / "catalog.sqlite").exists():
+        first, _ = shards.append(root, config, parents[:-10], blocks, guard)
         print("base", first, flush=True)
     pin, doc = shards.append(root, config, parents, blocks, guard)
     t = monotonic()

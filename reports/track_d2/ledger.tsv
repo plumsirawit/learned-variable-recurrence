@@ -411,3 +411,11 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T21:43:27+00:00	math-domain-tests	4.69	4.68	0	Two E dependency failures then 32 and 33 passing in E test environment
 2026-12-21T21:44:02+00:00	math-domain-census	5.90	7.92	0	Reconciled 17 cohorts and both existing stores with no new admissions
 2026-12-21T21:44:56+00:00	domain-d2-tests	2.36	2.35	0	Discovery failed before loading namespace package, 89 passed via explicit module list
+2026-12-21T22:10:03+00:00	math-grant-intake	0.19	0.16	0	Five positive cohorts, ten private grants and matching selection and crosswalk pins
+2026-12-21T22:10:09+00:00	math-grant-reconstruction	2.88	10.09	0	Paired selective exports for both objectives, stored Lean receipts reused
+2026-12-21T22:10:45+00:00	math-grant-tests	1.48	1.48	0	35 E tests passed
+2026-12-21T22:11:37+00:00	math-grant-decisions	0.13	0.13	0	Matched proof and source identities, ancestry, receipts and all 92 declarations
+2026-12-21T22:12:51+00:00	math-pack-op	12.25	38.96	0	Fresh and append builds agree, 148 shards, no additional duplicates
+2026-12-21T22:13:07+00:00	math-views-census	5.95	14.38	0	Three reader ranks, pre-holdout views and cursor checks
+2026-12-21T22:13:32+00:00	math-final-census	5.91	7.85	0	Current build throughput and unmeasured counts reconciled
+2026-12-21T22:14:17+00:00	math-final-tests	2.34	2.33	0	90 D2 tests passed including current lineage pins

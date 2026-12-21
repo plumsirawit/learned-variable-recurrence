@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91"
+SNAPSHOT = "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59"
 
 
 def load(p):
@@ -112,8 +112,8 @@ def pending_math(reg, review, tokenizer):
 
 def census():
     m, e = store.verified()
-    folder = store.ROOT / "scale_m"
-    other = store.ROOT / "scale_n"
+    folder = store.ROOT / "scale_o"
+    other = store.ROOT / "scale_p"
     require(sha(folder / SNAPSHOT) == sha(other / SNAPSHOT) == SNAPSHOT)
     doc = load(folder / SNAPSHOT)
     require(
@@ -170,7 +170,20 @@ def census():
         review["replay"]["register"] == sha(register)
         and review["vocab_measurement"] == m["tokenizer"]
     )
-    drafts = pending_math(domain_reg, domain_review, m["tokenizer"])
+    projected = pending_math(domain_reg, domain_review, m["tokenizer"])
+    drafts = Counter()
+    for label, entry in domain_reg.items():
+        if not entry["retained"]:
+            require(label not in e and "source_" + label not in e)
+            continue
+        expected = domain_review["draft"]["inventory"][label]["verified"]
+        if label in e:
+            require("source_" + label in e and e[label]["inventory"] == {"admitted": expected})
+            projected.subtract(expected)
+        else:
+            require("source_" + label not in e)
+            drafts.update(expected)
+    require(projected == drafts)
     for name, counts in review["draft_inventory"].items():
         require(
             name != "init"
@@ -249,6 +262,10 @@ def census():
             added_dense=extra["content"],
             dense_inventory=sources,
             shared_declarations=extra["records"],
+            unmeasured_held_domains=sum(
+                r["offer"]["roles"]["proof_supervision"] - r["retained"]
+                for r in domain_reg.values()
+            ),
             unmeasured_held_fields=reg["fields"]["offer"]["roles"]["proof_supervision"]
             - reg["fields"]["retained"],
         ),
@@ -274,7 +291,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 7.21429277502466
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 7.629208819009364
         ),
         training=False,
         scoring=False,

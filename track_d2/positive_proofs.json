@@ -1,5 +1,5 @@
 {
-  "consumer": "06267224dc84c3cbf9a293f217682f59aa5f5ab767124652bc88bcd75c39dd5e",
+  "consumer": "268d9e1d7b2c304ba17da6736aa3318a78e8f3777819f98916c07db430a4d18e",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -90,6 +90,56 @@
       "key": "source_replaypartial",
       "commitment": "52996bce0e4587babfa16db9c21a8a262f7f83a3321758a6554bf7da424076c8",
       "pin": "c4343c2153e97a2705716c6004ba874fa3b278d4e6d2f8146844f891578644f4"
+    },
+    "domainfinite": {
+      "key": "proof_domainfinite",
+      "commitment": "a30df233be635e97e7f8da14d7e6b909e4a6ca117994aaeb40e5065a3ff9d358",
+      "pin": "dcaec1866c1bef164eed0685c21adb3faae9d434f3a70a2ca8789e3aab1a0fea"
+    },
+    "source_domainfinite": {
+      "key": "source_domainfinite",
+      "commitment": "233a01d3bca4f9b644d99405bb20ddb0f782ab5213ca37cd53bf7f16b0b4f7b1",
+      "pin": "1bd952e921b5910bbc02b67be4cb783e557e634919a5bb3a3ccd7ec616cfca2a"
+    },
+    "domainlinear": {
+      "key": "proof_domainlinear",
+      "commitment": "db1322df6f6cfa1b7281bfc039621464bc39018e16955054ca23bc4a2aad217a",
+      "pin": "31a606da48c16a9cec8ce1dc17602d75e35e94694f28a428f595b2f45741c53a"
+    },
+    "source_domainlinear": {
+      "key": "source_domainlinear",
+      "commitment": "1bcd6ce2e91f960cde6d9d6e4947a3a9db6ba7e6986890b379ee9e27382b56d4",
+      "pin": "d87f0b2dfabd89779ff12997b7c0f0a9305ea70689cb45259d8e9ca27edcabf2"
+    },
+    "domainfunctions": {
+      "key": "proof_domainfunctions",
+      "commitment": "3a13b8878bd8ea274bda8cd8f3eaa36644568d55888924c480f020712e5d2943",
+      "pin": "c6b00afb3b07028c24baf10e43d002011bd460f1f2493f3e4cc3d9d676972964"
+    },
+    "source_domainfunctions": {
+      "key": "source_domainfunctions",
+      "commitment": "437c4f86a37a015e0268b82cfc40e040c88ac92055b6810505819f7266da14b4",
+      "pin": "17a72cbabc80efbe9bfc5429183b4a50af361f040b2b6c403ee874854285f587"
+    },
+    "domaincollections": {
+      "key": "proof_domaincollections",
+      "commitment": "fd392871811d62ef197d8047665caff283ed634490bf82168ac774a89c910db7",
+      "pin": "f8021d58bf4baaa687d10c5936853c58d548d4429449efa5f28fcbf039a16fd2"
+    },
+    "source_domaincollections": {
+      "key": "source_domaincollections",
+      "commitment": "0beadad92927d0154da6d60f0c46c8587d1362dc703877ee2dad166f2466bc32",
+      "pin": "c4d646b4a6f958d541b5ca5503bf31eb13e48bedd14b369fa1336d0e6b3c8b08"
+    },
+    "domainorders": {
+      "key": "proof_domainorders",
+      "commitment": "f972b676c4c6c124e7b154ce1de5537aeb579d41f9f5c2e17b9431a0115456d9",
+      "pin": "e16310abe3c7b398d61823cf4c56b70c3cfa912b75759a602ec8881b35897e17"
+    },
+    "source_domainorders": {
+      "key": "source_domainorders",
+      "commitment": "15a9a5f9c87971a47a091593a48d31a28cd8ed311d46b05663907bae4cc59dc6",
+      "pin": "66ddade01afb8426378b3aef78190d65f8865859a5f18868a8ee5266a0ab78bd"
     }
   }
 }
