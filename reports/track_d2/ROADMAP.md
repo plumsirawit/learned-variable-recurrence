@@ -1,3 +1,5 @@
+> **21 December 2026 · 19:20 UTC · [Production and recovery](OPERATIONS.md).** Eight-core proof queue active, 156/2,618. Single-core alternative audit active, 128 checked. Automatic shard continuation and reconciliation until 21:40 UTC at latest. No reasoning scheduler. Both teacher pilots complete, zero approved answers. [Two additional E screens](SUPPLY.md) retain 2,434 pending records with zero new admitted positions. Prioritize Volume grants, new independent mathematical families and richer safe teacher proposals. No student run or score.
+
 > **21 December 2026 · [Incremental formal candidate](SUPPLY.md).** Screened v7 remains frozen. [E](https://github.com/plumsirawit/learned-variable-recurrence/blob/874a890/reports/track_e/STATUS.md) adds 4,449 verified declarations under distinct proof and dense grants. Current totals are 2,194,664 dense positions and 16,493 whole proofs across 41,056 distinct types. The E views share the same declarations. All seven cohorts reconciled. [Lineage](lineage.json) · [Study design](PROGRESSIVE.md) · [Recovery](../../track_d2/README.md). No active student run, scoring or release.
 
 ## Next decisions in priority order

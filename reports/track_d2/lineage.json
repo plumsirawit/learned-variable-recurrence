@@ -578,7 +578,7 @@
     "training_authorization": false,
     "release_approved": false,
     "exposure": "exposure2.json",
-    "audit_sha256": "c0aec4d2d76e8d6ea1f965dc65ebee4a27f7d792eaec7286a63af0d6335cb4c9",
+    "audit_sha256": "f5f20ea3a8a2b969bb9129ec6c89e02b9d211d3458e545c4ca4cbfed091ce8e2",
     "previous_snapshots": "historical only for clean use including tokenizer descendants and seed 29. Rights decisions unchanged.",
     "exposure_claim": "conservative superset identity, no benchmark membership inference"
   },
@@ -1409,6 +1409,12 @@
     "software": "separate",
     "weights": null,
     "training_authorization": false,
+    "release_approved": false
+  },
+  "production_21": {
+    "receipt": "production.json",
+    "sha256": "d673610f2b6ff44e9dda28c9f16f226db5dfe01f4ba4e2e3dfb3097ed668db2e",
+    "student_uses": [],
     "release_approved": false
   }
 }

@@ -1,3 +1,7 @@
+## 21 December 2026 · Production reporting
+
+Record active services, elapsed time, progress, compute use, automatic successors and stop conditions, accepted growth by objective, blockers and actual reasoning scheduler status in subsequent GitHub handoffs. Distinguish background workers from autonomous research. Local open-weight teacher production is authorized under current limits for eligible screened training inputs only. Keep attempts quarantined pending verification, provenance, F2 and distinct objective grants. No student run, scoring, release or delegation. Respect existing STOPs and reservation boundaries.
+
 ## 21 December 2026 · Formal data scale-up
 
 Use the [incremental candidate](reports/track_d2/SUPPLY.md) for planning. Preserve screened v7 and the immutable E proof subset separately. Only a reviewed positive role with a pinned ancestry can enter any new snapshot. Keep recurring custody separate. Coordinate local open-weight teacher overflow with Ribeiro within reservation, eligibility, GREEN, screening and formal-only constraints. This explicitly permits eligible teacher inference. No new student training, protected scoring, release, additional agents or changes to other operators. Preserve prior results and STOPs. [Next decisions](reports/track_d2/ROADMAP.md).

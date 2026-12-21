@@ -16,7 +16,11 @@ The positive selection removes identical elaborated types across objectives and 
 
 Whole proofs were Lean-verified in their recorded environments. E proof supervision uses exact original declarations, without source prefixes. No claim of standalone replay in another import context. In screened direct parents, 5,430 complete tactic chains contain 11,518 observed steps. 2,695 multistep chains contain 8,783 steps. Rechecked the original span, state continuity and completion against earlier evidence. **Zero admitted transition examples.** No proof states, records of teacher reasoning, metadata or diagnostics in the stream. Segments reuse whole proof positions. They add no independent families.
 
-## New supply ledger
+## 19:20 UTC · Nine cohorts through producer 47f5b79
+
+[Consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/c20996f/reports/track_e/STATUS.md) · [Job queue and throughput](OPERATIONS.md). Of 2,458 new identities, 24 held, 2,434 retained. Volume contributed 1,839 distinct screened types. Two replays of their original proofs in 41 module contexts agreed in 21.42 and 21.43 seconds, about 86 proofs/s per pass. Draft BPE counts are 127,738 prompt and 57,854 answer positions, or 185,592 combined before visible deduplication. Pending original-proof and separate source grants. Incidence contributed 595 diagnostic identities across two template groups, zero proofs transferred and no measured positions. Keep these separate. **Net admitted growth is zero** across both and the local teacher pilots. All prior shortfalls and uncertainty estimates stand.
+
+## Historical seven-cohort ledger
 
 Through producer ad99db7, seven digest cohorts and four evidence transfers have been verified. 5,741 strict, 26 context-only. 243 exact conservative overlaps, 927 holds, 4,571 negatives and 4,483 retained after 88 prior-type or within-cohort repeats. These are integrity decisions, without any benchmark membership claim. Five proof and five LM exports reproduced in full. Fields was verified selectively for both objectives. No positive candidates remain pending.
 

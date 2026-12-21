@@ -1,0 +1,82 @@
+"""Aggregate service observations. Never infer liveness from a persisted cursor."""
+
+import datetime as dt
+import json
+import subprocess
+import time
+from .production import HOME, END, CHUNK
+
+
+def service(name):
+    p = subprocess.run(
+        [
+            "systemctl",
+            "--user",
+            "show",
+            "lvr-d2-" + name + "-21.service",
+            "-p",
+            "ActiveState",
+            "-p",
+            "CPUUsageNSec",
+            "-p",
+            "MemoryCurrent",
+            "-p",
+            "ActiveEnterTimestampMonotonic",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    data = dict(line.split("=", 1) for line in p.stdout.splitlines() if "=" in line)
+    if data.get("ActiveState") != "active":
+        return dict(state=data.get("ActiveState", "unknown"))
+    duration = time.monotonic() - int(data["ActiveEnterTimestampMonotonic"]) / 1e6
+    cpu = int(data["CPUUsageNSec"]) / 1e9
+    return dict(
+        state="active",
+        elapsed_s=round(duration),
+        cpu_s=round(cpu, 2),
+        average_cores=round(cpu / max(1, duration), 2),
+        memory_mib=round(int(data["MemoryCurrent"]) / 2**20),
+    )
+
+
+def utc(t):
+    return dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def snapshot():
+    now = time.time()
+    result = dict(utc=utc(now), cutoff=utc(END))
+    for name, folder in (("production", HOME), ("alternative", HOME / "audit")):
+        unit = service(name)
+        result[name] = unit
+        path = folder / "status.json"
+        if path.exists():
+            x = json.loads(path.read_bytes())
+            unit.update(
+                {
+                    k: x[k]
+                    for k in [
+                        "phase",
+                        "total",
+                        "committed",
+                        "recovered",
+                        "counts",
+                        "checked",
+                        "parts",
+                    ]
+                    if k in x
+                }
+            )
+            unit["cursor_age_s"] = round(now - x["updated"])
+            if name == "production":
+                unit["remaining"] = x["total"] - x["committed"]
+                unit["shards"] = (x["total"] + CHUNK - 1) // CHUNK
+                if unit["state"] == "active" and x["eta_s"] and unit["cursor_age_s"] < 180:
+                    unit["uncapped_estimate"] = utc(x["updated"] + x["eta_s"])
+    return result
+
+
+if __name__ == "__main__":
+    print(json.dumps(snapshot(), sort_keys=True, indent=2))

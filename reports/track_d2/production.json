@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-21",
+  "snapshot": "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+  "rights": "aff0cc0cb409c5208dc7fa0fa79be1afc38bb59a9da86c844ab37308b59d1827",
+  "vocabulary": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+  "queue": "e6380248d14d88ca89fe6d3afe1fe398e2bb549f26eba9ac9eafb2e006775d58",
+  "inherited_first": "ad6163f540b39ce92d9b63a69138019f8778325ae9882a954686293442ac45dd",
+  "alternative_audit": "8eff4021d10bdc8c0017109861b2feaeb957c3c1e5ae614917fe22b8cfb6945d",
+  "teacher": {
+    "repo": "Goedel-LM/Goedel-Prover-V2-8B",
+    "card": "93acf6260300f969d1fac1e92d9f10cae70183aa2e937ad4a82c518402bfeeb5",
+    "reported_license": "Apache-2.0",
+    "scope": "private offline inference only",
+    "base": "Qwen3-8B",
+    "derived_grants": [],
+    "known_limit": "upstream training composition not independently established",
+    "bytes": 16397444892,
+    "greedy": {
+      "input": "3e8f21e47c79a435f5e2e978422e1f608dd0701265fcac5aeadc4f2ce622fa38",
+      "model": "dfd02e6271a58375dfbf3ece0175277cf6b6a89a",
+      "metadata": "7e8b4af190422c27887013428c2cf96cb4bf25ba7245ae2cfa0c154115640d73",
+      "code": "11eed253a4a8c1db935d2bcbe57fcaa9d2f35396b0b285712a677a502d0bce9f",
+      "dtype": "bfloat16",
+      "batch": 8,
+      "greedy": true,
+      "max_new": 64,
+      "transformers": "4.55.4",
+      "torch": "2.16.0+cu132",
+      "student_uses": [],
+      "release": false
+    },
+    "rank": {
+      "input": "3e8f21e47c79a435f5e2e978422e1f608dd0701265fcac5aeadc4f2ce622fa38",
+      "model": "dfd02e6271a58375dfbf3ece0175277cf6b6a89a",
+      "metadata": "7e8b4af190422c27887013428c2cf96cb4bf25ba7245ae2cfa0c154115640d73",
+      "code": "11eed253a4a8c1db935d2bcbe57fcaa9d2f35396b0b285712a677a502d0bce9f",
+      "dtype": "bfloat16",
+      "batch": 8,
+      "transformers": "4.55.4",
+      "torch": "2.16.0+cu132",
+      "student_uses": [],
+      "release": false,
+      "ranking": "e247fc2dfd6262c2cc9d85f4a3312f7e634ae0f57fdde67d4ef8b97998210b1f",
+      "programs": [
+        "simp_all",
+        "norm_num",
+        "nlinarith",
+        "linarith",
+        "tauto",
+        "decide",
+        "ext <;> simp",
+        "ext <;> grind",
+        "constructor <;> aesop",
+        "intro <;> simp_all",
+        "intros <;> grind",
+        "simp_all <;> aesop",
+        "simp <;> ring",
+        "simp_all <;> omega",
+        "congr <;> grind",
+        "funext <;> simp"
+      ],
+      "k": 2
+    },
+    "receipts": {
+      "verification.json": "fc16969b6a163f3323fec499898bcbc9c73d5c270124ce4af9d52f75baa464ca",
+      "ranking.json": "b11d33414f175acc1e250eef7fed6139851786bb0559f69d4e0b30c7b597fdf2",
+      "rank_receipt.json": "e548cf025685eddde5f3bb44e1731357594da176b6fae4558d4a26de654c7d40"
+    },
+    "results": {
+      "parents": 32,
+      "outside_menu": 28,
+      "repeat": 4,
+      "ranked_programs": 64,
+      "accepted": 0
+    }
+  },
+  "producer": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
+  "consumer": "c20996fd30ef8b559c670c796f4ee37681f23691e0170540d2baa8d2a7234e0a",
+  "student_uses": [],
+  "training_authorization": false,
+  "release_approved": false
+}

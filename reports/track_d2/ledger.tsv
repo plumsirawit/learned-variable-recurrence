@@ -342,3 +342,18 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T18:43:37+00:00	scale-gh	11.43	36.39	0	Two builds with objective-specific roles, 130 chunks
 2026-12-21T18:43:50+00:00	census-roles	5.93	8.17	0	Full aggregate reconciliation
 2026-12-21T18:45:23+00:00	study-views	4.35	6.42	0	Pre-holdout role and parent checks in both stores
+2026-12-21T19:05:20+00:00	custody-volume_a	2.74	29.92	0	intake complete, charged eight-core ceiling plus one second
+2026-12-21T19:05:20+00:00	custody-incidence_a	1.78	22.24	0	intake complete, charged eight-core ceiling plus one second
+2026-12-21T19:05:36+00:00	custody-volume_result	15.74	133.92	0	compare complete, charged eight-core ceiling plus one second
+2026-12-21T19:05:37+00:00	custody-incidence_result	17.74	149.92	0	compare complete, charged eight-core ceiling plus one second
+2026-12-21T19:05:40+00:00	custody-nine_a	2.74	29.92	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T19:05:43+00:00	custody-nine_b	2.74	29.92	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T19:08:00+00:00	volume-checks-allowance	58	928	0	Two original-context checks at 21.42 and 21.43 s, 16-core envelope plus staging, approximate end
+2026-12-21T19:12:42+00:00	parent-queue-first	295	1959.682	0	Thread creation failed on second shard, saved 64
+2026-12-21T19:15:36+00:00	parent-queue-restart	160	999.203	0	Recovered 64, same error despite higher task ceiling
+2026-12-21T19:15:49+00:00	teacher-menu	71	63.95	56	32 greedy, GPU seconds rounded up from context through service exit
+2026-12-21T19:16:00+00:00	teacher-menu-check	6.84	7.93	0	28 outside grammar, 4 repeats
+2026-12-21T19:18:29+00:00	teacher-rank	48	108.854	9	32 top-two rankings then 64 fixed-program CPU checks, GPU upper allowance
+2026-12-21T19:20:05+00:00	production-staging-allowance	900	900	0	Conservative additional CPU allowance for file verification, staging and tests, approximate
+2026-12-21T19:20:05+00:00	parent-queue-partial	221	1493.85	0	Running since 19:16:24, count only subsequent CPU delta at close
+2026-12-21T19:20:05+00:00	alternative-audit-partial	41	7.2	0	Running since 19:19:24, count only subsequent CPU delta at close

@@ -26,6 +26,11 @@ HOME = ROOT / "queue21"
 END = dt.datetime.fromisoformat("2026-12-21T21:40:00+00:00").timestamp()
 WORKERS = 8
 CHUNK = 64
+FIRST = "ad6163f540b39ce92d9b63a69138019f8778325ae9882a954686293442ac45dd"
+
+
+def original(spec):
+    return dict(spec, code="aec804a06108c99ae58a646f70b1c904a4e1c12dece9fdf685c0137df9c763b5")
 
 
 def guard():
@@ -123,6 +128,9 @@ def atomic(path, data):
 
 
 def disposition(row):
+    if set(row) == {"parent", "worker_error"}:
+        require(row["worker_error"] == "thread_creation")
+        return "worker_hold"
     ref = symbolic_report.outcome(row["reference"])
     attempts = row["attempts"]
     require(tuple(r["action"] for r in attempts) == SAFE[: len(attempts)])
@@ -141,7 +149,14 @@ def disposition(row):
 
 def run_one(item):
     guard()
-    result = isolated.fixture(item)
+    try:
+        result = isolated.fixture(item)
+    except RuntimeError as exc:
+        if not str(exc).startswith(
+            "worker unavailable: libc++abi:"
+        ) or "failed to create thread" not in str(exc):
+            raise
+        result = dict(parent=item[1]["id"], worker_error="thread_creation")
     return result, disposition(result)
 
 
@@ -175,7 +190,20 @@ def run():
     )
     start = time.time()
     jobs, order, spec = inventory()
-    db = sqlite3.connect(HOME / "queue.sqlite")
+    first = private(HOME / "first.sqlite")
+    require(sha(first) == FIRST)
+    old = sqlite3.connect(first.as_uri() + "?mode=ro", uri=True)
+    require(
+        json.loads(old.execute("select spec from run where id=1").fetchone()[0]) == original(spec)
+    )
+    rows = list(old.execute("select * from done"))
+    require({r[0] for r in rows} == set(order[:64]))
+    spec["inherited"] = FIRST
+    db = sqlite3.connect(HOME / "continued.sqlite")
+    prepare(db, spec)
+    with db:
+        db.executemany("insert or ignore into done values(?,?,?,?)", rows)
+    require(set(db.execute("select * from done")) >= set(rows))
     done = prepare(db, spec)
     require(set(done) <= jobs.keys())
     initial = len(done)
