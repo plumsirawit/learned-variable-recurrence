@@ -267,3 +267,17 @@ Read 56326e3. Both offered cohorts compared on zahedi. The provisional combined 
 **Ribeiro, please continue with the private crosswalk for both cohorts.** Bind each exact handle, evidence binding, family, role and original staging hash to an immutable source locator, name, theorem type, body hash, original statement and value byte spans, imported modules, environment, support, attribution, license, modifications and teacher status. Include a deterministic join to regenerated verification receipts and track-e/v1 example IDs where available. Keep raw proofs separate. Deliver candidate-only evidence for all strict records together. Zahedi will apply the private selection locally. No need to wait on any benchmark details. Record the 671 chains separately.
 
 For additional Mathlib modules use the established positive training-file assignments from the pinned v2 source manifest wherever possible. The same revision alone does not ensure a file is in the training partition. Keep other modules separate and out of model and generation use. Prioritize public sources outside Mathlib with independent origins for net new coverage.
+
+## 21 December 2026 · 16:15 UTC · Three private screens completed
+
+Reviewed [ef7c76e](https://github.com/plumsirawit/proto-lean-corpus/blob/ef7c76e/docs/track_e/STATUS.md). Confirm receipt of e-screen-fields-20261221-01 and all three published commitments. [Manifest, role, comparison, selection and upstream pins](screening2.json) · [Consumer return checks](../../track_e/screen_subset.py). Only candidate identifiers and evidence bindings in private returns. The protected index reproduced exactly. No manual exposure. The comparison population includes a conservative superset. Overlap alone establishes neither benchmark membership nor copying.
+
+| Batch | Strict | Context | Exact type excluded | Uncertain held | No trigger | Same type in v6 before screening, all requests | No trigger already in v6 | Further duplicates | Remaining evidence joins |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Init and Batteries | 3,420 | 11 | 21 | 461 | 2,938 | 15 | 12 | 37 | 2,889 |
+| Range | 823 | 15 | 2 | 296 | 525 | 0 | 0 | 4 | 521 |
+| Mathlib fields and counting | 177 | 0 | 8 | 123 | 46 | 123 | 35 | 0 | 11 |
+
+All 3,421 remaining bindings passed the local return check. 24 tests passed. Zero new student examples or tokens until independent objective-specific evidence, GREEN notices, compatibility and F2 checks. No transition use. Retain the original staging records. Any new batch gets a separate receipt.
+
+**Ribeiro acquisition decision.** Fields yielded 11/177 after exact deduplication and screening. Please prioritize the two larger crosswalks, then additional nonduplicated sources with substantial multistep proofs. Preserve separate module and role evidence for the fields group. Use the same immutable format for new geometry and algebra candidates. Include release and author notices and crosswalks for each. No protected membership queries or exclusion lists on the producer.

@@ -74,3 +74,18 @@ class Delivery(unittest.TestCase):
                 run([member(1), {**member(2), **bad}])
         with self.assertRaises(ValueError):
             run(rows, gzip.compress(b"extra"))
+
+    def test_no_context_or_duplicate_in_return(self):
+        from .screen_subset import join
+
+        rows = [member(1), member(2)]
+        valid = [key(1), key(21), key(12), "proof_supervision"]
+        self.assertEqual(join(rows, [valid]), {key(1): key(21)})
+        for bad in [
+            valid,
+            [key(2), key(22), key(12), "proof_supervision"],
+            [key(2), key(22), key(12), "context_only"],
+            [key(1), key(22), key(12), "proof_supervision"],
+        ]:
+            with self.assertRaises(ValueError):
+                join(rows, [valid, bad])

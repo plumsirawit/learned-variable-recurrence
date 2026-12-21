@@ -1,0 +1,131 @@
+{
+  "init": {
+    "offer": {
+      "batch_id": "e-screen-init-20261221-01",
+      "distinct_structural": 3374,
+      "files": [
+        {
+          "bytes": 8387912,
+          "path": "screen.jsonl.gz",
+          "rows": 3431,
+          "sha256": "7fc650a416f382c0de54dc83782e1b3551b74b8589436c6d4251616bae9e9964",
+          "uncompressed_bytes": 18360342,
+          "uncompressed_sha256": "13853ace7e60527e3973753595952effde965012b5f15400dab2270a31d9bba7"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "8ffd82c25976ddb83e6da519c34040aaf1c7534c",
+      "projection_sha256": "79f88eb3987b3e3dd877e141641cab946a42815687428148aec83f41b257554b",
+      "roles": {
+        "context_only": 11,
+        "proof_supervision": 3420
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/batteries": "e8e5cbcdeaa844fd93d3b5cab6b64b05f16d633b",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "607d8dc6b84e95541786b7d614f9d6bb93fb678369711cbf7d16ab9230f5a410",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "5190792bbe98e52e687c2b482482f4c8f96f3c12e0d4ae3e063a104c3dd53024",
+    "comparison": "12875f40488b865737e064bb6f7f3ea190506477300e4faa734269e6149cb681",
+    "outcomes": {
+      "context": 11,
+      "hold": 461,
+      "screen_negative": 2938,
+      "target_overlap": 21
+    },
+    "audit_families": 300,
+    "subset": "35d3296f00192d2e0478f41c9c449841727e62ac64ff412aee3d49acb12562ea",
+    "retained": 2889,
+    "uses": []
+  },
+  "range": {
+    "offer": {
+      "batch_id": "e-screen-range-20261221-01",
+      "distinct_structural": 817,
+      "files": [
+        {
+          "bytes": 2463851,
+          "path": "screen.jsonl.gz",
+          "rows": 838,
+          "sha256": "66a1ae4387dc7f2c6ecdbd56385094bbe29e312d6c64dd30ebe644df1239cefa",
+          "uncompressed_bytes": 6014268,
+          "uncompressed_sha256": "136f06036188cd3bdbdc341cc64f46bfcff9fd0f0e5d0694bbaff56674b12654"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "8ffd82c25976ddb83e6da519c34040aaf1c7534c",
+      "projection_sha256": "63a971f8c56706757c0f16df536c9f9d8cda015b7f5711fe2463f6955edd440d",
+      "roles": {
+        "context_only": 15,
+        "proof_supervision": 823
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "76d83ee8c701499aaaccf08f7a0e0b8d0ccd9bf88d0e89bec35abf914cee1fa0",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "d166505e13322da6b844cfa9757119d05a2cead80979c792558b9eab10977d2b",
+    "comparison": "4415d3073514096dca28a7ee8b999bddb62ce69aa8c2399d70f413d847c149b8",
+    "outcomes": {
+      "context": 15,
+      "hold": 296,
+      "screen_negative": 525,
+      "target_overlap": 2
+    },
+    "audit_families": 300,
+    "subset": "cd6b526f476ea6c54fe008b72663b54887665dc50c1f6db7bbf10026f82be723",
+    "retained": 521,
+    "uses": []
+  },
+  "fields": {
+    "offer": {
+      "batch_id": "e-screen-fields-20261221-01",
+      "distinct_structural": 177,
+      "files": [
+        {
+          "bytes": 573649,
+          "path": "screen.jsonl.gz",
+          "rows": 177,
+          "sha256": "80cf96faf7f0b42bf156b7bf239beefe533ae950805a2688af3eaa93334ce6ec",
+          "uncompressed_bytes": 1494968,
+          "uncompressed_sha256": "489cebfbcca07079e8543e3e570ebb3f59dc55ed7f1b2aae03992ac33a2048a8"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "56326e3ad110a8aad66439f061e42c524712b0e0",
+      "projection_sha256": "ce6f3c46faa4d25eaff5d8863956c1617b3728c7e4100ee9c825a3b615d775a2",
+      "roles": {
+        "proof_supervision": 177
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "1d429c98fa57c7b63b502d4146399ca5b1e29bed0857092c88f8a7619126794c",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "c6f36ddb1d367d06f7b75811d4dbc88cd997687bc97664860a495bc69333db85",
+    "comparison": "8d6e1094bce9b0aebdea82d73eaf436fe3d771e6dbbc4766df62f281d23878a3",
+    "outcomes": {
+      "hold": 123,
+      "screen_negative": 46,
+      "target_overlap": 8
+    },
+    "audit_families": 46,
+    "subset": "73061c918e11c25383165ab3d4db1d5248b990822ad9e1f35e34735c03193920",
+    "retained": 11,
+    "uses": []
+  }
+}

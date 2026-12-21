@@ -100,5 +100,12 @@
     "producer_protected_access": false,
     "training_authorization": false,
     "release_approved": false
+  },
+  "screened_offers": {
+    "register": "screening2.json",
+    "sha256": "a548c8a86ef48e72457bd84c37e2a3d38ca7381300e186b9d4d562f7481f73ac",
+    "representation": "digest_only",
+    "eligibility": "pending objective-specific rights and local evidence",
+    "student_uses": []
   }
 }
