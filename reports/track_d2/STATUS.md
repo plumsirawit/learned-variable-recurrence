@@ -1,5 +1,9 @@
 # D2 · formal-only mathematical learning · 21 December 2026
 
+## 03:38 UTC · Training-side verification
+
+The [fixed symbolic harness](night/SYMBOLIC.md) closed 131 of 512 training controls. No student score or new labels. The [structural probe](night/target_pilot.json) checked 413 declarations after nine synthetic cases. All 205 [supplemental display failures](night/paired_extra.json) passed fresh independent comparisons of the internal type and permitted axioms. The 32 clean controls also passed. Full v3 checks and premise counts still in progress. Direct v3 remains untrained.
+
 ## 03:24 UTC · New release candidate, no training
 
 [Direct v3](night/V3.md) rebuilt twice with new fit ancestry. 3,034,966 dense content tokens, 15,448 whole proofs, 3,001 segments and 748,131 labels. No additional theorem families outside known training assignments. 58 files remain held. The old tokenizer, seed 29 and all seven images remain quarantined. The E pilot was independently rechecked and staged under v3 only. No further launch or weight release.

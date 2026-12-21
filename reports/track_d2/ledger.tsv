@@ -141,3 +141,11 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T03:22:01+00:00	night-logic3	6.79	6.67	0	fresh 18 checks on three pilot proofs and new source parent
 2026-12-21T03:23:46+00:00	night-stage3a	1.78	1.77	0	new v3 staged-only proof projection
 2026-12-21T03:23:46+00:00	night-stage3b	1.77	1.75	0	second v3 projection identical
+2026-12-21T03:28:01+00:00	night-chain3a	315.96	1851.02	0	v3 trace build, 6960 closed paths pending second run
+2026-12-21T03:31:25+00:00	night-target_pilot	25.92	45.34	0	413 of 413 checked, 9 synthetic controls
+2026-12-21T03:31:57+00:00	night-extra3	553.12	2164.61	0	657 extra source proofs, 205 display issues referred for structural checks
+2026-12-21T03:32:54+00:00	night-iso_rest	1298.58	21.06	0	496 controls, wrapper time only, separately charged by elapsed process affinity below
+2026-12-21T03:33:28+00:00	night-chain3b	312.04	1828.9	0	second supervised extraction matched, 15028 linked steps
+2026-12-21T03:32:54+00:00	night-iso_descendant_bound	0	8091	0	upper bound for missing child CPU seconds, ceiling of 6*(52.68+1298.58+1.05) less 23.66 charged wrappers
+2026-12-21T03:34:05+00:00	night-symbolic_report	0.35	0.31	0	v3 identity and fixed symbolic reconciliation, 512 training controls
+2026-12-21T03:38:28+00:00	night-paired_extra	313.57	1541.56	0	205 hidden types matched structurally after renaming, 32 sentinels passed

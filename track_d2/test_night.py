@@ -119,3 +119,19 @@ class ReleaseV3(unittest.TestCase):
         ]:
             self.assertTrue(signals(label))
         self.assertFalse(signals("theorem ordinary : True := by trivial"))
+
+
+class Symbolic(unittest.TestCase):
+    def test_pair(self):
+        from .symbolic_report import outcome
+
+        def check(src, axioms, target="type"):
+            return dict(status="pass", source=src, signature=dict(axioms=axioms, target=target))
+
+        a = check("a", [])
+        b = check("b", [])
+        self.assertEqual(outcome(dict(status="pass", checks=[a, b])), "type")
+        alien = [check(n, ["alien"]) for n in ("a", "b")]
+        for items in ([a], [a, a], [a, check("b", [], "other")], alien):
+            with self.assertRaises(ValueError):
+                outcome(dict(status="pass", checks=items))

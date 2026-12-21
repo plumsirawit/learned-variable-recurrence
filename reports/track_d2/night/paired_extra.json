@@ -1,0 +1,20 @@
+{
+  "lineage": "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f",
+  "inputs": "26ae098fdc39459754ca71829177ba5755db6fd3021c0a6c792e8b2c42b66e32",
+  "implementation": "4b62a044f52edea5e2f0aea0874caab866bc291596385611c42686ee7197433e",
+  "source": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+  "prefix_logs": [
+    "9ef5afe7433d8ab4f8d1e1082603ecc9f6c6358d959b38f838ce4715ee5d3be8"
+  ],
+  "cohort": "extra",
+  "controls": 32,
+  "cases": 237,
+  "checks": {
+    "pass_to_pass": 32,
+    "missing_type_to_pass": 205
+  },
+  "probe": "ae12f8d08c4eeef7b302e5d697bd2b6919073bffb9408b87bc7f800859e30b83",
+  "rows": "e667c120817bf8bc3153c7d243293199c4e428e687bb415ce2fa92a561596cf4",
+  "code": "7597516f3bb0803cf5c12668ea7117b626de7eb1c7638af22e640bf6ca82de2a",
+  "uses": []
+}
