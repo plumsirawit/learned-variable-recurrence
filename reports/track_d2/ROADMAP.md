@@ -18,3 +18,13 @@ Apply the [Science gate](https://github.com/plumsirawit/learned-variable-recurre
 3. Viable distributed strategy and verified recovery. Project the 100–150M design by arithmetic only.
 4. Independent fresh development source, matched proof search and controls, then teacher yield beyond automation. Defer student EI and RLVR pending positive supply and diversity. A small-model symbolic win is no prerequisite.
 5. New owner decision only once all gates pass. No experiment on a closed population.
+
+### Follow-through within A, B and C
+
+* Recover only 3,760 approved Mathlib source blobs by the private v2 trace manifest to measure the actual formal share in BPE tokens. Recheck full source attribution and proof boundaries before supervision. If exact fetch fails never broaden the path set. Include in A.
+* Test the NCCL recovery path in fresh processes, including an interrupted publication. A same-process restart can hide stale process state. Require equality on this deterministic 2048 shape before proposing distributed training. Stop on disagreement, budget or contention. Include in C.
+* Validate a provenance queue using synthetic source, the D2 smoke policy and a fixed trusted tactic grammar. Check terminal receipts with cold Lean and negative controls. No proof-quality estimate, learning or benchmark. Include in B.
+
+### Recovery correction
+
+C failed bitwise three-process restart on default DDP despite deterministic PyTorch. Stop that path for exact resume. Test a single fixed gradient layout and explicit ordered cross-rank summation, without dynamic bucket rebuilds. Use the same eight-update/step-four restart and compare all state. A success supports this mode only and excludes its throughput from the fast DDP estimate. A failure blocks the distributed recommendation. Same C limits.

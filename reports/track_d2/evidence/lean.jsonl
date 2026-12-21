@@ -1,0 +1,4 @@
+{"workers": 1, "checks": 64, "valid": 48, "expected_errors": 16, "seconds": 49.84735258395085, "per_s": 1.2839197406163918, "p95": 0.6425680519896559, "max_rss_kib": 622204, "cpu_cumulative": 48.619566}
+{"workers": 4, "checks": 64, "valid": 48, "expected_errors": 16, "seconds": 9.562239810999017, "per_s": 6.692992569207861, "p95": 0.6065266420482658, "max_rss_kib": 623304, "cpu_cumulative": 85.407026}
+{"workers": 16, "checks": 64, "valid": 48, "expected_errors": 16, "seconds": 3.739630238036625, "per_s": 17.11399147141381, "p95": 1.3591071619885042, "max_rss_kib": 623304, "cpu_cumulative": 126.63257300000001}
+{"workers": 32, "checks": 64, "valid": 48, "expected_errors": 16, "seconds": 2.004824393952731, "per_s": 31.92299544690644, "p95": 0.8750896569690667, "max_rss_kib": 623304, "cpu_cumulative": 170.590459}
