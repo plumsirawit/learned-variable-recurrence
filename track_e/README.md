@@ -1,0 +1,14 @@
+# Private Track E consumer
+
+Use a separate Linux CPython 3.12 environment with [pinned PyArrow](requirements.txt) on zahedi. Run `python -m unittest track_e.test_intake`. Keep the worktree clean. Use a new private directory per store and umask 077. Check local scratch capacity, ownership and access permissions. Never use shared home as the working store. No data in Git. Allow at most 50,000 rows and 64 MiB per file for this initial implementation. Keep the actual pilot much smaller.
+
+Review the offer commit, contract digest, exact code commit and source revisions read-only. Create a separate private offer JSON with keys `batch_id kind sha256 producer_commit offer_commit contract_digest`, taking the SHA256 of the exact manifest bytes from the published offer. Do not derive it from a received manifest. Verify code ancestry against the reviewed producer branch. No remote code is loaded. Invoke from the clean pinned loader commit with
+
+~~~bash
+umask 077
+python -m track_e "$STORE" "$BATCH" "$OFFER" --lean "$LEAN"
+~~~
+
+Only the [closed fixture profile](https://github.com/plumsirawit/proto-lean-corpus/blob/585049a/docs/track_e/WIRE.md) is enabled initially. Its fixed proof, fresh replay, proposition and transition checks use local synthetic literals only. All four outputs and every row must agree with the independently computed identities. No payload bytes are executable. Reject unknown schemas, extra fields, unsafe paths, invalid joins, rehashed mutations and stale evidence. Audit logs never enter the model. Treat fixture receipts as zero supply. A real profile requires independent positive membership, exact F2 rendering and replay, source-level GREEN review and a new versioned adapter before enabling intake.
+
+The local lock serializes writers. The first offer binds the immutable ID to one manifest. Every file is checked before Parquet decoding. Private snapshots, evidence and policy bytes are content-addressed. Retry identical inputs after interruption. Partial temporary files cannot become receipts. Use `--parent "$HEAD"` only for the explicitly selected verified chain. No implicit latest pointer. Roll back by selecting a previous recorded digest, verify its entire chain and reprocess unaffected later offers. A replacement requires a new batch ID and a parent predating the retired batch. A failed or unavailable transfer supplies no new head. The D2 worktree must separately pin adoption. Check the current [acknowledgments](../reports/track_e/STATUS.md) and producer before each handoff.
