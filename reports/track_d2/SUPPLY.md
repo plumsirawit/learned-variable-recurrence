@@ -16,6 +16,10 @@ The positive selection removes identical elaborated types across objectives and 
 
 Whole proofs were Lean-verified in their recorded environments. E proof supervision uses exact original declarations, without source prefixes. No claim of standalone replay in another import context. In screened direct parents, 5,430 complete tactic chains contain 11,518 observed steps. 2,695 multistep chains contain 8,783 steps. Rechecked the original span, state continuity and completion against earlier evidence. **Zero admitted transition examples.** No proof states, records of teacher reasoning, metadata or diagnostics in the stream. Segments reuse whole proof positions. They add no independent families.
 
+## Subsequent screens · provisional supply only
+
+[Eleven cohorts through 794d355](https://github.com/plumsirawit/learned-variable-recurrence/blob/efe7f9b/reports/track_e/STATUS.md). The two new offers have 1,135 records, 32 holds, 1,103 distinct retained types with matching original-context double replays, 66,919 draft prompt positions and 22,262 draft answers measured in BPE positions. Zero new grants or admitted examples. The census and forecasts still refer to the immutable nine-cohort snapshot.
+
 ## Volume integrated · nine cohorts
 
 [Consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/6d8a9b4/reports/track_e/STATUS.md) · [Operations](OPERATIONS.md) · [Prior seven-cohort supply](https://github.com/plumsirawit/learned-variable-recurrence/blob/c8b54cf/reports/track_d2/supply.json). Through the two new cohorts, 243 conservative overlaps, 951 holds and 7,005 screen negatives. After 88 earlier type repeats, 6,917 retained across all nine cohorts. Count 26 context-only separately. Of the retained identities, 595 are Incidence diagnostics only. Their two strategy groups have 298 and 297 members. Verified receipt links, no local proof replay, zero admitted.

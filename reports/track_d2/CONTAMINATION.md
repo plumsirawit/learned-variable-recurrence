@@ -41,3 +41,7 @@ Ribeiro [also found no named administrative roster](https://github.com/plumsiraw
 ## 21 December 2026 · Nine cohorts
 
 The current pair is nine_a and nine_b with commitment f0625b1033216451d357d724595d55b6cc23d4b636adf20eb86a284c718bac77. Append volume_result then incidence_result to the seven-cohort order. Two additional positive projections were handed off. Preserve the prior seven and earlier receipts. A launcher guard stopped the first attempt before intake. The corrected worker and repeated selection completed. Volume retained 1,839 of 1,863, with 24 holds. Incidence retained 595 of 595 diagnostic identities. No manual exposure, scoring or automatic admission. [Exposure record](exposure2.json) · [Operations](OPERATIONS.md)
+
+## 21 December 2026 · Eleven cohorts
+
+Append replaycore_result and replaypartial_result after incidence_result. Both eleven_a and eleven_b committed to 1dc87ff1c2396f5bd8191bbfbc3472c255b998e1d3c6ece6e2c9e0e5dae5b8cb. All earlier projections reproduced, including the previously frozen v7 inputs. Retained 672 and 431 distinct types after 13 and 19 holds. Each comparison audited 300 families. No manual exposure or score. See [events](exposure2.json). The two new projections are prerequisites for separate proof and source grants only.

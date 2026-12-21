@@ -367,3 +367,12 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T19:28:24+00:00	alternative-audit-delta	499	0.11	0	Running, cumulative CPU 7.31 seconds
 2026-12-21T20:06:29+00:00	parent-queue-delta	2285	14989.72	0	Active, cumulative CPU 19993.58 seconds
 2026-12-21T20:06:29+00:00	alternative-audit-delta	2285	0.47	0	Active, cumulative CPU 7.78 seconds
+2026-12-21T20:08:30+00:00	custody-replaycore_a	1.78	22.24	0	intake complete, charged eight-core ceiling plus one second
+2026-12-21T20:08:30+00:00	custody-replaypartial_a	1.74	21.92	0	intake complete, charged eight-core ceiling plus one second
+2026-12-21T20:08:46+00:00	custody-replaycore_result	15.76	134.08	0	compare complete, charged eight-core ceiling plus one second
+2026-12-21T20:08:45+00:00	custody-replaypartial_result	14.74	125.92	0	compare complete, charged eight-core ceiling plus one second
+2026-12-21T20:08:49+00:00	custody-eleven_a	2.74	29.92	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T20:08:52+00:00	custody-eleven_b	2.74	29.92	0	selection complete, charged eight-core ceiling plus one second
+2026-12-21T20:10:19+00:00	distribution-replays	35.17	390.48	0	Parallel double original-context checks of 672 and 431 positives at eight-core ceiling per group
+2026-12-21T20:10:39+00:00	parent-queue-delta	250	1741.43	0	Active, cumulative CPU 21735.01 seconds
+2026-12-21T20:10:39+00:00	alternative-audit-delta	250	0.06	0	Active, cumulative CPU 7.84 seconds
