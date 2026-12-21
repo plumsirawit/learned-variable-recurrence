@@ -588,6 +588,38 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "distlongpilot": {
+      "receipt": "8f2bfcf81d67618649e71e4395befa35a670f6c2e176e5a1bce3b8737bf27c1a",
+      "candidate": "c5d44cbf7d374133f7d034f59a19e7c61580b7cc81d167c64e1e198a902972f9",
+      "audit_families": 10,
+      "audit_members": 10,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 2,
+          "screen_negative": 10
+        }
+      },
+      "negative_families": 10,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "distlongb": {
+      "receipt": "ab6a6f3df18156be40d20494caa1ab84f0a9932280cb9a5944349a3c3d84b09e",
+      "candidate": "b643cae4733560207d231cd7756fedf18e1b7fdca5365f3f35794228112848bd",
+      "audit_families": 43,
+      "audit_members": 43,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 6,
+          "screen_negative": 43
+        }
+      },
+      "negative_families": 43,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -694,8 +726,14 @@
       "matched_negative": 4,
       "proof_supervision": 1
     },
+    "additional29": {
+      "proof_supervision": 10
+    },
     "additional3": {
       "proof_supervision": 226
+    },
+    "additional30": {
+      "proof_supervision": 43
     },
     "additional4": {
       "proof_supervision": 136
@@ -1803,6 +1841,72 @@
       "end_utc": "2026-12-21T22:39:36+00:00",
       "exit": 0,
       "audit": "2d409264d232f5ab39037afad0ea3b7b4d12239cc6a7b206888b2798be2f7de0",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "distlongpilot_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T23:09:57+00:00",
+      "end_utc": "2026-12-21T23:09:59+00:00",
+      "exit": 0,
+      "audit": "caf38a17c14a3cc8be417559fe2483d2400da2a5c4651c0eeb4490cec6f373ca",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "distlongpilot_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T23:09:59+00:00",
+      "end_utc": "2026-12-21T23:10:10+00:00",
+      "exit": 0,
+      "audit": "1d5b8e503f8d442c2629153ba250b7e8528ebd4ba454b35a50ee303377b32a6d",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "distlongb_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T23:09:57+00:00",
+      "end_utc": "2026-12-21T23:09:59+00:00",
+      "exit": 0,
+      "audit": "70147f99698aa3af9ffed34dab5c6bfd241be9ecea89626668b1411f6b199490",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "distlongb_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T23:09:59+00:00",
+      "end_utc": "2026-12-21T23:10:11+00:00",
+      "exit": 0,
+      "audit": "a61acf7be7a57fca71b8384573c1f2f6a325c0a2a1c9d351459a06be1694c77d",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "thirtythree_a",
+      "task": "selection",
+      "start_utc": "2026-12-21T23:10:11+00:00",
+      "end_utc": "2026-12-21T23:10:14+00:00",
+      "exit": 0,
+      "audit": "aae7543c92b618aea0f46801008cda10eafc400e64d1ef1fe8d67efb27a4b19d",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "thirtythree_b",
+      "task": "selection",
+      "start_utc": "2026-12-21T23:10:14+00:00",
+      "end_utc": "2026-12-21T23:10:17+00:00",
+      "exit": 0,
+      "audit": "49a7c3130ccdf959298fd9a902ff4b1b165710c89fd1da654822d7724e2e8490",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []

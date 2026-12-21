@@ -2,7 +2,22 @@
 
 21 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/268d9e1/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
-**Current internal candidate.** Screened v7 plus the separately verified proof and source subsets from E. No change to v7, weights, vocabulary or prior experiment. All BPE content counts use the frozen 8,192-entry v7 vocabulary. Count distinct records once per role before repetition. A repeated token within different mathematics still occupies a position.
+## Live intake through 23:14 UTC
+
+[Separate intake report](intake.json) · [Consumer 8749e4e](https://github.com/plumsirawit/learned-variable-recurrence/blob/8749e4e/reports/track_e/STATUS.md). Across 33 cohorts, 3,469 conservative overlaps, 2,219 holds, 9,011 negatives and 26 context-only. Of 8,309 retained, 595 are diagnostic only. The frozen pack still reflects the earlier 7,517 reviewed declarations before visible deduplication. No new content in that pack. The 144 drafts in its census are the same declarations as the first line below.
+
+| Stage | Verified | Prompt | Answer | Total BPE | Growth in pack |
+|---|---:|---:|---:|---:|---:|
+| Mathlib with paired E grants | 144 | 5,251 | 2,900 | 8,151 | 0 |
+| Lean distribution awaiting grants | 53 | 5,404 | 6,194 | 11,598 | 0 |
+
+The Lean pilot yielded 116.9 answer positions per verified proof versus 20.1 in the Mathlib wave. These samples differ in source, selection and overlap. Request more longer proofs alongside broader mathematics. Neither rate establishes a population yield. No projection changes until final admission.
+
+The [aggregate checker](../../track_d2/intake_report.py) reads public receipts at the pinned consumer revision. Run `python -m track_d2.intake_report <consumer-reports-directory>` against its reports/track_e directory. It checks grants, role identity, revocations in that revision, register pins and draft counts. It provides no loader or permission to use those records. The 21 December base verifier stopped during preflight. Preserve the prior snapshot, recheck current revocations and require full verification and cross-offer deduplication before any later build.
+
+## Frozen internal candidate
+
+Screened v7 plus the separately verified proof and source subsets from E. No change to v7, weights, vocabulary or prior experiment. All BPE content counts use the frozen 8,192-entry v7 vocabulary. Count distinct records once per role before repetition. A repeated token within different mathematics still occupies a position.
 
 | Supply | Records | Content | Answer positions | Labels with EOS |
 |---|---:|---:|---:|---:|
@@ -16,7 +31,7 @@ The positive selection removes identical elaborated types across objectives and 
 
 Whole proofs were Lean-verified in their recorded environments. E proof supervision uses exact original declarations, without source prefixes. No claim of standalone replay in another import context. In screened direct parents, 5,430 complete tactic chains contain 11,518 observed steps. 2,695 multistep chains contain 8,783 steps. Rechecked the original span, state continuity and completion against earlier evidence. **Zero admitted transition examples.** No proof states, records of teacher reasoning, metadata or diagnostics in the stream. Segments reuse whole proof positions. They add no independent families.
 
-## Thirty-one screened cohorts through c2684d6
+## Historical checkpoint at 31 cohorts through c2684d6
 
 [Latest E handoff](https://github.com/plumsirawit/learned-variable-recurrence/blob/c29b8c0/reports/track_e/STATUS.md) · [Exposure receipts](exposure2.json). Across the full register there are 3,469 conservative overlaps, 2,211 holds, 8,958 negatives and 26 context-only records. The 8,256 retained include 595 diagnostics, 144 verified drafts awaiting separate grants and 7,517 previously reviewed declarations. No change to the frozen 148-shard snapshot.
 

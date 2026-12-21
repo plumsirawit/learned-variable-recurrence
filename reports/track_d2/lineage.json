@@ -2213,5 +2213,17 @@
     "release_approved": false,
     "uses": [],
     "admitted": 0
+  },
+  "post_freeze_intake": {
+    "consumer": "8749e4ed09d2455432e3b4ed704739538905ad919411c4064338932d2ada5e69",
+    "register": "8312927dd73e5ac264033efcf179129dbcbaf7dda93fa76f2ec75c1ca82ea920",
+    "receipt": "intake.json",
+    "sha256": "08be9415e8a79e082f1e67ab3e5806437887fa6ff76433c3aa16e466f46253a5",
+    "base": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
+    "status": "Reporting only. Prior screening6 drafts now have paired E decisions. No D2 pack update. The frozen parent verifier reached its 21 December time limit.",
+    "uses": [],
+    "admitted": 0,
+    "training_authorization": false,
+    "release_approved": false
   }
 }
