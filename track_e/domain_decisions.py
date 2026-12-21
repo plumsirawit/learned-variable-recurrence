@@ -6,7 +6,7 @@ import os
 import sys
 
 from .digest_offer import check, pin
-from .domain_replay import REGISTER
+from .domain_replay import REGISTER, WAVES, WAVE_DRAFT
 from .original import pinned, profile
 from .selective import DOMAIN_DRAFT
 
@@ -23,7 +23,7 @@ def digest_file(path):
     return pin(path.read_bytes())
 
 
-def pair(private, label, source, entry, expected):
+def pair(private, label, source, entry, expected, producer, replay):
     base = ("dense_" if source else "admit_") + label + "_"
     a, b = (private / (base + s) for s in ("c", "d"))
     for folder in (a, b):
@@ -40,7 +40,7 @@ def pair(private, label, source, entry, expected):
         else profile(label)
     )
     check(all(decision[k] == v for k, v in pins.items()))
-    check(decision["producer"] == PRODUCER and decision["replay"] == DOMAIN_DRAFT)
+    check(decision["producer"] == producer and decision["replay"] == replay)
     check(
         decision["uses"] == [role]
         and decision["review"] == "GREEN"
@@ -74,29 +74,45 @@ def pair(private, label, source, entry, expected):
     return ids, dict(manifest=manifest, decision=decision)
 
 
-def reconcile(private):
-    reg = pinned(
-        Path(__file__).resolve().parents[1] / "reports/track_e/screening5.json", REGISTER
-    )
-    draft = pinned(
-        private / "domains_a/result.json",
-        "17e3296c9678575a2c4882df2d83346d0275fb104caa7197cfc573d5015bc777",
-    )
-    check(draft["register"] == REGISTER and draft["replay"] == DOMAIN_DRAFT)
+def reconcile(private, group="domain"):
+    reports = Path(__file__).resolve().parents[1] / "reports/track_e"
+    if group == "wave":
+        register, replay = WAVES, WAVE_DRAFT
+        producer = "2be35105454da4ff73642cd6f6971014732c4237"
+        reg = pinned(reports / "screening6.json", register)
+        draft = pinned(
+            private / "waves_a/result.json",
+            "bfeffc48b89b2d1725aa4d9f3e88e4b2d1427495542b26a7b7ce7490e199ae8b",
+        )
+        records, grants = 144, 26
+    else:
+        check(group == "domain")
+        register, replay, producer = REGISTER, DOMAIN_DRAFT, PRODUCER
+        reg = pinned(reports / "screening5.json", register)
+        draft = pinned(
+            private / "domains_a/result.json",
+            "17e3296c9678575a2c4882df2d83346d0275fb104caa7197cfc573d5015bc777",
+        )
+        records, grants = 92, 10
+    check(draft["register"] == register and draft["replay"] == replay)
     entries = {}
     seen = set()
     for label, entry in reg.items():
         if not entry["retained"]:
             continue
         expected = draft["inventory"][label]["verified"]
-        proof, entries["proof_" + label] = pair(private, label, False, entry, expected)
+        proof, entries["proof_" + label] = pair(
+            private, label, False, entry, expected, producer, replay
+        )
         dense = dict(expected, input=expected["input"] + expected["answer"], answer=0)
-        source, entries["source_" + label] = pair(private, label, True, entry, dense)
+        source, entries["source_" + label] = pair(
+            private, label, True, entry, dense, producer, replay
+        )
         check(source == proof and not seen.intersection(proof))
         seen.update(proof)
-    check(len(seen) == 92 and len(entries) == 10)
+    check(len(seen) == records and len(entries) == grants)
     return entries
 
 
 if __name__ == "__main__":
-    print(json.dumps(reconcile(Path(sys.argv[1])), indent=2))
+    print(json.dumps(reconcile(Path(sys.argv[1]), *sys.argv[2:]), indent=2))

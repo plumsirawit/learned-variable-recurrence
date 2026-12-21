@@ -14,16 +14,32 @@ EVIDENCE = "14e517f585bcc88d19237f57f05616d5111feabda0fa16fb1a6a0114e0bbade2"
 SLOTS = {"replaycore": 7, "replaypartial": 8}
 
 
+LONG_REGISTER = "8312927dd73e5ac264033efcf179129dbcbaf7dda93fa76f2ec75c1ca82ea920"
+LONG_EVIDENCE = "b53cffb9136eb96ab8983a26d2ba09947dde7f355561e284ea280af21cc7c494"
+LONG_SLOTS = {"distlongpilot": 29, "distlongb": 30}
+
+
 def run(base, private, accepted, vocab, dest, label):
-    reg = pinned(Path(__file__).resolve().parents[1] / "reports/track_e/screening4.json", REGISTER)
-    cohorts = ej.archive(private / "evidence_f", EVIDENCE, "crosswalk6.json.xz", 2)
+    reports = Path(__file__).resolve().parents[1] / "reports/track_e"
+    if label in LONG_SLOTS:
+        slots, total, register, evidence = LONG_SLOTS, 53, LONG_REGISTER, LONG_EVIDENCE
+        reg = pinned(reports / "screening7.json", register)
+        cohorts = ej.archive(private / "evidence_m", evidence, "crosswalk13.json.xz", 2)
+    else:
+        check(label in SLOTS)
+        slots, total, register, evidence = SLOTS, 1103, REGISTER, EVIDENCE
+        reg = pinned(reports / "screening4.json", register)
+        cohorts = ej.archive(private / "evidence_f", evidence, "crosswalk6.json.xz", 2)
+    check(reg.keys() == slots.keys())
     by_batch = {c["batch"]: c for c in cohorts}
     check(set(by_batch) == {r["offer"]["batch_id"] for r in reg.values()})
     seen = set()
-    for name, slot in SLOTS.items():
+    for name, slot in slots.items():
         folder = accepted / name
         entry = reg[name]
-        selected = screen_subset.load(folder, private / f"screening2/additional{slot}.json", entry)
+        selected = screen_subset.load(
+            folder, private / f"screening2/additional{slot}.json", entry
+        )
         records = digest_offer.validate(entry["offer"], (folder / "screen.jsonl.gz").read_bytes())
         for record in records:
             if record["handle"] in selected:
@@ -31,11 +47,11 @@ def run(base, private, accepted, vocab, dest, label):
                 seen.add(record["structural"])
         if name == label:
             job = (entry, records, selected, by_batch[entry["offer"]["batch_id"]])
-    check(len(seen) == 1103 and label in SLOTS)
-    candidates, ids = replay_selected(base, private, dest, *job, REGISTER, label)
+    check(len(seen) == total)
+    candidates, ids = replay_selected(base, private, dest, *job, register, label)
     result = dict(
-        register=REGISTER,
-        evidence=EVIDENCE,
+        register=register,
+        evidence=evidence,
         replay=pin((dest / "receipt.json").read_bytes()),
         inventory=lengths(candidates, ids, vocab),
         admitted=0,

@@ -74,5 +74,83 @@
     "rights": "6b5b1cce190ab91316770756437c88aa690d6c0f5a85f6b8b701e820d6e379cd",
     "parser": "373664aa74dda8048d2ae0cb3e03d4ec7b8b7222bb61d17ee660fad7a41a4a5f",
     "rows": "7f8d2308c4acfc55807e8d2b73df092ce7eecdc6e7b90bf9866595889ca989c1"
+  },
+  "widetopology": {
+    "offer": "4b486665c6f4a18ec07c75cedf60bef7bf8da065bc9211394957df7ce866da70",
+    "rights": "f0a1fe132ccb4fded67eb741ec7bf218b15ac892aeeb3912eaba0ef6f4c2ffc1",
+    "parser": "3ea509982f14d6824400897ac84899831805468459c6abdac8093a0f59bb8891",
+    "rows": "881f8f22e6e4f526d9ca458faa2d7c63a9d60d8d063d6c3f1c2beefc5a90cbbd"
+  },
+  "widecardinality": {
+    "offer": "8f00bbd23aa7017c96002be60a596534650d34ad8ef219a037cf1ba91cc15ee6",
+    "rights": "70e9895deb941ce20449ef7568d6dbc2462aa79c2db9d2eb7f553a7ff66028d5",
+    "parser": "109dd2457a4be8ab865e977f63c9332e345233bc140e1aa63b0ef07e671a7b89",
+    "rows": "b166e7c402e3b0d9c8bc82e8f81d4aa519b4f3af831e8182e23de0f53c670ded"
+  },
+  "wideproducts": {
+    "offer": "d32b8d32a737a27bd6b82391068145ce2f4f1a07145428d642214b98ecedc286",
+    "rights": "29db425ca8064d95c783dcfaa5586fe5510639f4331a81fb889b70ce12920cad",
+    "parser": "de760c0752cbb72f69f328031fbcc4091ecb665a749980ae0c1e25315c186602",
+    "rows": "8b5ed79c844607ce762632564e5b03e7db9ed139d2c93f8310a1d457feeae390"
+  },
+  "wideordered": {
+    "offer": "e6eacc7d80bcbf87ceaa65936fa9d46d08b62a1e1b37007f355adbe48c710135",
+    "rights": "0a45534fcec3c4d35271b75f484c06fb91e4ea31a7a1ae6d3aede40c84c986e3",
+    "parser": "499f83228bccc9f99a90579ae7055143dfcc57016255b03874a74c14f4e02919",
+    "rows": "1e3b97068db27f192e8e8eb5433d777da5ce5ceccf24abe33e764e1a2ba20a0f"
+  },
+  "widerings": {
+    "offer": "58b76e8bf4fe4980f98f56ad6aa7af46c1e573f60c18d88bedc49c070b287292",
+    "rights": "dd05727badb020c91e06413f298f741242a9c5a07c15ee94366cee63bd219d30",
+    "parser": "9f02b419dab9331ad16a7c966202cf45a4bfc4a06370c8af3f3edea0c479cd5c",
+    "rows": "32cde04531c2f0313164af2d0a3ae6e62f9bd19bc4118b33728684544f7d2363"
+  },
+  "wideorder0": {
+    "offer": "6c938a2cdbdbbaf4e8c37ec14b19934eac9afd36d3cfcfc1d19f54775aba45ff",
+    "rights": "7fc7ac30080d5017cdad802d6aa26351bb26518a9b486fe3853cae51f240307e",
+    "parser": "796a7e77dc8d217cd1608ce4b7682c5015c6a7d97735383213bb3f81b882c412",
+    "rows": "e02fb7f2e1402c953bb24c4606eb28c49dbc863ec7c6ec16ab525e829f170ce6"
+  },
+  "wideorder1": {
+    "offer": "694407319fa66428d3fbae4fb39f1b851d84bd47dc13935d49d0f8d2257005be",
+    "rights": "3dd9d3c977fbc4c9f7211383bdca7542e817d4c45dc6c189b5fe35fbd9e7c1b7",
+    "parser": "b4b933466deede3282e2e9509669de0ae6bc0f145695171fe0397898cf5714d5",
+    "rows": "610c0bbc448ec52cb9b5a2780e36b44dbf7e429c10d720eaa091357fd9fbb5fd"
+  },
+  "wideorder2": {
+    "offer": "1440aea18317cc5ade03975d6a64d99c65c3d863bd94dd5611786ebecc64717a",
+    "rights": "e69c8df25697a5ec0b94782bc00819906423fb6ee449ac8ff275bd01359d96ae",
+    "parser": "0db1a0b4d0074c8d16e92d0bd905e11bce9f2a802bc594cbd5732722109de704",
+    "rows": "77afff5f96a5cb6f13212ce0249cb096e289847b8be4f14050ca6e16b258b41a"
+  },
+  "extscalars": {
+    "offer": "2e93624f7590155ad8dc2ea1b2c210ce584d9b29aa91c83b6b4231f2c3a8b079",
+    "rights": "449baedc1af27970bc3639b0cc34e49a823a5ec0bdbcd073626aea4c333fa25d",
+    "parser": "c454179df156a650a6826087dd428b4b553a12b00470a9edf8ce8b004ebbb1e0",
+    "rows": "f97c61a9363efca02014f54f2dc1fc0d8664f153390637ffdcd5a0b385ccce78"
+  },
+  "extstructures": {
+    "offer": "e6e2fa05e1df70890d4d9180226a755fc341a2e453ba58a2fe06f512b6e4152b",
+    "rights": "7828f10fa1b59d84796fb84d99bcc651a822207e7bb30515f693df861301a5bb",
+    "parser": "71a5e9abfd9eeaa2d2451e326a3493e7a741dae08b9c69802d394587f8ba48c9",
+    "rows": "0009a0350b0486a3f23098355744fe9cd395111abe8add2ef7e86925711a7bb9"
+  },
+  "extlattice": {
+    "offer": "5af51289545d4dae46a521eba25e58fedd9217438abc628d6f759110c03a36f2",
+    "rights": "9b91cba87085f605addccf90daa48f84bff3c8b838b21f6c35ca146e15cbe7ea",
+    "parser": "8d1e68516e25ad39668652b2c23f6312e475f92051529c0c21d6aab6915c57f5",
+    "rows": "7ee6126340534ed36c9f272359b0d89d730f603e028709284f768cfc96241776"
+  },
+  "nestpilot": {
+    "offer": "29fd56b9f37dfd51f9faa1a646c0dde29aea20feadeb3ea12e685f5fd311fdf2",
+    "rights": "c23a20483941c68ede53045d106cbca9758e1873460ccce2b1bbe19cc46b66a3",
+    "parser": "abecb1ab189f3b3bdc77c918f18b3593c5a7bdeee627057e0cc5388498584275",
+    "rows": "872753a4186a1cf0dde307cf1536207e1affc30cd69aeb3a231a98fa44e13a33"
+  },
+  "nestb": {
+    "offer": "a523fec31e0082f796cb884e27956e6d7f1cf5227d0c51491fb7da014504649f",
+    "rights": "0a89e94b5101d74393e03f29653c7eeff1cfe12e7c634ddf3e5f6c29b14ba8d4",
+    "parser": "7ae0e7d0df227f63113dd338a5835406561df6d0f865c9e3e5f84b6590f776bd",
+    "rows": "f97ef86f9511d952efb7f887921669d1739b05fa31e3bc4fe0fbe46f435a904f"
   }
 }
