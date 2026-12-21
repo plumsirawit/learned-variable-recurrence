@@ -1,3 +1,7 @@
+# Live hold · 21 December 2026 04:18 UTC
+
+The D2 direct v3 parent is withdrawn pending historical contribution review. Block its E head, local review and projection. No usable real pilot rows remain. Preserve private records as evidence. Synthetic tests can continue. Require a separate reviewed parent and pinned decision before any new use. See [status](reports/track_e/STATUS.md).
+
 # Track E instructions for zahedi
 
 The existing D2 Codex session owns both LVR integration on `track-e-formal-data` and student work on `track-d2-zahedi` after the owner's handoff. Keep separate worktrees, environments and private outputs. Confirm branch and host before writes. The active D2 branch retains its own training and compute limits.

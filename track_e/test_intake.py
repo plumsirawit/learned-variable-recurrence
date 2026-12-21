@@ -241,3 +241,13 @@ class Attribution(unittest.TestCase):
         for t in ("Authors: A using Claude Code", "tool_Codex_v2", "ＧＰＴ-5", "LLM-assisted", ""):
             with self.assertRaises(Reject):
                 screen_notice(t)
+
+
+class CreditHold(unittest.TestCase):
+    def test_disabled_pilot(self):
+        from .logic import OFFER, require_current, validate_pilot
+
+        with self.assertRaises(Reject):
+            require_current("53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3")
+        with self.assertRaises(Reject):
+            validate_pilot(None, None, {"offer_commit": OFFER}, None, None)

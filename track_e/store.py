@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from .logic import D2_PARENT
+from .logic import require_current
 from .admission import family_text, validate
 from .wire import (
     USES,
@@ -53,6 +53,8 @@ def chain(root, head):
         require(digest(data) == head, "snapshot_digest")
         link = parse(data)
         require(link["status"] in ("accepted", "partial") and link["records"], "unaccepted")
+        if not link["fixture"]:
+            require_current(link["rights"]["d2_parent"])
         history.append(link)
         found.add(head)
         head = link["parent"]
@@ -85,7 +87,7 @@ def integrate(root, incoming, offer, policy, loader, parent=None):
         for link in previous:
             require(link["fixture"] == fixture, "fixture_mixing")
             if not fixture:
-                require(link["rights"]["d2_parent"] == D2_PARENT, "withdrawn_parent")
+                require_current(link["rights"]["d2_parent"])
             require(link["offer"]["batch_id"] != m["supersedes"], "rollback_before_replacement")
             if link["offer"]["batch_id"] == batch:
                 require(

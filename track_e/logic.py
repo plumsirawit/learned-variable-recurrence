@@ -12,6 +12,13 @@ MANIFEST = "d686d10f47741e2db36015b70af31f8c4a029e02a1bb4def8d9e7761e1560b56"
 RIGHTS = "e1dd129810f63df8a6105d6cd297fb9874b0de9d5a5f20abfed90790cb499952"
 REVIEW = "37d10eb11b2344bd40a7fff6a712dd449ea0ad9959f20e92af01e1ef6ef8a26c"
 D2_PARENT = "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3"
+WITHDRAWN = frozenset({"53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3"})
+
+
+def require_current(parent):
+    require(parent == D2_PARENT and parent not in WITHDRAWN, "withdrawn_parent")
+
+
 CREDIT = re.compile(
     r"(?<![^\W_])(?:ai|claude|openai|anthropic|gpt[.-]?\d*|chat[ -]?gpt|codex|"
     r"copilot|gemini|aristotle|harmonic|llms?|deepseek|qwen|grok|mistral|kimina|"
@@ -111,9 +118,10 @@ def check_rights(side, local, joined, offer):
 
 
 def validate_pilot(m, raw, offer, review, joined):
+    require(offer["offer_commit"] == OFFER, "unreviewed_pilot")
+    require_current(D2_PARENT)
     require(
-        offer["offer_commit"] == OFFER
-        and offer["producer_commit"] == PRODUCER
+        offer["producer_commit"] == PRODUCER
         and offer["sha256"] == MANIFEST
         and offer["rights_sha256"] == RIGHTS
         and digest(raw["rights.json"]) == RIGHTS
