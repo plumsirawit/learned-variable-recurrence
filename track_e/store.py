@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import tempfile
 
+from .logic import D2_PARENT
 from .admission import family_text, validate
 from .wire import (
     USES,
@@ -83,6 +84,8 @@ def integrate(root, incoming, offer, policy, loader, parent=None):
         problems = {}
         for link in previous:
             require(link["fixture"] == fixture, "fixture_mixing")
+            if not fixture:
+                require(link["rights"]["d2_parent"] == D2_PARENT, "withdrawn_parent")
             require(link["offer"]["batch_id"] != m["supersedes"], "rollback_before_replacement")
             if link["offer"]["batch_id"] == batch:
                 require(

@@ -31,7 +31,9 @@ def fixture(root, batch="first", change=None):
         schema = pa.schema(
             [pa.field(field, pa.string(), nullable=field in NULLABLE) for field in fields]
         )
-        pq.write_table(pa.Table.from_pylist(list(rows), schema=schema), path / name, compression="zstd")
+        pq.write_table(
+            pa.Table.from_pylist(list(rows), schema=schema), path / name, compression="zstd"
+        )
     (path / "evidence.json").write_bytes(canonical(tables[2]) + b"\n")
     files = []
     for f in sorted(path.iterdir()):
@@ -229,3 +231,13 @@ class Intake(unittest.TestCase):
             self.assertNotIn("checks", record)
             self.assertNotIn("teacher", record)
             self.assertNotIn("output", record)
+
+
+class Attribution(unittest.TestCase):
+    def test_notice(self):
+        from .logic import screen_notice
+
+        screen_notice("Authors: A. Example")
+        for t in ("Authors: A using Claude Code", "tool_Codex_v2", "ＧＰＴ-5", "LLM-assisted", ""):
+            with self.assertRaises(Reject):
+                screen_notice(t)
