@@ -38,3 +38,7 @@ Run `python -m unittest track_e.test_intake track_e.test_subset_fixture` for the
 The [offline verifier](pilot_receipt.py) is separate from Parquet intake. Run `/usr/bin/python3 -m unittest track_e.test_pilot_receipt` in the zahedi system Python 3.12.3 environment with the distribution's cryptography 41.0.7. Keep the PyArrow-only environment unchanged. In an isolated environment containing both dependencies run the full suite with `python -m unittest discover -s track_e -t .`. Do not use these test keys, fixture handles or clocks for real decisions.
 
 [Protocol and limitations](../reports/track_e/PILOT.md). No protected data reader, training allowlist or enabled wire profile. A verified signature supplies only evidence for subsequent review.
+
+### Recurring screening metadata only
+
+Run `python -m track_e.digest_offer ABSOLUTE_PRIVATE_FOLDER PUBLISHED_MANIFEST_SHA256` with the GitHub commitment from the reviewed producer revision. The private directory holds exactly the manifest and one gzip file. Verify the producer ancestry, source revisions, original staging and review evidence separately. The commitment returned for the sorted (handle, binding, family, role) tuples must join the D2 receipt. Partition large transfers into independent immutable batches before the 512 MiB decoded file bound. There is no student loader or admission path for this metadata. Retain the older one-off receipt only as historical synthetic evidence.
