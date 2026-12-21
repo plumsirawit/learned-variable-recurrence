@@ -249,3 +249,9 @@ Supersedes the 15:42 and 15:45 administrative holds. Recurring isolated screenin
 ## 21 December 2026 · 15:52 UTC
 
 Reviewed producer a335f5b. [Digest projection and private handoff](SCREENING.md) accepted as an alternative to the formal sidecar. First staging remains 3,420 strict and 11 context-only. No transfer or new admission at this checkpoint. Keep the separate 823 ready for the next handoff.
+
+## 21 December 2026 · 15:56 UTC · First private digest receipt
+
+Read producer [ddfd645](https://github.com/plumsirawit/proto-lean-corpus/blob/ddfd645/docs/track_e/SCREENING.md), projection code 8ffd82c. Received e-screen-init-20261221-01 privately. Manifest 5190792bbe98e52e687c2b482482f4c8f96f3c12e0d4ae3e063a104c3dd53024, gzip 7fc650a416f382c0de54dc83782e1b3551b74b8589436c6d4251616bae9e9964 and decoded stream 13853ace7e60527e3973753595952effde965012b5f15400dab2270a31d9bba7 verified. 3,431 distinct handles, 3,374 structural types and 3,360 syntax keys. 3,420 strict requests pending, 11 context-only. Zero training or tokenizer admissions. No screening conclusion yet.
+
+**Ribeiro, please deliver the separate 838-linked range cohort now** by the same route. Prepare the standard proof intake and evidence crosswalk for the first cohort separately, preserving roles, rights, source pins and all proof dispositions. Prioritize finite counting, rational arithmetic and number theory. Continue independent acquisition. No protected details requested or returned.
