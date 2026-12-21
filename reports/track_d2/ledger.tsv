@@ -175,3 +175,10 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T04:16:54+00:00	night-history_sample	0.9	0.2	0	512-commit filtered pilot fetch, only commit and tree objects
 2026-12-21T04:17:56+00:00	night-credit_pilot	6.2	6.19	0	290 touching commits, 33 signals across 867 files, freeze v3
 2026-12-21T04:18:22+00:00	night-history_full	12.4	6.37	0	pinned first-parent metadata expanded, 36762 first-parent commits
+2026-12-21T04:22:37+00:00	night-credit_all	234.86	234.84	0	complete 36762 first-parent metadata audit on 2842 paths, 447 hit messages
+2026-12-21T04:23:23+00:00	night-witness_one	8.49	1.93	0	isolated archived 31 August Mathlib revision, no checkout or execution
+2026-12-21T04:24:24+00:00	night-witness_pilot	6.26	6.25	0	11160 lexical matches on 769 eligible paths before boundary and lineage checks
+2026-12-21T04:24:50+00:00	night-witness_more	16.09	4.47	0	seven additional historical snapshots in bare storage without checkout
+2026-12-21T04:25:41+00:00	night-credit_repeat	248.95	248.93	0	independent metadata repeat hashes identical
+2026-12-21T04:26:40+00:00	night-historical_a	28.45	28.4	0	27631 matching line-bounded declarations across historical and current source archives, no fit
+2026-12-21T04:26:56+00:00	night-historical_b	28.25	28.18	0	independent file hashes, notices, span evidence and membership identical

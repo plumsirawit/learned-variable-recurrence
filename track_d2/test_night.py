@@ -301,3 +301,34 @@ class SyntheticProtocol(unittest.TestCase):
             self.assertEqual(
                 r["gains"] - r["losses"], r["successes"] - arms["symbolic"]["successes"]
             )
+
+
+class WitnessTests(unittest.TestCase):
+    def test_history(self):
+        from .credit_history import changes
+
+        h = "a" * 40
+        log = (":" + h + "\0\nMathlib/A.lean\0").encode()
+        self.assertEqual(changes(log, {"Mathlib/A.lean"}, set()), {h: ["Mathlib/A.lean"]})
+        self.assertFalse(changes(log, set(), {h}))
+        with self.assertRaises(ValueError):
+            changes(log, {"Mathlib/Z.lean"}, set())
+
+    def test_span(self):
+        from .witness import span
+        from .witness_review import offsets
+
+        t = "theorem t : True := by trivial"
+        for body in [t + "x", t + "\n  extra", t + "\n" + t, "x" + t]:
+            self.assertIsNone(span(body, t))
+        for prefix, valid in [
+            ("/-\n/- text -/\n", False),
+            ("/- nested /- text -/ -/\n", True),
+            ('"text\n', False),
+            ("-- ok\n", True),
+        ]:
+            raw = prefix + t
+            self.assertEqual(raw.index(t) in offsets(raw), valid)
+        prefix = "-- α\n"
+        a, b = span(prefix + t, t)
+        self.assertEqual((prefix + t).encode()[a:b], t.encode())

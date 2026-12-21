@@ -5,15 +5,45 @@ import json
 from pathlib import Path
 import sys
 from . import cold_scope, qualified, target_pairs
-from .cohort3 import binding, documents
+from .cohort3 import binding, SOURCES
 from .corpus import sha
-from .frontier import digest
+from .frontier import digest, inputs, MANIFEST
+from .f2_scan import read, F
 from .import_pairs import confirmed
 from .night import active, OUT
 from .release import stamp
 from .release_audit import write
 from .replay import prefix, ALLOWED
 from .typed_census import read_receipt
+
+
+def verify_sources(records, pairs, fresh):
+    # Historical audit only. Join immutable receipts against original repository
+    # spans without authorizing or loading a withdrawn tokenized pack.
+    register = SOURCES / "direct-parents.json"
+    if sha(register) != "5a9cdba0458256d9906999e52dbe6ade246d6788b082b4ac807e20bba92986b0":
+        raise ValueError("scope")
+    parents = {k: v for k, v in json.loads(register.read_bytes()).items() if v["role"] == "sft"}
+    if records.keys() != parents.keys():
+        raise ValueError("unexpected keys")
+    selected = {v["path"] for v in parents.values()}
+    pins = inputs(MANIFEST)
+    for j, (path, oid, _) in enumerate(pins):
+        if path not in selected:
+            continue
+        active()
+        doc = read(F / "input" / f"{j:04}.json", pins)
+        lines = doc["raw"].splitlines(True)
+        for r in doc["decls"]:
+            uid = r["id"]
+            if uid not in parents:
+                continue
+            spec = parents.pop(uid)
+            if spec["path"] != path or spec["oid"] != oid or doc["group"] != "sft":
+                raise ValueError("binding")
+            binding_check(lines, r, records[uid], pairs.get(uid), fresh[uid])
+    if parents:
+        raise ValueError("missing source")
 
 
 def evidence():
@@ -139,16 +169,12 @@ def main(label):
     ids = {}
     summary = Counter()
     reasons = Counter()
-    for _, raw, rows in documents({"sft"}):
-        lines = raw.splitlines(True)
-        for r in rows:
-            u = r["id"]
-            display, pair, check = records[u], pairs.get(u), fresh[u]
-            binding_check(lines, r, display, pair, check)
-            verdict = decision(targets.get(u), display, pair, check)
-            ids[u] = verdict
-            summary[display["outcome"] + "_to_" + verdict] += 1
-            reasons[verdict] += 1
+    verify_sources(records, pairs, fresh)
+    for u, display in records.items():
+        verdict = decision(targets.get(u), display, pairs.get(u), fresh[u])
+        ids[u] = verdict
+        summary[display["outcome"] + "_to_" + verdict] += 1
+        reasons[verdict] += 1
     if ids.keys() != records.keys() or len(ids) != 15448:
         raise ValueError("scope")
     obj = dict(
@@ -157,11 +183,12 @@ def main(label):
         receipts=pins,
         code=sha(Path(__file__)),
         population=len(ids),
+        rights="QUARANTINE",
         outcomes=reasons,
         breakdown=summary,
         decisions=write(dest / "decisions.json", ids),
         uses=[],
-        release_approved=False
+        release_approved=False,
     )
     write(dest / "receipt.json", obj)
     print(json.dumps(obj, indent=2))
