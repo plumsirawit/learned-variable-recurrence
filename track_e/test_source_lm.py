@@ -76,3 +76,45 @@ class DenseOffer(unittest.TestCase):
         for label in ("domaingroups", "nesta", "wideordera", "missing", "../unknown"):
             with self.assertRaises(ValueError):
                 selection(Path("."), Path("."), label)
+
+
+class LongReceipt(unittest.TestCase):
+    def test_both_replays_required(self):
+        from unittest.mock import patch
+        from . import selective
+
+        label = "distlongb"
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            ids = encode(["one"])
+            receipt = encode(
+                dict(
+                    tool=selective.REPLAY,
+                    profile=label + "-draft",
+                    register=selective.dist.LONG_REGISTER,
+                    uses=[],
+                    differences={},
+                    ids=pin(ids),
+                    count=1,
+                )
+            )
+            result = encode(
+                dict(
+                    register=selective.dist.LONG_REGISTER,
+                    evidence=selective.dist.LONG_EVIDENCE,
+                    uses=[],
+                    admitted=0,
+                    replay=pin(receipt),
+                    inventory={"replayed": {"records": 1}},
+                )
+            )
+            for copy in "ab":
+                folder = base / (label + "_" + copy)
+                folder.mkdir()
+                for key, data in [("ids", ids), ("receipt", receipt), ("result", result)]:
+                    (folder / (key + ".json")).write_bytes(data)
+            with patch.dict(selective.LONG_RESULTS, {label: pin(result)}):
+                self.assertEqual(selective.long_draft(base, label)[1], {"one"})
+                (folder / "ids.json").write_bytes(encode(["other"]))
+                with self.assertRaises(ValueError):
+                    selective.long_draft(base, label)

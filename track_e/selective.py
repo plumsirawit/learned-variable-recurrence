@@ -1,4 +1,4 @@
-"""Recover only positively screened Mathlib rows under detached row commitments."""
+"""Recover only positively screened Mathlib and Lean rows under detached row commitments."""
 
 import json
 import os
@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from . import domain_replay as domains, evidence_join as ej, digest_offer, screen_subset, wire
+from . import distribution_replay as dist
 from .original import profile, pinned, directory, REPLAY
 from .original_offer import grants, render
 from .source_lm import verify_source, export, commitments
@@ -17,8 +18,46 @@ DRAFT = "ef7c34c9d6d6b3d93bea3a20996f2127480ee39766ed6df11fe7e74cd019190c"
 DOMAIN_DRAFT = "7a0a0e7c4ea51df983a0ef3bcd6c926b6e6698c1de8e75ed76f57968838da0c4"
 
 
+LONG_RESULTS = {
+    "distlongpilot": "bef328e7d5b49cf8a8d0063a67c0f6547214a0e7444825d911c2dcf58d5aaee9",
+    "distlongb": "5b828888e862d987349f5b990f86c91969535e56df03054469b836e8f2dcf71d",
+}
+
+
+def long_draft(private, label):
+    for copy in ("a", "b"):
+        folder = private / f"{label}_{copy}"
+        check(not any((folder / f).exists() for f in ("STOP", "REVOKED")))
+        result = pinned(folder / "result.json", LONG_RESULTS[label])
+        check(
+            result["register"] == dist.LONG_REGISTER and result["evidence"] == dist.LONG_EVIDENCE
+        )
+        check(not result["uses"] and result["admitted"] == 0)
+        audit = pinned(folder / "receipt.json", result["replay"])
+        check(audit["tool"] == REPLAY and audit["profile"] == label + "-draft")
+        check(
+            audit["register"] == result["register"]
+            and not audit["uses"]
+            and not audit["differences"]
+        )
+        ids = set(pinned(folder / "ids.json", audit["ids"]))
+        check(len(ids) == audit["count"] == result["inventory"]["replayed"]["records"])
+    return result, ids
+
+
 def selection(private, accepted, label):
     reports = Path(__file__).resolve().parents[1] / "reports/track_e"
+    if label in dist.LONG_SLOTS:
+        reg = pinned(reports / "screening7.json", dist.LONG_REGISTER)[label]
+        result, ids = long_draft(private, label)
+        archive = ej.archive(private / "evidence_m", dist.LONG_EVIDENCE, "crosswalk13.json.xz", 2)
+        (cohort,) = [c for c in archive if c["batch"] == reg["offer"]["batch_id"]]
+        slot = dist.LONG_SLOTS[label]
+        allowed = screen_subset.load(
+            accepted / label, private / f"screening2/additional{slot}.json", reg
+        )
+        check(len(allowed) == len(ids) == reg["retained"] and not reg["uses"])
+        return result["replay"], ids, reg, cohort, allowed
     wave_entries = pinned(reports / "screening6.json", domains.WAVES)
     wave = label in wave_entries
     if wave:
@@ -92,8 +131,17 @@ def run(base, private, accepted, frontier, out, vocab, label="fields"):
     count = reg["offer"]["roles"]["proof_supervision"]
     check(count == len(c["strict"]) and m["counts"]["proof"] == count)
     sources = grants(g, m, c, pins["offer"])
-    root = base / "ready/runtime"
-    trusted = {v[0] for v in pinned(frontier, ej.FRONTIER)["inputs"]}
+    if label in dist.LONG_SLOTS:
+        root = base / "lean-4.37.0-rc2-linux"
+        trusted = set()
+        origin, revision = "leanprover/lean4", "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+    else:
+        root = base / "ready/runtime"
+        trusted = {v[0] for v in pinned(frontier, ej.FRONTIER)["inputs"]}
+        origin, revision = (
+            "leanprover-community/mathlib4",
+            "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        )
     rows = []
     for q in c["strict"]:
         u = q["evidence"]["handle"]
@@ -101,11 +149,8 @@ def run(base, private, accepted, frontier, out, vocab, label="fields"):
         check(sources[q["source_id"]]["review"] == f)
         if u not in allowed:
             continue
-        check(q["example_id"] in ids and r["origin"] == "leanprover-community/mathlib4")
-        check(
-            r["revision"] == "0c200c9b54fe785fbaeea52be8f47c60245788bc"
-            and r["license"] == pin((root / "LICENSE").read_bytes())
-        )
+        check(q["example_id"] in ids and r["origin"] == origin)
+        check(r["revision"] == revision and r["license"] == pin((root / "LICENSE").read_bytes()))
         path = ej.source_path(x["path"], r["origin"], {r["origin"]: root}, trusted)
         check(path is not None)
         raw = ej.read_source(path)

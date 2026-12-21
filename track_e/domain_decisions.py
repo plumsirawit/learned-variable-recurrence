@@ -8,7 +8,7 @@ import sys
 from .digest_offer import check, pin
 from .domain_replay import REGISTER, WAVES, WAVE_DRAFT
 from .original import pinned, profile
-from .selective import DOMAIN_DRAFT
+from .selective import DOMAIN_DRAFT, long_draft, dist
 
 PRODUCER = "b73d9d990a791b92656abe7aa15db5d01d009a60"
 VOCAB = "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
@@ -76,7 +76,12 @@ def pair(private, label, source, entry, expected, producer, replay):
 
 def reconcile(private, group="domain"):
     reports = Path(__file__).resolve().parents[1] / "reports/track_e"
-    if group == "wave":
+    if group == "long":
+        producer = "462d73c4994dbb61d5a6b1a7fab38873d97af82e"
+        reg = pinned(reports / "screening7.json", dist.LONG_REGISTER)
+        check(reg.keys() == dist.LONG_SLOTS.keys())
+        records, grants = 53, 4
+    elif group == "wave":
         register, replay = WAVES, WAVE_DRAFT
         producer = "2be35105454da4ff73642cd6f6971014732c4237"
         reg = pinned(reports / "screening6.json", register)
@@ -94,13 +99,19 @@ def reconcile(private, group="domain"):
             "17e3296c9678575a2c4882df2d83346d0275fb104caa7197cfc573d5015bc777",
         )
         records, grants = 92, 10
-    check(draft["register"] == register and draft["replay"] == replay)
+    if group != "long":
+        check(draft["register"] == register and draft["replay"] == replay)
     entries = {}
     seen = set()
     for label, entry in reg.items():
         if not entry["retained"]:
             continue
-        expected = draft["inventory"][label]["verified"]
+        if group == "long":
+            result, _ = long_draft(private, label)
+            replay = result["replay"]
+            expected = result["inventory"]["replayed"]
+        else:
+            expected = draft["inventory"][label]["verified"]
         proof, entries["proof_" + label] = pair(
             private, label, False, entry, expected, producer, replay
         )

@@ -3140,5 +3140,165 @@
       }
     },
     "loader": "22d7c1b61ef9fe558ada558824bdf054180a1abc050ff7bbb8829cab27c89d46"
+  },
+  "proof_distlongpilot": {
+    "manifest": "09ddbdc111ef12738979c139772f707a8fb5e001ebf91ca18dd9d1e18f54acc1",
+    "decision": {
+      "admitted": 10,
+      "audit": "b0ce281389d7d2ec568b42906e658b5a16d3315702d06b98374a393cef252c34",
+      "batch": "e-original-distlongpilot-20261221-01",
+      "files": {
+        "ancestry.jsonl": "14bb6c6b1e0ebf3d08ec388e6a0cb09e5f6abcc8de18475c790983900971fb03",
+        "direct.jsonl": "8f84a89cc8a121952f16de93d41c23af8eb680385cedeb0a3f836b0c030854af"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 1045,
+          "input": 649,
+          "records": 10
+        }
+      },
+      "offer": "0eb18142830515a141614a18fd79cf1104eed3351f50b5f50c9c085c90981f81",
+      "parser": "b3f8c446e86a5f169a87492c7a7524e7a0495d80e111d4aed278cdc5207c1fca",
+      "producer": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
+      "proof_parent": "0eb18142830515a141614a18fd79cf1104eed3351f50b5f50c9c085c90981f81",
+      "release": false,
+      "replay": "9eaa96407fd3d49f5ec91b110cc364d53ba5ff19fa59dca649a16d537122714d",
+      "retained": 10,
+      "review": "GREEN",
+      "rights": "36a97c231083c2389ee5bfaef4d549170364cb660fd04701e35bdb331f6e198f",
+      "rows": "4c0f64b8047de7882fea5f0b6115c8a643efa3721b98f045ff2cba6c4eee1b9c",
+      "subset": "00737495f4dfca3710e4e8966040517ae769ee7f914abc97e305abf5cf40e87f",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 10,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "462d73c",
+    "source_policy": "Original Lean distribution declarations only. Retain upstream attribution, notices, Apache-2.0 grant and exact modifications. No teacher, tokenizer fit, retrieval, training or release grant."
+  },
+  "source_distlongpilot": {
+    "manifest": "c14d146390be2baff79cc2c18d2876e3a2042adcacae0fe893e423d8df4e42b5",
+    "decision": {
+      "admitted": 10,
+      "audit": "82ff3fffd6ce263272ef7b0bd58329ea7dd347e731b4065c4532d00ccc7fcfae",
+      "batch": "e-source-distlongpilot-20261221-01",
+      "files": {
+        "ancestry.jsonl": "c3cabc1dfd9712033b4ead982f3c7ab347c4c25bc7960f27b4b7acae58bdf61b",
+        "direct.jsonl": "8a337b6e15b61ef78b93fb6f5ede9a8ae770239c3b974522d00d2854a58b738f"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 1694,
+          "records": 10
+        }
+      },
+      "offer": "fd9a997152c645281cc9f2c8265ddb0d8628e98d6e802296d306a68192c24eac",
+      "parser": "30f335d507e06e189a4b39c9842ccf1dc34a8ec4e7bf7163ac9e771e1480f958",
+      "producer": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
+      "proof_parent": "0eb18142830515a141614a18fd79cf1104eed3351f50b5f50c9c085c90981f81",
+      "release": false,
+      "replay": "9eaa96407fd3d49f5ec91b110cc364d53ba5ff19fa59dca649a16d537122714d",
+      "retained": 10,
+      "review": "GREEN",
+      "rights": "15d16d2a2ff21370623f11ab31af6272c784f6aedff59d1b1c901275f91d198f",
+      "rows": "fbdb453e373d2a911c629f9e5cd5cedd659896e2f97aed53954b82f4b5caa29d",
+      "subset": "00737495f4dfca3710e4e8966040517ae769ee7f914abc97e305abf5cf40e87f",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 10,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "462d73c",
+    "source_policy": "Original Lean distribution declarations only. Retain upstream attribution, notices, Apache-2.0 grant and exact modifications. No teacher, tokenizer fit, retrieval, training or release grant."
+  },
+  "proof_distlongb": {
+    "manifest": "150f088d0a9a5865a4e738f5c7c1d613115779449775d0e92cd770e89731861f",
+    "decision": {
+      "admitted": 43,
+      "audit": "e46639ed3fc7a0816e41261dda5505bfb4eef8fde0362f633a0295ae18de5e57",
+      "batch": "e-original-distlongb-20261221-01",
+      "files": {
+        "ancestry.jsonl": "b507fae5d37725e23dab252042daa0bff8fb842d3817441ed3c107332b02f90e",
+        "direct.jsonl": "c8248d33255652d2d879be9723ed5a8d16f93559f8a4614c8df9991707151462"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 5149,
+          "input": 4755,
+          "records": 43
+        }
+      },
+      "offer": "70fb7f0bb9a0709d87436409d14826f4c2f579743fd20975cb0c16474d70c9fa",
+      "parser": "655a17ac4ef6c67bcd9d62b8b7eb66898de3c744f97956c7cff01e258ff2392a",
+      "producer": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
+      "proof_parent": "70fb7f0bb9a0709d87436409d14826f4c2f579743fd20975cb0c16474d70c9fa",
+      "release": false,
+      "replay": "b8a5c03b97dec695230977fc5c24fac6157d439674b8b25cbb90099fa072854b",
+      "retained": 43,
+      "review": "GREEN",
+      "rights": "fb6db0593aa71fdedf3a4eeec58e628b6c85a44f84f1d0a9ba4f52c077a5370a",
+      "rows": "378b76593541629593e54f7905914219b2776bf4fc1a8e8b82d88c14fb982d6c",
+      "subset": "8eec1db24baa62132038c19e74539fb19068a825969e19a787cc9c6311996a93",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 43,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "462d73c",
+    "source_policy": "Original Lean distribution declarations only. Retain upstream attribution, notices, Apache-2.0 grant and exact modifications. No teacher, tokenizer fit, retrieval, training or release grant."
+  },
+  "source_distlongb": {
+    "manifest": "6b7540b7e30b20e5f70ba4a1e742769d86c187ff69a3a9bdace579e46d007e8b",
+    "decision": {
+      "admitted": 43,
+      "audit": "94eb33107ed7896a1e0390feb51155670b07a2668b7ffc8ebf508964400d65de",
+      "batch": "e-source-distlongb-20261221-01",
+      "files": {
+        "ancestry.jsonl": "09dd709bf46f049fa1be8d84ae1e36c4c2d133a1fac0f34221272e21bb810095",
+        "direct.jsonl": "75e350b769d5c3d07a8b530ab0fae361a4b79c85196810676de441fe515c1697"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 9904,
+          "records": 43
+        }
+      },
+      "offer": "5d483b544742f4b4bcd0f04d15024e6dcd3bae43de7e56c28679ab4d2b5ba811",
+      "parser": "d3fc8b2c0f5aa347e83f2317aa8ef8944025bd587b817c8e8ca46b68add0cbf0",
+      "producer": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
+      "proof_parent": "70fb7f0bb9a0709d87436409d14826f4c2f579743fd20975cb0c16474d70c9fa",
+      "release": false,
+      "replay": "b8a5c03b97dec695230977fc5c24fac6157d439674b8b25cbb90099fa072854b",
+      "retained": 43,
+      "review": "GREEN",
+      "rights": "84e6ad4e351fc2f4f46f49e4967f921c3abf87b7a42852c8507859d59b313e6e",
+      "rows": "6a41daa454c72c903204c1464db58f479264cc56e3d19bdf7b46d00a339eb4df",
+      "subset": "8eec1db24baa62132038c19e74539fb19068a825969e19a787cc9c6311996a93",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 43,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "462d73c",
+    "source_policy": "Original Lean distribution declarations only. Retain upstream attribution, notices, Apache-2.0 grant and exact modifications. No teacher, tokenizer fit, retrieval, training or release grant."
   }
 }
