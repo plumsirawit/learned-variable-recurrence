@@ -102,3 +102,31 @@ class Streaming(unittest.TestCase):
             shards.append(self.root, CFG, PINS, blocks),
             shards.append(self.other, CFG, PINS, blocks),
         )
+
+
+class ObjectiveScope(unittest.TestCase):
+    def test_independent_grants(self):
+        from .study_views import project
+
+        def paired(i, pos):
+            if not pos:
+                kind = "whole" if i else "source"
+                yield 1, [(kind, bytes(32), bytes(10), 3 if i else 0)]
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "independent"
+            pin, doc = shards.append(
+                root, dict(CFG, separate_views=True, training=False, release=False), PINS, paired
+            )
+            a = project(doc, pin, "source", [0])
+            b = project(doc, pin, "whole", [1])
+            ka, kb = (shards.put(root, shards.encode(v)) for v in (a, b))
+            row = next(shards.read(root, ka, "source"))
+            self.assertEqual(row[2], 0)
+            self.assertEqual(next(shards.read(root, kb, "whole"))[2], 3)
+            with self.assertRaises(ValueError):
+                next(shards.read(root, ka, "whole"))
+            with self.assertRaises(ValueError):
+                next(shards.read(root, kb, "whole", cursor=row[0]))
+            _, single = shards.append(Path(d) / "default", CFG, PINS, paired)
+            self.assertEqual(single["totals"][1]["whole"]["duplicates"], 1)

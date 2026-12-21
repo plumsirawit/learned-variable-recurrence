@@ -27,6 +27,10 @@ ROLES = ["source", "whole", "segment"]
 
 
 def paths(label):
+    if label.startswith("source_"):
+        name = label.removeprefix("source_")
+        require(name in OFFERS and not name.startswith("source_"))
+        return E / f"dense_{name}_c", E / f"dense_{name}_d"
     if label == "init":
         return (E / "admit_b", E / "admit_c")
     require(label in ("range", "longstd", "longmore", "stdmap", "fields"))
@@ -58,7 +62,8 @@ def verified():
             e = json.loads(receipt.read_bytes())
             require(
                 e["review"] == "GREEN"
-                and e["uses"] == ["proof_supervision"]
+                and e["uses"]
+                == (["source_lm"] if label.startswith("source_") else ["proof_supervision"])
                 and e["teacher"] is None
             )
             require(
@@ -67,16 +72,33 @@ def verified():
             for k, pin in e["files"].items():
                 require(sha(private(folder / k)) == pin)
         admitted[label] = e
+    # Only compare one bounded producer batch at a time. The two objectives
+    # cannot silently manufacture new coverage from identical declarations.
+    for label, offer in admitted.items():
+        if not label.startswith("source_"):
+            continue
+        parent = label.removeprefix("source_")
+        require(offer["proof_parent"] == admitted[parent]["offer"])
+
+        def identities(k):
+            with (paths(k)[0] / "direct.jsonl").open("rb") as f:
+                keys = {u for _, u, _, _ in map(json.loads, f)}
+            require(len(keys) == admitted[k]["admitted"])
+            return keys
+
+        require(identities(label) == identities(parent))
     return m, admitted
 
 
 def valid(row, i):
     k, uid, x, y = row
-    require(k in (["whole"] if i else ROLES) and sha256((x + y).encode()).hexdigest() == uid)
+    label = list(OFFERS)[i - 1] if i else ""
+    role = "source" if label.startswith("source_") else "whole"
+    require(k in ([role] if i else ROLES) and sha256((x + y).encode()).hexdigest() == uid)
     for text in [x, y] if k != "source" else [x]:
         # Only the pinned, replayed original E offer has operator exceptions.
         if i:
-            label = list(OFFERS)[i - 1]
+            label = label.removeprefix("source_")
             text = re.sub(r"<\||\|>", "f", text)
             if label == "range":
                 text = re.sub(r"(?<=[\w)*<])\.\.\.(?=[\w(=*<])", "ff", text)
@@ -138,7 +160,7 @@ def verify_read(root, pin, m):
 
 
 def build(label):
-    require(label in ("scale_e", "scale_f"))
+    require(label in ("scale_g", "scale_h"))
     m, e = verified()
     tok = Tokenizer.from_file(str(BASE / "tokenizer.json"))
     files = [BASE / "direct.jsonl", *(paths(k)[0] / "direct.jsonl" for k in OFFERS)]
@@ -151,6 +173,7 @@ def build(label):
 
     config = dict(
         roles=ROLES,
+        separate_views=True,
         tokenizer=m["tokenizer"],
         controls=m["controls"],
         format="formal-f2-v1",
@@ -162,8 +185,8 @@ def build(label):
     parents = [screened_verify.CURRENT, *(r["pin"] for r in OFFERS.values())]
     root = ROOT / label
     start = monotonic()
-    if label == "scale_e" and not (root / "catalog.sqlite").exists():
-        first, _ = shards.append(root, config, parents[:2], blocks, guard)
+    if label == "scale_g" and not (root / "catalog.sqlite").exists():
+        first, _ = shards.append(root, config, parents[:7], blocks, guard)
         print("base", first, flush=True)
     pin, doc = shards.append(root, config, parents, blocks, guard)
     t = monotonic()

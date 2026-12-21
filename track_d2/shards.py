@@ -110,8 +110,13 @@ def append(root, config, parents, blocks, guard=lambda: None, after_publish=lamb
                         count = len(raw) // 2
                         require(0 <= start < count and (start == 0) == (kind == "source"))
                         stat = stats.setdefault(kind, Counter())
-                        # Whole proofs and dense declarations share an identity namespace.
-                        scope = kind if kind in ("action", "segment") else "theorem"
+                        # Share identities by default. Explicit separate grants can support
+                        # disjoint objective views of the same theorem.
+                        scope = (
+                            kind
+                            if kind in ("action", "segment") or config.get("separate_views")
+                            else "theorem"
+                        )
                         if not db.execute(
                             "insert or ignore into seen values(?)", (scope.encode() + key,)
                         ).rowcount:

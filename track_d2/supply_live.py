@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "531f561ca3647d88410614dbc31fd8d4cb4bd7d6a0736ec474f749a3c5b010e4"
+SNAPSHOT = "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a"
 
 
 def load(p):
@@ -63,8 +63,8 @@ def coverage(root, doc):
 
 def census():
     m, e = store.verified()
-    folder = store.ROOT / "scale_e"
-    other = store.ROOT / "scale_f"
+    folder = store.ROOT / "scale_g"
+    other = store.ROOT / "scale_h"
     require(sha(folder / SNAPSHOT) == sha(other / SNAPSHOT) == SNAPSHOT)
     doc = load(folder / SNAPSHOT)
     require(
@@ -91,6 +91,7 @@ def census():
         outcomes.update(offer["outcomes"])
         retained += offer["retained"]
     for name, r in e.items():
+        name = name.removeprefix("source_")
         require(reg[name]["subset"] == r["subset"] and reg[name]["retained"] == r["retained"])
     review = ledger["screened_offers"]["fourth_crosswalk"]
     require(
@@ -105,10 +106,20 @@ def census():
         )
         if name not in e:
             drafts.update(counts)
-    require(drafts["records"] == retained - sum(r["retained"] for r in e.values()))
+    require(
+        drafts["records"]
+        == retained - sum(r["retained"] for k, r in e.items() if not k.startswith("source_"))
+    )
     inv = {}
+    sources = {}
+    extra = Counter()
     added = Counter()
     for i, (name, v) in enumerate(e.items(), 1):
+        if name.startswith("source_"):
+            for role, r in v["inventory"].items():
+                sources.setdefault(role, Counter()).update(r)
+            extra.update(doc["totals"][i]["source"])
+            continue
         for role, r in v["inventory"].items():
             inv.setdefault(role, Counter()).update(r)
         added.update(doc["totals"][i]["whole"])
@@ -118,9 +129,14 @@ def census():
     )
     content = sum(r["input"] + r["answer"] for r in inv.values())
     dense = doc["totals"][0]["source"]["content"]
-    require(dense == m["dense_content"])
+    require(
+        dense == m["dense_content"]
+        and extra["records"] == added["records"] == sources["admitted"]["records"]
+    )
+    require(extra["content"] == sources["admitted"]["input"])
+    dense += extra["content"]
     # Type identities were globally deduplicated in custody before the text filter.
-    families = streams["source"]["records"] + streams["whole"]["records"]
+    families = streams["source"]["records"] + streams["whole"]["records"] - extra["records"]
     return dict(
         snapshot=SNAPSHOT,
         parents=doc["parents"],
@@ -143,11 +159,17 @@ def census():
         ),
         proof_supply=dict(
             inventory=inv,
-            verified_original=sum(v["verified"] for v in e.values()),
+            verified_original=sum(
+                v["verified"] for k, v in e.items() if not k.startswith("source_")
+            ),
             offered_content=content,
             added_content=added["content"],
             excluded_content=content - added["content"],
-            added_dense=0,
+            added_dense=extra["content"],
+            dense_inventory=sources,
+            shared_declarations=extra["records"],
+            unmeasured_held_fields=reg["fields"]["offer"]["roles"]["proof_supervision"]
+            - reg["fields"]["retained"],
         ),
         forecast_days={
             str(goal): {
@@ -156,10 +178,21 @@ def census():
             for goal in (10000000, 50000000, 250000000, 2000000000)
         },
         observed_new_dense_per_day=None,
-        teacher_generation_per_hour=None,
+        zahedi_teacher_jobs=0,
+        producer_pilot=dict(
+            revision="0a06bca",
+            proof_attempts=16,
+            first_pass=11,
+            proof_invocation_seconds=78.29,
+            proof_decode_tokens_per_second=round(2269 / 26.45, 2),
+            proof_attempts_per_invocation_hour=round(16 * 3600 / 78.29, 2),
+            procedural_pairs_per_second=round(595 / 143.04, 2),
+            procedural_strategies=2,
+            admitted=0,
+        ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 6.038810608966742
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 6.639421966043301
         ),
         training=False,
         scoring=False,

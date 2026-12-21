@@ -1,5 +1,5 @@
 {
-  "consumer": "6af3dd416222a1dd87af378010cb50de3a5cb2e14385371f9695158ad09910bc",
+  "consumer": "874a89023a4b348a78b3b4042b41e425998c32b96c4cc2477310317b7d76c98f",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -20,6 +20,46 @@
       "key": "proof_longstd",
       "commitment": "8a6157473af353981bf00d79ba5e2926afd76886865334454abec1cc6caba311",
       "pin": "36b82ecfa59e406ba289fe7457320198a99ae899abec6b3e2b8c4dd2d89fd40f"
+    },
+    "longmore": {
+      "key": "proof_longmore",
+      "commitment": "3dd9f66ec5c8ce09f92bac129b1a81fb2bf3dd9e5da59b5d4cc904b050bca825",
+      "pin": "66754292787b9c9711f007542cf3bf07082e34d36ad2ed8428b85febc3505347"
+    },
+    "fields": {
+      "key": "proof_fields",
+      "commitment": "669b90f41ca239d003ff668b9039a801fb283bd2b602d25cdacb5946551ede96",
+      "pin": "6b9ecd11219a77fd6d9c0630c3510889b7b9f1b53f09d68bfc8c15f39fda6b22"
+    },
+    "source_init": {
+      "key": "source_init",
+      "commitment": "de0affc5b9d211f38149fc55a3bb9152826120d8f172fcd91d842bedb0098502",
+      "pin": "2213088375d9f257e75b577d3537a75cc86203abc73667dc3f6a558647b7b371"
+    },
+    "source_range": {
+      "key": "source_range",
+      "commitment": "25f23b74604f0426eff8041df46bd08eda245e73565dcb431d4bcacc3d322281",
+      "pin": "da02ef22c836debc662ebc3edae334d8e2884ef99175c4da0c5f91f3e5a998a4"
+    },
+    "source_stdmap": {
+      "key": "source_stdmap",
+      "commitment": "83da5615b9de670831b5eb4981b73f94b36b972c99ac738bce73847a231134cb",
+      "pin": "68c67122cbe87b4103c3ab75c3f71be90d00ede8160980c294da2cc2caf332cc"
+    },
+    "source_longstd": {
+      "key": "source_longstd",
+      "commitment": "55222fa6e1a2049fc4cab86fddb14d710d9785a177bdbf763067c6f6d1c76909",
+      "pin": "368887ff7fea203479983a9bd2b3d74c58d5ee08fc5ed364f7b56b813169bed0"
+    },
+    "source_longmore": {
+      "key": "source_longmore",
+      "commitment": "a020e62eab0dfa28d2516220b1b1676546ce8865f14b95149d284763c61af3f8",
+      "pin": "a3bbb08ced443ef22813ed29f01c2e83b3ce690f79d779e047c1e5438d6bb304"
+    },
+    "source_fields": {
+      "key": "source_fields",
+      "commitment": "93edbbc6cffd042fc6fd43992ac6557358f6ca6310fc76a03559d79f997ead79",
+      "pin": "512423e62d2aa815e7a56e3bf3b794a7a604ac4297fbce5963b94e65ad2a1e96"
     }
   }
 }
