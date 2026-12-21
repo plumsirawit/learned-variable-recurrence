@@ -1,6 +1,6 @@
 # Lean stage 2: verified dev search for R-LN by depth (preregistration DRAFT)
 
-**Status: draft, written 21 Dec 2026 during stage-1 training.** It is frozen, by a commit that changes this line,
+**Status: NOT RUN.** Stage 1 failed its go rule (G1, G2) on 21 Dec 2026, 22:55; see lean_rln_stage1_report.md. Kept for the record.
 only if stage 1's go rule passes (lean_rln_stage1_prereg.md). If stage 1 fails, it is not run.
 
 **Authority:** the owner's 21 Dec autonomy authorization. Under 6 GPU-h, so no separate approval is needed.
