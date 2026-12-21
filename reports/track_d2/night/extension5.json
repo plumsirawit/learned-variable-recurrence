@@ -1,0 +1,57 @@
+{
+  "manifest": "d86ab03d6881f5862d66b4723d8373469cbf002ea4f8dd038df3bed7b943b8e1",
+  "code": "47f43dccdedafb62a04648c3cd44f8d4284460755f27dceb9fe24e31cef06eee",
+  "profile": "add6cbc143b3ba8503dd6cef8073a5fe40c7d554945df48ae82bd78d6ef78796",
+  "parent": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+  "rights": "1aa081f8eb535d928f1737bc4b334e7b5ce0ec6cd00ae4d2695d7c4a176b7ec3",
+  "tokenizer": "03abf138e7637f28f6b03412239efef4ad88ca4091763537be9c143def0b97fe",
+  "excluded": {},
+  "files": 18,
+  "parents": 562,
+  "dense": 21360,
+  "channels": {
+    "whole": {
+      "records": 243,
+      "content": 18205,
+      "fit2048": 243,
+      "fit4096": 243,
+      "answer": 7652,
+      "loss": 7895,
+      "processed": 18691,
+      "different_answers": 205
+    },
+    "segment": {
+      "records": 43,
+      "content": 7255,
+      "fit2048": 43,
+      "fit4096": 43,
+      "answer": 2645,
+      "loss": 2688,
+      "processed": 7341,
+      "different_answers": 43
+    },
+    "source": {
+      "records": 267,
+      "content": 18108,
+      "positions": 18375
+    },
+    "definition": {
+      "records": 52,
+      "content": 3252,
+      "positions": 3304
+    },
+    "state": {},
+    "term": {},
+    "subterm": {}
+  },
+  "verified": {
+    "recurring": 308,
+    "whole": 243,
+    "segment": 43,
+    "source": 267,
+    "definition": 52,
+    "labels": 10583
+  },
+  "training_authorization": false,
+  "release_approved": false
+}

@@ -109,3 +109,19 @@ The first 64 independent action probes matched. Test a private Lean process per 
 ## 05:09 UTC · Import-specific axiom controls
 
 Ribeiro reports Lean 4.24 represents some imported theorems as signatures and needs additional axiom checks. Independently check the pinned 4.37.0-rc2 build on private synthetic files. Include direct proof, public re-export and transitive dependency on an unsupported axiom. Compare CLI and structural evidence. No real imports beyond Init, no model-visible output, no enrollment or changes to the trusted runtime. Cap at one core, five minutes.
+
+## 05:44 UTC · Extend prefix verification to v5
+
+Measure every boundary of the v5 multi-step action accounting view. Reuse only the exact same source, prefix, goal count, chain and display from successful v4 paired receipts. Run the existing cold and sequential probes for the remainder. Keep model inputs unchanged, no new family or protected comparison. CPU cap 12 workers per probe and 12 CPU hours combined. Stop on receipt or environment drift. Roll forward privately. Keep v5 immutable.
+
+## 05:46 UTC · V5 data-only restart with local collective counts
+
+V5 has a 31,610-prediction tail. A second microbatch within that update has empty local target masks on two ranks. Exercise the three CPU loaders and global denominators using Gloo on loopback only. Test synthetic all-ignored loss reduction, interrupted data replay before and after the tail and during supervision. Verify deterministic rank histories, sum counts and explicit label masks. Seven CPU cores, one CPU hour, no weights, student scores, training or GPU. No reuse of a prior data cursor.
+
+## 05:48 UTC · Additional current formal assignments
+
+Review the remaining actual third-party rights triggers on positive assignments, without searching for AI involvement. Eighteen files cite implementation discussions, compiler behavior, or use words referring to a mathematical deduction. Verify the exact document decisions and retain original attributions. No permission inferred for copied external text, unclear ports or missing notices. Run a separate current project audit for each such file and paired cold original and renamed checks for supervision. Compare types, tracked direct references, names and axiom sets. Check all additions against v5 task keys, families and examples before separate packing. No change to frozen v5 or any weight. At most six additional CPU workers, three CPU hours, no training or new families.
+
+## 06:05 UTC · Original-project role for 612 portable exceptions
+
+All 612 have existing positive supervised assignments and were excluded under the stricter portable comparison. Test the exact source prefix under its canonical module identity and project options, unchanged and with a fresh theorem name. Require exact original target, qualified name, offsets, observed direct prior references and permitted axioms in both prefixes. Pilot and synthetic negative controls before extending. Repeat for reconciliation. Measure unique incremental structural types, source overlap and usable length independently. A project-only demonstration requires its original verification context. Do not change portability status, move records between objectives, fit a tokenizer, create student inputs, run training or change any prior manifest. Up to 12 CPU workers and six CPU hours of the original cap.

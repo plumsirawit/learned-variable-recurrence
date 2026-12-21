@@ -1,3 +1,5 @@
+> **21 December 2026 · [V5 and separate supplement](night/EXTENSION.md).** Joint inventory of 3,061,108 dense content positions and 15,074 portable whole proofs. 18 reviewed files now have a separate GREEN manifest. Keep 37 unresolved files and actual teacher obligations under review. [Amended rights decision](night/AMENDMENT.md) · [Limited access request](CONTAMINATION.md).
+
 > **21 December 2026 · [Amended F2 decision](night/AMENDMENT.md).** V5 has 3,039,748 dense content tokens and 14,831 portable whole proofs. GREEN candidates still need per-source review, attribution and applicable permission. Keep actual teacher terms and provenance. A tool credit alone creates no hold. The two historical attribution holds are superseded. Weight rights remain pending. [Current index](lineage.json) · [Limited access proposal](CONTAMINATION.md). Conflicting historical instructions below are superseded.
 
 ## Owner amendment · 21 December 2026 05:31 UTC · Effective immediately

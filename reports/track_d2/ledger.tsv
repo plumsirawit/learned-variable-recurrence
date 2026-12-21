@@ -234,3 +234,13 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T05:39:48+00:00	night-verify5	13.02	19.15	0	Independent private v5 census and 37 negative controls
 2026-12-21T05:40:02+00:00	night-audit4amend	8.06	12.39	0	Read-only v4 receipt recheck after updating active registry policy, no ancestry investigation
 2026-12-21T05:40:07+00:00	night-verify5b	13.0	18.99	0	Repeat after removing unused import, identical results except verifier code digest
+2026-12-21T05:46:44+00:00	night-gloo5a	15.47	23.76	0	CPU loader restart trial stopped at sandbox loopback socket denial before any distributed steps
+2026-12-21T05:47:22+00:00	night-gloo5b	24.13	46.89	0	Loopback-only Gloo, 434 global target checks including empty local masks, three exact restarts, 36 rejections, no model
+2026-12-21T05:50:31+00:00	night-action5hot	309.16	3585.45	0	v5 additional 1,733 multi-step parents matched 5,965 sequential observations
+2026-12-21T05:53:03+00:00	night-more5a	273.57	1430.39	0	18 current assigned files, 510 canonical types, 243 paired proof checks
+2026-12-21T05:58:17+00:00	night-more5b	265.59	1394.42	0	replicated 18-file results after import cleanup
+2026-12-21T05:58:49+00:00	night-extra_pack_a	4.24	4.35	0	separate 562 additional approved parents, 243 portable proofs, existing tokenizer
+2026-12-21T05:58:49+00:00	night-extra_pack_b	4.2	4.32	0	independent supplemental pack reproduced byte for byte
+2026-12-21T06:02:08+00:00	night-supply_joint	17.7	20.74	0	disjoint supply census, cross-pack repetition and 35 supplemental revocations
+2026-12-21T06:02:27+00:00	night-action5cold	1025.35	11631.76	0	v5 additional 5,965 cold observations matched on 1,733 parents
+2026-12-21T06:02:37+00:00	night-action5_report	3.49	3.48	0	paired 11,258 v5 boundaries including 5,293 pinned prior events

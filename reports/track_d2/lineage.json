@@ -438,6 +438,34 @@
       "trained": false,
       "track_e": false,
       "notice_register": "c9708795c3493340793343b95b6a1aab58ed21bc2f4cc5b3d5f99cc6c50be761"
+    },
+    "extension_v5": {
+      "policy": "green-f2-origin-20261221",
+      "assessment": "GREEN",
+      "training_authorization": false,
+      "release_approved": false,
+      "revision": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+      "license": "Apache-2.0",
+      "tokenizer_parent": "4ee45a30553171191db8581dbf3237359f64bb9babd8b50cd33c3ed402992261",
+      "reviewed_uses": [
+        "dense_pretraining",
+        "portable_whole_segment"
+      ],
+      "teacher": null,
+      "trained": false,
+      "track_e": false,
+      "manifest": "d86ab03d6881f5862d66b4723d8373469cbf002ea4f8dd038df3bed7b943b8e1",
+      "rights": "1aa081f8eb535d928f1737bc4b334e7b5ce0ec6cd00ae4d2695d7c4a176b7ec3",
+      "tokenizer": "03abf138e7637f28f6b03412239efef4ad88ca4091763537be9c143def0b97fe",
+      "parent": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+      "source": "c5df0b2f83f6f0079396f52d594857eeb4fcecc6cfa613245b9a9b36d6b78fe4",
+      "direct": "76ca6fb918ea72b293243875354e69b0cbe61f0a6d9856f12402cf1cfed7858b",
+      "notice_register": "edb0e2335ba7ace0e051c6c616e14e85c464cb2a25187348a081157fa9adcf50",
+      "proof_gate": "add6cbc143b3ba8503dd6cef8073a5fe40c7d554945df48ae82bd78d6ef78796",
+      "records": "d58867f483244bf7bb5d0b13348535c61aa46f22252633d0fb35be81db955b86",
+      "parents": 562,
+      "excluded": {},
+      "disposition": "separate additive inventory only"
     }
   },
   "effective_policy": "green-f2-origin-20261221",
