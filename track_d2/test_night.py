@@ -169,3 +169,42 @@ class Typed(unittest.TestCase):
             records["B"]["prior"] = [dep]
             with self.assertRaises(ValueError):
                 overview(ids, records)
+
+
+class Imported(unittest.TestCase):
+    def test_approved_types(self):
+        from .import_pairs import edge
+        from .release import stamp
+
+        graph = {"s": dict(axioms=[]), "p": dict(axioms=["propext"], name="P.z", target=stamp([1]))}
+        lookup = {("Module", "P.z"): "p"}
+
+        def run(u="s", kind="signature", ty=1):
+            return edge(u, ["P.z", "Module", kind, [ty]], graph, lookup)
+
+        self.assertEqual(run(), "p")
+        self.assertEqual(run(kind="theorem"), "p")
+        self.assertIsNone(run(ty=2))
+        with self.assertRaises(ValueError):
+            run("p")
+        with self.assertRaises(ValueError):
+            run(kind="unsupported")
+        graph["p"]["axioms"] = ["alien"]
+        with self.assertRaises(ValueError):
+            run()
+
+
+class Drift(unittest.TestCase):
+    def test_suffix(self):
+        from .drift import compare
+
+        def c(name, levels=None):
+            return ["const", [[None, "Root"], name], levels or []]
+
+        s, p = c("inst_main"), c("inst")
+        self.assertEqual(compare(s, p), "suffix")
+        self.assertEqual(compare(["app", s, s], ["app", p, p]), "suffix")
+        self.assertEqual(compare(p, p), "same")
+        self.assertEqual(compare(s, c("inst", [1])), "other")
+        self.assertEqual(compare(["app", s, s], ["app", p, c("wrong")]), "other")
+        self.assertEqual(compare(["str", "x_main"], ["str", "x"]), "other")

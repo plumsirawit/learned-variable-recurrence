@@ -1,5 +1,9 @@
 # D2 · formal-only mathematical learning · 21 December 2026
 
+## 04:01 UTC · Reproducible proof traces and compatibility checks
+
+[Independent builds](night/CHAINS.md) matched all 48,159 reconstructed steps. Of these, 15,028 belong to supervised parents before stricter filters. No new families, released data, student training or evaluation. Keep rendered states held. [Project context controls](night/PLAN.md) found matching source bytes could fail under stdin and pass under canonical paths. Measure portable proof coverage separately and exclude unresolved type or premise differences before recommending any action view.
+
 ## 03:38 UTC · Training-side verification
 
 The [fixed symbolic harness](night/SYMBOLIC.md) closed 131 of 512 training controls. No student score or new labels. The [structural probe](night/target_pilot.json) checked 413 declarations after nine synthetic cases. All 205 [supplemental display failures](night/paired_extra.json) passed fresh independent comparisons of the internal type and permitted axioms. The 32 clean controls also passed. Full v3 checks and premise counts still in progress. Direct v3 remains untrained.

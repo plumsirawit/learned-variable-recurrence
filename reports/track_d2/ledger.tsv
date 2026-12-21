@@ -159,3 +159,7 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T03:46:25+00:00	night-dense3a	764.32	4530.68	0	14405 dense chains and 33131 audit steps before repeat and environment review
 2026-12-21T03:47:20+00:00	night-manual_reserve1	0	600	0	conservative reserve for untimed single-core diagnostic rechecks, compiler explorations, code checks and tests to this point
 2026-12-21T03:47:08+00:00	night-project_pilot	29.9	29.76	0	403 structurally verified at canonical module identity, 340 overlapping controls exact
+2026-12-21T03:49:02+00:00	night-target_full	989.91	5751.9	0	suffix baseline, 46299 of 47384 typed, 10 module errors, prior to exact qualified checks
+2026-12-21T03:50:24+00:00	night-compile_edges	2.33	2.29	0	typed imported-premise probe built, untested against corpus until final portable census
+2026-12-21T03:59:36+00:00	night-dense3b	772.92	4580.08	0	second dense pass byte-identical, 33131 steps and 14405 chains held
+2026-12-21T03:59:58+00:00	night-scope_a	1171.7	5749.03	0	qualified full-file default pass, 47295 checked, 89 unavailable
