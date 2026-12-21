@@ -40,7 +40,7 @@ def policy(registry, key, graph, metadata):
         registry["policy"] != "green-v1"
         or registry["release_approved"] is not False
         or registry["weights"]["approved_checkpoints"] != []
-        or registry["weights"]["demo29"]["data_review"] != "QUARANTINE"
+        or registry["weights"]["demo29"]["release_approved"] is not False
         or item["assessment"] != "GREEN"
         or item["release_approved"] is not False
         or item["teacher"] is not None

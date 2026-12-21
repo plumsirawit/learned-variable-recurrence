@@ -1,0 +1,24 @@
+{
+  "lineage": "7e53884a5e8eb27ee6a79970b1c7f489f965fce2d1941791ee8cc01643dfa1da",
+  "inputs": "205d5494ff93f5d300abab61fe3f4d7590f6e066ff21734ed0d72b2f9b2f6df9",
+  "implementation": "bdad719c4d4b0b35bb4163ee428d9e0f4f78853348c1bff3f3b4f802a5821f4f",
+  "source": "157c4d5d819ec55d133e0278d4a5f209b65449c89c4910fd01493cc02df6ca7e",
+  "code": "afac44f2a093324e4aa339f7a6ecc9fcb166b23b3dd2f4afba64b90988e2ec0f",
+  "manifest": "f5416467dbe8b04323c4929f709f9ca6b6b7cd4c3b4153481601e18ae9908f4c",
+  "rows": 28622,
+  "labels": 323244,
+  "paired_trees": {
+    "v4": "49f58deb5963ef599dc36009ff84de88a8997400e6fcd3d5da9766b5d5e93cd4",
+    "green4": "99010afb0adc0edc853c0cb69e7fc684a3c284439d66a37c5498e5532631230c",
+    "views_": "28901f07adcdeaed34a019f52c99ffcddb6a4edfab7674f6bf25abccd8b63535",
+    "historical_": "eff0cc6ecbf23035f771ff9a7463b04532b08b133f22e3dcb01f3be9667d2802"
+  },
+  "rejected_revocations": 65,
+  "views": [
+    "action",
+    "proof"
+  ],
+  "trained": false,
+  "uses": [],
+  "release_approved": false
+}

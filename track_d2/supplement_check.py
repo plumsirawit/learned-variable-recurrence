@@ -9,7 +9,7 @@ import numpy as np
 from tokenizers import Tokenizer
 
 from .corpus import sha
-from .e_stage import verify_pack
+from .amended import read_graph
 from .f2_data import F, REPORT, formal, evidence
 from .f2_overlap import coverage
 from .f2_pack import length
@@ -26,8 +26,7 @@ from .supplement import review
 
 def verify(folder):
     active()
-    old = ROOT / "green-2"
-    g, m = verify_pack(BASE, old)
+    g, m = read_graph(2)
     expected = json.loads((REPORT.parent / "night/supplement.json").read_bytes())
     if sha(folder / "manifest.json") != expected.pop("manifest"):
         raise ValueError("supplement changed")

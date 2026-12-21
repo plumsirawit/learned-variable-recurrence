@@ -1,8 +1,16 @@
+## Owner amendment · 21 December 2026 05:31 UTC · Effective immediately
+
+F2 governs every student-visible byte, even masked prompts, tool feedback and retrieval. Accept eligible formal Lean and structured controls only. Exclude prose, comments, explanatory traces, informal statements, diagnostics and free-text instructions. Offline reasoning may use existing permitted tools. AI-assisted source, attributed code, model-generated proofs, autoformalization and verified synthetic mathematics are permitted in principle. Do not require exclusive human authorship, a special AI opt-in for otherwise eligible grants or older source dates. Stop investigations whose sole purpose is excluding AI involvement. Retain known credits and actual source and teacher terms. Apply the GREEN release policy per upstream, objective and ancestor. Preserve notices, transformations and prior withdrawals. No release, training, protected access or new agents under this amendment. Distinguish source rights, F2 rendering, verifier compatibility, contamination review and launch authority. Earlier conflicting instructions are historical.
+
+[Current v5 decision](reports/track_d2/night/AMENDMENT.md) and [access proposal](reports/track_d2/CONTAMINATION.md). Restore both direct F2 fits and seed 29 for internal rights purposes only. Use filtered records for portable proof supervision. No unfiltered legacy SFT selection or launch. The v4 archive path and AI-credit screens are historical only. No new-family admission pending separate screening.
+
+## Historical instructions and decisions
+
 > **21 December 2026 04:35 UTC · [Independent v4 candidate](reports/track_d2/night/V4.md).** Internal release-oriented review only. 1,380,517 dense content positions and 7,755 whole proofs across the approved training assignments. Separate action view. No training, scoring, retrieval, E use or release approval. No campaign request. Both earlier vocabulary lineages and seed 29 stay blocked.
 
 > **04:18 UTC · 21 December 2026 · [Direct v3 withdrawn](reports/track_d2/night/HISTORY.md).** Historical contribution credits require review. Block the source, tokenizer, fit, packs, local E decision and tokenized projection. Preserve private evidence for audit. No v3 weights exist. Seed 29 remains quarantined. No active training or scoring authorization. Require fresh source evidence, objective-specific rights and exclusion review for any successor. Earlier descriptions below are historical.
 
-# Active withdrawal · 21 December 2026 03:16 UTC
+# Historical withdrawal · 21 December 2026 03:16 UTC
 
 [Seed 29 and all tokenized descendants of the first direct vocabulary are quarantined](reports/track_d2/night/ORIGIN.md). The old GREEN descriptions and restore instructions below are historical. Do not override revocations to inspect, train, fit, score or stage an old pack. Preserve evidence. Check for explicit or ambiguous model contributions in addition to grants. Treat unresolved assistance as a hold. No launches under the spent 126M authorization. Standing F2, rights, closed evaluations and branch constraints continue.
 

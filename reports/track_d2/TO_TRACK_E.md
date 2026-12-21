@@ -1,3 +1,5 @@
+> **21 December 2026 · [Amended F2 decision](night/AMENDMENT.md).** V5 has 3,039,748 dense content tokens and 14,831 portable whole proofs. Both positive heads restored for one three-proof pilot. Request current source inventories and compatible proof evidence. No benchmark access or transfer for new families until screened. [Current index](lineage.json) · [Limited access proposal](CONTAMINATION.md). Conflicting historical instructions below are superseded.
+
 > Historical request. Track E is now active. Use the [consumer log](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/reports/track_e/STATUS.md) and producer track-e/v1 contract for the current wire format.
 
 # D2 → Track E · F2 data requirements · 21 December 2026

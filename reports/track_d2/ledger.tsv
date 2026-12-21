@@ -223,3 +223,14 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T05:08:51+00:00	night-cache_report	1.39	1.38	0	Matched all prefixes and observations with fresh processes. Timings include both pilots
 2026-12-21T05:09:38+00:00	night-axpilot	3.0	2.92	0	Synthetic direct and transitive imported axiom checks in 2 modes on local compiler
 2026-12-21T05:09:46+00:00	night-axreplica	2.98	2.9	0	Second check exactly matched all 8 paired synthetic dispositions
+2026-12-21T05:34:32+00:00	night-amend1	37.73	49.45	0	Rechecked v2 and v3 source grants, all F2 packs, seven image hashes and ancestry, 18 Lean checks
+2026-12-21T05:35:16+00:00	night-amend2	37.79	49.95	0	Independent historical review identical including all checkpoint image digests
+2026-12-21T05:35:24+00:00	night-add_review	3.81	3.8	0	Verified supplemental mask, byte membership, notices and v2 tokenizer lineage
+2026-12-21T05:35:27+00:00	night-extra5a	8.2	8.17	0	Current project control of 69 additional dense theorems across three source files plus seven definitions inventoried
+2026-12-21T05:35:28+00:00	night-extra5b	8.18	8.16	0	Repeated project checks with identical type keys
+2026-12-21T05:36:37+00:00	night-v5first	3.87	3.86	0	First assembly stopped on missing digest import before staging any payload
+2026-12-21T05:37:01+00:00	night-v5b	18.25	31.44	0	Formal union with restored v3 tokenizer, deduplicated project types and filtered portable supervision
+2026-12-21T05:37:24+00:00	night-v5c	18.36	32.05	0	Independent build identical across all current v5 files and manifests
+2026-12-21T05:39:48+00:00	night-verify5	13.02	19.15	0	Independent private v5 census and 37 negative controls
+2026-12-21T05:40:02+00:00	night-audit4amend	8.06	12.39	0	Read-only v4 receipt recheck after updating active registry policy, no ancestry investigation
+2026-12-21T05:40:07+00:00	night-verify5b	13.0	18.99	0	Repeat after removing unused import, identical results except verifier code digest

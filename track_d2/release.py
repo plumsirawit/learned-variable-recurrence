@@ -18,8 +18,8 @@ GREEN = {
 HASH = re.compile("[a-f0-9]{64}")
 
 
-# Live revocations supplement every caller-provided list, including historical backends.
-WITHDRAWN = frozenset(
+# Preserved attribution holds, superseded by the owner origin amendment.
+HISTORICAL_HOLDS = frozenset(
     {
         # History review hold, 2026-12-21 04:18 UTC.
         "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
@@ -49,6 +49,29 @@ WITHDRAWN = frozenset(
         "40a3a3a66c58f3d1837e72b3cbcbc07ade73f08a000bc3591bed5460be572eb6",
     }
 )
+
+
+# Rights review only. No implicit training, portable proof or publication decision.
+WITHDRAWN = frozenset()
+# Neither unfiltered historical SFT pack is a current portable-proof snapshot.
+LEGACY_SFT = frozenset(
+    {
+        "c5a535b86a260cc6f241e1e191b0126a7ccffdea4a1e32bf58adb88badb70536",
+        "a01a32dbcee8bb209faeeaeac06a893b789fd54ad435b5a21526de25f7d894ab",
+    }
+)
+
+
+def portable_pack(graph, key):
+    authorize(graph, key, "supervision")
+    node = graph[key]
+    if (
+        node["kind"] != "pack"
+        or key in LEGACY_SFT
+        or node.get("objective") != "portable_whole_segment"
+        or not node.get("proof_gate")
+    ):
+        raise ValueError("portable evidence required")
 
 
 def encode(obj):

@@ -16,7 +16,7 @@ MEMBERSHIP = "1e010e978e119ef78715a1d02275ea03a52648a717e7b3111f4d80e9cfd765b8"
 
 
 def reviewed(base, use):
-    # The first direct pack has been withdrawn. Pin the replacement independently.
+    # This producer-side membership replay always uses the pinned v3 source.
     pin = "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f"
     current = json.loads((REPORT.parent / "night/sources3.json").read_bytes())
     if current["lineage_sha256"] != pin or sha(base / "lineage.json") != pin:

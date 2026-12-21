@@ -67,13 +67,14 @@ class Chain(unittest.TestCase):
 
 
 class Withdrawal(unittest.TestCase):
-    def test_no_reuse(self):
+    def test_historical_receipts_preserved(self):
         import json
-        from .release import WITHDRAWN
+        from .release import HISTORICAL_HOLDS, WITHDRAWN
         from .f2_data import REPORT
 
         notice = json.loads((REPORT.parent / "night/withdrawal.json").read_text())
-        self.assertTrue(set(notice["images"] + list(notice["withdrawn"].values())) <= WITHDRAWN)
+        self.assertTrue(set(notice["images"] + list(notice["withdrawn"].values())) <= HISTORICAL_HOLDS)
+        self.assertFalse(set(notice["images"]) & WITHDRAWN)
         self.assertEqual(len(notice["images"]), 7)
         self.assertFalse(notice["uses"])
 
@@ -82,7 +83,7 @@ class ReleaseV3(unittest.TestCase):
     def test_sources(self):
         import json
         from .f2_data import REPORT
-        from .release import WITHDRAWN
+        from .release import HISTORICAL_HOLDS, WITHDRAWN
 
         d = REPORT.parent
 
@@ -101,10 +102,12 @@ class ReleaseV3(unittest.TestCase):
         self.assertEqual(get("staged3")["tokenizer"], g["tokenizer"])
         self.assertFalse(curr["training_authorization"])
         self.assertFalse(curr["trained"])
-        self.assertTrue({s["direct"], v["manifest"], g["tokenizer"]} <= WITHDRAWN)
-        self.assertTrue(set(get("history_hold")["withdrawn"].values()) <= WITHDRAWN)
-        self.assertEqual(curr["assessment"], "QUARANTINE")
-        self.assertFalse(curr["reviewed_uses"])
+        self.assertTrue({s["direct"], v["manifest"], g["tokenizer"]} <= HISTORICAL_HOLDS)
+        self.assertTrue(set(get("history_hold")["withdrawn"].values()) <= HISTORICAL_HOLDS)
+        self.assertFalse({s["direct"], v["manifest"], g["tokenizer"]} & WITHDRAWN)
+        self.assertEqual(curr["assessment"],"GREEN")
+        self.assertFalse(curr["full_pack_portable"])
+        self.assertEqual(curr["portable"]["ok"],14836)
         self.assertEqual(v["verified"]["labels"], 748131)
 
     def test_model_attribution(self):

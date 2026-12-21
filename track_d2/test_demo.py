@@ -73,7 +73,8 @@ class Demo(unittest.TestCase):
         self.assertEqual([x["step"] for x in run["images"]], [16, 8, 16, 30, 130, 154, LAST])
         for im, record in zip(run["images"], entry["images"], strict=True):
             self.assertEqual(record["data_review_at_build"], im["data_review"])
-            self.assertEqual(record["data_review"], "QUARANTINE")
+            self.assertEqual(record["data_review"], "GREEN")
+            self.assertFalse(record["training_authorization"])
             self.assertEqual(record["uses"], [])
             for field in im.keys() & record.keys() - {"data_review"}:
                 self.assertEqual(im[field], record[field])

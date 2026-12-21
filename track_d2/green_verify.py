@@ -16,7 +16,12 @@ from .rehearse import supervise, GLOBAL
 
 
 def census(base, green):
-    g, m = verify_pack(base, green)
+    _, m = verify_pack(base, green)
+    return reconcile(base, green, m)
+
+
+def reconcile(base, green, m):
+    """Check bytes and masks after the caller has independently pinned the graph."""
     tok = Tokenizer.from_file(str(green / "tokenizer.json"))
     folder = green / "packed"
     entries = {}

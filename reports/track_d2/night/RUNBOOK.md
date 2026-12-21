@@ -1,3 +1,5 @@
+> **Historical v4 runbook.** Use [current v5](AMENDMENT.md) for the active candidate. Retain historical build order for evidence only. Discontinue origin-only investigations.
+
 # Reproduce the untrained v4 candidate
 
 **Scope.** Private zahedi evidence under the current owner authorization only. The public repository contains code and aggregate checksums. It cannot reproduce a private assignment, grant register or excluded-family decision from public sources alone. Restore the pinned private evidence first. Do not open any protected panel, pull unreviewed labels, fit on earlier token streams or load any old weights. No campaign or evaluation is authorized by this procedure.
@@ -20,7 +22,7 @@ python -m unittest track_d2.test_system track_d2.test_ready track_d2.test_review
 timeout 180 python -m track_d2.v4_audit
 ```
 
-Compare the emitted JSON structurally to [audit4.json](audit4.json). The check binds the [published index](../lineage.json) to source and pack manifests, checks paired directory contents, verifies every main record and label mask and reconstructs both projected views. Each of 65 simulated single-ancestor revocations must block its affected pack. No rerun of historical code, no training, no opening model checkpoints. This check alone cannot certify unreported upstream contributions, hidden benchmark overlap or release rights.
+Compare the emitted JSON structurally to [audit4_amended.json](audit4_amended.json). The [former version](audit4.json) predates the amended weight disposition. The check binds the [published index](../lineage.json) to source and pack manifests, checks paired directory contents, verifies every main record and label mask and reconstructs both projected views. Each of 65 simulated single-ancestor revocations must block its affected pack. No rerun of historical code, no training, no opening model checkpoints. This check alone cannot certify unreported upstream contributions, hidden benchmark overlap or release rights.
 
 ## Reconstruction in a fresh private store
 

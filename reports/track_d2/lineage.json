@@ -34,7 +34,7 @@
     },
     "demo29": {
       "dataset": "direct_v2",
-      "data_review": "QUARANTINE",
+      "data_review": "GREEN",
       "weight_rights": "PENDING",
       "release_approved": false,
       "seed": 29,
@@ -65,11 +65,13 @@
           "parent": null,
           "parent_sha256": null,
           "lineage": "2a95ecaa36353a6ff79aae9abda685352e1504acc5990ea6384a52da02436c14",
-          "data_review": "QUARANTINE",
+          "data_review": "GREEN",
           "weight_rights": "PENDING",
           "release_approved": false,
           "data_review_at_build": "GREEN",
-          "uses": []
+          "uses": [],
+          "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+          "training_authorization": false
         },
         {
           "image": "cut",
@@ -79,11 +81,13 @@
           "parent": null,
           "parent_sha256": null,
           "lineage": "6465b5834669e5526b700090bf60be49c0f2a497bcaeae5a4fbcecc839ac29ad",
-          "data_review": "QUARANTINE",
+          "data_review": "GREEN",
           "weight_rights": "PENDING",
           "release_approved": false,
           "data_review_at_build": "GREEN",
-          "uses": []
+          "uses": [],
+          "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+          "training_authorization": false
         },
         {
           "image": "restart",
@@ -93,11 +97,13 @@
           "parent": "ddc4f6e0b89648acc19eb78c3d9eb6d3cae29d271cb962f763725c877c81ad97",
           "parent_sha256": "7e99f0a4a6fc5d82359d53152c32e5f666dbd184aefcc35ce2a30ffade108b4f",
           "lineage": "b2c884da7ed9e3412cd231a4206531f70e24b4a687f90107b5b394e87b277611",
-          "data_review": "QUARANTINE",
+          "data_review": "GREEN",
           "weight_rights": "PENDING",
           "release_approved": false,
           "data_review_at_build": "GREEN",
-          "uses": []
+          "uses": [],
+          "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+          "training_authorization": false
         },
         {
           "image": "step30",
@@ -107,11 +113,13 @@
           "parent": "fc175610f0f19b6a04438faf2386d447bd9e83805ce1d7d3e7e1babe7c4881d9",
           "parent_sha256": "3ca36396917e864de1cda8ce65e8b6cacb115eca9ec233aae9743e999d42b761",
           "lineage": "fff5c954722162dfbd36efc746bd927ee30f40c130170fb55b2149154ececa50",
-          "data_review": "QUARANTINE",
+          "data_review": "GREEN",
           "weight_rights": "PENDING",
           "release_approved": false,
           "data_review_at_build": "GREEN",
-          "uses": []
+          "uses": [],
+          "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+          "training_authorization": false
         },
         {
           "image": "step130",
@@ -121,11 +129,13 @@
           "parent": "bc92dadb13aca09195bc16b7ebc8f6d841eab877a33b09f0fc963040f57f21be",
           "parent_sha256": "e4ad0961024a6677702463be5b0b7f9ae004a1629c44de539bee7d9cf7a51c18",
           "lineage": "3b9b2d818768bf4abe291783b3d146568519cc24e4ef24505c1f5e80b37809b4",
-          "data_review": "QUARANTINE",
+          "data_review": "GREEN",
           "weight_rights": "PENDING",
           "release_approved": false,
           "data_review_at_build": "GREEN",
-          "uses": []
+          "uses": [],
+          "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+          "training_authorization": false
         },
         {
           "image": "pause",
@@ -135,11 +145,13 @@
           "parent": "f17655864eeff5f18e4972677108c4749163e2765c19fa1ca14bc5ea4362cfd7",
           "parent_sha256": "100e3b4078009ce96cf7bcf785898b2b6c8c87e53b1a6b8689bf00a831a037a0",
           "lineage": "fd743df305c99bb74f0f7be73e282e3bb787dcbc545de752333f30affe43852d",
-          "data_review": "QUARANTINE",
+          "data_review": "GREEN",
           "weight_rights": "PENDING",
           "release_approved": false,
           "data_review_at_build": "GREEN",
-          "uses": []
+          "uses": [],
+          "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+          "training_authorization": false
         },
         {
           "image": "completed",
@@ -149,16 +161,23 @@
           "parent": "dd8e703dafed0d257832a2040fb95f242fcf9f5045585f5f33667cc64c3a1710",
           "parent_sha256": "2b8b1df9676148a7b413256323441a44fe8a72dbdae8cd36c80c92722b858899",
           "lineage": "292085bdacf2cd56cc01230cbebf5f6102bf384433342507f8e438d369d820bd",
-          "data_review": "QUARANTINE",
+          "data_review": "GREEN",
           "weight_rights": "PENDING",
           "release_approved": false,
           "data_review_at_build": "GREEN",
-          "uses": []
+          "uses": [],
+          "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+          "training_authorization": false
         }
       ],
       "data_review_at_build": "GREEN",
-      "withdrawal": "night/withdrawal.json",
-      "uses": []
+      "uses": [],
+      "historical_hold": "night/withdrawal.json",
+      "training_authorization": false,
+      "scope": "existing internal checkpoint eligible by data rights, not a portable-proof-only run",
+      "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+      "checkpoint_digest_set": "5b51ae9fc612bc460e7f13bc36a3a1258f7181bc141192937625554216c77329",
+      "portable_exceptions": 597
     }
   },
   "datasets": {
@@ -168,7 +187,7 @@
       "graph": "7669471efde82e86f6413fe16bf2512d0b9a0e97a2fd27bd734192f43d5dc1f2"
     },
     "direct_v2": {
-      "assessment": "QUARANTINE",
+      "assessment": "GREEN",
       "rights": "4160d5cef181ed89a2b716665b24d59f24ade2f8d19d5bccc72606aa699cfee7",
       "manifest": "fe6a7b2c68cd6b88f8881a202a69dbe529c44c5174d9901dbb9a6629fb9d0641",
       "tokenizer": "fa13d75adb2d746440ee826c9286764e9b2859aec16a58a2aec0ee1b22f4a8b3",
@@ -176,7 +195,8 @@
       "reviewed_uses": [
         "dense_tokenizer_fit",
         "dense_pretraining",
-        "whole_and_segment_supervision"
+        "original_environment_demonstration",
+        "portable_supervision_by_filtered_record_only"
       ],
       "source_grants": "dd533b99557628b48a56e85e48dd31b4997fb8e60d719847ab5ce25834cabd15",
       "upstream_notice_register": "ac25d0b29e97889adc3e047bd4e450ffc88d8374d89c5a3f2deba7c8263564ac",
@@ -189,10 +209,24 @@
           "status": "consumed"
         }
       ],
-      "current_model_use": "QUARANTINE",
-      "withdrawal": "night/withdrawal.json",
+      "current_model_use": "no_launch",
       "assessment_at_build": "GREEN",
-      "uses": []
+      "uses": [
+        "tokenizer",
+        "formal_lm",
+        "project_demonstrations"
+      ],
+      "portable": {
+        "fresh_changed_target": 56,
+        "fresh_error": 3,
+        "no_portable_original": 538,
+        "ok": 14194
+      },
+      "source_lineage": "7669471efde82e86f6413fe16bf2512d0b9a0e97a2fd27bd734192f43d5dc1f2",
+      "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+      "full_pack_portable": false,
+      "teacher": null,
+      "historical_hold": "night/withdrawal.json"
     },
     "rejected_pack": {
       "status": "QUARANTINE",
@@ -218,12 +252,17 @@
       "answers": 6,
       "loss_labels": 9,
       "status": "GREEN",
-      "uses": [],
+      "uses": [
+        "supervision"
+      ],
       "trained": false,
       "release_approved": false,
-      "current_model_use": "QUARANTINE",
-      "withdrawal": "night/withdrawal.json",
-      "withdrawal_scope": "D2 tokenized projection only"
+      "current_model_use": "staged_separate",
+      "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+      "consumer_reassessment": "0480465f51889697039f88a2749561ae20d6e263c5346185d765663181b144cd",
+      "training_authorization": false,
+      "historical_withdrawal": "night/withdrawal.json",
+      "historical_withdrawal_scope": "D2 tokenized projection only"
     },
     "e_fixture": {
       "status": "EXCLUDED_FIXTURE",
@@ -233,13 +272,19 @@
     "supplement_1": {
       "manifest": "eb22899462b22a658c83e8e2da177cf45fe8acb54c710b953ca92b39be8c78ee",
       "rights": "b320b778f93cd388e46f043a976f3cd736f5b78ba4346fcfaa12776f997a9889",
-      "status": "QUARANTINE",
-      "reason": "withdrawn tokenizer",
-      "uses": [],
-      "trained": false
+      "status": "GREEN",
+      "reason": "v2 fit revalidated, rows already represented in v3",
+      "uses": [
+        "formal_lm",
+        "project_demonstrations"
+      ],
+      "trained": false,
+      "training_authorization": false,
+      "release_approved": false,
+      "portable_only_via": "direct_v5"
     },
     "direct_v3": {
-      "assessment": "QUARANTINE",
+      "assessment": "GREEN",
       "scope": "internal",
       "manifest": "4ee45a30553171191db8581dbf3237359f64bb9babd8b50cd33c3ed402992261",
       "rights": "e145296c1c8d5d79c9a54f4d6b4ef38c07d12f2b039e86cce4d4631de025c11a",
@@ -249,12 +294,31 @@
       "origin_screen": "39f9cae41dc98f421551373e5761eabfda01c228071ffba27eaf41b22459edb4",
       "source_grants": "dd533b99557628b48a56e85e48dd31b4997fb8e60d719847ab5ce25834cabd15",
       "upstream_notice_register": "879cfcf10625da2f8d1cdc3478d8374f60fe4b29fc0dcd2d5615908cf57d77ca",
-      "reviewed_uses": [],
+      "reviewed_uses": [
+        "dense_tokenizer_fit",
+        "dense_pretraining",
+        "original_environment_demonstration",
+        "portable_supervision_by_filtered_record_only"
+      ],
       "teacher": null,
       "trained": false,
       "training_authorization": false,
       "release_approved": false,
-      "hold": "night/history_hold.json"
+      "uses": [
+        "tokenizer",
+        "formal_lm",
+        "project_demonstrations"
+      ],
+      "current_model_use": "no_launch",
+      "portable": {
+        "fresh_changed_target": 56,
+        "fresh_error": 3,
+        "no_portable_original": 553,
+        "ok": 14836
+      },
+      "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+      "full_pack_portable": false,
+      "historical_hold": "night/history_hold.json"
     },
     "e_logic_v3": {
       "pins": {
@@ -274,11 +338,17 @@
       "new_statements": 0,
       "answers": 6,
       "loss_labels": 9,
-      "status": "QUARANTINE",
-      "uses": [],
+      "status": "GREEN",
+      "uses": [
+        "supervision"
+      ],
       "trained": false,
       "release_approved": false,
-      "hold": "night/history_hold.json"
+      "current_model_use": "staged_separate",
+      "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+      "consumer_reassessment": "0480465f51889697039f88a2749561ae20d6e263c5346185d765663181b144cd",
+      "training_authorization": false,
+      "historical_hold": "night/history_hold.json"
     },
     "direct_v4": {
       "assessment": "GREEN",
@@ -342,6 +412,49 @@
       "reviewed_uses": [
         "supervision"
       ]
+    },
+    "direct_v5": {
+      "manifest": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+      "rights": "2527303cf049573a52e2caa872ce2ea279601261c26b6153b81b2bb1ff1ce531",
+      "tokenizer": "03abf138e7637f28f6b03412239efef4ad88ca4091763537be9c143def0b97fe",
+      "fit_ids": "038239bede48e834743789be591bbd60809758b0bc1e9b599b84b00d280ca3ba",
+      "source": "174bcb04fdf1ab1ae1ed82aae78c49dfefd70bc2346016070e995b7fa62773d9",
+      "direct": "dc3bda8fe278319c483c184fc347c7e1d7937df2c6f41e6332639783100d9110",
+      "audit": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+      "policy": "green-f2-origin-20261221",
+      "proof_gate": "e687c49d8132a0d6fd69ff6a885b270b57d4817caa26d573dccd08f53b9b9a39",
+      "training_authorization": false,
+      "release_approved": false,
+      "assessment": "GREEN",
+      "revision": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+      "license": "Apache-2.0",
+      "tokenizer_parent": "4ee45a30553171191db8581dbf3237359f64bb9babd8b50cd33c3ed402992261",
+      "reviewed_uses": [
+        "dense_pretraining",
+        "portable_whole_segment"
+      ],
+      "action_use": "accounting_only",
+      "teacher": null,
+      "trained": false,
+      "track_e": false,
+      "notice_register": "c9708795c3493340793343b95b6a1aab58ed21bc2f4cc5b3d5f99cc6c50be761"
     }
+  },
+  "effective_policy": "green-f2-origin-20261221",
+  "origin_amendment": {
+    "date": "2026-12-21",
+    "review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+    "result": "night/reassessment.json",
+    "prior_index": "64bc801",
+    "historical_holds": [
+      "night/withdrawal.json",
+      "night/history_hold.json"
+    ],
+    "origin_only_holds_active": false,
+    "upstream": "Mathlib Apache-2.0. Known Claude Code credit, assisted contributions and tool links retained in the private register. No exclusively human claim.",
+    "teacher": "No direct neural teacher invoked for these batches. Retain applicable terms separately on future generation.",
+    "protected_access": false,
+    "training_authorization": false,
+    "release_approved": false
   }
 }
