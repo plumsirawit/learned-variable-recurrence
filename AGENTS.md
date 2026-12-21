@@ -1,3 +1,7 @@
+# Active withdrawal · 21 December 2026 03:16 UTC
+
+[Seed 29 and all tokenized descendants of the first direct vocabulary are quarantined](reports/track_d2/night/ORIGIN.md). The old GREEN descriptions and restore instructions below are historical. Do not override revocations to inspect, train, fit, score or stage an old pack. Preserve evidence. Check for explicit or ambiguous model contributions in addition to grants. Treat unresolved assistance as a hold. No launches under the spent 126M authorization. Standing F2, rights, closed evaluations and branch constraints continue.
+
 # Completed D2 run · 21 December 2026
 
 The [one approved 126.64M trajectory](reports/track_d2/demo/RUN.md) ended at step 215. Authorization consumed. Preserve private checkpoints and graph. Read-only inspection permitted within the reservation. No restart, further large run, student scoring, release or 1B training under this decision. GREEN, F2, closed evaluations, independent Track E coordination and all other standing limits continue.

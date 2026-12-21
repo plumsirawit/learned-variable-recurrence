@@ -1,5 +1,9 @@
 # D2 · F2 admission register
 
+## 21 December 2026 03:16 UTC · Seed 29 withdrawn from the release lineage
+
+**Quarantine** applies to the old direct pack, tokenizer fit and vocabulary, all seven checkpoint images, the tokenized E projection and the first tokenized supplement. [Withdrawal](night/withdrawal.json) and [attribution findings](night/ORIGIN.md) supersede all earlier GREEN descriptions. Keep the old files and benchmark timings as historical evidence. No model use, release, scoring or retraining. No change to the independent raw E offer. Rebuild from newly screened direct training spans in a separate store. Earlier decisions follow.
+
 ## Active GREEN direct candidate · 21 December
 
 Use the [rights decisions](RIGHTS.md), [graph index](lineage.json), [new pack](f2/green.json) and [verification](f2/green_verify.json). Direct theorem declarations 30,873 and definitions 7,029 provide 2,932,479 content tokens. There are 2,970,381 dense positions after controls. Exact recurring 32-token spans cover 135,730 content positions (4.63%). Supervision provides 14,791 whole bodies and 2,881 matched continuations. Across both there are 694,540 answer positions and 712,212 labels including EOS across 185 updates. Hold back trace actions and derived renderings. Separate Track E pilot adds three eligible alternatives to existing roots, unmerged. Only [demo29](demo/RUN.md) trained, from scratch. The [actual coverage](demo/coverage.json) includes one partial dense declaration. Keep all 275 unused declarations assigned to training, including eight absent from the vocabulary fit. The old inventory below is retained for audit and cannot be used as the current supply.

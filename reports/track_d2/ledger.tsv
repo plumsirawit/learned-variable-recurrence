@@ -120,3 +120,14 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T03:03:22+00:00	night-balance2	3.42	3.41	0	two independent grouping alternatives, full mask census
 2026-12-21T03:05:29+00:00	night-transition_pilot	12.01	51.62	0	16 approved supervised files, 488 steps held for audit
 2026-12-21T03:06:03+00:00	night-transition_test	4.19	4.07	0	3 positive steps and 5 expected rejections
+2026-12-21T03:09:22+00:00	night-iso_controls	0.12	0.1	0	stopped at missing unused Cli build root
+2026-12-21T03:09:26+00:00	night-trace_s1	174.27	1657.42	0	14378 SFT transitions rebuilt from 6682 parent proofs
+2026-12-21T03:09:40+00:00	night-iso_controls2	0.13	0.13	0	bwrap requires explicit user namespace option
+2026-12-21T03:09:50+00:00	night-iso_controls3	1.05	0.14	0	isolated control and all negative cases passed
+2026-12-21T03:10:55+00:00	night-iso_pilot	52.68	2.46	0	16 training controls with wall time logged, descendants separate
+2026-12-21T03:11:36+00:00	night-triage	0.71	0.7	0	129 held-file notice and reference inventory only
+2026-12-21T03:12:36+00:00	night-trace_s2	179.86	1714.11	0	independent reconstruction byte-identical
+2026-12-21T03:13:54+00:00	night-add1	5.31	5.39	0	historical supplemental build, tokenizer later withdrawn
+2026-12-21T03:14:04+00:00	night-add2	5.06	5.14	0	identical independent build, also withdrawn
+2026-12-21T03:15:14+00:00	night-supp_verify	4.37	4.36	0	2124 examples and masks checked before tokenizer withdrawal
+2026-12-21T03:15:54+00:00	night-signals1	6.32	6.32	0	45 flagged files, one explicit tool credit in the original fit

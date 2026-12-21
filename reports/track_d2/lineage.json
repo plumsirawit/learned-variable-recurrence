@@ -34,7 +34,7 @@
     },
     "demo29": {
       "dataset": "direct_v2",
-      "data_review": "GREEN",
+      "data_review": "QUARANTINE",
       "weight_rights": "PENDING",
       "release_approved": false,
       "seed": 29,
@@ -65,9 +65,11 @@
           "parent": null,
           "parent_sha256": null,
           "lineage": "2a95ecaa36353a6ff79aae9abda685352e1504acc5990ea6384a52da02436c14",
-          "data_review": "GREEN",
+          "data_review": "QUARANTINE",
           "weight_rights": "PENDING",
-          "release_approved": false
+          "release_approved": false,
+          "data_review_at_build": "GREEN",
+          "uses": []
         },
         {
           "image": "cut",
@@ -77,9 +79,11 @@
           "parent": null,
           "parent_sha256": null,
           "lineage": "6465b5834669e5526b700090bf60be49c0f2a497bcaeae5a4fbcecc839ac29ad",
-          "data_review": "GREEN",
+          "data_review": "QUARANTINE",
           "weight_rights": "PENDING",
-          "release_approved": false
+          "release_approved": false,
+          "data_review_at_build": "GREEN",
+          "uses": []
         },
         {
           "image": "restart",
@@ -89,9 +93,11 @@
           "parent": "ddc4f6e0b89648acc19eb78c3d9eb6d3cae29d271cb962f763725c877c81ad97",
           "parent_sha256": "7e99f0a4a6fc5d82359d53152c32e5f666dbd184aefcc35ce2a30ffade108b4f",
           "lineage": "b2c884da7ed9e3412cd231a4206531f70e24b4a687f90107b5b394e87b277611",
-          "data_review": "GREEN",
+          "data_review": "QUARANTINE",
           "weight_rights": "PENDING",
-          "release_approved": false
+          "release_approved": false,
+          "data_review_at_build": "GREEN",
+          "uses": []
         },
         {
           "image": "step30",
@@ -101,9 +107,11 @@
           "parent": "fc175610f0f19b6a04438faf2386d447bd9e83805ce1d7d3e7e1babe7c4881d9",
           "parent_sha256": "3ca36396917e864de1cda8ce65e8b6cacb115eca9ec233aae9743e999d42b761",
           "lineage": "fff5c954722162dfbd36efc746bd927ee30f40c130170fb55b2149154ececa50",
-          "data_review": "GREEN",
+          "data_review": "QUARANTINE",
           "weight_rights": "PENDING",
-          "release_approved": false
+          "release_approved": false,
+          "data_review_at_build": "GREEN",
+          "uses": []
         },
         {
           "image": "step130",
@@ -113,9 +121,11 @@
           "parent": "bc92dadb13aca09195bc16b7ebc8f6d841eab877a33b09f0fc963040f57f21be",
           "parent_sha256": "e4ad0961024a6677702463be5b0b7f9ae004a1629c44de539bee7d9cf7a51c18",
           "lineage": "3b9b2d818768bf4abe291783b3d146568519cc24e4ef24505c1f5e80b37809b4",
-          "data_review": "GREEN",
+          "data_review": "QUARANTINE",
           "weight_rights": "PENDING",
-          "release_approved": false
+          "release_approved": false,
+          "data_review_at_build": "GREEN",
+          "uses": []
         },
         {
           "image": "pause",
@@ -125,9 +135,11 @@
           "parent": "f17655864eeff5f18e4972677108c4749163e2765c19fa1ca14bc5ea4362cfd7",
           "parent_sha256": "100e3b4078009ce96cf7bcf785898b2b6c8c87e53b1a6b8689bf00a831a037a0",
           "lineage": "fd743df305c99bb74f0f7be73e282e3bb787dcbc545de752333f30affe43852d",
-          "data_review": "GREEN",
+          "data_review": "QUARANTINE",
           "weight_rights": "PENDING",
-          "release_approved": false
+          "release_approved": false,
+          "data_review_at_build": "GREEN",
+          "uses": []
         },
         {
           "image": "completed",
@@ -137,11 +149,16 @@
           "parent": "dd8e703dafed0d257832a2040fb95f242fcf9f5045585f5f33667cc64c3a1710",
           "parent_sha256": "2b8b1df9676148a7b413256323441a44fe8a72dbdae8cd36c80c92722b858899",
           "lineage": "292085bdacf2cd56cc01230cbebf5f6102bf384433342507f8e438d369d820bd",
-          "data_review": "GREEN",
+          "data_review": "QUARANTINE",
           "weight_rights": "PENDING",
-          "release_approved": false
+          "release_approved": false,
+          "data_review_at_build": "GREEN",
+          "uses": []
         }
-      ]
+      ],
+      "data_review_at_build": "GREEN",
+      "withdrawal": "night/withdrawal.json",
+      "uses": []
     }
   },
   "datasets": {
@@ -151,7 +168,7 @@
       "graph": "7669471efde82e86f6413fe16bf2512d0b9a0e97a2fd27bd734192f43d5dc1f2"
     },
     "direct_v2": {
-      "assessment": "GREEN",
+      "assessment": "QUARANTINE",
       "rights": "4160d5cef181ed89a2b716665b24d59f24ade2f8d19d5bccc72606aa699cfee7",
       "manifest": "fe6a7b2c68cd6b88f8881a202a69dbe529c44c5174d9901dbb9a6629fb9d0641",
       "tokenizer": "fa13d75adb2d746440ee826c9286764e9b2859aec16a58a2aec0ee1b22f4a8b3",
@@ -171,7 +188,11 @@
           "scope": "one owner-approved feasibility trajectory",
           "status": "consumed"
         }
-      ]
+      ],
+      "current_model_use": "QUARANTINE",
+      "withdrawal": "night/withdrawal.json",
+      "assessment_at_build": "GREEN",
+      "uses": []
     },
     "rejected_pack": {
       "status": "QUARANTINE",
@@ -197,16 +218,25 @@
       "answers": 6,
       "loss_labels": 9,
       "status": "GREEN",
-      "uses": [
-        "supervision"
-      ],
+      "uses": [],
       "trained": false,
-      "release_approved": false
+      "release_approved": false,
+      "current_model_use": "QUARANTINE",
+      "withdrawal": "night/withdrawal.json",
+      "withdrawal_scope": "D2 tokenized projection only"
     },
     "e_fixture": {
       "status": "EXCLUDED_FIXTURE",
       "uses": [],
       "head": "a013f2bbe961500ef6b8f8e94fb63df5d6a8ca8f3c993e745015edec3ba59806"
+    },
+    "supplement_1": {
+      "manifest": "eb22899462b22a658c83e8e2da177cf45fe8acb54c710b953ca92b39be8c78ee",
+      "rights": "b320b778f93cd388e46f043a976f3cd736f5b78ba4346fcfaa12776f997a9889",
+      "status": "QUARANTINE",
+      "reason": "withdrawn tokenizer",
+      "uses": [],
+      "trained": false
     }
   }
 }

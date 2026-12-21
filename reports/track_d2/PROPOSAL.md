@@ -1,5 +1,9 @@
 # F2 demonstrator · authorization used
 
+## 21 December 2026 03:16 UTC · Seed 29 withdrawn from the release lineage
+
+**Quarantine** applies to the old direct pack, tokenizer fit and vocabulary, all seven checkpoint images, the tokenized E projection and the first tokenized supplement. [Withdrawal](night/withdrawal.json) and [attribution findings](night/ORIGIN.md) supersede all earlier GREEN descriptions. Keep the old files and benchmark timings as historical evidence. No model use, release, scoring or retraining. No change to the independent raw E offer. Rebuild from newly screened direct training spans in a separate store. Earlier decisions follow.
+
 The [single approved trajectory](demo/RUN.md) completed at step 215 after one reviewed pause. The authorization and budgets below record its execution history. No further launch or approval request is pending.
 
 ## Owner authorization · 21 December 2026 02:39 UTC

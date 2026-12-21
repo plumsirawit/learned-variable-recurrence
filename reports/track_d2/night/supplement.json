@@ -1,0 +1,89 @@
+{
+  "representation": "F2",
+  "schema": 1,
+  "records": "42465e40d6b75f05e67f377471d2040efa980e6c3e16dc071d83e8ee4a35eee8",
+  "tokenizer": "fa13d75adb2d746440ee826c9286764e9b2859aec16a58a2aec0ee1b22f4a8b3",
+  "vocab": 8192,
+  "controls": {
+    "bos": 8184,
+    "response": 8185,
+    "eos": 8186,
+    "pad": 8187,
+    "state": 8188,
+    "whole": 8189,
+    "segment": 8190,
+    "action": 8191
+  },
+  "files": {
+    "dense.bin": "a0687c582f40f8d117ad01a072a05feb02790122e4c135f4f878dfc4a37b0834",
+    "dense.idx": "a9ccfa04045af0960a7f352a384efd05509722cfc8fa17d83dc20dbb098e8d4a",
+    "schedule.json": "693874db4cbd3ba9bb2f12df5d69593eceed5a6e7d8826e60090fcbdf151d5ed",
+    "sft.bin": "ff0d89094192c7427b401737cce05d44f694b8d8ba1b5d5a70c299f0197d5376",
+    "sft.idx": "b14b06e578660a20b8fa9f4cd3e916841cd5dfb0b3ac1dbe379bd31c9b9215bf"
+  },
+  "channels": {
+    "whole": {
+      "records": 657,
+      "content": 52655,
+      "fit2048": 657,
+      "fit4096": 657,
+      "answer": 25972,
+      "loss": 26629,
+      "processed": 53969,
+      "different_answers": 568
+    },
+    "segment": {
+      "records": 120,
+      "content": 21774,
+      "fit2048": 120,
+      "fit4096": 120,
+      "answer": 8942,
+      "loss": 9062,
+      "processed": 22014,
+      "different_answers": 119
+    },
+    "definition": {
+      "records": 266,
+      "content": 19920,
+      "positions": 20186
+    },
+    "source": {
+      "records": 1081,
+      "content": 85982,
+      "positions": 87063
+    },
+    "state": {},
+    "term": {},
+    "subterm": {}
+  },
+  "duplicate_dense": 0,
+  "dense_positions": 107249,
+  "dense_content": 105902,
+  "supervised_rows": 777,
+  "updates": 9,
+  "padded": 151680,
+  "longest": 1152,
+  "approved_files": 73,
+  "new_to_direct_pack": 2004,
+  "historical_parents": 2004,
+  "new_to_history": 0,
+  "held": {
+    "files": 56,
+    "dense": 905,
+    "sft": 476
+  },
+  "classes": {
+    "comment_describes_header": 3,
+    "mathematical_derivation_or_group_translation": 13,
+    "compiler_behavior_reference": 54,
+    "tactic_behavior_reference": 3
+  },
+  "previous_manifest": "fe6a7b2c68cd6b88f8881a202a69dbe529c44c5174d9901dbb9a6629fb9d0641",
+  "decision_code": "69b56c44c4faf657ed5c1a7ac4f915ae70c8ecb4bcf389f63669f06abfe01498",
+  "data_review": "GREEN",
+  "release_approved": false,
+  "trained": false,
+  "refit": false,
+  "rights": "b320b778f93cd388e46f043a976f3cd736f5b78ba4346fcfaa12776f997a9889",
+  "manifest": "eb22899462b22a658c83e8e2da177cf45fe8acb54c710b953ca92b39be8c78ee"
+}

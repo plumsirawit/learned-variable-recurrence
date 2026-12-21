@@ -1,5 +1,9 @@
 # Release lineage policy 1 · internal engineering decisions
 
+## 21 December 2026 03:16 UTC · Seed 29 withdrawn from the release lineage
+
+**Quarantine** applies to the old direct pack, tokenizer fit and vocabulary, all seven checkpoint images, the tokenized E projection and the first tokenized supplement. [Withdrawal](night/withdrawal.json) and [attribution findings](night/ORIGIN.md) supersede all earlier GREEN descriptions. Keep the old files and benchmark timings as historical evidence. No model use, release, scoring or retraining. No change to the independent raw E offer. Rebuild from newly screened direct training spans in a separate store. Earlier decisions follow.
+
 **Run update.** The [seven demonstrator images](demo/result.json) have private per-image manifests binding processing and training software, the tokenizer node, fit parents, packs, source ancestry and preceding checkpoint. [Index](lineage.json). Direct input authorization was used once. Weight review remains PENDING. Historical snapshots and all unresolved ancestors remain blocked.
 
 Target commercially usable open weights, preferably Apache-2.0 following final rights review. No authorization to release data or weights. These classifications record engineering decisions, without determining legal rights.

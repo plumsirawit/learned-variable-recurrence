@@ -1,5 +1,9 @@
 # D2 formal-only operating plan · 21 December 2026
 
+## 21 December 2026 03:16 UTC · Seed 29 withdrawn from the release lineage
+
+**Quarantine** applies to the old direct pack, tokenizer fit and vocabulary, all seven checkpoint images, the tokenized E projection and the first tokenized supplement. [Withdrawal](night/withdrawal.json) and [attribution findings](night/ORIGIN.md) supersede all earlier GREEN descriptions. Keep the old files and benchmark timings as historical evidence. No model use, release, scoring or retraining. No change to the independent raw E offer. Rebuild from newly screened direct training spans in a separate store. Earlier decisions follow.
+
 ## After the [completed feasibility run](demo/RUN.md)
 
 1. Preserve the private seed-29 endpoint and seven rights records. Reuse requires a new decision. The single-run gate is closed. No 1B or follow-on campaign.

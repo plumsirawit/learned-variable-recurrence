@@ -1,5 +1,9 @@
 # 126,642,432 parameters · completed 21 December 2026 at 02:46:51 UTC
 
+## 21 December 2026 03:16 UTC · Seed 29 withdrawn from the release lineage
+
+**Quarantine** applies to the old direct pack, tokenizer fit and vocabulary, all seven checkpoint images, the tokenized E projection and the first tokenized supplement. [Withdrawal](../night/withdrawal.json) and [attribution findings](../night/ORIGIN.md) supersede all earlier GREEN descriptions. Keep the old files and benchmark timings as historical evidence. No model use, release, scoring or retraining. No change to the independent raw E offer. Rebuild from newly screened direct training spans in a separate store. Earlier decisions follow.
+
 One randomly initialized formal-only model completed all 215 updates. The experiment demonstrates distributed training, recovery and supervised masking at this size. We measured no theorem-solving rate. There is no independent development panel with approved exclusions. The checkpoint is private and weight rights remain pending.
 
 [Execution contract](../PROPOSAL.md) · [Measured results](result.json) · [Budget](budget.json) · [Exposure](coverage.json) · [Ancestry](../lineage.json)

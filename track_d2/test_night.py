@@ -64,3 +64,15 @@ class Chain(unittest.TestCase):
         self.assertEqual(verdict(dict(event, after="⊢ False", out=["b"])), "open")
         root["axioms"] = ["sorryAx"]
         self.assertEqual(verdict(event), "parent")
+
+
+class Withdrawal(unittest.TestCase):
+    def test_no_reuse(self):
+        import json
+        from .release import WITHDRAWN
+        from .f2_data import REPORT
+
+        notice = json.loads((REPORT.parent / "night/withdrawal.json").read_text())
+        self.assertTrue(set(notice["images"] + list(notice["withdrawn"].values())) <= WITHDRAWN)
+        self.assertEqual(len(notice["images"]), 7)
+        self.assertFalse(notice["uses"])

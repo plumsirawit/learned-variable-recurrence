@@ -1,5 +1,9 @@
 # D2 · formal-only mathematical learning · 21 December 2026
 
+## 21 December 2026 03:16 UTC · Seed 29 withdrawn from the release lineage
+
+**Quarantine** applies to the old direct pack, tokenizer fit and vocabulary, all seven checkpoint images, the tokenized E projection and the first tokenized supplement. [Withdrawal](night/withdrawal.json) and [attribution findings](night/ORIGIN.md) supersede all earlier GREEN descriptions. Keep the old files and benchmark timings as historical evidence. No model use, release, scoring or retraining. No change to the independent raw E offer. Rebuild from newly screened direct training spans in a separate store. Earlier decisions follow.
+
 ## Completed · 02:46:51 UTC
 
 The [126.64M GREEN run](demo/RUN.md) finished 30 dense and 185 supervised updates from random initialization. Exact recovery, all seven images and their parent links passed CPU verification. The step-154 clipping pause was reviewed before the final 61 updates. All 185 supervised gradients clipped. Charge 0.0943 GPU-hours including recovery. All GPUs released. The single-run authorization is consumed. No scoring, release or 1B run. Weight review pending.

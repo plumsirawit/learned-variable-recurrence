@@ -18,6 +18,28 @@ GREEN = {
 HASH = re.compile("[a-f0-9]{64}")
 
 
+# Live revocations supplement every caller-provided list, including historical backends.
+WITHDRAWN = frozenset(
+    {
+        "be7b07d16de527043e6392b1fcc5cbd94605cfd6edfa38fdfef4f1a848c90b50",
+        "a3682b8ada564f1d06693863e9c71a6413b6b77eb6edf165fc2dd18fa350c3b4",
+        "7ebc823efc4c024e34eecd347617f6b858c66f8d302398d98bed3a4b47ac55c0",
+        "97dcd5ce6d265a68f504d5bbe4f2d08ad903f462be77d17016779840fc04267d",
+        "fa13d75adb2d746440ee826c9286764e9b2859aec16a58a2aec0ee1b22f4a8b3",
+        "fe6a7b2c68cd6b88f8881a202a69dbe529c44c5174d9901dbb9a6629fb9d0641",
+        "eb22899462b22a658c83e8e2da177cf45fe8acb54c710b953ca92b39be8c78ee",
+        "7cd2bf13949d04171388d246d1a7c6aaccdf014015eccde9184655416587f2b8",
+        "d01d0172b985e813a6a7eb0dcf1935f675a551563f87d702e93a634510e3314b",
+        "7e99f0a4a6fc5d82359d53152c32e5f666dbd184aefcc35ce2a30ffade108b4f",
+        "3ca36396917e864de1cda8ce65e8b6cacb115eca9ec233aae9743e999d42b761",
+        "e4ad0961024a6677702463be5b0b7f9ae004a1629c44de539bee7d9cf7a51c18",
+        "100e3b4078009ce96cf7bcf785898b2b6c8c87e53b1a6b8689bf00a831a037a0",
+        "2b8b1df9676148a7b413256323441a44fe8a72dbdae8cd36c80c92722b858899",
+        "40a3a3a66c58f3d1837e72b3cbcbc07ade73f08a000bc3591bed5460be572eb6",
+    }
+)
+
+
 def encode(obj):
     return json.dumps(
         obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
@@ -41,6 +63,7 @@ def classify(license_id, *, reviewed=False, objection=False):
 
 def authorize(graph, root, use, revoked=()):
     """Validate the entire reachable hash graph, including tokenizer and earlier images."""
+    revoked = WITHDRAWN.union(revoked)
     seen = set()
 
     def visit(key):
@@ -80,10 +103,17 @@ def authorize(graph, root, use, revoked=()):
 
 def verify_checkpoint(images, key, data, revoked=()):
     """Audit a proposed data lineage, never authorize a launch or weight release."""
+    revoked = WITHDRAWN.union(revoked)
     seen = set()
     while key is not None:
         node = images.get(key)
-        if not node or key != stamp(node) or key in seen or key in revoked or node["sha256"] in revoked:
+        if (
+            not node
+            or key != stamp(node)
+            or key in seen
+            or key in revoked
+            or node["sha256"] in revoked
+        ):
             raise ValueError("missing, revoked or altered checkpoint")
         if (
             node["kind"] != "checkpoint"
