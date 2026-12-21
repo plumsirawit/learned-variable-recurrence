@@ -1,0 +1,12 @@
+{"name": "dn_A_s17", "arm": "A", "seed": 17, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_B_s17", "arm": "B", "seed": 17, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_C_s17", "arm": "C", "seed": 17, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_D_s17", "arm": "D", "seed": 17, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_A_s18", "arm": "A", "seed": 18, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_B_s18", "arm": "B", "seed": 18, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_C_s18", "arm": "C", "seed": 18, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_D_s18", "arm": "D", "seed": 18, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_A_s19", "arm": "A", "seed": 19, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_B_s19", "arm": "B", "seed": 19, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_C_s19", "arm": "C", "seed": 19, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "dn_D_s19", "arm": "D", "seed": 19, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
