@@ -1,0 +1,12 @@
+{"name": "iso_ln-all_s17", "mem": "ln", "sup": "all", "seed": 17, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_ln-fin_s17", "mem": "ln", "sup": "fin", "seed": 17, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_raw-all_s17", "mem": "raw", "sup": "all", "seed": 17, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_raw-fin_s17", "mem": "raw", "sup": "fin", "seed": 17, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_ln-all_s18", "mem": "ln", "sup": "all", "seed": 18, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_ln-fin_s18", "mem": "ln", "sup": "fin", "seed": 18, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_raw-all_s18", "mem": "raw", "sup": "all", "seed": 18, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_raw-fin_s18", "mem": "raw", "sup": "fin", "seed": 18, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_ln-all_s19", "mem": "ln", "sup": "all", "seed": 19, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_ln-fin_s19", "mem": "ln", "sup": "fin", "seed": 19, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_raw-all_s19", "mem": "raw", "sup": "all", "seed": 19, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
+{"name": "iso_raw-fin_s19", "mem": "raw", "sup": "fin", "seed": 19, "steps": 20000, "bs": 256, "lr": 0.001, "d": 416, "J": 2}
