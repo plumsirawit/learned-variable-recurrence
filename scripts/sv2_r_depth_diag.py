@@ -33,7 +33,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("run"); ap.add_argument("out")
 ap.add_argument("--rmax", type=int, default=12); ap.add_argument("--greedy", default="")
 ap.add_argument("--threads", type=int, default=24); ap.add_argument("--n", type=int, default=2000)
-ap.add_argument("--bs", type=int, default=16); ap.add_argument("--device", default="cpu")
+ap.add_argument("--bs", type=int, default=16); ap.add_argument("--device", default="cpu"); ap.add_argument("--em_n", type=int, default=100)
 a = ap.parse_args()
 torch.set_num_threads(a.threads)
 run = Path(a.run)
@@ -57,6 +57,8 @@ assert len(meta) == len(dv), (len(meta), len(dv))
 drng = random.Random(7)
 idx = drng.sample(range(len(dv)), min(2000, len(dv)))
 em_idx = drng.sample(range(len(dv)), min(100, len(dv)))
+if a.em_n > 100:                            # first 100 = the trainer's EM subset; extra examples drawn after it
+    em_idx += random.Random(11).sample(sorted(set(range(len(dv))) - set(em_idx)), a.em_n - 100)
 idx = idx[:a.n]
 exs = [TG.encode(*dv[i], vocab) for i in idx]
 chars = [len(dv[i][1]) + 1 for i in idx]
@@ -115,7 +117,7 @@ if a.greedy:
     goals = [dv[i][0] for i in em_idx]; gold = [dv[i][1] for i in em_idx]
     for r in map(int, a.greedy.split(",")):
         m.r_eval = r; t1 = time.time()
-        outs = TG.greedy_batch(m.to(a.device), goals, vocab, inv, torch.device(a.device))
+        outs = [o for k in range(0, len(goals), 200) for o in TG.greedy_batch(m.to(a.device), goals[k:k + 200], vocab, inv, torch.device(a.device))]
         em[r] = {"em": sum(o == g for o, g in zip(outs, gold)) / len(gold), "s": round(time.time() - t1),
                  "outs": outs}
         print("greedy r", r, em[r]["em"], em[r]["s"], "s", flush=True)

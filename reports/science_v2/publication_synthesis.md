@@ -89,19 +89,29 @@ Presentation rules (from Track D, adopted):
    supports C4, but if R does win on verified success it qualifies C7. The paper must report either outcome as
    preregistered.
 
-## 4. C0 within the paper (filled in after the analysis; verdicts preserved as preregistered)
+## 4. C0 within the paper (filled in 21 Dec 2026; verdicts preserved as preregistered)
 
-C0's original gate verdicts (C_design §3: (i), (ii), (iii), and continue / stop / indeterminate) are reported
-unchanged. The separate investment recommendations requested by the owner are added beside them, not substituted:
+Full report: c0_verdict.md. Exploratory diagnostics: r_depth_diagnostics.md.
 
-| question | preregistered evidence | recommendation options |
+**Preregistered verdicts (unchanged):** R **continue** (via (i) only); G4 **continue** (via (i) only). Gates (ii) and
+(iii) fail. R+V is not built.
+
+| question | preregistered evidence | recommendation |
 |---|---|---|
-| Parameter-efficient recurrence (R vs D8, 0.51× unique parameters at ≈ equal FLOPs) | gate (ii) | invest / archive / one decisive confirmation |
-| Verified reasoning improvement at matched compute (R vs D8; R vs D4) | gate (i) + R − D8 interval | same |
-| Inference-time depth extrapolation (R at r ∈ {2, 3, 6}) | gate (iii); R+V only if (iii) | same; R+V stays unscheduled regardless |
+| Parameter-efficient recurrence (R vs D8) | gate (ii) fails: −3.25 [−14, +6.75]; NLL R ≤ D8 on both seeds | archive; optional decisive confirmation (~15 GPU-h) only if the paper needs a parity claim |
+| Verified improvement at matched compute | gate (i) holds only by point estimates; no full-budget difference | archive at this scale |
+| Inference-time depth extrapolation | gate (iii) fails: −18, p < 1e-4; r2 = r3 | archive under the current recipe; the denoising pilot is the single decisive test |
 
-Negative or inconclusive outcomes are stated explicitly and scoped: 5–10M parameters, char policy, 504k human pairs
-at ~4 epochs, 710 dev theorems, harness v2, our S3 search.
+**C0 contributes to the paper:**
+- a controlled scoped negative (no architecture beats dense at matched parameters or FLOPs);
+- **C8 (new methodological claim):** clock-budgeted search confounds architecture comparisons through inference
+  speed. The fused-kernel loss under G4's mask and depth-6 R both cost 24–28% of expansions. Comparisons must
+  report expansion- or FLOP-matched budgets too.
+- support for claim C4 (NLL ≠ verified success): R's NLL edge over D8 does not appear in verified proofs.
+- a mechanistic negative on recurrent depth extrapolation: drift, not oscillation.
+
+**Scope:** 5–10M parameters, char policy, 504k human pairs at about 4 epochs, 710 dev theorems, harness v2, S3
+search with a 120 s clock.
 
 ## 5. Potential confounds and how each is handled
 

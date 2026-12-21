@@ -54,19 +54,21 @@ miniF2F-test results are reported as "previously exposed" wherever they appear.
 | **B2** (objective arms) | whether the objective (multi-positive, EI, auxiliary heads, adaptive filter) beats continued imitation at a fixed body | Objective effects transfer to scale better than architecture effects: EI and distillation work at 7B–27B (Goedel-V3, DeepSeek-Prover). Reversal risk: small models may lack the competence for EI to bootstrap (v2-C2). | The Track D training recipe; directly useful. | ~6–10 GPU-h, stop at the first full budget curve. | **Keep**, after C0; strongest scale link of the pending items. |
 | **H-comp** | see H_comp_assessment.md §6 | — | — | tier 1 2–4 GPU-h | **Not requested yet** (§6 there). |
 
-## 4. A/B/C assessment after C0 (framework; filled in when c0_results.json lands)
+## 4. A/B/C assessment after C0 (filled in 21 Dec 2026; full text in c0_verdict.md)
 
-The preregistered criteria (C_design §3) are preserved exactly. The three questions map onto them as follows.
+The preregistered verdicts are unchanged:
+- **R: continue**, via (i) only; (ii) fails at −3.25 and (iii) fails at −18.
+- **G4: continue**, via (i) only; (ii) fails at −4.25.
+- **R+V not built.**
 
-| question | comparison | preregistered criterion used | evidence so far |
-|---|---|---|---|
-| **A. Parameter efficiency through weight sharing** | R (5.07M unique) vs D8 (10.0M), equal block applications, ≈ equal training FLOPs (0.99×) | gate (ii): Δ(R − D8) ≥ −3 proofs at full S3 budget | dev NLL: R 0.6028 vs D8 0.6048 (mean of 2 seeds). Verified success pending. |
-| **B. Verified proof improvements at matched compute** | R vs D8 (matched training and inference FLOPs at r = 3); R vs D4 (matched parameters, R uses 2× FLOPs) | gate (i): Δ vs D4 ≥ 0 at some budget with upper bound > +5; the R − D8 delta with its interval is reported | pass@1: R 24.5 vs D8 26.5 vs D4 25.5 (within seed noise). S3 pending. |
-| **C. Test-time depth and learned variable duration** | R at r ∈ {2, 3, 6} on the same checkpoints | gate (iii): r = 6 beats r̄ = 3 by > 3 proofs; R+V (learned halting) is built only if (iii) holds | pending (r = 6 is third in the search order; r = 2 last and may be cut by the budget guard) |
+Criterion (i) is met by point estimates with 90% intervals spanning 0. No family differs from D4 or D8 at the full
+budget.
 
-For each, the final report will give one recommendation: **advance**, **archive** or **one decisive confirmation
-under a stronger regime**. The stronger regime would be: 11M, more unique data so the dense control is not
-data-limited, 3 seeds, the same harness, and dev-only evaluation, with a fixed budget.
+| question | evidence | recommendation |
+|---|---|---|
+| **A. Parameter efficiency through weight sharing** | dev NLL R 0.6028 vs D8 0.6048 at 0.51× unique params; verified R − D8 −3.25 [−14, +6.75] | **archive** as an investment direction. The NLL parity is kept as a scoped finding. Optional decisive confirmation (4 more seeds of R and D8, expansion-matched S3, about 15 GPU-h) only if the paper needs the parity claim. |
+| **B. Verified proof improvements at matched compute** | R − D8 −3.25, R − D4 −1.75 (R spends 2× D4's FLOPs), G4 − D4 −2.75; all CIs span 0 | **archive** at this scale (scoped negative) |
+| **C. Test-time depth and learned variable duration** | r6 − r3 = −18 (p < 1e-4); r2 = r3. Diagnostics: search overhead plus drifting iterates, no hard-example gain | **archive** under the current recipe; R+V unscheduled. The authorized denoising pilot is the single decisive test of whether a training signal can make iterations refine. |
 
 ## 5. Strongest publishable contribution on existing hardware (draft; revised after C0)
 
@@ -88,7 +90,7 @@ C0 architecture comparison as one case study. Rationale:
   5. **Automation dominates small-model gains.** On miniF2F the "neural beats portfolio" result came entirely from
      grind proposals. EI mostly teaches when to call automation.
   6. **Negative scaling and architecture results at ≤ 11M** (Q1c: 2.5× width gives no gain with symmetric tuning;
-     Q2: tying ≈ untied; C0 pending). These are reported as scoped negatives, not general claims.
+     Q2: tying ≈ untied; C0: recurrence and the structure mask match neither D4 nor D8 gains in verified proofs, and recurrent depth does not extrapolate). These are reported as scoped negatives, not general claims.
 - **Why this rather than an architecture paper.** An architecture claim at 5–10M parameters has low scale
   credibility, and the audit's concern applies most strongly there. Evaluation pitfalls (harness artifacts, variance,
   budget matching, proxy metrics) transfer directly to large-model prover evaluation, which reviewers value.

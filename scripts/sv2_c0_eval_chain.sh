@@ -7,7 +7,7 @@ set -u
 cd /home/c/spongn/Documents/learned-variable-recurrence
 PY=/tmp/lvr-spongn/venv/bin/python; R=/tmp/lvr-spongn/runs_m4; P2=/tmp/lvr-spongn/runs_p2
 G="$PY /tmp/lvr-spongn/coordination/gpucoord.py run --agent claude --sentinel-dir $PWD"
-fail() { date > $R/SV2_C0EVAL_FAILED; echo "$1" | mail -s "[LVR] C0 eval chain FAILED" work@sirawit.space; exit 1; }
+fail() { date > $R/SV2_C0EVAL_FAILED; echo "$1" | mail -s "[LVR-Claude-swart] C0 eval chain FAILED" work@sirawit.space; exit 1; }
 until [ -e $R/SV2_LRSEL_DONE ]; do [ -e $R/SV2_LRSEL_FAILED ] && exit 1; sleep 120; done
 pool() {  # pool CONFIG NAME HOURS: train every line of CONFIG, 3 concurrent
   $G --name $2 --hours $3 -- bash -c "n=\$(wc -l < $1); for i in \$(seq 1 \$n); do while [ \$(jobs -rp | wc -l) -ge 3 ]; do sleep 20; done; S=\$(sed -n \${i}p $1); $PY scripts/train_tacgen.py \"\$S\" > $R/\$(basename $1 .jsonl)_\$i.log 2>&1 & sleep 5; done; wait"
