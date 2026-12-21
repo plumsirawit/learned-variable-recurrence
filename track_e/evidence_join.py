@@ -22,6 +22,7 @@ SLOTS = {
     "stdmap": "additional1",
     "affine": "additional2",
     "longstd": "additional3",
+    "longmore": "additional4",
 }
 AXIOMS = {"Classical.choice", "propext", "Quot.sound"}
 
@@ -341,7 +342,7 @@ def probe(base, private, items):
     return stats
 
 
-def run(private, candidate, base, manifest):
+def run(private, candidate, base, manifest, drafts=None):
     report = Path(__file__).resolve().parents[1] / "reports/track_e"
     register = (report / "screening2.json").read_bytes()
     check(
@@ -366,6 +367,12 @@ def run(private, candidate, base, manifest):
             private / "evidence_c",
             "1ab22c0fd777d167efcdaa884a7ad65e540e096e82b30043ae1d91cfa5efdd46",
             "crosswalk3.json.xz",
+            1,
+        ),
+        *archive(
+            private / "evidence_d",
+            "d166d919fdf2fdd4fe3f5c6e1e605ccca59440fe9b20f40d00b83ce2a6e9cc5a",
+            "crosswalk4.json.xz",
             1,
         ),
     ]:
@@ -403,6 +410,8 @@ def run(private, candidate, base, manifest):
                 continue
             observed = []
             ok = reconstruct(q, x, r, file, read_source(path), observed)
+            if drafts is not None and label != "init":
+                drafts.setdefault((label, path), []).append(q)
             items.append((label, ok, observed[0]))
             counts["reconstructed"] += 1
             counts[ok] += 1
@@ -410,7 +419,8 @@ def run(private, candidate, base, manifest):
                 counts["proof_bytes"] += x["body_bytes"]
         check(not records)
         result[label] = counts
-    result["local"] = probe(base, private, items)
+    if drafts is None:
+        result["local"] = probe(base, private, items)
     return result
 
 

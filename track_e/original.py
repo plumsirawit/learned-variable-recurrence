@@ -127,10 +127,14 @@ def command(base, private):
 
 
 def replay(base, private, dest, limit=None):
-    start = time.monotonic()
     jobs = list(originals(base, private))
     if limit:
         jobs = jobs[:limit]
+    check_jobs(base, private, dest, jobs, dict(offer=OFFER, parser=PARSER))
+
+
+def check_jobs(base, private, dest, jobs, pins):
+    start = time.monotonic()
     cmd = command(base, private)
     from queue import SimpleQueue
 
@@ -153,7 +157,9 @@ def replay(base, private, dest, limit=None):
             match = re.match(
                 r"^(?:@\[[^\n]*?\] +)?(?:public +)?(theorem) +([A-Za-z_][\w'?!]*)\s", header
             )
-            check(match and match[2] == x["name"].split(".")[-1])
+            if not match or match[2] != x["name"].split(".")[-1]:
+                differences.put("header")
+                continue
             pos = start + len(header[: match.start(1)].encode())
             span = [pos, *s["assignment"], *s["term"]]
             wanted[span[-1]] = (
@@ -163,6 +169,8 @@ def replay(base, private, dest, limit=None):
                 sorted(x["axioms"]),
                 q["example_id"],
             )
+        if not wanted:
+            return ("header", [])
         req = "\n".join(f"{stop} {v[1]}" for stop, v in wanted.items())
         try:
             proc = sp.run(cmd, input=req.encode() + b"\x00" + raw, capture_output=True, timeout=150)
@@ -193,9 +201,8 @@ def replay(base, private, dest, limit=None):
         modules=Counter(k for k, _ in results),
         count=len(ids),
         ids=digest(ids),
-        offer=OFFER,
         tool=REPLAY,
-        parser=PARSER,
+        **pins,
     )
     (dest / "ids.json").write_bytes(encode(ids))
     (dest / "receipt.json").write_bytes(encode(receipt))

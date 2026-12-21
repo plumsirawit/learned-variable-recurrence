@@ -103,7 +103,7 @@
   },
   "screened_offers": {
     "register": "screening2.json",
-    "sha256": "9eaefdaded58c52bc21df8cb4aa0d098ac2c2fad1a9c12cf5e41032cf88ebe93",
+    "sha256": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
     "representation": "digest_only",
     "eligibility": "unapproved producer drafts. No student uses.",
     "student_uses": [],
@@ -175,6 +175,142 @@
           "reconstructed": 700
         }
       }
+    },
+    "fourth_crosswalk": {
+      "manifest": "d166d919fdf2fdd4fe3f5c6e1e605ccca59440fe9b20f40d00b83ce2a6e9cc5a",
+      "result": {
+        "affine": {
+          "bound": 245
+        },
+        "fields": {
+          "bound": 177,
+          "hold_pipe": 2,
+          "lexical_pass": 9,
+          "proof_bytes": 383,
+          "reconstructed": 11
+        },
+        "init": {
+          "bound": 3420,
+          "context": 11,
+          "hold_pipe": 81,
+          "lexical_pass": 2808,
+          "proof_bytes": 139289,
+          "reconstructed": 2889
+        },
+        "local": {
+          "boundary_matches": 4285,
+          "combined": 4285,
+          "eligible_draft_bytes": 224135,
+          "fields_hold_pipe": 2,
+          "fields_lexical_pass": 9,
+          "init_hold_pipe": 76,
+          "init_lexical_pass": 2760,
+          "lexical_and_boundary": 3851,
+          "longmore_lexical_pass": 112,
+          "longstd_hold_pipe": 5,
+          "longstd_lexical_pass": 161,
+          "range_hold_ellipsis": 310,
+          "range_hold_pipe": 10,
+          "range_lexical_pass": 201,
+          "source_profile": 4285,
+          "stdmap_hold_pipe": 31,
+          "stdmap_lexical_pass": 608,
+          "type_matches": 4483,
+          "unresolved": 198
+        },
+        "longmore": {
+          "bound": 136,
+          "lexical_pass": 136,
+          "proof_bytes": 24802,
+          "reconstructed": 136
+        },
+        "longstd": {
+          "bound": 237,
+          "hold_pipe": 5,
+          "lexical_pass": 221,
+          "proof_bytes": 41547,
+          "reconstructed": 226
+        },
+        "range": {
+          "bound": 823,
+          "context": 15,
+          "hold_ellipsis": 310,
+          "hold_pipe": 10,
+          "lexical_pass": 201,
+          "proof_bytes": 10366,
+          "reconstructed": 521
+        },
+        "stdmap": {
+          "bound": 703,
+          "hold_pipe": 31,
+          "lexical_pass": 669,
+          "proof_bytes": 27017,
+          "reconstructed": 700
+        }
+      },
+      "replay": {
+        "count": 1594,
+        "differences": {},
+        "ids": "563273641ca983e0db991f2f27a5b48e17a59c140ead658ba101b6350a86ef89",
+        "modules": {
+          "ok": 30
+        },
+        "profile": "draft",
+        "register": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
+        "tool": "ab328e500d75bb125a0dbbc97957c33aa9e56a0d7c316ff1877b190931b20f8f",
+        "uses": []
+      },
+      "counts": {
+        "fields": {
+          "selected": 11,
+          "verified": 11
+        },
+        "longmore": {
+          "selected": 136,
+          "verified": 136
+        },
+        "longstd": {
+          "selected": 226,
+          "verified": 226
+        },
+        "range": {
+          "selected": 521,
+          "verified": 521
+        },
+        "stdmap": {
+          "selected": 700,
+          "verified": 700
+        }
+      },
+      "draft_inventory": {
+        "fields": {
+          "answer": 247,
+          "input": 354,
+          "records": 11
+        },
+        "longmore": {
+          "answer": 9060,
+          "input": 13134,
+          "records": 136
+        },
+        "longstd": {
+          "answer": 16056,
+          "input": 19826,
+          "records": 226
+        },
+        "range": {
+          "answer": 9989,
+          "input": 27624,
+          "records": 521
+        },
+        "stdmap": {
+          "answer": 12172,
+          "input": 37764,
+          "records": 700
+        }
+      },
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+      "uses": []
     }
   },
   "original_proof_01": {

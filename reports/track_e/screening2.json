@@ -248,5 +248,44 @@
     "subset": "24610f062dc538dadbb10fd6d9c226236aa95f428127b5825af94451ad2b9d23",
     "retained": 226,
     "uses": []
+  },
+  "longmore": {
+    "offer": {
+      "batch_id": "e-screen-longmore-20261221-01",
+      "distinct_structural": 136,
+      "files": [
+        {
+          "bytes": 511091,
+          "path": "screen.jsonl.gz",
+          "rows": 136,
+          "sha256": "09d8f063eab0bdff5d12bd7325f8a37a0a9ea50620d0ed2fb91abd70e500aa2c",
+          "uncompressed_bytes": 1318912,
+          "uncompressed_sha256": "1fbb7c6113eef443a5f3221dca09d805c3b79046dfefbfb087da67261b861eec"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "677a06be79c0bb8a0bf80a73dd06187faeaad2a0",
+      "projection_sha256": "6a50053c4dbe1c964ac0c51fac3987cf9823eb1803c4566756700526eaaa3880",
+      "roles": {
+        "proof_supervision": 136
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "d5ab5333857b92804e1c765bc56936fa08d2301d5e89fb1d6517a481b99cde37",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "acfdcb8d50e4f8076fa764f8047bea773646fbef4b74494a6cf6d5f19cbf203c",
+    "comparison": "40f56aeb5a639480fe63773c1a1d6bd775ddb236a59fba6bbb85e1e92915fc58",
+    "outcomes": {
+      "screen_negative": 136
+    },
+    "audit_families": 136,
+    "subset": "529093e8f147ee3f0849e35ca32ff43388c5a9766bebea9c27c9695848df9366",
+    "retained": 136,
+    "uses": []
   }
 }
