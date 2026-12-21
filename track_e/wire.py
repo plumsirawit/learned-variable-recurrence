@@ -153,7 +153,10 @@ def manifest(data, offer):
 
 
 def verify_offer(o):
-    exact(o, "batch_id sha256 kind producer_commit offer_commit contract_digest")
+    extra = "" if o.get("kind") == "fixture" else " rights_sha256"
+    exact(o, "batch_id sha256 kind producer_commit offer_commit contract_digest" + extra)
+    if extra:
+        require(matches(HASH, o["rights_sha256"]), "sidecar_pin")
     require(
         matches(BATCH, o["batch_id"])
         and matches(HASH, o["sha256"])
@@ -179,6 +182,14 @@ def receive(path, offer):
             content = read_at(fd, name, item["bytes"])
             require(len(content) == item["bytes"] and digest(content) == item["sha256"], "shard_digest")
             data[name] = content
+        if m["kind"] != "fixture":
+            sibling = os.open("..", os.O_DIRECTORY | os.O_RDONLY, dir_fd=fd)
+            try:
+                side = read_at(sibling, m["batch_id"] + ".rights.json", LIMIT)
+                require(digest(side) == offer["rights_sha256"], "sidecar_digest")
+                data["rights.json"] = side
+            finally:
+                os.close(sibling)
         return m, dict(data, **{"manifest.json": raw})
     finally:
         os.close(fd)

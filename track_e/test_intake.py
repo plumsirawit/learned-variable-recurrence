@@ -197,3 +197,35 @@ class Intake(unittest.TestCase):
 
         with self.assertRaisesRegex(Reject, "columns"):
             self.load(fixture(self.base, "extra", extra))
+
+    def test_unsigned_real_profile(self):
+        batch = fixture(self.base)
+        b, o, policy = batch
+        m = parse((b / "manifest.json").read_bytes())
+        m["kind"] = o["kind"] = "pilot"
+        data = canonical(m) + b"\n"
+        (b / "manifest.json").write_bytes(data)
+        o["sha256"] = digest(data)
+        with self.assertRaises(Reject):
+            self.load(batch)
+        o["rights_sha256"] = digest(b"{}")
+        with self.assertRaises(FileNotFoundError):
+            self.load(batch)
+        side = self.base / "first.rights.json"
+        side.write_bytes(b"bad")
+        side.chmod(0o600)
+        with self.assertRaisesRegex(Reject, "sidecar_digest"):
+            self.load(batch)
+        side.write_bytes(b"{}")
+        with self.assertRaisesRegex(Reject, "unreviewed_pilot"):
+            self.load(batch)
+
+    def test_receipt_identity(self):
+        first = self.load(fixture(self.base))
+        rows = chain(self.root, first["head"])[0]
+        self.assertEqual(rows["rights"]["uses"], [])
+        self.assertEqual(rows["rights"]["status"], "EXCLUDED_FIXTURE")
+        for record in rows["records"]:
+            self.assertNotIn("checks", record)
+            self.assertNotIn("teacher", record)
+            self.assertNotIn("output", record)

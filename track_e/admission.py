@@ -126,5 +126,9 @@ def validate(m, data, offer, policy):
             )
             require((e, a, r) == wanted[e["kind"]], "fixture_mismatch")
         return [(e, a, None) for e, a, r in joined]
+    if m["kind"] == "pilot":
+        from .logic import validate_pilot
+
+        return validate_pilot(m, data, offer, policy, joined)
     # Every new profile must be reviewed before enabling it. No fixture fallthrough.
     require(False, "unreviewed_profile")

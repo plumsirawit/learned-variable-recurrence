@@ -146,7 +146,10 @@ def integrate(root, incoming, offer, policy, loader, parent=None):
             source_revisions=m["source_revisions"],
             evidence_sha256=digest(raw["evidence.json"]),
             audit_sha256=digest(raw["audit.parquet"]),
-            uses=[] if fixture else sorted(accepted),
+            uses=[] if fixture else ["proof_supervision"],
+            upstream_rights=offer.get("rights_sha256"),
+            local_review=policy_id,
+            d2_parent=policy.get("local_parent"),
             release_approved=False,
         )
         snapshot = dict(
