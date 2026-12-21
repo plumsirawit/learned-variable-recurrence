@@ -1,0 +1,454 @@
+{
+  "owner": "zahedi-recurring",
+  "date": "2026-12-21",
+  "policy": "CONTAMINATION.md",
+  "benchmark_preparation": "automated only",
+  "manual_pairs": 0,
+  "score_queries": 0,
+  "model_uses": [],
+  "training_authorization": false,
+  "release_approved": false,
+  "pins": {
+    "math": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+    "mini": "5746b7d6c47855ce1294bed87329618ff7f1bc31",
+    "putnam": "5fb50bbcdc24954889e571005dee91c199384360"
+  },
+  "roster": "all 8743 Mathlib modules except the 3760 positively assigned training files plus both contest inventories",
+  "coverage": {
+    "absent_modules": 0,
+    "loaded_modules": 4983,
+    "math_diagnostic_files": 2276,
+    "math_files": 4983,
+    "math_signatures": 94072,
+    "math_unresolved_files": 833,
+    "mini_diagnostic_files": 12,
+    "mini_files": 488,
+    "mini_signatures": 481,
+    "mini_unresolved_files": 7,
+    "putnam_diagnostic_files": 32,
+    "putnam_files": 672,
+    "putnam_signatures": 640,
+    "putnam_unresolved_files": 32,
+    "typed": 268881
+  },
+  "prefixes": {
+    "mini_ambiguous": 0,
+    "mini_files": 488,
+    "mini_keys": 488,
+    "mini_missing": 0,
+    "putnam_ambiguous": 0,
+    "putnam_files": 672,
+    "putnam_keys": 672,
+    "putnam_missing": 0
+  },
+  "index_reproduced": true,
+  "earlier_serializer_equal_prefix_rows": 79000,
+  "results": {
+    "v6": {
+      "receipt": "b4964cf1f3bea80bc0f62664ace859cd9adc0e4585b3e2212323106978203ed7",
+      "candidate": "1c2507f42ad3182eb32c2c90bc6fb1e08cc8c59c8c033301597838309423f13e",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "formal_lm": {
+          "hold": 7636,
+          "screen_negative": 24563,
+          "target_overlap": 50
+        },
+        "proof_supervision": {
+          "hold": 3015,
+          "screen_negative": 12044,
+          "target_overlap": 15
+        }
+      },
+      "negative_families": 36607,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "init": {
+      "receipt": "12875f40488b865737e064bb6f7f3ea190506477300e4faa734269e6149cb681",
+      "candidate": "5190792bbe98e52e687c2b482482f4c8f96f3c12e0d4ae3e063a104c3dd53024",
+      "audit_families": 300,
+      "audit_members": 303,
+      "objectives": {
+        "context_only": {
+          "context": 11
+        },
+        "proof_supervision": {
+          "hold": 461,
+          "screen_negative": 2938,
+          "target_overlap": 21
+        }
+      },
+      "negative_families": 2901,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "range": {
+      "receipt": "4415d3073514096dca28a7ee8b999bddb62ce69aa8c2399d70f413d847c149b8",
+      "candidate": "d166505e13322da6b844cfa9757119d05a2cead80979c792558b9eab10977d2b",
+      "audit_families": 300,
+      "audit_members": 307,
+      "objectives": {
+        "context_only": {
+          "context": 15
+        },
+        "proof_supervision": {
+          "hold": 296,
+          "screen_negative": 525,
+          "target_overlap": 2
+        }
+      },
+      "negative_families": 521,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "fields": {
+      "receipt": "8d6e1094bce9b0aebdea82d73eaf436fe3d771e6dbbc4766df62f281d23878a3",
+      "candidate": "c6f36ddb1d367d06f7b75811d4dbc88cd997687bc97664860a495bc69333db85",
+      "audit_families": 46,
+      "audit_members": 46,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 123,
+          "screen_negative": 46,
+          "target_overlap": 8
+        }
+      },
+      "negative_families": 46,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    }
+  },
+  "selection": {
+    "additional0": {
+      "all_base_matches": 123,
+      "matched_negative": 35,
+      "proof_supervision": 11
+    },
+    "base": {
+      "formal_lm": 24563,
+      "proof_supervision": 12044
+    },
+    "init": {
+      "all_base_matches": 15,
+      "duplicate_type": 37,
+      "matched_negative": 12,
+      "proof_supervision": 2889
+    },
+    "range": {
+      "duplicate_type": 4,
+      "proof_supervision": 521
+    }
+  },
+  "historical_intersections": {
+    "2": {
+      "fit_hold": 7179,
+      "fit_target_overlap": 47,
+      "source_hold": 7379,
+      "source_target_overlap": 48,
+      "whole_hold": 2866,
+      "whole_target_overlap": 15
+    },
+    "3": {
+      "fit_hold": 7350,
+      "fit_target_overlap": 49,
+      "source_hold": 7553,
+      "source_target_overlap": 50,
+      "whole_hold": 2965,
+      "whole_target_overlap": 15
+    }
+  },
+  "events": [
+    {
+      "job": "synthetic_a",
+      "task": "fixture",
+      "start_utc": "2026-12-21T15:53:09+00:00",
+      "end_utc": "2026-12-21T15:53:10+00:00",
+      "exit": 1,
+      "audit": "79d85fa154c68409d8621aea09c659de1925d8ea1ba2081029014348a15a8bc1",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "synthetic_b",
+      "task": "fixture",
+      "start_utc": "2026-12-21T15:53:30+00:00",
+      "end_utc": "2026-12-21T15:53:31+00:00",
+      "exit": 1,
+      "audit": "08345d5830aad50eea1f4da38581bf7b786828680f817d65daec5a2a2a233c40",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "synthetic_c",
+      "task": "fixture",
+      "start_utc": "2026-12-21T15:53:47+00:00",
+      "end_utc": "2026-12-21T15:54:05+00:00",
+      "exit": 1,
+      "audit": "15e45a318963b049efad352a2471e9c5a117946b7a8d47d95a983d7af830d266",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "synthetic_d",
+      "task": "fixture",
+      "start_utc": "2026-12-21T15:54:18+00:00",
+      "end_utc": "2026-12-21T15:54:25+00:00",
+      "exit": 0,
+      "audit": "bf134c3deec577b9be26a8ec6d859695d6b2d82d656bda9d1c8e18cad6d5e9a1",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "protected_a",
+      "task": "prepare",
+      "start_utc": "2026-12-21T15:56:12+00:00",
+      "end_utc": "2026-12-21T15:56:15+00:00",
+      "exit": 1,
+      "audit": "9356ac916ae41d2df6c1e1f49e024e32841d1afd9fcf7f21dcbdb89d327a5e7e",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "synthetic_e",
+      "task": "fixture",
+      "start_utc": "2026-12-21T15:56:50+00:00",
+      "end_utc": "2026-12-21T15:56:57+00:00",
+      "exit": 0,
+      "audit": "28526df7e74aa0e6647b38472f991c84c1502d798ef66895f73aa193e8b82c51",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "init_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T15:59:35+00:00",
+      "end_utc": "2026-12-21T15:59:37+00:00",
+      "exit": 0,
+      "audit": "2a9921ed89c8d765c10e4f86495370f9fdb735cce0579a00e5749ce6cfc3afdf",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "range_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T15:59:38+00:00",
+      "end_utc": "2026-12-21T15:59:39+00:00",
+      "exit": 0,
+      "audit": "c23342ccf24e67fbc8bb0ca5f5421102a41c2380f55df9599bfd13302b5d346a",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "contest_a",
+      "task": "contest",
+      "start_utc": "2026-12-21T16:03:04+00:00",
+      "end_utc": "2026-12-21T16:03:08+00:00",
+      "exit": 0,
+      "audit": "0b8d45fff73341cd8737a8f4a2ba072c85138f6adb54005303639f9df79f2cee",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "contest_b",
+      "task": "contest",
+      "start_utc": "2026-12-21T16:03:27+00:00",
+      "end_utc": "2026-12-21T16:03:32+00:00",
+      "exit": 0,
+      "audit": "f2df91c317bb33a02bfee10b0a6907d3007cfc9bbd7c2731c2e98b22e49930fa",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "v6_a",
+      "task": "recheck",
+      "start_utc": "2026-12-21T16:03:44+00:00",
+      "end_utc": "2026-12-21T16:03:52+00:00",
+      "exit": 0,
+      "audit": "dd90803cc74baa3beb327ce2a01eb2b3f2d3f055fbb413e6840db377d891a139",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "protected_b",
+      "task": "prepare",
+      "start_utc": "2026-12-21T15:57:11+00:00",
+      "end_utc": "2026-12-21T16:07:10+00:00",
+      "exit": -9,
+      "audit": "88278dd7292145fa1bd3bcb36540682d017cb36e7bc3d6b0a51a0b73dca5cd0f",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "protected_c",
+      "task": "prepare",
+      "start_utc": "2026-12-21T16:00:30+00:00",
+      "end_utc": "2026-12-21T16:08:39+00:00",
+      "exit": -9,
+      "audit": "9d725cb2f25bf3b8ceb246ab34e6f27e1aec5ab3fded8cb65246bd16052cac05",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "protected_d",
+      "task": "prepare",
+      "start_utc": "2026-12-21T16:06:49+00:00",
+      "end_utc": "2026-12-21T16:08:44+00:00",
+      "exit": 0,
+      "audit": "117ba9ffb91cee0dbf169dba98e3ecc2008b3ba6bb046411252d5a292b92c4f9",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "init_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T16:08:57+00:00",
+      "end_utc": "2026-12-21T16:09:12+00:00",
+      "exit": 0,
+      "audit": "c38b8aecbbebe3d45f6cd3020faaaef777b959c1612ce0251c6ea3d27dbd6c24",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "range_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T16:09:12+00:00",
+      "end_utc": "2026-12-21T16:09:26+00:00",
+      "exit": 0,
+      "audit": "f99fb97e90fc5ede5992dd30f258d9888f5fc1f0cad66e8ac674835a09ebed0d",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "linked_a",
+      "task": "recheck",
+      "start_utc": "2026-12-21T16:09:33+00:00",
+      "end_utc": "2026-12-21T16:09:42+00:00",
+      "exit": 0,
+      "audit": "2127ba07466dccb91903888b0d0736cb9cf07e7564aaef55493e9b51f64a21ad",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "protected_e",
+      "task": "prepare",
+      "start_utc": "2026-12-21T16:08:41+00:00",
+      "end_utc": "2026-12-21T16:10:32+00:00",
+      "exit": 0,
+      "audit": "cf684e7531c5197c9fd202acddead5f46d39ceb100c8c2f3c813cda17164f701",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "v6_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T16:09:42+00:00",
+      "end_utc": "2026-12-21T16:10:34+00:00",
+      "exit": 0,
+      "audit": "a3b395cebf717834243cc2c193e2e4eebaa05208d67fb486936e2d2bbf77c9e4",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "subset_a",
+      "task": "selection",
+      "start_utc": "2026-12-21T16:12:00+00:00",
+      "end_utc": "2026-12-21T16:12:03+00:00",
+      "exit": 0,
+      "audit": "099770870093248ec1ec17bc4076305a6848015acac5cd14b24c4a37c81df8bc",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "subset_b",
+      "task": "selection",
+      "start_utc": "2026-12-21T16:12:03+00:00",
+      "end_utc": "2026-12-21T16:12:05+00:00",
+      "exit": 0,
+      "audit": "609d99801af53ae0431c8481b31753abe715c327755e47f3be00482804ed6700",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "fields_a",
+      "task": "intake",
+      "start_utc": "2026-12-21T16:13:51+00:00",
+      "end_utc": "2026-12-21T16:13:53+00:00",
+      "exit": 0,
+      "audit": "a7afdd38b8762e3a7002ff8399827373df75479788a886f929fc7983d85c22ee",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "fields_result",
+      "task": "compare",
+      "start_utc": "2026-12-21T16:13:53+00:00",
+      "end_utc": "2026-12-21T16:14:05+00:00",
+      "exit": 0,
+      "audit": "a5476b5ec1785bed10ea3194658347fc87e9b6de94566a5718985878a74fecb9",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "withfields",
+      "task": "selection",
+      "start_utc": "2026-12-21T16:14:36+00:00",
+      "end_utc": "2026-12-21T16:14:39+00:00",
+      "exit": 0,
+      "audit": "36331a10770acaf167dd6c8449f5802e915075477c6a9c21abb7578c057a9606",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "union_a",
+      "task": "selection",
+      "start_utc": "2026-12-21T16:14:52+00:00",
+      "end_utc": "2026-12-21T16:14:55+00:00",
+      "exit": 0,
+      "audit": "b86fdd28297fb52c2b238660d1cf7e011a9024739c24ca9d3d9f8c82712fd625",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "union_b",
+      "task": "selection",
+      "start_utc": "2026-12-21T16:14:55+00:00",
+      "end_utc": "2026-12-21T16:14:57+00:00",
+      "exit": 0,
+      "audit": "e48d068668963c0b8c9a0be007e7a6a57e7992aa93b6ae7ef0e819c820af460f",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    }
+  ]
+}

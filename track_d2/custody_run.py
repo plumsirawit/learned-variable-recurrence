@@ -1,0 +1,186 @@
+"""Launch a single offline, CPU-only custody job. Never print worker payloads."""
+
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+import shutil
+import json
+from .isolated import BWRAP, PIN, LEAN, TOOLCHAIN, LIBS
+from .night import ROOT, runtime, OUT
+from .guard import check
+from .corpus import sha
+from .frontier import inputs, MANIFEST
+
+Z = ROOT.parent / "lvr-screen-private"
+APP = Path(__file__).resolve().with_name("custody")
+
+
+def active():
+    check()
+    if (
+        any(p.exists() for p in [ROOT / "REVOKED", OUT / "STOP", Z / "STOP"])
+        or shutil.disk_usage(ROOT).free < 150 * 2**30
+    ):
+        raise RuntimeError("stopped")
+
+
+def private(p):
+    if p.resolve() != p or p.stat().st_uid != os.getuid() or p.stat().st_mode & 0o077:
+        raise ValueError("private custody required")
+    return p
+
+
+def run(task, label, *args):
+    os.umask(0o077)
+    active()
+    runtime()
+    if sha(BWRAP) != PIN or not all(
+        re.fullmatch("[a-z][a-z0-9_]{0,48}", a) for a in (label, *args)
+    ):
+        raise ValueError("guard")
+    private(Z)
+    private(Z / "audit")
+    private(Z / "work")
+    dest = Z / "work" / label
+    dest.mkdir()
+    key = Z / "key"
+    if not key.exists():
+        with key.open("xb") as f:
+            f.write(os.urandom(32))
+    mounts = [(APP, "/app"), (private(key), "/key")]
+    if task in ("fixture", "prepare", "contest"):
+        mounts.extend([(private(Z / "build"), "/build")])
+        mounts.extend((s, s) for s in LIBS.split(":") if Path(s).is_dir())
+    if task == "contest":
+        mounts.append((private(Z / "inputs"), "/input"))
+    elif task == "prepare":
+        file = dest / "positive"
+        file.write_text(json.dumps(inputs(MANIFEST)))
+        mounts.extend(
+            [(private(Z / "inputs"), "/input"), (ROOT / "ready/runtime/.git", "/math.git")]
+        )
+    elif task == "compare" and len(args) == 3:
+        mounts.append((private(Z / "build" / "overlap.so"), "/kernel.so"))
+        for a, who in zip(args, ("/index", "/candidates", "/extra")):
+            folder = private(Z / "work" / a)
+            audit = json.loads((Z / "audit" / (a + ".end")).read_bytes())
+            if audit["exit"] != 0 or audit["receipt"] != sha(folder / "receipt.json"):
+                raise ValueError("incomplete")
+            names = {
+                "/index": ["types", "surface"],
+                "/candidates": ["members"],
+                "/extra": ["prefixes"],
+            }[who]
+            for n in names + ["receipt.json"]:
+                mounts.append((private(folder / n), who + "/" + n))
+    elif task == "selection" and len(args) >= 3:
+        tags = ["base", "init", "range"] + ["additional" + str(i) for i in range(len(args) - 3)]
+        (dest / "tags").write_bytes(json.dumps(tags).encode())
+        for label0, who in zip(args, tags):
+            audit = json.loads((Z / "audit" / (label0 + ".end")).read_bytes())
+            folder = private(Z / "work" / label0)
+            if (
+                audit["task"] != "compare"
+                or audit["exit"] != 0
+                or audit["receipt"] != sha(folder / "receipt.json")
+            ):
+                raise ValueError("incomplete")
+            candidate = private(Z / "work" / audit["args"][1])
+            for n in ["receipt.json", "dispositions"]:
+                mounts.append((private(folder / n), "/" + who + "/" + n))
+            mounts.append((private(candidate / "members"), "/" + who + "/members"))
+            mounts.append((private(candidate / "receipt.json"), "/" + who + "/input.json"))
+    elif task == "recheck" and not args:
+        mounts.append((private(Z / "accepted" / "v6links"), "/offer"))
+    elif task == "intake" and len(args) == 1:
+        mounts.append((private(Z / "accepted" / args[0]), "/offer"))
+        mounts.append((ROOT.parent / "lvr-track-e/track_e/digest_offer.py", "/loader.py"))
+    elif task != "fixture":
+        raise ValueError("task")
+    command = [
+        "/usr/bin/prlimit",
+        "--core=0",
+        "--cpu=5400",
+        "--as=68719476736",
+        "--",
+        str(BWRAP),
+        "--die-with-parent",
+        "--new-session",
+        "--unshare-all",
+        "--unshare-user",
+        "--disable-userns",
+        "--cap-drop",
+        "ALL",
+        "--clearenv",
+        "--tmpfs",
+        "/tmp",
+    ]
+    for src, target in [("/usr", "/usr"), ("/lib", "/lib"), ("/lib64", "/lib64"), *mounts]:
+        command += ["--ro-bind", str(src), str(target)]
+    command += [
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--bind",
+        str(dest),
+        "/out",
+        "--chdir",
+        "/out",
+        "--remount-ro",
+        "/",
+    ]
+    for k, v in dict(
+        PATH="/usr/bin",
+        HOME="/tmp",
+        LEAN_SYSROOT=str(TOOLCHAIN),
+        LEAN_PATH=LIBS,
+        LEAN_NUM_THREADS="2",
+        GIT_CONFIG_NOSYSTEM="1",
+    ).items():
+        command += ["--setenv", k, v]
+    command += ["--", "/usr/bin/python3", "-I", "-B", "-S", "/app/" + task + ".py"]
+    audit = Z / "audit" / (label + ".json")
+    data = dict(
+        task=task,
+        args=args,
+        started=time.time(),
+        host=sha(Path(__file__)),
+        lean=sha(LEAN),
+        code={p.name: sha(p) for p in sorted(APP.iterdir()) if p.is_file()},
+        tools={p.name: sha(p) for p in (Z / "build").iterdir() if p.is_file()},
+        manual_pairs=0,
+        scoring=False,
+        student=False,
+    )
+    audit.write_text(json.dumps(data, sort_keys=True))
+    with (dest / "diagnostics").open("xb") as log, subprocess.Popen(
+        command,
+        stdin=subprocess.DEVNULL,
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        env={"PATH": "/usr/bin:/bin"},
+    ) as worker:
+        try:
+            while worker.poll() is None:
+                active()
+                if time.time() - data["started"] > 5400 or (Z / "STOP").exists():
+                    raise RuntimeError("stop")
+                time.sleep(1)
+        finally:
+            if worker.poll() is None:
+                worker.kill()
+            data.update(exit=worker.wait(), ended=time.time())
+            if (dest / "receipt.json").is_file():
+                data["receipt"] = sha(dest / "receipt.json")
+            audit.with_suffix(".end").write_text(json.dumps(data, sort_keys=True))
+    print(task, label, data["exit"], "receipt" in data)
+    if data["exit"] or "receipt" not in data:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    run(*sys.argv[1:])

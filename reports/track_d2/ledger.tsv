@@ -272,3 +272,34 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T06:34:20+00:00	night-current_supply_a	32.86	41.73	0	Coverage and response reuse analysis of v6, all 15074 proof parents
 2026-12-21T06:34:20+00:00	night-current_supply_b	33.13	42.22	0	Reproduced coverage counts and action receipts byte for byte
 2026-12-21T06:35:08+00:00	night-type_control	2.28	2.25	0	Public synthetic constant agreed with producer, six consumer controls yielded five type keys
+2026-12-21T15:53:10+00:00	custody-synthetic_a	1.31	18.48	0	fixture superseded incomplete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T15:53:31+00:00	custody-synthetic_b	1.32	18.56	0	fixture superseded incomplete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T15:54:05+00:00	custody-synthetic_c	18.34	154.72	0	fixture superseded incomplete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T15:54:25+00:00	custody-synthetic_d	6.5	60.0	0	fixture complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T15:56:15+00:00	custody-protected_a	3.49	35.92	0	prepare superseded incomplete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T15:56:57+00:00	custody-synthetic_e	6.49	59.92	0	fixture complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T15:59:37+00:00	custody-init_a	2.49	27.92	0	intake complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T15:59:39+00:00	custody-range_a	1.49	19.92	0	intake complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:02:57+00:00	custody-project_v6	34.01	167.34	0	candidate only CPU measurement
+2026-12-21T16:03:08+00:00	custody-contest_a	4.72	45.76	0	contest complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:03:32+00:00	custody-contest_b	5.69	53.52	0	contest complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:03:52+00:00	custody-v6_a	7.69	69.52	0	recheck complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:07:10+00:00	custody-protected_b	599.53	4804.24	0	prepare superseded incomplete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:08:39+00:00	custody-protected_c	488.99	3919.92	0	prepare superseded incomplete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:08:44+00:00	custody-protected_d	115.16	929.28	0	prepare complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:09:11+00:00	custody-project_links	48.37	220.92	0	candidate only CPU measurement
+2026-12-21T16:09:12+00:00	custody-init_result	15.87	134.96	0	compare complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:09:26+00:00	custody-range_result	13.87	118.96	0	compare complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:09:42+00:00	custody-linked_a	8.87	78.96	0	recheck complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:10:32+00:00	custody-protected_e	110.93	895.44	0	prepare complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:10:34+00:00	custody-v6_result	51.89	423.12	0	compare complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:12:03+00:00	custody-subset_a	2.86	30.88	0	selection complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:12:05+00:00	custody-subset_b	2.85	30.8	0	selection complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:13:29+00:00	custody-pack_a	12.67	21.72	0	candidate only CPU measurement
+2026-12-21T16:13:42+00:00	custody-pack_b	12.9	22.5	0	candidate only CPU measurement
+2026-12-21T16:13:53+00:00	custody-fields_a	1.85	22.8	0	intake complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:14:05+00:00	custody-fields_result	11.87	102.96	0	compare complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:14:39+00:00	custody-withfields	2.86	30.88	0	selection complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:14:55+00:00	custody-union_a	2.85	30.8	0	selection complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:14:57+00:00	custody-union_b	2.85	30.8	0	selection complete, charged ceiling of 8 CPU cores times rounded wall
+2026-12-21T16:16:44+00:00	custody-verify_screened	5.25	7.29	0	candidate only CPU measurement

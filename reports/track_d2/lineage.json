@@ -536,6 +536,20 @@
       "modification": "Outer proof-value boundary for response masking and family keys. Same declaration bytes. Three incomplete source headers omitted.",
       "role": "new untrained candidate",
       "portability_only": true
+    },
+    "screened_v7": {
+      "assessment": "GREEN",
+      "manifest": "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+      "rights": "aff0cc0cb409c5208dc7fa0fa79be1afc38bb59a9da86c844ab37308b59d1827",
+      "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+      "records": "ac9550a66da57e8e3e84bf52ed3fe2f09522fb90c966743e855d70551b71687b",
+      "receipt": "screened7.json",
+      "receipt_sha256": "a676a364be2ac7bba4c4017fef91b1a8dd3230e6b6ef25d115c00a221b21ca4d",
+      "allowlist": "2c32fdf70d6993737b52465373709382f08181bcd4cd277f94f83eb71ce5f3f1",
+      "producer": null,
+      "comment": "Only screened v6 theorem parents and linked segments. Fresh F2 vocabulary. No E student records.",
+      "training_authorization": false,
+      "release_approved": false
     }
   },
   "effective_policy": "green-f2-origin-20261221",
@@ -562,6 +576,10 @@
     "student_visible": false,
     "protected_scoring": false,
     "training_authorization": false,
-    "release_approved": false
+    "release_approved": false,
+    "exposure": "exposure2.json",
+    "audit_sha256": "7b07cdf9703f9659652c8d04f045c03802c96ae26a9316500c8cf1e27c574c3b",
+    "previous_snapshots": "historical only for clean use including tokenizer descendants and seed 29. Rights decisions unchanged.",
+    "exposure_claim": "conservative superset identity, no benchmark membership inference"
   }
 }

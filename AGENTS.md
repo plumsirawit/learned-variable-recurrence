@@ -1,3 +1,7 @@
+## 21 December 2026 · Screened candidate v7
+
+Use [screened v7](reports/track_d2/SCREENED.md) and its verifier for current internal data planning. Earlier snapshots including v6, their vocabulary fits and seed 29 are historical for clean use. Rights restoration remains distinct from contamination review. Only frozen positive candidate handles and roles may select records for the pack. No protected materials or screening features in model, generation or retrieval inputs. Preserve every failed attempt and prior assignment. Keep scoring sealed. No model run or release. Continue recurring automated screening under the amendment below.
+
 ## 21 December 2026 · Recurring custody amendment, effective immediately
 
 The existing zahedi operator is the designated D2/E screening custodian and technical administrator. [Current procedure](reports/track_d2/CONTAMINATION.md) supersedes older administrative gates. Prepare and match answer-free benchmark statements and types only in an isolated deterministic process. Log automated access and any necessary manual review of suspicious answer-free pairs. No screening material in student, training, generation or retrieval paths. No benchmark scoring, optimizing, training campaigns or weight release. Keep uncertainty quarantined and admit only verified GREEN F2 candidates with provenance and a clean screen. Ribeiro owns acquisition and verification. No separate agents, host, appointment, one-shot limit, seven-day window or individual batch approval. Preserve STOPs and hardware limits.

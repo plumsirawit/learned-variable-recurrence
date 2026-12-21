@@ -1,0 +1,94 @@
+{
+  "pack": {
+    "channels": {
+      "definition": {},
+      "segment": {
+        "answer": 138244,
+        "content": 341085,
+        "different_answers": 2208,
+        "fit2048": 2237,
+        "fit4096": 2237,
+        "loss": 140481,
+        "processed": 345559,
+        "records": 2237
+      },
+      "source": {
+        "content": 1872444,
+        "positions": 1897007,
+        "records": 24563
+      },
+      "state": {},
+      "subterm": {},
+      "term": {},
+      "whole": {
+        "answer": 389144,
+        "content": 884402,
+        "different_answers": 9594,
+        "fit2048": 12044,
+        "fit4096": 12044,
+        "loss": 401188,
+        "processed": 908490,
+        "records": 12044
+      }
+    },
+    "checks": {
+      "full_batch_predictions": 1867776,
+      "manifest": "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+      "predictions_per_parameter": {
+        "1000000000": 0.001867776,
+        "126642432": 0.01474842176119928,
+        "46000000": 0.04060382608695652
+      },
+      "rows": 38844,
+      "steps": 19,
+      "tail": 29230,
+      "verified": {
+        "labels": 541669,
+        "recurring": 75257,
+        "segment": 2237,
+        "source": 24563,
+        "whole": 12044
+      }
+    },
+    "code": "cfae205579ccf0c2b061e52e8d43020abffdf7640e83f8e9d1c95f51c0611b20",
+    "dense": 1872444,
+    "fit": 23684,
+    "manifest": "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+    "records": "ac9550a66da57e8e3e84bf52ed3fe2f09522fb90c966743e855d70551b71687b",
+    "release_approved": false,
+    "rights": "aff0cc0cb409c5208dc7fa0fa79be1afc38bb59a9da86c844ab37308b59d1827",
+    "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "track_e_included": false,
+    "training_authorization": false
+  },
+  "verification": {
+    "manifest": "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+    "trees": "33f936a6eee2554c9766da98a24a9067a8bc1d6220521c93c8091495f09c2b97",
+    "code": [
+      "14a3dd5bb7a3dbd4eff5f39ca5246c6a4e94c5199bff7b6940db3cca17c0681f",
+      "33bdaa33875fc3085ac845549b43ab49891ddbdc4bff4b8c491b3d20ae58d393",
+      "8d595192b25b3f5f1fbf1d6411c2b3dcc1d42803a1a8380b9d7c9e3050bfeaa6",
+      "cde33b8f5aee73a8aba6267f0a94defddb61c4feed6d0ab395a073f30672f440"
+    ],
+    "history": "35039a5e71777bcda5ac968b9df483afc5c67b8198830407ab92d5da59f46753",
+    "cuts": [
+      19,
+      20,
+      94
+    ],
+    "cursor": {
+      "completed": 169,
+      "dense": 1897006,
+      "supervised": 149,
+      "labels": 541669
+    },
+    "negative": 36,
+    "positive_only": true,
+    "tail": 29230,
+    "min_labels": 2775,
+    "max_labels": 4256,
+    "weights": false,
+    "training_authorization": false,
+    "release_approved": false
+  }
+}
