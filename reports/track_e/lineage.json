@@ -71,5 +71,23 @@
       "training_authorization": false,
       "release_approved": false
     }
+  ],
+  "producer_staging": [
+    {
+      "revision": "e5b1dc9e9171f6c3b7817e86cc25dcbbba22803a",
+      "scope": "Init and Batteries",
+      "manifest_sha256": "607d8dc6b84e95541786b7d614f9d6bb93fb678369711cbf7d16ab9230f5a410",
+      "producer_reported": true,
+      "consumer_received": false,
+      "submitted": false,
+      "strict": 3420,
+      "strict_types": 3374,
+      "context_only": 11,
+      "uses": [],
+      "status": "pending rights and independent screening",
+      "protected_access": false,
+      "training_authorization": false,
+      "release_approved": false
+    }
   ]
 }
