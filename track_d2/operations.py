@@ -48,9 +48,14 @@ def utc(t):
 def snapshot():
     now = time.time()
     result = dict(utc=utc(now), cutoff=utc(END))
-    for name, folder in (("production", HOME), ("alternative", HOME / "audit")):
+    for name, folder in (
+        ("production", HOME),
+        ("alternative", HOME / "audit"),
+        ("suffix", HOME / "suffix"),
+    ):
         unit = service(name)
         result[name] = unit
+        unit["receipt_present"] = (folder / "receipt.json").is_file()
         path = folder / "status.json"
         if path.exists():
             x = json.loads(path.read_bytes())
@@ -65,11 +70,16 @@ def snapshot():
                         "counts",
                         "checked",
                         "parts",
+                        "attempts",
+                        "wins",
                     ]
                     if k in x
                 }
             )
             unit["cursor_age_s"] = round(now - x["updated"])
+            if name == "suffix":
+                unit["total"] = json.loads((folder / "spec.json").read_bytes())["limit"]
+                unit["remaining"] = unit["total"] - x["checked"]
             if name == "production":
                 unit["remaining"] = x["total"] - x["committed"]
                 unit["shards"] = (x["total"] + CHUNK - 1) // CHUNK

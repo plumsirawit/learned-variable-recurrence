@@ -382,3 +382,8 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T20:40:35+00:00	distribution-census-views	6.04	14.60	0	Verified both stores, interior recovery cursors and three pre-holdout views
 2026-12-21T20:41:26+00:00	parent-queue-delta	1847	12526.32	0	Active, cumulative CPU 34261.33 seconds
 2026-12-21T20:41:26+00:00	alternative-audit-delta	1847	0.44	0	Active, cumulative CPU 8.28 seconds
+2026-12-21T20:56:50+00:00	parent-queue-final	924	6340.573	0	All 2618 reconciled, 40581.903 service CPU seconds including prior deltas
+2026-12-21T20:56:53+00:00	alternative-audit-final	927	0.549	0	41 parts, 8.829 cumulative CPU seconds
+2026-12-21T21:09:18+00:00	suffix-readiness	7.01	8.98	0	Rechecked parent decisions, 41 audit parts, original targets and proof spans
+2026-12-21T21:11:25+00:00	suffix-tests	103	15	0	Allowance including targeted tests, interrupted parallel formatter and single-file retry
+2026-12-21T21:11:38+00:00	suffix-pilot-partial	107	394.97	0	78 of 256 checked, debit subsequent service delta only
