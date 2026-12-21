@@ -26,6 +26,9 @@ WAVE_EVIDENCE = [
     ["k", 11, 3, "009f6c3a5cb5dda48111809026a0da2a89849325f2d165be3d33f444b1e2905b"],
     ["l", 12, 3, "3051580dd0eb4989eb38f4ff9b80c91f5c4237b1b33d10d331ba59be87e67567"],
 ]
+MID = "c12f117a989089adef32b15d9ccac48d51c639e34274c142783a1c3133bd4cf1"
+MID_DRAFT = "73a84e0f3eb2bef9ee571268053f6002fd56bdb7e0cb2540f7ba16b52274047f"
+MID_EVIDENCE = [("n", 14, 3, "9b69e7051e1205fbc04df81467104c55a329bc8e90ed81c3f1f82c1e974b1945")]
 WAVE_ALIASES = {
     "wideorder0": "wideordera",
     "wideorder1": "wideorderb",
@@ -71,10 +74,13 @@ def selected_rows(folder, private, slot, entry, cohort, seen):
 
 
 def run(base, private, accepted, manifest, vocab, dest, profile="domain"):
-    check(profile in ("domain", "wave"))
-    wave = profile == "wave"
-    register, files, start = (WAVES, WAVE_EVIDENCE, 15) if wave else (REGISTER, EVIDENCE, 9)
-    filename = "screening6.json" if wave else "screening5.json"
+    profiles = {
+        "domain": (REGISTER, EVIDENCE, 9, "screening5.json"),
+        "wave": (WAVES, WAVE_EVIDENCE, 15, "screening6.json"),
+        "mid": (MID, MID_EVIDENCE, 31, "screening8.json"),
+    }
+    check(profile in profiles)
+    register, files, start, filename = profiles[profile]
     reg = pinned(Path(__file__).resolve().parents[1] / "reports/track_e" / filename, register)
     trusted = {p for p, _, _ in pinned(manifest, ej.FRONTIER)["inputs"]}
     root = base / "ready/runtime"
@@ -127,7 +133,13 @@ def run(base, private, accepted, manifest, vocab, dest, profile="domain"):
             work,
             dict(register=register, frontier=ej.FRONTIER, profile=profile + "-draft", uses=[]),
         )
-    if wave:
+    if profile == "mid":
+        from .original import REPLAY
+
+        audit = pinned(receipt, MID_DRAFT)
+        check(audit["tool"] == REPLAY and audit["profile"] == "mid-draft" and audit["uses"] == [])
+        check(not audit["differences"] and audit["modules"] == {"ok": len(work)})
+    elif profile == "wave":
         from .original import REPLAY
 
         audit = pinned(receipt, WAVE_DRAFT)

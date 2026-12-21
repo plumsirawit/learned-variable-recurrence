@@ -3300,5 +3300,81 @@
     "status": "candidate",
     "handoff": "462d73c",
     "source_policy": "Original Lean distribution declarations only. Retain upstream attribution, notices, Apache-2.0 grant and exact modifications. No teacher, tokenizer fit, retrieval, training or release grant."
+  },
+  "screening8": {
+    "producer": "295c210",
+    "register": "screening8.json",
+    "sha256": "c12f117a989089adef32b15d9ccac48d51c639e34274c142783a1c3133bd4cf1",
+    "loader": "3055db7b74c1ae44052840809a2715554f92e1892bd47b34e3b854c85e5a2c45",
+    "draft": {
+      "admitted": 0,
+      "evidence": [
+        "9b69e7051e1205fbc04df81467104c55a329bc8e90ed81c3f1f82c1e974b1945"
+      ],
+      "inventory": {
+        "mida": {
+          "verified": {
+            "answer": 191,
+            "input": 122,
+            "records": 4
+          }
+        },
+        "midb": {
+          "verified": {
+            "answer": 102,
+            "input": 125,
+            "records": 2
+          }
+        }
+      },
+      "register": "c12f117a989089adef32b15d9ccac48d51c639e34274c142783a1c3133bd4cf1",
+      "release": false,
+      "replay": "73a84e0f3eb2bef9ee571268053f6002fd56bdb7e0cb2540f7ba16b52274047f",
+      "selection": {
+        "mida": {
+          "hold_pipe": 3,
+          "lexical_pass": 1,
+          "selected": 4
+        },
+        "midb": {
+          "hold_pipe": 1,
+          "lexical_pass": 1,
+          "selected": 2
+        },
+        "midpilot": {
+          "selected": 0
+        }
+      },
+      "uses": []
+    },
+    "post_replay": {
+      "admitted": 0,
+      "inventory": {
+        "mida": {
+          "clean": {
+            "answer": 191,
+            "input": 122,
+            "records": 4
+          }
+        },
+        "midb": {
+          "clean": {
+            "answer": 102,
+            "input": 125,
+            "records": 2
+          }
+        }
+      },
+      "parent": "9159d42ef8790b7c1649de8faebeac903d6c95fbd4bad8af7ca0c505be84f0da",
+      "uses": []
+    },
+    "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "uses": [],
+    "admitted": 0,
+    "training_authorization": false,
+    "release": false,
+    "teacher": null,
+    "review": "Paired replay of original Mathlib declarations on the assigned training frontier. Per-file notices, upstream revisions, Apache-2.0 and original spans checked. Screening only. Separate proof and source grants outstanding.",
+    "recovery_loader": "e7f4b76858650c095eb286b8db3221f89e34e56f32146b89296117ef8abd4416"
   }
 }
