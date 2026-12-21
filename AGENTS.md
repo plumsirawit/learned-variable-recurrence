@@ -1,3 +1,9 @@
+# Track D2 on zahedi
+
+See [D2 scope and limits](reports/track_d2/ROADMAP.md) and [status](reports/track_d2/STATUS.md). Only D2 is active under the separate 21 December owner brief. Do not resume D0/D1. Keep private data, logs, weights and keys outside Git. No additional agents.
+
+---
+
 # Track D engineering
 
 **Closed 20 December 2026 at 23:45 UTC.** [Final report](reports/track_d/FINAL.md). The owner-directed closeout is complete. Prior operating permissions and queue instructions below are historical. Do not resume work without renewed owner authorization. Keep all protected evaluations closed.
