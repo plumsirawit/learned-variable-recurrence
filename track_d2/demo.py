@@ -19,7 +19,7 @@ from torch.nn import functional as fn
 
 from track_d.model import Block, Config, Decoder, parameter_count
 from .corpus import sha
-from .guard import ROOT, check
+from .guard import ROOT, check, require_gpu_admission
 from .release import stamp, verify_checkpoint
 from .release_audit import write
 from .e_stage import verify_pack
@@ -40,6 +40,7 @@ LAST = DENSE + SFT
 
 
 def guard():
+    require_gpu_admission()
     check()
     if (
         os.environ.get("D2_GUARD") != "demo29"

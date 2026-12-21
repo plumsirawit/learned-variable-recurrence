@@ -1,5 +1,12 @@
 # D2 formal-only operating plan · 21 December 2026
 
+## After the [completed feasibility run](demo/RUN.md)
+
+1. Preserve the private seed-29 endpoint and seven rights records. Reuse requires a new decision. The single-run gate is closed. No 1B or follow-on campaign.
+2. Extend GREEN coverage via source-specific reviews and trace provenance. Keep historical exposure, incremental approved families and checked alternative paths distinct. No new-family admissions without owner-approved exclusions.
+3. Prepare independent evaluation with synthetic containment tests and fixed symbolic controls. Keep unresolved families and the full direct pack out of development. No live student scoring under this contract.
+4. Investigate systematic supervised clipping using fixed logs and batch statistics before proposing new training. Require matched verified outcomes for recipe decisions. Prior authorization and planning notes below describe past decisions.
+
 ## Owner authorization · 21 December 2026 02:39 UTC
 
 The owner separately approved **one 126,642,432-parameter feasibility trajectory** after the rights amendment. Earlier suspension applied to the superseded pack. Continue with the [verified direct-only candidate](f2/green_verify.json), its freshly fitted vocabulary, and no Track E alternatives, historical checkpoints, repeated epochs or extra seeds. [Release policy](RIGHTS.md) and prior limits remain in force.

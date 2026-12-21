@@ -106,3 +106,10 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T02:35:38+00:00	f2-green_rebuild	6.05	22.81	0	second clean pack and lineage matched
 2026-12-21T02:36:09+00:00	f2-green_verify	5.2	12.22	0	all masks passed, summary counter overwritten by example ID
 2026-12-21T02:36:23+00:00	f2-green_count	5.28	13.54	0	corrected census and checked 55574 examples
+2026-12-21T02:44:12+00:00	demo29	93.01	249.57	278.24	exact recovery, controlled clipping pause at 154
+2026-12-21T02:44:37+00:00	demo_verify	17.0	37.15	0	pause image integrity and finite state
+2026-12-21T02:44:58+00:00	demo-clip_review	4.76	5.19	0	checked 104 AdamW slots and norm trends
+2026-12-21T02:46:51+00:00	demo29_reviewed	20.7	55.33	61.35	resumed at 154 and completed step 215
+2026-12-21T02:48:58+00:00	demo_complete	15.01	26.77	0	all seven images finite and linked
+2026-12-21T02:49:50+00:00	demo_final_slots	14.31	22.78	0	all seven image counters and moments verified
+2026-12-21T02:50:18+00:00	demo_coverage	1.6	1.59	0	exposure and training-only parent audit

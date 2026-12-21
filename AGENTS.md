@@ -1,4 +1,8 @@
-# Active authorization · single 126,642,432-parameter D2 run
+# Completed D2 run · 21 December 2026
+
+The [one approved 126.64M trajectory](reports/track_d2/demo/RUN.md) ended at step 215. Authorization consumed. Preserve private checkpoints and graph. Read-only inspection permitted within the reservation. No restart, further large run, student scoring, release or 1B training under this decision. GREEN, F2, closed evaluations, independent Track E coordination and all other standing limits continue.
+
+# Historical authorization · single 126,642,432-parameter D2 run
 
 Owner explicitly approved the 126.64M feasibility run after the GREEN amendment. This supersedes prior pending-approval wording for exactly one random seed under the existing budget. Follow the [updated proposal](reports/track_d2/PROPOSAL.md). Fresh, direct-only approved inputs, no inherited states. No previous non-GREEN training route, second seed, protected score, release or 1B run. All other engineering smokes remain at or below 50M. Do not change D0/D1 or any other worktree's training configuration.
 

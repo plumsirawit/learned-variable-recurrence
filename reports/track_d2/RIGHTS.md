@@ -1,5 +1,7 @@
 # Release lineage policy 1 · internal engineering decisions
 
+**Run update.** The [seven demonstrator images](demo/result.json) have private per-image manifests binding processing and training software, the tokenizer node, fit parents, packs, source ancestry and preceding checkpoint. [Index](lineage.json). Direct input authorization was used once. Weight review remains PENDING. Historical snapshots and all unresolved ancestors remain blocked.
+
 Target commercially usable open weights, preferably Apache-2.0 following final rights review. No authorization to release data or weights. These classifications record engineering decisions, without determining legal rights.
 
 | Class | Intake rule |

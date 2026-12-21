@@ -58,10 +58,11 @@ def readiness():
 
 
 def require_gpu_admission():
-    raise RuntimeError('Historical F2 pack blocked by release lineage. No admitted GPU run.')
+    raise RuntimeError('Single demonstrator complete. No admitted GPU run.')
 
 
 def main():
+    require_gpu_admission()
     continuation = sys.argv[1:] == ['demo29-reviewed']
     if not continuation and sys.argv[1:] != ['demo29']:
         require_gpu_admission()

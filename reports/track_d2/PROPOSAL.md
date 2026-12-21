@@ -1,4 +1,6 @@
-# Conditional F2 demonstrator · planning only
+# F2 demonstrator · authorization used
+
+The [single approved trajectory](demo/RUN.md) completed at step 215 after one reviewed pause. The authorization and budgets below record its execution history. No further launch or approval request is pending.
 
 ## Owner authorization · 21 December 2026 02:39 UTC
 

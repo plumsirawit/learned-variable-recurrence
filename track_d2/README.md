@@ -1,5 +1,18 @@
 # D2 release-oriented Green reproduction
 
+## Completed demonstrator · CPU checks only
+
+The single launch and reviewed continuation are closed. Preserve the private run directory, both logs, original environment, rights graphs and inputs. With the pinned environment on zahedi during the reservation, STOP clear and four CPU threads, run the following read-only checks. Compare JSON with [result](../reports/track_d2/demo/result.json), [review](../reports/track_d2/demo/clip_review.json) and [coverage](../reports/track_d2/demo/coverage.json) respectively. Keep the original logs and timing records unchanged. Stop on missing inputs, hash changes, differences or revocation. A successful inspection grants no permission for reuse.
+
+~~~bash
+timeout 180 python -m track_d2.demo_inspect
+timeout 120 python -m track_d2.demo_review
+timeout 120 python -m track_d2.demo_coverage
+python -m unittest track_d2.test_demo
+~~~
+
+## Input reproduction
+
 The [owner rights amendment](../reports/track_d2/RIGHTS.md) supersedes historical builders, the previous pack, vocabulary, checkpoints and their launch commands. The owner subsequently authorized one fresh [126.64M demonstrator](../reports/track_d2/PROPOSAL.md). Use the pinned host environment and training-only restore described below. Only the reviewed GREEN direct release graph may supply run inputs. The Track E pilot stays separate. Do not run old fitting or packing commands.
 
 ## Audit and rebuild

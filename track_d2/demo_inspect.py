@@ -63,10 +63,23 @@ def inspect():
             or any(not torch.isfinite(t).all() for t in params + states)
         ):
             raise ValueError("image state")
+        opt = checkpoint["optimizer"]
+        count = e["step"] if e["step"] <= DENSE else e["step"] - DENSE
+        if (
+            len(opt["state"]) != len(params)
+            or any(group["lr"] != path[e["step"] - 1]["lr"] for group in opt["param_groups"])
+            or any(
+                slot["step"].item() != count or slot["exp_avg_sq"].min().item() < 0
+                for slot in opt["state"].values()
+            )
+        ):
+            raise ValueError("optimizer drift")
         images.append(
             dict(
                 **e,
                 root=root,
+                optimizer_step=count,
+                slots=len(opt["state"]),
                 bytes=(DEST / (name + ".pt")).stat().st_size,
                 parent_sha256=graph[parent]["sha256"] if parent else None,
                 data_review="GREEN",
@@ -74,7 +87,7 @@ def inspect():
                 release_approved=False
             )
         )
-        del checkpoint, params, states
+        del checkpoint, params, states, opt
     if not images or images[-1]["step"] != len(path):
         raise ValueError("missing endpoint")
 

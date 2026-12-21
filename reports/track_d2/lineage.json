@@ -31,6 +31,117 @@
       "receipts": 58,
       "status": "QUARANTINE",
       "uses": []
+    },
+    "demo29": {
+      "dataset": "direct_v2",
+      "data_review": "GREEN",
+      "weight_rights": "PENDING",
+      "release_approved": false,
+      "seed": 29,
+      "initialization": "random",
+      "teacher": null,
+      "track_e_used": false,
+      "result_sha256": "287a1c5ebd11c3abad982e6c3719175b9f798041159e3c0373acbd936ea05bd6",
+      "tokenizer_node": "97dcd5ce6d265a68f504d5bbe4f2d08ad903f462be77d17016779840fc04267d",
+      "manifest": "fe6a7b2c68cd6b88f8881a202a69dbe529c44c5174d9901dbb9a6629fb9d0641",
+      "rights": "4160d5cef181ed89a2b716665b24d59f24ade2f8d19d5bccc72606aa699cfee7",
+      "processing": "a98141ea6206b1665a2e292db779a9e8089cb7c13e6b7742320ae2464b8c6119",
+      "code": [
+        {
+          "git": "8d15d0b875a093cbf4b7ddc1dcac39d1960890de8bd721bc4aa51f1bbd9331b2",
+          "software": "e5c033cba374844d9601275617f26d421f68ef2be84ae57cf975fd6b062aeb21"
+        },
+        {
+          "git": "8867d517f8e1172a16ae16f766da39cd5388b9e6e3c5d5d053fb495f075d207b",
+          "software": "53d2f461b002622cc7f1419e1f21082d915aa2e3c137636364eb17b21356ab06"
+        }
+      ],
+      "images": [
+        {
+          "image": "reference",
+          "step": 16,
+          "sha256": "d01d0172b985e813a6a7eb0dcf1935f675a551563f87d702e93a634510e3314b",
+          "root": "25a893bd96f3a39aa978319d17bfc54585e7b1ff55f51b0695d9d0c53cafe3e4",
+          "parent": null,
+          "parent_sha256": null,
+          "lineage": "2a95ecaa36353a6ff79aae9abda685352e1504acc5990ea6384a52da02436c14",
+          "data_review": "GREEN",
+          "weight_rights": "PENDING",
+          "release_approved": false
+        },
+        {
+          "image": "cut",
+          "step": 8,
+          "sha256": "7e99f0a4a6fc5d82359d53152c32e5f666dbd184aefcc35ce2a30ffade108b4f",
+          "root": "ddc4f6e0b89648acc19eb78c3d9eb6d3cae29d271cb962f763725c877c81ad97",
+          "parent": null,
+          "parent_sha256": null,
+          "lineage": "6465b5834669e5526b700090bf60be49c0f2a497bcaeae5a4fbcecc839ac29ad",
+          "data_review": "GREEN",
+          "weight_rights": "PENDING",
+          "release_approved": false
+        },
+        {
+          "image": "restart",
+          "step": 16,
+          "sha256": "3ca36396917e864de1cda8ce65e8b6cacb115eca9ec233aae9743e999d42b761",
+          "root": "fc175610f0f19b6a04438faf2386d447bd9e83805ce1d7d3e7e1babe7c4881d9",
+          "parent": "ddc4f6e0b89648acc19eb78c3d9eb6d3cae29d271cb962f763725c877c81ad97",
+          "parent_sha256": "7e99f0a4a6fc5d82359d53152c32e5f666dbd184aefcc35ce2a30ffade108b4f",
+          "lineage": "b2c884da7ed9e3412cd231a4206531f70e24b4a687f90107b5b394e87b277611",
+          "data_review": "GREEN",
+          "weight_rights": "PENDING",
+          "release_approved": false
+        },
+        {
+          "image": "step30",
+          "step": 30,
+          "sha256": "e4ad0961024a6677702463be5b0b7f9ae004a1629c44de539bee7d9cf7a51c18",
+          "root": "bc92dadb13aca09195bc16b7ebc8f6d841eab877a33b09f0fc963040f57f21be",
+          "parent": "fc175610f0f19b6a04438faf2386d447bd9e83805ce1d7d3e7e1babe7c4881d9",
+          "parent_sha256": "3ca36396917e864de1cda8ce65e8b6cacb115eca9ec233aae9743e999d42b761",
+          "lineage": "fff5c954722162dfbd36efc746bd927ee30f40c130170fb55b2149154ececa50",
+          "data_review": "GREEN",
+          "weight_rights": "PENDING",
+          "release_approved": false
+        },
+        {
+          "image": "step130",
+          "step": 130,
+          "sha256": "100e3b4078009ce96cf7bcf785898b2b6c8c87e53b1a6b8689bf00a831a037a0",
+          "root": "f17655864eeff5f18e4972677108c4749163e2765c19fa1ca14bc5ea4362cfd7",
+          "parent": "bc92dadb13aca09195bc16b7ebc8f6d841eab877a33b09f0fc963040f57f21be",
+          "parent_sha256": "e4ad0961024a6677702463be5b0b7f9ae004a1629c44de539bee7d9cf7a51c18",
+          "lineage": "3b9b2d818768bf4abe291783b3d146568519cc24e4ef24505c1f5e80b37809b4",
+          "data_review": "GREEN",
+          "weight_rights": "PENDING",
+          "release_approved": false
+        },
+        {
+          "image": "pause",
+          "step": 154,
+          "sha256": "2b8b1df9676148a7b413256323441a44fe8a72dbdae8cd36c80c92722b858899",
+          "root": "dd8e703dafed0d257832a2040fb95f242fcf9f5045585f5f33667cc64c3a1710",
+          "parent": "f17655864eeff5f18e4972677108c4749163e2765c19fa1ca14bc5ea4362cfd7",
+          "parent_sha256": "100e3b4078009ce96cf7bcf785898b2b6c8c87e53b1a6b8689bf00a831a037a0",
+          "lineage": "fd743df305c99bb74f0f7be73e282e3bb787dcbc545de752333f30affe43852d",
+          "data_review": "GREEN",
+          "weight_rights": "PENDING",
+          "release_approved": false
+        },
+        {
+          "image": "completed",
+          "step": 215,
+          "sha256": "40a3a3a66c58f3d1837e72b3cbcbc07ade73f08a000bc3591bed5460be572eb6",
+          "root": "873f62fa96fa4f761c05adffd54bec9b695c655bab9f1860b391fbf6b515a197",
+          "parent": "dd8e703dafed0d257832a2040fb95f242fcf9f5045585f5f33667cc64c3a1710",
+          "parent_sha256": "2b8b1df9676148a7b413256323441a44fe8a72dbdae8cd36c80c92722b858899",
+          "lineage": "292085bdacf2cd56cc01230cbebf5f6102bf384433342507f8e438d369d820bd",
+          "data_review": "GREEN",
+          "weight_rights": "PENDING",
+          "release_approved": false
+        }
+      ]
     }
   },
   "datasets": {
@@ -53,7 +164,14 @@
       "source_grants": "dd533b99557628b48a56e85e48dd31b4997fb8e60d719847ab5ce25834cabd15",
       "upstream_notice_register": "ac25d0b29e97889adc3e047bd4e450ffc88d8374d89c5a3f2deba7c8263564ac",
       "release_approved": false,
-      "training_authorization": false
+      "training_authorization": false,
+      "training_history": [
+        {
+          "run": "demo29",
+          "scope": "one owner-approved feasibility trajectory",
+          "status": "consumed"
+        }
+      ]
     },
     "rejected_pack": {
       "status": "QUARANTINE",

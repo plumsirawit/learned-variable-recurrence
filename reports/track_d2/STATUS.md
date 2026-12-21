@@ -1,5 +1,11 @@
 # D2 · formal-only mathematical learning · 21 December 2026
 
+## Completed · 02:46:51 UTC
+
+The [126.64M GREEN run](demo/RUN.md) finished 30 dense and 185 supervised updates from random initialization. Exact recovery, all seven images and their parent links passed CPU verification. The step-154 clipping pause was reviewed before the final 61 updates. All 185 supervised gradients clipped. Charge 0.0943 GPU-hours including recovery. All GPUs released. The single-run authorization is consumed. No scoring, release or 1B run. Weight review pending.
+
+The [exposure audit](demo/coverage.json) found zero additional GREEN parents in the historical F2 register outside this pack. All 3,385 absent keys remain YELLOW. Keep new families quarantined until an approved exclusion route exists. Neither Track E batch was used. Next priorities are reviewed additional supply, safe evaluation and understanding sustained clipping. All earlier open requests below are historical.
+
 ## Owner authorization · 21 December 2026 02:39 UTC
 
 The owner separately approved **one 126,642,432-parameter feasibility trajectory** after the rights amendment. Earlier suspension applied to the superseded pack. Continue with the [verified direct-only candidate](f2/green_verify.json), its freshly fitted vocabulary, and no Track E alternatives, historical checkpoints, repeated epochs or extra seeds. [Release policy](RIGHTS.md) and prior limits remain in force.
