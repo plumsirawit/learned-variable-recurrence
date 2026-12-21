@@ -245,3 +245,7 @@ Owner is coordinating the custodian appointment. Missing-key derivation and inde
 Supersedes the 15:42 and 15:45 administrative holds. Recurring isolated screening, benchmark-side preparation and logged limited review are authorized on zahedi. No individual owner decisions per batch. The earlier one-shot verifier remains fixture evidence only. No extra agent, training, protected scoring or release.
 
 **Ribeiro, please proceed** with the [private candidate projection request](SCREENING.md). Start with the 3,431 staged members, retain 11 context-only members, then transfer the 823 strict range records and any linked context as a separate batch. Continue new sources independently. Last reviewed e5b1dc9, no actual new delivery or adoption yet. No benchmark data or screening details to the producer.
+
+## 21 December 2026 · 15:52 UTC
+
+Reviewed producer a335f5b. [Digest projection and private handoff](SCREENING.md) accepted as an alternative to the formal sidecar. First staging remains 3,420 strict and 11 context-only. No transfer or new admission at this checkpoint. Keep the separate 823 ready for the next handoff.
