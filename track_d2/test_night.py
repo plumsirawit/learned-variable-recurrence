@@ -135,3 +135,37 @@ class Symbolic(unittest.TestCase):
         for items in ([a], [a, a], [a, check("b", [], "other")], alien):
             with self.assertRaises(ValueError):
                 outcome(dict(status="pass", checks=items))
+
+
+class Typed(unittest.TestCase):
+    def test_agreement(self):
+        from .typed_census import consensus
+
+        self.assertEqual(
+            consensus("abcd", {"a": 0}, {"a": 1, "b": 1, "c": 1}, {"a": 1, "b": 1}),
+            ({"b": 1}, {"a": "disagreement", "c": "unconfirmed", "d": "missing"}),
+        )
+
+    def test_premises(self):
+        from .typed_census import overview
+
+        ids = {
+            "A": dict(module="M", role="dense"),
+            "B": dict(module="N", role="sft"),
+            "C": dict(module="N", role="sft"),
+        }
+        records = {
+            "A": dict(name="a", stop=7, target="one", prior=[]),
+            "B": dict(name="b", stop=1, target="one", prior=[["a", "M"], ["other", "P"]]),
+            "C": dict(name="c", stop=3, target="two", prior=[["b", None]]),
+        }
+        stats, edges = overview(ids, records)
+        self.assertEqual(edges, {"B": ["A"], "C": ["B"]})
+        self.assertEqual(stats["shared_types"], 1)
+        self.assertEqual(stats["distinct_types"], 2)
+        self.assertEqual(stats["pairs"]["outside_confirmed_graph"], 1)
+        self.assertEqual(stats["roles"]["sft"]["with_same_role"], 1)
+        for dep in (["b", None], ["c", None], ["c", "N"]):
+            records["B"]["prior"] = [dep]
+            with self.assertRaises(ValueError):
+                overview(ids, records)

@@ -149,3 +149,13 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T03:32:54+00:00	night-iso_descendant_bound	0	8091	0	upper bound for missing child CPU seconds, ceiling of 6*(52.68+1298.58+1.05) less 23.66 charged wrappers
 2026-12-21T03:34:05+00:00	night-symbolic_report	0.35	0.31	0	v3 identity and fixed symbolic reconciliation, 512 training controls
 2026-12-21T03:38:28+00:00	night-paired_extra	313.57	1541.56	0	205 hidden types matched structurally after renaming, 32 sentinels passed
+2026-12-21T03:39:31+00:00	night-compile_scope	2.02	1.98	0	namespace-qualified probe build
+2026-12-21T03:40:19+00:00	night-scope_pilot	8.49	17.5	0	four originally ambiguous modules, 340 checked and five controls
+2026-12-21T03:42:09+00:00	night-fresh_pilot	48.8	48.32	0	32 fresh cold structural controls passed, exact namespace variant
+2026-12-21T03:44:00+00:00	night-option_pilot	26.36	26.2	0	six failures reproduced under default and three Mathlib options on stdin
+2026-12-21T03:45:34+00:00	night-module_pilot	50.78	50.47	0	all six files succeed at canonical paths under both profiles, fail both on stdin
+2026-12-21T03:45:55+00:00	night-compile_project	3.4	3.38	0	stopped at unavailable Options method
+2026-12-21T03:46:03+00:00	night-compile_project2	2.28	2.21	0	built project-path and module-specific structural variant
+2026-12-21T03:46:25+00:00	night-dense3a	764.32	4530.68	0	14405 dense chains and 33131 audit steps before repeat and environment review
+2026-12-21T03:47:20+00:00	night-manual_reserve1	0	600	0	conservative reserve for untimed single-core diagnostic rechecks, compiler explorations, code checks and tests to this point
+2026-12-21T03:47:08+00:00	night-project_pilot	29.9	29.76	0	403 structurally verified at canonical module identity, 340 overlapping controls exact

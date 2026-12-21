@@ -1,0 +1,17 @@
+{
+  "lineage": "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f",
+  "inputs": "26ae098fdc39459754ca71829177ba5755db6fd3021c0a6c792e8b2c42b66e32",
+  "implementation": "4b62a044f52edea5e2f0aea0874caab866bc291596385611c42686ee7197433e",
+  "source": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+  "flags": [
+    "-DautoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-Dpp.unicode.fun=true"
+  ],
+  "project": "6d5702fcc7a9677f3cb06c0121f573795c9679b567cf1d589a82c45affb1aa1c",
+  "rows": "b0e80bcf228863781563d6946d3517498effed4b823052f16ca8512f4e379ca1",
+  "uses": [],
+  "counts": {
+    "0101": 6
+  }
+}
