@@ -39,6 +39,16 @@ attempt exceeded 20 min. On the GPU after the C0 searches it costs an estimated 
 × 2 seeds. That fits inside C0's remaining 36 GPU-h budget (projected use ≈ 34.4). I'll run it right after the last C0
 search, before publishing the verdict, and report it here.
 
+**Result (21 Dec 17:20, GPU, 400 dev examples, 2 seeds):**
+
+| r | 1 | 2 | 3 | 4 | 6 | 8 | 12 |
+|---|---|---|---|---|---|---|---|
+| greedy EM (s1 / s2), % | 6.25 / 5.25 | 7.25 / 6.75 | 7.25 / 7.5 | 7.5 / 7.75 | 7.25 / 6.75 | 6.5 / 6.5 | 4.5 / 5.5 |
+| outputs identical to r = 3 (s1 / s2) | .24 / .23 | .50 / .47 | 1 / 1 | .58 / .56 | .37 / .34 | .29 / .24 | .15 / .12 |
+
+EM is flat from r = 2 to 6 and declines beyond. The outputs nevertheless change substantially with depth, so extra
+iterations re-sample rather than refine.
+
 ## 3. Search cost at r = 3 vs r = 6
 
 S3, 710 theorems, 120 s per-theorem clock. r = 2 is pending (it is the last C0 search).

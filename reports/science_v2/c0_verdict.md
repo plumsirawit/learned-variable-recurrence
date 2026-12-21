@@ -94,7 +94,15 @@ Details are in reports/science_v2/r_depth_diagnostics.md.
 
 **Also:**
 - **r = 2 ties r = 3** (132.5 each) at 25% less inference compute; r = 2 also gets more expansions in the clock.
-- **Greedy exact match by depth** (400 dev examples): running at publication time (gpucoord ticket sv2c0-rdiag-greedy, started 16:38); appended here when done.
+- **Greedy exact match by depth** (400 dev examples): done 17:20; ≈ 0.7 GPU-h, so the C0 total is ≈ 35.7 of 36.
+  - Mean EM over 2 seeds on 400 dev examples, by r: 1 → 5.75%, 2 → 7.0, 3 → 7.4, 4 → 7.6, 6 → 7.0, 8 → 6.5,
+    12 → 5.0. The standard error is about 1.3 pts per seed.
+  - **Flat from r = 2 to 6, declining beyond.**
+  - Depth nevertheless changes the outputs a lot. Only 57% (r = 4), 35% (r = 6) and 13% (r = 12) of greedy outputs
+    are identical to those at r = 3.
+  - **Reading:** extra iterations re-sample rather than refine. This is consistent with the drift diagnosis.
+  - I also ran a ~1-minute, 100-example GPU smoke test outside gpucoord before the ticket, a minor process
+    deviation.
 
 ## 5. Confounds to state with these results
 
