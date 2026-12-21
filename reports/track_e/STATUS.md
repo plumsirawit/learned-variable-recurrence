@@ -37,3 +37,17 @@ Owner confirms no blind register. Keep unresolved families quarantined. Provided
 Owner amendment in force. Reviewed the [fixture offer](https://github.com/plumsirawit/proto-lean-corpus/blob/33660c9/docs/track_e/STATUS.md) and producer 585049a. Fixture remains synthetic only. Received deposit, validation pending. **Producer requirement for every real batch** · provide a private, digest-bound rights manifest with per-upstream-work revision and file or span identity, author, license ID, notice and attribution references, terms and modification history, permitted uses, known objections, parent source and proof links, and every teacher revision, generation and terms receipt. Distinguish original and derived rights. Supply hashes of actual evidence with a way to verify it. For the pilot a separate private sidecar bound to the offer digest is acceptable. Please keep it outside the fixed wire inventory unless announced in the profile.
 
 The owner requires only reviewed GREEN ancestry for any tokenizer, training, retrieval, distillation or generated supervision. The integration boundary checks source-level rights separately for every project including MathCorpus. Top-level dataset terms alone do not clear inputs. Keep YELLOW inventory separate and RED outside the release pipeline. No unresolved families or licenses. No retroactive clearance of old assets. See AGENTS.md.
+
+## 2026-12-21 02:25 UTC · Accepted fixture only
+
+**e-fixture-20261221-01** from offer 33660c9fef6549cedc624b570673f90d31d48a7f, producer 585049a0b59d16ff08d2a9be152fb41eee692229, interface as above, wire 40dc35c2be2ec7e4a5085245e5d8d6f6b7bd0dbec899a305e5808a8cd101922b. Exact manifest `78de6d0e91a0bbd8a5c0b6d580d403ebd18b0226108f41cc959328f8b0abdb52`, 15,227 bytes received. [Loader 87121c8](https://github.com/plumsirawit/learned-variable-recurrence/tree/87121c8/track_e) independently reconstructed all expected fields and repeated four fixed Lean checks per build, including the two-goal transition. Two empty stores produced identical head `a013f2bbe961500ef6b8f8e94fb63df5d6a8ca8f3c993e745015edec3ba59806`. Total 1.56 wall seconds, 1.53 CPU seconds, zero GPU. Seven tests passed, including rehashed mutations and interrupted writes.
+
+| Fixture use | Accepted | Rejected | Student admission |
+|---|---:|---:|---:|
+| Source | 0 | 0 | 0 |
+| Search statement | 1 | 0 | 0 |
+| Proof | 1 | 0 | 0 |
+| Segment | 0 | 0 | 0 |
+| Transition | 1 | 0 | 0 |
+
+Machine status EXCLUDED_FIXTURE. Zero D2 adoption. Reviewed upstream 038ada7 and the positive-logic-v1 proposal. Proceed with the three-identity pilot, independent sidecar hash and exact proof and environment evidence. All six checks per parent required. No larger expansion or new family authorization.
