@@ -58,6 +58,8 @@ def readiness():
 
 
 def main():
+    if sys.argv[1:] != ['f2']:
+        raise RuntimeError('only F2 rehearsal is authorized')
     check()
     os.umask(0o077)
     lock = (ROOT / 'gpu.lock').open('a')
@@ -85,7 +87,7 @@ def main():
         env = dict(os.environ, D2_GUARD='active', CUDA_VISIBLE_DEVICES='0,1,2', OMP_NUM_THREADS='2',
                    OPENBLAS_NUM_THREADS='1', CUBLAS_WORKSPACE_CONFIG=':4096:8',
                    CUDA_CACHE_PATH=str(ROOT/'cuda'), TORCH_HOME=str(ROOT/'torch'))
-        process = subprocess.Popen([sys.executable, '-m', 'track_d2.suite', *sys.argv[1:]],
+        process = subprocess.Popen([sys.executable, '-m', 'track_d2.f2_smoke'],
                                    env=env, start_new_session=True)
         while process.poll() is None:
             check()

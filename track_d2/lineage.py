@@ -1,4 +1,7 @@
 """Count original proof fields after screening. Do not infer human authorship from validity."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from collections import Counter
 import io

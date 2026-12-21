@@ -1,4 +1,7 @@
 """Verify every scheduled span against the source and count actual unique exposure."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from collections import Counter
 import json

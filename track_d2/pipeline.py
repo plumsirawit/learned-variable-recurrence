@@ -1,4 +1,7 @@
 """Private asynchronous manifest smoke. No untrusted strings are executed by Lean."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256

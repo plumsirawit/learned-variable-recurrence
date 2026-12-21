@@ -1,4 +1,7 @@
 """Pinned training-only upstream mirrors. Read no remote dataset scripts."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha1

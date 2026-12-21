@@ -1,4 +1,7 @@
 """Reopen published checkpoints on CPU and check the complete lineage."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 import json
 from pathlib import Path

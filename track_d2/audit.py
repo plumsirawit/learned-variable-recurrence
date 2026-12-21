@@ -1,4 +1,7 @@
 """Reconcile private row provenance with encoded spans and exact aligned block counts."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256

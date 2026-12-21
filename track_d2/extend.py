@@ -1,4 +1,7 @@
 """Additional review pool, with source-specific supervised and LM fields."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor

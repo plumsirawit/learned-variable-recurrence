@@ -1,4 +1,7 @@
 """CPU transfer smoke on existing screened v2 human actions only."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 import argparse
 import json
 from pathlib import Path
@@ -22,6 +25,7 @@ def read(path):
 
 
 def transfer(parent, folder, dest):
+    raise RuntimeError("Historical parents disabled under F2")
     torch.use_deterministic_algorithms(True)
     torch.manual_seed(29)
     dest.mkdir(mode=0o700)

@@ -1,4 +1,7 @@
 """Bounded random-init dense rehearsal. DDP ranks share a global packed cursor."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 from contextlib import nullcontext
 from dataclasses import asdict
 import math
@@ -101,6 +104,7 @@ def ordered_mean(model, world):
 
 def fit(path, data, config, device, *, seed, steps, batch, accum=1, rank=0, world=1,
         resume=None, until=None, deterministic=False, factory=Decoder):
+    raise RuntimeError("Historical fit disabled under F2")
     if not 1 <= steps <= 100 or parameter_count(config) > 50_000_000:
         raise ValueError('smoke budget')
     target = steps if until is None else until

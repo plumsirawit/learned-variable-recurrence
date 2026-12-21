@@ -1,4 +1,7 @@
 """No allocation. Forecast a future single reference fit under explicit assumptions."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 import json
 from pathlib import Path
 

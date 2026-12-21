@@ -1,4 +1,7 @@
 """Build common-order 2048+1 LM blocks for owner review. No optimizer or scoring."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from collections import Counter
 import json

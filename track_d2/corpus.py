@@ -1,4 +1,7 @@
 """Build private candidate shards. No external paper is proof supervision."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 import argparse
 import collections
 import gzip
@@ -73,6 +76,7 @@ def batches(seq, n):
 
 
 def train(args):
+    raise RuntimeError("Pre-F2 tokenizer quarantined")
     goals = pairs(args.pairs)
     sample = []
     hold = []

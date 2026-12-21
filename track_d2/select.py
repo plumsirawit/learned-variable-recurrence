@@ -1,4 +1,7 @@
 """Build a private indexed subset. This is a candidate pool, never a training release."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256

@@ -1,4 +1,7 @@
 """Frozen 16k byte BPE trained exclusively on dense records. Rebuild twice."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from collections import Counter
 from hashlib import sha256
@@ -65,6 +68,7 @@ def sample():
 
 
 def tokenizer():
+    raise RuntimeError("Pre-F2 tokenizer quarantined")
     path = W / "bpe/tokenizer.json"
     if sha(path) != evidence("bpe")["sha"]:
         raise ValueError("tokenizer drift")

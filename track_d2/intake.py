@@ -1,4 +1,7 @@
 """Private non-executable text inventory. No code from a downloaded tarball is run."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from collections import Counter, defaultdict
 from itertools import combinations

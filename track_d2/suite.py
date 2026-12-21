@@ -1,4 +1,7 @@
 """One bounded ticket with a 3-rank NCCL group and independent rank-local models."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 import json
 import os
 import sys

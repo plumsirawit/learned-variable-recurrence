@@ -1,4 +1,7 @@
 """Bounded three-rank rehearsal only. Never create a demonstrator here."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from dataclasses import asdict
 import json
@@ -212,6 +215,7 @@ def worker(rank, dest, part, resume, stop, spec):
 
 
 def run(dest):
+    raise RuntimeError("Historical image disabled under F2")
     if os.environ.get("D2_GUARD") != "active" or parameter_count(shape(4096)) > 50_000_000:
         raise RuntimeError("guard required")
     spec = controls()

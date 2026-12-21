@@ -1,4 +1,7 @@
 """Count a hypothetical single student. Does not allocate a model."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 import json
 from track_d.model import Config, parameter_count

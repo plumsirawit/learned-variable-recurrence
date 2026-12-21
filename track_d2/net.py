@@ -1,4 +1,7 @@
 """Count statement keys and distinct answer bodies. Priority affects marginal yield."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from collections import Counter, defaultdict
 import json

@@ -1,4 +1,7 @@
 """Trusted training-only harness controls. Never read a held-out family."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor

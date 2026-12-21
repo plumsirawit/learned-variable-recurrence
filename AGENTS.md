@@ -1,3 +1,9 @@
+# Owner amendment effective 21 December 2026
+
+D2 uses Hypothesis B and representation F2 exclusively. Read the [owner-approved E scope](https://github.com/plumsirawit/learned-variable-recurrence/blob/8eb0536fc54a871cfb88c85706e57f306809d48a34e217c87d5e6b7eb69d1e0b/reports/track_e/README.md), [D2 status](reports/track_d2/STATUS.md) and [roadmap](reports/track_d2/ROADMAP.md). E is planning only. D2 owns the student tokenizer, training and evaluation. All prior D2 training images, model states, vocabulary, nonformal materials and designs are quarantined. Never resume, distill or fit on them. Preserve prior evidence. Reuse eligible raw Lean only after new screening. Student-visible content at every stage including masked prompts and retrieval is formal Lean, meaningful identifiers, fixed structural controls or numeric feedback exclusively. No prose, comments, documentation, instructions, free diagnostics, teacher traces or non-Lean programming. No language controls. Start every new student from random initialization.
+
+Existing reservation, STOP, sealed evaluation, privacy and no-delegation limits apply. Bounded engineering smokes up to 50M only. No substantive demonstrator, 1B model, Track E activation or release. D0 and D1 closed. Leave main and Claude's environment untouched.
+
 # Track D2 on zahedi
 
 See [D2 scope and limits](reports/track_d2/ROADMAP.md) and [status](reports/track_d2/STATUS.md). Only D2 is active under the separate 21 December owner brief. Do not resume D0/D1. Keep private data, logs, weights and keys outside Git. No additional agents.

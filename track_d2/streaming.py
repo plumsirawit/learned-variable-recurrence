@@ -1,4 +1,7 @@
 """Materialize an auditable shuffled candidate stream, for throughput only."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 from contextlib import ExitStack
 import hashlib
 import json

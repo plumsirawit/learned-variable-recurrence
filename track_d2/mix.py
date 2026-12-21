@@ -1,4 +1,7 @@
 """Deterministic stream with an index back to each exact private input row."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 
 from collections import Counter, defaultdict
 from hashlib import sha256

@@ -1,4 +1,7 @@
 """Separate screened Lean state actions and quarantined prose. Little-endian uint16."""
+if __name__ == "__main__":
+    raise SystemExit("Retired before F2. See reports/track_d2/STATUS.md.")
+
 import argparse
 import collections
 import json
@@ -16,6 +19,7 @@ BOS, RESPONSE, EOS, PAD = range(16380, 16384)
 
 
 def tokenizer(path):
+    raise RuntimeError("Pre-F2 tokenizer quarantined")
     if sha(path) != TOK:
         raise ValueError('tokenizer identity')
     return Tokenizer.from_file(str(path))
