@@ -54,5 +54,22 @@
     "admission.py": "7a5078828e0b0736c46ce671066774547211897e12f57373c0d08ca3432c1b1a"
   },
   "d2_review": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
-  "historical_withdrawal": "d2d38c2"
+  "historical_withdrawal": "d2d38c2",
+  "profiles_under_review": [
+    {
+      "producer_review": "e718a730340fbf7bed1a830abdc99e57f527d41a",
+      "profile": "track-e/direct-generation-profile-v1",
+      "profile_sha256": "29543dc3efcf9a8264acf19f03da7ab3415c5218a6922123345b7705705ebf7b",
+      "method": "direct_codex_assisted",
+      "target_membership_matches": 4,
+      "candidate_body_bytes": 394,
+      "decision": "YELLOW",
+      "reason": "applicable direct output-use terms unresolved",
+      "received_proofs": 0,
+      "accepted_proofs": 0,
+      "uses": [],
+      "training_authorization": false,
+      "release_approved": false
+    }
+  ]
 }
