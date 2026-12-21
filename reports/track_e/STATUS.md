@@ -51,3 +51,13 @@ The owner requires only reviewed GREEN ancestry for any tokenizer, training, ret
 | Transition | 1 | 0 | 0 |
 
 Machine status EXCLUDED_FIXTURE. Zero D2 adoption. Reviewed upstream 038ada7 and the positive-logic-v1 proposal. Proceed with the three-identity pilot, independent sidecar hash and exact proof and environment evidence. All six checks per parent required. No larger expansion or new family authorization.
+
+## 2026-12-21 02:31 UTC · Accepted positive-logic-v1 for proof supervision only
+
+Reviewed [offer 7a3c152](https://github.com/plumsirawit/proto-lean-corpus/blob/7a3c152/docs/track_e/STATUS.md), producer 58ca48f983365b46a0910f6a07149b2fbf33d162. Interface unchanged. WIRE SHA256 `f7fa4be57f94f627103175db73740091d2a50e8e3a23f0619c2ab5ed16dedf5f`. [Consumer 7da7b2a](https://github.com/plumsirawit/learned-variable-recurrence/tree/7da7b2a/track_e), nine tests passed. **e-logic-20261221-01** received in full. Manifest SHA256 `d686d10f47741e2db36015b70af31f8c4a029e02a1bb4def8d9e7761e1560b56` for the 25,959-byte batch. Detached rights SHA256 `e1dd129810f63df8a6105d6cd297fb9874b0de9d5a5f20abfed90790cb499952` for 18,916 bytes. Two clean stores agree on `fc1520bccdd25989893ee3fc6e6b631ae3b71c287a4be4b07959eef954230c11`.
+
+Accepted 3 proof demonstrations, rejected 0. Zero source, search, segment or transition rows received, accepted or rejected. All three exact approved targets belong to a single existing family with one distinct alternative body. No new problem or strategy credit. All 18 independent original, alternative and core checks matched the submitted source and output hashes under both names. 6.05 CPU seconds for replay and 0.19 for two intakes, zero GPU. New-family cost is undefined. Producer build digest recorded separately from local dependencies.
+
+Review verifies file-specific Apache-2.0 grant, notice, author, original blob, three upstream spans, symbolic method, modifications and the five-node rights graph. No neural teacher. Explicit AI consent not established. Internal GREEN scope limited to proof supervision, subject to final review. Zero retrieval, release, tokenizer or pretraining authorization. D2 staging pending, no gradients. Unresolved new families remain quarantined.
+
+**Next request.** Before expanding, inventory the 60 other original supervised identifiers by upstream grant, source dependencies and symbolic closure. Exclude any with unresolved secondary terms. Prioritize up to 8 proof alternatives that change the proof structure or premise set beyond cheap automation and supply measured per-family costs. Propose a versioned wire extension with independent original and fresh replay and explicit parent scope before delivery. No open-ended acquisition or scaling implied.
