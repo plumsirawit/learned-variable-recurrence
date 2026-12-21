@@ -112,7 +112,7 @@ def ranks(raw):
     return (counts.cumsum() - (counts + 1) / 2)[inverse]
 
 
-def compare(steps, schedule, controls, packed, independent=False):
+def compare(steps, schedule, controls, packed, independent=False, *, expected_labels=712212):
     if len(steps) != len(schedule):
         raise ValueError("update count")
     census = Counter(map(tuple, chain.from_iterable(schedule)))
@@ -148,7 +148,7 @@ def compare(steps, schedule, controls, packed, independent=False):
         pad.append(used)
         launches.extend(work)
         total.append(sum(map(labels, step)))
-    if any(census.values()) or sum(total) != 712212:
+    if any(census.values()) or sum(total) != expected_labels:
         raise ValueError("loss label census")
     return dict(
         order=stamp(steps),

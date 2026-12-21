@@ -239,7 +239,7 @@
       "trained": false
     },
     "direct_v3": {
-      "assessment": "GREEN",
+      "assessment": "QUARANTINE",
       "scope": "internal",
       "manifest": "4ee45a30553171191db8581dbf3237359f64bb9babd8b50cd33c3ed402992261",
       "rights": "e145296c1c8d5d79c9a54f4d6b4ef38c07d12f2b039e86cce4d4631de025c11a",
@@ -249,15 +249,12 @@
       "origin_screen": "39f9cae41dc98f421551373e5761eabfda01c228071ffba27eaf41b22459edb4",
       "source_grants": "dd533b99557628b48a56e85e48dd31b4997fb8e60d719847ab5ce25834cabd15",
       "upstream_notice_register": "879cfcf10625da2f8d1cdc3478d8374f60fe4b29fc0dcd2d5615908cf57d77ca",
-      "reviewed_uses": [
-        "dense_tokenizer_fit",
-        "dense_pretraining",
-        "whole_and_segment_supervision"
-      ],
+      "reviewed_uses": [],
       "teacher": null,
       "trained": false,
       "training_authorization": false,
-      "release_approved": false
+      "release_approved": false,
+      "hold": "night/history_hold.json"
     },
     "e_logic_v3": {
       "pins": {
@@ -277,12 +274,11 @@
       "new_statements": 0,
       "answers": 6,
       "loss_labels": 9,
-      "status": "GREEN",
-      "uses": [
-        "supervision"
-      ],
+      "status": "QUARANTINE",
+      "uses": [],
       "trained": false,
-      "release_approved": false
+      "release_approved": false,
+      "hold": "night/history_hold.json"
     }
   }
 }

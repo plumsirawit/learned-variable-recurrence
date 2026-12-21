@@ -1,3 +1,5 @@
+> **04:18 UTC · 21 December 2026 · [Direct v3 withdrawn](night/HISTORY.md).** Historical contribution credits require review. Block the source, tokenizer, fit, packs, local E decision and tokenized projection. Preserve private evidence for audit. No v3 weights exist. Seed 29 remains quarantined. No active training or scoring authorization. Require fresh source evidence, objective-specific rights and exclusion review for any successor. Earlier descriptions below are historical.
+
 > **RETIRED · PRE-F2 EVIDENCE ONLY.** Superseded by the 21 December owner directive. No proposal, recipe, experiment, transfer, training or evaluation in this archive is active. Preserve for audit only.
 
 # D2 training data register · 21 December 2026

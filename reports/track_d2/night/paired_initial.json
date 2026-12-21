@@ -1,0 +1,24 @@
+{
+  "lineage": "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f",
+  "inputs": "26ae098fdc39459754ca71829177ba5755db6fd3021c0a6c792e8b2c42b66e32",
+  "implementation": "4b62a044f52edea5e2f0aea0874caab866bc291596385611c42686ee7197433e",
+  "source": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+  "prefix_logs": [
+    "97eb091b42b9dc048b3e58c0e5ccff49a15ceb80de0c41001bf38a486187a8fa",
+    "9d9d71436c6c4a6f476850aa48b79ca434fc1446a536a2a044bfabcf20f8273e"
+  ],
+  "cohort": "initial",
+  "controls": 32,
+  "cases": 53,
+  "checks": {
+    "pass_to_pass": 32,
+    "error_to_pass": 10,
+    "inspection_mismatch_to_pass": 4,
+    "error_to_fresh_error": 3,
+    "inspection_mismatch_to_type_changed": 4
+  },
+  "probe": "ae12f8d08c4eeef7b302e5d697bd2b6919073bffb9408b87bc7f800859e30b83",
+  "rows": "f71a8a0a3a5db53b1c0a9b7878c91d46494814af851410eee4af37ce8e82aee2",
+  "code": "7597516f3bb0803cf5c12668ea7117b626de7eb1c7638af22e640bf6ca82de2a",
+  "uses": []
+}

@@ -1,0 +1,92 @@
+{
+  "lineage": "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f",
+  "inputs": "26ae098fdc39459754ca71829177ba5755db6fd3021c0a6c792e8b2c42b66e32",
+  "implementation": "4b62a044f52edea5e2f0aea0874caab866bc291596385611c42686ee7197433e",
+  "source": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+  "roles": {
+    "dense": {
+      "total": 31936,
+      "confirmed": 30870,
+      "types": 30851,
+      "repeated_type_groups": 19,
+      "with_reference": 17911,
+      "with_pair": 12882,
+      "with_same_role": 12882
+    },
+    "sft": {
+      "total": 15448,
+      "confirmed": 14895,
+      "types": 14890,
+      "repeated_type_groups": 5,
+      "with_reference": 8218,
+      "with_pair": 6116,
+      "with_same_role": 6116
+    }
+  },
+  "distinct_types": 45740,
+  "shared_types": 1,
+  "shared_parents": {
+    "dense": 1,
+    "sft": 1
+  },
+  "pairs": {
+    "outside_confirmed_graph": 12839,
+    "local": 24560,
+    "dense_uses_dense": 16390,
+    "sft_uses_sft": 8170
+  },
+  "distinct_premises": 14809,
+  "passes": {
+    "target_full": {
+      "receipt": "4a6cd894e82da94f2e73c01bd83b82defdcf3bbf52fcf22b7bbc54e4cc16d835",
+      "modules": {
+        "error": 10,
+        "ok": 2667
+      },
+      "found": 46299
+    },
+    "scope_a": {
+      "receipt": "881fa6f206b031cea3746d500056fc1c260287ed6f4d4b86f02f3626dc856fac",
+      "modules": {
+        "error": 10,
+        "ok": 2667
+      },
+      "found": 47295
+    },
+    "scope_b": {
+      "receipt": "881fa6f206b031cea3746d500056fc1c260287ed6f4d4b86f02f3626dc856fac",
+      "modules": {
+        "error": 10,
+        "ok": 2667
+      },
+      "found": 47295
+    },
+    "project_all": {
+      "receipt": "2cc1d94aed8c04979a0f4267283e479fe63039d6cc348e63b4e36f3689616d4d",
+      "modules": {
+        "ok": 2677
+      },
+      "found": 47384
+    }
+  },
+  "comparison": {
+    "same": 45765,
+    "changed": 1530,
+    "reference_only": 89
+  },
+  "differing_fields": {
+    "target": 1415,
+    "prior": 130
+  },
+  "code": "840512e980ae41455bdba0975458fd8a97fd123f543124df4c2d8aa9b22544be",
+  "recovered": 980,
+  "held": {
+    "missing": 89,
+    "project_changed": 1530
+  },
+  "excluded": "46294c4ba1d8c5e72a0d456ff7a8438075feb44d55b60d8a84075bbde2283c06",
+  "evidence": "a355a74deb5d080074007c42a9588fd02286971252e22c19c976b9a8cdf048af",
+  "edges": "3ee29f5a73ab5de29c9a51fa1de76d2b681bf0bc706e46cb09e1af215d2ee23e",
+  "uses": [],
+  "release_approved": false
+}

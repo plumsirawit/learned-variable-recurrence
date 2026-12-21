@@ -101,7 +101,10 @@ class ReleaseV3(unittest.TestCase):
         self.assertEqual(get("staged3")["tokenizer"], g["tokenizer"])
         self.assertFalse(curr["training_authorization"])
         self.assertFalse(curr["trained"])
-        self.assertFalse({s["direct"], v["manifest"], g["tokenizer"]} & WITHDRAWN)
+        self.assertTrue({s["direct"], v["manifest"], g["tokenizer"]} <= WITHDRAWN)
+        self.assertTrue(set(get("history_hold")["withdrawn"].values()) <= WITHDRAWN)
+        self.assertEqual(curr["assessment"], "QUARANTINE")
+        self.assertFalse(curr["reviewed_uses"])
         self.assertEqual(v["verified"]["labels"], 748131)
 
     def test_model_attribution(self):
@@ -208,3 +211,93 @@ class Drift(unittest.TestCase):
         self.assertEqual(compare(s, c("inst", [1])), "other")
         self.assertEqual(compare(["app", s, s], ["app", p, c("wrong")]), "other")
         self.assertEqual(compare(["str", "x_main"], ["str", "x"]), "other")
+
+
+class ProofGate(unittest.TestCase):
+    def test_decision(self):
+        from .proof_gate import decision
+
+        base = dict(name="a", parent="0" * 64, stop=30, target="type", axioms=[], prior=[])
+        suffix = "_dTwo_" + "0" * 20
+        new = dict(base, name="a" + suffix, stop=30 + len(suffix))
+        check = dict(status="clean", decision="pass", signature=dict(axioms=[], target="type"))
+        display = dict(
+            outcome="pass", checks=[dict(check, source="orig"), dict(check, source="fresh")]
+        )
+
+        def result(item):
+            return decision(base, display, None, dict(status="ok", found=[item]))
+
+        self.assertEqual(result(new), "ok")
+        self.assertEqual(result(base), "fresh_binding")
+        self.assertEqual(result(dict(new, target="other")), "fresh_changed_target")
+        self.assertEqual(result(dict(new, prior=[["x", None]])), "fresh_changed_prior")
+        display["outcome"] = "error"
+        with self.assertRaises(ValueError):
+            result(new)
+
+
+class ActionProjection(unittest.TestCase):
+    def test_direct(self):
+        from .projection import actions
+        from .frontier import digest
+
+        prompt = "theorem τ : True ∧ True :="
+        body = " by constructor\n   all_goals trivial"
+        text = (prompt + body).encode()
+        pos = text.index(b"constructor")
+        start = text.index(b"all_goals")
+        a = dict(
+            start=pos,
+            end=pos + 11,
+            incoming=[1],
+            outgoing=[2, 3],
+            before="private state",
+            after="audit only",
+            action="constructor",
+        )
+        b = dict(
+            start=start,
+            end=len(text),
+            incoming=[2, 3],
+            outgoing=[],
+            before="audit only",
+            after="",
+            action="all_goals trivial",
+        )
+        uid = digest(prompt + body)
+
+        def parse(*steps):
+            return actions(prompt, body, dict(parent=uid, steps=steps))
+
+        items = parse(a, b)
+        self.assertEqual(items[0][2], prompt + " by ")
+        self.assertEqual(items[1][2] + items[1][3], prompt + body)
+        self.assertNotIn("audit", str(items))
+        for invalid in (
+            [a],
+            [b],
+            [a, dict(b, action="sorry")],
+            [a, dict(b, start=start + 1)],
+            [a, dict(b, incoming=[3])],
+        ):
+            with self.assertRaises(ValueError):
+                parse(*invalid)
+
+
+class SyntheticProtocol(unittest.TestCase):
+    def test_fixture(self):
+        from .eval_fixture import exercise
+
+        report = exercise()
+        self.assertFalse(report["approval"])
+        self.assertFalse(report["real_uses"])
+        self.assertEqual(sum(report["negatives"].values()), 49)
+        self.assertEqual(report["boundaries"], 3)
+        arms = report["synthetic_results"]
+        for r in arms.values():
+            self.assertEqual(r["cost"]["duplicate"], 512)
+            self.assertEqual(r["cost"]["error"], 512)
+            self.assertEqual(
+                r["gains"] - r["losses"], r["successes"] - arms["symbolic"]["successes"]
+            )
