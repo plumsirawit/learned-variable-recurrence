@@ -1,0 +1,309 @@
+{
+  "lineage": "7e53884a5e8eb27ee6a79970b1c7f489f965fce2d1941791ee8cc01643dfa1da",
+  "inputs": "205d5494ff93f5d300abab61fe3f4d7590f6e066ff21734ed0d72b2f9b2f6df9",
+  "implementation": "bdad719c4d4b0b35bb4163ee428d9e0f4f78853348c1bff3f3b4f802a5821f4f",
+  "source": "157c4d5d819ec55d133e0278d4a5f209b65449c89c4910fd01493cc02df6ca7e",
+  "manifest": "f5416467dbe8b04323c4929f709f9ca6b6b7cd4c3b4153481601e18ae9908f4c",
+  "typed": "2cc1d94aed8c04979a0f4267283e479fe63039d6cc348e63b4e36f3689616d4d",
+  "chain": "5c1458206d98811767294f97aaf312c4bc21e7f63d0859ab21db3d8bebf1fa8d",
+  "code": "3d3f1e960e655b32d9d58fc1aaeff79e1e35175edd8c4daf5673624576b6d06d",
+  "uses": [],
+  "release_approved": false,
+  "totals": {
+    "recurring_dense": 60174,
+    "source": 16221,
+    "dense_content": 1380517,
+    "definition": 3314,
+    "whole": 7755,
+    "whole_answer": 236692,
+    "segment": 1332,
+    "segment_answer": 77465
+  },
+  "topics": {
+    "CategoryTheory": {
+      "source": 1914,
+      "dense_content": 215160,
+      "definition": 1161,
+      "whole": 244,
+      "whole_answer": 8652,
+      "segment": 43,
+      "segment_answer": 2736,
+      "chain": 83
+    },
+    "Order": {
+      "source": 428,
+      "dense_content": 24558,
+      "definition": 67,
+      "whole": 561,
+      "whole_answer": 11525,
+      "segment": 50,
+      "segment_answer": 2633,
+      "chain": 215
+    },
+    "Analysis": {
+      "source": 1991,
+      "dense_content": 161270,
+      "definition": 112,
+      "whole": 806,
+      "whole_answer": 36710,
+      "segment": 215,
+      "segment_answer": 14096,
+      "chain": 391
+    },
+    "GroupTheory": {
+      "source": 330,
+      "dense_content": 28251,
+      "definition": 69,
+      "whole": 136,
+      "whole_answer": 5483,
+      "segment": 33,
+      "segment_answer": 2196,
+      "chain": 56
+    },
+    "RingTheory": {
+      "source": 1307,
+      "dense_content": 115924,
+      "definition": 141,
+      "whole": 527,
+      "whole_answer": 17519,
+      "segment": 115,
+      "segment_answer": 6373,
+      "chain": 287
+    },
+    "Algebra": {
+      "source": 2941,
+      "dense_content": 201393,
+      "definition": 415,
+      "whole": 1633,
+      "whole_answer": 40935,
+      "segment": 230,
+      "segment_answer": 12201,
+      "chain": 651
+    },
+    "LinearAlgebra": {
+      "source": 951,
+      "dense_content": 83154,
+      "definition": 175,
+      "whole": 516,
+      "whole_answer": 18916,
+      "segment": 113,
+      "segment_answer": 6906,
+      "chain": 272
+    },
+    "Data": {
+      "source": 1339,
+      "dense_content": 99718,
+      "definition": 230,
+      "whole": 798,
+      "whole_answer": 15308,
+      "segment": 74,
+      "segment_answer": 3106,
+      "chain": 281
+    },
+    "MeasureTheory": {
+      "source": 1103,
+      "dense_content": 111960,
+      "definition": 53,
+      "whole": 94,
+      "whole_answer": 4328,
+      "segment": 27,
+      "segment_answer": 1539,
+      "chain": 47
+    },
+    "Tactic": {
+      "definition": 83,
+      "dense_content": 15895,
+      "source": 105,
+      "whole": 142,
+      "whole_answer": 3036,
+      "segment": 7,
+      "segment_answer": 378,
+      "chain": 83
+    },
+    "AlgebraicGeometry": {
+      "definition": 62,
+      "dense_content": 22263,
+      "source": 225,
+      "whole": 60,
+      "whole_answer": 1825,
+      "segment": 13,
+      "segment_answer": 569,
+      "chain": 24
+    },
+    "RepresentationTheory": {
+      "definition": 68,
+      "dense_content": 12081,
+      "source": 163
+    },
+    "ModelTheory": {
+      "source": 36,
+      "dense_content": 2463,
+      "definition": 7,
+      "whole": 84,
+      "whole_answer": 2371,
+      "segment": 17,
+      "segment_answer": 590,
+      "chain": 30
+    },
+    "Geometry": {
+      "source": 307,
+      "dense_content": 23479,
+      "definition": 42,
+      "whole": 156,
+      "whole_answer": 8002,
+      "segment": 50,
+      "segment_answer": 3447,
+      "chain": 75
+    },
+    "Probability": {
+      "source": 504,
+      "dense_content": 54083,
+      "definition": 41,
+      "whole": 154,
+      "whole_answer": 4486,
+      "segment": 16,
+      "segment_answer": 1100,
+      "chain": 76
+    },
+    "Topology": {
+      "source": 1134,
+      "dense_content": 88199,
+      "definition": 238,
+      "whole": 765,
+      "whole_answer": 21448,
+      "segment": 118,
+      "segment_answer": 6782,
+      "chain": 231
+    },
+    "FieldTheory": {
+      "source": 224,
+      "dense_content": 17919,
+      "definition": 27,
+      "whole": 8,
+      "whole_answer": 486,
+      "segment": 5,
+      "segment_answer": 312,
+      "chain": 8
+    },
+    "AlgebraicTopology": {
+      "source": 164,
+      "dense_content": 14788,
+      "definition": 77,
+      "whole": 69,
+      "whole_answer": 2016,
+      "segment": 13,
+      "segment_answer": 676,
+      "chain": 26
+    },
+    "Dynamics": {
+      "source": 59,
+      "dense_content": 5145,
+      "definition": 5,
+      "whole": 31,
+      "whole_answer": 480,
+      "chain": 3
+    },
+    "Control": {
+      "source": 47,
+      "dense_content": 3877,
+      "definition": 27
+    },
+    "Combinatorics": {
+      "source": 299,
+      "dense_content": 22889,
+      "definition": 50,
+      "whole": 344,
+      "whole_answer": 10546,
+      "segment": 75,
+      "segment_answer": 3932,
+      "chain": 166
+    },
+    "NumberTheory": {
+      "source": 200,
+      "dense_content": 22219,
+      "definition": 37,
+      "whole": 265,
+      "whole_answer": 13711,
+      "segment": 73,
+      "segment_answer": 5866,
+      "chain": 158
+    },
+    "Condensed": {
+      "definition": 37,
+      "dense_content": 1402
+    },
+    "InformationTheory": {
+      "source": 95,
+      "dense_content": 7530,
+      "definition": 4
+    },
+    "Computability": {
+      "definition": 63,
+      "dense_content": 14984,
+      "source": 197,
+      "whole": 10,
+      "whole_answer": 372,
+      "segment": 3,
+      "segment_answer": 167,
+      "chain": 7
+    },
+    "SetTheory": {
+      "source": 126,
+      "dense_content": 7741,
+      "definition": 7,
+      "whole": 148,
+      "whole_answer": 5089,
+      "segment": 32,
+      "segment_answer": 1427,
+      "chain": 79
+    },
+    "Lean": {
+      "definition": 6,
+      "dense_content": 389
+    },
+    "Basic": {
+      "source": 32,
+      "dense_content": 1306,
+      "definition": 1,
+      "whole": 45,
+      "whole_answer": 952,
+      "segment": 2,
+      "segment_answer": 75,
+      "chain": 13
+    },
+    "Util": {
+      "definition": 9,
+      "dense_content": 477
+    },
+    "Logic": {
+      "whole": 159,
+      "whole_answer": 2496,
+      "segment": 8,
+      "segment_answer": 358,
+      "chain": 27
+    }
+  },
+  "types": {
+    "dense": 16221,
+    "supervision": 7755,
+    "overlap": 0
+  },
+  "overlap": {
+    "answer_positions_in_dense_32": 165,
+    "answer_positions_recurring_32": 8236
+  },
+  "whole": {
+    "exact_answers": 6292,
+    "largest_exact_group": 529,
+    "normalized_answers": 6249,
+    "first_tactic_or_term_buckets": 65,
+    "term": 4104,
+    "tactic": 3651,
+    "exact_repeated_positions": 6649,
+    "exact_repeated_occurrences": 1463,
+    "chains": 3289,
+    "ordered_syntax_patterns": 812,
+    "largest_pattern": 644,
+    "normalized_final_actions": 2674
+  }
+}

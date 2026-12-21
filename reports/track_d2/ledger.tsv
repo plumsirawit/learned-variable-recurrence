@@ -196,3 +196,20 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-21T04:34:47+00:00	night-views_a	4.21	5.73	0	two v4 views with exact proofs and separate prefix action slices from 1665 multi-step proofs
 2026-12-21T04:34:47+00:00	night-views_b	4.28	5.98	0	second independent projection matched both v4 views
 2026-12-21T04:35:00+00:00	night-view_check	6.51	8.18	0	both v4 projections, mask and rank geometry validated, no model
+2026-12-21T04:37:37+00:00	night-header_build	0.83	0.8	0	failed before use at TSyntax accessor
+2026-12-21T04:37:47+00:00	night-header_build2	1.45	1.36	0	pinned import-boundary parser built
+2026-12-21T04:38:43+00:00	night-context_pilot	6.35	22.28	0	initial 32 invalid for measurement due to private declaration lookup
+2026-12-21T04:39:50+00:00	night-context2_pilot	15.99	85.92	0	explicit module visibility and seven controls, 2 of 128 import-only successful paired checks
+2026-12-21T04:43:56+00:00	night-initial_pilot	15.17	93.94	0	64 of 64 held-out answer displays matched on approved chains, six controls, no model
+2026-12-21T04:46:23+00:00	night-data_recovery	12.01	30.62	0	15 independent CPU loader processes, 3 restarts, all 1400051 dense predictions and 323244 supervised labels, 36 negative controls
+2026-12-21T04:46:56+00:00	night-data_check	2.54	2.53	0	Cross-checked regenerated rank and coverage statistics, identical proof bytes across pack and projection but different tie-breaking row IDs
+2026-12-21T04:47:44+00:00	night-context2_rest	470.38	5203.81	0	7627 remaining detached proof checks, 83 exact matches, 24 changed structural targets, no student use
+2026-12-21T04:48:06+00:00	night-audit4	8.32	12.63	0	Read-only public registry, replication, population, capsule and mask checks, 65 transitive withdrawal tests
+2026-12-21T04:49:06+00:00	night-detached_pilot	11.31	51.13	0	Eight controls, 64 imports-only answer-blind probes, 1 matched and 1 different display
+2026-12-21T04:53:23+00:00	night-supply4a	2.16	2.15	0	Stopped on missing cold key for a project-only dense item before reporting
+2026-12-21T04:53:23+00:00	night-supply4b	2.02	2.01	0	Replication of missing-key stop, no data use
+2026-12-21T04:53:38+00:00	night-supply4c	2.37	2.37	0	Canonical project coverage, 23976 unique typed theorems across both roles, 6292 unique supervised answer bytes
+2026-12-21T04:53:39+00:00	night-supply4d	2.29	2.29	0	Second project coverage and overlap report byte-identical
+2026-12-21T04:53:47+00:00	night-initial_rest	587.47	4561.7	0	3225 remaining answer-blind initial displays matched with exact prefix, no model
+2026-12-21T04:54:15+00:00	night-detached_rest	306.17	2251.92	0	3225 imports-only answer-blind probes, 40 displayed matches and 53 differences, no model
+2026-12-21T04:54:20+00:00	night-context_summary	1.6	1.59	0	Joined six private receipts. 85 of 7755 proofs matched detached. All 3289 root displays paired with exact prefix, 41 imports-only
