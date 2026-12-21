@@ -19,7 +19,13 @@ DOMAIN_DRAFT = "7a0a0e7c4ea51df983a0ef3bcd6c926b6e6698c1de8e75ed76f57968838da0c4
 
 def selection(private, accepted, label):
     reports = Path(__file__).resolve().parents[1] / "reports/track_e"
-    if label == "fields":
+    wave_entries = pinned(reports / "screening6.json", domains.WAVES)
+    wave = label in wave_entries
+    if wave:
+        check(wave_entries[label]["retained"] > 0)
+        draft, jobs, kind = domains.WAVE_DRAFT, ("waves_a", "waves_b"), "wave-draft"
+        slot = list(wave_entries).index(label) + 15
+    elif label == "fields":
         draft, jobs, kind = DRAFT, ("draft_a", "draft_b"), "draft"
         slot = 0
     else:
@@ -32,7 +38,13 @@ def selection(private, accepted, label):
         check(audit["tool"] == REPLAY and audit["profile"] == kind and not audit["uses"])
         ids = set(pinned(private / job / "ids.json", audit["ids"]))
         check(len(ids) == audit["count"])
-    if label == "fields":
+    if wave:
+        check(audit["frontier"] == ej.FRONTIER and audit["register"] == domains.WAVES)
+        reg = wave_entries[label]
+        cohort = domains.sources(private, wave_entries, domains.WAVE_EVIDENCE)[
+            reg["offer"]["batch_id"]
+        ]
+    elif label == "fields":
         reg = pinned(reports / "screening2.json", audit["register"])[label]
         archive = ej.archive(private / "evidence_a", ej.MANIFEST, "crosswalk.json.xz", 3)
         (cohort,) = [c for c in archive if c["batch"] == reg["offer"]["batch_id"]]
@@ -41,7 +53,9 @@ def selection(private, accepted, label):
         reg = entries[label]
         cohort = domains.sources(private, entries)[reg["offer"]["batch_id"]]
     allowed = screen_subset.load(
-        accepted / label, private / f"screening2/additional{slot}.json", reg
+        accepted / domains.WAVE_ALIASES.get(label, label),
+        private / f"screening2/additional{slot}.json",
+        reg,
     )
     check(len(allowed) == reg["retained"] and not reg["uses"])
     return draft, ids, reg, cohort, allowed
@@ -53,7 +67,8 @@ def run(base, private, accepted, frontier, out, vocab, label="fields"):
     records = {
         r["handle"]: r
         for r in digest_offer.validate(
-            reg["offer"], (accepted / label / "screen.jsonl.gz").read_bytes()
+            reg["offer"],
+            (accepted / domains.WAVE_ALIASES.get(label, label) / "screen.jsonl.gz").read_bytes(),
         )
     }
     pins = profile(label)

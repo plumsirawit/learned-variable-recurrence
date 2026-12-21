@@ -71,3 +71,20 @@ class DomainChecks(TestCase):
             for bad in (dict(ids), {"a": "changed"}, {"c": "unknown"}):
                 with self.assertRaises(ValueError):
                     take(bad)
+
+
+class WaveChecks(TestCase):
+    def test_wave_pins_and_aliases(self):
+        from . import domain_replay as dr
+
+        reg = dr.pinned(
+            Path(__file__).resolve().parents[1] / "reports/track_e/screening6.json", dr.WAVES
+        )
+        self.assertEqual(sum(v["retained"] for v in reg.values()), 144)
+        self.assertEqual(len(reg), sum(n for _, _, n, _ in dr.WAVE_EVIDENCE))
+        self.assertEqual(len({dr.WAVE_ALIASES.get(k, k) for k in reg}), len(reg))
+        for k, v in reg.items():
+            self.assertEqual(v["offer"]["batch_id"], f"e-screen-{k}-20261221-01")
+            self.assertFalse(v["uses"])
+            self.assertTrue(v["offer"]["screening_only"])
+            self.assertFalse(v["offer"]["training_authorization"])

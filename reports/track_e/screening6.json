@@ -1,0 +1,590 @@
+{
+  "widetopology": {
+    "offer": {
+      "batch_id": "e-screen-widetopology-20261221-01",
+      "distinct_structural": 422,
+      "files": [
+        {
+          "bytes": 1014583,
+          "path": "screen.jsonl.gz",
+          "rows": 422,
+          "sha256": "8049bb4c62268641fdf56a3d7d87bff625030312fcf98416c7f29e692b61b6d7",
+          "uncompressed_bytes": 2199914,
+          "uncompressed_sha256": "826948c99cc3f81ed840cf7508cbb69bfe6f1f478a1dc109ed2d858ba6b48589"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "dec2b220fb18c0df610b6b066fbfa46d486c1cae",
+      "projection_sha256": "0a888c3e3bbaa017c4fbba98bf4639c7c9decf3427d0425767023dbce62e2c35",
+      "roles": {
+        "proof_supervision": 422
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "7b2c8b43bd9066954aabc990d1c0fe71ec12a7c9f78077c1f5ba4f94676f0bc0",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "9049ab13bd0c2f394c7c0fc875b1db2d6f9d6fb0806bb656bba0db390e307876",
+    "comparison": "0eebda2eebf8e9316ec0b906f6f3bb793b78630963fb08a87e50fd3c1a360a3a",
+    "outcomes": {
+      "hold": 79,
+      "screen_negative": 47,
+      "target_overlap": 296
+    },
+    "audit_families": 47,
+    "subset": "aa061408a3a7ea6a1e0164ddfc53e8b62be5695ff487cdad7dc743d7dd4532e3",
+    "retained": 27,
+    "uses": []
+  },
+  "widecardinality": {
+    "offer": {
+      "batch_id": "e-screen-widecardinality-20261221-01",
+      "distinct_structural": 335,
+      "files": [
+        {
+          "bytes": 966316,
+          "path": "screen.jsonl.gz",
+          "rows": 337,
+          "sha256": "9a32b2a93beb573c4e798393da8a8644d18ac98e2da6c8df8c2bb0b8223f6da5",
+          "uncompressed_bytes": 1988644,
+          "uncompressed_sha256": "a9a149a385f003360338b6602b9a88394ad637dbff6925f328b6033c8e5a1038"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "dec2b220fb18c0df610b6b066fbfa46d486c1cae",
+      "projection_sha256": "736994dc6d5d1b2a9a08c024e0fd8e8e6410c1b497ee1307d1e1136d033c5bb8",
+      "roles": {
+        "proof_supervision": 337
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "c11db15c36ef83704109f150f5b1de6ff71fc9e13c7c315284a8d0013f157afe",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "39f0093233c522e8c9064bfe3af8e61e2f7747f6854e3f23462364292edf0f2b",
+    "comparison": "61e51cc675b6930a4c746e67333e2405b90f5f971bf879fee77cf13a2aee40bc",
+    "outcomes": {
+      "hold": 47,
+      "screen_negative": 60,
+      "target_overlap": 230
+    },
+    "audit_families": 60,
+    "subset": "5ea5eb880afab282f90c45ed61c176e1d24dae6546eeb8e90be53982a7683829",
+    "retained": 14,
+    "uses": []
+  },
+  "wideproducts": {
+    "offer": {
+      "batch_id": "e-screen-wideproducts-20261221-01",
+      "distinct_structural": 369,
+      "files": [
+        {
+          "bytes": 1020161,
+          "path": "screen.jsonl.gz",
+          "rows": 369,
+          "sha256": "f87d845c486da74c96d170cf91029b6eba0bdf62f854663d2b93fc28e2604523",
+          "uncompressed_bytes": 2220870,
+          "uncompressed_sha256": "8ef2f743489365b06639f1eea9a973cc497d0cad99e3b310581c1da1ed2f6b83"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "dec2b220fb18c0df610b6b066fbfa46d486c1cae",
+      "projection_sha256": "13fff82516ddf7d290e5ef6a05643a5c2dfdeb478fa5953eaf48c465ca7b56f7",
+      "roles": {
+        "proof_supervision": 369
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "9d64f047d274b018c8a44c2202ffb1726f7856f49024d8257b3419b37dabf032",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "afeeb8c2897c5b85d2ed06a3c74c7ede088845ea8e3e0463c4294c56f9a0f37f",
+    "comparison": "9b65232bcfd791a1136accf773177ee1c6d6021cd6b9517a3b81a55889f45c9f",
+    "outcomes": {
+      "hold": 128,
+      "screen_negative": 46,
+      "target_overlap": 195
+    },
+    "audit_families": 46,
+    "subset": "9d57c21404a0b63cd240264050fc8153a50a8f7da7aa1bde10e640c3697bd39b",
+    "retained": 14,
+    "uses": []
+  },
+  "wideordered": {
+    "offer": {
+      "batch_id": "e-screen-wideordered-20261221-01",
+      "distinct_structural": 313,
+      "files": [
+        {
+          "bytes": 1225820,
+          "path": "screen.jsonl.gz",
+          "rows": 314,
+          "sha256": "5b73916d64a166dc07efde1c4f34118cfb933417d430709ccfb30c159ee2332a",
+          "uncompressed_bytes": 2787658,
+          "uncompressed_sha256": "99644674d0e8f9c436d108277f25b646b50d3f9f008bdaeaa866c05ad350a0ef"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "dec2b220fb18c0df610b6b066fbfa46d486c1cae",
+      "projection_sha256": "11f795bd7942060385698c2880f867415a18e5742162a84c3a155257a28d2921",
+      "roles": {
+        "proof_supervision": 314
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "d2b62859d8bd88d904a40fff309e40499dbbabd89a25b4ce0344ff47cbbfb71d",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "717cd6f90239be5e8741df0699b495676ac59dfeb83a2044cf73c4c6a9f45785",
+    "comparison": "eb351e48b94088ba6c3244562ce22783de649d96f6f55f7341d790f836832523",
+    "outcomes": {
+      "hold": 84,
+      "screen_negative": 53,
+      "target_overlap": 177
+    },
+    "audit_families": 53,
+    "subset": "4ed3023c80dd689f40966fadb3d5ff7e48e154532540b30d0201a9a980cc8da1",
+    "retained": 11,
+    "uses": []
+  },
+  "widerings": {
+    "offer": {
+      "batch_id": "e-screen-widerings-20261221-01",
+      "distinct_structural": 205,
+      "files": [
+        {
+          "bytes": 644883,
+          "path": "screen.jsonl.gz",
+          "rows": 205,
+          "sha256": "f53ec55cc52be30daffed31dc1faf5e61c55a6959de2083617b691b38b23e544",
+          "uncompressed_bytes": 1320671,
+          "uncompressed_sha256": "6739c422b7e4c2dab46560224e13eff1b15564bfc16e8aecea339db1226b204f"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "dec2b220fb18c0df610b6b066fbfa46d486c1cae",
+      "projection_sha256": "97cdb7d79891316b1ed47e643bec8165fb891e48190a0a7f4ff6eb8124256eee",
+      "roles": {
+        "proof_supervision": 205
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "a9dad697e79c7e77e126fc108de3730087172f7df93ba6e88c3a9cf37b709259",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "2e6bf175f80656d7dfab3944d58ec0a131b9d90f07abfd6138f782726461f3fb",
+    "comparison": "652bd3be56fe75467237399d284c3e6dca06239b84dd3ae2dbb75b97b68cee6c",
+    "outcomes": {
+      "hold": 46,
+      "screen_negative": 40,
+      "target_overlap": 119
+    },
+    "audit_families": 40,
+    "subset": "026e1fe2be78544f705e5c212f65e0bb1a810340e0b08627adcbf9d462f1ffbc",
+    "retained": 9,
+    "uses": []
+  },
+  "wideorder0": {
+    "offer": {
+      "batch_id": "e-screen-wideorder0-20261221-01",
+      "distinct_structural": 289,
+      "files": [
+        {
+          "bytes": 747049,
+          "path": "screen.jsonl.gz",
+          "rows": 289,
+          "sha256": "ff55736c5a4f63426be1eaf34fbf47490f121511a8fa7434828682194084d7f9",
+          "uncompressed_bytes": 1561714,
+          "uncompressed_sha256": "875e57944697e3df51f7644c53b017cfab7c6e55c0224018e382aba485ad83d9"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "dec2b220fb18c0df610b6b066fbfa46d486c1cae",
+      "projection_sha256": "ea56d68a157ba68f03f8dc0041e3b01a2ae1f91fd614f8df403615f3eca6dd33",
+      "roles": {
+        "proof_supervision": 289
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "510e948ae6c5671696edaad093c62110beee3162e9abd8e9fb3092ea66d93119",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "f3933cf9db8055371b5693359cf5037f146b7a09bfdc84f8956432aac4d0cf9e",
+    "comparison": "6ef8607e68d004a5d9658968685c02be26abe009973285669354d80aa7f40955",
+    "outcomes": {
+      "hold": 111,
+      "screen_negative": 71,
+      "target_overlap": 107
+    },
+    "audit_families": 71,
+    "subset": "e4ec482014da10d9d1461a611b95c5a21964e829312c51699231a7ead1d2a00c",
+    "retained": 24,
+    "uses": []
+  },
+  "wideorder1": {
+    "offer": {
+      "batch_id": "e-screen-wideorder1-20261221-01",
+      "distinct_structural": 280,
+      "files": [
+        {
+          "bytes": 803855,
+          "path": "screen.jsonl.gz",
+          "rows": 280,
+          "sha256": "d563c9319d88ebb8532425abbe4fc2ebd7ca115a6240801782606489d56b0c4d",
+          "uncompressed_bytes": 1661099,
+          "uncompressed_sha256": "6a73a930368846bd6a85b3d45dd1a4eca77192e82ee156cb347ca6c99f602e59"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "dec2b220fb18c0df610b6b066fbfa46d486c1cae",
+      "projection_sha256": "518fec625fd58c23c4b68a62213b5881de7e2e51583cd6825a83d4f2b55ffa97",
+      "roles": {
+        "proof_supervision": 280
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "ed3f0a4aa8630937dbe78634be4c8baa0eb950492c2047cd229b264160f742ee",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "42b1951bd8704cbc2bba85c0d94c4096167a6726496c727f69eccef78c945994",
+    "comparison": "0dd4be4ec3e3fc91ec77f07a7c8b527332cb4778e5d5eaa26e40bfc95ca5deaf",
+    "outcomes": {
+      "hold": 34,
+      "screen_negative": 21,
+      "target_overlap": 225
+    },
+    "audit_families": 21,
+    "subset": "d9368043bb5619d367bd273b7eae3d5146479dbf8f37099fd8a6719fd3163d10",
+    "retained": 16,
+    "uses": []
+  },
+  "wideorder2": {
+    "offer": {
+      "batch_id": "e-screen-wideorder2-20261221-01",
+      "distinct_structural": 214,
+      "files": [
+        {
+          "bytes": 624468,
+          "path": "screen.jsonl.gz",
+          "rows": 214,
+          "sha256": "46fd11036a79129df54492f1dc85796211651450915eccf653fe9c55991af6d7",
+          "uncompressed_bytes": 1314081,
+          "uncompressed_sha256": "ee61a43b2b6345ca18f07e572a5e7bfa0815b46fb0b5feea6cb6eadaf9a58318"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "dec2b220fb18c0df610b6b066fbfa46d486c1cae",
+      "projection_sha256": "e8d0373d5c33ba1056b645ba5624bd75610b8e23b83c343a69502a3279cacfc1",
+      "roles": {
+        "proof_supervision": 214
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "d59fe9a52a18116bd3729e0a3c9c983aa059454fea6a6a1346aff8ce38316087",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "fcd1f78c9a2a36decfd05fb4ffd0233496ec5cf64c72b32d7c73d410f18e6a91",
+    "comparison": "f1b245502f341b2e46c8ed38ecf90d920a127c91d8af356025b41b8924625838",
+    "outcomes": {
+      "hold": 41,
+      "screen_negative": 15,
+      "target_overlap": 158
+    },
+    "audit_families": 15,
+    "subset": "83d49150d3dad587217b1840123bedb60d33b4b239ebf5588bd7019256e19379",
+    "retained": 3,
+    "uses": []
+  },
+  "extscalars": {
+    "offer": {
+      "batch_id": "e-screen-extscalars-20261221-01",
+      "distinct_structural": 260,
+      "files": [
+        {
+          "bytes": 852396,
+          "path": "screen.jsonl.gz",
+          "rows": 260,
+          "sha256": "a58b1fc0b16ac85cda8935811e46eae66d9c027151dc4d47354f1e793044ccda",
+          "uncompressed_bytes": 1792316,
+          "uncompressed_sha256": "ca48b81e32661b8987a2b5cbaec70956fdbb51e64defa8f335589c9f9faded14"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+      "projection_sha256": "e443670f8bbb33ebcb9ad975247fc299470c547f123825c4a21a0e4e39232a0c",
+      "roles": {
+        "proof_supervision": 260
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "fc975ed8ed7e7b0e7a32905c776f8eedbfc857b8a731ffb6f165fc626c062327",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "166fc1bcc65075183b5e2e1d29443619b4860a2700f21637cb30e69e327891ee",
+    "comparison": "f92e27c8f36e9bd998e338d527d93ad699d8c030473544c4b7da9b74496b16fe",
+    "outcomes": {
+      "hold": 60,
+      "screen_negative": 30,
+      "target_overlap": 170
+    },
+    "audit_families": 30,
+    "subset": "ffa8305164d0fe11980fd70761c19837651cd426911155288a2d2d1373cc99f3",
+    "retained": 4,
+    "uses": []
+  },
+  "extstructures": {
+    "offer": {
+      "batch_id": "e-screen-extstructures-20261221-01",
+      "distinct_structural": 246,
+      "files": [
+        {
+          "bytes": 657903,
+          "path": "screen.jsonl.gz",
+          "rows": 246,
+          "sha256": "eb9de5e03d833d389b37ba818c7e591330cd2b4c4bdcf080b0fe131fe56cbb63",
+          "uncompressed_bytes": 1349461,
+          "uncompressed_sha256": "46340ce8d32a04ed118c0b4110e29dd12f24f58c7ad2f9b028c8b8b47e963ef9"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+      "projection_sha256": "37f9389d1139f56f2dc9a51fe70607ee7bfe812abd53896891983ede537f2e7e",
+      "roles": {
+        "proof_supervision": 246
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "babcd7d3a8722964319f0815033dce35729ce883916984c88c1b7c0dccba3c3b",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "4d901e7872e8bf93cfc88524ad4e7cedcd49bd17830f6ccc94049f72a8ae4248",
+    "comparison": "823d38b2272b93f8d41240019f8af737c4eb32a405c446173e6b0f7df2a84c4c",
+    "outcomes": {
+      "hold": 55,
+      "screen_negative": 48,
+      "target_overlap": 143
+    },
+    "audit_families": 48,
+    "subset": "a172c3edd30421664cc35cba6da6915192399698e7c0b2719c82fb8ac7853e13",
+    "retained": 13,
+    "uses": []
+  },
+  "extlattice": {
+    "offer": {
+      "batch_id": "e-screen-extlattice-20261221-01",
+      "distinct_structural": 63,
+      "files": [
+        {
+          "bytes": 192061,
+          "path": "screen.jsonl.gz",
+          "rows": 63,
+          "sha256": "dac21628ad4395e465c64ab2696241178056e846488a23c82d8ee19f8a385eca",
+          "uncompressed_bytes": 394663,
+          "uncompressed_sha256": "e1ce1342ec5175b5ef0ce260fa257ba7ab772a99220f0084807172891827358f"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "b73d9d990a791b92656abe7aa15db5d01d009a60",
+      "projection_sha256": "9b7e5f70f45091023e6b42bfb34f83f2d3c7985b383bcae31d419cb7e033a861",
+      "roles": {
+        "proof_supervision": 63
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "07f938fb51570adbc799b2e738524a6b83ed84cf5ec01403b24140bb95541f1a",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "32980070131d54cb255d08b4bec33dac13923d682762690e23f479b65c1a4087",
+    "comparison": "eae35ec2e38200051c0288727f1fbdba8a4a6ba4bd6f7f8112a68a1f0e198385",
+    "outcomes": {
+      "hold": 23,
+      "screen_negative": 8,
+      "target_overlap": 32
+    },
+    "audit_families": 8,
+    "subset": "cc1be2e9f96a39938f8fbe758f9da215cdc7e02f8cc26ca7f708f730254eab60",
+    "retained": 7,
+    "uses": []
+  },
+  "nestpilot": {
+    "offer": {
+      "batch_id": "e-screen-nestpilot-20261221-01",
+      "distinct_structural": 46,
+      "files": [
+        {
+          "bytes": 242514,
+          "path": "screen.jsonl.gz",
+          "rows": 46,
+          "sha256": "d5845ee6d32ba8e38a2a9542bd0c65c66808bf333b24aeb39dca0516abe5977d",
+          "uncompressed_bytes": 493109,
+          "uncompressed_sha256": "593fd28f5116e80700817bf8bef74527ffe22723dee47ebbe2414f8956316d1b"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "22790d250696f1e50d46153d532d3c694561f9f1",
+      "projection_sha256": "6f2ef03b1ac7bae08f8241cd88051ad9b251c5b6ee11e4e0b1bfc4b09e5538e3",
+      "roles": {
+        "proof_supervision": 46
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "e1760c102d60092c6aa466793ff0d1f7fc1e20a600473ed1a23e6db7cccb125a",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "ce7f29edfc480cc61a0e8ab0cc778cd492dad709a4193c7aa903cb46cb2818d6",
+    "comparison": "c48490a1a9a55d19846675411f48f7f0f5d1aca53455a451be5ef138c0147c4c",
+    "outcomes": {
+      "hold": 13,
+      "screen_negative": 1,
+      "target_overlap": 32
+    },
+    "audit_families": 1,
+    "subset": "1acac3662d879b2da65bff7cd2bb7464051146c4a13c9ceaaf42facc796217a5",
+    "retained": 1,
+    "uses": []
+  },
+  "nesta": {
+    "offer": {
+      "batch_id": "e-screen-nesta-20261221-01",
+      "distinct_structural": 56,
+      "files": [
+        {
+          "bytes": 255411,
+          "path": "screen.jsonl.gz",
+          "rows": 56,
+          "sha256": "f616a6353b9ddfc347a049f88efc652e7f4734126d3d274f2c501e813d7023fd",
+          "uncompressed_bytes": 508939,
+          "uncompressed_sha256": "0d939582b36d9baed2b890e4064494d4f51741c19a55093ad4d64086d91c49f4"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "22790d250696f1e50d46153d532d3c694561f9f1",
+      "projection_sha256": "845f76f091000881a1f615ccb9fea4e294092162a90dcdb520304f1ca5fb4599",
+      "roles": {
+        "proof_supervision": 56
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "2d02b74a5fe077f34aed349cb361a285e930652c0558edb6d02c1331967c5c18",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "ffc49892220e12d27a6afd9b6eeba34110bbd47d94e49b0434630bf09267e3be",
+    "comparison": "972da4eba691cb1ce579d4bd6b15f0c474323dda1c84776d2fcdd4cdef8bfa84",
+    "outcomes": {
+      "hold": 14,
+      "screen_negative": 7,
+      "target_overlap": 35
+    },
+    "audit_families": 7,
+    "subset": "f8061adbf57a849005112e4855f1c9604a16aea9f69bbbc8208c6cffb633b7b3",
+    "retained": 0,
+    "uses": []
+  },
+  "nestb": {
+    "offer": {
+      "batch_id": "e-screen-nestb-20261221-01",
+      "distinct_structural": 63,
+      "files": [
+        {
+          "bytes": 291604,
+          "path": "screen.jsonl.gz",
+          "rows": 63,
+          "sha256": "acecc574645367df9639ca611c0c592c9ded7bce940e8d47aa520bad664b429b",
+          "uncompressed_bytes": 575965,
+          "uncompressed_sha256": "89f77d27ca034717e17f8448a1e92651515b0f2f042f91a94ce1559ccec13e35"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "22790d250696f1e50d46153d532d3c694561f9f1",
+      "projection_sha256": "d3224bbaa883256c2bf67ae3b543f064f5c7f1bedc10c9e86c602f1b4cdd3ab7",
+      "roles": {
+        "proof_supervision": 63
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover-community/mathlib4": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "1c99eead9e18e43353b70a26feb51acde44831cb0212f25caa6d08215ed05fd2",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "791f2907e8a17e35c3e8e83d614841659166cf06f39e9d5521688609d5915205",
+    "comparison": "e4d937f193ec873e7decbe5ffb245f48b7288bba2143fbcf3d9e4735a2fc9d99",
+    "outcomes": {
+      "hold": 21,
+      "screen_negative": 5,
+      "target_overlap": 37
+    },
+    "audit_families": 5,
+    "subset": "05c79566dff3a479c71920164e1bc0db59610a48e922bb0a1db3297e77d2f79b",
+    "retained": 1,
+    "uses": []
+  }
+}

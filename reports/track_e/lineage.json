@@ -1776,5 +1776,287 @@
     "status": "candidate",
     "handoff": "b006fee",
     "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "screening6": {
+    "producer": "c2684d6",
+    "register": "screening6.json",
+    "sha256": "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44",
+    "loader": "3052d983f08cfa3ef4d4da452f0a3294715434c83472491a6f4951bbef489e60",
+    "draft": {
+      "admitted": 0,
+      "evidence": [
+        "8f538446cb320f8c76af6e8640d5b87b1cb738c87841dd05144da39d11bd275d",
+        "d3d34638f2007706ec3ccdb97bf1e028354f37e7778b447f4491c3f39005f184",
+        "009f6c3a5cb5dda48111809026a0da2a89849325f2d165be3d33f444b1e2905b",
+        "3051580dd0eb4989eb38f4ff9b80c91f5c4237b1b33d10d331ba59be87e67567"
+      ],
+      "inventory": {
+        "extlattice": {
+          "verified": {
+            "answer": 90,
+            "input": 379,
+            "records": 7
+          }
+        },
+        "extscalars": {
+          "verified": {
+            "answer": 178,
+            "input": 155,
+            "records": 4
+          }
+        },
+        "extstructures": {
+          "verified": {
+            "answer": 276,
+            "input": 478,
+            "records": 13
+          }
+        },
+        "nestb": {
+          "verified": {
+            "answer": 266,
+            "input": 29,
+            "records": 1
+          }
+        },
+        "nestpilot": {
+          "verified": {
+            "answer": 79,
+            "input": 43,
+            "records": 1
+          }
+        },
+        "widecardinality": {
+          "verified": {
+            "answer": 227,
+            "input": 769,
+            "records": 14
+          }
+        },
+        "wideorder0": {
+          "verified": {
+            "answer": 437,
+            "input": 757,
+            "records": 24
+          }
+        },
+        "wideorder1": {
+          "verified": {
+            "answer": 193,
+            "input": 594,
+            "records": 16
+          }
+        },
+        "wideorder2": {
+          "verified": {
+            "answer": 54,
+            "input": 168,
+            "records": 3
+          }
+        },
+        "wideordered": {
+          "verified": {
+            "answer": 144,
+            "input": 440,
+            "records": 11
+          }
+        },
+        "wideproducts": {
+          "verified": {
+            "answer": 339,
+            "input": 464,
+            "records": 14
+          }
+        },
+        "widerings": {
+          "verified": {
+            "answer": 140,
+            "input": 334,
+            "records": 9
+          }
+        },
+        "widetopology": {
+          "verified": {
+            "answer": 477,
+            "input": 641,
+            "records": 27
+          }
+        }
+      },
+      "register": "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44",
+      "release": false,
+      "replay": "5b71889b400a8ec98179decc90cb15585cf1350b18903f519a66c862c355791d",
+      "selection": {
+        "extlattice": {
+          "hold_pipe": 1,
+          "lexical_pass": 6,
+          "selected": 7
+        },
+        "extscalars": {
+          "hold_pipe": 4,
+          "selected": 4
+        },
+        "extstructures": {
+          "hold_pipe": 6,
+          "lexical_pass": 7,
+          "selected": 13
+        },
+        "nesta": {
+          "selected": 0
+        },
+        "nestb": {
+          "hold_pipe": 1,
+          "selected": 1
+        },
+        "nestpilot": {
+          "lexical_pass": 1,
+          "selected": 1
+        },
+        "widecardinality": {
+          "hold_pipe": 3,
+          "lexical_pass": 11,
+          "selected": 14
+        },
+        "wideorder0": {
+          "hold_pipe": 6,
+          "lexical_pass": 18,
+          "selected": 24
+        },
+        "wideorder1": {
+          "lexical_pass": 16,
+          "selected": 16
+        },
+        "wideorder2": {
+          "hold_pipe": 3,
+          "selected": 3
+        },
+        "wideordered": {
+          "lexical_pass": 11,
+          "selected": 11
+        },
+        "wideproducts": {
+          "hold_pipe": 4,
+          "lexical_pass": 10,
+          "selected": 14
+        },
+        "widerings": {
+          "hold_pipe": 7,
+          "lexical_pass": 2,
+          "selected": 9
+        },
+        "widetopology": {
+          "hold_pipe": 4,
+          "lexical_pass": 23,
+          "selected": 27
+        }
+      },
+      "uses": []
+    },
+    "post_replay": {
+      "admitted": 0,
+      "inventory": {
+        "extlattice": {
+          "clean": {
+            "answer": 90,
+            "input": 379,
+            "records": 7
+          }
+        },
+        "extscalars": {
+          "clean": {
+            "answer": 178,
+            "input": 155,
+            "records": 4
+          }
+        },
+        "extstructures": {
+          "clean": {
+            "answer": 276,
+            "input": 478,
+            "records": 13
+          }
+        },
+        "nestb": {
+          "clean": {
+            "answer": 266,
+            "input": 29,
+            "records": 1
+          }
+        },
+        "nestpilot": {
+          "clean": {
+            "answer": 79,
+            "input": 43,
+            "records": 1
+          }
+        },
+        "widecardinality": {
+          "clean": {
+            "answer": 227,
+            "input": 769,
+            "records": 14
+          }
+        },
+        "wideorder0": {
+          "clean": {
+            "answer": 437,
+            "input": 757,
+            "records": 24
+          }
+        },
+        "wideorder1": {
+          "clean": {
+            "answer": 193,
+            "input": 594,
+            "records": 16
+          }
+        },
+        "wideorder2": {
+          "clean": {
+            "answer": 54,
+            "input": 168,
+            "records": 3
+          }
+        },
+        "wideordered": {
+          "clean": {
+            "answer": 144,
+            "input": 440,
+            "records": 11
+          }
+        },
+        "wideproducts": {
+          "clean": {
+            "answer": 339,
+            "input": 464,
+            "records": 14
+          }
+        },
+        "widerings": {
+          "clean": {
+            "answer": 140,
+            "input": 334,
+            "records": 9
+          }
+        },
+        "widetopology": {
+          "clean": {
+            "answer": 477,
+            "input": 641,
+            "records": 27
+          }
+        }
+      },
+      "parent": "bfeffc48b89b2d1725aa4d9f3e88e4b2d1427495542b26a7b7ce7490e199ae8b",
+      "uses": []
+    },
+    "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "uses": [],
+    "admitted": 0,
+    "training_authorization": false,
+    "release": false,
+    "teacher": null,
+    "review": "Paired replay of original Mathlib declarations on the assigned training frontier. Per-file notices, upstream revisions, Apache-2.0 and original spans checked. Screening only. Separate proof and source grants outstanding.",
+    "recovery_loader": "17fae052370f2aa0358b6c76b56d035d47bc08e951666711147f5a88ccf3a791"
   }
 }

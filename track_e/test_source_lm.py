@@ -73,6 +73,6 @@ class DenseOffer(unittest.TestCase):
     def test_empty_and_unknown_selection(self):
         from .selective import selection
 
-        for label in ("domaingroups", "missing", "../unknown"):
+        for label in ("domaingroups", "nesta", "wideordera", "missing", "../unknown"):
             with self.assertRaises(ValueError):
                 selection(Path("."), Path("."), label)

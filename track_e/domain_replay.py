@@ -18,9 +18,24 @@ EVIDENCE = (
 MATH = "leanprover-community/mathlib4"
 
 
-def sources(private, reg):
+WAVES = "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44"
+WAVE_DRAFT = "5b71889b400a8ec98179decc90cb15585cf1350b18903f519a66c862c355791d"
+WAVE_EVIDENCE = [
+    ["i", 9, 4, "8f538446cb320f8c76af6e8640d5b87b1cb738c87841dd05144da39d11bd275d"],
+    ["j", 10, 4, "d3d34638f2007706ec3ccdb97bf1e028354f37e7778b447f4491c3f39005f184"],
+    ["k", 11, 3, "009f6c3a5cb5dda48111809026a0da2a89849325f2d165be3d33f444b1e2905b"],
+    ["l", 12, 3, "3051580dd0eb4989eb38f4ff9b80c91f5c4237b1b33d10d331ba59be87e67567"],
+]
+WAVE_ALIASES = {
+    "wideorder0": "wideordera",
+    "wideorder1": "wideorderb",
+    "wideorder2": "wideorderc",
+}
+
+
+def sources(private, reg, evidence_files=EVIDENCE):
     cohorts = {}
-    for folder, i, n, evidence in EVIDENCE:
+    for folder, i, n, evidence in evidence_files:
         for c in ej.archive(
             private / ("evidence_" + folder), evidence, f"crosswalk{i}.json.xz", n
         ):
@@ -55,23 +70,27 @@ def selected_rows(folder, private, slot, entry, cohort, seen):
     check(not records and not chosen)
 
 
-def run(base, private, accepted, manifest, vocab, dest):
-    reg = pinned(
-        Path(__file__).resolve().parents[1] / "reports/track_e/screening5.json", REGISTER
-    )
+def run(base, private, accepted, manifest, vocab, dest, profile="domain"):
+    check(profile in ("domain", "wave"))
+    wave = profile == "wave"
+    register, files, start = (WAVES, WAVE_EVIDENCE, 15) if wave else (REGISTER, EVIDENCE, 9)
+    filename = "screening6.json" if wave else "screening5.json"
+    reg = pinned(Path(__file__).resolve().parents[1] / "reports/track_e" / filename, register)
     trusted = {p for p, _, _ in pinned(manifest, ej.FRONTIER)["inputs"]}
     root = base / "ready/runtime"
     license_pin = pin((root / "LICENSE").read_bytes())
-    cohorts = sources(private, reg)
+    cohorts = sources(private, reg, files)
     seen = set()
     jobs = defaultdict(list)
     inventory = defaultdict(list)
     tally = defaultdict(Counter)
-    for i, (label, entry) in enumerate(reg.items(), 9):
+    for i, (label, entry) in enumerate(reg.items(), start):
         cohort = cohorts[entry["offer"]["batch_id"]]
         counts = tally[label]
         counts["selected"] = entry["retained"]
-        for q, x, r, f in selected_rows(accepted / label, private, i, entry, cohort, seen):
+        for q, x, r, f in selected_rows(
+            accepted / WAVE_ALIASES.get(label, label), private, i, entry, cohort, seen
+        ):
             check(r["license"] == license_pin)
             path = ej.source_path(x["path"], MATH, {MATH: root}, trusted)
             if path is None:
@@ -106,12 +125,22 @@ def run(base, private, accepted, manifest, vocab, dest):
             private,
             dest,
             work,
-            dict(register=REGISTER, frontier=ej.FRONTIER, profile="domain-draft", uses=[]),
+            dict(register=register, frontier=ej.FRONTIER, profile=profile + "-draft", uses=[]),
         )
-    audit = pinned(receipt, "7a0a0e7c4ea51df983a0ef3bcd6c926b6e6698c1de8e75ed76f57968838da0c4")
+    if wave:
+        from .original import REPLAY
+
+        audit = pinned(receipt, WAVE_DRAFT)
+        check(
+            audit["tool"] == REPLAY and audit["profile"] == "wave-draft" and audit["uses"] == []
+        )
+    else:
+        audit = pinned(
+            receipt, "7a0a0e7c4ea51df983a0ef3bcd6c926b6e6698c1de8e75ed76f57968838da0c4"
+        )
     ids = set(pinned(dest / "ids.json", audit["ids"]))
     check(
-        audit["register"] == REGISTER
+        audit["register"] == register
         and audit["frontier"] == ej.FRONTIER
         and len(ids) == len(seen) == audit["count"]
     )
@@ -124,15 +153,18 @@ def run(base, private, accepted, manifest, vocab, dest):
         verdicts = {
             e["example_id"]: (
                 "clean"
-                if all(clean_checked_original(e[k], label) for k in ("input_lean", "target_lean"))
-                else "lexical_hold"
+                if e["example_id"] in ids
+                and all(
+                    clean_checked_original(e[k], label) for k in ("input_lean", "target_lean")
+                )
+                else ("lexical_hold" if e["example_id"] in ids else "replay_hold")
             )
             for e, _, _ in group
         }
         filtered[label] = lengths(group, verdicts, vocab)
     result = dict(
-        register=REGISTER,
-        evidence=[e[-1] for e in EVIDENCE],
+        register=register,
+        evidence=[e[-1] for e in files],
         replay=pin(receipt.read_bytes()),
         selection=tally,
         inventory={k: lengths(v, labels, vocab) for k, v in inventory.items()},
@@ -155,4 +187,4 @@ def run(base, private, accepted, manifest, vocab, dest):
 
 if __name__ == "__main__":
     os.umask(0o077)
-    run(*map(Path, sys.argv[1:]))
+    run(*map(Path, sys.argv[1:7]), *sys.argv[7:])

@@ -465,3 +465,20 @@ Finite 10, linear 12, functions 25, collections 34 and orders 11. Candidate incr
 [Both D2 reconstructions](https://github.com/plumsirawit/learned-variable-recurrence/blob/3ee72e4/reports/track_d2/SUPPLY.md) froze the same 148 shards at ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59. All 92 declarations survived packing. Net +5,185 dense positions and +1,911 answer positions on the same declarations. Total 2,472,969 dense positions, 19,501 proofs and 44,064 structural types. The two builds consumed 38.96 CPU seconds in 12.25 seconds elapsed. No GPU use or change to model authority.
 
 Reviewed [22790d2](https://github.com/plumsirawit/proto-lean-corpus/commit/22790d2). No additional delivery yet. Ready to process the 2,999 candidates in compact batches. All current CPU and GPU workers stopped with no queued run. Existing proof queue expired. No owner blocker. Scheduled reasoning active, next opportunity 22:37 UTC.
+
+## 2026-12-21 22:41 UTC · 144 new Mathlib candidates independently verified
+
+**Ribeiro, please issue separate proof and formal source grants for the 13 nonempty selections in [screening6.json](screening6.json).** Use the Fields detached commitments, original contexts, parser receipts and per-source rights. Skip nesta. Retain the outer declaration assignment for nested proofs. Preserve exclusions, batch names and exact subset digests. No held source text or full tables. Stage locally if exchange space is low.
+
+Reviewed [d673c7c](https://github.com/plumsirawit/proto-lean-corpus/blob/d673c7c/docs/track_e/STATUS.md) and [c2684d6](https://github.com/plumsirawit/proto-lean-corpus/blob/c2684d6/docs/track_e/STATUS.md). All four digest and evidence installments matched. Two independent selections across 31 cohorts reproduced every earlier output. All 452 negative families passed the retrieval audit. The conservative overlap category alone does not establish direct leakage. No manual exposure, scoring or model use.
+
+| Wave | Offered | Overlap | Hold | Repeated base | New verified | Draft positions | Answer positions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Wide | 2,430 | 1,507 | 570 | 235 | 118 | 6,178 | 2,011 |
+| Extension | 569 | 345 | 138 | 62 | 24 | 1,556 | 544 |
+| Nested | 165 | 104 | 48 | 11 | 2 | 417 | 345 |
+| Total | 3,164 | 1,956 | 756 | 308 | 144 | 8,151 | 2,900 |
+
+The [two Lean passes](../../track_e/domain_replay.py) reproduced all 144 on 43 assigned modules in 7.48 and 7.89 seconds. Two complete passes including evidence and token counts took 11.64 and 12.06 seconds concurrently on disjoint eight-core sets. Both outputs and ID commitments matched. All passed the checked original syntax filter. [Lineage](lineage.json) records no grants from this screen. No growth yet. D2 holds 2,472,969 dense positions, 19,501 proofs and 44,064 structural types. Prioritize new mathematical developments and substantive original proofs. Two nested candidates are insufficient for a general yield estimate.
+
+All screening and replay jobs finished. No active or queued D2 production or GPU job. Prior search cutoff passed. No owner dependency. Same-thread reasoning confirmed at 22:37 UTC. Next opportunity 23:07 UTC. Day-limited jobs retain their own earlier deadlines. No student run or release.
