@@ -43,6 +43,18 @@ def project(row):
     return dict(view, example_id=eid), audit, link
 
 
+def commitments(path, expected, rows, n):
+    leaves = pinned(path, expected)
+    check(len(leaves) == n and all(len(leaf) == 4 for leaf in leaves))
+    keys = [leaf[0] for leaf in leaves]
+    check(keys == sorted(set(keys)))
+    binding = {k: hashes for k, *hashes in leaves}
+    for row in rows:
+        e, a, r = row
+        check(e["example_id"] == a["example_id"] == r["example_id"])
+        check(binding.pop(e["example_id"]) == [digest(o) for o in row])
+
+
 def verify_source(private, label, rows, c, m, g, reg, pins):
     folder = private / ("source_" + label)
     raw = (folder / "manifest.json").read_bytes()
@@ -67,10 +79,20 @@ def verify_source(private, label, rows, c, m, g, reg, pins):
     graph = pinned(folder / (sm["batch_id"] + ".rights.json"), pins["rights"])
     check(graph["artifact_sha256"] == pins["offer"])
     check(
-        grants(graph, sm, c, pins["offer"], "source_lm") == grants(g, m, c, profile(label)["offer"])
+        grants(graph, sm, c, pins["offer"], "source_lm")
+        == grants(g, m, c, profile(label)["offer"])
     )
     projected = [project(row) for row in rows]
-    if label != "fields":
+    if "rows" in pins:
+        check("rows" in profile(label))
+        commitments(
+            folder / (sm["batch_id"] + ".rows.json"),
+            pins["rows"],
+            projected,
+            reg["offer"]["roles"]["proof_supervision"],
+        )
+    else:
+        check("rows" not in profile(label))
         tables(sm, projected)
     return sm, projected
 

@@ -1,62 +1,81 @@
-"""Recover only the positively screened Fields rows under detached row commitments."""
+"""Recover only positively screened Mathlib rows under detached row commitments."""
 
 import json
 import os
 from pathlib import Path
 import sys
 
-from . import evidence_join as ej, digest_offer, screen_subset, wire
+from . import domain_replay as domains, evidence_join as ej, digest_offer, screen_subset, wire
 from .original import profile, pinned, directory, REPLAY
 from .original_offer import grants, render
-from .source_lm import verify_source, export
+from .source_lm import verify_source, export, commitments
 from .digest_offer import check, pin
-from .evidence_join import digest
 
 DRAFT = "ef7c34c9d6d6b3d93bea3a20996f2127480ee39766ed6df11fe7e74cd019190c"
 
 
-def commitments(path, expected, rows, n):
-    leaves = pinned(path, expected)
-    check(len(leaves) == n and all(len(leaf) == 4 for leaf in leaves))
-    keys = [leaf[0] for leaf in leaves]
-    check(keys == sorted(set(keys)))
-    binding = {k: hashes for k, *hashes in leaves}
-    for row in rows:
-        e, a, r = row
-        check(e["example_id"] == a["example_id"] == r["example_id"])
-        check(binding.pop(e["example_id"]) == [digest(o) for o in row])
+DOMAIN_DRAFT = "7a0a0e7c4ea51df983a0ef3bcd6c926b6e6698c1de8e75ed76f57968838da0c4"
 
 
-def run(base, private, accepted, frontier, out, vocab):
-    regfile = Path(__file__).resolve().parents[1] / "reports/track_e/screening2.json"
-    for job in ("draft_a", "draft_b"):
-        audit = pinned(private / job / "receipt.json", DRAFT)
-        check(audit["tool"] == REPLAY and audit["profile"] == "draft")
+def selection(private, accepted, label):
+    reports = Path(__file__).resolve().parents[1] / "reports/track_e"
+    if label == "fields":
+        draft, jobs, kind = DRAFT, ("draft_a", "draft_b"), "draft"
+        slot = 0
+    else:
+        draft, jobs, kind = DOMAIN_DRAFT, ("domains_a", "domains_b"), "domain-draft"
+        entries = pinned(reports / "screening5.json", domains.REGISTER)
+        check(label in entries and entries[label]["retained"] > 0)
+        slot = list(entries).index(label) + 9
+    for job in jobs:
+        audit = pinned(private / job / "receipt.json", draft)
+        check(audit["tool"] == REPLAY and audit["profile"] == kind and not audit["uses"])
         ids = set(pinned(private / job / "ids.json", audit["ids"]))
-    reg = pinned(regfile, audit["register"])["fields"]
-    allowed = screen_subset.load(accepted / "fields", private / "screening2/additional0.json", reg)
+        check(len(ids) == audit["count"])
+    if label == "fields":
+        reg = pinned(reports / "screening2.json", audit["register"])[label]
+        archive = ej.archive(private / "evidence_a", ej.MANIFEST, "crosswalk.json.xz", 3)
+        (cohort,) = [c for c in archive if c["batch"] == reg["offer"]["batch_id"]]
+    else:
+        check(audit["frontier"] == ej.FRONTIER and audit["register"] == domains.REGISTER)
+        reg = entries[label]
+        cohort = domains.sources(private, entries)[reg["offer"]["batch_id"]]
+    allowed = screen_subset.load(
+        accepted / label, private / f"screening2/additional{slot}.json", reg
+    )
+    check(len(allowed) == reg["retained"] and not reg["uses"])
+    return draft, ids, reg, cohort, allowed
+
+
+def run(base, private, accepted, frontier, out, vocab, label="fields"):
+    check(out in ("a", "b", "c", "d"))
+    draft, ids, reg, c, allowed = selection(private, accepted, label)
     records = {
         r["handle"]: r
         for r in digest_offer.validate(
-            reg["offer"], (accepted / "fields/screen.jsonl.gz").read_bytes()
+            reg["offer"], (accepted / label / "screen.jsonl.gz").read_bytes()
         )
     }
-    pins = profile("fields")
-    folder = directory(private, "fields")
+    pins = profile(label)
+    folder = directory(private, label)
     m = pinned(folder / "manifest.json", pins["offer"])
     wire.manifest((folder / "manifest.json").read_bytes(), dict(m, sha256=pins["offer"]))
     check(
-        m["exclusion_digest"] == reg["subset"] and m["batch_id"] == "e-original-fields-20261221-01"
+        m["exclusion_digest"] == reg["subset"]
+        and m["batch_id"] == f"e-original-{label}-20261221-01"
     )
     g = pinned(folder / (m["batch_id"] + ".rights.json"), pins["rights"])
     parser = pinned(folder / (m["batch_id"] + ".parser.json"), pins["parser"])
     check(g["artifact_sha256"] == parser["manifest"] == pins["offer"])
     check(parser["screening"] == reg["offer"]["batch_id"])
-    (c,) = [
-        p
-        for p in ej.archive(private / "evidence_a", ej.MANIFEST, "crosswalk.json.xz", 3)
-        if p["batch"] == parser["screening"]
-    ]
+    check(parser["uses"] == [] and parser["profile"] == "strict-prefix-outer-declValSimple-v1")
+    check(
+        c["batch"] == parser["screening"]
+        and c["projection"] == reg["offer"]["projection_sha256"]
+        and c["staging"] == reg["offer"]["staging_sha256"]
+    )
+    count = reg["offer"]["roles"]["proof_supervision"]
+    check(count == len(c["strict"]) and m["counts"]["proof"] == count)
     sources = grants(g, m, c, pins["offer"])
     root = base / "ready/runtime"
     trusted = {v[0] for v in pinned(frontier, ej.FRONTIER)["inputs"]}
@@ -79,27 +98,24 @@ def run(base, private, accepted, frontier, out, vocab):
         check(pin(raw[: ev["prefix_end"]]) == ev["prefix_sha256"])
         ej.reconstruct(q, x, r, f, raw, [])
         rows.append(render(q, raw, x, r))
-    check(not records and len(rows) == len(allowed) == 11)
-    commitments(folder / (m["batch_id"] + ".rows.json"), pins["rows"], rows, 177)
-    sp = json.loads(Path(__file__).with_name("source_pins.json").read_bytes())["fields"]
-    sm, projected = verify_source(private, "fields", rows, c, m, g, reg, sp)
-    commitments(
-        private / "source_fields" / (sm["batch_id"] + ".rows.json"), sp["rows"], projected, 177
-    )
+    check(not records and len(rows) == len(allowed) == reg["retained"])
+    commitments(folder / (m["batch_id"] + ".rows.json"), pins["rows"], rows, count)
+    sp = json.loads(Path(__file__).with_name("source_pins.json").read_bytes())[label]
+    sm, projected = verify_source(private, label, rows, c, m, g, reg, sp)
     for source, items, meta, prefix, info in [
         (False, rows, m, "admit_", pins),
         (True, projected, sm, "dense_", sp),
     ]:
-        target = private / (prefix + "fields_" + out)
+        target = private / (prefix + label + "_" + out)
         export(
-            "fields",
+            label,
             target,
             vocab,
             items,
             dict(allowed),
             reg,
             meta,
-            dict(info, replay=DRAFT),
+            dict(info, replay=draft),
             rows,
             source,
         )
@@ -107,4 +123,4 @@ def run(base, private, accepted, frontier, out, vocab):
 
 if __name__ == "__main__":
     os.umask(0o077)
-    run(*map(Path, sys.argv[1:5]), sys.argv[5], Path(sys.argv[6]))
+    run(*map(Path, sys.argv[1:5]), sys.argv[5], Path(sys.argv[6]), *sys.argv[7:])

@@ -52,3 +52,27 @@ class DenseOffer(unittest.TestCase):
                     commitments(p, pin(raw), rows, 1)
             with self.assertRaises(ValueError):
                 commitments(p, "", [row], 1)
+
+    def test_sparse_grant(self):
+        row = project((self.e, self.a, self.r))
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "rows"
+            leaf = [row[0]["example_id"], *map(digest, row)]
+            other = ["held", *map(digest, row)]
+            raw = encode(sorted([other, leaf]))
+            p.write_bytes(raw)
+            commitments(p, pin(raw), [row], 2)
+            with self.assertRaises(ValueError):
+                commitments(p, pin(raw), [row], 1)
+            for invalid in ([leaf, leaf], [other, leaf] if other > leaf else [leaf, other]):
+                raw = encode(invalid)
+                p.write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    commitments(p, pin(raw), [row], 2)
+
+    def test_empty_and_unknown_selection(self):
+        from .selective import selection
+
+        for label in ("domaingroups", "missing", "../unknown"):
+            with self.assertRaises(ValueError):
+                selection(Path("."), Path("."), label)
