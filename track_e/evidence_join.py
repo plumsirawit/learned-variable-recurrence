@@ -24,6 +24,8 @@ SLOTS = {
     "longstd": "additional3",
     "longmore": "additional4",
     "volume": "additional5",
+    "replaycore": "additional7",
+    "replaypartial": "additional8",
 }
 AXIOMS = {"Classical.choice", "propext", "Quot.sound"}
 

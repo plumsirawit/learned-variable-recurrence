@@ -34,5 +34,17 @@
     "parser": "aa470688e8722b88bfe9b48b0dac048e69f508bca62f1bdd500014925adf7e4a",
     "rights": "972b60cddea7d44e6451b5ce2e24deaa3c0aa20c22ea0e12b1574f17a622f120",
     "replay": "3331462e95bc1d88e812d34858d6a1d4b0efef2b70e3a0b9a9973dfaede7790a"
+  },
+  "replaycore": {
+    "offer": "222afee2e5ee33f4e30ac1ce989ef4424f45630ffdebe90c6b615f2c630168c5",
+    "parser": "11328213a8ff5bf6282728e3cf99c2a66c04cc2e9a8edcb3be4ff7468c02388f",
+    "rights": "e809eb98f949d39c09d7f4d885152518ddb4a98b0f78ac98441478fa292dcb49",
+    "replay": "75538ba26468ff21cf1b41ac7f37c37185043fa0b31872320cd909bc667d6c84"
+  },
+  "replaypartial": {
+    "offer": "be8f8b4731d1735946cd062012d1b6084e91df3b9eeaee929a2bec2deea543be",
+    "parser": "ac4a41cafaad4fe785abdd908de8673f6c7ed3a584c38b76544ea202d2ddcdb7",
+    "rights": "a7134cf63d45bab771f5026013ff01e1e1193b3911c978e21f31499f3b588191",
+    "replay": "db728a23741a36c5c13a8e561808dc6b78893f3abc094c254d78d07fb174d5ea"
   }
 }

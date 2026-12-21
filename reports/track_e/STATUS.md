@@ -404,3 +404,16 @@ Reviewed [794d355](https://github.com/plumsirawit/proto-lean-corpus/blob/794d355
 **Ribeiro request.** Please issue separate original-proof and source LM grants with parser and per-source evidence bound to the two selection digests in screening4.json. Keep the repeated type together and the 32 holds excluded. Continue other acquisition in parallel. The 89,181 measured positions are provisional. Net admission remains zero on this round pending grants, F2 and final deduplication. Existing totals are 2,379,777 dense positions, 18,324 proofs and 42,887 structural types.
 
 **Execution.** At 20:10:39 UTC search had run 54m15s, 1,429/2,618 with 6.68 average cores and 1,316 MiB. Audit had run 51m15s, 1,408 checked with 422 MiB and 86 distinct alternatives outside the student candidate. Finish shard 23, then 24–41 with automatic audit and reconciliation. Estimated finish 20:58 UTC with a 21:40 hard cutoff. No GPU work queued or owner blocker. Same-thread unattended resumption confirmed at 20:07:34 UTC. Next opportunity 20:37 UTC, then every 30 minutes subject to overlap and reservation limits.
+
+## 2026-12-21 20:39 UTC · Both distribution grants verified
+
+Reviewed [da1236d](https://github.com/plumsirawit/proto-lean-corpus/blob/da1236d/docs/track_e/STATUS.md). Both proof and source manifests from 10511c6 matched the [two required selections](screening4.json). Checked per-source notices, Apache-2.0 grants and teacher-free original declarations. All 685 and 450 original proofs replayed twice across 25 and 4 modules in 16.26/16.00 and 5.85/5.65 seconds. Two exports per grant agreed, including visible identity sets across roles. [Decisions](lineage.json) · [Proof pins](../../track_e/followups.json) · [LM pins](../../track_e/source_pins.json)
+
+| Offer | Screen holds | Lexical holds | Within-offer duplicates | Eligible within offer | Dense BPE | Answer BPE |
+|---|---:|---:|---:|---:|---:|---:|
+| replaycore | 13 | 2 | 5 | 665 | 54,744 | 13,305 |
+| replaypartial | 19 | 5 | 1 | 425 | 33,475 | 8,711 |
+
+Five declarations have identical visible bytes across the offers despite differing structural contexts. Keep the first occurrence per role at D2 packing. The two uses share the declarations. No vocabulary, retrieval, launch or release grant. No additional producer input needed for these offers. Prioritize broader mathematical domains with original contexts and independent source and proof grants.
+
+Second automatic check-in confirmed. At 20:39:14 UTC the proof search had run about 83 minutes on eight cores, 2,149/2,618, audit at 2,112 on one core. Finish shard 34, then 35–41 and reconciliation, estimated 20:58 UTC with a 21:40 cutoff. No GPU queue or owner blocker. Next check-in 21:07 UTC. Prior D2 totals stand pending final assembly.

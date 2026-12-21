@@ -37,7 +37,19 @@ def directory(private, label):
 
 
 def originals(base, private, label="init"):
-    check(label in ("init", "range", "longstd", "stdmap", "longmore", "volume"))
+    check(
+        label
+        in (
+            "init",
+            "range",
+            "longstd",
+            "stdmap",
+            "longmore",
+            "volume",
+            "replaycore",
+            "replaypartial",
+        )
+    )
     folder = directory(private, label)
     pins = profile(label)
     m = pinned(folder / "manifest.json", pins["offer"])
@@ -48,6 +60,15 @@ def originals(base, private, label="init"):
     check(m["split_policy_id"] == "zahedi-screen-2-subset-v1" and m["kind"] == "pilot")
     check(parser["uses"] == [] and parser["profile"] == "strict-prefix-outer-declValSimple-v1")
     args = {
+        **{
+            key: (
+                "evidence_f",
+                "14e517f585bcc88d19237f57f05616d5111feabda0fa16fb1a6a0114e0bbade2",
+                "crosswalk6.json.xz",
+                2,
+            )
+            for key in ("replaycore", "replaypartial")
+        },
         "longstd": (
             "evidence_c",
             "1ab22c0fd777d167efcdaa884a7ad65e540e096e82b30043ae1d91cfa5efdd46",

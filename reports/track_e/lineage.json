@@ -1030,5 +1030,219 @@
         "uses": []
       }
     }
+  },
+  "proof_replaycore": {
+    "manifest": "51c4e8460ad0a2bc6a53cb6bbc09e90a685e520799d92008557a3055c3554abd",
+    "decision": {
+      "admitted": 665,
+      "audit": "3308d2c54e52a54a4e07f1b086062e7aa18a51a3b6fd851cd6d71664708c2d4d",
+      "batch": "e-original-replaycore-20261221-01",
+      "duplicate_text": 5,
+      "files": {
+        "ancestry.jsonl": "851475d66d04e56215997b6506ab846822c8ffba50b82ac50b0e7d09a379a77f",
+        "direct.jsonl": "5c7110977e1932e8f4710e6f4066a4f11cb149b36bf5c2275c54e1939d4ebe0c"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 13305,
+          "input": 41439,
+          "records": 665
+        },
+        "duplicate_text": {
+          "answer": 49,
+          "input": 144,
+          "records": 5
+        },
+        "lexical_hold": {
+          "answer": 58,
+          "input": 238,
+          "records": 2
+        },
+        "outside_positive_subset": {
+          "answer": 273,
+          "input": 875,
+          "records": 13
+        }
+      },
+      "lexical_hold": 2,
+      "offer": "222afee2e5ee33f4e30ac1ce989ef4424f45630ffdebe90c6b615f2c630168c5",
+      "operators": 18,
+      "parser": "11328213a8ff5bf6282728e3cf99c2a66c04cc2e9a8edcb3be4ff7468c02388f",
+      "producer": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
+      "release": false,
+      "replay": "75538ba26468ff21cf1b41ac7f37c37185043fa0b31872320cd909bc667d6c84",
+      "retained": 672,
+      "review": "GREEN",
+      "rights": "e809eb98f949d39c09d7f4d885152518ddb4a98b0f78ac98441478fa292dcb49",
+      "subset": "3aa469fbd32ed2a2a5ceebbafe8ab844ab8b32f52e90f02fc8acc4e2e443e702",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 685,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Lean 4 original declaration. Preserve per-file Apache-2.0 attribution, notices, source revisions and modifications. No vocabulary fitting, retrieval, training or release grant.",
+    "status": "candidate"
+  },
+  "source_replaycore": {
+    "manifest": "5f23c9ea1589c422b3f93fb42a121c4ee703eda753a6c138c68fd532372987bb",
+    "decision": {
+      "admitted": 665,
+      "audit": "816cf6a52b25c4625d9cdea1cca1fda3d3318cdd54fab3a719e776f25445d806",
+      "batch": "e-source-replaycore-20261221-01",
+      "files": {
+        "ancestry.jsonl": "a29765aa24743813f70de45ab8d0b05c0b305409d83db22fd404b0fe3692a12e",
+        "direct.jsonl": "38f23d5636b1bc759934a012429b53b75d4c33aa7b72f3fe68790c51494da902"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 54744,
+          "records": 665
+        },
+        "duplicate_text": {
+          "answer": 0,
+          "input": 193,
+          "records": 5
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 296,
+          "records": 2
+        },
+        "outside_positive_subset": {
+          "answer": 0,
+          "input": 1148,
+          "records": 13
+        }
+      },
+      "offer": "67a34dd99801feb7922368bbd763cc4bd65dedfe34c509a2a867cb1fded1aed6",
+      "parser": "4a9ce93c68da86a04bbb222e9134443c24a1bec7cf1068ec566876cc1fee3095",
+      "producer": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
+      "proof_parent": "222afee2e5ee33f4e30ac1ce989ef4424f45630ffdebe90c6b615f2c630168c5",
+      "release": false,
+      "retained": 672,
+      "review": "GREEN",
+      "rights": "cba258e92e7081dfbd19fb62f1bd465328c8a14466e963dd9006ca9f068e77a0",
+      "subset": "3aa469fbd32ed2a2a5ceebbafe8ab844ab8b32f52e90f02fc8acc4e2e443e702",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 685,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Lean 4 original declaration. Preserve per-file Apache-2.0 attribution, notices, source revisions and modifications. No vocabulary fitting, retrieval, training or release grant.",
+    "status": "candidate"
+  },
+  "proof_replaypartial": {
+    "manifest": "0828775afdea2f29137f5bac12c1e957c6921839112cb1ab69007cdb0e37214d",
+    "decision": {
+      "admitted": 425,
+      "audit": "28cb94da0c49399a7b21d5b741c39e33719de6cff1e8cd82dc923212019615b8",
+      "batch": "e-original-replaypartial-20261221-01",
+      "duplicate_text": 1,
+      "files": {
+        "ancestry.jsonl": "02784126fbd27a03f979e8ba104b9b7f32c80174c1d25c4cb086fba1aa88dc0d",
+        "direct.jsonl": "d5e57a057b6cb548a9668e4b41b2bf3327bf42e36bd14746e893322bdcbb2690"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 8711,
+          "input": 24764,
+          "records": 425
+        },
+        "duplicate_text": {
+          "answer": 59,
+          "input": 38,
+          "records": 1
+        },
+        "lexical_hold": {
+          "answer": 80,
+          "input": 296,
+          "records": 5
+        },
+        "outside_positive_subset": {
+          "answer": 498,
+          "input": 1402,
+          "records": 19
+        }
+      },
+      "lexical_hold": 5,
+      "offer": "be8f8b4731d1735946cd062012d1b6084e91df3b9eeaee929a2bec2deea543be",
+      "operators": 41,
+      "parser": "ac4a41cafaad4fe785abdd908de8673f6c7ed3a584c38b76544ea202d2ddcdb7",
+      "producer": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
+      "release": false,
+      "replay": "db728a23741a36c5c13a8e561808dc6b78893f3abc094c254d78d07fb174d5ea",
+      "retained": 431,
+      "review": "GREEN",
+      "rights": "a7134cf63d45bab771f5026013ff01e1e1193b3911c978e21f31499f3b588191",
+      "subset": "35efdff5a99944aebda24be5d00b31618e6bee2a1adf464eed5910e82edeb0ad",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 450,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Lean 4 original declaration. Preserve per-file Apache-2.0 attribution, notices, source revisions and modifications. No vocabulary fitting, retrieval, training or release grant.",
+    "status": "candidate"
+  },
+  "source_replaypartial": {
+    "manifest": "c4343c2153e97a2705716c6004ba874fa3b278d4e6d2f8146844f891578644f4",
+    "decision": {
+      "admitted": 425,
+      "audit": "9e593458479ebc0e5858151d0bd1b982295604d03f3d3112fe15b19f04b0aa02",
+      "batch": "e-source-replaypartial-20261221-01",
+      "files": {
+        "ancestry.jsonl": "2088c3db006ce863f57a260034842271b9cb13e0ed684320a21ea8db4ed3ccc3",
+        "direct.jsonl": "020d07de60289086e278b8bb2fed9c0df7b01fdd1376a6b7c2d319b820fe9431"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 33475,
+          "records": 425
+        },
+        "duplicate_text": {
+          "answer": 0,
+          "input": 97,
+          "records": 1
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 376,
+          "records": 5
+        },
+        "outside_positive_subset": {
+          "answer": 0,
+          "input": 1900,
+          "records": 19
+        }
+      },
+      "offer": "0a28e3affb3b31e99f8172491234624ec5553a5e21dfc6209b6d92cba21c50cd",
+      "parser": "ac7434ae1d96fa5731e8721708945bd01df2919d2f94c0eacac963cf74cfa08a",
+      "producer": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
+      "proof_parent": "be8f8b4731d1735946cd062012d1b6084e91df3b9eeaee929a2bec2deea543be",
+      "release": false,
+      "retained": 431,
+      "review": "GREEN",
+      "rights": "4d7e48836491cd51aaebf0c509cd22bd4fae359f5a2d812e90cd198774791713",
+      "subset": "35efdff5a99944aebda24be5d00b31618e6bee2a1adf464eed5910e82edeb0ad",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 450,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Lean 4 original declaration. Preserve per-file Apache-2.0 attribution, notices, source revisions and modifications. No vocabulary fitting, retrieval, training or release grant.",
+    "status": "candidate"
   }
 }
