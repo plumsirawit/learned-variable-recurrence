@@ -19,18 +19,16 @@ from .evidence_join import digest, identity
 VERIFIED = "54d243b401771c8b93dc3e20411f111c4f09f145de4e865804fbc500612a9398"
 
 
-def grants(g, m, c, offer=OFFER):
+def grants(g, m, c, offer=OFFER, use="proof_supervision"):
+    check(use in ("proof_supervision", "source_lm"))
     nodes = g["nodes"]
     for k, n in nodes.items():
         check(digest(n) == k and n["review"] == "GREEN" and n["license"] == "Apache-2.0")
-        check(
-            n["uses"] == ["proof_supervision"]
-            and n["objections"] is False
-            and n["unauthorized"] is False
-        )
+        check(n["uses"] == [use] and n["objections"] is False and n["unauthorized"] is False)
     root = nodes[g["root"]]
     check(root["role"] == "batch" and root["sha256"] == offer)
     ev = root["evidence"]
+    check(ev["review_scope"] == use)
     check(
         ev["required_consumer_subset"] == m["exclusion_digest"] and ev["licenses"] == c["licenses"]
     )
@@ -156,11 +154,11 @@ def lengths(rows, decisions, vocab):
         bucket = totals.setdefault(decisions[e["example_id"]], Counter())
         bucket["records"] += 1
         bucket["input"] += len(tok.encode(e["input_lean"]).ids)
-        bucket["answer"] += len(tok.encode(e["target_lean"]).ids)
+        bucket["answer"] += len(tok.encode(e["target_lean"] or "").ids)
     return totals
 
 
-def build(base, private, accepted, out, vocab, label="init"):
+def recover(base, private, accepted, label):
     pins = profile(label)
     replay = pins.get("replay", VERIFIED)
     offer = pins["offer"]
@@ -204,6 +202,15 @@ def build(base, private, accepted, out, vocab, label="init"):
             and audit["count"] == len(set(ids))
         )
         check(audit["offer"] == offer and audit["parser"] == parser and audit["tool"] == REPLAY)
+    return rows, allowed, reg, c, m, g
+
+
+def build(base, private, accepted, out, vocab, label="init"):
+    rows, allowed, reg, c, m, g = recover(base, private, accepted, label)
+    pins = profile(label)
+    replay = pins.get("replay", VERIFIED)
+    offer = pins["offer"]
+    parser = pins["parser"]
     positive = []
     provenance = []
     decisions = {}
@@ -250,7 +257,7 @@ def build(base, private, accepted, out, vocab, label="init"):
         subset=reg["subset"],
         parser=parser,
         replay=replay,
-        verified=len(ids),
+        verified=len(rows),
         retained=reg["retained"],
         admitted=len(positive),
         operators=exceptions,

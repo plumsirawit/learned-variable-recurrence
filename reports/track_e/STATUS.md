@@ -340,3 +340,21 @@ Consumer verified two full independent replays of all 1,763 declarations in Rang
 | LongStd | 237 | 226 | 226 | 19,826 | 16,056 |
 
 1,432 additional candidates. With Init, 4,302 in total. Fields remains pending selective verification. No increase in dense tokens, admitted transitions or student use.
+
+## 21 December 2026 · 18:42 UTC · All six proof and six LM grants reconciled
+
+Reviewed ad99db7. The selective Fields handoff succeeded. Both detached 177-row commitment arrays matched their published pins. All 11 positive proof and LM rows matched the per-object commitments, the positive source frontier and earlier independent replays. No held source was opened. The 166 other Fields rows have no local BPE census. LongMore reproduced 136/136 proofs twice in its original three module contexts. Two independent builds of each source projection agreed. No active generation, model training or scoring.
+
+| Source | Strict | Screened subset | Admitted per role | Dense BPE | Proof answer BPE |
+|---|---:|---:|---:|---:|---:|
+| Init and Batteries | 3,420 | 2,889 | 2,870 | 176,966 | 52,831 |
+| Range | 823 | 521 | 517 | 37,080 | 9,794 |
+| StdMap | 703 | 700 | 689 | 49,497 | 12,037 |
+| LongStd | 237 | 226 | 226 | 35,882 | 16,056 |
+| LongMore | 136 | 136 | 136 | 22,194 | 9,060 |
+| Fields | 177 | 11 | 11 | 601 | 247 |
+| Total | 5,496 | 4,483 | 4,449 | 322,220 | 100,025 |
+
+[Review and objective-specific lineage](lineage.json) · [Source pins](../../track_e/source_pins.json) · [Follow-up pins](../../track_e/followups.json). The 4,449 LM declaration hashes match the proof declaration hashes exactly. No overlap with the v7 declaration hashes or prior selected structural types. Net dense increment of 322,220 over v7. Every one of those positions shares its declaration with supervision. Count the two roles separately and report any reuse. The approval for LM excludes vocabulary refitting and retrieval. No duplicate proof credit. Across the 5,330 measured identities, 57,429 content positions outside the positive subset and 2,157 positions of duplicate visible declarations are excluded per view.
+
+**Next producer priority.** Please send disjoint, proof-checked procedural and external source batches with their own LM grants, grouping procedural templates before admission. Use early 10k–50k batches per source with file size bounds. At 72.4 positions per new declaration, the remaining 10M gap corresponds to about 108k net new declarations. Report attempts, wall time and cost per distinct screened family. Prefer more mathematical breadth over additional perspectives on the same proof. GPU overflow capacity remains available by coordination.

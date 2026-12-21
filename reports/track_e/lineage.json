@@ -507,5 +507,343 @@
     },
     "source_policy": "Exact original declaration bytes only. Retain upstream attribution, license and modification records in the pinned source graph. No commissioned teacher. Software and weights separate. Internal proof candidates only.",
     "status": "candidate"
+  },
+  "source_init": {
+    "manifest": "2213088375d9f257e75b577d3537a75cc86203abc73667dc3f6a558647b7b371",
+    "decision": {
+      "admitted": 2870,
+      "audit": "a4b8d304d02c847a36f29a75c29152351f0e461069e6b545baf4e8283e5541d4",
+      "batch": "e-source-init-20261221-01",
+      "files": {
+        "ancestry.jsonl": "10a30573f809fb428e719cf88e7ff20a65bfe6023c0bece6a1069f46d4acc602",
+        "direct.jsonl": "c98b8e062d31735c2487918aa3bf8d72f764c99b3641ff2ae7aa40af2831866a"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 176966,
+          "records": 2870
+        },
+        "duplicate_text": {
+          "answer": 0,
+          "input": 1185,
+          "records": 19
+        },
+        "outside_positive_subset": {
+          "answer": 0,
+          "input": 31378,
+          "records": 531
+        }
+      },
+      "offer": "24dd4784409b7f2ff1a4fe5a47241cf36085b23ca31f1475f427601adbc9e559",
+      "parser": "6ff8b005a09aad719173bcb721cb875530f5c7fe0af7d466e15cf365c35c760f",
+      "producer": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+      "proof_parent": "4a07a0c97677dc03a49fadce7967f86c9c0bed9793c438da5db6d94970923d96",
+      "release": false,
+      "retained": 2889,
+      "review": "GREEN",
+      "rights": "f7e5a6bec58d6616aedc55e34155dca2b07140ff61107b25a92f16dc82dfcb70",
+      "subset": "35d3296f00192d2e0478f41c9c449841727e62ac64ff412aee3d49acb12562ea",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 3420,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
+    "status": "candidate"
+  },
+  "source_range": {
+    "manifest": "da02ef22c836debc662ebc3edae334d8e2884ef99175c4da0c5f91f3e5a998a4",
+    "decision": {
+      "admitted": 517,
+      "audit": "1590309eb0bdf703ecb0775d193c09bf99a7cce1e543769c2758b1ddda9408f8",
+      "batch": "e-source-range-20261221-01",
+      "files": {
+        "ancestry.jsonl": "7d3855f101759bff10c0e7ecb538ee1115e14da127a907f8707a54c36e23a48a",
+        "direct.jsonl": "364535096f520044152afc8123878c82310b8986b67c83531d3bdf2607cfbc52"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 37080,
+          "records": 517
+        },
+        "duplicate_text": {
+          "answer": 0,
+          "input": 533,
+          "records": 4
+        },
+        "outside_positive_subset": {
+          "answer": 0,
+          "input": 23349,
+          "records": 302
+        }
+      },
+      "offer": "82714ded1234d2a078a688786c3c5a6b442ddebe4f8bb58061acebcb51d3de5a",
+      "parser": "32752e7b8638c2204c9b5c5a21b4e9917d4a556eda48b00fb990be0cfc3f3077",
+      "producer": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+      "proof_parent": "f33a2daabcd0671d1e3a83263578572994955e3ba7c0727a7e2bc85eaa5a252b",
+      "release": false,
+      "retained": 521,
+      "review": "GREEN",
+      "rights": "fa3eadee781a6e63b9b3afec45443c802d5b8826cd44044ceeb09389f932e7bc",
+      "subset": "cd6b526f476ea6c54fe008b72663b54887665dc50c1f6db7bbf10026f82be723",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 823,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
+    "status": "candidate"
+  },
+  "source_stdmap": {
+    "manifest": "68c67122cbe87b4103c3ab75c3f71be90d00ede8160980c294da2cc2caf332cc",
+    "decision": {
+      "admitted": 689,
+      "audit": "96c4d49354e9e75e3085a969c4011886e421906fc318ede6871b30c115ec06d6",
+      "batch": "e-source-stdmap-20261221-01",
+      "files": {
+        "ancestry.jsonl": "e13ee9d707d3f904ac8d6c497c9fb7f5bae29fc256c34712b3ca496275b5b25f",
+        "direct.jsonl": "a8e5352a3902ff258d79ee527ad105d2484fc0df8df0077df3d5bd8a78ee7f9f"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 49497,
+          "records": 689
+        },
+        "duplicate_text": {
+          "answer": 0,
+          "input": 439,
+          "records": 11
+        },
+        "outside_positive_subset": {
+          "answer": 0,
+          "input": 178,
+          "records": 3
+        }
+      },
+      "offer": "0f2c079f48db602f29597b9b31f3871a37f8228c8d6ccbf3ac258234e394984e",
+      "parser": "ca0bb7fbb9dcca7b0baa79669d7c34cefa97ea4899306e00023130eb2c5dc4ba",
+      "producer": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+      "proof_parent": "acd57a993af31d7b4a7d7d043edec4617eea4d6da0c4d04306717e264e19625b",
+      "release": false,
+      "retained": 700,
+      "review": "GREEN",
+      "rights": "c8e1c044c45ca1717256f14fb132caf97c2ac1239312807d6d267394d71977f2",
+      "subset": "066c69ea734ff1eae5ff6316b1c56e4d3197e03d841c7760dc90ea6b879b1a18",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 703,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
+    "status": "candidate"
+  },
+  "source_longstd": {
+    "manifest": "368887ff7fea203479983a9bd2b3d74c58d5ee08fc5ed364f7b56b813169bed0",
+    "decision": {
+      "admitted": 226,
+      "audit": "c9008ba51aa9498f2a75cf3c036d9b8fbe9aa341b218e47a4cb03b8ab27ed3d6",
+      "batch": "e-source-longstd-20261221-01",
+      "files": {
+        "ancestry.jsonl": "95610c8504d2504562053d900a200971e8029af34288a687c577d329beb9163d",
+        "direct.jsonl": "956f53eb8d3743c4390ab7f72ef61e62930f5b34e521f84b96aea23c17eedb1a"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 35882,
+          "records": 226
+        },
+        "outside_positive_subset": {
+          "answer": 0,
+          "input": 2524,
+          "records": 11
+        }
+      },
+      "offer": "7deeb83d253b0572b50f5be4eaa61c4de52ef4e2af9a629ac15e728f34d8164e",
+      "parser": "b88b9325b9fc8dd8ce2dfa19bf7c01109e3017edc97c5ca5660ab2efcf63fb30",
+      "producer": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+      "proof_parent": "5e920c372d5e0ae46e4c87fb9a7d26d192096671295853d1254f34e25c3618f1",
+      "release": false,
+      "retained": 226,
+      "review": "GREEN",
+      "rights": "c131ee9f483a21a824247590b9786246b75df514f01db514e13fafa737951b89",
+      "subset": "24610f062dc538dadbb10fd6d9c226236aa95f428127b5825af94451ad2b9d23",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 237,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
+    "status": "candidate"
+  },
+  "proof_longmore": {
+    "manifest": "66754292787b9c9711f007542cf3bf07082e34d36ad2ed8428b85febc3505347",
+    "decision": {
+      "admitted": 136,
+      "audit": "682c0c25dca4cabc7cc7967a41d001c8626759edd750d6b5f705af367ab8a6a3",
+      "batch": "e-original-longmore-20261221-01",
+      "duplicate_text": 0,
+      "files": {
+        "ancestry.jsonl": "5b698caa94fd1e340e78f78f77301a36b1852a4747dd7da965cc8776268ebca0",
+        "direct.jsonl": "abac9e53290ce831ba5eed5717ea31c20ccd2c2ac9f611841815b1d07ed9e564"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 9060,
+          "input": 13134,
+          "records": 136
+        }
+      },
+      "lexical_hold": 0,
+      "offer": "d9229ccdf17923e0f337542fb118504e520dd31a4c6ce9c434bd2e6454ddff37",
+      "operators": 0,
+      "parser": "e9aff1818e9ea9d59ea2822b88752e7c23dab31fcab9e7dfcc21c8969859b241",
+      "producer": "6b58e5e3998dce6c0990e0e3ace40449f414efea",
+      "release": false,
+      "replay": "9534a0344fbc70aa33e152db34ea6e16bc11476a9dd57493cc465f1a237277e5",
+      "retained": 136,
+      "review": "GREEN",
+      "rights": "ddbae9854b3b44d95176872fa3d447b3b5de853698c38d2f575f3a284f724db9",
+      "subset": "529093e8f147ee3f0849e35ca32ff43388c5a9766bebea9c27c9695848df9366",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 136,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
+    "status": "candidate"
+  },
+  "source_longmore": {
+    "manifest": "a3bbb08ced443ef22813ed29f01c2e83b3ce690f79d779e047c1e5438d6bb304",
+    "decision": {
+      "admitted": 136,
+      "audit": "47754c4836a610c9faab3d0a2a33cb178b8843428a47b4fc203c8714ba0c88e6",
+      "batch": "e-source-longmore-20261221-01",
+      "files": {
+        "ancestry.jsonl": "42ed92c66344bdbe3d9b51a3e2b990b926e153aa198fb8312ce5b15a9144e71a",
+        "direct.jsonl": "3490b27288ec4b21dc5904de6cb50ac8ab3f02820ac1a320f639d078dee340fc"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 22194,
+          "records": 136
+        }
+      },
+      "offer": "7b7becbc22c131eaf64419ffb0cc3ac91f29efffe8690101c241ad7af0bcbd5e",
+      "parser": "8b4bd827ffacb3a8fa0a735b4f2ab50ea0bf368e0660ed83ecd375c383d917c1",
+      "producer": "6b58e5e3998dce6c0990e0e3ace40449f414efea",
+      "proof_parent": "d9229ccdf17923e0f337542fb118504e520dd31a4c6ce9c434bd2e6454ddff37",
+      "release": false,
+      "retained": 136,
+      "review": "GREEN",
+      "rights": "bedded2913582691dc17e29cd3875b9873645f383b87f7d5cbefe3c56220ce38",
+      "subset": "529093e8f147ee3f0849e35ca32ff43388c5a9766bebea9c27c9695848df9366",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 136,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
+    "status": "candidate"
+  },
+  "proof_fields": {
+    "manifest": "6b9ecd11219a77fd6d9c0630c3510889b7b9f1b53f09d68bfc8c15f39fda6b22",
+    "decision": {
+      "admitted": 11,
+      "audit": "7709f5bb40f8c1c8fbce52ff7e7cc436f1c4f8bd269726faff6a3bfdd48b0fa9",
+      "batch": "e-original-fields-20261221-01",
+      "files": {
+        "ancestry.jsonl": "b856e459de9974f3e95c5d8dbe5a1530937503d6847c5e2d9e69e10af27c3b72",
+        "direct.jsonl": "2588a29084e4d2070a5631344db23d713ef260859ccc6f443b83842d8aa21ee4"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 247,
+          "input": 354,
+          "records": 11
+        }
+      },
+      "offer": "f4f98157260262ee24950e249699b4f90b46d3b62dcd20c0cf3ab8aae5062fca",
+      "parser": "317c9c8c1c6557759157228bc26e55c63b1da19278fcb30865671c9dd4a5705f",
+      "producer": "6fd23d8ba1f081c18a046696a3787047792b5b97",
+      "proof_parent": "f4f98157260262ee24950e249699b4f90b46d3b62dcd20c0cf3ab8aae5062fca",
+      "release": false,
+      "replay": "ef7c34c9d6d6b3d93bea3a20996f2127480ee39766ed6df11fe7e74cd019190c",
+      "retained": 11,
+      "review": "GREEN",
+      "rights": "3663bd5b08d8bbca7847cdf88794c688c81b0e97fc7054b47a9111c536e38f6a",
+      "rows": "dd2716944550f08598b7010287bc4fac2bf246d98aee9d3c37ff9d4eb8bb0af6",
+      "subset": "73061c918e11c25383165ab3d4db1d5248b990822ad9e1f35e34735c03193920",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 11,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
+    "status": "candidate"
+  },
+  "source_fields": {
+    "manifest": "512423e62d2aa815e7a56e3bf3b794a7a604ac4297fbce5963b94e65ad2a1e96",
+    "decision": {
+      "admitted": 11,
+      "audit": "f605ddb39750a37bcab2f53969a63807ce4919e13ba2204f69a73df8f28e209a",
+      "batch": "e-source-fields-20261221-01",
+      "files": {
+        "ancestry.jsonl": "3d31e816abffae87976317a5d30c2a585d26904dbfd4ead1f87e5d57348281c3",
+        "direct.jsonl": "b1f866c1dd1776847a6072f1b667b8ab70602df18e93db622920720d050e24f7"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 601,
+          "records": 11
+        }
+      },
+      "offer": "0d50a6f65f22acbdb7fbff146973641d0b1e36dcb395980a3da3fa60ac7b7a92",
+      "parser": "5986aa3264add78e6e37ec9dd6f13785df4dbb76e8d1fb9513b5929841697b28",
+      "producer": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+      "proof_parent": "f4f98157260262ee24950e249699b4f90b46d3b62dcd20c0cf3ab8aae5062fca",
+      "release": false,
+      "replay": "ef7c34c9d6d6b3d93bea3a20996f2127480ee39766ed6df11fe7e74cd019190c",
+      "retained": 11,
+      "review": "GREEN",
+      "rights": "d68ee08db5e2155c995aad1617abd384b87e8344bf01f3107aea2243fbc3f461",
+      "rows": "9debbf82ab8c3c4847ea4be9573b113407d09c9143dd6708dde4eaf63b370b76",
+      "subset": "73061c918e11c25383165ab3d4db1d5248b990822ad9e1f35e34735c03193920",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 11,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Exact upstream declaration spans only. Preserve private authors, notices, grants, revisions and scope. No commissioned teacher. Source and proof grants separate. Software and weights separate.",
+    "status": "candidate"
   }
 }
