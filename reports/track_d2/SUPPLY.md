@@ -1,6 +1,12 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/6f15212/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/a275d1a/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · Foundation declaration review
+
+**db3bcbe7** adds 168 whole proofs, 168 structural families, 162 distinct answer strings and 15,416 dense content positions including 6,464 answers. Six answer strings repeat. The two new role views contain exactly the previous 168 source-review holds. The measured external proof offer stays at 2,212,659 positions. Its admitted share rose to 2,050,422 across 16,051 shared declarations. Count both roles once. No additional definition, transition, teacher or synthetic credit.
+
+The [new census](supply.json) contains 3,925,953 dense content positions in 40,680 records, 52,658 structural families and 28,095 whole proofs. There are 23,961 distinct answers, 1,396,828 answer positions and 1,424,923 labels including EOS. Gap to 10M is 6,074,047 positions. This reclassification is a one-time gain. Extrapolating its rate to the larger targets would overstate sustainable production.
 
 ## 22 December 2026 · Foundation and MathResearch wide
 

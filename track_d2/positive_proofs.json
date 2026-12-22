@@ -1,5 +1,5 @@
 {
-  "consumer": "6f152123b7a1a58fb816957a37713fea4d18d3a110a7d54dcf114657c67f10fb",
+  "consumer": "a275d1a9ff9c70cfe03fa8509ca312ab743de0af7bd3384007a186ec938da88f",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -870,12 +870,22 @@
       "key": "source_axelresearchwide",
       "commitment": "880a6ea51e2ba07392213e37cd2c7f4de394469cd8aa3dc5b17c092c806dafda",
       "pin": "8bd300fd9a2a3816a36df034964ae833d14524ee3b0ed3e1e56b047754f57ce0"
+    },
+    "foundationclosure": {
+      "key": "proof_foundationclosure",
+      "commitment": "9b22b19c88a3b31d01a499373464b4c6b8a742f4153d6c7c57bc682bde448877",
+      "pin": "4f1869411eebdac31dcea00a2e55335d7b1dc55f5110ad59133906e6545255ee"
+    },
+    "source_foundationclosure": {
+      "key": "source_foundationclosure",
+      "commitment": "953a4652ddfe66382a61723450a11bf6e7c68cc54c1f5c377b36a771a6f5203f",
+      "pin": "f9fdeb14b4e951f2d641a4bd8d8fc14367281d72e7e078948f615827b4d5713f"
     }
   },
-  "previous_parents": 169,
-  "previous_prefix": "28ac0553d6fe0346763b79f2a710ddc1dc34d51687b3b648ef37267af27172dc",
+  "previous_parents": 175,
+  "previous_prefix": "a724cc72bc1c8d7d75f46ef696c326be1a326be8f1d19b0fcd3742fc2af3a1fc",
   "stores": [
-    "scale_ba",
-    "scale_bb"
+    "scale_bc",
+    "scale_bd"
   ]
 }

@@ -1,3 +1,9 @@
+## 22 December 2026 · After Foundation declaration checks
+
+1. Keep db3bcbe7 frozen. Verify the incoming MathResearch breadth grants against screening31 and the completed 1,460-module inventory before exact compiler and owner replays. Preserve 19 unsupported cases.
+2. Check the separate AlphaCentauri environment and attribution. Verify its expanded dependency cache and Foundation parent independently. Both screening32 selections retained 48 of 221. Source recovery alone gives no admission.
+3. Recheck the 117 Foundation type/value selections only against a corrected definition grant. Keep both failed count fields and all earlier receipts. No change to proof supervision from this grant.
+
 ## 22 December 2026 · After Foundation and MathResearch wide
 
 1. Keep ff6126ff immutable. Reconcile the [breadth worker](OPERATIONS.md) and continue only uncompleted modules under the same guarded plan. Recheck the incoming paired grants against screening31, compiler identity, provenance and lexical, dual replay, ownership and formal gates. Preserve the 19 initial dependency holds.

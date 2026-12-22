@@ -1,23 +1,23 @@
 {
-  "root": "ff6126ff9caeebbc5b65283af4a56001299e83b64f8955535533ad69b60c9a3f",
+  "root": "db3bcbe7771545203911a86405a7388dd66ece4e93aed815d34625a2ed1cab5b",
   "views": {
     "dense_shared": {
-      "manifest": "7bb585c2070073708ed92fb77b65b90f653d45f18a91b4d2cfb4ad293d9e6ab0",
+      "manifest": "4c183964098e8519328003761cd9d9a4bda39641ae47f916220b4436a20343fd",
       "records": 24563,
       "positions": 1897007,
       "labels": 0
     },
     "direct_proofs": {
-      "manifest": "fc093001de243f5b5ffbea8f402ff97c744287b5513b60da4022b25353872bce",
+      "manifest": "8e2193672e796a439051d2d9e27addc5a146fb91b3bd0d34ee882cd15f9966e6",
       "records": 12044,
       "positions": 920534,
       "labels": 401188
     },
     "additional_proofs": {
-      "manifest": "51c16079edbf07a99c120160b84a9c4fbcbbb03088f35ba7129e948bc4e6c4ce",
-      "records": 15883,
-      "positions": 2082655,
-      "labels": 1017103
+      "manifest": "b89bbee9ab2c876dd1a0ed3a830b04b1bf6adfd20a8bd7b6af9162f7ece41f8d",
+      "records": 16051,
+      "positions": 2098575,
+      "labels": 1023735
     }
   },
   "training": false,

@@ -1767,6 +1767,22 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "alphacentauripilot": {
+      "receipt": "07d71533e6855bb031335fced4bc7736ddfc7c5d6c51b890392f0c16b0bb87e0",
+      "candidate": "a1e5ba1905c859dff5d383233e05d7aad031d2d11397773a9f51f4eb41e6496a",
+      "audit_families": 48,
+      "audit_members": 48,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 173,
+          "screen_negative": 48
+        }
+      },
+      "negative_families": 48,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -1788,6 +1804,9 @@
     },
     "additional101": {
       "proof_supervision": 349
+    },
+    "additional102": {
+      "proof_supervision": 48
     },
     "additional11": {
       "all_base_matches": 176,
@@ -5567,6 +5586,50 @@
       "end_utc": "2026-12-22T13:27:18+00:00",
       "exit": 0,
       "audit": "b45d85440128fe8f3bbe72af2688074b976629085d9ec851b00f86555d65b472",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "alphacentauripilot_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T13:38:55+00:00",
+      "end_utc": "2026-12-22T13:38:56+00:00",
+      "exit": 0,
+      "audit": "51e64240f530653d2f6e11183dac6bf80e302a8a8996373e53405105759dd37c",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "alphacentauripilot_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T13:38:56+00:00",
+      "end_utc": "2026-12-22T13:39:09+00:00",
+      "exit": 0,
+      "audit": "0389a299c0d65e3218735f5194c649d229c8e594cc366cf084ac313dbd93e80e",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "eightythree_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T13:39:09+00:00",
+      "end_utc": "2026-12-22T13:39:14+00:00",
+      "exit": 0,
+      "audit": "eee43bffb8d7c52d3cf8b2e3c5139277a028b1ed0c25f0bba1aa00a5f176bbf0",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "eightythree_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T13:39:14+00:00",
+      "end_utc": "2026-12-22T13:39:18+00:00",
+      "exit": 0,
+      "audit": "a19162facd060fc6297b1777312165f5fdd121c3b8cd8947690add4d55e7e43c",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []

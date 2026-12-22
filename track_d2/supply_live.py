@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "ff6126ff9caeebbc5b65283af4a56001299e83b64f8955535533ad69b60c9a3f"
+SNAPSHOT = "db3bcbe7771545203911a86405a7388dd66ece4e93aed815d34625a2ed1cab5b"
 
 
 def load(p):
@@ -430,6 +430,33 @@ def census():
                 require(original["admitted"] == original["verified"] == decision["ready"])
                 require(extra81["roles"][role.split("_")[0] + "_" + label] == store.OFFERS[name]["pin"])
             reg[label] = external[label] = load(path)[label]
+    supplement = ledger["release_verification_83"]
+    claim = supplement["review"]
+    require(sha256(shards.encode(claim)).hexdigest() == supplement["claims"]
+            == "52d4f3235edea03189ea7f74c831b269c4ec42d36c82b27bf03123d8cfd76787")
+    require(claim["parent"] == extra81["projects"]["Foundation"]["claims"])
+    require(claim["ready"] == claim["retained"] == 168 and not claim["holds"])
+    require(not supplement["training"] and not supplement["release"] and supplement["teacher"] is None)
+    for prefix in ("", "source_"):
+        old = e[prefix + "foundationexpansion"]
+        alias = prefix + "foundationclosure"
+        retry = e[alias]
+        key = store.OFFERS[alias]["key"]
+        require(supplement["roles"][key] == store.OFFERS[alias]["pin"])
+        require(all(old[k] == retry[k] for k in (
+            "batch", "offer", "subset", "rights", "parser", "rows", "packet", "license", "producer"
+        )))
+        require(retry["replay"] == old["replay"] + [claim["lanes"][i] for i in ("a", "b")] + [supplement["claims"]])
+        require(retry["admitted"] == retry["retained"] == retry["verified"] == claim["ready"])
+        require(retry["inventory"] == {"admitted": old["inventory"]["source_review"]})
+        for lane in (0, 1):
+            def audit(label):
+                f = store.paths(prefix + label)[lane] / "audit.json"
+                require(sha(f) == e[prefix + label]["audit"])
+                return load(f)
+
+            previous = audit("foundationexpansion")
+            require(audit("foundationclosure") == {k: "admitted" for k, v in previous.items() if v == "source_review"})
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -439,7 +466,7 @@ def census():
         if name in store.DEFINITIONS:
             continue
         name = name.removeprefix("source_")
-        if name == "bhptrecovery":
+        if name in ("bhptrecovery", "foundationclosure"):
             continue
         require(reg[name]["subset"] == r["subset"] and reg[name]["retained"] == r["retained"])
     review = ledger["screened_offers"]["fourth_crosswalk"]
@@ -501,7 +528,7 @@ def census():
         drafts["records"]
         == retained
         - diagnostic["graphs"]
-        - sum(r["retained"] for k, r in e.items() if not k.startswith("source_") and k != "bhptrecovery")
+        - sum(r["retained"] for k, r in e.items() if not k.startswith("source_") and k not in ("bhptrecovery", "foundationclosure"))
     )
     inv = {}
     sources = {}
@@ -521,6 +548,8 @@ def census():
         # The supplement reclassifies only the original dependency holds.
         if name.removeprefix("source_") == "bhptscalebhpt":
             inventory.pop("dependency_hold")
+        if name.removeprefix("source_") == "foundationexpansion":
+            inventory.pop("source_review")
         if name.startswith("source_"):
             for role, r in inventory.items():
                 sources.setdefault(role, Counter()).update(r)
@@ -661,7 +690,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 17.572416940005496
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 17.866295176034328
         ),
         training=False,
         scoring=False,

@@ -150,6 +150,7 @@ def paths(label):
             "axelresearchwide",
             "foundationexpansion",
             "foundationpilot",
+            "foundationclosure",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")
