@@ -9373,5 +9373,471 @@
     "admitted": 0,
     "release": false,
     "training_authorization": false
+  },
+  "external_76": {
+    "register": "extended76.json",
+    "sha256": "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281",
+    "uses": [],
+    "admitted": 0,
+    "release": false,
+    "training_authorization": false
+  },
+  "proof_infinitarynative": {
+    "status": "candidate",
+    "manifest": "6286a6139d08f0c0856db42354b90320645a1319bfd0cd8318b15da6f2adbcad",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_76i",
+    "decision": {
+      "admitted": 23,
+      "audit": "6535ac4e8534eee060226aa12bbf73cb82047b10c57a76b855462505369b21a4",
+      "batch": "e-original-infinitarynative-20261222-01",
+      "files": {
+        "ancestry.jsonl": "4663689f9f1f2a571559fa19de3b553219acb93f812100ab57ea35e991fb6fc1",
+        "direct.jsonl": "24dbc794b65b1db8fc9c446b68b1b87a19a9b2901b0c41d43c034b6a252f317a"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 1174,
+          "input": 1213,
+          "records": 23
+        },
+        "build_hold": {
+          "answer": 344,
+          "input": 248,
+          "records": 7
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "03382a7d7a4b2c72889e5ba981307efa48ffe3a286ab7360cfde9510f812b029",
+      "packet": "d31965d4350fff394697acf2d012928e266dc4175433fe03f3b7df7a8077efa4",
+      "parser": "fa066642bda7fae7ad3227353a1f1880dec15719792042a8b52bdec29e468c1e",
+      "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
+      "proof_parent": "03382a7d7a4b2c72889e5ba981307efa48ffe3a286ab7360cfde9510f812b029",
+      "release": false,
+      "replay": [
+        "81ae9558b65a413a05c184b2e3402cd87c004f3f36457bc75e92686ec40bab61",
+        "0298dcc37468fbf574562fe1b7a4d55fa7bb4f40e17e229d92a1758c947197a2",
+        "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee",
+        "72a30de05ce11eb93ca5058bda9a6c1b569489b8d1689f2b27f375feaab57538",
+        "a9d4f36b2c5dad0c7fdbb61766877e150755881c14baeb57c79bdf319aa1883d"
+      ],
+      "retained": 30,
+      "review": "GREEN",
+      "rights": "ba5d68d672ff0824289b9c0598fdb67cf7e5c44df8391b60cb79b91af03e1d67",
+      "rows": "297c93c1bf9806bba04b50687f0369f89eb873b5f0d55667d52e950920c56a47",
+      "subset": "3ba5670c4048dbd23fa4ccde126267190f4ec04f9cfdf97ff5c933094de93cd9",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 23,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_infinitarynative": {
+    "status": "candidate",
+    "manifest": "fc652d9d993eaba4ba9029e53a8fc56863345c9532e1c1669d93a1deaa9788c5",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_76i",
+    "decision": {
+      "admitted": 23,
+      "audit": "4e5868433bfe1ed306dbe0d3068528d83483a2349e07e552a417d86fcf141f9a",
+      "batch": "e-source-infinitarynative-20261222-01",
+      "files": {
+        "ancestry.jsonl": "15e5f67d72f9198c37833001b82dff04f845b9fe4e5e3aeefcb508f5aee2a7b9",
+        "direct.jsonl": "4a15eec496e76b463cab7743cd783c2f1b119f783335926dee2d440ce7d46043"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 2387,
+          "records": 23
+        },
+        "build_hold": {
+          "answer": 0,
+          "input": 592,
+          "records": 7
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "9e2a9e2300dd90115da77e643e342ac7c07989a23bb7b039f609ef1693cc8b0f",
+      "packet": "d31965d4350fff394697acf2d012928e266dc4175433fe03f3b7df7a8077efa4",
+      "parser": "021eca6ee7dbc1521d17ad628a1894b5b7d5df5ca7c12562632a34b4f2d7a09b",
+      "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
+      "proof_parent": "03382a7d7a4b2c72889e5ba981307efa48ffe3a286ab7360cfde9510f812b029",
+      "release": false,
+      "replay": [
+        "81ae9558b65a413a05c184b2e3402cd87c004f3f36457bc75e92686ec40bab61",
+        "0298dcc37468fbf574562fe1b7a4d55fa7bb4f40e17e229d92a1758c947197a2",
+        "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee",
+        "72a30de05ce11eb93ca5058bda9a6c1b569489b8d1689f2b27f375feaab57538",
+        "a9d4f36b2c5dad0c7fdbb61766877e150755881c14baeb57c79bdf319aa1883d"
+      ],
+      "retained": 30,
+      "review": "GREEN",
+      "rights": "dd7e1f8a8e0fdb02397b12a2bd53bc39e202911dbf173e3cfc385c251b041785",
+      "rows": "1b60573974d3c82a4ed551555791775c9c3d5545ffa53500243d0cdeef0636f4",
+      "subset": "3ba5670c4048dbd23fa4ccde126267190f4ec04f9cfdf97ff5c933094de93cd9",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 23,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "release_verification_76i": {
+    "cohorts": [
+      "infinitarynative"
+    ],
+    "roles": {
+      "proof_infinitarynative": "6286a6139d08f0c0856db42354b90320645a1319bfd0cd8318b15da6f2adbcad",
+      "source_infinitarynative": "fc652d9d993eaba4ba9029e53a8fc56863345c9532e1c1669d93a1deaa9788c5"
+    },
+    "registry": "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281",
+    "paired": [
+      "81ae9558b65a413a05c184b2e3402cd87c004f3f36457bc75e92686ec40bab61",
+      "0298dcc37468fbf574562fe1b7a4d55fa7bb4f40e17e229d92a1758c947197a2"
+    ],
+    "first": {
+      "admitted": 0,
+      "coverage": {
+        "infinitarynative": {
+          "build_hold": 7,
+          "requires_replay": 23
+        }
+      },
+      "engine": "7b767498d66214c5194e13bda138865253ee86d183f6bf37b0abb39ad5a4d625",
+      "files": {
+        "ok": 13
+      },
+      "grants": "5f54182ee20d8024c62a73d6fdf6a609799b423db2cb4c936b070464adbd5801",
+      "inventory": {
+        "matched_inventory": "a82b12612b57ed064103a82da3b1af144b62d68c18d1b02fbd1401acf2584558",
+        "registry": "40dda1df9cb58d83a40e40392be2ef8e53bed1fd9642970457db89ad89842367",
+        "token": "1a36015e2793cb676121d361bda147e7f869d7568067950089c498cfc2553b3e"
+      },
+      "lane": "a",
+      "library": "a82b12612b57ed064103a82da3b1af144b62d68c18d1b02fbd1401acf2584558",
+      "passed": 23,
+      "project": "InfinitaryCombinatorics",
+      "receipt": "f93dc22d77ca212cc9c4afe61922460c981fa272066fa908d9018632b75f98dc",
+      "selected": 30,
+      "submitted": 23,
+      "uses": []
+    },
+    "review": {
+      "owners": {
+        "pin": "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee",
+        "report": {
+          "admitted": 0,
+          "affected": 5,
+          "files": {
+            "completed": 13
+          },
+          "key": "d47250ba740f505954fed22105e7d2fe64ec2cd62449829b418739c8f2e48d2d",
+          "matched": 23,
+          "project": "InfinitaryCombinatorics",
+          "receipt": "3cf770d7eef56ef7d2743755ce312358f8f766e1092e480e320a8d11dea65d7d",
+          "unreviewed_modules": 4,
+          "uses": []
+        }
+      },
+      "claims": {
+        "pin": "a9d4f36b2c5dad0c7fdbb61766877e150755881c14baeb57c79bdf319aa1883d",
+        "report": {
+          "admitted": 0,
+          "decisions": {
+            "infinitarynative": {
+              "excluded": "a89801c9172916cd2c8c9217825037918d516dc5bc83d37dd132a635c9a7f415",
+              "holds": {
+                "build_hold": 7
+              },
+              "positive": "ad0996f165b397ed54f924127b9ad25657cc0ff5d2b4be20bbcfc87dc7c683db",
+              "ready": 23,
+              "selected": 30
+            }
+          },
+          "dependencies": {
+            "held": 0,
+            "license": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+            "modules": 19,
+            "notice": "bed85b5e9df506ef7d69bbcb79b94d9d3c743ee3f3093943911a34a6f353f0fe",
+            "origin": "EgoFakeFantasy/InfinitaryCombinatorics",
+            "review": "72a30de05ce11eb93ca5058bda9a6c1b569489b8d1689f2b27f375feaab57538",
+            "revision": "fc2c313e9355eb4aeb876129e1c1f827664c6bab"
+          },
+          "lanes": [
+            "81ae9558b65a413a05c184b2e3402cd87c004f3f36457bc75e92686ec40bab61",
+            "0298dcc37468fbf574562fe1b7a4d55fa7bb4f40e17e229d92a1758c947197a2"
+          ],
+          "owner": "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee",
+          "project": "InfinitaryCombinatorics",
+          "release": false,
+          "training_authorization": false,
+          "uses": []
+        }
+      }
+    },
+    "software": {
+      "extended_command.py": "92715f3b524f8de360f37fb864afa572e52429380a3076ac4ffbbf891216659e",
+      "extended_link.py": "65356225859aec3d1689172efceccac64aad69ab012ca5ab90f8363bda18956b",
+      "extended_replay.py": "ee7413c07dbb1bea0d989f1cd2e174ad7e347d4f1a3cd398bf1334c3f769ef51",
+      "extended_owner.py": "3ad7f99ca906981f8448e84372f3de716a933994e5daae78974fa60d4a188a07",
+      "extended_claims.py": "866f2156304acbb98272502086dc881503287f27a2961aff715f96d8243d0c79",
+      "legacy_build.py": "6707c0fd6fd509baa489e6bb17585087c3373a15d1ad224b284edbd2c865bc6e",
+      "breadth_build.py": "62417b2b227c0aaefad92da70adfbf6e08557aab00f5ac3333c71cee33085642",
+      "breadth_audit.py": "189af26be9fa2c28f3b59ffc2c7220947af3fdc9634d0a1a1f2c5376a0b8ee77",
+      "native_audit.py": "ce14af28372d46008edf92e363e47e1839772c4c7f29fec0ddc520d925a1a240",
+      "project_build.py": "9d8a3252166629d34f354b921db6226174e7f63d0185d658bbcd6eadd59df36f",
+      "project_receipts.py": "32604079f87db617c9bd7379d6e61385cf9b4b302629220f864489501b045cbd",
+      "project_owner.py": "5312f83be0c9ab77da9fa23141c97a664fa3caa23f93bec85334419ad84b92dd",
+      "project_export.py": "58e75411b4a641839421e775d2d402965cc5b9ca408b3c432081dbfadb089513",
+      "released_replay.py": "877ab4f4524a4287856e036289cf772b637e1dbea8905e7cd579723e1e31e206",
+      "released_export.py": "506d7a6da86ba48f6d0f614dbf6cae3f97d863ad4787e36ae3fa6aac8c5347df",
+      "Extended436.lean": "3a6ac90b6dc71bd5f303fdbaf0fde51e578d0fcb4aa3679c650724a458e7a91f",
+      "Owner436.lean": "eb73ad982c98965a1a0e0fa0601ea9287523287edf5c7d15d5eba8edd56beb48"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "training": false,
+    "release": false,
+    "teacher": null
+  },
+  "proof_differentialbreadth": {
+    "status": "candidate",
+    "manifest": "b9291736316db5fbda902080f0331dd3de01fb9c633577e3055a6c4ce598c6c7",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_76g",
+    "decision": {
+      "admitted": 464,
+      "audit": "625133057b56f9029695a612b06d83d8b1d68b03f5db02c27f93d076df4f6fd3",
+      "batch": "e-original-differentialbreadth-20261222-01",
+      "files": {
+        "ancestry.jsonl": "2ffca4079400455a1ec8bca2f599a4fc84e4e27fd2bc601d95ec70fb106a5502",
+        "direct.jsonl": "0614f80b07394829db419b2c23d9302a623de0ee42ae7fe637206131e2018906"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 25168,
+          "input": 39425,
+          "records": 464
+        },
+        "formal_hold": {
+          "answer": 101,
+          "input": 297,
+          "records": 3
+        },
+        "lexical_hold": {
+          "answer": 206,
+          "input": 279,
+          "records": 3
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "9480f39d8dedc9717b73c8006ffe5a1800db499215fd53456e94c2ad5fc7c2f6",
+      "packet": "8e5716b2fda154edf31f6d8e43c9d0d22452a769e506f3cade7d50484bf1633d",
+      "parser": "ea76a9f33287aa81e0c78666324967b5014574f83a7397a256b6e3604c346b05",
+      "producer": "71f3abaea3ee4af3de565dc4f0be186bb5f99b45",
+      "proof_parent": "9480f39d8dedc9717b73c8006ffe5a1800db499215fd53456e94c2ad5fc7c2f6",
+      "release": false,
+      "replay": [
+        "8e0b8c9e0f138a6093b50835de815967976f42befe9ac9a569f5a0bdbb90728d",
+        "96877a80e147db12e037c439f64cfdf704f1955e5264c31698076036297c010f",
+        "fe350293f9c41e6b4ca2326cbc681cb5b280474cd087bcc6160dba8f339e285a",
+        "f610e3c9c7b0e9d8ccc9568cb831a26de0e96f054ef15bda920b4c23df4e07de",
+        "4f5fbc51d2bada612218ac857ef371b40e8d1c15819827d538832c9947a8557d"
+      ],
+      "retained": 470,
+      "review": "GREEN",
+      "rights": "6d4aef6a5fece0a91e60829fa8abdaaa801f5b7c4495f62d36dbe188711eadb3",
+      "rows": "4b7ab6ae1fa2fcbbe5973dff1c985bca0eb69510038a35edab59ac0fb20ade9b",
+      "subset": "2dedfe3bed18618729c777b778a8eff622d9d224439bec073c893eee87902e7e",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 464,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_differentialbreadth": {
+    "status": "candidate",
+    "manifest": "4fb4ab8a5674ed94ac174e81a21c16682a35f670770c760a6041f7b243b28cfa",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_76g",
+    "decision": {
+      "admitted": 464,
+      "audit": "fc3387fd50312143c23b6d426d375581ca03439d937f34e85123262d79958f90",
+      "batch": "e-source-differentialbreadth-20261222-01",
+      "files": {
+        "ancestry.jsonl": "fd3af45f09c647faa933fd2053c70bb4d6df7938396f73a6c85652c3a64aa63d",
+        "direct.jsonl": "1e03a9196bb0b5302b6e9670c3a093a41e6948d8ee8eab920f376cd6054a8522"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 64593,
+          "records": 464
+        },
+        "formal_hold": {
+          "answer": 0,
+          "input": 398,
+          "records": 3
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 485,
+          "records": 3
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "c9097f31ab6a7019167e62fe01f69cc78329aa8a30f540302445ba9d72f87d39",
+      "packet": "8e5716b2fda154edf31f6d8e43c9d0d22452a769e506f3cade7d50484bf1633d",
+      "parser": "7c224ed34dbe62a3b1d6f139d62cf35a5657d022d521edcb72dea71b8e104e56",
+      "producer": "71f3abaea3ee4af3de565dc4f0be186bb5f99b45",
+      "proof_parent": "9480f39d8dedc9717b73c8006ffe5a1800db499215fd53456e94c2ad5fc7c2f6",
+      "release": false,
+      "replay": [
+        "8e0b8c9e0f138a6093b50835de815967976f42befe9ac9a569f5a0bdbb90728d",
+        "96877a80e147db12e037c439f64cfdf704f1955e5264c31698076036297c010f",
+        "fe350293f9c41e6b4ca2326cbc681cb5b280474cd087bcc6160dba8f339e285a",
+        "f610e3c9c7b0e9d8ccc9568cb831a26de0e96f054ef15bda920b4c23df4e07de",
+        "4f5fbc51d2bada612218ac857ef371b40e8d1c15819827d538832c9947a8557d"
+      ],
+      "retained": 470,
+      "review": "GREEN",
+      "rights": "f21858c1dcf654265de4781b115718285c97ff4b4191352f075603ae974efc57",
+      "rows": "8c2755e7c0876ef46f8eb4bec2934f9a46448872a2fca7ac0adc3fc71b290682",
+      "subset": "2dedfe3bed18618729c777b778a8eff622d9d224439bec073c893eee87902e7e",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 464,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "release_verification_76g": {
+    "cohorts": [
+      "differentialbreadth"
+    ],
+    "roles": {
+      "proof_differentialbreadth": "b9291736316db5fbda902080f0331dd3de01fb9c633577e3055a6c4ce598c6c7",
+      "source_differentialbreadth": "4fb4ab8a5674ed94ac174e81a21c16682a35f670770c760a6041f7b243b28cfa"
+    },
+    "registry": "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281",
+    "paired": [
+      "8e0b8c9e0f138a6093b50835de815967976f42befe9ac9a569f5a0bdbb90728d",
+      "96877a80e147db12e037c439f64cfdf704f1955e5264c31698076036297c010f"
+    ],
+    "first": {
+      "admitted": 0,
+      "coverage": {
+        "differentialbreadth": {
+          "hold_other": 2,
+          "hold_pipe": 1,
+          "requires_replay": 467
+        }
+      },
+      "engine": "2d8ec1e14340936f735fcb8a9ffcea6fb4b008584ef237734c1d6a1a7a299d50",
+      "files": {
+        "ok": 221
+      },
+      "grants": "abe83dbac88fab5d3d22d0a5b0e45fd599f7afd1e8df70dd923502c4e65b2f6f",
+      "inventory": {
+        "matched_inventory": "52460d098d497cd6a471b6820fdbff1fb1079d18feb46e6293b457d7e583f491",
+        "registry": "1cbedd50aad10963b11535af57db270e2156f6af0ed62dbce0abe462672974c5",
+        "token": "aa57ebe8cde7cdf2a3b6f86e7c71a5a8410f7f00c41bdd5755b019d90a5e586c"
+      },
+      "lane": "a",
+      "library": "52460d098d497cd6a471b6820fdbff1fb1079d18feb46e6293b457d7e583f491",
+      "passed": 467,
+      "project": "DifferentialGeometry",
+      "receipt": "6f327c0227ca28402744cd1ab9018c77112b6592fa169e7cdcf25fb089211830",
+      "selected": 470,
+      "submitted": 467,
+      "uses": []
+    },
+    "review": {
+      "owners": {
+        "pin": "fe350293f9c41e6b4ca2326cbc681cb5b280474cd087bcc6160dba8f339e285a",
+        "report": {
+          "admitted": 0,
+          "affected": 292,
+          "files": {
+            "completed": 221
+          },
+          "key": "2cb49d3d69eff07f9a26e25dab6f7be3fafb9ac211ff4025e6db310da5495f03",
+          "matched": 467,
+          "project": "DifferentialGeometry",
+          "receipt": "8ae996e2deaf543a8d69d7d0321f90753855f1da39c43a1e2ca00bb0ad581d08",
+          "unreviewed_modules": 227,
+          "uses": []
+        }
+      },
+      "claims": {
+        "pin": "4f5fbc51d2bada612218ac857ef371b40e8d1c15819827d538832c9947a8557d",
+        "report": {
+          "admitted": 0,
+          "decisions": {
+            "differentialbreadth": {
+              "excluded": "5a326a61bca0d2781f98f5631c3d9569ea3a06f9eebcb41355034478984a1a46",
+              "holds": {
+                "formal_hold": 3,
+                "lexical_hold": 3
+              },
+              "positive": "170f72638a88596e06c4e751c70a1a52b24929a091a64857bc35483821499d6d",
+              "ready": 464,
+              "selected": 470
+            }
+          },
+          "dependencies": {
+            "held": 0,
+            "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "modules": 589,
+            "notice": "2966ba1f8cdec6fb2cf08e2dfbb581320c3588ef70f958ecd416361b4b1e16e3",
+            "origin": "qinz1yang/differential-geometry",
+            "review": "f610e3c9c7b0e9d8ccc9568cb831a26de0e96f054ef15bda920b4c23df4e07de",
+            "revision": "260d78bde1734eea2c25ed8b015c254d680f481f"
+          },
+          "lanes": [
+            "8e0b8c9e0f138a6093b50835de815967976f42befe9ac9a569f5a0bdbb90728d",
+            "96877a80e147db12e037c439f64cfdf704f1955e5264c31698076036297c010f"
+          ],
+          "owner": "fe350293f9c41e6b4ca2326cbc681cb5b280474cd087bcc6160dba8f339e285a",
+          "project": "DifferentialGeometry",
+          "release": false,
+          "training_authorization": false,
+          "uses": []
+        }
+      }
+    },
+    "software": {
+      "extended_command.py": "92715f3b524f8de360f37fb864afa572e52429380a3076ac4ffbbf891216659e",
+      "extended_link.py": "65356225859aec3d1689172efceccac64aad69ab012ca5ab90f8363bda18956b",
+      "extended_replay.py": "ee7413c07dbb1bea0d989f1cd2e174ad7e347d4f1a3cd398bf1334c3f769ef51",
+      "extended_owner.py": "3ad7f99ca906981f8448e84372f3de716a933994e5daae78974fa60d4a188a07",
+      "extended_claims.py": "866f2156304acbb98272502086dc881503287f27a2961aff715f96d8243d0c79",
+      "legacy_build.py": "6707c0fd6fd509baa489e6bb17585087c3373a15d1ad224b284edbd2c865bc6e",
+      "breadth_build.py": "62417b2b227c0aaefad92da70adfbf6e08557aab00f5ac3333c71cee33085642",
+      "breadth_audit.py": "189af26be9fa2c28f3b59ffc2c7220947af3fdc9634d0a1a1f2c5376a0b8ee77",
+      "native_audit.py": "ce14af28372d46008edf92e363e47e1839772c4c7f29fec0ddc520d925a1a240",
+      "project_build.py": "9d8a3252166629d34f354b921db6226174e7f63d0185d658bbcd6eadd59df36f",
+      "project_receipts.py": "32604079f87db617c9bd7379d6e61385cf9b4b302629220f864489501b045cbd",
+      "project_owner.py": "5312f83be0c9ab77da9fa23141c97a664fa3caa23f93bec85334419ad84b92dd",
+      "project_export.py": "58e75411b4a641839421e775d2d402965cc5b9ca408b3c432081dbfadb089513",
+      "released_replay.py": "877ab4f4524a4287856e036289cf772b637e1dbea8905e7cd579723e1e31e206",
+      "released_export.py": "506d7a6da86ba48f6d0f614dbf6cae3f97d863ad4787e36ae3fa6aac8c5347df",
+      "Extended436.lean": "3a6ac90b6dc71bd5f303fdbaf0fde51e578d0fcb4aa3679c650724a458e7a91f",
+      "Owner436.lean": "eb73ad982c98965a1a0e0fa0601ea9287523287edf5c7d15d5eba8edd56beb48"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "training": false,
+    "release": false,
+    "teacher": null
   }
 }

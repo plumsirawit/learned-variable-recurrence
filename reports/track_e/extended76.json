@@ -1,0 +1,155 @@
+{
+  "admitted": 0,
+  "deliveries": {
+    "453c12250ff3c7aaa932f0c75e1fa15ca699deb638c9190a1e2a7dc62b383662": {
+      "files": 6,
+      "manifests": {
+        "e-evidence-20261222-axeloverlapsdefinitions-surface-01": "8e29e51ace092c69e3da5be59e63908d60f61ea1d9d78f5ec9b5b563bb7fe9de",
+        "e-screen-axeloverlapsdefinitions-20261222-01": "d664709856e8806c275ea480e0e01ab07ab07676a403b899c3b879fddcc062ee"
+      },
+      "size": 260449
+    },
+    "79f79d2610aa3dd9d225bb0f0a6f314982344ca676305af995030a303efa0ad7": {
+      "files": 6,
+      "manifests": {
+        "e-evidence-20261222-axelresearchdefinitions-surface-01": "03ec468eff63aa28b643580a3266a8849f5a39bfca43b194b770ab2eb927dec6",
+        "e-screen-axelresearchdefinitions-20261222-01": "3f05b5728ff5f4a272e88974ad4cfe79e55349f1be43ad6642e6be68af7d8467"
+      },
+      "size": 1219797
+    },
+    "8e5716b2fda154edf31f6d8e43c9d0d22452a769e506f3cade7d50484bf1633d": {
+      "files": 8,
+      "manifests": {
+        "e-original-differentialbreadth-20261222-01": "9480f39d8dedc9717b73c8006ffe5a1800db499215fd53456e94c2ad5fc7c2f6",
+        "e-source-differentialbreadth-20261222-01": "c9097f31ab6a7019167e62fe01f69cc78329aa8a30f540302445ba9d72f87d39"
+      },
+      "size": 9279595
+    },
+    "d6b4a2bf8f45fc3dd8a729dea03d514130eda3f413952aab2fa82aeb0bf2ca40": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-axeloverlapsexpansion-01": "a4e4aef19ca6f468ecd5ca66f00a9a99b23adf74f30d8a3bf4b5115e3f525006",
+        "e-screen-axeloverlapsexpansion-20261222-01": "12a3a55b45da10409bc17695642b1be7963b6a184e23873b0c52377cc86a5444"
+      },
+      "size": 4551173
+    },
+    "fb27c4dd0d8fb3f6fa7aeee5c6df7a847bb2c41820c93b943c5f96d2f9618809": {
+      "files": 2,
+      "manifests": {
+        "e-source-geometrydefinitionsvolume-20261222-01": "fa44d39c7286e490727c2a4411188d65b0016d5ed79f11984634ced73450ffd6"
+      },
+      "size": 171699
+    },
+    "fdc36162aca5fe30a3a1d55e06dff778c4a42ac6db16799e45f5aeb685a8c388": {
+      "files": 2,
+      "manifests": {
+        "e-source-geometrydefinitionspilot-20261222-01": "e4d889a33ef8cdf2a3a99baf8d5033c2fd5db40d711ab7ba8a3b55d7b12f5201"
+      },
+      "size": 66415
+    }
+  },
+  "grants": {
+    "differentialbreadth": {
+      "admitted": 0,
+      "library": "09e86eff44c308293b73654f0131997ee2d220524436b0294f37ceeb790b1aa0",
+      "manifests": {
+        "proof_supervision": "9480f39d8dedc9717b73c8006ffe5a1800db499215fd53456e94c2ad5fc7c2f6",
+        "source_lm": "c9097f31ab6a7019167e62fe01f69cc78329aa8a30f540302445ba9d72f87d39"
+      },
+      "offered": 4757,
+      "producer": "71f3abaea3ee4af3de565dc4f0be186bb5f99b45",
+      "register": "278498dc823fe0c7f0abe586ec1fda9ee54f89b2ad1818ca88103c1fa1c57806",
+      "release": false,
+      "screen": "2dbfd3ab0d165441e60f8ef1cb7e7a214f80baf81029ee0372d6b528ce5078f3",
+      "selected": 470,
+      "subset": "2dedfe3bed18618729c777b778a8eff622d9d224439bec073c893eee87902e7e",
+      "training_authorization": false,
+      "transport": "8e5716b2fda154edf31f6d8e43c9d0d22452a769e506f3cade7d50484bf1633d",
+      "uses": []
+    },
+    "infinitarynative": {
+      "admitted": 0,
+      "library": "5041b510b46da5486b9de803a1a39b98ecdaa938c7ac6e4fc3027683fa19c8b0",
+      "manifests": {
+        "proof_supervision": "03382a7d7a4b2c72889e5ba981307efa48ffe3a286ab7360cfde9510f812b029",
+        "source_lm": "9e2a9e2300dd90115da77e643e342ac7c07989a23bb7b039f609ef1693cc8b0f"
+      },
+      "offered": 68,
+      "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
+      "register": "fe0faf203550819ef87fb1cd4d85977d694c64984638b0aae2cf9d591c0a848f",
+      "release": false,
+      "screen": "105acab5a3e51b40b4e093672c1c2663daa4398eb8a9c98aafda44dd0499cce8",
+      "selected": 30,
+      "subset": "3ba5670c4048dbd23fa4ccde126267190f4ec04f9cfdf97ff5c933094de93cd9",
+      "training_authorization": false,
+      "transport": "d31965d4350fff394697acf2d012928e266dc4175433fe03f3b7df7a8077efa4",
+      "uses": []
+    }
+  },
+  "producer_handoff": "f2a1e07",
+  "release": false,
+  "source_only": {
+    "pilot": {
+      "pin": "513e87ff881e22dcee174d1d4c790d8a5ee1c14aed7575e30219bde93c2f7693",
+      "report": {
+        "admitted": 0,
+        "grant": "d6a11d3e4fda8e8f08646c1da7062797dd38c6cd2c4ae984426819b4ae1223e7",
+        "held_range_audit": {
+          "receipt": "5e2f90f4448a73b50943014b01218e5a04d0f123e22a018114170c42630bfe97",
+          "recovered": 5,
+          "repeated": [
+            14,
+            31
+          ]
+        },
+        "manifest": "e4d889a33ef8cdf2a3a99baf8d5033c2fd5db40d711ab7ba8a3b55d7b12f5201",
+        "positive_return": "0d1072ad50240f85de3c5e89f8ec95864e85247ecae54d5ab2cd0838117130b7",
+        "producer": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
+        "release": false,
+        "roles": {
+          "proof": 0,
+          "segment": 0,
+          "source": 18,
+          "statement": 0,
+          "transition": 0
+        },
+        "source_only": true,
+        "training_authorization": false,
+        "transport": "fdc36162aca5fe30a3a1d55e06dff778c4a42ac6db16799e45f5aeb685a8c388",
+        "uses": []
+      }
+    },
+    "volume": {
+      "pin": "354aeb3c1485dd12b2fb9623fa6ea114c30b4037c8ae112cfc0a929ce03a32d7",
+      "report": {
+        "admitted": 0,
+        "grant": "ad2b6530aa027e55686ceeca22b8acd96a57e1f8edd8d843de749ea65da741ec",
+        "held_range_audit": {
+          "receipt": "b29734ea058ef3faa2632aaabd5c68e338a3d3a541c8f35e7c5a460a5099ddbc",
+          "recovered": 5,
+          "repeated": [
+            9,
+            19
+          ]
+        },
+        "manifest": "fa44d39c7286e490727c2a4411188d65b0016d5ed79f11984634ced73450ffd6",
+        "positive_return": "82794be5916d79ba5111922dba8e83b86f80d97216ffdc9f8b7ab78be444a297",
+        "producer": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
+        "release": false,
+        "roles": {
+          "proof": 0,
+          "segment": 0,
+          "source": 48,
+          "statement": 0,
+          "transition": 0
+        },
+        "source_only": true,
+        "training_authorization": false,
+        "transport": "fb27c4dd0d8fb3f6fa7aeee5c6df7a847bb2c41820c93b943c5f96d2f9618809",
+        "uses": []
+      }
+    }
+  },
+  "training_authorization": false,
+  "uses": []
+}
