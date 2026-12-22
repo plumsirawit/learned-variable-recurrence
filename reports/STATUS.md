@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 20:20 CET: **Programme D draft 1 complete** (2026-12-22 20:20; reports/science_v2/programme_d/README.md). Ready for director review.
+- **CPU tests:** every family (momentum, gated, order 2, input injection) matches R-LN exactly at initialization; gradcheck passes; zero causal leakage.
+- **Synthetic pointer chasing: inconclusive.** Both arms stayed at the recall plateau. A copy-task sanity check rules out an implementation bug. Kept as a negative.
+- **Recommendation:** a 5M pilot with R-LN vs momentum vs input injection (2 seeds each; depths 1–16; dev NLL depth robustness with an ordinary-depth guard), about 6.5 GPU-h. Search is gated separately (about 6–7 GPU-h).
+- **Programme D GPU authorization is zero:** this needs director approval.
+- Programme D CPU: 1.59 of 4 core-h used.
 - 2026-12-22 19:54 CET: **Update (2026-12-22 19:54)**
 
 **Programme D**
