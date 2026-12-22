@@ -1,0 +1,302 @@
+{
+  "admitted": 0,
+  "definitions": {
+    "pilot": {
+      "digest": "e8803e5ea998cafce25e40d828fa9e3cb84bfca69512edbaffc7cbdb9611f93b",
+      "held": 5
+    },
+    "volume": {
+      "digest": "28e181611c4ecabd0a292bd0f69ac1e043e9dc57a2ae469ff8936cfc1b707736",
+      "held": 5
+    }
+  },
+  "infinitarynative": {
+    "admitted": 0,
+    "library": "5041b510b46da5486b9de803a1a39b98ecdaa938c7ac6e4fc3027683fa19c8b0",
+    "manifests": {
+      "proof_supervision": "03382a7d7a4b2c72889e5ba981307efa48ffe3a286ab7360cfde9510f812b029",
+      "source_lm": "9e2a9e2300dd90115da77e643e342ac7c07989a23bb7b039f609ef1693cc8b0f"
+    },
+    "offered": 68,
+    "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
+    "register": "fe0faf203550819ef87fb1cd4d85977d694c64984638b0aae2cf9d591c0a848f",
+    "release": false,
+    "screen": "105acab5a3e51b40b4e093672c1c2663daa4398eb8a9c98aafda44dd0499cce8",
+    "selected": 30,
+    "subset": "3ba5670c4048dbd23fa4ccde126267190f4ec04f9cfdf97ff5c933094de93cd9",
+    "training_authorization": false,
+    "transport": "d31965d4350fff394697acf2d012928e266dc4175433fe03f3b7df7a8077efa4",
+    "uses": []
+  },
+  "logic": {
+    "admitted": 0,
+    "grant": "69aafaba023135c3060994cea147afcae4254a3f3f6c1fe8ba6ed88267400907",
+    "manifest": "c09eaa3e2e124566d416adf975c866119abc10c54598c33023b9fe274c067cfb",
+    "positive_return": "94ee5787e45e2348dafb960ec836e304657e841ea6ae9daab3d5b41ee342fb06",
+    "producer": "77d16d2e79b5598f325fda025f0d048e0e383ea8",
+    "release": false,
+    "roles": {
+      "proof": 0,
+      "segment": 0,
+      "source": 12,
+      "statement": 0,
+      "transition": 0
+    },
+    "source_only": true,
+    "training_authorization": false,
+    "transport": "ccce0744bdee63b05f5f9e5e9523aad935689c8c08beca1d01451592a0f8a76e",
+    "uses": []
+  },
+  "release": false,
+  "returns": {
+    "pilot": {
+      "bytes": 1535,
+      "positive": 18,
+      "sha256": "0d1072ad50240f85de3c5e89f8ec95864e85247ecae54d5ab2cd0838117130b7"
+    },
+    "volume": {
+      "bytes": 3546,
+      "positive": 48,
+      "sha256": "82794be5916d79ba5111922dba8e83b86f80d97216ffdc9f8b7ab78be444a297"
+    }
+  },
+  "reviewed": "0a0026212d91361d61830ec287fccd71974aa37f",
+  "scopes": [
+    [
+      "infinitarynative",
+      25,
+      86,
+      "fe0faf203550819ef87fb1cd4d85977d694c64984638b0aae2cf9d591c0a848f",
+      "105acab5a3e51b40b4e093672c1c2663daa4398eb8a9c98aafda44dd0499cce8",
+      "d31965d4350fff394697acf2d012928e266dc4175433fe03f3b7df7a8077efa4",
+      "6eb82f37917bdf0849982a6f05e8a40e54b37de2"
+    ],
+    [
+      "yesmetapilot",
+      25,
+      87,
+      "fe0faf203550819ef87fb1cd4d85977d694c64984638b0aae2cf9d591c0a848f",
+      "e035ed7a3837e0da4b9ff3c86a21c6d6e461c5382d338bc53c67c0e99e5a21d8",
+      "b914245aed2020fd5cac9bc94b3261f548743a5e8a6f5547202011df1ade765c",
+      "6eb82f37917bdf0849982a6f05e8a40e54b37de2"
+    ]
+  ],
+  "screening": "278498dc823fe0c7f0abe586ec1fda9ee54f89b2ad1818ca88103c1fa1c57806",
+  "source_index": "f720dd2ed33a68cb27bbfe7ba0c4d0e9ef38815e099ad2de0a3324782fb8d1dd",
+  "training_authorization": false,
+  "transfers": {
+    "axel_env": {
+      "bytes": 10894773,
+      "manifests": {
+        "e-evidence-20261222-axelhu-pilot-environments-01": {
+          "digest": "6e9e6dc5cdd937869b8edb7bdd5734b8fed2ba9db1c75d2dd00e0545661b2980",
+          "producer": null
+        }
+      },
+      "objects": 2,
+      "packet": "1f3bf4c8c65cde6295b99540a392ef72a6ca8f1ccfd4501276cb08ee294204bd"
+    },
+    "axeloverlapspilot": {
+      "bytes": 416124,
+      "manifests": {
+        "e-evidence-20261222-axeloverlapspilot-01": {
+          "digest": "6ab5d26a851ff9a4009808fda8f5ea1863c9db13b0d9b6a4ec515dfdb9b20903",
+          "producer": null
+        },
+        "e-screen-axeloverlapspilot-20261222-01": {
+          "digest": "54a399f4e2a693ac418bc0f1a0fe0e23af81ff4e91cb7ba45c117ab6e549e1ff",
+          "producer": "ce0914d12d902cbb8e6d753b0a09738ba304056c",
+          "revisions": {
+            "AxelHu/exact-overlaps": "1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f"
+          }
+        }
+      },
+      "objects": 4,
+      "packet": "a770ddebe3480939a108b6a7f6fb90a33348e20acac68e9013acc60c9a62861c"
+    },
+    "axelresearchpilot": {
+      "bytes": 4406483,
+      "manifests": {
+        "e-evidence-20261222-axelresearchpilot-01": {
+          "digest": "1627c28bbe81de96af801847977b05283c2636962d3568110580cc00b63d121f",
+          "producer": null
+        },
+        "e-screen-axelresearchpilot-20261222-01": {
+          "digest": "83730fd7e829af46e7872b376b20ed3fcf5ed93b11dceb9edc7e961639fd56e1",
+          "producer": "ce0914d12d902cbb8e6d753b0a09738ba304056c",
+          "revisions": {
+            "AxelHu/math-research": "9a368c2e113188b54c3838c9bd1d046d67a0ca92"
+          }
+        }
+      },
+      "objects": 4,
+      "packet": "2e6286c65f83d471181246701da182ff0621c99bbc4391e0201c1ccb0c4b09d9"
+    },
+    "defgrant": {
+      "bytes": 30457,
+      "manifests": {
+        "e-source-yesmetadefinitions-20261222-01": {
+          "digest": "c09eaa3e2e124566d416adf975c866119abc10c54598c33023b9fe274c067cfb",
+          "producer": "77d16d2e79b5598f325fda025f0d048e0e383ea8"
+        }
+      },
+      "objects": 2,
+      "packet": "ccce0744bdee63b05f5f9e5e9523aad935689c8c08beca1d01451592a0f8a76e"
+    },
+    "differentialbreadth": {
+      "bytes": 57537182,
+      "manifests": {
+        "e-evidence-20261222-differentialbreadth-01": {
+          "digest": "ffac0948445e918c84f2bdbfbf1a9abdc006759331678fb05be89be4227cf717",
+          "producer": null
+        },
+        "e-screen-differentialbreadth-20261222-01": {
+          "digest": "73b8cbb40a21813cc1713a590834e3a78e12a5b1a02b6f6c24817245cb2b0852",
+          "producer": "601cc8c733e6b04f3037703a21083f123cfc337c",
+          "revisions": {
+            "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+          }
+        }
+      },
+      "objects": 4,
+      "packet": "2dbfd3ab0d165441e60f8ef1cb7e7a214f80baf81029ee0372d6b528ce5078f3"
+    },
+    "geoenv": {
+      "bytes": 5572841,
+      "manifests": {
+        "e-evidence-20261222-differentialbreadth-environment-01": {
+          "digest": "b75d06f29c0b3ac2834df5fc02e804a1a557f89f3c63637f6b1c43850f22a562",
+          "producer": null
+        }
+      },
+      "objects": 2,
+      "packet": "906f82eceae26f81f33e2a0e191afc0e27ff25d32774516d18b146f505b3f538"
+    },
+    "geometrydefinitionspilot": {
+      "bytes": 3358323,
+      "manifests": {
+        "e-evidence-20261222-geometrydefinitionspilot-surface-01": {
+          "digest": "5aaaa4ad94bb34287fdc0063c1838eeaf9e34d79e3104360af1e1d0960670daf",
+          "producer": "1a6b479760b7679129864a1018943c8742b0befa"
+        },
+        "e-screen-geometrydefinitionspilot-20261222-01": {
+          "digest": "a8c06ab44e16190cdf47f5c74f85a513e8f1b34a1cd68d22620ba579bf8a9410",
+          "producer": "1a6b479760b7679129864a1018943c8742b0befa"
+        }
+      },
+      "objects": 6,
+      "packet": "79a7144fb8c7303e510e7b14a6a8880dbde7c239c0a5053f73aadc14c9d88c1a"
+    },
+    "geometrydefinitionsvolume": {
+      "bytes": 14215093,
+      "manifests": {
+        "e-evidence-20261222-geometrydefinitionsvolume-surface-01": {
+          "digest": "486e85a4c72415e9c67736683a17592e071c123e4b91eb1978a378e682098620",
+          "producer": "1a6b479760b7679129864a1018943c8742b0befa"
+        },
+        "e-screen-geometrydefinitionsvolume-20261222-01": {
+          "digest": "a849395af8d8e0a4bdc7f66642addc179473ec5ddc3da6082d63eb21230258d3",
+          "producer": "1a6b479760b7679129864a1018943c8742b0befa"
+        }
+      },
+      "objects": 6,
+      "packet": "d3a7f69b765896c4f81efc938881018720f8e06df7e54646996a69431420a053"
+    },
+    "infenv": {
+      "bytes": 4758332,
+      "manifests": {
+        "e-evidence-20261222-infinitaryyesmeta-environment-01": {
+          "digest": "cf461d583c28d970462c70bc613b267f8ad133587ebd0a90a16dd8630ec44a8d",
+          "producer": null
+        }
+      },
+      "objects": 2,
+      "packet": "66bbc44e85e8c6f0baf5f1a368ed45601741f2ed5b29f1166f8495784625670c"
+    },
+    "infgrant": {
+      "bytes": 260407,
+      "manifests": {
+        "e-original-infinitarynative-20261222-01": {
+          "digest": "03382a7d7a4b2c72889e5ba981307efa48ffe3a286ab7360cfde9510f812b029",
+          "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2"
+        },
+        "e-source-infinitarynative-20261222-01": {
+          "digest": "9e2a9e2300dd90115da77e643e342ac7c07989a23bb7b039f609ef1693cc8b0f",
+          "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2"
+        }
+      },
+      "objects": 8,
+      "packet": "d31965d4350fff394697acf2d012928e266dc4175433fe03f3b7df7a8077efa4"
+    },
+    "infinitaryyesmeta": {
+      "bytes": 210986,
+      "manifests": {
+        "e-evidence-20261222-infinitaryyesmeta-01": {
+          "digest": "560c70ae1f10c335d1ddf75a9e9a572629a8e22a122d1dbc96c65cd87c590199",
+          "producer": null
+        },
+        "e-screen-infinitaryyesmeta-20261222-01": {
+          "digest": "64b39796dd9136981ab09749f2cedbed26839a2c6c9f6d9bace68d8425e94e09",
+          "producer": "77d16d2e79b5598f325fda025f0d048e0e383ea8",
+          "revisions": {
+            "EgoFakeFantasy/InfinitaryCombinatorics": "fc2c313e9355eb4aeb876129e1c1f827664c6bab"
+          }
+        }
+      },
+      "objects": 4,
+      "packet": "3b28a7e8129b19081f19da600edab08603803d3ebaf5b566bca70f05509f53ef"
+    },
+    "logicgrant": {
+      "bytes": 372272,
+      "manifests": {
+        "e-original-yesmetapilot-20261222-01": {
+          "digest": "9bd7df746f8ce4590bd9fd65f27af3fa82e29ec684e3b19f85baf15b06eb9377",
+          "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2"
+        },
+        "e-source-yesmetapilot-20261222-01": {
+          "digest": "a64c4e3bcae066e47360876e9d44c9b70dd6c81d03e43409893a2baec4eeea38",
+          "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2"
+        }
+      },
+      "objects": 8,
+      "packet": "b914245aed2020fd5cac9bc94b3261f548743a5e8a6f5547202011df1ade765c"
+    },
+    "yesmetavolume": {
+      "bytes": 19852,
+      "manifests": {
+        "e-evidence-20261222-yesmetavolume-01": {
+          "digest": "8a40818a5d231d2a51d1468112c8659e4d7d9f48e773fc92dc834ce9030fe70b",
+          "producer": null
+        },
+        "e-screen-yesmetavolume-20261222-01": {
+          "digest": "edd95114f8e091623475321d1b9c8af29760b8eb5ee5c79c3c3b561723d5f192",
+          "producer": "77d16d2e79b5598f325fda025f0d048e0e383ea8",
+          "revisions": {
+            "lanxinge/YesMetaZFC": "fdf328e5e071457225cbe981b98f7091b7e341b5"
+          }
+        }
+      },
+      "objects": 4,
+      "packet": "73fe2c8005a7d4c9d3b68a1b0dc3a77d6208a24e822b453c64a7d9042f01c489"
+    }
+  },
+  "uses": [],
+  "yesmetapilot": {
+    "admitted": 0,
+    "library": "47a6dd4f456ae064b23f4b8e0dfb6789d010cfb93e5aea6f1a8959e270746d15",
+    "manifests": {
+      "proof_supervision": "9bd7df746f8ce4590bd9fd65f27af3fa82e29ec684e3b19f85baf15b06eb9377",
+      "source_lm": "a64c4e3bcae066e47360876e9d44c9b70dd6c81d03e43409893a2baec4eeea38"
+    },
+    "offered": 215,
+    "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
+    "register": "fe0faf203550819ef87fb1cd4d85977d694c64984638b0aae2cf9d591c0a848f",
+    "release": false,
+    "screen": "e035ed7a3837e0da4b9ff3c86a21c6d6e461c5382d338bc53c67c0e99e5a21d8",
+    "selected": 189,
+    "subset": "842843abc779733b651a94dfe83c9a7beabd5ce6728b96692449d07da5893b42",
+    "training_authorization": false,
+    "transport": "b914245aed2020fd5cac9bc94b3261f548743a5e8a6f5547202011df1ade765c",
+    "uses": []
+  }
+}

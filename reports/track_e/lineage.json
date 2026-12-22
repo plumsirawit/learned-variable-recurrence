@@ -8808,5 +8808,570 @@
     "training": false,
     "release": false,
     "teacher": null
+  },
+  "proof_differentialvolume": {
+    "status": "candidate",
+    "manifest": "2192dacb5065cef46dd6fd363473b4a3fcb334d3a71aaf6b5f8a415156eb4e86",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_75",
+    "decision": {
+      "admitted": 414,
+      "audit": "3602499f0cc61dd1d4d0a0106b79b57614f664377d9436bd718b9cb01f01b2f2",
+      "batch": "e-original-differentialvolume-20261222-01",
+      "files": {
+        "ancestry.jsonl": "3768d4052d109e9d5db5f132eced2b12ddb6c28cfb321b34a44e26b2fd17b537",
+        "direct.jsonl": "4a923d4c80beeedcde3587e88e86a1d64173394d3292f02869afed0a3998731c"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 18907,
+          "input": 32394,
+          "records": 414
+        },
+        "lexical_hold": {
+          "answer": 234,
+          "input": 284,
+          "records": 3
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "1fb30f6429365db46777c050f66cd86b282f6dd23ee855456fd8460f90cf5dbb",
+      "packet": "5d27d1934ceacae5c6ebfe61d3c3f69984f8eb997de8253408fa7bf48a83caf6",
+      "parser": "4f4b4b785506593ba1477ea2ea2df51b29c3e3cf31915c5413d7757121aaac3f",
+      "producer": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+      "proof_parent": "1fb30f6429365db46777c050f66cd86b282f6dd23ee855456fd8460f90cf5dbb",
+      "release": false,
+      "replay": [
+        "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+        "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983",
+        "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+        "79b07cf3a0752baae6de48d811c1c984d266cdaa9db283f4772a8e1b11ff0bd5",
+        "b52f83ba08f9eca4d38ef47c9bac1164b99ce252c8313607201dc82c73df2007"
+      ],
+      "retained": 417,
+      "review": "GREEN",
+      "rights": "40a15efdc0373d5afb4b5cac7dd837550f82afea27012e66965a6a12d601bec4",
+      "rows": "821c456869c6bdc45fa5090c7b9bfc58171b0fb07bd3eeca924c69fec525e8de",
+      "subset": "759106299da35592b9ad243cf813fe9b356a575f58b4c9820883f1b00bfa617c",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 414,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_differentialvolume": {
+    "status": "candidate",
+    "manifest": "76090ca382dcd1b02f727c2c7f9615343dca226e9ea73a02ca9fa670a1b90edb",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_75",
+    "decision": {
+      "admitted": 414,
+      "audit": "e1e2ec5f93287c1f9bcb54bfe956e7493e256dd8dba53da2b2b16660bcb08183",
+      "batch": "e-source-differentialvolume-20261222-01",
+      "files": {
+        "ancestry.jsonl": "dec30a7304073dfe1b83330cb1e15852cf47eae309863e7136910d401bb5c23a",
+        "direct.jsonl": "c202768e264cb1d6eee09bc57e61fafc36ab8fc41553363c7bbe46a0041f4dcb"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 51301,
+          "records": 414
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 518,
+          "records": 3
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "463b566f0f22c6eebe6c5e7bb64943a792a496702f31e6c58ab7a7f78507e684",
+      "packet": "5d27d1934ceacae5c6ebfe61d3c3f69984f8eb997de8253408fa7bf48a83caf6",
+      "parser": "ba927504971ef53a122c25b992338d03bec7180e504f918da2c53425c6f7704e",
+      "producer": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+      "proof_parent": "1fb30f6429365db46777c050f66cd86b282f6dd23ee855456fd8460f90cf5dbb",
+      "release": false,
+      "replay": [
+        "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+        "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983",
+        "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+        "79b07cf3a0752baae6de48d811c1c984d266cdaa9db283f4772a8e1b11ff0bd5",
+        "b52f83ba08f9eca4d38ef47c9bac1164b99ce252c8313607201dc82c73df2007"
+      ],
+      "retained": 417,
+      "review": "GREEN",
+      "rights": "bf8b0e27e6c7fa7903975b7f7be037a0ace0e068925133b606416b0a2cbf4110",
+      "rows": "0f315ad17643ce28194635a031cf3b959e0d5e6455ed2a6901d1cb87b654f17a",
+      "subset": "759106299da35592b9ad243cf813fe9b356a575f58b4c9820883f1b00bfa617c",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 414,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "proof_privaterecovergeometrynative": {
+    "status": "candidate",
+    "manifest": "73dce457bf8b9c51c2dffc627daad7fd2c8c344be4998caef18d5c0ae5cf5c16",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_75",
+    "decision": {
+      "admitted": 138,
+      "audit": "be65770edb5f96d06a65c3493f5c26bd83844e13ccefcfe8fe04679f3e53015d",
+      "batch": "e-original-privaterecovergeometrynative-20261222-01",
+      "files": {
+        "ancestry.jsonl": "b85e2f9906a5602987b9359adcc7e0980f39f76e25eb414d52a1e6473c72b83b",
+        "direct.jsonl": "be4f5d41ae9dc0ed0d03c624529777d03e0815c7d6f45507d9c29f2467715e45"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 19544,
+          "input": 8219,
+          "records": 138
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "97b5cef6bc81247a9542efb203fdfd608f30a2e16d2a8e974a04a859c05a6550",
+      "packet": "a77adf87af4f981dfbf294ee6639b50a6623533d71abdbf593ac63c9c1acb885",
+      "parser": "ed153c3667911b6be69ee8c1b4d0b39d8d7082d262aa4f46318456abc1f7d20a",
+      "producer": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+      "proof_parent": "97b5cef6bc81247a9542efb203fdfd608f30a2e16d2a8e974a04a859c05a6550",
+      "release": false,
+      "replay": [
+        "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+        "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983",
+        "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+        "79b07cf3a0752baae6de48d811c1c984d266cdaa9db283f4772a8e1b11ff0bd5",
+        "b52f83ba08f9eca4d38ef47c9bac1164b99ce252c8313607201dc82c73df2007"
+      ],
+      "retained": 138,
+      "review": "GREEN",
+      "rights": "835d616fe5690af364035ce7a93d41679048126b26bbda0566c0ade8fa4d4238",
+      "rows": "ff54f63eb76436207b4d5352b55d99d5b147cd2b6ddf307f8fbc071efb0a0d32",
+      "subset": "61224473c4405141bb432df057fd0c9abcd22e3ac593da847cd29b64fcc50cc3",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 138,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_privaterecovergeometrynative": {
+    "status": "candidate",
+    "manifest": "93d5a239153498a8abd811ecb7535a314ac28820eb29096c8bba2ca1767655a0",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_75",
+    "decision": {
+      "admitted": 138,
+      "audit": "6f86892777f73237ed5eaebb67c0b973e44f51ece5d75a3cf17e6b7d049df712",
+      "batch": "e-source-privaterecovergeometrynative-20261222-01",
+      "files": {
+        "ancestry.jsonl": "44a820a966ed4ec783b5d070923f1ac8dd50156a5224cc5b4230e3a37b79b970",
+        "direct.jsonl": "07b57aee3ac7667fc49a948757cb65fa7b0bc89ee173ee601d73f5c3a6ed982e"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 27763,
+          "records": 138
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "44095ebcf528aaf1bed299495d67a8337115be47a659c5b38bbd2dd73c47a378",
+      "packet": "a77adf87af4f981dfbf294ee6639b50a6623533d71abdbf593ac63c9c1acb885",
+      "parser": "6d904c410ff3a192d1b0bcfab1ba4340c26af16f8c155198504d38fa0d1a28ff",
+      "producer": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+      "proof_parent": "97b5cef6bc81247a9542efb203fdfd608f30a2e16d2a8e974a04a859c05a6550",
+      "release": false,
+      "replay": [
+        "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+        "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983",
+        "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+        "79b07cf3a0752baae6de48d811c1c984d266cdaa9db283f4772a8e1b11ff0bd5",
+        "b52f83ba08f9eca4d38ef47c9bac1164b99ce252c8313607201dc82c73df2007"
+      ],
+      "retained": 138,
+      "review": "GREEN",
+      "rights": "7f825aaf7d3a69544b11f4384d8e1c8fcb3d534952cdf28493b8e767fb9af4e8",
+      "rows": "9782b35672a8ad6583d01c0eba6c08b07475661cdb84f2f836cb1b012d0a34d1",
+      "subset": "61224473c4405141bb432df057fd0c9abcd22e3ac593da847cd29b64fcc50cc3",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 138,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "proof_privaterecovergeometryscale": {
+    "status": "candidate",
+    "manifest": "10777ae51e0cdc93155c300cb0703f79d979f3d3fe4fd0f128695b87506bfce9",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_75",
+    "decision": {
+      "admitted": 30,
+      "audit": "0eca7e144fe80207b65930484d091b1632fbc4a877e6943e1a64b5b8e1c334b8",
+      "batch": "e-original-privaterecovergeometryscale-20261222-01",
+      "files": {
+        "ancestry.jsonl": "a523445541cbb737d3f84a030cc78c19d94a35e408119c4bb4e3e312df1a5cec",
+        "direct.jsonl": "6d0d47caa6a3a053155eec3c60802c97c49f88011db2841654dac9e70ee4a0e9"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 1791,
+          "input": 1694,
+          "records": 30
+        },
+        "formal_hold": {
+          "answer": 104,
+          "input": 53,
+          "records": 1
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "aaeb6ec1efa9d989804c34efb1cadcc59fc4ea310c1e2e95f0adf2b1b7e5f16d",
+      "packet": "ded240bb38c7024b9764750d1fc2b1c3a9c1428cf7f847b920e79d5d8bb9e2cb",
+      "parser": "abd900d79e4451129945e33d22f3cad524bb6aa8b65347a7c3cd68abcb2dfa69",
+      "producer": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+      "proof_parent": "aaeb6ec1efa9d989804c34efb1cadcc59fc4ea310c1e2e95f0adf2b1b7e5f16d",
+      "release": false,
+      "replay": [
+        "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+        "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983",
+        "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+        "79b07cf3a0752baae6de48d811c1c984d266cdaa9db283f4772a8e1b11ff0bd5",
+        "b52f83ba08f9eca4d38ef47c9bac1164b99ce252c8313607201dc82c73df2007"
+      ],
+      "retained": 31,
+      "review": "GREEN",
+      "rights": "fa3eeccb704238f9d67088f2b701072ace244d8b6664629ea97d4fb900a185cf",
+      "rows": "76c144c6dfd379b0bc05d7e0ee7654e5f3695c3922bb0bbbb1238ce6caee086f",
+      "subset": "3e3674398d01908c5710b33841f8040730ab29c0e300a8d383b9da1ac3c4e26d",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 30,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_privaterecovergeometryscale": {
+    "status": "candidate",
+    "manifest": "5aa99fdda61db70d6f92fce2f8a7c2e9c6b7f621b7092d91e08539c09b2d60df",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_75",
+    "decision": {
+      "admitted": 30,
+      "audit": "53d3d83cd8a23d5d53d8449b83c96062f8f73daecbe4ddb70467e5cdd82f1ba3",
+      "batch": "e-source-privaterecovergeometryscale-20261222-01",
+      "files": {
+        "ancestry.jsonl": "bd3b227c5892cd47bccbcc3f0457860c470859debfc5928a1d7064e8625400fc",
+        "direct.jsonl": "d47be625b9233d464d62067d7cf82e2984915c1d536d13e94646d1b119d5564c"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 3485,
+          "records": 30
+        },
+        "formal_hold": {
+          "answer": 0,
+          "input": 157,
+          "records": 1
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "b4981ea1cf0da11818a7399f75b7ac48a38e12cac4443af9cc6b31e43a0acb68",
+      "packet": "ded240bb38c7024b9764750d1fc2b1c3a9c1428cf7f847b920e79d5d8bb9e2cb",
+      "parser": "bb160e35ec09d5e6aa6d81fcc1b46ba73ad1e34ab7be5e893b05c6382035ec87",
+      "producer": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+      "proof_parent": "aaeb6ec1efa9d989804c34efb1cadcc59fc4ea310c1e2e95f0adf2b1b7e5f16d",
+      "release": false,
+      "replay": [
+        "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+        "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983",
+        "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+        "79b07cf3a0752baae6de48d811c1c984d266cdaa9db283f4772a8e1b11ff0bd5",
+        "b52f83ba08f9eca4d38ef47c9bac1164b99ce252c8313607201dc82c73df2007"
+      ],
+      "retained": 31,
+      "review": "GREEN",
+      "rights": "11db229f634eb9ab0e6088e526d1a56a37b5e28dccbc2ddd169791c7ed31b261",
+      "rows": "1fb1c2668d1f26e204e8b67c34cedf9575d75911ad4645c2effec3961388ef73",
+      "subset": "3e3674398d01908c5710b33841f8040730ab29c0e300a8d383b9da1ac3c4e26d",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 30,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "proof_privaterecovergeometryvolume": {
+    "status": "candidate",
+    "manifest": "fa868d02ff8753834b9d791e4f4d87861c642330f3fcf8a8fb81224e8033d90c",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_75",
+    "decision": {
+      "admitted": 36,
+      "audit": "f7b50157de4c365b4edc4bd8a86676dad2912cdb495c97edb30091276300527d",
+      "batch": "e-original-privaterecovergeometryvolume-20261222-01",
+      "files": {
+        "ancestry.jsonl": "03928efb703a418ee2001962306c3141ed5c166470e9aac59ae25b6b9c406448",
+        "direct.jsonl": "4d8673656c031700ba3ead134bda4f32aa8bcfd582359853881ef9e5213b774d"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 2139,
+          "input": 2609,
+          "records": 36
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "c7b0f255f05657947f329b1a174b1e39bfbe32cdf889c1808765a06d6f998b3c",
+      "packet": "f7e5ba1b1dc9ed23e709449066c0a38a8be607bfc0a18505984a6890549b33a7",
+      "parser": "ce0ae2c4903762e81533d192119b48f8dc9bac12a5ec3dd66156be021885c4bd",
+      "producer": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+      "proof_parent": "c7b0f255f05657947f329b1a174b1e39bfbe32cdf889c1808765a06d6f998b3c",
+      "release": false,
+      "replay": [
+        "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+        "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983",
+        "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+        "79b07cf3a0752baae6de48d811c1c984d266cdaa9db283f4772a8e1b11ff0bd5",
+        "b52f83ba08f9eca4d38ef47c9bac1164b99ce252c8313607201dc82c73df2007"
+      ],
+      "retained": 36,
+      "review": "GREEN",
+      "rights": "9ee11154debccd07800bc03c94d97696d00e2e4ce11230f1d35ec1ce2b6f2534",
+      "rows": "4d0e1595028722be83fa5bbec154be3203e9985db5f4ab831cbb532a5426dee9",
+      "subset": "4ccece353d0ebb791c686b116f52f924e263c8c7eef6992679f762aea1368fcb",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 36,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_privaterecovergeometryvolume": {
+    "status": "candidate",
+    "manifest": "f09c4b31f734872c0659e4aef6dffcedd94fcf770c4496f90fd630e291c784d1",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_75",
+    "decision": {
+      "admitted": 36,
+      "audit": "c898781454a9ad0c33515703f0320c93882101739e3e87dbabdf0fefb61b4ee1",
+      "batch": "e-source-privaterecovergeometryvolume-20261222-01",
+      "files": {
+        "ancestry.jsonl": "a6f6e471def9ff3d1b6c4bc5161775b39cd026a5c7b284e6d4a90b017fb8fe2f",
+        "direct.jsonl": "94634529834c4cda22a8f952cb612a8be4725840dc8e05a9a2340b61e34ebf86"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 4748,
+          "records": 36
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "0782843e803552a7682d1d1fc2c38259ee3f552a1b200ce3e46821e3c73cbc53",
+      "packet": "f7e5ba1b1dc9ed23e709449066c0a38a8be607bfc0a18505984a6890549b33a7",
+      "parser": "2613c4419cdbadfecc333df5ad095d8e290f0ab8d0ea7aec0f466c5c035fb40c",
+      "producer": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+      "proof_parent": "c7b0f255f05657947f329b1a174b1e39bfbe32cdf889c1808765a06d6f998b3c",
+      "release": false,
+      "replay": [
+        "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+        "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983",
+        "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+        "79b07cf3a0752baae6de48d811c1c984d266cdaa9db283f4772a8e1b11ff0bd5",
+        "b52f83ba08f9eca4d38ef47c9bac1164b99ce252c8313607201dc82c73df2007"
+      ],
+      "retained": 36,
+      "review": "GREEN",
+      "rights": "b7387e6bfbb8691f8b1ff5dbb239c6d0d49652b3d291ef4e48287147164b7908",
+      "rows": "3645330d01e1ac353dc6b74985a5a2eee524a243ff38c6b1e6e628a8e4639cb2",
+      "subset": "4ccece353d0ebb791c686b116f52f924e263c8c7eef6992679f762aea1368fcb",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 36,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "release_verification_75": {
+    "cohorts": [
+      "differentialvolume",
+      "privaterecovergeometrynative",
+      "privaterecovergeometryscale",
+      "privaterecovergeometryvolume"
+    ],
+    "roles": {
+      "proof_differentialvolume": "2192dacb5065cef46dd6fd363473b4a3fcb334d3a71aaf6b5f8a415156eb4e86",
+      "source_differentialvolume": "76090ca382dcd1b02f727c2c7f9615343dca226e9ea73a02ca9fa670a1b90edb",
+      "proof_privaterecovergeometrynative": "73dce457bf8b9c51c2dffc627daad7fd2c8c344be4998caef18d5c0ae5cf5c16",
+      "source_privaterecovergeometrynative": "93d5a239153498a8abd811ecb7535a314ac28820eb29096c8bba2ca1767655a0",
+      "proof_privaterecovergeometryscale": "10777ae51e0cdc93155c300cb0703f79d979f3d3fe4fd0f128695b87506bfce9",
+      "source_privaterecovergeometryscale": "5aa99fdda61db70d6f92fce2f8a7c2e9c6b7f621b7092d91e08539c09b2d60df",
+      "proof_privaterecovergeometryvolume": "fa868d02ff8753834b9d791e4f4d87861c642330f3fcf8a8fb81224e8033d90c",
+      "source_privaterecovergeometryvolume": "f09c4b31f734872c0659e4aef6dffcedd94fcf770c4496f90fd630e291c784d1"
+    },
+    "registry": "2dca8473645be25d35c01892672887e0a59b450a8c6a96bb1593945c57f5f760",
+    "paired": [
+      "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+      "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983"
+    ],
+    "first": {
+      "admitted": 0,
+      "coverage": {
+        "differentialvolume": {
+          "hold_other": 2,
+          "hold_pipe": 1,
+          "requires_replay": 414
+        },
+        "privaterecovergeometrynative": {
+          "requires_replay": 138
+        },
+        "privaterecovergeometryscale": {
+          "requires_replay": 31
+        },
+        "privaterecovergeometryvolume": {
+          "requires_replay": 36
+        }
+      },
+      "engine": "f95dcbf2ecea9400717951b7aceab5a73d4ed8f2d37524c895df78bae758de60",
+      "files": {
+        "ok": 183
+      },
+      "grants": "7382b38d2dbfbfa785fa356a2f55ad8ebdedd606381f6621acc63f2d5f3b92b0",
+      "inventory": {
+        "matched_inventory": "45dd1b1265bd6eae285ad30e21c7de5004f677b1839c1f25dda48b42c14d19df",
+        "registry": "2dca8473645be25d35c01892672887e0a59b450a8c6a96bb1593945c57f5f760",
+        "token": "65889fa57b3b554a7a968855184159e24d21fd767db71805f750695f0d7e3cfa"
+      },
+      "lane": "a",
+      "library": "45dd1b1265bd6eae285ad30e21c7de5004f677b1839c1f25dda48b42c14d19df",
+      "passed": 619,
+      "project": "DifferentialGeometry",
+      "receipt": "3fdf22c26f88dbc05d9e21d2deca7bed7a96fdd4247c7d653af2a73690034196",
+      "selected": 622,
+      "submitted": 619,
+      "uses": []
+    },
+    "review": {
+      "owners": {
+        "pin": "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+        "report": {
+          "admitted": 0,
+          "affected": 421,
+          "files": {
+            "completed": 183
+          },
+          "key": "5f03643150bee54e6ab4d7b8e40b76d6564819f38b8cac357b6b68c3ca4c117c",
+          "matched": 619,
+          "project": "DifferentialGeometry",
+          "receipt": "a143ac40ff8201e1c63d63eaf91aba35942aa183d797c75f9ba323f4d8245869",
+          "unreviewed_modules": 105,
+          "uses": []
+        }
+      },
+      "claims": {
+        "pin": "b52f83ba08f9eca4d38ef47c9bac1164b99ce252c8313607201dc82c73df2007",
+        "report": {
+          "admitted": 0,
+          "decisions": {
+            "differentialvolume": {
+              "excluded": "3b3b6da8ce59e9a8f319449dddd8ce8a588eaf0641bf6ef3dd5f1e44e021b8b6",
+              "holds": {
+                "lexical_hold": 3
+              },
+              "positive": "ed80283b94cbb7374a896afc49bb3b7c4ffb86d3c1bdc4554709441df983496e",
+              "ready": 414,
+              "selected": 417
+            },
+            "privaterecovergeometrynative": {
+              "excluded": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "holds": {},
+              "positive": "e98a9bd745a0f83a9dd5616e851c3640d88d0b4dd5d92388ec08dda94a8ef66a",
+              "ready": 138,
+              "selected": 138
+            },
+            "privaterecovergeometryscale": {
+              "excluded": "c486b5112c4a37fda99a8e35012e968917c0d4c2a9c1699e980d7e328a270d78",
+              "holds": {
+                "formal_hold": 1
+              },
+              "positive": "c01bcc055a3c1c378bfcd8b4343425664e2f80c01706089601448ef402b54fd8",
+              "ready": 30,
+              "selected": 31
+            },
+            "privaterecovergeometryvolume": {
+              "excluded": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "holds": {},
+              "positive": "1965b3bbb6ff96cd4c3e63433bd8c9672f82bb2f1d43ed32093c5b0859e29dc5",
+              "ready": 36,
+              "selected": 36
+            }
+          },
+          "dependencies": {
+            "held": 0,
+            "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "modules": 372,
+            "notice": "2966ba1f8cdec6fb2cf08e2dfbb581320c3588ef70f958ecd416361b4b1e16e3",
+            "origin": "qinz1yang/differential-geometry",
+            "review": "79b07cf3a0752baae6de48d811c1c984d266cdaa9db283f4772a8e1b11ff0bd5",
+            "revision": "260d78bde1734eea2c25ed8b015c254d680f481f"
+          },
+          "lanes": [
+            "5770de1160e62bfe782cc96008071aef6dccefb87218d1bbd8f2c3fd034eff59",
+            "d01a2559cd9e58215b549690e44073764685ffab0c004bc97fade1b92f99e983"
+          ],
+          "owner": "88ba6207dbdcc252ad2d784b9d360914e71f542e8a5e197facbbb891ff49c51f",
+          "project": "DifferentialGeometry",
+          "release": false,
+          "training_authorization": false,
+          "uses": []
+        }
+      }
+    },
+    "software": {
+      "native_replay.py": "67911b7d061731a92e60320295d25613369b4118994615f4c912e2b60904fb03",
+      "native_link.py": "8353ca18a63704d7911d74e0f05aeb2fb115d1b87a6f62b00711f75fc442549a",
+      "native_owner.py": "c86aa28b637644b3fe2dedc3b59b0a548ce8cf6fb169105df47ae7e0f8cdc3c2",
+      "native_claims.py": "ca72bcc8f9b92356fa781d3e3738e43ab132ee2d17fe5c499867abc9d6f5b74a",
+      "released_export.py": "506d7a6da86ba48f6d0f614dbf6cae3f97d863ad4787e36ae3fa6aac8c5347df",
+      "project_owner.py": "5312f83be0c9ab77da9fa23141c97a664fa3caa23f93bec85334419ad84b92dd",
+      "project_export.py": "58e75411b4a641839421e775d2d402965cc5b9ca408b3c432081dbfadb089513",
+      "project_receipts.py": "32604079f87db617c9bd7379d6e61385cf9b4b302629220f864489501b045cbd",
+      "project_replay.py": "5f3e91a044ba03b9acd47e0c147bec7e4cb86914f5d1ca25e17aee706ddd9d95",
+      "Project436.lean": "40d2fe693825810759a81436b1166c88707ac2fa11081db8488fa90744e236b9",
+      "Owner436.lean": "eb73ad982c98965a1a0e0fa0601ea9287523287edf5c7d15d5eba8edd56beb48"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "training": false,
+    "release": false,
+    "teacher": null
+  },
+  "external_75": {
+    "register": "breadth75.json",
+    "sha256": "7890afcca0c071383db259054e76ff4ce43918a9da16b5dd6a6c7858153301ee",
+    "uses": [],
+    "admitted": 0,
+    "release": false,
+    "training_authorization": false
   }
 }

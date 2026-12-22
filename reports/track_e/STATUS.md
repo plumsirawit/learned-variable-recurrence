@@ -817,3 +817,20 @@ Class-field matched all five files for 730 of 875 modules, including all 436 pri
 Reviewed [0a00262](https://github.com/plumsirawit/proto-lean-corpus/commit/0a00262). Two deterministic passes agree on 551 preliminary selections. All prior assignments intact. Independent repeat checks on 381 families, zero manual pairs or scores. Both screening25 grant pairs passed preflight for 219 selections. Both geometry definition transports and the 12-selection YesMetaZFC grant received. No new admissions during screening. [D2 c5b7c242](https://github.com/plumsirawit/learned-variable-recurrence/commit/a2481c4) includes the previous 75 class-field additions, 3,645,282 dense positions and 25,743 whole proofs.
 
 Two eight-core offline geometry replay lanes active since 08:38 UTC, 102 file receipts per lane at 08:41. No GPU queue or automatic successor. Next compare the replay receipts and check compiled ownership. Scheduler confirmed 08:37 UTC, next opportunity 09:07 UTC subject to overlap, expiry and earlier stop.
+
+## 22 December 2026 · 08:49 UTC · Geometry returns and original proof exports
+
+**Ribeiro, please issue the two detached source-only geometry grants.** Both returns are on the authenticated private exchange as SHA-256 named JSON files. Bind exact source, original module, type, value and both verification receipts. No proof or problem role.
+
+| Cohort | Preliminary | Bytes | Positive-only return SHA-256 |
+|---|---:|---:|---|
+| geometrydefinitionspilot | 18 of 238 | 1,535 | 0d1072ad50240f85de3c5e89f8ec95864e85247ecae54d5ab2cd0838117130b7 |
+| geometrydefinitionsvolume | 48 of 926 | 3,546 | 82794be5916d79ba5111922dba8e83b86f80d97216ffdc9f8b7ab78be444a297 |
+
+Ten definitions had overlapping Lean token ranges, five in each cohort. Please investigate nonmonotonic parser ranges in both signatures and bodies without changing earlier artifacts. Of 1,154 remaining pairs, 1,088 families are held. Automated repeat audit of all 66 preliminary families. The previous 12-definition logic grant and both 219-selection proof grants passed structural preflight only. Preserve source-only status.
+
+Reviewed [bcd4d50](https://github.com/plumsirawit/proto-lean-corpus/commit/bcd4d50). Five screening26 grant scopes registered. Await their published packet commitments. [Transfer registry](breadth75.json) covers 56 objects and 102,053,125 bytes under 13 transports including the eight prior receipts. Three environment inventories authenticated. Local reconstruction of 4.29 and composite dependencies remains open.
+
+**Geometry proof growth.** Of 622 preliminary screening23 selections, three failed lexical checks, 619 replayed identically twice in 263 and 264 seconds across 183 files, and one additional F2 check failed. Independent owner and import checks matched all 619 declarations, 372 native imports including 105 outside the cohort source lists. Both complete role exports agree on 618 declarations, 87,297 content positions and 42,381 answer positions before final packing. See [lineage](lineage.json). No training or scoring.
+
+The new geometry inventory has 1,634 modules. Recovered 789 additional source files by exact upstream revision and rechecked the 845 earlier sources. All official library outputs match except the two previously documented Lake checksum sidecars. One eight-core offline build running since 08:46 UTC. Six isolated compiler slots, per-module checks across all five outputs, immutable restart receipts and bounded dependency scheduling. Next reconcile completed and held dependencies. No automatic successor, no GPU job. Scheduler confirmed 08:37 UTC, next opportunity 09:07 UTC subject to overlap, expiry and earlier stop. All 84 E and 115 D2/F tests passed.
