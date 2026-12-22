@@ -2,12 +2,13 @@ from collections import Counter
 from unittest import TestCase
 from unittest.mock import Mock, call
 
-from .state_retry import recover
+from .state_retry import Handles, recover
 
 
 class Retry(TestCase):
     def setUp(self):
-        self.lost = {"error": "Unknown proof state"}
+        self.lost = {"error": "Unknown proof state."}
+        self.handles = Handles()
         self.root = "⊢ True ∧ True"
         self.goals = ["case left\n⊢ True", "case right\n⊢ True"]
         self.repl = Mock(n_restarts=0)
@@ -18,7 +19,10 @@ class Retry(TestCase):
         self.fresh = Mock(return_value=(7, [self.root]))
 
     def attempt(self, **override):
+        self.handles.bind(1, self.repl.n_restarts, 5)
         args = dict(
+            handles=self.handles,
+            node=1,
             fresh_prefix=self.fresh,
             root_goal=self.root,
             path=["constructor"],
@@ -38,11 +42,18 @@ class Retry(TestCase):
         )
         self.assertEqual(
             self.stats,
-            Counter(lost=1, rebuilds=1, replay_calls=1, retry_calls=1, retried=1),
+            Counter(
+                state_lost=1, rebuilds=1, replay_calls=1, retry_calls=1, retry_ok=1
+            ),
         )
 
     def test_ordinary_error_or_timeout(self):
-        for text in ("timeout", "failed", "Unknown proof state in tactic"):
+        for text in (
+            "Unknown proof state",
+            "timeout",
+            "failed",
+            "Unknown proof state in tactic",
+        ):
             self.assertEqual(
                 self.attempt(response={"error": text}), (None, {"error": text})
             )
@@ -78,3 +89,24 @@ class Retry(TestCase):
         self.repl.tactic.side_effect = [self.reply, {}]
         self.assertEqual(self.attempt(), (None, self.lost))
         self.assertEqual(self.stats["unresolved"], 2)
+
+    def test_heap_aliases(self):
+        self.handles.bind(2, 0, 5)
+        self.handles.bind(3, 0, 8)
+        self.attempt()
+        self.assertEqual(self.handles.lookup(1, 0), 9)
+        self.assertIsNone(self.handles.lookup(2, 0))
+        self.assertEqual(self.handles.lookup(3, 0), 8)
+        self.assertIsNone(self.handles.lookup(1, 1))
+
+    def test_clock_expired_invalidates_before_returning(self):
+        self.assertEqual(self.attempt(room=lambda: False), (None, self.lost))
+        self.assertIsNone(self.handles.lookup(1, 0))
+        self.fresh.assert_not_called()
+
+    def test_retried_tactic_failure_is_not_a_success(self):
+        reply = {"error": "failed"}
+        self.repl.tactic.side_effect = [self.reply, reply]
+        self.assertEqual(self.attempt(), (9, reply))
+        self.assertEqual(self.stats["retry_tactic_error"], 1)
+        self.assertEqual(self.stats["retry_ok"], 0)

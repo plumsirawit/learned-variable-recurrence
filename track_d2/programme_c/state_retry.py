@@ -1,6 +1,28 @@
-"""Programme C pre-freeze fault injection adapter. No policy, scoring or search loop."""
+"""Programme C fault injection adapter. No policy, scoring or search loop."""
 
 from .search_format import join_goals
+
+# leanprover-community/repl 7cd717a5, REPL/Main.lean runProofStep.
+LOST = "Unknown proof state."
+
+
+class Handles:
+    """One cache per search. Heap copies hold node IDs, never authoritative states."""
+
+    def __init__(self):
+        self.states = {}
+
+    def bind(self, node, epoch, state):
+        self.states[node] = (epoch, state)
+
+    def lookup(self, node, epoch):
+        current = self.states.get(node)
+        return current[1] if current and current[0] == epoch else None
+
+    def invalidate(self, epoch, state):
+        self.states = {
+            k: v for k, v in self.states.items() if v[0] == epoch and v[1] != state
+        }
 
 
 def _matches(goals, expected):
@@ -10,21 +32,43 @@ def _matches(goals, expected):
         return False
 
 
-def recover(repl, response, *, fresh_prefix, root_goal, path, goal, tactic, room, counts):
+def _valid(state):
+    return type(state) is int and state >= 0
+
+
+def recover(
+    repl,
+    response,
+    *,
+    handles,
+    node,
+    fresh_prefix,
+    root_goal,
+    path,
+    goal,
+    tactic,
+    room,
+    counts
+):
     """On exact handle loss, return (new parent, retry result) or (None, original).
 
-    Caller supplies a forced, uncached prefix rebuild returning (state, goals)
-    or None. It must invalidate sibling handles on an epoch change. The caller
-    owns the hard timeout and all search limits. Never sample during recovery.
+    The caller supplies an uncached prefix rebuild returning (state, goals)
+    or None, enforces the hard timeout, and looks up every node before use.
+    Call once per original candidate. Never sample during recovery.
     """
-    if response != {"error": "Unknown proof state"}:
+    if response != {"error": LOST}:
         return None, response
-    counts["lost"] += 1
+    counts["state_lost"] += 1
 
     def failed():
         counts["unresolved"] += 1
         return None, response
 
+    epoch = repl.n_restarts
+    lost = handles.lookup(node, epoch)
+    if not _valid(lost):
+        return failed()
+    handles.invalidate(epoch, lost)
     if not room():
         return failed()
     counts["rebuilds"] += 1
@@ -33,7 +77,7 @@ def recover(repl, response, *, fresh_prefix, root_goal, path, goal, tactic, room
         return failed()
     state, goals = root
     epoch = repl.n_restarts
-    if type(state) is not int or state < 0 or not _matches(goals, root_goal):
+    if not _valid(state) or not _matches(goals, root_goal):
         return failed()
     for step in path:
         if not room():
@@ -45,8 +89,7 @@ def recover(repl, response, *, fresh_prefix, root_goal, path, goal, tactic, room
         if (
             repl.n_restarts != epoch
             or "error" in result
-            or type(state) is not int
-            or state < 0
+            or not _valid(state)
             or not goals
         ):
             return failed()
@@ -54,9 +97,19 @@ def recover(repl, response, *, fresh_prefix, root_goal, path, goal, tactic, room
         return failed()
     counts["retry_calls"] += 1
     result = repl.tactic(state, tactic)
-    if repl.n_restarts != epoch or result.get("error") == "Unknown proof state":
+    if repl.n_restarts != epoch or result.get("error") in (
+        LOST,
+        "timeout",
+        "repl exited",
+    ):
         return failed()
-    if "error" not in result and "proofState" not in result:
+    if "error" in result:
+        counts["retry_tactic_error"] += 1
+    elif not _valid(result.get("proofState")) or not isinstance(
+        result.get("goals"), list
+    ):
         return failed()
-    counts["retried"] += 1
+    else:
+        counts["retry_ok"] += 1
+    handles.bind(node, epoch, state)
     return state, result
