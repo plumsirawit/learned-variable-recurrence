@@ -1,3 +1,6 @@
 date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
 2026-12-22 15:41	P0.1	seed probe (root only, 3 x 652 train thms, D4 s1)	0.27	-	0.27	same seed 652/652 identical root sets; different seed 0/652
 2026-12-22 15:41	P0.3	symbolic control dev (portfolio+grind, CPU)	0	0.24	0.27	80/710 verified (old harness-v2 portfolio 79)
+2026-12-22 19:18	P0.2+P0.4	ticket b2-p0-eval-collect 15:40:26-19:18:19 (4 dev evals at 32 exp + 2 collection pilots)	3.63	-	3.90	D4 131/124 (s1, sd11/12), 131/133 (s2); 0 clock cuts; pilot 104/456 thms
+2026-12-22 19:18	P0.4	symbolic control on pilot pool (CPU)	0	0.10	3.90	58/456
+2026-12-22 19:18	main	ticket b2-collect-main acquired 19:18:22 (cap 10 GPU-h)	-	-	3.90	running
