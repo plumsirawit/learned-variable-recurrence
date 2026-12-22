@@ -601,3 +601,20 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T01:01:15+00:00	track-f-fixtures	1.38	1.37	0	Five tests passed. D2 namespace incompatible with discovery command
 2026-12-22T01:01:22+00:00	d2-f-tests	2.37	2.37	0	Explicit module suite passed 105 tests
 2026-12-22T01:02:19+00:00	track-f-projection	1.70	2.00	0	Read-back and two separate immutable candidate projections with rights records
+2026-12-22T01:04:54+00:00	track-f-witness	6.57	28	0	24 double replays, all solved by grind. No incremental proofs
+2026-12-22T01:05:11+00:00	d2-f-tests	2.38	2.38	0	108 passing tests, including finite countermodel checks
+2026-12-22T01:05:54+00:00	external-transit	2.00	2.00	0	Two scratch receipts and six staging checks. Includes missing PyArrow on first metadata probe
+2026-12-22T01:06:05+00:00	custody-jamesbhpt_a	1.74	21.90	0	intake complete, eight-core ceiling plus one second
+2026-12-22T01:06:05+00:00	custody-jameserdosposa_a	1.77	22.16	0	intake complete, eight-core ceiling plus one second
+2026-12-22T01:06:05+00:00	custody-jamespivotgray_a	1.79	22.30	0	intake complete, eight-core ceiling plus one second
+2026-12-22T01:06:16+00:00	custody-jamesbhpt_result	10.74	93.94	0	compare complete, eight-core ceiling plus one second
+2026-12-22T01:06:16+00:00	custody-jameserdosposa_result	10.76	94.09	0	compare complete, eight-core ceiling plus one second
+2026-12-22T01:06:16+00:00	custody-jamespivotgray_result	10.76	94.12	0	compare complete, eight-core ceiling plus one second
+2026-12-22T01:06:18+00:00	custody-jamesexperdosposa_a	1.74	21.90	0	intake complete, eight-core ceiling plus one second
+2026-12-22T01:06:18+00:00	custody-jamesexppivotgray_a	1.77	22.16	0	intake complete, eight-core ceiling plus one second
+2026-12-22T01:06:18+00:00	custody-jamesexpbhpt_a	1.79	22.31	0	intake complete, eight-core ceiling plus one second
+2026-12-22T01:06:29+00:00	custody-jamesexperdosposa_result	10.74	93.94	0	compare complete, eight-core ceiling plus one second
+2026-12-22T01:06:29+00:00	custody-jamesexpbhpt_result	10.77	94.13	0	compare complete, eight-core ceiling plus one second
+2026-12-22T01:06:30+00:00	custody-jamesexppivotgray_result	11.76	102.08	0	compare complete, eight-core ceiling plus one second
+2026-12-22T01:06:33+00:00	custody-fiftyseven_a	2.74	29.91	0	selection complete, eight-core ceiling plus one second
+2026-12-22T01:06:33+00:00	custody-fiftyseven_b	2.77	30.17	0	selection complete, eight-core ceiling plus one second

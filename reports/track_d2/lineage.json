@@ -4183,5 +4183,21 @@
     "teacher_outputs_used": 0,
     "training_authorization": false,
     "release": false
+  },
+  "released_external_first": {
+    "transports": [
+      "753126fc9b8b9cdfe35e091e5c4505a0d4e5542d84f80ed31e6ebb32e89a5bfc",
+      "140cb5690f4bd10dbaac0f826c94f23257a81073ea011e2ba8d537c16415cd2f"
+    ],
+    "handoff": "d2f7ab4",
+    "screening": "74b0dda035bd88e5539cd2eb576500bdcf3e212f552caa26b5df8dc4cae0bc45",
+    "selection": "75ee7f21990357b34fd1eb5e35ecfc12de55933d6f00a6e360674dea6ea612a0",
+    "records": 240,
+    "retained": 153,
+    "held": 87,
+    "admitted": 0,
+    "uses": [],
+    "training_authorization": false,
+    "release": false
   }
 }

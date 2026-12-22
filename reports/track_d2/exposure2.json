@@ -922,6 +922,98 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "jamesbhpt": {
+      "receipt": "17046bbc54595058d769fd5eba333ffc7570e9cfbe573c92b0542fb36fa769b5",
+      "candidate": "c7b7e7cda5fe57b480e7bc59f75a18621db4bdcecebdf7bf0324b9409b089f1a",
+      "audit_families": 33,
+      "audit_members": 33,
+      "objectives": {
+        "proof_supervision": {
+          "screen_negative": 33
+        }
+      },
+      "negative_families": 33,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "jameserdosposa": {
+      "receipt": "cd2aac08bfb8135023df7827730bb35f0f340c2dc1416fe96b3e5121fd564e97",
+      "candidate": "9aa83c6474012f1ac4adf17f174aec03b0a93e57b8b30f443c0bef2ce22f5b81",
+      "audit_families": 17,
+      "audit_members": 17,
+      "objectives": {
+        "proof_supervision": {
+          "screen_negative": 17
+        }
+      },
+      "negative_families": 17,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "jamespivotgray": {
+      "receipt": "bc07d1d7f9046a7393aa3ae0a7ee35050852da674898d00241c2670ba601144e",
+      "candidate": "2bbfdc952a16e0b1f1094a93852c76d929d92151fb145d822d36d94a692be0a3",
+      "audit_families": 22,
+      "audit_members": 22,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 11,
+          "screen_negative": 22
+        }
+      },
+      "negative_families": 22,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "jamesexpbhpt": {
+      "receipt": "d112cd3a17efacc02cad53d011741dae34e6c1bb0d144fc7df68869e4e199dba",
+      "candidate": "de475818e4ed831d184055a8e67e27f1d52a5ef73c2f2e9e673044a35026bcef",
+      "audit_families": 2,
+      "audit_members": 2,
+      "objectives": {
+        "proof_supervision": {
+          "screen_negative": 2
+        }
+      },
+      "negative_families": 2,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "jamesexperdosposa": {
+      "receipt": "87bf572a755c5119459ee1cfdbb3b6201ccc730dea60c17825b50d399c47f57b",
+      "candidate": "0cd3894d86ac09d494d886e1aa260ee1fb44fb174d50b4842fea38e96bfb6155",
+      "audit_families": 1,
+      "audit_members": 1,
+      "objectives": {
+        "proof_supervision": {
+          "screen_negative": 1
+        }
+      },
+      "negative_families": 1,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "jamesexppivotgray": {
+      "receipt": "b8ca21cd553cc9e194c5adb0c83142b0f584998531aa97d791c55af27b7776f2",
+      "candidate": "489cc0bb1c39e0449b91bfd3cabd32aa92b6e89a83a6f5a96e3fe23182265d97",
+      "audit_families": 78,
+      "audit_members": 78,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 76,
+          "screen_negative": 78
+        }
+      },
+      "negative_families": 78,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -1113,8 +1205,26 @@
       "all_base_matches": 1,
       "proof_supervision": 2
     },
+    "additional49": {
+      "proof_supervision": 33
+    },
     "additional5": {
       "proof_supervision": 1839
+    },
+    "additional50": {
+      "proof_supervision": 17
+    },
+    "additional51": {
+      "proof_supervision": 22
+    },
+    "additional52": {
+      "proof_supervision": 2
+    },
+    "additional53": {
+      "proof_supervision": 1
+    },
+    "additional54": {
+      "proof_supervision": 78
     },
     "additional6": {
       "proof_supervision": 595
@@ -2821,6 +2931,160 @@
       "end_utc": "2026-12-22T00:53:16+00:00",
       "exit": 0,
       "audit": "5dd64263480b2adf2130a7a00203e7cadd04aeb30028cdb0823ebef46714c3b4",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamesbhpt_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T01:06:03+00:00",
+      "end_utc": "2026-12-22T01:06:05+00:00",
+      "exit": 0,
+      "audit": "ad8ab60ae2718ad131c698b4e770f33233ad82188a3d272b25ff8a318d67e55c",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamesbhpt_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T01:06:05+00:00",
+      "end_utc": "2026-12-22T01:06:16+00:00",
+      "exit": 0,
+      "audit": "aabdc6bacfaea7da8a18e3c18ffc766e2617879e51c2a0cb6c84498b6f6b8239",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jameserdosposa_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T01:06:03+00:00",
+      "end_utc": "2026-12-22T01:06:05+00:00",
+      "exit": 0,
+      "audit": "b5b57e3ea97a8a3ad7d6a021954f3e74edfda884c7ccec8881ce49cd4e60f099",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jameserdosposa_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T01:06:05+00:00",
+      "end_utc": "2026-12-22T01:06:16+00:00",
+      "exit": 0,
+      "audit": "a6dcd171b997ce49f75edddb700c4923dad0fc3c45d8a70d5a5dda001ec3bf6f",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamespivotgray_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T01:06:03+00:00",
+      "end_utc": "2026-12-22T01:06:05+00:00",
+      "exit": 0,
+      "audit": "3751923905c0250aeb5bfa00d75fe524680cf84a917a5ba5522fbe5ba1137fd5",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamespivotgray_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T01:06:05+00:00",
+      "end_utc": "2026-12-22T01:06:16+00:00",
+      "exit": 0,
+      "audit": "2a39969b1f39d4830a0e73872950cf22810a89b7d541ce0a54ec40a4dbc87ea3",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamesexpbhpt_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T01:06:16+00:00",
+      "end_utc": "2026-12-22T01:06:18+00:00",
+      "exit": 0,
+      "audit": "1bdc834edb02b8135926ac1746745575e7446144c27afd6951a661e8571685be",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamesexpbhpt_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T01:06:18+00:00",
+      "end_utc": "2026-12-22T01:06:29+00:00",
+      "exit": 0,
+      "audit": "f5cb5d73737825c1160c3c50c7f497110721d24bdfcbd62ed026a8c14a98d79d",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamesexperdosposa_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T01:06:16+00:00",
+      "end_utc": "2026-12-22T01:06:18+00:00",
+      "exit": 0,
+      "audit": "9f5080002ce5c56a2ba33ae5b31288be38038a7363f70953c879d417cf0250cb",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamesexperdosposa_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T01:06:18+00:00",
+      "end_utc": "2026-12-22T01:06:29+00:00",
+      "exit": 0,
+      "audit": "b2a29281d9b5bfffc0974586e7427e57fae90d4b54b5c86f4d7378102a700f86",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamesexppivotgray_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T01:06:16+00:00",
+      "end_utc": "2026-12-22T01:06:18+00:00",
+      "exit": 0,
+      "audit": "d377cad8e42a8edd7ce4e3c8a7de111c13879cdf7a90c26e2f5eb85b69372dd4",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "jamesexppivotgray_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T01:06:18+00:00",
+      "end_utc": "2026-12-22T01:06:30+00:00",
+      "exit": 0,
+      "audit": "2ef1e258df819263fb74c50e809d7833db7d791f602cb2dbcf45729166ca879d",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "fiftyseven_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T01:06:30+00:00",
+      "end_utc": "2026-12-22T01:06:33+00:00",
+      "exit": 0,
+      "audit": "82e4cebf080aa7086df695b8262d4c73763914601fee81b9149bc5f043ecb0c6",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "fiftyseven_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T01:06:30+00:00",
+      "end_utc": "2026-12-22T01:06:33+00:00",
+      "exit": 0,
+      "audit": "7ff9c401b9495b303173b9622d63f1980cfec5b1cf5e1f15bcd067c8599e61a0",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []

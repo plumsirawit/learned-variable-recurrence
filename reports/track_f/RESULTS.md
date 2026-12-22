@@ -34,3 +34,9 @@ All 34 original heads passed isolated screening and the repeat audit. Independen
 ## Next experiment
 
 F05 should expand domains first. Construct existential witnesses for relational inclusions via branching graph homomorphisms, including joins and shared witnesses. Canonicalize variable permutations, graph isomorphism and edge reversal before splitting. Exclude pure paths and isolated extra hypotheses. Require constructive recovery and compare statement-only automation on the same heads. Verify that removing any antecedent edge destroys the proposed witness or supplies a counterexample. A new proof of an existing problem counts as zero new families. Do not feed custody decisions back into the grammar.
+
+## F05 · Witness graphs completed at 01:04 UTC
+
+[Generator](../../track_f/witness.py) · [Receipt](witness.json). Of 63 canonical source graphs, 11 families were reserved before rendering. Of the remaining 52, 28 had no suitable minimal query. The other 24 each produced one implication between existential relation queries. The proof maps five witnesses onto four. Exhaustive finite maps confirmed that deleting any antecedent edge supplies a countermodel and excluded consequents with redundant subqueries. Quotienting by variable permutations and graph reversal precedes the split.
+
+Both replays passed on 24 heads with 17 unique proof texts and 1,710 answer positions. simp_all solved zero and grind solved all 24. Stop this generator here. No incremental yield or admission. No screening, teacher prompts or student use for this discarded cohort. Additional charge 28 CPU seconds at ceiling. The prior 23 candidates remain unchanged. The next independent direction is constructive induction over recursive trees with branching elimination and height invariants, compared to induction plus automation.
