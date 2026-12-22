@@ -42,7 +42,10 @@ def archive(directory, expected, name, n):
     m = (directory / "manifest.json").read_bytes()
     check(pin(m) == expected)
     m = json.loads(m)
-    check(m["training_authorization"] is False and m["uses"] == [])
+    check(
+        isinstance(m, dict) and m.get("training_authorization") is False and m.get("uses") == []
+    )
+    check("training_autparation" not in m)
     (f,) = m["files"]
     check(f["path"] == name)
     raw = (directory / name).read_bytes()
@@ -238,7 +241,11 @@ def reconstruct(q, x, r, file, raw, observations):
     original = (
         8
         if r["origin"].endswith("batteries")
-        else 1 if r["origin"].endswith("mathlib4") else 4 if x["path"].startswith("src/Std/") else 2
+        else (
+            1
+            if r["origin"].endswith("mathlib4")
+            else 4 if x["path"].startswith("src/Std/") else 2
+        )
     )
     observations.append(
         (
@@ -268,7 +275,8 @@ def reconstruct(q, x, r, file, raw, observations):
 def probe(base, private, items):
     exe = private / "evidence_b/reparse2"
     check(
-        pin(exe.read_bytes()) == "07b43069b3e559391b1e3d6ade83ee29f7db57f5226d17741812474406bd192b"
+        pin(exe.read_bytes())
+        == "07b43069b3e559391b1e3d6ade83ee29f7db57f5226d17741812474406bd192b"
     )
     bwrap = Path("/usr/bin/bwrap")
     check(

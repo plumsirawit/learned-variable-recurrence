@@ -3849,5 +3849,53 @@
     "teacher": null,
     "review": "Paired replay of original Mathlib declarations on the assigned training frontier. Per-file notices, upstream revisions, Apache-2.0 and original spans checked. Screening only. Separate proof and source grants outstanding.",
     "recovery_loader": "70e5fa6b5c2467317207b34ec944ed47ef0608c6213661b6c2e4a4a48180f879"
+  },
+  "quarantine18a": {
+    "producer": "215ebc54805f39ac1fb1dafb6d1f078c614fcaae",
+    "handoff": "ccd9bfb",
+    "records": 558,
+    "files": {
+      "e-evidence-20261221-18": {
+        "manifest": "71d26a8f0ddce8eaafdc720566431542115dc890179784dac96a0358bed0592f",
+        "file": "3f2d6746d0d654f75da8093f7e8188b871562ee0434deb3d647f290d380ad8cb",
+        "bytes": 490059
+      },
+      "e-screen-parnumbers0-20261221-01": {
+        "manifest": "fae067812145c8de99dab14851362bbe526bb59ecea792d1297319c361a719a1",
+        "file": "d0772438019bc1cd44969745622793f940843f9ab8f8e21bfd83264c0835df37",
+        "bytes": 334007
+      },
+      "e-screen-parnumbers1-20261221-01": {
+        "manifest": "969049612f58c843bbf4922f4a0fbcfe06ec9f66faae7e3209839955025a21ce",
+        "file": "b421db71825312b4a928022075c8eaa44996c3dbdde7ac63643fd16f11a24795",
+        "bytes": 47637
+      },
+      "e-screen-parrings0-20261221-01": {
+        "manifest": "b38e79943f9374361e3cc3255d296ddc5e58801962e417e238a7dc097f5df5a9",
+        "file": "6d1eea575ae06ee720a00607222c949fd905747adb4e0cae7499815495b3c9b9",
+        "bytes": 425463
+      },
+      "e-screen-parrings1-20261221-01": {
+        "manifest": "e90428b3930e9fde7a1e9e36bb66d026c052f562b126070da4e59e3e3de305b4",
+        "file": "24641426420d05c695da861473c9a98776cfb01a5686ea2bd2cd69f954c0fc5d",
+        "bytes": 430204
+      },
+      "e-screen-parlinear0-20261221-01": {
+        "manifest": "5e506a2327ed45ea54db05f82b62f10d1d7d390c18fd370e2fc2e63cf3e71ac5",
+        "file": "5d561033fc5d19037dd5f7ddf88b4c2fcf8f05f7b91a753c0ab4f94450aa9128",
+        "bytes": 1337642
+      },
+      "e-screen-parlinear1-20261221-01": {
+        "manifest": "689ec2b6e49e0c894c23e5a84f109b79763f09b96a919ba8efee4a956cdaa98c",
+        "file": "78c5bca02bd906a33b082734524559a0f812da7d5042dd26d1695ff7d2ac58e1",
+        "bytes": 93046
+      }
+    },
+    "reason": "training_authorization absent, unexpected training_autparation on seven manifests",
+    "screened": 0,
+    "admitted": 0,
+    "uses": [],
+    "training_authorization": false,
+    "release": false
   }
 }

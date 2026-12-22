@@ -23,6 +23,23 @@ class EvidenceChecks(TestCase):
             with self.assertRaises(ValueError):
                 source_path(bad, lean, roots, set())
 
+    def test_authorization_field_required_before_payload_read(self):
+        from tempfile import TemporaryDirectory
+        from .digest_offer import encode, pin
+
+        with TemporaryDirectory() as folder:
+            for bad in (
+                {},
+                {"training_autparation": False},
+                {"training_authorization": 0},
+                {"training_authorization": True},
+                {"training_authorization": False, "training_autparation": False},
+            ):
+                raw = encode(dict(uses=[], **bad))
+                (Path(folder) / "manifest.json").write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    archive(Path(folder), pin(raw), "absent.json.xz", 1)
+
     def test_unpinned_evidence(self):
         from tempfile import TemporaryDirectory
 
