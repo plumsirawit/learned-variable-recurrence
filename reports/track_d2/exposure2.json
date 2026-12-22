@@ -1333,6 +1333,55 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "mathfinvolume": {
+      "receipt": "c5f9f4fc50c265b37049e045b114ddf9febe7812ed18d021097090e72f11788b",
+      "candidate": "da6a0b1395a31c607e3bf34b545651b06a283e79ef07ea011819fd59d2ef77a3",
+      "audit_families": 144,
+      "audit_members": 144,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 1426,
+          "screen_negative": 144
+        }
+      },
+      "negative_families": 144,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "differentialnative": {
+      "receipt": "ab95303fd56b859ca6be55264334bb5347ff0f25efeb46ea515090de91d917c5",
+      "candidate": "3bb3d68b1696a62850c1d3bc6afe438dee84d5a362f47beb31b8cd373389447a",
+      "audit_families": 122,
+      "audit_members": 122,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 784,
+          "screen_negative": 122
+        }
+      },
+      "negative_families": 122,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "classfieldclean": {
+      "receipt": "3f73c12994d16feffe25a7b308163bc87a7dbafe9c5830479489810597e25c11",
+      "candidate": "e9db140e5652c68f6504210ee16df17596f21c7afb271e8939cabd0d6fee9f7f",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 1432,
+          "screen_negative": 633,
+          "target_overlap": 2
+        }
+      },
+      "negative_families": 633,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -1611,6 +1660,16 @@
     },
     "additional74": {
       "proof_supervision": 1
+    },
+    "additional75": {
+      "proof_supervision": 144
+    },
+    "additional76": {
+      "proof_supervision": 122
+    },
+    "additional77": {
+      "duplicate_type": 1,
+      "proof_supervision": 632
     },
     "additional8": {
       "proof_supervision": 431
@@ -4081,6 +4140,94 @@
       "end_utc": "2026-12-22T03:11:45+00:00",
       "exit": 0,
       "audit": "ab32e66e72100b0768227323609fdb9e43f4683d035407ea11cfcfc663429e75",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "mathfinvolume_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T05:08:49+00:00",
+      "end_utc": "2026-12-22T05:08:52+00:00",
+      "exit": 0,
+      "audit": "3d09985e12f93c71e0f0c523f66271829d3edc0431d80ffd36655188a06bb771",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "mathfinvolume_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T05:08:52+00:00",
+      "end_utc": "2026-12-22T05:09:08+00:00",
+      "exit": 0,
+      "audit": "af8851f9ae92ad078f2781c1e810ab9199439d06f9ff7675ce520447d54972b7",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialnative_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T05:08:49+00:00",
+      "end_utc": "2026-12-22T05:08:52+00:00",
+      "exit": 0,
+      "audit": "66aa9de0ccfc7a64924a8f8f4c5845dc8bbd6b074621de0b43f5adc82fd93ebb",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialnative_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T05:08:52+00:00",
+      "end_utc": "2026-12-22T05:09:07+00:00",
+      "exit": 0,
+      "audit": "230d4a794c910e8145f7cd7590011efe1fa64f8482f85c2b3821746a1a168890",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "classfieldclean_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T05:08:49+00:00",
+      "end_utc": "2026-12-22T05:08:53+00:00",
+      "exit": 0,
+      "audit": "f41f551e164bbdcbd0f364ca9d708a7898ba31a3e11fc86c31d0a019238a4aa2",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "classfieldclean_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T05:08:53+00:00",
+      "end_utc": "2026-12-22T05:09:14+00:00",
+      "exit": 0,
+      "audit": "3a1c907987ec30abd42708b1fa53680c7cf15e0c4b1cb9da137b4abd57d68331",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "sixtyeight_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T05:09:14+00:00",
+      "end_utc": "2026-12-22T05:09:18+00:00",
+      "exit": 0,
+      "audit": "76da867878a36a170dd07cb121b324ae543f212bbb59b16f4f90cc8f40a6a00c",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "sixtyeight_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T05:09:14+00:00",
+      "end_utc": "2026-12-22T05:09:18+00:00",
+      "exit": 0,
+      "audit": "0b89b128a9416af2eeaf7e3445c475826eef8259d9393fe3f79451cd1b5d7061",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []

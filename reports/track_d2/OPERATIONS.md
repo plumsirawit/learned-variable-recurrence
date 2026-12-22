@@ -1,3 +1,11 @@
+## 22 December 2026 · 05:14 UTC · Renewed transport, screening20 and 75fb14eb
+
+Six delivery hashes are in external_68 of [lineage](lineage.json). The transport verified 56 objects. Only revised ClassFieldTheory was offered. Three isolated comparisons took 24.77 s and two independent selection passes took 3.92 s. Selection digests agreed including all prior commitments. Automated audits covered 566 families. [Exposure register](exposure2.json) records zero manual pairs or scores. No model inputs from screening.
+
+Use [consumer 2f5254e](https://github.com/plumsirawit/learned-variable-recurrence/commit/2f5254e) next_wave.run on lanes a and b with eight cores and 600 s each. Require matching library, original grants, detached roles and replays. Both checks verified 860 proofs across 264 files in about 123 seconds concurrently. The two next_export builds with suffixes c and d use the frozen tokenizer and formal filter. All eight manifests and file hashes agree. Definition grant joins were checked against both original and fresh receipts. Economics inventory reconciliation initially stopped twice on the archive table structure and Mathlib package prefix. Both attempts are charged. Corrected table checks match all 671 and 1,071 shared olean digests. No dependency code received or executed from that inventory.
+
+Both pack builds took 12.73 and 12.01 seconds respectively and agreed on 244 chunks. All previous 236 are unchanged. Independent reads of both study views and proof length distributions agree. 62 E and 115 D2/F tests passed. No model work or GPU cost.
+
 ## 22 December 2026 · 04:42 UTC · Dependency preparation without proof credit
 
 The [renewal](https://github.com/plumsirawit/learned-variable-recurrence/commit/36ff6d2) matched both published response digests, the original host identities and the exact echo. Restored the original positive-only definition message by its frozen digest. No new comparison or exposure. No incoming transmission credited.

@@ -2,17 +2,17 @@
   "eos_in_budget": true,
   "groups": {
     "all": {
-      "labels": 968220,
-      "labels_in_over_1024": 8587,
-      "labels_in_over_128": 358458,
-      "labels_in_over_256": 191061,
-      "labels_in_over_512": 78288,
-      "over_1024": 7,
-      "over_128": 1389,
+      "labels": 1193583,
+      "labels_in_over_1024": 17889,
+      "labels_in_over_128": 560331,
+      "labels_in_over_256": 345242,
+      "labels_in_over_512": 155172,
+      "over_1024": 15,
+      "over_128": 1968,
       "over_2048_context": 0,
-      "over_256": 443,
-      "over_512": 112,
-      "records": 23282
+      "over_256": 762,
+      "over_512": 218,
+      "records": 24139
     },
     "bhpt_recovery": {
       "labels": 2569,
@@ -41,17 +41,17 @@
       "records": 12044
     },
     "external_nested": {
-      "labels": 284596,
-      "labels_in_over_1024": 7169,
-      "labels_in_over_128": 223827,
-      "labels_in_over_256": 145831,
-      "labels_in_over_512": 68654,
-      "over_1024": 6,
-      "over_128": 751,
+      "labels": 509959,
+      "labels_in_over_1024": 16471,
+      "labels_in_over_128": 425700,
+      "labels_in_over_256": 300012,
+      "labels_in_over_512": 145538,
+      "over_1024": 14,
+      "over_128": 1330,
       "over_2048_context": 0,
-      "over_256": 322,
-      "over_512": 98,
-      "records": 1771
+      "over_256": 641,
+      "over_512": 204,
+      "records": 2628
     },
     "external_released": {
       "labels": 13558,
@@ -187,6 +187,6 @@
   "pre_holdout": true,
   "release": false,
   "scoring": false,
-  "snapshot": "7d06c355d5ae0a07d3cb21847ea5026425d97f06e4d4b240b21be0e6558e782c",
+  "snapshot": "75fb14eb4b98a91ccc9cfb146231fbdb0ad098a7a25fdbb1919945298e6cec1e",
   "training": false
 }

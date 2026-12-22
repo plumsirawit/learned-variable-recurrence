@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "7d06c355d5ae0a07d3cb21847ea5026425d97f06e4d4b240b21be0e6558e782c"
+SNAPSHOT = "75fb14eb4b98a91ccc9cfb146231fbdb0ad098a7a25fdbb1919945298e6cec1e"
 
 
 def load(p):
@@ -263,6 +263,18 @@ def census():
             continue
         require(label not in reg)
         reg[label] = external[label] = entries[label]
+    follow = ledger["release_verification_68"]
+    path = reports / "screening19.json"
+    require(sha(path) == follow["register"])
+    entries = load(path)
+    require(set(entries) == {*follow["cohorts"], "nested2mathecon"})
+    for label in follow["cohorts"]:
+        require(label not in reg and label != "nested2mathecon")
+        a, b = e[label], e["source_" + label]
+        require(a["replay"] == b["replay"] == [x[-1] for x in follow["replays"]])
+        require(a["license"] == b["license"] == "MIT")
+        require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
+        reg[label] = external[label] = entries[label]
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -395,6 +407,8 @@ def census():
             external_registers={k: release_registers[k] for k in ("13", "14")},
             nested_register=nested["register"],
             nested_cohorts=nested["cohorts"],
+            screening19_register=follow["register"],
+            screening19_cohorts=follow["cohorts"],
             release_volume=volume["registers"],
             release_volume_cohorts=volume["cohorts"],
             diagnostic_only=diagnostic["graphs"],

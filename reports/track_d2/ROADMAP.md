@@ -1,3 +1,7 @@
+## 22 December 2026 · 05:14 UTC · Use paired 75fb14eb for planning
+
+Recover the official Lean 4.36 release cache independently and verify each archive and unpacked library digest before isolated project compilation. The supplied economics tables support both original builds. Await matched environment evidence for finance, native geometry and ClassFieldTheory alongside [screening20](https://github.com/plumsirawit/learned-variable-recurrence/blob/b269bc0/reports/track_e/screening20.json) grants. Keep the 13 source-only definitions separate until local type and value checks. Use the [current length distribution](proof_lengths.json) in future authorized comparisons. No new fit, student training or scoring.
+
 ## 22 December 2026 · 03:18 UTC · Use the paired 7d06c355 pack
 
 Prioritize the incoming 866 preliminary selections when the two grants arrive. Reconcile exact package builds for MathEconLib under the pinned compiler without running received scripts. Original upstream notices are now present. The BHPT environment issue is resolved using fixed compiler options. Preserve the earlier failed builds and use the supplement only for those original 29 holds. Keep the 13 preliminary definitions in a separate source-only workflow requiring local compilation and explicit grant evidence. No release, student run or scoring.

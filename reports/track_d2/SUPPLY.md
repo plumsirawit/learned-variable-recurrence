@@ -1,6 +1,23 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/16af862/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/2f5254e/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · 05:14 UTC · Screening19 packed
+
+Snapshot `75fb14eb` has **3,417,111 dense content positions**, 48,702 structural types, 24,139 whole proofs, 20,069 distinct answers and 1,169,444 answer positions before EOS. Structural types are a proxy for families. The 12,095 external declarations carry separate source and proof grants and count only once toward dense supply. No transitions admitted. No new synthetic or teacher data.
+
+Of 865 earlier MIT selections, five failed lexical reconstruction. Two independent verifiers agreed on 860 proofs, about 7 proofs per wall second per lane. One formal-only hold and one duplicate left 858 for export. A cross-pack duplicate reduced the net to 857, adding 303,173 dense positions and 224,506 answer positions. Another 319 proofs exceed 256 labels including EOS and account for 154,181 of 225,363 added labels. All fit 2,048.
+
+The new incoming wave yielded 898 preliminary selections from 4,543 submissions. Of the remainder, 3,642 are uncertain, two excluded and one duplicate. These records, 281 economics selections and 13 source-only definitions add zero admitted tokens. No reliable token estimate for these until verification and rendering. Producer generation was external. No local GPU inference.
+
+| Eligible dense target | Gap | Conditional remaining time |
+|---|---:|---:|
+| 10M | 6,582,889 | 21–42 hours |
+| 50M | 46,582,889 | 6–13 days |
+| 250M | 246,582,889 | 33–66 days |
+| 2B | 1,996,582,889 | 270–532 days |
+
+The two observed ingestion windows starting at 03:18 and 02:20 UTC averaged approximately 157k and 307k positions per hour through 05:14. These extrapolations assume continued arrivals at those rates. Bursty grants, lower recent screening yield and new release dependencies could stall net growth. No completion date is assured or runtime extended.
 
 ## 22 December 2026 · 03:18 UTC · Nested declarations
 

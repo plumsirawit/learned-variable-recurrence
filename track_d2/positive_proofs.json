@@ -1,5 +1,5 @@
 {
-  "consumer": "f1236f4a44b0d954273a144fa66aaedd2666e7f0ab6a017d9ea1eb20b999bcd8",
+  "consumer": "2f5254eedf6c97980250545a40c85013fdd8a08e7809b370602a341812042f77",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -570,12 +570,52 @@
       "key": "source_bhptrecovery",
       "commitment": "5d871aeb45e71f6111d3ae7a81e6b4907d07be5b6f261d1a9062e889f8d15a4c",
       "pin": "74a69cabc87b1a73a5cf82447dc3eb081609fe74306a199d02c8a7be6b055938"
+    },
+    "nested2taut": {
+      "key": "proof_nested2taut",
+      "commitment": "11155ee76c01b37fc8d4ea2bc10f07eaf14f8d7d98c43fe2a8382061a389b5e9",
+      "pin": "a3d273ef3e9594e527d88f9890d17c978344d3ea0380e4f5c884e8491c1ed489"
+    },
+    "source_nested2taut": {
+      "key": "source_nested2taut",
+      "commitment": "dd135a5739b9742423a338654282eef88f1a46bc5b11f36a0475ff194a7dc384",
+      "pin": "c5414856c2a62e32a604360686dda97cd564f1e12a2cff8914e88a34d5878197"
+    },
+    "nested2jamesbhpt": {
+      "key": "proof_nested2jamesbhpt",
+      "commitment": "1e507184ac81692fa32be02838106aa6304632c2bf0e619750a7d70ce54185ca",
+      "pin": "6daa07d64c1769923061766d885062ed2c7f4a17085bdaa8488fb3f9efab001a"
+    },
+    "source_nested2jamesbhpt": {
+      "key": "source_nested2jamesbhpt",
+      "commitment": "c5f622fcf99917bfc7eb49e298def3f9307cfd7bca15d7338e3fdc79670059b8",
+      "pin": "3e029af35ebdd65e156ca8919a6ede885b6d85a684bbea46c71e224397b0c781"
+    },
+    "nested2jameserdosposa": {
+      "key": "proof_nested2jameserdosposa",
+      "commitment": "aa217e6ad062830de7fd95ebe13416d338d389c86cd509e837fcfee334ec439a",
+      "pin": "2936d4f126f2caaa6b4fd6cb6a7753784e32ce322740bf915d45938099e9b7b6"
+    },
+    "source_nested2jameserdosposa": {
+      "key": "source_nested2jameserdosposa",
+      "commitment": "8161cd8d7a879ac48587e122e9478dd31ebcd0d0b223a797c4e9524cf52a6610",
+      "pin": "b8a8812315f926af811989d1c99e3abca4f792c5953b6c8e6af04b5a9e904b9d"
+    },
+    "nested2jamespivotgray": {
+      "key": "proof_nested2jamespivotgray",
+      "commitment": "94baae2717bf9f1c107bd50d2703487b97f98bf0acf224560f7072dee5be924e",
+      "pin": "0b2eb4a98351f13f115f10ac1d013da9ec278cdb660dc59749aaab69e71b9cdc"
+    },
+    "source_nested2jamespivotgray": {
+      "key": "source_nested2jamespivotgray",
+      "commitment": "3118f3ad3029ef1add0ee51701d6717a26232ff00732432230ccfb613379d440",
+      "pin": "b86a6936a3dfe14467de0258080bb4127a55ac40dac1a8fe715a01bad6a80f8f"
     }
   },
-  "previous_parents": 97,
-  "previous_prefix": "a2fbc6db9698f8093629d393f2c6a214f572ffe1074e37e0c1a93e719775379e",
+  "previous_parents": 115,
+  "previous_prefix": "eaf807bdfa4e1b96b9c301d7543cc513e2aa0b6e772e45059fed773a9fe31fea",
   "stores": [
-    "scale_ag",
-    "scale_ah"
+    "scale_ai",
+    "scale_aj"
   ]
 }
