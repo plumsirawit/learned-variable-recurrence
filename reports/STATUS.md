@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 01:54 CET: Heartbeat 01:55: R-LN search check, 3 of 4 done. Seed 1: 132 / 130 (mean 131; C0 R seed 1 129.5, D8 131.5). Seed 2 run a 137; run b running (~02:35). Frozen analysis follows. No director messages in git.
 - 2026-12-22 00:54 CET: Heartbeat 00:55: R-LN search check, 2 of 4 done. Run a: seed 1 132, seed 2 137 (C0 run a: R 129 / 136, D8 130 / 145). 1.81 GPU-h so far; search 3 (seed 1 run b) running. Frozen analysis after run b, ~02:45. No director messages in git.
 - 2026-12-21 23:54 CET: Heartbeat 23:55: R-LN search check, 1 of 4 done. Seed 1 run a: 132 of 710 verified (C0 references, seed 1: R 129 / 130, D8 130 / 133; run-to-run noise up to ~18). 0.93 GPU-h for search 1; search 2 (seed 2 run a) running. Too early for any reading; frozen analysis after all 4 (~03:30). No director messages in git.
 - 2026-12-21 22:59 CET: **R-LN search check started 23:00** (autonomous; preregistered in d512f03; proposed in notes_from_science/2026-12-21_rln_nll_gain.md). 4 dev S3 searches (R-LN seeds 1, 2 × runs a, b) with C0's exact settings, compared with C0's existing R, D8 and D4 runs. Primary Q1: R-LN − C0 R ≥ +3 solves (mean), both seeds ≥ 0. Preflight OK (searches run, no errors). ~4.2 GPU-h, hard stop 5.0, done ~03:30. Test sets closed.
