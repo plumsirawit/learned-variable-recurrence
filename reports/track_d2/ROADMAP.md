@@ -1,3 +1,7 @@
+## 22 December 2026 · 06:20 UTC · Extend exact project verification
+
+Plan against ad7a2cfe. Use [the five environment inventories](https://github.com/plumsirawit/learned-variable-recurrence/blob/f7e685b/track_e/project_inventories.py) to recover native project dependency closures for 358 geometry, 144 finance and 905 class-field candidates. Respect native source scopes, dependency notices, the finance supplement and class-field import holds. Derive compiler package identities locally, recheck original compiled-owner relationships and replay under paired grants. Keep screening22 private-name recovery separate. Do not admit pending definitions as proofs. No new fit, training, protected scoring or release.
+
 ## 22 December 2026 · 05:45 UTC · Move from cache recovery to project verification
 
 Use the [verified official library](https://github.com/plumsirawit/learned-variable-recurrence/blob/022fba2/reports/track_e/CACHE436.md) as read-only verification infrastructure. Reproduce the two economics builds using the pinned compiler and project sources. Independently compare original and fresh declarations, compiled ownership and allowed axioms. Keep the 281 economics selections and 13 definitions out of the pack until each objective's checks pass. Screening20 and screening21 require grants and exact project environment evidence. No changes to training, scoring or release authority.

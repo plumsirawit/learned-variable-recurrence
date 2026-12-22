@@ -98,6 +98,10 @@ def paths(label):
             "nested2jamesbhpt",
             "nested2jameserdosposa",
             "nested2jamespivotgray",
+            "mathecon",
+            "mateconvolume",
+            "nestedmathecon",
+            "nested2mathecon",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")

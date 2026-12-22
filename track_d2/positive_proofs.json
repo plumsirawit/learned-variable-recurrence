@@ -1,5 +1,5 @@
 {
-  "consumer": "2f5254eedf6c97980250545a40c85013fdd8a08e7809b370602a341812042f77",
+  "consumer": "f7e685b7bf914e14c3d5e5d31f221b74757bab2cd52dd893824100c3c342268f",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -610,12 +610,52 @@
       "key": "source_nested2jamespivotgray",
       "commitment": "3118f3ad3029ef1add0ee51701d6717a26232ff00732432230ccfb613379d440",
       "pin": "b86a6936a3dfe14467de0258080bb4127a55ac40dac1a8fe715a01bad6a80f8f"
+    },
+    "mathecon": {
+      "key": "proof_mathecon",
+      "commitment": "2b41936023acf64c7ff50580e50f562fb7c20d5e91e4da6745ac242b8fa18746",
+      "pin": "fa77ce9ee784b55311a55dcabc5e09ccf8e6c9213bdfafc61c41fd8963b3b7f7"
+    },
+    "source_mathecon": {
+      "key": "source_mathecon",
+      "commitment": "ef40f3368c3341b7767c18cc065502307c7ebb76e841e48c9dbbac3fec3b7da8",
+      "pin": "13347e313400851c4a809b8de269e3171804296d5ec17d8345d9a013d7bd1470"
+    },
+    "mateconvolume": {
+      "key": "proof_mateconvolume",
+      "commitment": "e0c0b39bba996b2d0e592198a9940379274ea35cf3f8ebc04bd2d1854b7ec006",
+      "pin": "7e515a7820bbe34ded23b4bee54ac3d71339625bf2fef65d101e3d500197e746"
+    },
+    "source_mateconvolume": {
+      "key": "source_mateconvolume",
+      "commitment": "98ed125981a89ee8503a91e1ba0a18a58d6b1d333ac821ac7cfb05aa23296298",
+      "pin": "2767c3c846c990aa05976a7e1c37e5eed78fe5bab4546afbcacabf4433fadf7f"
+    },
+    "nestedmathecon": {
+      "key": "proof_nestedmathecon",
+      "commitment": "0b7a67a818c9ffb27e147895f2cf2fe98ff242e9c5b8fab92d88f426b28ade2d",
+      "pin": "b0a940603c363537609cc20dcd78bf25550a81f172bae318cd48563a91d47b28"
+    },
+    "source_nestedmathecon": {
+      "key": "source_nestedmathecon",
+      "commitment": "4875402c0060facccef72d5bf313cdf3c5cbbf01e3f64be3a46a39abe0209240",
+      "pin": "a75909eb3595f753ba34a7ce15ee86ed756f8468c11e3c7a00688390f6e75b3b"
+    },
+    "nested2mathecon": {
+      "key": "proof_nested2mathecon",
+      "commitment": "ea3de93932699c2047145846e228ad49f7ea8c6eddd35bb036f7bfd2e8075828",
+      "pin": "ee7af276e71657ffd80280f4a1a7cd695641e9a36f797a697c2bec0ba7c6c6b8"
+    },
+    "source_nested2mathecon": {
+      "key": "source_nested2mathecon",
+      "commitment": "5351769cc9a769cd344950312b18c772fd966640b42e04252e8f132a93b8c741",
+      "pin": "bdf01a0306aecb518fbfde77d72ce9466cc205ab01bc977785568d6779e151b2"
     }
   },
-  "previous_parents": 115,
-  "previous_prefix": "eaf807bdfa4e1b96b9c301d7543cc513e2aa0b6e772e45059fed773a9fe31fea",
+  "previous_parents": 123,
+  "previous_prefix": "e21874ae2740dbbc38bc8ded20f39db7231c9ddfd3bbf0380f4079ca04d3011e",
   "stores": [
-    "scale_ai",
-    "scale_aj"
+    "scale_ak",
+    "scale_al"
   ]
 }

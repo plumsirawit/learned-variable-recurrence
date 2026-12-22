@@ -1,6 +1,14 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/2f5254e/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/f7e685b/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · 06:20 UTC · Economics adopted
+
+Both ad7a2cfe builds agree on **3,458,003 dense positions**, 24,419 proofs, 20,340 distinct answers, 1,189,944 answer positions before EOS and 48,982 structural types. The 12,375 E records have separately verified source and proof roles. Count their dense content once. No new teacher or transition data.
+
+All 280 locally verified economics declarations survived packing. One of 281 preliminary selections failed lexical checks. Both verification passes completed in about 20 seconds each, roughly 14 proofs per wall second per lane after compilation. Gains of 40,892 dense and 20,500 answer positions in 66 minutes since the last snapshot reflect environment recovery. At that interval's rate of about 37k positions per hour the gaps to 10M, 50M, 250M and 2B would take roughly 176, 1,252, 6,632 and 53,708 hours. These are illustrations of variability alongside the faster earlier intervals, not completion forecasts.
+
+All 1,407 earlier selections now have paired grants. Another 13 of 98 recovered private names await grants. None of these 1,420 records are counted above. No new admission from the 13 source-only definitions.
 
 ## 22 December 2026 · 05:45 UTC · Two more cohorts screened
 

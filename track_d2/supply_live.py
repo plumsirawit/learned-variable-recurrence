@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "75fb14eb4b98a91ccc9cfb146231fbdb0ad098a7a25fdbb1919945298e6cec1e"
+SNAPSHOT = "ad7a2cfe3a472ff38fa3549293692522ce094421abf099bc1c5b3afbc5c820db"
 
 
 def load(p):
@@ -275,6 +275,22 @@ def census():
         require(a["license"] == b["license"] == "MIT")
         require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
         reg[label] = external[label] = entries[label]
+    economics = ledger["release_verification_70"]
+    require(set(economics["cohorts"]) == {
+        "mathecon", "mateconvolume", "nestedmathecon", "nested2mathecon"
+    })
+    for label in economics["cohorts"]:
+        scope = economics["scopes"][label]
+        path = reports / f"screening{scope[1]}.json"
+        require(sha(path) == scope[3] == economics["registers"][label])
+        require(label not in reg and label == scope[0])
+        a, b = e[label], e["source_" + label]
+        require(a["replay"] == b["replay"] == [x[-1] for x in economics["replays"]])
+        require(a["license"] == b["license"] == "Apache-2.0")
+        require(a["packet"] == b["packet"] == scope[5])
+        require(a["producer"] == b["producer"] == scope[6])
+        require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
+        reg[label] = external[label] = load(path)[label]
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -409,6 +425,7 @@ def census():
             nested_cohorts=nested["cohorts"],
             screening19_register=follow["register"],
             screening19_cohorts=follow["cohorts"],
+            economics_registers=economics["registers"],
             release_volume=volume["registers"],
             release_volume_cohorts=volume["cohorts"],
             diagnostic_only=diagnostic["graphs"],
