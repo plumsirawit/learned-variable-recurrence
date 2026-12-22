@@ -76,6 +76,8 @@ def write(
     }
     grants = pair["grants"][use]
     parent_label = "bhptscalebhpt" if label == "bhptrecovery" else label
+    if label == "foundationclosure":
+        parent_label = "foundationexpansion"
     result = dict(
         batch=f'e-{"source" if source else "original"}-{parent_label}-20261222-01',
         producer=pair["producer"],
