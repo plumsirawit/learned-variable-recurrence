@@ -38,11 +38,26 @@ def verify(private, guard, label):
 
 
 def verify_mit(private, guard, spec, origin, rev, rec, base, index):
+    check((origin, rev) in {x[:2] for x in composite.PROJECTS.values()})
+    return verify_source(private, guard, spec, origin, rev, rec, base, index)
+
+
+def verify_source(private, guard, spec, origin, rev, rec, base, index):
+    from . import expansion
+
+    if (origin, rev) == expansion.FOUNDATION:
+        license_id, license_pin = "Apache-2.0", expansion.APACHE
+        release = expansion.release_assets.SOURCES["jamesyc/proofs"][3]
+        prefix = ""
+    else:
+        check((origin, rev) in {x[:2] for x in composite.PROJECTS.values()})
+        license_id, license_pin = "MIT", composite.MIT
+        release, prefix = composite.RELEASE, "formal/"
     raw = t.read(base, index)
     check(pin(raw) == rec["index"])
     idx = json.loads(raw)
-    check(idx["LICENSE"] == rec["license"] == composite.MIT)
-    check(pin(t.read(base, composite.MIT)) == composite.MIT)
+    check(idx["LICENSE"] == rec["license"] == license_pin)
+    check(pin(t.read(base, license_pin)) == license_pin)
     label, number, slot, register, packet, grant, producer = spec
     raw = (
         Path(__file__).resolve().parents[1] / "reports/track_e" / f"screening{number}.json"
@@ -72,11 +87,11 @@ def verify_mit(private, guard, spec, origin, rev, rec, base, index):
         check(w.e.ej.digest(rows[k]["evidence"]) == v)
     reviews = list(c["source_reviews"].values())
     env = reviews[0]["environment"]
-    check(env[0]["release"] == composite.RELEASE and env[1]["library"] == rec["library"])
+    check(env[0]["release"] == release and env[1]["library"] == rec["library"])
     for r in reviews:
-        check((r["origin"], r["revision"], r["license"]) == (origin, rev, composite.MIT))
+        check((r["origin"], r["revision"], r["license"]) == (origin, rev, license_pin))
         for path, review in r["files"].items():
-            check(review["upstream_path"] == "formal/" + path)
+            check(review["upstream_path"] == prefix + path)
             h = idx[review["upstream_path"]]
             check(review["sha256"] == h and pin(t.read(base, h, 4 << 20)) == h)
         check(r["environment"] == env and r["teacher"] is None and not r["uses"])
@@ -113,7 +128,7 @@ def verify_mit(private, guard, spec, origin, rev, rec, base, index):
             parser["screening"] == c["batch"]
             and parser["profile"] == "strict-prefix-outer-declValSimple-v1"
         )
-        sources = original_offer._grants(graph, manifest, c, h, role, "MIT")
+        sources = original_offer._grants(graph, manifest, c, h, role, license_id)
         check(set(sources) == set(manifest["source_revisions"]))
         for q in rows.values():
             x = q["row"]

@@ -92,7 +92,7 @@ def plan(private, guard):
     return sources, targets, deps, token
 
 
-def compile_one(private, guard, source, lib, outputs, path, expected):
+def compile_one(private, guard, source, lib, outputs, path, expected, *, engine=None):
     guard()
     base, h = source
     check(pin(t.read(base, h, 4 << 20)) == h)
@@ -101,14 +101,16 @@ def compile_one(private, guard, source, lib, outputs, path, expected):
     setup = dict(
         name=path[:-5].replace("/", "."),
         isModule=False,
-        package=LOGIC if logic_only else "infinitaryCombinatorics",
+        package=engine[0] if engine else (LOGIC if logic_only else "infinitaryCombinatorics"),
         options={},
         plugins=[],
         dynlibs=[],
         importArts={},
     )
     t.put(out, "setup.json", t.encode(setup))
-    if logic_only:
+    if engine:
+        args = engine[1](lib, out, (base / h, path))
+    elif logic_only:
         args = b.rr.command(b.eb.trees(private)[0], lib, out, (base / h, path)) + FLAGS
     else:
         args = b.eb.command(private, lib, out, (base / h, path))
@@ -166,7 +168,11 @@ def build(private, guard, seconds=360, pilot=False):
     deadline = time.monotonic() + seconds
     sources, targets, deps, token = plan(private, guard)
     check(not any(k.startswith(LOGIC + "/") for k in deps))
-    root = t.directory(private, "legacy-" + token)
+    return execute(private, guard, sources, targets, deps, "legacy-", token, deadline, pilot)
+
+
+def execute(private, guard, sources, targets, deps, prefix, token, deadline, pilot, engine=None):
+    root = t.directory(private, prefix + token)
     lib = t.directory(root, "library")
     outputs = t.directory(root, "outputs")
     if pilot:
@@ -183,7 +189,7 @@ def build(private, guard, seconds=360, pilot=False):
             doc = json.loads(t.read(root, key))
         else:
             result = compile_one(
-                private, guard, sources[path], lib, outputs, path, targets[path]
+                private, guard, sources[path], lib, outputs, path, targets[path], engine=engine
             )
             if isinstance(result, str):
                 doc = dict(source=sources[path][1], held=result)

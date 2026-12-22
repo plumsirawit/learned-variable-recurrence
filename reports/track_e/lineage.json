@@ -10014,5 +10014,545 @@
     "uses": [],
     "training": false,
     "release": false
+  },
+  "proof_axeloverlapsexpansion": {
+    "status": "candidate",
+    "manifest": "940e3de9418a3c3b7012f021e30c3e50229da5c3831eda38de71443d50712a9c",
+    "source_policy": "MIT original Lean only. Preserve source attribution, revision, full grant, dependency notices and verified role-specific provenance. F2 only. No training or release.",
+    "evidence": "release_verification_79",
+    "decision": {
+      "admitted": 139,
+      "audit": "6add49fd4616ac96101b16ebe7f0bdc243fd85d4c99edbde7bcf0079f8af58e8",
+      "batch": "e-original-axeloverlapsexpansion-20261222-01",
+      "files": {
+        "ancestry.jsonl": "a40964c9a1cc5cb179ee304fc0a4a9a77787a6dfc3c34f1a2b615a83a7a19ba3",
+        "direct.jsonl": "5358bb4d5445387ed525622d4f26aa57c3e227d1cd9690c164a62fefab84e482"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 7615,
+          "input": 7227,
+          "records": 139
+        },
+        "lexical_hold": {
+          "answer": 23,
+          "input": 54,
+          "records": 1
+        }
+      },
+      "license": "MIT",
+      "offer": "3402d2b6dea2d680133ff3ddc4eeb901036deb25d080d5e944607659db441b41",
+      "packet": "d96885b9578f2e7678d2bf1be0f9985a66de1dd3504fad5528fc66e065b49df5",
+      "parser": "d5364ebf6b9cf993eec8b253429ced0b53e3483d328f8e26c700443a6a981eba",
+      "producer": "50c280dbd0aed57032f6d4547c9dc5240d272856",
+      "proof_parent": "3402d2b6dea2d680133ff3ddc4eeb901036deb25d080d5e944607659db441b41",
+      "release": false,
+      "replay": [
+        "64ee7523e37383b79e46f75112fdeea53d2480a74890f7d16cec24d44fe086aa",
+        "280fce0aa40fc3f557d0a038f8efb1b0d7fc3b3847a9cbd8bfbd6cf44298bbd7",
+        "fbc6267b5ee107d9dd1f87975cae2f036369dacc156e815fe67404ef5366f23e",
+        "ff266f3b6620969bfda54cf2f3b56bdf29f87443d7833dcfef1833daaa53ed60",
+        "82dd5a3480f82538b5ad31ceb90d9304709e839de14881f8a0e987c771f8b9b9"
+      ],
+      "retained": 140,
+      "review": "GREEN",
+      "rights": "b2472d18ecc241756dfada6e2730feae88b0f19c16a83f512e6a65a8970cb471",
+      "rows": "2d0d4693f048c32f588a4dd5cc0bb8c9fcc21dbbcb8177a7a0b916b7213a7a1b",
+      "subset": "b6a5f6d4490d7a97a03e53556677bba9d5718150231200784830496dddf82113",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 139,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "proof_axeloverlapsvolume": {
+    "status": "candidate",
+    "manifest": "bfcf3656b1dcdf0b8a60421afce10535ad4ab23d671c21b64720ae1000c8c078",
+    "source_policy": "MIT original Lean only. Preserve source attribution, revision, full grant, dependency notices and verified role-specific provenance. F2 only. No training or release.",
+    "evidence": "release_verification_79",
+    "decision": {
+      "admitted": 51,
+      "audit": "de5feda8c40cabce685fbcf3f3b0dd50dad71606413f32b9c280d9beb3b46ea6",
+      "batch": "e-original-axeloverlapsvolume-20261222-01",
+      "files": {
+        "ancestry.jsonl": "13c28ea98573fc5ca14155ddc2aeababc66980ebaa1ac0c3388cbdbf60cb7cea",
+        "direct.jsonl": "9e48047922a7b47eed78f06297eeaf34b736ae066f1c021089dbe0c3078f4d4d"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 3890,
+          "input": 3164,
+          "records": 51
+        }
+      },
+      "license": "MIT",
+      "offer": "0385d005078ab59b114def8f7f73b1397380b28e03d5f34d50aa7da3a52c9248",
+      "packet": "596ab32d6642179aa5aea5d60e666092706d09bde5780e28ea9252ce20470ad0",
+      "parser": "609b6de33f7a9a43ec0a35670e868fd97d35cba6f09feef7154877fecf170ed5",
+      "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "proof_parent": "0385d005078ab59b114def8f7f73b1397380b28e03d5f34d50aa7da3a52c9248",
+      "release": false,
+      "replay": [
+        "64ee7523e37383b79e46f75112fdeea53d2480a74890f7d16cec24d44fe086aa",
+        "280fce0aa40fc3f557d0a038f8efb1b0d7fc3b3847a9cbd8bfbd6cf44298bbd7",
+        "fbc6267b5ee107d9dd1f87975cae2f036369dacc156e815fe67404ef5366f23e",
+        "ff266f3b6620969bfda54cf2f3b56bdf29f87443d7833dcfef1833daaa53ed60",
+        "82dd5a3480f82538b5ad31ceb90d9304709e839de14881f8a0e987c771f8b9b9"
+      ],
+      "retained": 51,
+      "review": "GREEN",
+      "rights": "292f7fe996764f6a504435e65ff7e9b8dff4c6899b452a4aa78c887ab7f6267d",
+      "rows": "f66d88ddb3e91474bcc3a4e16a2019a02da80252f81e17df39a5cbf3ec143e82",
+      "subset": "4eb5cd5a4ba8a9f04fad9034f9bfa9de82e32b44945d61d6b3a6c21bc0941568",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 51,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "proof_axeloverlapswide": {
+    "status": "candidate",
+    "manifest": "aa74ec5c2f262fd68f45523a26a4856dd16314f2be64af0ec73bc0bcc25002ef",
+    "source_policy": "MIT original Lean only. Preserve source attribution, revision, full grant, dependency notices and verified role-specific provenance. F2 only. No training or release.",
+    "evidence": "release_verification_79",
+    "decision": {
+      "admitted": 5,
+      "audit": "5e993c3cf099339f227f596fa3cc6557ef5c18870985c5320bd9224167dd3042",
+      "batch": "e-original-axeloverlapswide-20261222-01",
+      "files": {
+        "ancestry.jsonl": "4c2f1acd53bd7dc2d0e98340a4b927cb02afdc8b895b806fea9be1e97834ba22",
+        "direct.jsonl": "9cb646fa83675e953e969ab9007c1ed37c489a0f0e1f84ecea7d605aa2e31d17"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 245,
+          "input": 252,
+          "records": 5
+        }
+      },
+      "license": "MIT",
+      "offer": "5f0b35bd7b11d8ee326d929b2598ff9d3cc5b267d9a0ac9546c5945ca4036e74",
+      "packet": "0dc07f8205cee09531573a0a5e0108767ace8c04b17217bc59b1725a54ae9776",
+      "parser": "336aa0ba405a2be43bef1ac6ad9d69264953826d0b69c8eed2fe65ff075d525f",
+      "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "proof_parent": "5f0b35bd7b11d8ee326d929b2598ff9d3cc5b267d9a0ac9546c5945ca4036e74",
+      "release": false,
+      "replay": [
+        "64ee7523e37383b79e46f75112fdeea53d2480a74890f7d16cec24d44fe086aa",
+        "280fce0aa40fc3f557d0a038f8efb1b0d7fc3b3847a9cbd8bfbd6cf44298bbd7",
+        "fbc6267b5ee107d9dd1f87975cae2f036369dacc156e815fe67404ef5366f23e",
+        "ff266f3b6620969bfda54cf2f3b56bdf29f87443d7833dcfef1833daaa53ed60",
+        "82dd5a3480f82538b5ad31ceb90d9304709e839de14881f8a0e987c771f8b9b9"
+      ],
+      "retained": 5,
+      "review": "GREEN",
+      "rights": "09ca85085770d8ad361855c5fe2d70889fe55aa9034346971bbf1837c81e8014",
+      "rows": "8228eb47e824a9abd34fe8c7b3132419e4220d621465b5b5267850536c3482c3",
+      "subset": "c09addd27b679ecf1a03b351f191096e518e4b4da4d8a9a8a2b5feac935147c9",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 5,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_axeloverlapsexpansion": {
+    "status": "candidate",
+    "manifest": "5ccda6bc4c38491d440585a0e1f80c481b193e1438f61373e4cc2d8fb28597af",
+    "source_policy": "MIT original Lean only. Preserve source attribution, revision, full grant, dependency notices and verified role-specific provenance. F2 only. No training or release.",
+    "evidence": "release_verification_79",
+    "decision": {
+      "admitted": 139,
+      "audit": "7068f91b7bda8fd368c7f6891ff18c96883a548c9b8c755a829a164844198e5a",
+      "batch": "e-source-axeloverlapsexpansion-20261222-01",
+      "files": {
+        "ancestry.jsonl": "c9f262628f72583793808753ce49b4b099547ac541287b2dc6ebc63974491cfd",
+        "direct.jsonl": "971e3069de7089177cd18f9defd3d9eec53412b60449dd1ff7b37f5f6f4240a6"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 14842,
+          "records": 139
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 77,
+          "records": 1
+        }
+      },
+      "license": "MIT",
+      "offer": "318ddecf5036d6ec696341e55ddd9477bf5be42646264015c57cfe4a11d05756",
+      "packet": "d96885b9578f2e7678d2bf1be0f9985a66de1dd3504fad5528fc66e065b49df5",
+      "parser": "672df9f7c77f4afd441a7a4fc2ae1cc427b6c1376ad23f773bc4febbcde017a4",
+      "producer": "50c280dbd0aed57032f6d4547c9dc5240d272856",
+      "proof_parent": "3402d2b6dea2d680133ff3ddc4eeb901036deb25d080d5e944607659db441b41",
+      "release": false,
+      "replay": [
+        "64ee7523e37383b79e46f75112fdeea53d2480a74890f7d16cec24d44fe086aa",
+        "280fce0aa40fc3f557d0a038f8efb1b0d7fc3b3847a9cbd8bfbd6cf44298bbd7",
+        "fbc6267b5ee107d9dd1f87975cae2f036369dacc156e815fe67404ef5366f23e",
+        "ff266f3b6620969bfda54cf2f3b56bdf29f87443d7833dcfef1833daaa53ed60",
+        "82dd5a3480f82538b5ad31ceb90d9304709e839de14881f8a0e987c771f8b9b9"
+      ],
+      "retained": 140,
+      "review": "GREEN",
+      "rights": "5c8bf7bca5b200ff8c09914d2c6096e3caa0fe93ab8bf9ddc41fdae562c139bd",
+      "rows": "e60f92fa2c8a930adacf08fa3f45ceca9eb8fa25daadef847e46c161d2b924f1",
+      "subset": "b6a5f6d4490d7a97a03e53556677bba9d5718150231200784830496dddf82113",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 139,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_axeloverlapsvolume": {
+    "status": "candidate",
+    "manifest": "ff17b2e7e1ffab27a894e0e21f5cc0f5862592c5238f9f536da7f80d2cb495ee",
+    "source_policy": "MIT original Lean only. Preserve source attribution, revision, full grant, dependency notices and verified role-specific provenance. F2 only. No training or release.",
+    "evidence": "release_verification_79",
+    "decision": {
+      "admitted": 51,
+      "audit": "3ed09a38892cadc28903ef2202fd33a7ad44ead6d6915e145443ace3c860410f",
+      "batch": "e-source-axeloverlapsvolume-20261222-01",
+      "files": {
+        "ancestry.jsonl": "f6cd0b1f22e050af8bc26cf92ea9db5afba668d20ac3f37ed164fa1a03e32214",
+        "direct.jsonl": "70e796a97c34ccb2282efbf7d7fcd9b4bf2ee0ab9ab216104f9e3cc1028453fe"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 7054,
+          "records": 51
+        }
+      },
+      "license": "MIT",
+      "offer": "7cac911590ad37d04fbb7776f1b8585164460573de119250752e78cccc1b41c7",
+      "packet": "596ab32d6642179aa5aea5d60e666092706d09bde5780e28ea9252ce20470ad0",
+      "parser": "9a64984fb102940e70399f31f615e1616450e9d1233e4ab657f80babc343a2c5",
+      "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "proof_parent": "0385d005078ab59b114def8f7f73b1397380b28e03d5f34d50aa7da3a52c9248",
+      "release": false,
+      "replay": [
+        "64ee7523e37383b79e46f75112fdeea53d2480a74890f7d16cec24d44fe086aa",
+        "280fce0aa40fc3f557d0a038f8efb1b0d7fc3b3847a9cbd8bfbd6cf44298bbd7",
+        "fbc6267b5ee107d9dd1f87975cae2f036369dacc156e815fe67404ef5366f23e",
+        "ff266f3b6620969bfda54cf2f3b56bdf29f87443d7833dcfef1833daaa53ed60",
+        "82dd5a3480f82538b5ad31ceb90d9304709e839de14881f8a0e987c771f8b9b9"
+      ],
+      "retained": 51,
+      "review": "GREEN",
+      "rights": "cf5c7e6eac1422a3b6c16861c2b423988e7a873eb62abe548b1eaf1226b4fd57",
+      "rows": "3a5352c402c31fc86ec7dae098c0995931aff6432b161b610b3d945f4f816deb",
+      "subset": "4eb5cd5a4ba8a9f04fad9034f9bfa9de82e32b44945d61d6b3a6c21bc0941568",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 51,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_axeloverlapswide": {
+    "status": "candidate",
+    "manifest": "173b6c9511f31af89a5140ae2564b50d45ac307ffe4c08d98654f87be07584b8",
+    "source_policy": "MIT original Lean only. Preserve source attribution, revision, full grant, dependency notices and verified role-specific provenance. F2 only. No training or release.",
+    "evidence": "release_verification_79",
+    "decision": {
+      "admitted": 5,
+      "audit": "65d328217634bd576ea9233a0c600144f92194d5051be1b9e968b93dc7951653",
+      "batch": "e-source-axeloverlapswide-20261222-01",
+      "files": {
+        "ancestry.jsonl": "fad07aa55581ada93f4ea3a296fdf75971552d3b1f81ef3f8bba9b8e080babf5",
+        "direct.jsonl": "8b457dca8503b0f94e6a7d121383cce7bdd4b804ab3205d169a96e575c0f2c8b"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 497,
+          "records": 5
+        }
+      },
+      "license": "MIT",
+      "offer": "e7ac5556af232c78589229033f4b49dc6646ac937a4b15b43f982a1030e0c251",
+      "packet": "0dc07f8205cee09531573a0a5e0108767ace8c04b17217bc59b1725a54ae9776",
+      "parser": "7ac6ac6a2863e63a028cd771c0536a77a4e92628acb9047e1d2c12dd84aeff93",
+      "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "proof_parent": "5f0b35bd7b11d8ee326d929b2598ff9d3cc5b267d9a0ac9546c5945ca4036e74",
+      "release": false,
+      "replay": [
+        "64ee7523e37383b79e46f75112fdeea53d2480a74890f7d16cec24d44fe086aa",
+        "280fce0aa40fc3f557d0a038f8efb1b0d7fc3b3847a9cbd8bfbd6cf44298bbd7",
+        "fbc6267b5ee107d9dd1f87975cae2f036369dacc156e815fe67404ef5366f23e",
+        "ff266f3b6620969bfda54cf2f3b56bdf29f87443d7833dcfef1833daaa53ed60",
+        "82dd5a3480f82538b5ad31ceb90d9304709e839de14881f8a0e987c771f8b9b9"
+      ],
+      "retained": 5,
+      "review": "GREEN",
+      "rights": "2b0737d180b2dc38f8823a99022ee7c9edff76608a3c21b4f19d7ea499942161",
+      "rows": "972c61dae9bb58070d10170d6ca75746c32a03d14c276d0aeae068d86f2a47d2",
+      "subset": "c09addd27b679ecf1a03b351f191096e518e4b4da4d8a9a8a2b5feac935147c9",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 5,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "release_verification_79": {
+    "cohorts": [
+      "axeloverlapsexpansion",
+      "axeloverlapsvolume",
+      "axeloverlapswide"
+    ],
+    "roles": {
+      "proof_axeloverlapsexpansion": "940e3de9418a3c3b7012f021e30c3e50229da5c3831eda38de71443d50712a9c",
+      "proof_axeloverlapsvolume": "bfcf3656b1dcdf0b8a60421afce10535ad4ab23d671c21b64720ae1000c8c078",
+      "proof_axeloverlapswide": "aa74ec5c2f262fd68f45523a26a4856dd16314f2be64af0ec73bc0bcc25002ef",
+      "source_axeloverlapsexpansion": "5ccda6bc4c38491d440585a0e1f80c481b193e1438f61373e4cc2d8fb28597af",
+      "source_axeloverlapsvolume": "ff17b2e7e1ffab27a894e0e21f5cc0f5862592c5238f9f536da7f80d2cb495ee",
+      "source_axeloverlapswide": "173b6c9511f31af89a5140ae2564b50d45ac307ffe4c08d98654f87be07584b8"
+    },
+    "registry": "ddd62a3b473e36a9afda0789e1fed147a6374e7fcb507e905075d59ddd70cc78",
+    "review": {
+      "build": "2387059db0716c53feceee9600cdd54f74969f32f3239c6103821d5f6db1af23",
+      "decisions": {
+        "axeloverlapsexpansion": {
+          "excluded": "042602156ac9b9917b5957d72a92d493bd497162b9ccc07caa1b13d3d4643a6c",
+          "holds": {
+            "lexical_hold": 1
+          },
+          "positive": "7663ced6b9c131d2869d0984351883ebdd4393de4ac51a9a996978d198f5fc35",
+          "ready": 139,
+          "selected": 140
+        },
+        "axeloverlapsvolume": {
+          "excluded": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "holds": {},
+          "positive": "3368faa5d1f106a84e2fa9018ef9c43a053b58fdc0e2c093c51460251bf8af60",
+          "ready": 51,
+          "selected": 51
+        },
+        "axeloverlapswide": {
+          "excluded": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "holds": {},
+          "positive": "ad2ce12608cb6d79c825bca127d5fe9221bd08be7b8b8479c262ce0c63d7ca6a",
+          "ready": 5,
+          "selected": 5
+        }
+      },
+      "dependencies": {
+        "license": "9826cc7b61d70e0bad7e938c5d1b049c29ece942368c325abe2d1def1afbdc0a",
+        "modules": 318,
+        "notices": {
+          "Cli": {
+            "license": "MIT",
+            "notice": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
+            "revision": "7802da01beb530bf051ab657443f9cd9bc3e1a29",
+            "uses": []
+          },
+          "LeanSearchClient": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+            "uses": []
+          },
+          "Qq": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "707efb56d0696634e9e965523a1bbe9ac6ce141d",
+            "uses": []
+          },
+          "aesop": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "7152850e7b216a0d409701617721b6e469d34bf6",
+            "uses": []
+          },
+          "batteries": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "756e3321fd3b02a85ffda19fef789916223e578c",
+            "uses": []
+          },
+          "importGraph": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "48d5698bc464786347c1b0d859b18f938420f060",
+            "uses": []
+          },
+          "mathlib": {
+            "license": "Apache-2.0",
+            "notice": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+            "revision": "8a178386ffc0f5fef0b77738bb5449d50efeea95",
+            "uses": []
+          },
+          "plausible": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "83e90935a17ca19ebe4b7893c7f7066e266f50d3",
+            "uses": []
+          },
+          "proofwidgets": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "3c52dee17f0cd89c1ec14de78920d1bdaa3d26b3",
+            "uses": []
+          }
+        },
+        "review": "ff266f3b6620969bfda54cf2f3b56bdf29f87443d7833dcfef1833daaa53ed60",
+        "tree": "d5a9daa05fb1da32840527f8e4d5eccfaf79d5a8e8950078e98a5f18d535dd30"
+      },
+      "grants": {
+        "axeloverlapsexpansion": "80534bf8655ba78ce4b58cbb734a25d9246df6e2650ea54bbdfc0912ed04b57f",
+        "axeloverlapsvolume": "dcd04368654f67ccd9d763cafab6740885b630ff38deced15fbffccee935027f",
+        "axeloverlapswide": "02c5d85acda48e99f11005bb264ce0e35195200cbac53d46eb692e507f4ca70d"
+      },
+      "lanes": {
+        "a": "64ee7523e37383b79e46f75112fdeea53d2480a74890f7d16cec24d44fe086aa",
+        "b": "280fce0aa40fc3f557d0a038f8efb1b0d7fc3b3847a9cbd8bfbd6cf44298bbd7",
+        "owner": "fbc6267b5ee107d9dd1f87975cae2f036369dacc156e815fe67404ef5366f23e"
+      },
+      "release": false,
+      "teacher": null,
+      "training": false,
+      "uses": []
+    },
+    "claims": "82dd5a3480f82538b5ad31ceb90d9304709e839de14881f8a0e987c771f8b9b9",
+    "reports": {
+      "a": {
+        "admitted": 0,
+        "build": "2387059db0716c53feceee9600cdd54f74969f32f3239c6103821d5f6db1af23",
+        "coverage": {
+          "axeloverlapsexpansion": {
+            "hold_other": 1,
+            "lexical_pass": 139
+          },
+          "axeloverlapsvolume": {
+            "lexical_pass": 51
+          },
+          "axeloverlapswide": {
+            "lexical_pass": 5
+          }
+        },
+        "engine": "d6a5b788ae3bb13d6561c723eac56f7b42b784eff95d40f6cf759616a37f4b30",
+        "files": 111,
+        "finished": true,
+        "grants": {
+          "axeloverlapsexpansion": "80534bf8655ba78ce4b58cbb734a25d9246df6e2650ea54bbdfc0912ed04b57f",
+          "axeloverlapsvolume": "dcd04368654f67ccd9d763cafab6740885b630ff38deced15fbffccee935027f",
+          "axeloverlapswide": "02c5d85acda48e99f11005bb264ce0e35195200cbac53d46eb692e507f4ca70d"
+        },
+        "lane": "a",
+        "outcomes": {
+          "ok": 111
+        },
+        "passed": 195,
+        "project": "ExactOverlaps",
+        "receipt": "4fe320e2ab5961f5b38bd5fc3c8ab1ae326a9ed654c2728329237d8f02073d4f",
+        "selected": 196,
+        "submitted": 195,
+        "uses": []
+      },
+      "b": {
+        "admitted": 0,
+        "build": "2387059db0716c53feceee9600cdd54f74969f32f3239c6103821d5f6db1af23",
+        "coverage": {
+          "axeloverlapsexpansion": {
+            "hold_other": 1,
+            "lexical_pass": 139
+          },
+          "axeloverlapsvolume": {
+            "lexical_pass": 51
+          },
+          "axeloverlapswide": {
+            "lexical_pass": 5
+          }
+        },
+        "engine": "c7b880542597944421f629ae907bf45a80b9c0c5f386e864f226106d7052b992",
+        "files": 111,
+        "finished": true,
+        "grants": {
+          "axeloverlapsexpansion": "80534bf8655ba78ce4b58cbb734a25d9246df6e2650ea54bbdfc0912ed04b57f",
+          "axeloverlapsvolume": "dcd04368654f67ccd9d763cafab6740885b630ff38deced15fbffccee935027f",
+          "axeloverlapswide": "02c5d85acda48e99f11005bb264ce0e35195200cbac53d46eb692e507f4ca70d"
+        },
+        "lane": "b",
+        "outcomes": {
+          "ok": 111
+        },
+        "passed": 195,
+        "project": "ExactOverlaps",
+        "receipt": "867d78e44ae106da80e7830637ed6af21ed9ec9cbbad84267f1648e6bee7f79d",
+        "selected": 196,
+        "submitted": 195,
+        "uses": []
+      },
+      "owner": {
+        "admitted": 0,
+        "build": "2387059db0716c53feceee9600cdd54f74969f32f3239c6103821d5f6db1af23",
+        "coverage": {
+          "axeloverlapsexpansion": {
+            "hold_other": 1,
+            "lexical_pass": 139
+          },
+          "axeloverlapsvolume": {
+            "lexical_pass": 51
+          },
+          "axeloverlapswide": {
+            "lexical_pass": 5
+          }
+        },
+        "engine": "645fee6445ec2c07ad7757eb96338d569839b5cc877609458ad3d616ccad9dae",
+        "files": 111,
+        "finished": true,
+        "grants": {
+          "axeloverlapsexpansion": "80534bf8655ba78ce4b58cbb734a25d9246df6e2650ea54bbdfc0912ed04b57f",
+          "axeloverlapsvolume": "dcd04368654f67ccd9d763cafab6740885b630ff38deced15fbffccee935027f",
+          "axeloverlapswide": "02c5d85acda48e99f11005bb264ce0e35195200cbac53d46eb692e507f4ca70d"
+        },
+        "lane": "owner",
+        "outcomes": {
+          "ok": 111
+        },
+        "passed": 195,
+        "project": "ExactOverlaps",
+        "receipt": "e9eeeaba1ac8b000b950db22f7ec8493f35d4c106269a49a8b9051f8da5e1ee5",
+        "selected": 196,
+        "submitted": 195,
+        "uses": []
+      }
+    },
+    "software": {
+      "legacy_build.py": "e4834062b9ebc99082a758b0ebc6bee378c988b7e81cba135d5306a915dfc112",
+      "axel_review.py": "d77ed6cddd5a11473296e1d23f51482c9202c5e3a2fcc6ef610dc84069eeba6c",
+      "extended_link.py": "9a0c7d3e4ace39eb3b9a22953f3c5ad290b5afe71caa4fb6c1e9684e4e208abd",
+      "released_export.py": "506d7a6da86ba48f6d0f614dbf6cae3f97d863ad4787e36ae3fa6aac8c5347df",
+      "breadth_grants.py": "3499eb840a6eb16fea92d904dc92119c016ee4e171e4374dfffab6a3eeff8029",
+      "extended_command.py": "92715f3b524f8de360f37fb864afa572e52429380a3076ac4ffbbf891216659e",
+      "paired79.py": "a2d9275c8664a9291a281f821c38d0e5d89ba911bfe732e3d8d92b8284923bfe",
+      "expansion.py": "9918d7426d5d30e981e45e8481d469ad7677616424eb0155dfec7803c66b16b9",
+      "axel_replay.py": "78be38dce6fa9d794acc0174f7b5e81adb4b6bd980ad02a35d250c92a2dae040",
+      "axel_build.py": "096e869993c277921ab8935eeccc3805133bb26b2e72d52fc29eebfe20598092",
+      "project_owner.py": "5312f83be0c9ab77da9fa23141c97a664fa3caa23f93bec85334419ad84b92dd"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "teacher": null,
+    "training": false,
+    "release": false
   }
 }

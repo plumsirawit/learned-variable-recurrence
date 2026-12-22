@@ -19,7 +19,7 @@ from .evidence_join import digest, identity, receipt, AXIOMS
 
 # Mirrors the frozen evidence_join._match checks. A repository-level notice
 # exception is specific to the pinned expanded geometry source index below.
-def repository_match(q, rec, c, idx):
+def repository_match(q, rec, c, idx, *, native=None):
     ev = q["evidence"]
     row = q["row"]
     x = row["local_receipt"]
@@ -81,22 +81,27 @@ def repository_match(q, rec, c, idx):
     check(all(obj["uses"] == [] for obj in (x, s, row, k, file)))
     check(x["stable"] and x["paired"] and x["compiled"] and set(x["axioms"]) <= AXIOMS)
     project = r["project"]
-    check(project in (legacy.COMB, breadth.PROJECT) and src.allowed(project, p))
-    notice = (
-        GEOMETRY_NOTICE
-        if project == breadth.PROJECT
-        else "bed85b5e9df506ef7d69bbcb79b94d9d3c743ee3f3093943911a34a6f353f0fe"
-    )
-    license_id = GEOMETRY_LICENSE if project == breadth.PROJECT else legacy.b.eb.ea.LICENSE
-    check(file["upstream_path"] == p and file["attribution"] and not file["notice"])
-    check(r["license"] == idx["LICENSE"] == license_id)
-    check(r["notice_sha256"] == idx["NOTICE"] == notice)
-    check(pin(r["original_notice"].encode()) == notice and idx[p] == file["sha256"])
-    check(
-        file["license"] == "Apache-2.0"
-        and file["review"] == "candidate"
-        and r["teacher"] is None
-    )
+    if native is not None:
+        from . import paired79
+
+        paired79.source(native, r, p, file, idx)
+    else:
+        check(project in (legacy.COMB, breadth.PROJECT) and src.allowed(project, p))
+        notice = (
+            GEOMETRY_NOTICE
+            if project == breadth.PROJECT
+            else "bed85b5e9df506ef7d69bbcb79b94d9d3c743ee3f3093943911a34a6f353f0fe"
+        )
+        license_id = GEOMETRY_LICENSE if project == breadth.PROJECT else legacy.b.eb.ea.LICENSE
+        check(file["upstream_path"] == p and file["attribution"] and not file["notice"])
+        check(r["license"] == idx["LICENSE"] == license_id)
+        check(r["notice_sha256"] == idx["NOTICE"] == notice)
+        check(pin(r["original_notice"].encode()) == notice and idx[p] == file["sha256"])
+        check(
+            file["license"] == "Apache-2.0"
+            and file["review"] == "candidate"
+            and r["teacher"] is None
+        )
     check(
         r["modification"]
         and r["permission"]

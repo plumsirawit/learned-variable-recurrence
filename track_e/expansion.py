@@ -48,10 +48,23 @@ EXPANSION = [
 REPORTS = Path(__file__).resolve().parents[1] / "reports/track_e"
 
 
+WIDE = (
+    "8dc992dadf8246a668c54ac5aba56cc4822df6272b516686b432b2412863e290",
+    47380944,
+    {"MathResearch": 2310, "ExactOverlaps": 381},
+)
+DELIVERIES79 = "cf1495dabb8cb2ded048098c5ec4501475ab5c42597d6faea05a8a8e6958b7f8"
+
+
+def spec(scope):
+    return WIDE if scope == "wide" else SCOPES[scope]
+
+
 def inventory(private, guard, scope):
-    packet, size, counts = SCOPES[scope]
-    raw = (REPORTS / "deliveries78.json").read_bytes()
-    check(pin(raw) == DELIVERIES)
+    packet, size, counts = spec(scope)
+    name, digest = ("deliveries79.json", DELIVERIES79) if scope == "wide" else ("deliveries78.json", DELIVERIES)
+    raw = (REPORTS / name).read_bytes()
+    check(pin(raw) == digest)
     ((name, h),) = json.loads(raw)["deliveries"][packet]["manifests"].items()
     foundation = scope == "foundation"
     kind = "native-437-cache-inventory" if foundation else "native-429-cache-inventory"
@@ -109,7 +122,7 @@ def inspect(doc, scope, project):
             )
         )
         paths[path] = row["sha256"]
-    check(len(paths) == SCOPES[scope][2][project] == r["environment"]["native_oleans"])
+    check(len(paths) == spec(scope)[2][project] == r["environment"]["native_oleans"])
     for key, x in r["source_scope"].items():
         path = x["upstream_path"]
         check(source_path(path, foundation) == key and paths[path] == x["sha256"])
