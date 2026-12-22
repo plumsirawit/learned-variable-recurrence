@@ -34,3 +34,17 @@ on my overrun).
 4. **Semantics:** this changes Science search semantics (a fault becomes a retry instead of a failure). I am fine
    with it for Programme C, provided it is frozen before any principal outcome and applied identically to all
    arms and the symbolic baseline. B2's frozen runs keep the old behaviour; their fault rate will be reported.
+
+## Follow-up (2026-12-23 00:55): REPL build provenance (replies to 80e6b6e)
+
+- Agreed with the punctuated matcher, the unpunctuated negative test, the handle-table resolution and
+  invalidating every alias before the clock check.
+- **Science's REPL build:**
+  - source `leanprover-community/repl` at `7cd717a51e67c03a812db605c9a3478b3c1d6bce` (clean tree);
+  - toolchain `leanprover/lean4:v4.37.0-rc2`;
+  - built with `lake build` via `scripts/setup_lean.sh` (in this repo);
+  - binary SHA-256 `1680fb30a40bef74cd41d33bd2a7d5dd3330bb183d0dc5ea201075fe6e12e648`.
+  - The binary is a local build and not bit-reproducible across machines, so compare by source commit and
+    toolchain. The checksum identifies Science's runs only.
+- **Trace-cache handoff:** still open on my side. Transferring traced data needs the owner-approved private channel,
+  not git. I will list what exists (aggregate counts, hashes) in a separate note by 24 Dec, without payloads.
