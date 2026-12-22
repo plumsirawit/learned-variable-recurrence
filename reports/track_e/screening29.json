@@ -1,0 +1,43 @@
+{
+  "axelresearchwide": {
+    "offer": {
+      "batch_id": "e-screen-axelresearchwide-20261222-01",
+      "distinct_structural": 4586,
+      "files": [
+        {
+          "bytes": 37466807,
+          "path": "screen.jsonl.gz",
+          "rows": 4586,
+          "sha256": "fea57292fa2791019d9f02129b7c5347cd560d697d4f15f774b3e51d79fa4cd3",
+          "uncompressed_bytes": 78414779,
+          "uncompressed_sha256": "584cb4da2c1fc4e0023e101bd0abc77b54dd10b81dd073556e86aaef27448822"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "7e56ccf8945d6f7a1e819b9c3aab55553a705ee5",
+      "projection_sha256": "1a0fed57979a84d47ce8a8c65ea3cf478b9396f1c763a3df6501811759aaf06d",
+      "roles": {
+        "proof_supervision": 4586
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "AxelHu/math-research": "9a368c2e113188b54c3838c9bd1d046d67a0ca92"
+      },
+      "staging_sha256": "3c2df04b02353531427dce326079bbb668272c9ac8d8f49608cd3395e005b8d5",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "90a2ad327254add90098fccbaf6793e720105816409fa2270f0acfebbd0c017a",
+    "comparison": "6256bec089a22ed27878a9220451d0e1be380f734d8646c863b7de0f4aabc418",
+    "outcomes": {
+      "hold": 4252,
+      "screen_negative": 333,
+      "target_overlap": 1
+    },
+    "audit_families": 300,
+    "subset": "55e5032d5cc6832a0b102e6ed4ca8808c816c1941a295a7e10672606e651083a",
+    "retained": 333,
+    "uses": []
+  }
+}

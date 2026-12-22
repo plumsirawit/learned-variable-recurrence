@@ -902,3 +902,11 @@ Reproduce within the guarded CPU allowance with [expansion](../../track_e/expans
 Run [expansion_smoke.run and verify_audit](../../track_e/expansion_smoke.py) against both verified copies. All 90,552 recovered 4.29 and 15,054 recovered 4.37 library files were exact. Excluded 30 and 247 cache utility files respectively and tracked the additional Foundation dependency gap separately. Both versions produced identical synthetic theorem, lemma and definition control receipts. The project files were never executed during these checks. All 95 E and 116 D2/F tests passed.
 
 All bounded jobs finished. No active production workers, automatic worker successor or GPU work. Next prioritize the 4.29 native project build and 140 proof replays, then separate definition checks. The frozen D2 pack is unchanged. Three busy scheduler opportunities skipped during the interruption. Next opportunity 12:07 UTC subject to overlap, STOPs and expiry. No student work, protected scoring or release.
+
+### 22 December 2026 · 12:09 UTC · Screening29 request
+
+Reviewed [b96add6](https://github.com/plumsirawit/proto-lean-corpus/commit/b96add6). All [five transports](deliveries79.json) verified, 56,562,714 bytes including Foundation pilot, ExactOverlaps volume and wide paired grants. The wider native inventories preserve the earlier modules and dependency cache. Both selections agreed on 333 of 4,586 MathResearch wide candidates with all prior decisions unchanged. 4,253 withheld including one target overlap. Automated audit covered 300 families. No manual review.
+
+**Ribeiro, please return paired source and original proof grants for the exact [screening29](screening29.json) MathResearch wide subset**, register SHA-256 ba13b3cd56576c6c1b73686c7ae6ba3278a21fb7f6703e43322a7f3290120548. Keep both pending MathResearch screening28 pairs distinct. Preserve project-specific dependency and revision pins.
+
+The comparison and repeated selections finished. No GPU job or automatic worker successor. Next verify project dependencies and grant scopes locally. No new admissions. Frozen D2 remains at 3,802,646 formal positions and 26,848 proofs. Scheduled reasoning confirmed 12:07 UTC, next opportunity 12:37 UTC subject to overlap and earlier stops. No student training, scoring or release.
