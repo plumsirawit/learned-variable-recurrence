@@ -1,0 +1,56 @@
+{
+  "added": 0,
+  "cores": 2,
+  "gpu_s": 0,
+  "mode": "aggregate",
+  "result": {
+    "counts": {
+      "hold": 9738,
+      "offered": 10789,
+      "retained": 1049,
+      "screen_negative": 1049,
+      "target_overlap": 2
+    },
+    "historical": {
+      "compare": {
+        "jobs": 8,
+        "output_B": 22751084,
+        "worker_s": 142.09743523597717
+      },
+      "failed_intake": {
+        "jobs": 1,
+        "output_B": 337,
+        "worker_s": 1.737029790878296
+      },
+      "intake": {
+        "jobs": 8,
+        "output_B": 181015531,
+        "worker_s": 29.067411422729492
+      },
+      "selection": {
+        "jobs": 8,
+        "output_B": 104417704,
+        "worker_s": 37.99348211288452
+      }
+    }
+  },
+  "stages": {
+    "historical_accounting": {
+      "cpu_s": 0.021437,
+      "disk_write_B": 0,
+      "process_peak_KiB": 36864,
+      "read_B": 180500,
+      "wall_s": 0.021437,
+      "write_B": 0
+    },
+    "public_receipts": {
+      "cpu_s": 0.000237,
+      "disk_write_B": 0,
+      "process_peak_KiB": 36864,
+      "read_B": 12148,
+      "wall_s": 0.000239,
+      "write_B": 0
+    }
+  },
+  "worker": "8c63682f0b8c5710d8f4e769456e8bd602600fa6b0fe771988d2fa0cd299f271"
+}

@@ -1,0 +1,64 @@
+{
+  "added": 0,
+  "cores": 2,
+  "gpu_s": 0,
+  "mode": "meter_n",
+  "result": {
+    "exact": true,
+    "harness": "51c9b34be5849662399a242231db4556a6e1d96946919ad6c95f171292432877",
+    "identities": 6,
+    "modules": 3
+  },
+  "stages": {
+    "ancestry": {
+      "cpu_s": 18.447571,
+      "disk_write_B": 0,
+      "group_cpu_s": 18.447786,
+      "group_highwater_B": 854773760,
+      "process_peak_KiB": 863292,
+      "read_B": 430649223,
+      "wall_s": 18.449252,
+      "write_B": 0
+    },
+    "batch": {
+      "child_cpu_s": 0.010163,
+      "child_peak_KiB": 863292,
+      "cpu_s": 0.029614,
+      "disk_write_B": 0,
+      "evidence_B": 574997,
+      "group_cpu_s": 9.357716,
+      "group_highwater_B": 1960796160,
+      "process_peak_KiB": 863292,
+      "read_B": 5297254,
+      "wall_s": 9.362624,
+      "write_B": 695
+    },
+    "cached": {
+      "child_cpu_s": 0.0,
+      "child_peak_KiB": 863292,
+      "cpu_s": 0.013637,
+      "disk_write_B": 0,
+      "evidence_B": 574997,
+      "group_cpu_s": 0.01423,
+      "group_highwater_B": 1961037824,
+      "process_peak_KiB": 863292,
+      "read_B": 575115,
+      "wall_s": 0.013637,
+      "write_B": 0
+    },
+    "single": {
+      "child_cpu_s": 0.017893,
+      "child_peak_KiB": 863292,
+      "cpu_s": 0.054836,
+      "disk_write_B": 0,
+      "evidence_B": 1105181,
+      "group_cpu_s": 19.167846,
+      "group_highwater_B": 1961037824,
+      "process_peak_KiB": 863292,
+      "read_B": 10549581,
+      "wall_s": 19.17897,
+      "write_B": 908
+    }
+  },
+  "worker": "8c63682f0b8c5710d8f4e769456e8bd602600fa6b0fe771988d2fa0cd299f271"
+}
