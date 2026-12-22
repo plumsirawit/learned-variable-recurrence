@@ -4141,5 +4141,343 @@
     "teacher": null,
     "review": "Paired replay of original Mathlib declarations on the assigned training frontier. Per-file notices, upstream revisions, Apache-2.0 and original spans checked. Screening only. Separate proof and source grants outstanding.",
     "recovery_loader": "70e5fa6b5c2467317207b34ec944ed47ef0608c6213661b6c2e4a4a48180f879"
+  },
+  "proof_parnumbers0": {
+    "manifest": "63cb86af8e5446f8904e527fa85018175e9b9b9d22f7584e3641e6098ffa7650",
+    "decision": {
+      "admitted": 10,
+      "audit": "93ffe46bf33bc4b72efaef529b5b2aab2edb6dafb464ad746a5db0f0d6dae098",
+      "batch": "e-original-parnumbers0-20261221-01",
+      "files": {
+        "ancestry.jsonl": "6ea765dde966742c2ce29cb8530a3bcbb6ee5d8320c3055cd9fc203110e59ad4",
+        "direct.jsonl": "3d3199558e6455d72603a229ad52cd52cca9c700d1216500bafb2365106d4a31"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 328,
+          "input": 424,
+          "records": 10
+        }
+      },
+      "offer": "fe9a88316ffe358e95707aaa0ce2b9921bc7bc22e58e8cbf586de49f14a417ca",
+      "parser": "cb6542f8d181b159bec41e0099a325173fc424b8ddfaa1fd033d0cc7bf2ebd13",
+      "producer": "816ba7551499bd6c47c93a409aa418653b838e85",
+      "proof_parent": "fe9a88316ffe358e95707aaa0ce2b9921bc7bc22e58e8cbf586de49f14a417ca",
+      "release": false,
+      "replay": "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502",
+      "retained": 10,
+      "review": "GREEN",
+      "rights": "5f80b89f94315f317d411a19ef290f2a77d53d64f94241f1875c5f9a835d4659",
+      "rows": "33d61520005d9ad2ee736746451a513c521b7d64c41955f44edb34db8deeda0e",
+      "subset": "027297446b847b094d8fb95f0e4251fb34ba71ce7b36c61b54fdfd5b0755a17b",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 10,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "ffb38a9",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "source_parnumbers0": {
+    "manifest": "a2e00f0c311e7f846af0467199b00007306f6824225f4a75e1606bef40db26ef",
+    "decision": {
+      "admitted": 10,
+      "audit": "4af08449ff2c31077303f13d151cf7f57a079b310819bba32287bee5b300cddd",
+      "batch": "e-source-parnumbers0-20261221-01",
+      "files": {
+        "ancestry.jsonl": "e038a726719a7237a3d283ad64e0579f7c249f7ae7344d5ebd676d4d93273aff",
+        "direct.jsonl": "a7940ea557c6f28d801eb971f981c5689946b9c67f200add46b6d979ebd061ff"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 752,
+          "records": 10
+        }
+      },
+      "offer": "bca9e87303445e43d9d11c6b0a745022adab9f0facaaa73e043efd62fa7b5632",
+      "parser": "222764f0bbe06426c066338dcf391e6c47feb01f824bae3f377a4212624dc8f9",
+      "producer": "816ba7551499bd6c47c93a409aa418653b838e85",
+      "proof_parent": "fe9a88316ffe358e95707aaa0ce2b9921bc7bc22e58e8cbf586de49f14a417ca",
+      "release": false,
+      "replay": "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502",
+      "retained": 10,
+      "review": "GREEN",
+      "rights": "c8b7243f289b5472bd4d236bb0dfa3d3f35996aeae6a14b32e63d62ed2236903",
+      "rows": "12a253f1ffeb6ce85982d1462cf84947531f76fd394853ca40b76d1b191ac55d",
+      "subset": "027297446b847b094d8fb95f0e4251fb34ba71ce7b36c61b54fdfd5b0755a17b",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 10,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "ffb38a9",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "proof_parrings1": {
+    "manifest": "00ecec73f12d9c5539633665fd893042dc06ba778b569dbd071eae8d314cd695",
+    "decision": {
+      "admitted": 3,
+      "audit": "b092372468a0ff7b218b50d805c51b41b1e9157d616f6c8f8f5f24f228de3e43",
+      "batch": "e-original-parrings1-20261221-01",
+      "files": {
+        "ancestry.jsonl": "30a7530d4fc74b06127ec813467d7637eebe43a87ac267ef249988a6a366972c",
+        "direct.jsonl": "1856b5917875ff50cc7e6fceb28afdd713a89c38873edc8ee94f9b574ababded"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 73,
+          "input": 106,
+          "records": 3
+        }
+      },
+      "offer": "a74b325a2ac898600cd3959a1afc14781a461f8f99f52c8cc54c7039b5c4f7fd",
+      "parser": "7eabb9ef7ea8356461863ea5acf1b85f615b45fefdaae7f1e460ad7cf03867e8",
+      "producer": "816ba7551499bd6c47c93a409aa418653b838e85",
+      "proof_parent": "a74b325a2ac898600cd3959a1afc14781a461f8f99f52c8cc54c7039b5c4f7fd",
+      "release": false,
+      "replay": "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502",
+      "retained": 3,
+      "review": "GREEN",
+      "rights": "72bfa1c472662efbdb0e1ea76cecb51598dc1386a205f71dd51a740593dc954d",
+      "rows": "1c4d4c06995d73cee65f696055f79a599ab7f32db84ad3042a01f31f4a0c0f90",
+      "subset": "b646a297bdf0c0fc9a9eecee924f4d8bcb5e7b25f938984c6d4655fad7a48819",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 3,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "ffb38a9",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "source_parrings1": {
+    "manifest": "7768d4990ff515cbdcd95da94864f182e270c3f556720806fa8bfa3deb43dc95",
+    "decision": {
+      "admitted": 3,
+      "audit": "bf83afb7d282ce19ff826e913018de8531cca5143061ca2b60cbb1793e9f5b3d",
+      "batch": "e-source-parrings1-20261221-01",
+      "files": {
+        "ancestry.jsonl": "bfdd51ff5ee10c7b9efe18272447183bf7d61c251cabd04f134ad52427cfc3a7",
+        "direct.jsonl": "ec26b059716e2881e2878a093ea275c21d27f33698be599bbdc43581c54c9f1e"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 179,
+          "records": 3
+        }
+      },
+      "offer": "70c1cc679683dc9e3dac8c0dc0bc83e24866f0b851f93c15c9ff479da1b52640",
+      "parser": "612de6d1e2d9947fd025ad0e2ed4ef80c42cf808e92987ea075e9ccbaf9a0ca2",
+      "producer": "816ba7551499bd6c47c93a409aa418653b838e85",
+      "proof_parent": "a74b325a2ac898600cd3959a1afc14781a461f8f99f52c8cc54c7039b5c4f7fd",
+      "release": false,
+      "replay": "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502",
+      "retained": 3,
+      "review": "GREEN",
+      "rights": "70f9861c3e5e5027c4ab340a11a11f424e1dc5c74e9434f475362f76643395d2",
+      "rows": "2bd63407f5bd4b1a07b967f6d2431479a63d9c7aabb0fb2761070d3b35ba0d6d",
+      "subset": "b646a297bdf0c0fc9a9eecee924f4d8bcb5e7b25f938984c6d4655fad7a48819",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 3,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "ffb38a9",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "proof_parlinear0": {
+    "manifest": "3931a2b55132765726c9258edd91d719325d6b294b73c584ff7602984b81a33d",
+    "decision": {
+      "admitted": 36,
+      "audit": "d47ac628f5affa9445332eac0ed86b61ba81a9d341e631582072352433c481cb",
+      "batch": "e-original-parlinear0-20261221-01",
+      "files": {
+        "ancestry.jsonl": "aa545033583e69cca16174aff722c0a8ccf144e0877f4a3d08e6fe8a8ff5c703",
+        "direct.jsonl": "35eb6441f247fe023ecf14ed8883bbe3cd193f4a41ca79b4dd45bc2c14738e0a"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 848,
+          "input": 1759,
+          "records": 36
+        }
+      },
+      "offer": "2a564fec828f5e08a37b4e705db6d8c45157caac549f54d3a942bd66eae203a5",
+      "parser": "21142fe71b19139b3013f0f7587f7ab8dfa8590a466c4db2971f87e345b661a7",
+      "producer": "816ba7551499bd6c47c93a409aa418653b838e85",
+      "proof_parent": "2a564fec828f5e08a37b4e705db6d8c45157caac549f54d3a942bd66eae203a5",
+      "release": false,
+      "replay": "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502",
+      "retained": 36,
+      "review": "GREEN",
+      "rights": "e86622895e1d87bfd2eeae3fd0d704c99825390743c9c097a2025250e5eb233c",
+      "rows": "ad466c5fcb97df47abc91ce7a4d449ec9bf49649128e678d84340c1727a7cc16",
+      "subset": "d474a9449bb99be4d7acc2faebab5f15704c4e64027ea4a38b8b2d3a96837153",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 36,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "ffb38a9",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "source_parlinear0": {
+    "manifest": "48e7a1bd2e9b0bc8c35c0ffd661bd5eda9c413691fc93e57d6f05697b80d6f44",
+    "decision": {
+      "admitted": 36,
+      "audit": "2a00e6690cf3b516bda16d588d8ee7c4153cef4e2302e5f2e0801b05316952f2",
+      "batch": "e-source-parlinear0-20261221-01",
+      "files": {
+        "ancestry.jsonl": "6b7d193cf76da8dd949b8c4a38b3ae5368922491b520a6e6bd86b5da1ba21992",
+        "direct.jsonl": "cc2a2d4ed46e9a9bb5fef8d94c2608591a5cfcfd043c48da4522e6590ea8f097"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 2607,
+          "records": 36
+        }
+      },
+      "offer": "9a3b43063fb495959a2e0fa818f28bf29e76fe88479a687ae2634f8cd12271bd",
+      "parser": "0d562ade3d7faa2591b6748363903df6258a730694a496eaba02b8f135158570",
+      "producer": "816ba7551499bd6c47c93a409aa418653b838e85",
+      "proof_parent": "2a564fec828f5e08a37b4e705db6d8c45157caac549f54d3a942bd66eae203a5",
+      "release": false,
+      "replay": "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502",
+      "retained": 36,
+      "review": "GREEN",
+      "rights": "8d49b659617b0b7f72a0408be20f38e7cd829bd13f5f15c8bcd1448c2f0064fc",
+      "rows": "fb9c66d24c69a421be0f49e762dbc5906d8ba240a393a310276e0b53346a2672",
+      "subset": "d474a9449bb99be4d7acc2faebab5f15704c4e64027ea4a38b8b2d3a96837153",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 36,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "ffb38a9",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "proof_parlinear1": {
+    "manifest": "60bbbf03d4831271d33daa0a7d12f9c16fd5f399ad1b2c9cb980638721edd6e6",
+    "decision": {
+      "admitted": 2,
+      "audit": "b9dbe3e129822a31ee76feb83f6551fb703d75591d20ea967e8141e9ef7063ea",
+      "batch": "e-original-parlinear1-20261221-01",
+      "files": {
+        "ancestry.jsonl": "9eaa423b0078fb8bb99a8e9de4dca4ee1c26b52af4484043306b8f9cd0ffedbb",
+        "direct.jsonl": "784825ea1ab8b7ed82a7e8afecfce21552cd1d6f7d4c3c98bee93e5c990c6deb"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 37,
+          "input": 89,
+          "records": 2
+        }
+      },
+      "offer": "659e619b6a00460f75c3d00e4bb2fdd75f84d2f94cb6f604781518ac84eeeb8b",
+      "parser": "a918ac2380c5157db17551013bb9eebbf51fec12845139115b169e33cdcd7b28",
+      "producer": "816ba7551499bd6c47c93a409aa418653b838e85",
+      "proof_parent": "659e619b6a00460f75c3d00e4bb2fdd75f84d2f94cb6f604781518ac84eeeb8b",
+      "release": false,
+      "replay": "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502",
+      "retained": 2,
+      "review": "GREEN",
+      "rights": "8b6e3d99c5bdba7db888c06c512bc6f598b636d6aa33bdeb9fb242e2463cb77c",
+      "rows": "ce79ec2c98da7c855c474ee6f3bc5f2bd10cf7e58b0d8660971132e34f94c8f8",
+      "subset": "dee5d07301f03ff15b588c9e26bc21d8546deb9ebcdda629ba6ac47d83e039e0",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 2,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "ffb38a9",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "source_parlinear1": {
+    "manifest": "13688b43813d4540e96562ad8be7db8f25c00ea5606faea9027373268bd69464",
+    "decision": {
+      "admitted": 2,
+      "audit": "0fb638fa241ba8bc84db52a2f1dd7d77b4174b1d577f9c65b2d4f8cf2819a722",
+      "batch": "e-source-parlinear1-20261221-01",
+      "files": {
+        "ancestry.jsonl": "b93941c5a1ac5e69cb108b70c555ba8cb0bee6cf7625b403adcc1ac7541aeb1e",
+        "direct.jsonl": "dc32201dcaae2caaffcae98981b40ad9658e94b72c1ab00f819b6b1ddb0d8d05"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 126,
+          "records": 2
+        }
+      },
+      "offer": "6f6db3ee28618384dc8770e6ef556c20852c49d57dd091d8d89b47d88ba5ab6c",
+      "parser": "84e565af5956bdfd417c89cd1e53e471d265ca30647a81b17c88b36fe5fb534b",
+      "producer": "816ba7551499bd6c47c93a409aa418653b838e85",
+      "proof_parent": "659e619b6a00460f75c3d00e4bb2fdd75f84d2f94cb6f604781518ac84eeeb8b",
+      "release": false,
+      "replay": "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502",
+      "retained": 2,
+      "review": "GREEN",
+      "rights": "95ca3ad3577e59c80b9a960be21ca4ff96d01cec60a7d3dea9d9c2d2d443bfec",
+      "rows": "774245ab6c3d5725659d25a6c9627e381ddac37ec499cf9f868b678226d4f22b",
+      "subset": "dee5d07301f03ff15b588c9e26bc21d8546deb9ebcdda629ba6ac47d83e039e0",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 2,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "ffb38a9",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "transit58": {
+    "handoff": "ffb38a9",
+    "transports": [
+      "4f7954a7b89cb02e4901ed28c7d275a02e13c1253a36f50a0d11c743d97672f9",
+      "6b37df71cebf5636766bbaddb4ea20f5de882f7797e9126f168df701399942cd"
+    ],
+    "screening14": "eebbbf81177d909255b55ccec9cd636c890b8f558d70567e45f2459f01176e78",
+    "granted": 51,
+    "external": {
+      "compiler": "4.30.0",
+      "review": "pending",
+      "records": 58,
+      "retained": 56,
+      "admitted": 0
+    },
+    "training_authorization": false,
+    "release": false
   }
 }

@@ -1,0 +1,42 @@
+{
+  "tautology": {
+    "offer": {
+      "batch_id": "e-screen-tautology-20261222-01",
+      "distinct_structural": 58,
+      "files": [
+        {
+          "bytes": 122358,
+          "path": "screen.jsonl.gz",
+          "rows": 58,
+          "sha256": "fcfee5d3aa75e46b6b851f5af822344c2ebacaea6f9cbf30afafd2269f1a86cb",
+          "uncompressed_bytes": 287052,
+          "uncompressed_sha256": "bdf975b92392ab32ccebc55b59235fbc0a08e4def4884e8610c0debb0f29726c"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "86263375f8eff0c316efd2597214304ac441fdc7",
+      "projection_sha256": "49e5dbda7f8f980c757a632200f745ae60c22b652798d49f05266cd3ea6da60e",
+      "roles": {
+        "proof_supervision": 58
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "siqiliu-tsinghua/tautology": "261012c7540673d59a4015371b7618b7573d43da"
+      },
+      "staging_sha256": "827ee6827bf4462f67c99861a48c7145d57f15e2999e658cd05d6ad23394284b",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "cfc82da88ce83e33ab765aaef5ea80be0dffd576f70323547d70c3c3e803394c",
+    "comparison": "2227ce0ee584d50c9fc48bca4968da7fbf35346d5cda011f540680ac73787fab",
+    "outcomes": {
+      "hold": 2,
+      "screen_negative": 56
+    },
+    "audit_families": 56,
+    "subset": "f76e6c68811944fbeab4718b3f93854d25197c963e84e1ae60ccd03a5cbcc002",
+    "retained": 56,
+    "uses": []
+  }
+}

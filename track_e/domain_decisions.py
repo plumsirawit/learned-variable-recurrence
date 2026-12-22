@@ -86,6 +86,17 @@ def reconcile(private, group="domain"):
         reg = pinned(reports / "screening10.json", dist.EXTRA_REGISTER)
         check(reg.keys() == dist.EXTRA_SLOTS.keys())
         records, grants = 19, 2
+    elif group == "parallel":
+        from .domain_replay import PAR, PAR_DRAFT
+
+        register, replay = PAR, PAR_DRAFT
+        producer = "816ba7551499bd6c47c93a409aa418653b838e85"
+        reg = pinned(reports / "screening12.json", register)
+        draft = pinned(
+            private / "parallel_c/result.json",
+            "a0adf70e6bdfa3d0c9fd1e1c2dc0e72faabfea4c2befb8741f54c37635338aa7",
+        )
+        records, grants = 51, 8
     elif group == "horizontal":
         from .domain_replay import HORIZ, HORIZ_DRAFT
 
