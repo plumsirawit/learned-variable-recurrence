@@ -273,19 +273,47 @@ def renewal_due(now):
     return due
 
 
-def serve(t, renew=False):
+def recovery_due(t, now):
+    """Owner-directed recovery after a failed enqueue. Never replay a missed opportunity."""
+    ensure(permitted(now) and now < END - 600 and not (STORE / "recovered.json").exists())
+    prior = json.loads((STORE / "renewed.json").read_text())
+    ensure(prior["expiry"] == utc(END) and prior["period"] == PERIOD)
+    events = (STORE / "events.jsonl").read_text().splitlines()
+    attempt, result, last = map(json.loads, events[-3:])
+    ensure([attempt["event"], result["event"], last["event"]] ==
+           ["attempt", "cli_return", "unconfirmed"])
+    ticket = attempt["ticket"]
+    ensure(re.fullmatch("[0-9a-f]{24}", ticket) and ticket == result["ticket"] == last["ticket"])
+    ensure(result["code"] != 0)
+    missing = [f for f in STORE.glob("*.issued") if not f.with_suffix(".ack").exists()]
+    ensure(missing == [STORE / (ticket + ".issued")])
+    failed = json.loads(missing[0].read_text())
+    ensure(failed["time"] + TTL <= now)
+    current = read(t)
+    ensure(not current["queued"] and current["turn"] != failed["previous"])
+    due = failed["time"] + (int((now - failed["time"]) // PERIOD) + 1) * PERIOD
+    ensure(time.time() < due < END - 600)
+    return due
+
+
+def serve(t, renew=False, recover=False):
     with (STORE / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        run_schedule(t, renew)
+        run_schedule(t, renew, recover)
 
 
-def run_schedule(t, renew=False):
+def run_schedule(t, renew=False, recover=False):
     # Do not retry after a crash or ambiguous dispatch without reconciling pending work.
     now = time.time()
-    first = not renew
-    due = renewal_due(now) if renew else now
+    ensure(not (renew and recover))
+    first = not (renew or recover)
+    if recover:
+        due, event = recovery_due(t, now), "recovered"
+    elif renew:
+        due, event = renewal_due(now), "renewed"
+    else:
+        due, event = now, "armed"
     initial_limit = due + 600
-    event = "renewed" if renew else "armed"
     write(STORE / (event + ".json"), dict(at=utc(now), expiry=utc(END), period=PERIOD, due=utc(due)))
     log(event, expiry=utc(END), due=utc(due))
     while permitted(time.time()):
@@ -324,6 +352,8 @@ if __name__ == "__main__":
         serve(t)
     elif sys.argv[1:] == ["renew"]:
         serve(t, renew=True)
+    elif sys.argv[1:] == ["recover"]:
+        serve(t, recover=True)
     elif sys.argv[1:] == ["probe"]:
         print(decision(read(t), time.time()))
     elif len(sys.argv) == 3 and sys.argv[1] == "ack":

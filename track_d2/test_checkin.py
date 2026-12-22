@@ -165,3 +165,37 @@ class CheckinTest(unittest.TestCase):
             self.assertEqual(prior.read_bytes(), original)
             with self.assertRaises(ValueError):
                 c.serve("test", renew=True)
+
+    def test_owner_recovery_after_failed_enqueue(self):
+        tick = self.now - c.PERIOD - 60
+        ticket = "a" * 24
+        c.write(c.STORE / "renewed.json", dict(period=c.PERIOD, expiry=c.utc(c.END)))
+        c.write(c.STORE / (ticket + ".issued"), dict(time=tick, previous="old"))
+        (c.STORE / "earlier.ack").touch()
+        c.log("attempt", ticket=ticket)
+        c.log("cli_return", ticket=ticket, code=1)
+        c.log("unconfirmed", ticket=ticket)
+        now = [self.now]
+        with patch.object(c.time, "time", side_effect=lambda: now[0]), patch.object(
+            c.time, "sleep", side_effect=lambda n: now.__setitem__(0, now[0] + n)
+        ), patch.object(c, "read") as read, patch.object(c, "dispatch", return_value=False) as send:
+            read.return_value = self.s
+            for when in (tick + c.TTL - 1, c.END - 600):
+                with self.assertRaises(ValueError):
+                    c.recovery_due("test", when)
+            for state in [dict(self.s, queued=True), dict(self.s, turn="old")]:
+                read.return_value = state
+                with self.assertRaises(ValueError):
+                    c.serve("test", recover=True)
+            read.return_value = self.s
+            extra = c.STORE / "other.issued"
+            extra.touch()
+            with self.assertRaises(ValueError):
+                c.serve("test", recover=True)
+            extra.with_suffix(".ack").touch()
+            send.assert_not_called()
+            c.serve("test", recover=True)
+            self.assertEqual(now[0], tick + 2 * c.PERIOD)
+            send.assert_called_once_with("test", self.s, False)
+            with self.assertRaises(ValueError):
+                c.serve("test", recover=True)
