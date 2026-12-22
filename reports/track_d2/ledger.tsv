@@ -1736,3 +1736,14 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T22:44:08+00:00	eo_h9fresh	15.39	32	0	failed, 2-core ceiling rounded up
 2026-12-22T22:45:07+00:00	pc_format_accounting	90	2	0	Late charge, formatting and pool shutdown, wall approximate, 1.16 measured CPU-s rounded up
 2026-12-22T22:46:15+00:00	eo_h9fresh2	80.05	162	0	completed, 2-core ceiling rounded up
+2026-12-22T23:09:08+00:00	eo_37transport	0.28	2	0	completed, 2-core ceiling rounded up
+2026-12-22T23:10:47+00:00	eo_info37v1	4.28	5	0	failed, 1-core ceiling rounded up
+2026-12-22T23:11:05+00:00	eo_envnote37	1.86	2	0	completed, 1-core ceiling rounded up
+2026-12-22T23:11:12+00:00	eo_envnote37b	0.76	1	0	completed, 1-core ceiling rounded up
+2026-12-22T23:11:35+00:00	eo_info37v2	13.44	14	0	completed, 1-core ceiling rounded up
+2026-12-22T23:11:54+00:00	eo_classfield37v1	1.10	2	0	completed, 1-core ceiling rounded up
+2026-12-22T23:15:35+00:00	eo_h9link1	94.66	95	0	completed, 1-core ceiling rounded up
+2026-12-22T23:16:56+00:00	pc_retry1	0.01	1	0	completed, 1-core ceiling rounded up
+2026-12-22T23:17:28+00:00	eo_h9format	75	4	0	Late charge, formatting and idle pool shutdown, approximate wall, conservative CPU-s
+2026-12-22T23:17:28+00:00	pc_retry2	0.02	1	0	completed, 1-core ceiling rounded up
+2026-12-22T23:19:18+00:00	eo_h9capacity	15.32	16	0	completed, 1-core ceiling rounded up

@@ -97,6 +97,12 @@ def snapshot():
         if native87.PRIVATE.is_dir() and (native87.PRIVATE / "runtime87.json").is_file():
             unit.update(replay88.observe(key))
         result["replay88" + key] = unit
+    from . import h9_replay
+    for key in h9_replay.LANES:
+        unit = service("h9replay" + key)
+        if (native87.PRIVATE / f"cursorH9-DifferentialGeometry-{key[1]}.json").is_file():
+            unit.update(h9_replay.observe(key))
+        result["h9replay" + key] = unit
     from . import owner91
     for key in ("g", "n"):
         first = service("owner91" + key)
