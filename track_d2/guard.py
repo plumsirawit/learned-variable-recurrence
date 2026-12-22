@@ -11,7 +11,7 @@ import sys
 import time
 
 ROOT = Path('/tmp/spongn/d2')
-CUTOFF = dt.datetime.fromisoformat('2026-12-31T00:00:00+01:00').timestamp()
+CUTOFF = dt.datetime.fromisoformat('2027-01-01T00:00:00+01:00').timestamp()
 START = dt.datetime.fromisoformat('2026-12-21T00:00:00+01:00').timestamp()
 
 

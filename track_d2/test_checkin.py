@@ -117,3 +117,51 @@ class CheckinTest(unittest.TestCase):
         ):
             c.serve("test")
         self.assertEqual(calls, [self.now, self.now + 1800, self.now + 3600])
+
+    def test_confirmed_reservation(self):
+        from . import guard
+
+        self.assertEqual(c.utc(guard.CUTOFF), "2026-12-31T23:00:00+00:00")
+        self.assertEqual(c.END, guard.CUTOFF - 300)
+        self.assertEqual((c.PERIOD, c.TTL), (1800, 300))
+        self.assertIn("2026-12-31 23:55 Zurich", c.message("test", False))
+        self.assertEqual(c.decision(self.s, c.END - 601), "ready")
+        self.assertTrue(c.permitted(c.END - 1))
+        with patch.object(guard.socket, "gethostname", return_value="zahedi"), patch.object(
+            guard, "ROOT", c.STORE
+        ), patch.object(guard.time, "time", side_effect=[c.END - 86400, c.END - 1, c.END]):
+            guard.check()
+            guard.check()
+            with self.assertRaises(RuntimeError):
+                guard.check()
+        (c.STORE / "REVOKED").touch()
+        self.assertFalse(c.permitted(c.END - 1))
+
+    def test_renewal_handoff(self):
+        clock = [self.now]
+        prior = c.STORE / "armed.json"
+        c.write(prior, dict(expiry=c.utc(c.END - 86400), period=1800))
+        original = prior.read_bytes()
+        due = self.now + 500
+        with patch.object(c.time, "time", side_effect=lambda: clock[0]), patch.object(
+            c.time, "sleep", side_effect=lambda n: clock.__setitem__(0, clock[0] + n)
+        ), patch.object(c, "dispatch", return_value=False) as dispatch, patch.object(
+            c, "read", return_value=self.s
+        ):
+            c.log("attempt")
+            c.log("next", due=c.utc(due))
+            with self.assertRaises(ValueError):
+                c.serve("test", renew=True)
+            c.log("confirmed")
+            c.log("next", due=c.utc(due))
+            for now in (due, c.END - 86400):
+                with self.assertRaises(ValueError):
+                    c.renewal_due(now)
+            dispatch.assert_not_called()
+            (c.STORE / "first.ack").touch()
+            c.serve("test", renew=True)
+            self.assertEqual(clock[0], due)
+            dispatch.assert_called_once_with("test", self.s, False)
+            self.assertEqual(prior.read_bytes(), original)
+            with self.assertRaises(ValueError):
+                c.serve("test", renew=True)

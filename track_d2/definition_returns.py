@@ -20,14 +20,19 @@ FOUNDATION_PROJECTION = "2daa4bfe7ed1062ae836a1a11779843ec557221e3b53a6765ddd93c
 FOUNDATION_RECEIPT = "4aba06445e692b0dc32e52b0b1ea5d1279ade4cae45691c03bf863000eee975c"
 
 
-def decisions(*, geometry=False, foundation=False):
-    require(not (geometry and foundation))
+def decisions(*, geometry=False, foundation=False, alpha=False):
+    require(sum((geometry, foundation, alpha)) <= 1)
     stem = "definition75" if geometry else "definition74"
     expected, projection, total, held = (
         (GEOMETRY_RECEIPT, GEOMETRY_PROJECTION, 66, 1088)
         if geometry
         else (RECEIPT, PROJECTION, 213, 9)
     )
+    if alpha:
+        stem = "definition84"
+        expected = "28f4cad09a46600c18b5cc0f387ad6251cbdd6b6f5a3a8559ebadbab263a5600"
+        projection = "9aa671d50709ce12e571f2b9f2711561b77a094aa10ac346b6553377f62a724d"
+        total, held = 2, 0
     if foundation:
         stem = "definition81"
         expected, projection, total, held = FOUNDATION_RECEIPT, FOUNDATION_PROJECTION, 117, 115
@@ -61,7 +66,7 @@ def decisions(*, geometry=False, foundation=False):
         result[key] = "preliminary" if actions == {"screen_negative"} else "hold"
     require(
         next(lines, None) is None
-        and Counter(result.values()) == {"preliminary": total, "hold": held}
+        and Counter(result.values()) == Counter(preliminary=total, hold=held)
     )
     active()
     immutable(Z / "accepted" / (stem + "-dispositions.json"), encode(result))
@@ -127,29 +132,32 @@ def geometry_requests(private_root, guard):
     return requests
 
 
-def foundation_request(private_root, guard):
-    from track_e import foundation_definitions as d
+def foundation_request(private_root, guard, *, alpha=False):
+    if alpha:
+        from track_e import alpha_definitions84 as d
+    else:
+        from track_e import foundation_definitions as d
 
-    selected = decisions(foundation=True)
+    selected = decisions(foundation=not alpha, alpha=alpha)
     rows = d.bind(private_root, guard)
-    require(h(rows) == FOUNDATION_PROJECTION)
+    require(h(rows) == ("9aa671d50709ce12e571f2b9f2711561b77a094aa10ac346b6553377f62a724d" if alpha else FOUNDATION_PROJECTION))
     ids = sorted(r["handle"] for r in rows if selected[r["handle"]] == "preliminary")
-    require(len(ids) == len(set(ids)) == 117)
+    require(len(ids) == len(set(ids)) == (2 if alpha else 117))
     main, supplement = d.offer()
-    return {"expansion": dict(
+    return {("alpha" if alpha else "expansion"): dict(
         schema="source-definition-positive/1", manifest=main, supplement=supplement,
         batch_id=d.BATCH, source_lm=ids, uses=[], training_authorization=False, release=False,
     )}
 
 
-def deliver(private_root, guard, *, geometry=False, foundation=False):
+def deliver(private_root, guard, *, geometry=False, foundation=False, alpha=False):
     from track_e import transport as t
     from .transfer import ADAPTER
     from pathlib import Path
 
     require(sha(Path(t.__file__)) == ADAPTER)
-    require(not (geometry and foundation))
-    requests = foundation_request(private_root, guard) if foundation else (
+    require(sum((geometry, foundation, alpha)) <= 1)
+    requests = foundation_request(private_root, guard, alpha=alpha) if foundation or alpha else (
         geometry_requests(private_root, guard)
         if geometry
         else prepare(private_root, guard)

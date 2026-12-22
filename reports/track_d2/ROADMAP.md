@@ -1,3 +1,9 @@
+## 22 December 2026 · After the confirmed reservation extension
+
+1. Keep 26f4dc65 immutable. Review the native Foundation imports and actual type and value dependencies of the 16 verified AlphaCentauri originals. Check attribution, reference obligations and exclusion of unresolved components. Recheck the distinct two-definition delivery when available. No training credit without full evidence and paired reconstruction.
+2. Process the upcoming differential geometry and class-field deliveries incrementally. Preserve the original source, compiler and independent screening gates. Continue Track F under the [shared budget](OPERATIONS.md), separate from external roles and benchmark custody.
+3. Preserve the 140, 180 and 220 CPU-hour reviews, daily and per-job caps, STOPs and closed workers. The confirmed reservation now ends 1 January 2027 at 00:00 CET. The hard stop is 31 December at 23:55 CET. Check-ins stop dispatching ten minutes earlier. No revival of expired work. [Progressive study](PROGRESSIVE.md) remains design only.
+
 ## 22 December 2026 · After Foundation declaration checks
 
 1. Keep db3bcbe7 frozen. Verify the incoming MathResearch breadth grants against screening31 and the completed 1,460-module inventory before exact compiler and owner replays. Preserve 19 unsupported cases.

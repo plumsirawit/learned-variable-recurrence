@@ -183,11 +183,15 @@ class DetachedSourceTests(TestCase):
         from hashlib import sha256
 
         graph = load(store.ROOT.parent / "lvr-track-e/reports/track_e/lineage.json")
-        review = graph["source_verification_77"]
         for label in store.DEFINITIONS:
+            wave = "84" if label == store.FOUNDATION_SOURCE else "77"
+            review = graph["source_verification_" + wave]
             self.assertNotIn(label.removeprefix("source_"), store.OFFERS)
             entry = graph[label]["decision"]
             store.definition_receipt(label, entry, review)
+            with self.assertRaises(ValueError):
+                wrong = "77" if wave == "84" else "84"
+                store.definition_receipt(label, entry, graph["source_verification_" + wrong])
             for edit in (dict(proof_parent="x"), dict(uses=["proof_supervision"]),
                          dict(training=True), dict(release=True), dict(replay={}),
                          dict(kind="proof"), dict(teacher="x"), dict(admitted=0)):

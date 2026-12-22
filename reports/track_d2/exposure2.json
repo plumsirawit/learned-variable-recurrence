@@ -5633,6 +5633,28 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    {
+      "job": "definition84_a",
+      "task": "definition_tokens",
+      "start_utc": "2026-12-22T14:10:36+00:00",
+      "end_utc": "2026-12-22T14:10:38+00:00",
+      "exit": 0,
+      "audit": "94d0408464c6cf173bd6ef2c64c143b3157398c300cfa1537d1621a81cd42434",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "definition84_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T14:10:38+00:00",
+      "end_utc": "2026-12-22T14:10:50+00:00",
+      "exit": 0,
+      "audit": "7765f877f813fd564d90d1d5acb3f458a9e2e4eeb6e59cb1a833d4cccf7357f8",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   ],
   "synthetic_first": {
@@ -5795,6 +5817,28 @@
       "preliminary": 117
     },
     "audit_families": 117,
+    "admitted": 0,
+    "scoring": false,
+    "manual_pairs": 0,
+    "uses": []
+  },
+  "alpha_definitions": {
+    "register": "772aedee8f8c6842379b8cd85b221309ecc60209e31096c5442a3b4b9f382d2e",
+    "projection": "9aa671d50709ce12e571f2b9f2711561b77a094aa10ac346b6553377f62a724d",
+    "returns": {
+      "alpha": {
+        "positive": 2,
+        "bytes": 463,
+        "sha256": "5bb07747395fd268ff129a80ae766a54d65260f5fc98cc9525a10628932377f0"
+      }
+    },
+    "receipt": "28f4cad09a46600c18b5cc0f387ad6251cbdd6b6f5a3a8559ebadbab263a5600",
+    "decisions": "77b0fb76a3da57d8e1351d889abd9c9d2b1586b1a42e8bb19ff2a6e9842bb8b6",
+    "outcomes": {
+      "preliminary": 2,
+      "hold": 0
+    },
+    "audit_families": 2,
     "admitted": 0,
     "scoring": false,
     "manual_pairs": 0,

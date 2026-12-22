@@ -29,7 +29,10 @@ ROLES = ["source", "whole", "segment"]
 
 
 # Detached source grants have no proof parent, label stream or role conversion.
+FOUNDATION_SOURCE = "source_foundationexpansiondefinitions"
+FOUNDATION_REVIEW = "0209d33a580496c9fa76d2b28a82da80901c6e2741cad411c0e497105dd7efc0"
 DEFINITIONS = {
+    FOUNDATION_SOURCE: ("foundation", 71),
     "source_geometrydefinitionspilot": ("pilot", 18),
     "source_geometrydefinitionsvolume": ("volume", 48),
 }
@@ -38,17 +41,29 @@ DEFINITION_REVIEW = "91e87adfb7cfbc2d64d3366c856124d2521ec099ed97fb44bece7d6e40d
 
 def definition_receipt(label, manifest, review):
     scope, count = DEFINITIONS[label]
-    require(sha256(shards.encode(review)).hexdigest() == DEFINITION_REVIEW)
+    foundation = label == FOUNDATION_SOURCE
+    require(sha256(shards.encode(review)).hexdigest() == (FOUNDATION_REVIEW if foundation else DEFINITION_REVIEW))
     require(review["source_only"] and not review["training"] and not review["release"])
     require(review["roles"][label] == OFFERS[label]["pin"])
     require(manifest["kind"] == "definition" and "proof_parent" not in manifest)
     require(manifest["uses"] == ["source_lm"] and manifest["review"] == "GREEN")
     require(manifest["license"] == "Apache-2.0" and manifest["teacher"] is None)
-    require(manifest["batch"] == f"e-source-geometrydefinitions{scope}-20261222-01")
+    if foundation:
+        require(manifest["batch"] == "e-source-foundationexpansiondefinitions-20261222-01")
+        grant = review["grant"]
+        require(manifest["traversal"] == review["closures"])
+        require(manifest["retained"] == grant["roles"]["source"] == 117)
+        require(manifest["counts"] == {"admitted": count, "verification": 46})
+        require(manifest["packet"] == grant["transport"] and manifest["producer"] == grant["producer"])
+        require(manifest["offer"] == grant["manifest"] and manifest["rights"] == grant["grant"])
+        require(manifest["subset"] == grant["positive_return"])
+    else:
+        require(manifest["batch"] == f"e-source-geometrydefinitions{scope}-20261222-01")
+        require(manifest["retained"] == count and manifest["counts"] == {"admitted": count})
     require(manifest["replay"] == review["pins"] and set(review["pins"]) == {"source", "owner"})
     require(manifest["grant_register"] == review["registry"])
-    require(manifest["retained"] == manifest["admitted"] == manifest["verified"] == count)
-    require(manifest["counts"] == {"admitted": count} and manifest["content"] > 0)
+    require(manifest["admitted"] == manifest["verified"] == count)
+    require(manifest["content"] > 0)
     require(not manifest["training"] and not manifest["release"])
 
 
@@ -148,6 +163,7 @@ def paths(label):
             "axelresearchexpansion",
             "axelresearchvolume",
             "axelresearchwide",
+            "axelresearchbreadth",
             "foundationexpansion",
             "foundationpilot",
             "foundationclosure",
@@ -200,7 +216,7 @@ def verified():
             continue
         if label in DEFINITIONS:
             lineage = ROOT.parent / "lvr-track-e/reports/track_e/lineage.json"
-            review = json.loads(lineage.read_bytes())["source_verification_77"]
+            review = json.loads(lineage.read_bytes())["source_verification_84" if label == FOUNDATION_SOURCE else "source_verification_77"]
             definition_receipt(label, offer, review)
             for folder in paths(label):
                 require(sha(private(folder / "audit.json")) == offer["audit"])

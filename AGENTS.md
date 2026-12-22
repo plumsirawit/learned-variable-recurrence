@@ -1,3 +1,7 @@
+## 22 December 2026 · Confirmed zahedi extension
+
+The owner confirmed the reservation through all of 31 December, expiring 1 January 2027 at 00:00 CET. The shared D2, E consumer and F guard stops by **31 December 2026 at 23:55 CET (22:55 UTC)**. No scheduler dispatch from 23:45 CET onward. Any earlier job or day limit, STOP, revocation or reservation loss takes precedence. No expired worker resumes. Preserve 32 cores, 220 cumulative CPU-hours, reviews at 140, 180 and 220, all GPU limits, sealed scoring, GREEN and F2 restrictions. No new training or release. This replaces only the old zahedi reservation and scheduler deadlines below.
+
 ## 22 December 2026 · Cumulative CPU allowance
 
 The owner raised the shared D2, Track E consumer and Track F ceiling from 100 to **220 CPU-hours**. Record cost, yield, coverage and the continuation decision at cumulative 140, 180 and 220 hours. Use the [ledger and reservation guard](reports/track_d2/OPERATIONS.md) and respect concurrent jobs together. Stay within 32 cores, existing per-job limits and the earlier of reservation end, 30 December 22:55 UTC, STOP or revocation. No change to GPU, training, screening, release, scheduler or closed queue permissions. Older cap statements below are historical.

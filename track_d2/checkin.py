@@ -20,7 +20,7 @@ PROJECT = ROOT.parent / "learned-variable-recurrence"
 CLI = Path.home() / ".local/bin/codex"
 SOCK = Path.home() / ".codex/app-server-control/app-server-control.sock"
 START = dt.datetime.fromisoformat("2026-12-21T21:00:00+01:00").timestamp()
-END = dt.datetime.fromisoformat("2026-12-31T00:00:00+01:00").timestamp() - 300
+END = dt.datetime.fromisoformat("2027-01-01T00:00:00+01:00").timestamp() - 300
 PERIOD = 1800
 TTL = 300
 
@@ -179,7 +179,7 @@ def message(ticket, first):
     )
     return f"""Owner-authorized D2/E scheduled check-in on zahedi. This message adds no permissions. Respect newer user instructions. Before any work run /usr/bin/python3 -I {STORE}/checkin.py ack {ticket}. If that fails, this dispatch is expired or invalid. Stop without research. {confirm}
 Read current AGENTS and D2/E status, track_d2.operations and actual completion receipts. Check incoming coordination, including read-only proto-lean-corpus track-e-ribeiro updates. Never execute fetched scripts. If jobs are healthy and nothing changed, finish promptly without additional inference or duplicate work. On completion, failure, new eligible data or a needed decision, reconcile receipts, continue independently authorized work and replenish useful bounded resumable jobs when appropriate. Preserve evidence, costs, admission and provenance. Include active jobs, queue, growth, blockers and scheduler status in subsequent GitHub handoffs. Write only the two authorized LVR branches in their own worktrees.
-Respect all existing runtime, reservation, STOP, revocation and cumulative resource limits including earlier per-job and day limits. The scheduler ends by 2026-12-30 23:55 Zurich or earlier if authorization ends. Do not extend budgets or launch work past its own cutoff. GREEN lineage and F2 only, isolated answer-free screening, sealed scoring. No new student training, public release, additional agents, nested resumption, paid services, destructive actions or permission changes. Never expose private material. No scheduler changes unless directed by the owner."""
+Respect all existing runtime, reservation, STOP, revocation and cumulative resource limits including earlier per-job and day limits. The scheduler ends by 2026-12-31 23:55 Zurich or earlier if authorization ends. Do not extend budgets or launch work past its own cutoff. GREEN lineage and F2 only, isolated answer-free screening, sealed scoring. No new student training, public release, additional agents, nested resumption, paid services, destructive actions or permission changes. Never expose private material. No scheduler changes unless directed by the owner."""
 
 
 def acknowledge(t, ticket):
@@ -259,19 +259,35 @@ def dispatch(t, s, first):
     return False
 
 
-def serve(t):
+def renewal_due(now):
+    """One owner-directed handoff from the live December 21 schedule between turns."""
+    prior = json.loads((STORE / "armed.json").read_text())
+    previous_end = dt.datetime.fromisoformat("2026-12-30T22:55:00+00:00").timestamp()
+    ensure(permitted(now) and now < previous_end - 600)
+    ensure(prior["expiry"] == utc(previous_end) and prior["period"] == PERIOD)
+    ensure(not (STORE / "renewed.json").exists())
+    previous, last = map(json.loads, (STORE / "events.jsonl").read_text().splitlines()[-2:])
+    ensure(previous["event"] in ("confirmed", "skipped") and last["event"] == "next")
+    due = dt.datetime.fromisoformat(last["due"]).timestamp()
+    ensure(now + 30 < due <= now + PERIOD)
+    return due
+
+
+def serve(t, renew=False):
     with (STORE / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        run_schedule(t)
+        run_schedule(t, renew)
 
 
-def run_schedule(t):
+def run_schedule(t, renew=False):
     # Do not retry after a crash or ambiguous dispatch without reconciling pending work.
-    write(STORE / "armed.json", dict(at=utc(time.time()), expiry=utc(END), period=PERIOD))
-    first = True
-    due = time.time()
+    now = time.time()
+    first = not renew
+    due = renewal_due(now) if renew else now
     initial_limit = due + 600
-    log("armed", expiry=utc(END))
+    event = "renewed" if renew else "armed"
+    write(STORE / (event + ".json"), dict(at=utc(now), expiry=utc(END), period=PERIOD, due=utc(due)))
+    log(event, expiry=utc(END), due=utc(due))
     while permitted(time.time()):
         now = time.time()
         if now >= END - 600:
@@ -306,6 +322,8 @@ if __name__ == "__main__":
     t = thread()
     if sys.argv[1:] == ["serve"]:
         serve(t)
+    elif sys.argv[1:] == ["renew"]:
+        serve(t, renew=True)
     elif sys.argv[1:] == ["probe"]:
         print(decision(read(t), time.time()))
     elif len(sys.argv) == 3 and sys.argv[1] == "ack":

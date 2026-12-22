@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "db3bcbe7771545203911a86405a7388dd66ece4e93aed815d34625a2ed1cab5b"
+SNAPSHOT = "26f4dc653d10831612c7ba796e8b823d5e0ae9ae43e38164e6f523c8d95f8f56"
 
 
 def load(p):
@@ -457,6 +457,43 @@ def census():
 
             previous = audit("foundationexpansion")
             require(audit("foundationclosure") == {k: "admitted" for k, v in previous.items() if v == "source_review"})
+    intake84 = reports / "intake84.json"
+    wave84 = ledger["release_verification_84"]
+    require(sha(intake84) == wave84["registry"] == "4f44ab533b50b2ae27a480151aadf1f7018dc3256c0f9df9b5b180aad2fa405a")
+    batch84 = load(intake84)
+    grant = batch84["research"]
+    label = "axelresearchbreadth"
+    path = reports / "screening31.json"
+    require(label not in reg and sha(path) == grant["register"])
+    require(not wave84["release"] and not wave84["training"] and wave84["teacher"] is None)
+    proof = wave84["review"]
+    require(sha256(shards.encode(proof)).hexdigest() == wave84["claims"])
+    require(proof["project"] == "MathResearch" and proof["license"] == "MIT")
+    require(sha256(shards.encode(grant)).hexdigest() == proof["grants"][label])
+    require(set(proof["lanes"]) == {"a", "b", "owner"})
+    for lane, receipt in proof["lanes"].items():
+        report = proof["reports"][lane]
+        require(sha256(shards.encode(report)).hexdigest() == receipt and report["lane"] == lane)
+        require(report["finished"] and report["build"] == batch84["proof_build"])
+        require(report["files"] == 228 and report["passed"] == report["submitted"] == 328)
+        require(report["grants"] == proof["grants"] and report["selected"] == grant["selected"])
+    series = [proof["lanes"][lane] for lane in ("a", "b", "owner")]
+    require(series == proof["evidence"][label])
+    for name, role in [(label, "proof_supervision"), ("source_" + label, "source_lm")]:
+        original = e[name]
+        require(original["license"] == "MIT")
+        require(original["replay"] == series + [proof["dependencies"]["review"], wave84["claims"]])
+        require(original["offer"] == grant["manifests"][role] and original["packet"] == grant["transport"])
+        require(original["producer"] == grant["producer"] and original["retained"] == grant["selected"])
+        require(original["admitted"] == original["verified"] == proof["decisions"][label]["ready"])
+        require(wave84["roles"][store.OFFERS[name]["key"]] == store.OFFERS[name]["pin"])
+    native_registers[label] = grant["register"]
+    reg[label] = external[label] = load(path)[label]
+    source84 = ledger["source_verification_84"]
+    require(source84["intake"] == sha(intake84) and source84["grant"] == batch84["definitions"])
+    require(source84["pins"] == batch84["source_pins"] and source84["closures"] == batch84["definition_closures"])
+    for lane, receipt in source84["pins"].items():
+        require(sha256(shards.encode(batch84["source_checks"][lane])).hexdigest() == receipt)
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -618,7 +655,8 @@ def census():
             review_revision="b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5",
         ),
         source_only_definitions=dict(records=definitions["records"], content=definitions["content"],
-                                     proof_labels=0, register=store.DEFINITION_REVIEW),
+                                     proof_labels=0, register=store.DEFINITION_REVIEW,
+                                     foundation_register=store.FOUNDATION_REVIEW),
         proof_supply=dict(
             inventory=inv,
             verified_original=sum(
@@ -690,7 +728,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 17.866295176034328
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 18.185796184989158
         ),
         training=False,
         scoring=False,

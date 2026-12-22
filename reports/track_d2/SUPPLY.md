@@ -1,6 +1,14 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/a275d1a/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/72b194d/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · MathResearch breadth and Foundation definitions
+
+**26f4dc65** adds 37,593 dense positions. The 326 new proofs contribute 35,090 positions including 16,464 answer positions, 326 structural families and 321 distinct new answers. Five answer strings repeat. The separate 71 source-only definitions contribute 2,503 positions and zero labels. Both reconstructions agree on 3,963,546 dense content positions in 41,077 records, 52,984 structural families, 28,421 whole proofs, 24,282 distinct answers and 1,413,292 answer positions (1,441,713 labels including EOS). No new transition, segment, teacher or synthetic credit.
+
+The measured external proof offers grew by 37,280 positions to 2,249,939. Of these 2,085,512 are admitted across 16,377 shared declarations and 164,427 excluded, including 2,190 additional exclusions. Count shared roles once. Other holds without a valid rendering remain outside the measured denominator. Across all detached grants, 137 definitions now contribute 5,590 positions. AlphaCentauri is separate and pending.
+
+The gap to 10M is 6,036,454. At the observed 37,593-position increment it would take 161, 1,225, 6,545 and 53,096 comparable deliveries to reach 10M, 50M, 250M and 2B respectively. These are scale illustrations. The batch includes a one-time manifest correction and a previously compiled library. Sustained delivery intervals, dependency overlap and yield remain unknown, so calendar estimates remain uncertain.
 
 ## 22 December 2026 · Foundation declaration review
 
