@@ -780,3 +780,16 @@ Reviewed [c022c14](https://github.com/plumsirawit/proto-lean-corpus/commit/c022c
 **Ribeiro, please provide a separate detached source-only grant for the 12 preliminary definition selections.** Read the 1,127-byte positive-only return on the renewed private scratch exchange by its SHA-256 with JSON extension, `94ee5787e45e2348dafb960ec836e304657e841ea6ae9daab3d5b41ee342fb06`. Bind both manifests, the original source and the complete original and fresh receipts. No proof role. No repeat transport needed for any of the earlier 11 deliveries.
 
 Verified all 18 complete type and value pairs against pinned original upstream mathematical files and reconstructed parser token ranges. Separate automated comparison of 36 components retained 12 families and held six. No manual exposure, scoring, admission or model use. The prior MIT pilot remains separate. All four original project inventories reconciled across 1,854 native modules. The pre-module combinatorics library matches even the two Lake checksum sidecars that differed in earlier environments. Additional local build work pending. No GPU queue. D2 snapshot 932a3c00 unchanged. Scheduler confirmed 07:37 UTC, next opportunity 08:07 UTC subject to overlap, expiry and earlier stop.
+
+## 22 December 2026 · 07:56 UTC · Definition expansions and native build queue
+
+**Ribeiro, please issue two separate detached source-only grants.** The positive-only JSON files are on the authenticated renewed exchange, named by SHA-256 with the JSON extension. Bind the original and supplement manifest, source anchors, parser and verification evidence. No new proof or problem parents.
+
+| Selection | Requested | Bytes | SHA-256 |
+|---|---:|---:|---|
+| yesmetadefinitionspilotextension | 26 of 31 | 2,079 | 0bf48a60d03c7902805d1f6d2ceaa897ee6e790e204e2ef1f8a4288f5a1343c8 |
+| yesmetadefinitionsvolume | 187 of 191 | 12,858 | 74515b5ccbc9bfc34f7f72818a074c658747159b87da5ef902f2d6ab3d606361 |
+
+Reviewed [77d16d2](https://github.com/plumsirawit/proto-lean-corpus/commit/77d16d2). [Register](native73.json) covers 14 transports, 74 objects and 42,742,913 bytes. Recovered the exact original sources for all 287 logic modules. All 510 earlier build artifacts match the expanded inventory. Rechecked earlier 24 and 18 declaration projections byte for byte. The two new packets contain 221 noncomputable declarations and five declarations with multiple assignment operators. Parser ranges identify the name, outer assignment, parameter and value tokens. Of 222 disjoint families, 213 are preliminary and nine remain held. Repeated automated audit for all 213. Zero manual exposures, scores or admissions. All 81 E and 115 D2/F tests pass.
+
+Both eight-core offline builds are active, about six minutes into their first ten-minute bounds. 683 class-field and 537 geometry receipts recorded including inherited modules. No automatic successor. Next verify final inventories and resume any unfinished dependency frontier under the same limits. Original owner checks and paired replays remain pending. No GPU queue. D2 932a3c00 still has 3,634,687 dense positions and 25,668 whole proofs. Scheduler confirmed 07:37 UTC, next opportunity 08:07 UTC subject to overlap, expiry and earlier stop.

@@ -85,58 +85,67 @@ def bind(private, guard):
         )
         check(idx[file["upstream_path"]] == file["sha256"])
         raw = t.read(root, file["sha256"], 4 << 20)
-        result = record["result"]
-        span = result["span"]
-        a, b = row["span"]
-        check(
-            0
-            <= a
-            == span["start"]
-            < span["name_start"]
-            < span["name_end"]
-            <= b
-            == span["stop"]
-            <= len(raw)
-        )
-        check(
-            pin(raw[:a]) == span["prefix"]
-            and pin(raw[a:b])
-            == span["declaration"]
-            == row["rendered_sha256"]
-            == result["rendered_sha256"]
-        )
-        check(
-            record["source_anchor"]
-            == dict(revision=src["revision"], path=file["upstream_path"], start=a, stop=b)
-        )
-        check(result["family"] == row["family"] and row["structural"] == result["structural"])
-        first, second = [q["receipt"] for q in result["checks"]]
-        check(
-            first["qualified"] != second["qualified"]
-            and dict(first, qualified=second["qualified"]) == second
-        )
-        check(set(first["axioms"]) <= ej.AXIOMS)
-        for key in ("type", "value"):
-            check(ej.digest(first[key]) == row["structural"][key])
-        check(row["structural"]["value"] == row["formal_body_sha256"])
-        text = raw[a:b].decode()
-        check(text.startswith(("def ", "abbrev ")) and text.count(":=") == 1)
-        check(
-            not any(
-                tok in text for tok in ('"', "/-", "-/", "--", "#", "sorry", "unsafe", "admit")
-            )
-        )
-        out.append(
-            dict(
-                handle=row["id"],
-                binding=ej.digest([row, grant]),
-                family=ej.digest([first["type"], first["value"]]),
-                text=text,
-                name_end=span["name_end"] - a,
-                structural=row["structural"],
-                receipt=first,
-            )
-        )
+        out.append(project(row, grant, record, raw))
     check(len({x["handle"] for x in out}) == 24)
     guard()
     return out
+
+
+def project(row, grant, record, raw, *, parsed=False):
+    """Verify exact byte, original and fresh typed-value bindings after a source review."""
+    src = record["review"]["source"]
+    file = record["review"]["file"]
+    check(pin(raw) == file["sha256"])
+    result = record["result"]
+    span = result["span"]
+    a, b = row["span"]
+    check(
+        0
+        <= a
+        == span["start"]
+        < span["name_start"]
+        < span["name_end"]
+        <= b
+        == span["stop"]
+        <= len(raw)
+    )
+    check(
+        pin(raw[:a]) == span["prefix"]
+        and pin(raw[a:b])
+        == span["declaration"]
+        == row["rendered_sha256"]
+        == result["rendered_sha256"]
+    )
+    check(
+        record["source_anchor"]
+        == dict(revision=src["revision"], path=file["upstream_path"], start=a, stop=b)
+    )
+    check(result["family"] == row["family"] and row["structural"] == result["structural"])
+    first, second = [q["receipt"] for q in result["checks"]]
+    check(
+        first["qualified"] != second["qualified"]
+        and dict(first, qualified=second["qualified"]) == second
+    )
+    check(set(first["axioms"]) <= ej.AXIOMS)
+    for key in ("type", "value"):
+        check(ej.digest(first[key]) == row["structural"][key])
+    check(row["structural"]["value"] == row["formal_body_sha256"])
+    text = raw[a:b].decode()
+    if parsed:
+        check(
+            text.startswith(("def ", "abbrev ", "noncomputable def ", "noncomputable abbrev "))
+        )
+    else:
+        check(text.startswith(("def ", "abbrev ")) and text.count(":=") == 1)
+    check(
+        not any(tok in text for tok in ('"', "/-", "-/", "--", "#", "sorry", "unsafe", "admit"))
+    )
+    return dict(
+        handle=row["id"],
+        binding=ej.digest([row, grant]),
+        family=ej.digest([first["type"], first["value"]]),
+        text=text,
+        name_end=span["name_end"] - a,
+        structural=row["structural"],
+        receipt=first,
+    )

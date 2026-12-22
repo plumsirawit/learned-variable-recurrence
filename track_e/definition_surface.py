@@ -42,6 +42,20 @@ def bind(private, guard):
     screening = json.loads(t.read(source, "screening.json"))
     check(surface["original_screening"] == pin(encode(screening)))
     evidence = json.loads(lzma.decompress(t.read(source, "evidence.json.xz")))["records"]
+    return project(rows, evidence, surface, guard)
+
+
+def signature(v, row, start):
+    """Recover the name by its original byte range before dropping any modifiers."""
+    tokens = v["signature_tokens"]
+    offset = int(tokens[0] == "noncomputable")
+    check(tokens[offset] in {"def", "abbrev"} and len(tokens) >= offset + 2)
+    lo, hi = v["ranges"]["header"][offset + 1]
+    check(hi - start == row["name_end"] and lo - start == row.get("name_start", lo - start))
+    check(tokens[offset + 2 :] == v["parameter_type_tokens"])
+
+
+def project(rows, evidence, surface, guard):
     for row, r, v in zip(rows, evidence, surface["records"], strict=True):
         guard()
         check(v["token_profile"] == "lean-parser-token-arrays-v1" and not v["uses"])
@@ -60,8 +74,8 @@ def bind(private, guard):
         ):
             local = [(i - start, j - start) for i, j in ranges[k]]
             check(recover(raw, lo, hi, local) == v[target])
-        check(ranges["header"][1][1] - start == row["name_end"])
-        check(v["signature_tokens"][2:] == v["parameter_type_tokens"])
+        signature(v, row, start)
+        row.pop("name_start", None)
         row["tokens"] = {
             "type": v["parameter_type_tokens"] or v["signature_tokens"],
             "value": v["body_tokens"],

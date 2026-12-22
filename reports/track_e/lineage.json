@@ -8570,5 +8570,18 @@
     "granted_before_pack": 1420,
     "lexical_holds": 5,
     "build_holds": 166
+  },
+  "external_73": {
+    "register": "native73.json",
+    "sha256": "2dca8473645be25d35c01892672887e0a59b450a8c6a96bb1593945c57f5f760",
+    "grant_pairs": 5,
+    "selected": 762,
+    "proof_screen": 219,
+    "source_definition_screen": 225,
+    "uses": [],
+    "admitted": 0,
+    "release": false,
+    "training_authorization": false,
+    "decision": "Independent native library checks in progress. Preserve all project and dependency notices. Source-only grants pending. No proof or student eligibility inferred from screening."
   }
 }
