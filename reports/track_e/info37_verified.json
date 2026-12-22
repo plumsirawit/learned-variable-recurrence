@@ -1,0 +1,46 @@
+{
+  "admitted": 0,
+  "inventory": {
+    "admitted": 0,
+    "candidate_records": 238,
+    "evidence": "d761a16d200a03864f1da05338033608539d1fcb7c82fd149e3fd49c6047cb4a",
+    "legacy_records": 28,
+    "library_entries": 117224,
+    "modules": 266,
+    "scopes": 4,
+    "uses": []
+  },
+  "legacy": {
+    "packet": "65cf3a4486a478265507d3b67e1c8f605ae3bbb471121e32c2690986db8f50de",
+    "records": 28,
+    "with_notice": 19
+  },
+  "manifests": {
+    "infogeometryexpansion0": {
+      "proof_supervision": "ba581f1657b32f7683c5dbc7c56c6cf46e480fd0202694b784f26f29f249b24d",
+      "source_lm": "cf7da8c069b204a642be0ad1545575f241709849483160ece94fa2c5a6e13c9d"
+    },
+    "infogeometryexpansion1": {
+      "proof_supervision": "10dda47c39d1964a91f0aaa15c4ddffdd61fafdb2818a621e511c07db0c0b9a1",
+      "source_lm": "e738533c52aed7cc51aab39edc3bdc583702718f29cb2cb957b05b4b0b167a97"
+    },
+    "infogeometryexpansion2": {
+      "proof_supervision": "b2c0e1022ae651cc58be812028fb6b5d1af9c0c008b561944089f296e67ae9c5",
+      "source_lm": "052a9217e2ccb571ba2bdffc44bce0029eb72fdf555f83ca956656a86d4982c0"
+    },
+    "infogeometryexpansion3": {
+      "proof_supervision": "dd1686e0c457c6a5ab04548476c960a40fd861451f5d3bcffe4f2d93988b5055",
+      "source_lm": "13abb283f4e00bbad3e9d711903a4bdc9d614f2937a4f04bc8f66813bec3fe12"
+    }
+  },
+  "positive": 4826,
+  "producer": "fe3d1450ca88fc9380de64d97f0bd121688f90e3",
+  "receipts": [
+    "4f712f261c60b29af90233216cbbcf1bd1c31262f35cb0d57103f9e3e42159d4",
+    "13e6298b10565dc351b3ae7c4003ee59ebe3ed07b0c922be1334273cb9ddd1f7",
+    "e9b167ab4bc89accba9b7a3bd66463701d6fb5604e4be654de92a8e558219b5e",
+    "d94b86522f6dd4968fdb2461a3d7c3b19f68195d62ff3703b7e4f550b7351d4b"
+  ],
+  "training_authorization": false,
+  "uses": []
+}

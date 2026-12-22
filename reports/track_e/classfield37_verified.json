@@ -1,0 +1,13 @@
+{
+  "admitted": 0,
+  "packet": "e15ae5b928b854eef1600ad35d8bf153207f29b2a0d77f3a7238cc87475aea52",
+  "summary": {
+    "existing_hold_records": 6,
+    "existing_review_records": 103,
+    "original_inventory": 1514,
+    "records": 1515,
+    "supplement_only": 1
+  },
+  "training_authorization": false,
+  "uses": []
+}
