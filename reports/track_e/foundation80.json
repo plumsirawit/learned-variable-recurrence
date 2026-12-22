@@ -1,0 +1,134 @@
+{
+  "source": {
+    "admitted": 0,
+    "checksum_sidecars": 0,
+    "delta": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "index": "5b5bf4d496ade70c382081c3e065f3f944228f0d72ce94fd1c3bf5198dcb4729",
+    "library": "900cbcb63d4d9b0ac6570f070f35996289401caf7a263e2214e1173e6927b8b5",
+    "license": "37823cdb626011c7f658442954b53cfca18c34c589c5326d4fe307f1158b1145",
+    "modules": 148,
+    "origin": "FormalizedFormalLogic/Foundation",
+    "project": "Foundation",
+    "release": false,
+    "reviewed": 74,
+    "revision": "9167f2d0e383d5ab6bd2ff4af6d00a4eca893de5",
+    "training_authorization": false,
+    "uses": []
+  },
+  "deliveries": "c3cd9bad6a47eada3f7c3fd26666d03dcba832180ae0910a341ed0e3fa287830",
+  "build": {
+    "admitted": 0,
+    "failures": {},
+    "finished": true,
+    "holds": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "matched": 30,
+    "pilot": false,
+    "planned": 30,
+    "token": "c9cf3734edefac7bfd7c6cf7b4700ee16d853995a6e66e09562ef74de5f01ede",
+    "training_authorization": false,
+    "uses": [],
+    "verified": "4937c776ddbb65804be71cea8a479feaba601a1f09d1ff3bee00d91291caaf39"
+  },
+  "pilot": {
+    "admitted": 0,
+    "failures": {},
+    "finished": true,
+    "holds": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "matched": 1,
+    "pilot": true,
+    "planned": 1,
+    "token": "c9cf3734edefac7bfd7c6cf7b4700ee16d853995a6e66e09562ef74de5f01ede",
+    "training_authorization": false,
+    "uses": [],
+    "verified": "ca4785b84bd523aaf22a63100dd6ad724c2373ac7ca3148649d76f7b1a222a39"
+  },
+  "dependency": {
+    "admitted": 0,
+    "artifacts": "d97ed0021ff33609b87dc3c997735fc3bf83793f5b8d85cb56bffb86f57214cb",
+    "compiled_imports_checked": false,
+    "scope_receipt": "262818555f54fa78c481f5698a11f257eb056201267642e8de8e44b64a29f86f",
+    "source": {
+      "dependency_receipt": "e325900ba4f153664bec35e00b42d9a2b0223b51afdf6596c1fd651d845e039a",
+      "git_blob": "ff72991f27b9fbf2f61b97ad8559b5d247512605",
+      "license": "Apache-2.0",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "origin": "https://github.com/leanprover-community/batteries",
+      "path": "Batteries/Tactic/OpenPrivate.lean",
+      "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "sha256": "a23b6b0464e0afbad1fd643cff532f7fdceea3f8880419c37ae6c80a63e10183",
+      "tree": "1fceef09f70ffdcdd89a125012e862ccd034afd4"
+    },
+    "training_authorization": false,
+    "uses": []
+  },
+  "lanes": {
+    "a": {
+      "pin": "230fd698c857432c137d7066fed387233a9564b1e637f99a69311f480860c98d",
+      "report": {
+        "admitted": 0,
+        "build": "710a8cdc3ecff1b6a9b96120e5671f97d665e37c0c49a363bc7223e394f1356b",
+        "engine": "a6e9507242be2439299ec43c30612a7db0e0fe5f933b36740acb2c7cfa114edc",
+        "finished": true,
+        "grant": "247988588c800f9481f707a5a1840a7a0311435d78a7eceb56b4ab9407f055a5",
+        "inventory": "97a1b3d0000e1460ee54ef6757b1f0a6e27d876373b59419542ed9702f206ed0",
+        "lane": "a",
+        "passed": 33,
+        "release": false,
+        "statuses": {
+          "ok": 12
+        },
+        "submitted": 33,
+        "training_authorization": false,
+        "uses": []
+      }
+    },
+    "b": {
+      "pin": "5c6e214ab6d12707bb73476ee7b201742f80fa3f8d990be3a7369bbc3bd87881",
+      "report": {
+        "admitted": 0,
+        "build": "710a8cdc3ecff1b6a9b96120e5671f97d665e37c0c49a363bc7223e394f1356b",
+        "engine": "13623f6880b380c474f738eb252c93c758b494c0ef055f7fba69c6aead5efe4b",
+        "finished": true,
+        "grant": "247988588c800f9481f707a5a1840a7a0311435d78a7eceb56b4ab9407f055a5",
+        "inventory": "97a1b3d0000e1460ee54ef6757b1f0a6e27d876373b59419542ed9702f206ed0",
+        "lane": "b",
+        "passed": 33,
+        "release": false,
+        "statuses": {
+          "ok": 12
+        },
+        "submitted": 33,
+        "training_authorization": false,
+        "uses": []
+      }
+    },
+    "owner": {
+      "pin": "4885f9ebd30cb09a286fd9e87d43bd84e9b4aceaf3b6b9bff2334dd8697f820b",
+      "report": {
+        "admitted": 0,
+        "build": "710a8cdc3ecff1b6a9b96120e5671f97d665e37c0c49a363bc7223e394f1356b",
+        "engine": "bc4dc4ba634fc6831a894a0a64c80ac2f5111f6c32eebeffa83b17b60ccc9bde",
+        "finished": true,
+        "grant": "247988588c800f9481f707a5a1840a7a0311435d78a7eceb56b4ab9407f055a5",
+        "inventory": "22e0d2174a97e97c8fccf4ceca7201658f5b08c323693720bea9750b8a604075",
+        "lane": "owner",
+        "passed": 33,
+        "release": false,
+        "statuses": {
+          "ok": 12
+        },
+        "submitted": 33,
+        "training_authorization": false,
+        "uses": []
+      }
+    }
+  },
+  "verified_original": 33,
+  "verified_files": 12,
+  "observed_openprivate_imports": 0,
+  "admitted": 0,
+  "uses": [],
+  "teacher": null,
+  "training_authorization": false,
+  "release": false
+}
