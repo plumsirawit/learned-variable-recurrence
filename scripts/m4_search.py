@@ -395,6 +395,8 @@ class Policy:
 
 
 STATS = {}
+GOAL_SEP = "\n\n"    # Programme C (22 Dec): multi-goal serialization. Training goals (allTactics) join goals with "\n";
+                     # historical search used "\n\n". Spec "goal_sep": "\n" matches training; default unchanged (B2, C0).
 EXTRA_LOG = {}       # B2 (22 Dec): optional per-theorem logs (root candidates, alternative closers); search unchanged
 
 
@@ -410,7 +412,7 @@ def replay(R, rebuild, tr, goal=None):
         r = R.tactic(ps, tac); STATS["replay_calls"] += 1
         if "error" in r or "proofState" not in r:
             return None
-        ps = r["proofState"]; g = "\n\n".join(r.get("goals") or [])
+        ps = r["proofState"]; g = GOAL_SEP.join(r.get("goals") or [])
     if goal is not None and tr and g != goal:
         STATS["replay_mismatch"] = STATS.get("replay_mismatch", 0) + 1
         return None
@@ -513,7 +515,7 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
                     others.append({"node": nid, "tac": tac, "logp": l, "kind": "no_goals_incomplete",
                                    "status": str(r.get("proofStatus"))[:200], "t": tl, "seq": STATS["run"]})
                 continue
-            g = "\n\n".join(r["goals"])
+            g = GOAL_SEP.join(r["goals"])
             if g in seen:
                 STATS["dup"] += 1
                 if nodes is not None:                 # executed call whose result duplicates a seen goal
@@ -553,7 +555,9 @@ def verify(rel, lines, pos, end, tactics):
 
 
 def main():
+    global GOAL_SEP
     sp = SPEC
+    GOAL_SEP = sp.get("goal_sep", GOAL_SEP)
     thms = [json.loads(l) for l in open(DS / sp.get("thms", "test_theorems.jsonl"))]   # P1: train/dev lists
     if sp.get("only"):                         # optional subset: jsonl of {"file", "decl_line"} (contention rerun)
         keep = {(d["file"], d["decl_line"]) for d in map(json.loads, open(sp["only"]))}
