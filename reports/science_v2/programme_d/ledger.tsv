@@ -1,2 +1,6 @@
 # Programme D resource ledger (cap 4 CPU core-h, max 2 concurrent cores, 0 GPU-h; through 24 Dec 23:59 CET)
 date	item	cpu_core_h	cum_cpu_core_h	gpu_h
+2026-12-22 19:53	pd_tests.py (twice, 1 core)	0.01	0.01	0
+2026-12-22 19:53	synth v1 smoke (250 steps)	0.04	0.05	0
+2026-12-22 19:53	synth v1 wave seed 1 (rln, mom; 2 cores, 1218 s)	0.67	0.72	0
+2026-12-22 19:53	note: second pd_tests run (12 s) overlapped the wave: 3 cores briefly, above the 2-core cap	0.00	0.72	0

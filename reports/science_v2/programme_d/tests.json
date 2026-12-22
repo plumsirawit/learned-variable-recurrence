@@ -1,0 +1,38 @@
+{
+ "init_equivalence_maxabs": {
+  "mom_r1": 0.0,
+  "mom_r3": 0.0,
+  "mom_r8": 0.0,
+  "gate_r1": 0.0,
+  "gate_r3": 0.0,
+  "gate_r8": 0.0,
+  "hist_r1": 0.0,
+  "hist_r3": 0.0,
+  "hist_r8": 0.0,
+  "inj_r1": 0.0,
+  "inj_r3": 0.0,
+  "inj_r8": 0.0
+ },
+ "gradcheck": {
+  "rln": true,
+  "mom": true,
+  "gate": true,
+  "hist": true,
+  "inj": true
+ },
+ "causality_maxabs_leak": {
+  "rln": 0.0,
+  "mom": 0.0,
+  "gate": 0.0,
+  "hist": 0.0,
+  "inj": 0.0
+ },
+ "params_5M": {
+  "rln": 5072960,
+  "mom": 5072961,
+  "gate": 5073921,
+  "hist": 5278080,
+  "inj": 5073280
+ },
+ "params_5M_mom_channel": 5073280
+}
