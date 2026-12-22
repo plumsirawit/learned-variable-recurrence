@@ -1,0 +1,43 @@
+{
+  "admitted": 0,
+  "manifests": {
+    "classfieldmemoryrecovery": {
+      "proof_supervision": "02da430a54c95320da865fc0f61f7b70c09d9be66abfdb32f87fb5b6ea085a5a",
+      "source_lm": "3049657091da13b6afce51becce6b3d010eba3397f04cb37f43b553f12764b62"
+    },
+    "classfieldrecovery": {
+      "proof_supervision": "c265f03982f1e6e1ccb9b9afb0d33f61ca5bf1f206bedf9002dde4d3289edf03",
+      "source_lm": "ed1b7c1f4058a7ea9e52ec781a2f6f782e8991060fe440bdd7b43970b2144b1c"
+    },
+    "differentialadditional": {
+      "proof_supervision": "c129aa554a1614e9ee83e69072640e5ed074cc412e0c222c0eca92459c78f50b",
+      "source_lm": "0651e04157cf87eb7e79792cefc84a84e07a20853710d4f06393fd93bd4050d4"
+    },
+    "differentialfinalbreadth0": {
+      "proof_supervision": "55a5a9022ac83459838733e93e4bc9c596a485b7581e42e6ed68fac2aff9a7ef",
+      "source_lm": "34d53095e44f9caf9205f05055b760ade5d8d49c5ccf81a6edd19ef16b6295d7"
+    },
+    "differentialfinalbreadth1": {
+      "proof_supervision": "9565f428208550e09e5f153124de579d282af4de189a8eff00f5a2f9a5d8fc4a",
+      "source_lm": "2155ca2e9bdb1b3e6aaaae84179d2beb00c632d787ff6d0fba71141b9d3a874d"
+    },
+    "differentialfinalbreadth2": {
+      "proof_supervision": "1d5bb7d7b3adee506b0526e1547a6a4f8ea6cf18f766631a109d3b639b1a32b0",
+      "source_lm": "6bf4250ba1328574a503b945c1f681f8b2fb9ada63b0b43156b2d8a4825fd039"
+    },
+    "geometrymemoryrecovery": {
+      "proof_supervision": "4152ba3f75b0da9197de8233b10e6e8599de5655e9ed68b0299f811cbac7b742",
+      "source_lm": "e8c37d09f0c591516c0236dba5a3c5282e1f30a1a2d2e1ed1d7e489a27a9dd46"
+    },
+    "infogeometrypilot": {
+      "proof_supervision": "75deee387fd086cb5200efbba6072a681513a151a98748e74beb5e6644e60041",
+      "source_lm": "8178b78eead3d713cf9e671848a44427367963d3757679cd951188a3f9ff795a"
+    }
+  },
+  "positive": 6867,
+  "producer": "0ba078552e916c748c24edd65b9de28110c38f2a",
+  "publication": false,
+  "register": "51eaa9311b514b123208ab8c326b5ac5d86c87bd0a5ceec0eb0cfc4d797e3ef2",
+  "training": false,
+  "uses": []
+}

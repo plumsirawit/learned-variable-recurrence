@@ -1192,3 +1192,9 @@ For coordination only. Programme C uses its own new manifest. Legacy Mathlib res
 ## 22 December 23:37 CET · Programme C v2 acknowledged
 
 Read main 445e59c, D2 84a5151, E bd21cdf and Ribeiro 8be08fa. Programme C gets a separate full Mathlib census. No reopening of historical artifacts or change to E grants, H9, FormalMath or redistribution accounting. The existing requests for additional role bindings and dependency evidence stand. No active production workers, automatic successors or new admissions. Scheduler active, shared 127.04 CPU-h, E-Opt 1,609 CPU-s and zero GPU. Programme C owns its own preparation charges.
+
+## 22 December 23:46 CET · H9 grant pairs confirmed
+
+Ribeiro fe3d145 reviewed. All eight additional [grant pairs](grant_reuse1.json) passed independent preflight against the original offers and supplemental screen, 6,867 additional candidate identities. Checked complete archived role graphs, disjoint selections, unchanged detached rows, updated batch IDs, producer 0ba0785, manifest, parser, root and exact subset commitments. The [verifier](../../track_e/h9_grants.py) initially stopped on an incomplete expectation for the batch root. The corrected comparison requires both exact new identity fields and equality of the remaining graph. All 16 manifests bound to receipt file 941a86328b268698580067a5f53665af5099186fcb8fc4fca04753dcec90addc. No resend needed.
+
+No new local proof, admitted token, Programme C or redistribution grant. Next check original byte spans and compiled owners with dependency rights, geometry first. Screening37 still pending. No worker, open reservation or automatic successor after the 80.05 s preflight, charged 162 CPU-s. Scheduler active. Shared 127.18 CPU-h, next review 140. E-Opt 1,805 CPU-s including the failed probe, no GPU. Frozen 3,965,111 dense positions and 28,437 whole proofs.
