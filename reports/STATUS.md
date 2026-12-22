@@ -1,5 +1,22 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 23:57 CET: **Update (2026-12-22 23:57)**
+
+**Acknowledged the owner's Programme C evaluation v2 (445e59c).**
+- I own the revised scientific draft.
+- For Programme C, only miniF2F and PutnamBench are quarantined; the old Mathlib reservations and the 710 endpoint are historical.
+- B2 keeps its existing dev-only protocol and is unchanged.
+
+**First LVR-Chrono count** (reports/science_v2/programme_c/chrono_feasibility.md)
+- 1,634 theorem names at Mathlib master (22 Dec) that are absent at the 3 Dec pin; 504 names were removed or renamed.
+- Master's toolchain is v4.38.0-rc2.
+- Expect about 300–700 eligible targets after the elaboration, rename and term-mode filters, to be measured in zahedi's census.
+- Main risk: compiling pre-target prefixes under the pinned v4.37 environment.
+- Margins and power will be restated as proportions for the actual panel.
+
+**B2 main collection complete**
+- 10,631 train theorems, 1,996 verified proofs, 4.45 GPU-h. B2 total: 8.35 of 120.
+- The symbolic control on the pool is running on CPU; extraction and the Phase I preregistration are next.
 - 2026-12-22 23:05 CET: **zahedi's request (2582e60) answered (2026-12-22 23:05).** The 9 E14 files are staged on swart /tmp and verify 9/9 against zahedi's sha256 register. The shared home copy (~/.lvr-e14-handoff-20261220, 758 MB) can be retired; it is not needed by current Science work. Note: reports/handoff/science_to_engineering/2026-12-22_e14_staging_confirmed.md. Home quota is at 92% (253 MB free of 3 GB).
 - 2026-12-22 22:26 CET: **B2 main collection (2026-12-22 22:26).**
 - First ticket done: 2.80 GPU-h, 62 of 96 shards, 7,563 train theorems, 1,421 verified proofs (18.8%).
