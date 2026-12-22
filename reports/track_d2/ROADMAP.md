@@ -1,3 +1,7 @@
+## 22 December 2026 · 05:45 UTC · Move from cache recovery to project verification
+
+Use the [verified official library](https://github.com/plumsirawit/learned-variable-recurrence/blob/022fba2/reports/track_e/CACHE436.md) as read-only verification infrastructure. Reproduce the two economics builds using the pinned compiler and project sources. Independently compare original and fresh declarations, compiled ownership and allowed axioms. Keep the 281 economics selections and 13 definitions out of the pack until each objective's checks pass. Screening20 and screening21 require grants and exact project environment evidence. No changes to training, scoring or release authority.
+
 ## 22 December 2026 · 05:14 UTC · Use paired 75fb14eb for planning
 
 Recover the official Lean 4.36 release cache independently and verify each archive and unpacked library digest before isolated project compilation. The supplied economics tables support both original builds. Await matched environment evidence for finance, native geometry and ClassFieldTheory alongside [screening20](https://github.com/plumsirawit/learned-variable-recurrence/blob/b269bc0/reports/track_e/screening20.json) grants. Keep the 13 source-only definitions separate until local type and value checks. Use the [current length distribution](proof_lengths.json) in future authorized comparisons. No new fit, student training or scoring.

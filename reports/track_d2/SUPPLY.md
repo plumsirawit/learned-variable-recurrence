@@ -2,6 +2,10 @@
 
 22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/2f5254e/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
+## 22 December 2026 · 05:45 UTC · Two more cohorts screened
+
+[Screening21](https://github.com/plumsirawit/learned-variable-recurrence/blob/ad0be38/reports/track_e/screening21.json) retained 509 of 3,195 across geometry and ClassFieldTheory. Combined with screening20, 1,407 of 7,738 proposals await detached grants and local verification. This adds zero admitted positions. The 281 economics selections and 13 definitions remain separate. The [official cache](https://github.com/plumsirawit/learned-variable-recurrence/blob/022fba2/reports/track_e/CACHE436.md) is for verification only. Both previous snapshot manifests match, with 244 chunks each. Growth estimates below remain conditional on verified admissions.
+
 ## 22 December 2026 · 05:14 UTC · Screening19 packed
 
 Snapshot `75fb14eb` has **3,417,111 dense content positions**, 48,702 structural types, 24,139 whole proofs, 20,069 distinct answers and 1,169,444 answer positions before EOS. Structural types are a proxy for families. The 12,095 external declarations carry separate source and proof grants and count only once toward dense supply. No transitions admitted. No new synthetic or teacher data.

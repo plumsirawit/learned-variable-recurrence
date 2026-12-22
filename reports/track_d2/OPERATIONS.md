@@ -1,3 +1,9 @@
+## 22 December 2026 · 05:45 UTC · Screening21 and offline cache recovery
+
+Two private payloads, eight objects, 34,738,102 bytes. A total of 3,195 original candidates entered two isolated comparison jobs lasting 26.74 seconds together. Independent selections took 3.92 seconds, agreed on 509 positives and preserved every previous commitment. 2,686 remain quarantined. All 509 retained families were audited automatically. No manual exposure or protected scoring. [Custody receipts](exposure2.json) · [Transport and dependency provenance](lineage.json).
+
+Follow the [consumer runbook](https://github.com/plumsirawit/learned-variable-recurrence/blob/022fba2/reports/track_e/CACHE436.md). The 12-archive pilot resumed to all 9,117. Two checks of the 118,521 files matched, excluding 234 producer cache utility files absent from the official archives. Both originally supplied economics inventory subsets matched. The first real-number test returned a deprecated import warning and failed the clean-output check. Its replacement passed. All 64 E and 115 D2/F tests passed. No new pack or GPU charge.
+
 ## 22 December 2026 · 05:14 UTC · Renewed transport, screening20 and 75fb14eb
 
 Six delivery hashes are in external_68 of [lineage](lineage.json). The transport verified 56 objects. Only revised ClassFieldTheory was offered. Three isolated comparisons took 24.77 s and two independent selection passes took 3.92 s. Selection digests agreed including all prior commitments. Automated audits covered 566 families. [Exposure register](exposure2.json) records zero manual pairs or scores. No model inputs from screening.
