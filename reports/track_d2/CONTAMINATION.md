@@ -1,3 +1,7 @@
+## 22 December 2026 · Separate synthetic adapter
+
+[Exposure receipts](exposure2.json) include the six corrected E cohorts and a separate Track F branch off the 51-cohort selection. The [one-way export](../../track_d2/f_intake.py) binds the verified training-only cohort. The [statement adapter](../../track_d2/custody/synthetic.py) receives only immutable heads and anonymous commitments, with no benchmark mount. It uses a disposable declaration wrapper for type elaboration and a fixed parser placeholder for surface extraction. Neither participates in proof verification. The actual references passed fresh Init-only checks. No external dependencies or supplied theorem names beyond Init and local premises. The existing comparator receives only keyed features. Both positive selections must agree. No screening information in generation, teacher or student inputs. No manual inspection or protected scoring.
+
 # Recurring answer-free contamination screen
 
 The owner designated the current zahedi operator as D2 and E screening custodian and technical administrator on 21 December 2026. The earlier [one-shot scope](pilot_scope.json) and signed pilot fixture are historical only. This replaces appointment, machine, seven-day, one-run, size and per-batch approval conditions. No authority to score, select a model, optimize on protected results, train or release weights.

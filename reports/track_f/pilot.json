@@ -1,0 +1,188 @@
+{
+  "schema": "track-f/pilot-1",
+  "revision": "cb0789652e47142e3dc9e5a86f169c9b0c756a32d2a0834fcc27f91112c8231f",
+  "review": {
+    "plan": "46567c3f9cb8accfdda1f5d1fb6af101345c3ca3ab3dd4e2dbd39fa541c99908",
+    "rows": "3900507f8f739e277b3fb88aa6e39da19f684d9e5e45e3590ade224ca83665ab",
+    "compact": "d1062a3c936970099e271cfc6149bbd7ae4ac226b5644e846d8e1813090fa5c4",
+    "controls": "aa1de0e805c3c2a788c8ecc480022e27f4a49a7377c4a5f985f71c20e480baf0",
+    "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "review": "c894c2b8ff3a66c7d4a871db64e28807a9581aff32116cc8cdec942fda1a1aae",
+    "projection": "3efd6c95200b59e572a952415a42d8161defa2535b34c74ddae40311ddfa8ce2",
+    "groups": {
+      "adj": {
+        "records": 16,
+        "input": 2570,
+        "answer": 1631,
+        "previous_answer": 3968
+      },
+      "fold": {
+        "records": 7,
+        "input": 940,
+        "answer": 1516,
+        "previous_answer": 2110
+      }
+    },
+    "distinct_answers": 23,
+    "candidate_only": true,
+    "teacher": null,
+    "release": false,
+    "training_authorization": false,
+    "uses": []
+  },
+  "source": {
+    "credit": "Project-original Codex assisted formal constructions",
+    "license_basis": "Owner-directed original work, internal GREEN candidate only",
+    "external_content": [],
+    "modifications": "Shortened derivations, kept one verified proof per selected head",
+    "split": "SHA-256 track-f/v1/ plus generator family before rendering",
+    "reserve": 14,
+    "student_visible": false
+  },
+  "environment": {
+    "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+    "imports": [
+      "Init"
+    ],
+    "toolchain": "lean-4.37.0-rc2-linux",
+    "compiler_rights": "Separate Lean software and library terms",
+    "tokenizer_parent": "D2 screened v7 measurement only"
+  },
+  "screening": {
+    "exposures": "../track_d2/exposure2.json",
+    "entry": "synthetic_first",
+    "scope": "immutable candidate statements only",
+    "manual_pairs": 0,
+    "scoring": false
+  },
+  "attempts": [
+    {
+      "admitted": 0,
+      "metrics": {
+        "adj": {
+          "answer": 5132,
+          "beyond_answer": 3968,
+          "beyond_controls": 16,
+          "distinct_answers": 21,
+          "families": 21,
+          "input": 3438,
+          "outcomes": {
+            "grind": {
+              "ok": 5,
+              "rejected": 16
+            },
+            "reference": {
+              "ok": 21
+            },
+            "simp": {
+              "rejected": 21
+            }
+          },
+          "verified": 21
+        },
+        "fold": {
+          "answer": 3284,
+          "beyond_answer": 3284,
+          "beyond_controls": 13,
+          "distinct_answers": 13,
+          "families": 13,
+          "input": 1567,
+          "outcomes": {
+            "grind": {
+              "rejected": 13
+            },
+            "reference": {
+              "ok": 13
+            },
+            "simp": {
+              "rejected": 13
+            }
+          },
+          "verified": 13
+        }
+      },
+      "plan": "46567c3f9cb8accfdda1f5d1fb6af101345c3ca3ab3dd4e2dbd39fa541c99908",
+      "reserved": 14,
+      "rows": "3900507f8f739e277b3fb88aa6e39da19f684d9e5e45e3590ade224ca83665ab",
+      "uses": [],
+      "receipt": "1032becb2cb4b30b99433826e8315010f7130d6f97e34558fd7a5d859973ce54"
+    },
+    {
+      "admitted": 0,
+      "metrics": {
+        "adj": {
+          "answer": 0,
+          "beyond_answer": 0,
+          "beyond_controls": 0,
+          "distinct_answers": 0,
+          "families": 21,
+          "input": 0,
+          "outcomes": {
+            "grind": {
+              "ok": 5,
+              "rejected": 16
+            },
+            "reference": {
+              "rejected": 21
+            },
+            "simp": {
+              "rejected": 21
+            }
+          },
+          "verified": 0
+        },
+        "fold": {
+          "answer": 474,
+          "beyond_answer": 474,
+          "beyond_controls": 6,
+          "distinct_answers": 2,
+          "families": 13,
+          "input": 627,
+          "outcomes": {
+            "grind": {
+              "rejected": 13
+            },
+            "reference": {
+              "ok": 6,
+              "rejected": 7
+            },
+            "simp": {
+              "rejected": 13
+            }
+          },
+          "verified": 6
+        }
+      },
+      "plan": "ce0ea530d10f7e88a46af809f0470dd88659e904e9c78d00dceca2bc5d10c142",
+      "reserved": 14,
+      "rows": "1a8077505fc5e58f0331b3b1fd26545820dac922ad80d2ea707c9aa21fec6b6f",
+      "uses": [],
+      "receipt": "1724864c0dad3ce20967676371fe86a4a140d5c4a8e7950578cb14e4a6d634d4"
+    }
+  ],
+  "teacher_comparison": {
+    "repository": "Goedel-LM/Goedel-Prover-V2-8B",
+    "license_declared": "Apache-2.0",
+    "terms_receipt": "93acf6260300f969d1fac1e92d9f10cae70183aa2e937ad4a82c518402bfeeb5",
+    "model_base": "Qwen/Qwen3-8B",
+    "use": "private offline comparison only",
+    "accepted": 0,
+    "code": "49ef9dc593198cc1de2a5b0a9a2a734bf0cbb875e694531986ec75ccf7756f54",
+    "dtype": "bfloat16",
+    "greedy": true,
+    "limit": 256,
+    "model": "dfd02e6271a58375dfbf3ece0175277cf6b6a89a",
+    "panel": "e89c35449db2ad2f1e763e909633c77d080de36e46c3590f36a0049cedd59128",
+    "release": false,
+    "terms": "7e8b4af190422c27887013428c2cf96cb4bf25ba7245ae2cfa0c154115640d73",
+    "training_authorization": false,
+    "uses": [],
+    "raw_sha": "8ffe30eb1e5cd2bd1cf5597b649a9a1b180315201b3d9508b0f07a51b8a509af",
+    "repair_sha": "99c5383540719e1ffa90ce4396ec6a26b29b2e4fcd36f04e53705e717867d1cc"
+  },
+  "synthetic_corpus_parent": null,
+  "admitted_to_pack": 0,
+  "new_weights": null,
+  "release": false,
+  "training_authorization": false
+}

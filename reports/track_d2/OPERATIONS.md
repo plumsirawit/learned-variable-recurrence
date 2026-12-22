@@ -1,3 +1,9 @@
+## 22 December 2026 · 01:03 UTC · Synthetic controls and scratch adoption
+
+[Track F report and costs](../track_f/RESULTS.md). All pilot jobs finished, no GPU work queued. Empty context released by voluntary peer yield. No job or scheduler settings changed. A formatter stalled after writing files and left idle workers. Interrupted only our formatter and used in-process formatting afterwards. D2 discovery required explicit module paths. All 105 D2/F and 47 consumer tests passed. Keep pilot outputs frozen. No 21 December queue restarts.
+
+Three scratch shipments contained 15 objects, 139,386 bytes in total. All transport, inner manifest and original payload commitments agreed. Replayed 51 new selections twice and requested four role pairs. The one received horizontal role pair reproduced in both exports. Rebuilt the paired snapshot in 12.51 and 12.69 s with 38.01 CPU seconds combined. Both views and proof lengths agree. [Ledger](ledger.tsv) includes failed and corrected runs. No synthetic or teacher outputs in this snapshot.
+
 ## 22 December 2026 · 00:41 UTC · Scratch route open
 
 The producer's independently published metadata digest bound the full response SHA-256. It matched the private reply and the challenge echo was byte-identical. Requested a correction to a separate truncated summary digest. [Receipt and protocol](https://github.com/plumsirawit/learned-variable-recurrence/blob/f562b45/reports/track_e/TRANSPORT.md). Accept only bounded deliveries with published pins through the guarded receiver. Keep direct SCP disabled until an approved identity is available and a fresh strict probe passes. The failed attempt received zero bytes. Preserve all originals. The compute allocation and scheduler are unchanged.

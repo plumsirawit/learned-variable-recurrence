@@ -2,7 +2,7 @@
   "eos_in_budget": true,
   "groups": {
     "all": {
-      "labels": 602756,
+      "labels": 602780,
       "labels_in_over_1024": 1418,
       "labels_in_over_128": 123566,
       "labels_in_over_256": 44959,
@@ -12,7 +12,7 @@
       "over_2048_context": 0,
       "over_256": 120,
       "over_512": 14,
-      "records": 19727
+      "records": 19728
     },
     "direct": {
       "labels": 401188,
@@ -39,6 +39,19 @@
       "over_256": 4,
       "over_512": 0,
       "records": 19
+    },
+    "horizontal_mathlib": {
+      "labels": 24,
+      "labels_in_over_1024": 0,
+      "labels_in_over_128": 0,
+      "labels_in_over_256": 0,
+      "labels_in_over_512": 0,
+      "over_1024": 0,
+      "over_128": 0,
+      "over_2048_context": 0,
+      "over_256": 0,
+      "over_512": 0,
+      "records": 1
     },
     "long_lean": {
       "labels": 6247,
@@ -109,6 +122,6 @@
   "pre_holdout": true,
   "release": false,
   "scoring": false,
-  "snapshot": "bda791e57ff478b79a65bd77637af74aea23288cca0798a5305e575513cb0258",
+  "snapshot": "e247a56075362aba013a738882dd0720921b7a9e8dc9ba87b20d5220f0906eca",
   "training": false
 }

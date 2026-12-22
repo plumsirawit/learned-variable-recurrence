@@ -1,3 +1,7 @@
+## 22 December 2026 · 01:03 UTC · D2 and F in parallel
+
+Use [e247a560](SUPPLY.md) for D2 planning only. Reconcile the 51 pending proofs on grant delivery. The [first synthetic comparisons](../track_f/RESULTS.md) favor constructive search over more whole-proof teacher sampling. Test witness graphs before increasing volume. Keep real jobs, pending decisions and remaining budget in the next handoff. The half-hour scheduler remains unchanged.
+
 ## 22 December 2026 · Concurrent D2 and Track F
 
 The director authorized [synthetic formal mathematics](../track_f/PLAN.md) on this branch alongside D2 and external Track E integration. Start with bounded constructive and symbolic comparisons. Measure incremental value before expanding eligible local teacher inference. Split generator families before rendering. Keep generation entirely independent from custody and rejection information. Maintain separate provenance, costs and admission for synthetic outputs. GREEN, strict F2, existing CPU and GPU ceilings, deadlines, STOPs, unchanged scheduler and historical evidence apply. No student training, scoring, release, paid work or new agents.

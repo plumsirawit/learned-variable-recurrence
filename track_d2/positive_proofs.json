@@ -1,5 +1,5 @@
 {
-  "consumer": "6c0e51e7f0d75c1f83857240d79b82983db63270a56d761e01d080c386fb0aa2",
+  "consumer": "e43a2188ddea067ef33fdf1bd251b8024827f6f2519b4af4904fbab4d3b6d6ea",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -330,12 +330,22 @@
       "key": "source_extralane5",
       "commitment": "58c8e8f2d16ad33699fe072801416d42945488f60273e4e09bffad4d411fc8aa",
       "pin": "e9b134154cc25392ad9eed4bf5fb61ccd8f351a08b77da92a560c58af4fb26db"
+    },
+    "horizlane1": {
+      "key": "proof_horizlane1",
+      "commitment": "9d279db102a9be1319ca35685eb92a4cd762c8084192bf149e63e38c1dab2e10",
+      "pin": "a0cbd03f6bd07a7876d8de245310de0faf70802952fdf00a0710bc8d850261dc"
+    },
+    "source_horizlane1": {
+      "key": "source_horizlane1",
+      "commitment": "5118cf6ed6be2415636404bafe31c23d87f1f366e8480f3f1b22ab6c0bbab9d2",
+      "pin": "c25b1e38a13475a1f4ef5549b4271f8b0a2ee9717aa204f042c381e660ace8d4"
     }
   },
-  "previous_parents": 63,
-  "previous_prefix": "c325e0059a6154d68a8544de1a98bf12daa984739ec1d913d2120920c3efe88c",
+  "previous_parents": 67,
+  "previous_prefix": "ba0981d733f9bd1b63938d51ee9c61e772e16aa6eb8afaada38c0b026da40bb6",
   "stores": [
-    "scale_u",
-    "scale_v"
+    "scale_w",
+    "scale_x"
   ]
 }

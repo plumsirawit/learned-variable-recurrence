@@ -2769,6 +2769,79 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    {
+      "job": "ffirst_a",
+      "task": "synthetic",
+      "start_utc": "2026-12-22T00:52:36+00:00",
+      "end_utc": "2026-12-22T00:52:40+00:00",
+      "exit": 1,
+      "audit": "14180a788b1915a674c303922bf8acd01a2df496d25e17bbdf4c825a6b8ede3c",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "fsecond_a",
+      "task": "synthetic",
+      "start_utc": "2026-12-22T00:52:57+00:00",
+      "end_utc": "2026-12-22T00:53:02+00:00",
+      "exit": 0,
+      "audit": "5010028679a7c279abeeeaebc53445658d7947e1ad4252b503838d5cbbd92a96",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "ffirst_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T00:53:02+00:00",
+      "end_utc": "2026-12-22T00:53:13+00:00",
+      "exit": 0,
+      "audit": "a55f3e860294fbd780ff6cb0be64630fed99d2d7149523c4c985fce421a08134",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "fselect_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T00:53:13+00:00",
+      "end_utc": "2026-12-22T00:53:16+00:00",
+      "exit": 0,
+      "audit": "6e93cc2747d477858e78c65e7c7569ce8eceef8416098ab14adc99c700c08068",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "fselect_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T00:53:13+00:00",
+      "end_utc": "2026-12-22T00:53:16+00:00",
+      "exit": 0,
+      "audit": "5dd64263480b2adf2130a7a00203e7cadd04aeb30028cdb0823ebef46714c3b4",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
-  ]
+  ],
+  "synthetic_first": {
+    "receipt": "6f8f02d9767ab833cbc92407b0aa8fa475e0a1ac4a47da99a1b5ea06e7836d39",
+    "candidate": "135f46de65a7af336b26c3ec7d00932fc72d0cd7e6de5c344af9e3c1c880b90d",
+    "audit_families": 34,
+    "audit_members": 34,
+    "objectives": {
+      "proof_supervision": {
+        "screen_negative": 34
+      }
+    },
+    "negative_families": 34,
+    "manual_pairs": 0,
+    "scoring": false,
+    "model_uses": [],
+    "selection": "02ecaba6d30376d74e5c04898216906682e9f28ee3eec8d3400390ecc5db3867",
+    "retained": 34,
+    "training_authorization": false
+  }
 }

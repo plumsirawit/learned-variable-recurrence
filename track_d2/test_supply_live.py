@@ -139,3 +139,19 @@ class QuarantineAudit(TestCase):
         original = {v["manifest"] for v in receipt["files"].values()}
         self.assertTrue(original.isdisjoint(load(Path(__file__).parent / "custody/offers.json")))
         self.assertTrue(original.isdisjoint(v["pin"] for v in store.OFFERS.values()))
+
+
+class SyntheticSeparation(TestCase):
+    def test_corrected_registry_and_external_views(self):
+        from .supply_live import pending_math, store, load
+
+        reports = store.ROOT.parent / "lvr-track-e/reports/track_e"
+        if not (reports / "screening12.json").exists():
+            self.skipTest("requires companion E worktree")
+        graph = load(reports / "lineage.json")
+        r = graph["screening12"]
+        self.assertEqual(
+            pending_math(load(reports / "screening12.json"), r, r["vocab_measurement"]),
+            Counter(records=51, input=2378, answer=1286),
+        )
+        self.assertFalse(any("synthetic" in k for k in store.OFFERS))
