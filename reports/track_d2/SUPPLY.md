@@ -4,7 +4,7 @@
 
 ## 22 December 2026 · 05:45 UTC · Two more cohorts screened
 
-[Screening21](https://github.com/plumsirawit/learned-variable-recurrence/blob/ad0be38/reports/track_e/screening21.json) retained 509 of 3,195 across geometry and ClassFieldTheory. Combined with screening20, 1,407 of 7,738 proposals await detached grants and local verification. This adds zero admitted positions. The 281 economics selections and 13 definitions remain separate. The [official cache](https://github.com/plumsirawit/learned-variable-recurrence/blob/022fba2/reports/track_e/CACHE436.md) is for verification only. Both previous snapshot manifests match, with 244 chunks each. Growth estimates below remain conditional on verified admissions.
+[Screening21](https://github.com/plumsirawit/learned-variable-recurrence/blob/ad0be38/reports/track_e/screening21.json) retained 509 of 3,195 across geometry and ClassFieldTheory. Combined with screening20, 1,407 of 7,738 proposals await local verification. The first 122 geometry selections have paired grants. The other 1,285 still await grants. This adds zero admitted positions. The 281 economics selections and 13 definitions remain separate. The [official cache](https://github.com/plumsirawit/learned-variable-recurrence/blob/022fba2/reports/track_e/CACHE436.md) is for verification only. Both previous snapshot manifests match, with 244 chunks each. Growth estimates below remain conditional on verified admissions.
 
 ## 22 December 2026 · 05:14 UTC · Screening19 packed
 

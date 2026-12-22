@@ -7440,6 +7440,25 @@
     },
     "uses": [],
     "training_authorization": false,
-    "release": false
+    "release": false,
+    "first_roles": {
+      "transport": "693aaecc5b65d27a527d7ad40434c03c91ddc931ecd127956223e49caf38d5c7",
+      "screen": "4ab16c5a8e12c12c49d090f05d18f3a504a7ee4c234429f0aebfbcc61a4f0048",
+      "producer": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
+      "register": "f79728ff5f54e46e272b8823affc16c8e7b351630b8222276a7db400366d2930",
+      "subset": "38ff8c820890bd89b782c94804fbf097b0a4fb62169941e555ef8389ad7f740a",
+      "manifests": {
+        "proof_supervision": "7314bfab9bcd4ce2cca34893a1c8b00f2315c585040ba2f3740e574310414518",
+        "source_lm": "95fab9ec7559c92e6a2f0eb550718dac5adfd9d1b425860bf80c6b5fb6700c18"
+      },
+      "offered": 906,
+      "selected": 122,
+      "library": "d038fb06b823bc1277208090d2ae8ec91191f62613a2631f829f88abd0815da5",
+      "admitted": 0,
+      "uses": [],
+      "training_authorization": false,
+      "release": false
+    },
+    "role_consumer": "e09989e"
   }
 }
