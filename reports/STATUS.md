@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 18:00 CET: **B2 G0 passed** (2026-12-22 18:00; reports/science_v2/B2_G0.md).
+- Eval: D4 131/131 at 32 expansions, 0 clock cuts, seeds verified.
+- Collection pilot: 104 theorems with proofs (56 beyond symbolic) and 127 states with ≥ 2 verified positives (human ∪ found).
+- Design change: collect at 16 expansions (82% of proofs, ~1.4× yield per GPU-h), one seed over 12,000 train theorems (816 files), 3 chunks concurrent.
+- Queued behind wave 3 (sample-seed-12 evals); cap 10 GPU-h.
 - 2026-12-22 16:55 CET: **B2 P0 progress (2026-12-22 16:55):**
 - **P0.2 baseline (D4 seed 1, sample seed 11):** 131/710 at 32 expansions with the 600 s clock; 0 clock cuts; mean 115 s, 27.4 expansions, 198 Lean calls per theorem. C0's S3 at 120 s gave 133/130. 60 proofs beyond the symbolic control (80); union 140.
 - **P0.4 collection pilot, seed 21:** 87/456 train theorems verified, 46 not solved by symbolic search. Found-only positive sets rarely have ≥ 2 members (13 states). With human tactics at exactly matching states (also verified), 85/147 states have ≥ 2 positives, so the extractor now joins them (B's positives = human ∪ found).
