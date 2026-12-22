@@ -12012,5 +12012,437 @@
     "training": false,
     "release": false,
     "teacher": null
+  },
+  "source_verification_84": {
+    "registry": "69a4d1903d30716232b24a1dab5dff153239230ebc126dcee68893f208e7825b",
+    "grant": {
+      "admitted": 0,
+      "grant": "280ecb24923368f2cfb9e1f5ee7f61e762d343de8dfcdf6c7043e2a7c6ac5586",
+      "manifest": "171f6bffc6129f4fb11d5695220c667971219d23479fa9b061578c1d6e020c44",
+      "positive_return": "f402e83b9a1734d1791545016add1e84f4d5a153702161a033a27208a5ee4fab",
+      "producer": "457818746707bed2935b423c2ef1a4cd15dd0c38",
+      "release": false,
+      "roles": {
+        "proof": 0,
+        "segment": 0,
+        "source": 117,
+        "statement": 0,
+        "transition": 0
+      },
+      "source_only": true,
+      "training_authorization": false,
+      "transport": "74461511520adb13f0e900ab6c9aaf606229654ec38b6598117eb85527800104",
+      "uses": []
+    },
+    "pins": {
+      "source": "e24e261bfe131c3d88c87a77dab0f70ab4379272c5b9b7f2412f28e943f4749f",
+      "owner": "f26137e93b83de1583c4a0dfbb9a9d28de0669c0b993bd3c07f92d542ace4489"
+    },
+    "closures": {
+      "a": "ecab5a405c72bfffb28fc855bff967b4d1775f9937bec8b8128aaada758a0c88",
+      "b": "4083d052dc51dd7165a4a16063d9f6046058074e419645f2def4cae45df5cb29"
+    },
+    "roles": {
+      "source_foundationexpansiondefinitions": "2becee9acb8bf88314557858453348c42f3efcb0dc3907c6f9302eefbddc2592"
+    },
+    "intake": "4f44ab533b50b2ae27a480151aadf1f7018dc3256c0f9df9b5b180aad2fa405a",
+    "source_only": true,
+    "training": false,
+    "release": false,
+    "teacher": null,
+    "software": {
+      "definitions84.py": "e155f2f80ee2d630b497b059b60e4d485d8f926b5784d6075c5085b1d1112ede",
+      "definition_check84.py": "4ea6320359400f18910bceb77b677809cfe54d0f9b7294b4ce67d69258dd4517",
+      "definition_owner84.py": "d611855849f5a690f374ea266cb53d6fe3d9c5649449c86376850e67e9035c5d",
+      "definition_closure84.py": "dad997b105d7b4d0a18e671de0f5b58023fee69d24ec220199a5b987ebd49c5a",
+      "definition_export84.py": "52a101b530004504905a20a9bce91f447970966fbacb891e3db88921d679e05a",
+      "DefinitionClosure437.lean": "63d8a39478dc89803db9d24d14ef47683addf0d62746163388270af9903eef42"
+    }
+  },
+  "source_foundationexpansiondefinitions": {
+    "status": "candidate",
+    "manifest": "2becee9acb8bf88314557858453348c42f3efcb0dc3907c6f9302eefbddc2592",
+    "source_policy": "Apache-2.0 original declarations only. Retain credits, exact revisions, notices and modifications. No proof role, teacher, training or release.",
+    "evidence": "source_verification_84",
+    "decision": {
+      "admitted": 71,
+      "audit": "00e9434fc4c534e5a5c8fe4478749a863dede677142a086314786482a8dc3daf",
+      "batch": "e-source-foundationexpansiondefinitions-20261222-01",
+      "content": 2503,
+      "counts": {
+        "admitted": 71,
+        "verification": 46
+      },
+      "dependency_review": "63d8a39478dc89803db9d24d14ef47683addf0d62746163388270af9903eef42",
+      "files": {
+        "ancestry.jsonl": "9402422c14e25b194079b4faa1b575d78861b756d18d0592656f29c3882a18a7",
+        "direct.jsonl": "de0ef217d5941ae8a7b69ba3d1001e85550f48b94b7862bb7c3d91303af07d2d"
+      },
+      "grant_register": "69a4d1903d30716232b24a1dab5dff153239230ebc126dcee68893f208e7825b",
+      "kind": "definition",
+      "library": "6574dfd3ed772ef99aab057a95d7dbfc6beee807ae1c9d0d621bf5e3418135ac",
+      "license": "Apache-2.0",
+      "offer": "171f6bffc6129f4fb11d5695220c667971219d23479fa9b061578c1d6e020c44",
+      "original": "d37d00b19f8a23b729e49938151cf585818d97c8fab6c83457384231a4f17e0f",
+      "original_packet": "fbc52eab0539a323481a02ad7f06436bda4e2ef8b42befd2bfee72ef2836ac47",
+      "packet": "74461511520adb13f0e900ab6c9aaf606229654ec38b6598117eb85527800104",
+      "predecessor": "69fc0375b5f21c2762e00905a25df9bca72c64e7f03281e8fbe53933c08719ad",
+      "producer": "457818746707bed2935b423c2ef1a4cd15dd0c38",
+      "release": false,
+      "replay": {
+        "owner": "f26137e93b83de1583c4a0dfbb9a9d28de0669c0b993bd3c07f92d542ace4489",
+        "source": "e24e261bfe131c3d88c87a77dab0f70ab4379272c5b9b7f2412f28e943f4749f"
+      },
+      "retained": 117,
+      "review": "GREEN",
+      "rights": "280ecb24923368f2cfb9e1f5ee7f61e762d343de8dfcdf6c7043e2a7c6ac5586",
+      "subset": "f402e83b9a1734d1791545016add1e84f4d5a153702161a033a27208a5ee4fab",
+      "supplement": "2f11931133d6d0e949b1798532d343d62aa6e65514c7dcf6953e0f9f20fd5dd5",
+      "teacher": null,
+      "training": false,
+      "traversal": {
+        "a": "ecab5a405c72bfffb28fc855bff967b4d1775f9937bec8b8128aaada758a0c88",
+        "b": "4083d052dc51dd7165a4a16063d9f6046058074e419645f2def4cae45df5cb29"
+      },
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 71,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "proof_axelresearchbreadth": {
+    "status": "candidate",
+    "manifest": "8102f4207cce05ee29c956cedfc5063413f5c5df7bb868db54d91f1c2c1c62f9",
+    "source_policy": "MIT original Lean declarations only. Retain project credits, source notices, revisions and modifications. No teacher, training or release.",
+    "evidence": "release_verification_84",
+    "decision": {
+      "admitted": 326,
+      "audit": "e47ccbe461a9a09db4b657ff322765d2637e90dfcad4478f69953219b4bc6c77",
+      "batch": "e-original-axelresearchbreadth-20261222-01",
+      "files": {
+        "ancestry.jsonl": "d94923a54624905c621683d9a04b5883ab336601534665f7a2a35b397d8209a7",
+        "direct.jsonl": "e1ef3494997f0f42e90feb4f8077bc50092680b2ae88306e16bd139ad8dd9433"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 16464,
+          "input": 18626,
+          "records": 326
+        },
+        "build_hold": {
+          "answer": 722,
+          "input": 781,
+          "records": 19
+        },
+        "formal_hold": {
+          "answer": 80,
+          "input": 100,
+          "records": 2
+        },
+        "lexical_hold": {
+          "answer": 286,
+          "input": 221,
+          "records": 2
+        }
+      },
+      "license": "MIT",
+      "offer": "fe47ff572898b38acf86b25bc8d1f2a7b8ebf3af14d800315f32f2bbb9d116d2",
+      "packet": "38c0ff6f97d890e2082e786b6bfef9b304a97d8412a02a2971f1cb2d6275caa2",
+      "parser": "b82c6c24d1bead86c90cbb923680121c92af549b235a8f19483516f44f933146",
+      "producer": "457818746707bed2935b423c2ef1a4cd15dd0c38",
+      "proof_parent": "fe47ff572898b38acf86b25bc8d1f2a7b8ebf3af14d800315f32f2bbb9d116d2",
+      "release": false,
+      "replay": [
+        "905c107f9e1c0db71186a4bbab117b9ee39ad18e17860d973a07e36235bee163",
+        "85485ce9c201dba46e33f3810e85138dc397c4369ee6a76195083c27d144c0a9",
+        "911bf8af4279cbaa8f47b0810899b0a0a4c52dbf637778467e8a1d674bf688d6",
+        "c98c9601912c5a164d1c9528e661b45e709cc7498f2b378aac5725f297ee0713",
+        "725bdc71333e23395de5ad3ee2e653941c0346c14b3f2693f1c4a542609a4c74"
+      ],
+      "retained": 349,
+      "review": "GREEN",
+      "rights": "60d48359f57328911aff218b8ae4a358fc9ea791fb9d8d025b4026acd884c479",
+      "rows": "f3caa4e5ec92ce8cb07e59e5e0862d790b18efd1fb8f1020b90064186dac9c13",
+      "subset": "cb45f87f5f7a3980e40a8ec35b8b253a5bbb2b6d14e9b743ea60393f8758fdd2",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 326,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_axelresearchbreadth": {
+    "status": "candidate",
+    "manifest": "d6370cc3acdc9a871244699022b595f707b1b80c2578a8c14d2303b186b23a2b",
+    "source_policy": "MIT original Lean declarations only. Retain project credits, source notices, revisions and modifications. No teacher, training or release.",
+    "evidence": "release_verification_84",
+    "decision": {
+      "admitted": 326,
+      "audit": "77aeab0f6b2b23428faaf7f470bb406ef8d96b543131f54a01f61daf8485409e",
+      "batch": "e-source-axelresearchbreadth-20261222-01",
+      "files": {
+        "ancestry.jsonl": "56759ba2f694b7ec7caa4848d9e0b7c3ec74da8d682addd2ff07267f795dbb63",
+        "direct.jsonl": "e20dadc57cebae93c384ea84888784f51ce21f7cc628ee52b430755f88317065"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 35090,
+          "records": 326
+        },
+        "build_hold": {
+          "answer": 0,
+          "input": 1503,
+          "records": 19
+        },
+        "formal_hold": {
+          "answer": 0,
+          "input": 180,
+          "records": 2
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 507,
+          "records": 2
+        }
+      },
+      "license": "MIT",
+      "offer": "061b160c2eabf191eab0fd3b859198d80ce58c2820605ab4ac537cbd08b385dc",
+      "packet": "38c0ff6f97d890e2082e786b6bfef9b304a97d8412a02a2971f1cb2d6275caa2",
+      "parser": "c56c1a1ec344093e809c45b9e6d0f42878aa7e64444ef19fe3b36c9ad5b97a70",
+      "producer": "457818746707bed2935b423c2ef1a4cd15dd0c38",
+      "proof_parent": "fe47ff572898b38acf86b25bc8d1f2a7b8ebf3af14d800315f32f2bbb9d116d2",
+      "release": false,
+      "replay": [
+        "905c107f9e1c0db71186a4bbab117b9ee39ad18e17860d973a07e36235bee163",
+        "85485ce9c201dba46e33f3810e85138dc397c4369ee6a76195083c27d144c0a9",
+        "911bf8af4279cbaa8f47b0810899b0a0a4c52dbf637778467e8a1d674bf688d6",
+        "c98c9601912c5a164d1c9528e661b45e709cc7498f2b378aac5725f297ee0713",
+        "725bdc71333e23395de5ad3ee2e653941c0346c14b3f2693f1c4a542609a4c74"
+      ],
+      "retained": 349,
+      "review": "GREEN",
+      "rights": "503d625bfc117912abc66ab80a115adfd3a15d60e8ee230bf9519a1a6addcfa1",
+      "rows": "f962de096f0db02ebaf625e27c28017ad084c85e8ba00ef30ca64fcaff68910f",
+      "subset": "cb45f87f5f7a3980e40a8ec35b8b253a5bbb2b6d14e9b743ea60393f8758fdd2",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 326,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "release_verification_84": {
+    "claims": "725bdc71333e23395de5ad3ee2e653941c0346c14b3f2693f1c4a542609a4c74",
+    "review": {
+      "decisions": {
+        "axelresearchbreadth": {
+          "excluded": "6729b25eb776de7fcc6c9987eaa940a535d3d78aa0abde7604641b2fe217f8e1",
+          "holds": {
+            "build_hold": 19,
+            "formal_hold": 2,
+            "lexical_hold": 2
+          },
+          "positive": "12d22eda16109f180c1ef08fa8dd9dddcd3b8250156855ba7f99d5112732013c",
+          "ready": 326,
+          "selected": 349
+        }
+      },
+      "dependencies": {
+        "license": "9826cc7b61d70e0bad7e938c5d1b049c29ece942368c325abe2d1def1afbdc0a",
+        "modules": 1452,
+        "notices": {
+          "Cli": {
+            "license": "MIT",
+            "notice": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
+            "revision": "7802da01beb530bf051ab657443f9cd9bc3e1a29",
+            "uses": []
+          },
+          "LeanSearchClient": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+            "uses": []
+          },
+          "Qq": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "707efb56d0696634e9e965523a1bbe9ac6ce141d",
+            "uses": []
+          },
+          "aesop": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "7152850e7b216a0d409701617721b6e469d34bf6",
+            "uses": []
+          },
+          "batteries": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "756e3321fd3b02a85ffda19fef789916223e578c",
+            "uses": []
+          },
+          "importGraph": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "48d5698bc464786347c1b0d859b18f938420f060",
+            "uses": []
+          },
+          "mathlib": {
+            "license": "Apache-2.0",
+            "notice": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+            "revision": "8a178386ffc0f5fef0b77738bb5449d50efeea95",
+            "uses": []
+          },
+          "plausible": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "83e90935a17ca19ebe4b7893c7f7066e266f50d3",
+            "uses": []
+          },
+          "proofwidgets": {
+            "license": "Apache-2.0",
+            "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "revision": "3c52dee17f0cd89c1ec14de78920d1bdaa3d26b3",
+            "uses": []
+          }
+        },
+        "review": "c98c9601912c5a164d1c9528e661b45e709cc7498f2b378aac5725f297ee0713",
+        "reviewed_documents": {
+          "README.md": "7c0adf0756b16fb69b3f57e472d76e921922d2c8280abb721df388669d654000",
+          "formal/README.md": "a04b8e5e7880a58d92b739c1ed5e4f5df4910572b91639c0decca6949a23991f"
+        },
+        "tree": "cba3f4222599076e421dc098169549b248068386611a32b175b4bac8ffdafce8"
+      },
+      "evidence": {
+        "axelresearchbreadth": [
+          "905c107f9e1c0db71186a4bbab117b9ee39ad18e17860d973a07e36235bee163",
+          "85485ce9c201dba46e33f3810e85138dc397c4369ee6a76195083c27d144c0a9",
+          "911bf8af4279cbaa8f47b0810899b0a0a4c52dbf637778467e8a1d674bf688d6"
+        ]
+      },
+      "grants": {
+        "axelresearchbreadth": "263e1f4d381b6dbf1f5f4a4cb6b5bc6f64645511c47a5415055709de80e8e9d0"
+      },
+      "lanes": {
+        "a": "905c107f9e1c0db71186a4bbab117b9ee39ad18e17860d973a07e36235bee163",
+        "b": "85485ce9c201dba46e33f3810e85138dc397c4369ee6a76195083c27d144c0a9",
+        "owner": "911bf8af4279cbaa8f47b0810899b0a0a4c52dbf637778467e8a1d674bf688d6"
+      },
+      "license": "MIT",
+      "project": "MathResearch",
+      "release": false,
+      "reports": {
+        "a": {
+          "admitted": 0,
+          "build": "53015bd2f3984ce2e6ce62d94f28c992a8d95ad23f9fa3f08c818095043cfc2d",
+          "coverage": {
+            "axelresearchbreadth": {
+              "build_hold": 19,
+              "hold_other": 2,
+              "lexical_pass": 328
+            }
+          },
+          "engine": "c9c1476f8639593ec42d9843244ac0f933916103dbb137ce8f96b48a28839599",
+          "files": 228,
+          "finished": true,
+          "grants": {
+            "axelresearchbreadth": "263e1f4d381b6dbf1f5f4a4cb6b5bc6f64645511c47a5415055709de80e8e9d0"
+          },
+          "lane": "a",
+          "outcomes": {
+            "ok": 228
+          },
+          "passed": 328,
+          "project": "MathResearch",
+          "receipt": "567c3952f2aa8b2328c308ee862be5fb5954c4ee36c12a3ffe3af77b9f831750",
+          "selected": 349,
+          "submitted": 328,
+          "uses": []
+        },
+        "b": {
+          "admitted": 0,
+          "build": "53015bd2f3984ce2e6ce62d94f28c992a8d95ad23f9fa3f08c818095043cfc2d",
+          "coverage": {
+            "axelresearchbreadth": {
+              "build_hold": 19,
+              "hold_other": 2,
+              "lexical_pass": 328
+            }
+          },
+          "engine": "db636621ddf1e5713a77a0de92328f6538584d5ea277a12181c9c54224dd9c0e",
+          "files": 228,
+          "finished": true,
+          "grants": {
+            "axelresearchbreadth": "263e1f4d381b6dbf1f5f4a4cb6b5bc6f64645511c47a5415055709de80e8e9d0"
+          },
+          "lane": "b",
+          "outcomes": {
+            "ok": 228
+          },
+          "passed": 328,
+          "project": "MathResearch",
+          "receipt": "12cef0a2c727dd11d0302e67ab4abe8db2492dcd44cc7387da85c5d3fe6952ca",
+          "selected": 349,
+          "submitted": 328,
+          "uses": []
+        },
+        "owner": {
+          "admitted": 0,
+          "build": "53015bd2f3984ce2e6ce62d94f28c992a8d95ad23f9fa3f08c818095043cfc2d",
+          "coverage": {
+            "axelresearchbreadth": {
+              "build_hold": 19,
+              "hold_other": 2,
+              "lexical_pass": 328
+            }
+          },
+          "engine": "9920dd00f35fc587601cb4e96ab67c3ec482806e85f1c7b3cb47ea2ceae8ffda",
+          "files": 228,
+          "finished": true,
+          "grants": {
+            "axelresearchbreadth": "263e1f4d381b6dbf1f5f4a4cb6b5bc6f64645511c47a5415055709de80e8e9d0"
+          },
+          "lane": "owner",
+          "outcomes": {
+            "ok": 228
+          },
+          "passed": 328,
+          "project": "MathResearch",
+          "receipt": "cb3d663fbffc70a7525aa9d8e776cf2d12a1a4d4cb1baaa425612e381f45e80d",
+          "selected": 349,
+          "submitted": 328,
+          "uses": []
+        }
+      },
+      "teacher": null,
+      "training": false,
+      "uses": []
+    },
+    "roles": {
+      "proof_axelresearchbreadth": "8102f4207cce05ee29c956cedfc5063413f5c5df7bb868db54d91f1c2c1c62f9",
+      "source_axelresearchbreadth": "d6370cc3acdc9a871244699022b595f707b1b80c2578a8c14d2303b186b23a2b"
+    },
+    "registry": "4f44ab533b50b2ae27a480151aadf1f7018dc3256c0f9df9b5b180aad2fa405a",
+    "software": {
+      "research82.py": "9fbb523a7dc47f6485fb0c4bfcb315ac238004c7e98184e7d7c45dd6a7cc4bb1",
+      "paired84.py": "a10e5d3a08980f2e0cce51f0be993a9d8e3c8175e9ed62fad1882dca2c0912c7",
+      "replay84.py": "47919a5963a79bcf2b63019675578c6e90c3a564fa24044487000427747940d7",
+      "review84.py": "b8455ce3c502b8cbdc9e4d875b2bb0dccf532bba3dd73113b64c6f13db871794",
+      "review81.py": "8b3acb2e3f1a8e7e2e5a2969c45a161e5f7402a57ad393726b8ce3df00455ea6",
+      "released_export.py": "e51b5f2e8b9938eeac500c1da70e5b211134e9b3a3a6573db45530a78e800b4d",
+      "axel_review.py": "36729bb3a91222cdfab7f33a1876b5700fb3d7264b6948be2fcce8b74df9626d",
+      "original_offer.py": "70bc47bf1641c284262e5b53cf1c2e4c9edb2a2e64c1685a5abcc8a19de7bd2a",
+      "source_lm.py": "3844f0d1bbc4d28d833274e15d7674e4bf922b5f895d08bf3eec2b971208b89d"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "training": false,
+    "release": false,
+    "teacher": null
   }
 }

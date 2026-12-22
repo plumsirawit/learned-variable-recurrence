@@ -1,0 +1,24 @@
+{
+  "admitted": 0,
+  "cache": "f507edd569edc1db386b67ce761bbae2f4b55c38e34549fcab628e80092e3c42",
+  "environment": "1e5bc7fd01bf688bc1d988df4c12b8c9f4fc32c16184ed5daef49a3af9f4e210",
+  "manifests": [
+    "4455e42214c34f4d1253b4e48e5d58292d3ebd8366cf7300e6a86e5772c03fb1",
+    "5f1130f36d87c734b9a196eae0c82c1db480118d4344c6d84e923be7a4913ed1"
+  ],
+  "producer": "457818746707bed2935b423c2ef1a4cd15dd0c38",
+  "projection": "9aa671d50709ce12e571f2b9f2711561b77a094aa10ac346b6553377f62a724d",
+  "readback": "abc544a5ed18836d933b96bc821f9335efcbd79717c9081aae8460bf5e2cd787",
+  "receipt": "28f4cad09a46600c18b5cc0f387ad6251cbdd6b6f5a3a8559ebadbab263a5600",
+  "release": false,
+  "returns": {
+    "alpha": {
+      "bytes": 463,
+      "positive": 2,
+      "sha256": "5bb07747395fd268ff129a80ae766a54d65260f5fc98cc9525a10628932377f0"
+    }
+  },
+  "training_authorization": false,
+  "transport": "3fb5e99b413bc05cdeeb4b6ab823c338e1cda6915dfcb076863f0a2410ceb6c2",
+  "uses": []
+}
