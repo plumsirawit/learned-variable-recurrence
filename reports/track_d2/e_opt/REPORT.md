@@ -1,3 +1,5 @@
+**22 December 23:25 CET.** [Owner amendment and paired H9 reassessment](REUSE.md) supersede the earlier combined dependency rule. The measurements below retain their original policy.
+
 # E-Opt · Independent consumer throughput
 
 **22 December 2026 · Directive acknowledged.** Programme C stays first. Through 24 December 22:59 UTC or earlier applicable stop. At most 32 cumulative core-hours inside existing limits, eight concurrent cores maximum and zero GPUs. Keep the shared review gates and private scratch controls. No student training, protected scoring or Euler access. [Resource ledger](ledger.tsv).

@@ -76,7 +76,7 @@ def run(task, label, *args):
             }[who]
             for n in names + ["receipt.json"]:
                 mounts.append((private(folder / n), who + "/" + n))
-    elif task in ("h9", "reference_review"):
+    elif task in ("h9", "reference_review", "reuse"):
         from .h9_audit import sources
         if list(args) != sources():
             raise ValueError("fixed audit cohort")
@@ -100,6 +100,9 @@ def run(task, label, *args):
                            (private(c / "members"), f"/batch{i}/members")])
         inventories = [("protected_e", "prepare", ["surface", "types"]),
                        ("contest_b", "contest", ["prefixes"])]
+        if task == "reuse":
+            from .h9_reuse import prior_mounts
+            mounts.extend(prior_mounts(label))
         if task == "reference_review":
             if not re.fullmatch("h9refs[0-9]+", label):
                 raise ValueError("review label")
@@ -221,6 +224,9 @@ def run(task, label, *args):
         try:
             while worker.poll() is None:
                 active()
+                if task == "reuse":
+                    from .native87 import guard
+                    guard()
                 if time.time() - data["started"] > 5400 or (Z / "STOP").exists():
                     raise RuntimeError("stop")
                 time.sleep(1)

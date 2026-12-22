@@ -1706,3 +1706,7 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T21:59:17+00:00	home_e14_register	0.48	1	0	completed, 1-core ceiling rounded up
 2026-12-22T22:08:56+00:00	checkin_recovery	0.07	1	0	completed, 1-core ceiling rounded up
 2026-12-22T22:15:43+00:00	eo_h9refs1	47.50	96	0	completed, 2-core ceiling rounded up
+2026-12-22T22:23:10+00:00	eo_h9reuse1	115.94	232	0	completed, 2-core ceiling rounded up
+2026-12-22T22:23:41+00:00	eo_h9reuse2	114.93	230	0	completed, 2-core ceiling rounded up
+2026-12-22T22:23:44+00:00	eo_igvalidation1	0.45	2	0	completed, 2-core ceiling rounded up
+2026-12-22T22:24:10+00:00	eo_h9return1	19.16	40	0	completed, 2-core ceiling rounded up

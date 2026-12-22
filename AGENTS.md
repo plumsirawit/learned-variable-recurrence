@@ -1,3 +1,7 @@
+## 22 December 2026 · Ordinary library reuse
+
+Owner amendment for D2 and Track E. [Current screening policy](reports/track_d2/CONTAMINATION.md) permits an independently sourced candidate to cite ordinary library results. A reference alone does not identify the target. Keep actual benchmark exclusions, own-name alerts, all statement and type comparisons, family holds, provenance and role-specific rights and verification. Preserve historical decisions. Use fresh, reproducible dispositions, positive bindings and matching grants before any new admission. No feedback to generation, scoring, training or publication.
+
 **22 December · [E-Opt consumer throughput](reports/track_d2/e_opt/REPORT.md)** authorized alongside Programme C, which retains priority. CPU only through 24 December 22:59 UTC, 32 core-hours within the existing ledger, at most eight concurrent cores and all earlier stops. Preserve exact custody, F2 and rights gates. No new principal runs, release or Euler access.
 
 ## 22 December 2026 · Programme C preparation only
