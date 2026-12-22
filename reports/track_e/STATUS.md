@@ -762,3 +762,9 @@ No new admissions until dependency rights, original owner and export checks and 
 [Owner and rights checks](PROJECTS436.md) completed for the six earlier cohorts. All 1,249 fresh replays also match original compiled owners, types and axioms. Rechecked the actual dependency closure of 552 native files including 72 additional file reviews. Both exports reproduce all 12 role manifests. Each role has 1,249 candidate declarations. Count their 176,684 content positions once, including 74,870 answer positions. Holds remain 166 build and five lexical. The 76 consumer and 115 D2/F tests passed.
 
 No active CPU or GPU jobs. Next step is paired D2 packing. D2 still reports 3,458,003 dense positions and 24,419 proofs before this pack. Scheduler confirmed at 07:07 UTC, next opportunity 07:37 UTC subject to overlap, expiry and earlier stop.
+
+## 22 December 2026 · 07:19 UTC · D2 adoption confirmed
+
+[Both 932a3c00 builds](https://github.com/plumsirawit/learned-variable-recurrence/blob/67be744/reports/track_d2/SUPPLY.md) adopted the 1,249 verified native declarations from consumer 603c53b. All 252 earlier chunks agree. Totals are now 3,634,687 eligible dense positions, 25,668 whole proofs and 50,231 structural types. The two role views share 13,624 declarations. No double counting, new tokenizer, training, scoring or release.
+
+The 622 screening23 and 140 screening24 selections remain separate pending grants and local verification. Last producer review efad9eb. All 315 CPU reservations closed at 96.00 cumulative CPU-hours. No CPU or GPU jobs or automatic worker successors. Next tasks are new grant intake and a bounded finance sidecar comparison. Reasoning scheduler confirmed at 07:07 UTC, next opportunity 07:37 UTC subject to earlier stop, overlap and expiry.
