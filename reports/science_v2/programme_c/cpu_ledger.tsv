@@ -5,3 +5,4 @@ date	item	cpu_core_h	cum
 2026-12-22 18:07	pc_corpus_measure.py	0.01	0.15
 2026-12-22 18:16	pc_power.py	0.05	0.20
 2026-12-22 18:16	pc_prefix_test (first launch, stopped: thread oversubscription)	0.60	0.80
+2026-12-22 19:21	portable fixtures + check, reference regen (goal 1200), archive hash search	0.25	1.05

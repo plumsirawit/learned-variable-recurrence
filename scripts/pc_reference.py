@@ -19,6 +19,7 @@ sys.argv_saved = sys.argv; sys.argv = [sys.argv[0], json.dumps({"device": "cpu"}
 sys.path.insert(0, str(REPO / "scripts"))
 import train_tacgen as TG  # noqa: E402
 sys.argv = sys.argv_saved
+TG.GOAL_MAX = 1200          # C0 / Programme C context: spec goal_max 1200 (trainer default 768 is NOT the reference)
 import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 from torch.utils.flop_counter import FlopCounterMode  # noqa: E402
@@ -30,12 +31,12 @@ NV = len(VOCAB) + 4                                                             
 TAC_MAX_P = TG.TAC_MAX + 2                                                         # SEP + tactic + EOS
 LOOP = {"pre": 1, "core": 2, "coda": 1, "r": 3, "ln": True}
 ARMS = {
-    "D4-42M":   {"d": 896, "h": 14, "ffn": 4032, "L": 4},
-    "D8-42M":   {"d": 640, "h": 10, "ffn": 2816, "L": 8},
-    "R-LN-42M": {"d": 896, "h": 14, "ffn": 4032, "loop": LOOP},
-    "G4-42M":   {"d": 896, "h": 14, "ffn": 4032, "L": 4, "gmask": {"band": 16}},
-    "R-LN-21M": {"d": 640, "h": 10, "ffn": 2816, "loop": LOOP},
-    "D8-84M":   {"d": 896, "h": 14, "ffn": 4032, "L": 8},
+    "D4-42M":   {"d": 896, "h": 14, "ffn": 4032, "L": 4, "goal_max": 1200},
+    "D8-42M":   {"d": 640, "h": 10, "ffn": 2816, "L": 8, "goal_max": 1200},
+    "R-LN-42M": {"d": 896, "h": 14, "ffn": 4032, "loop": LOOP, "goal_max": 1200},
+    "G4-42M":   {"d": 896, "h": 14, "ffn": 4032, "L": 4, "gmask": {"band": 16}, "goal_max": 1200},
+    "R-LN-21M": {"d": 640, "h": 10, "ffn": 2816, "loop": LOOP, "goal_max": 1200},
+    "D8-84M":   {"d": 896, "h": 14, "ffn": 4032, "L": 8, "goal_max": 1200},
 }
 SHARED = {"vocab_size_embeddings": NV, "alphabet_symbols": len(VOCAB), "specials": {"PAD": 0, "SEP": 1, "EOS": 2, "UNK": 3},
           "goal_max_chars": TG.GOAL_MAX, "tac_max_chars": 192, "norm": "pre-LN LayerNorm (eps 1e-5, affine)", "act": "GELU (exact erf)",

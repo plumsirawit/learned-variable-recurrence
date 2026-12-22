@@ -10,7 +10,7 @@
    "EOS": 2,
    "UNK": 3
   },
-  "goal_max_chars": 768,
+  "goal_max_chars": 1200,
   "tac_max_chars": 192,
   "norm": "pre-LN LayerNorm (eps 1e-5, affine)",
   "act": "GELU (exact erf)",
@@ -27,7 +27,8 @@
     "d": 896,
     "h": 14,
     "ffn": 4032,
-    "L": 4
+    "L": 4,
+    "goal_max": 1200
    },
    "n_params": 42188160,
    "components": {
@@ -50,9 +51,9 @@
      "fwd_per_pos": 91616000.0,
      "train_per_pos": 278518016.0
     },
-    "T962": {
-     "fwd_per_pos": 98067200.0,
-     "train_per_pos": 301097216.0
+    "T1394": {
+     "fwd_per_pos": 104260352.0,
+     "train_per_pos": 322773248.0
     }
    },
    "init_seed": 1234,
@@ -340,7 +341,8 @@
     "d": 640,
     "h": 10,
     "ffn": 2816,
-    "L": 8
+    "L": 8,
+    "goal_max": 1200
    },
    "n_params": 42292608,
    "components": {
@@ -363,9 +365,9 @@
      "fwd_per_pos": 94931200.0,
      "train_per_pos": 290036480.0
     },
-    "T962": {
-     "fwd_per_pos": 104147200.0,
-     "train_per_pos": 322292480.0
+    "T1394": {
+     "fwd_per_pos": 112994560.0,
+     "train_per_pos": 353258240.0
     }
    },
    "init_seed": 1234,
@@ -899,7 +901,8 @@
      "coda": 1,
      "r": 3,
      "ln": true
-    }
+    },
+    "goal_max": 1200
    },
    "n_params": 42189952,
    "components": {
@@ -942,9 +945,9 @@
      "fwd_per_pos": 318698240.0,
      "train_per_pos": 968939776.0
     },
-    "T962_r3": {
-     "fwd_per_pos": 195351296.0,
-     "train_per_pos": 599845120.0
+    "T1394_r3": {
+     "fwd_per_pos": 207737600.0,
+     "train_per_pos": 643197184.0
     },
     "T512_train_expected_over_r": 551581480.1576345
    },
@@ -1246,7 +1249,8 @@
     "L": 4,
     "gmask": {
      "band": 16
-    }
+    },
+    "goal_max": 1200
    },
    "n_params": 42188160,
    "components": {
@@ -1269,9 +1273,9 @@
      "fwd_per_pos": 91616000.0,
      "train_per_pos": 278518016.0
     },
-    "T962": {
-     "fwd_per_pos": 98067200.0,
-     "train_per_pos": 301097216.0
+    "T1394": {
+     "fwd_per_pos": 104260352.0,
+     "train_per_pos": 322773248.0
     }
    },
    "init_seed": 1234,
@@ -1565,7 +1569,8 @@
      "coda": 1,
      "r": 3,
      "ln": true
-    }
+    },
+    "goal_max": 1200
    },
    "n_params": 21288064,
    "components": {
@@ -1608,9 +1613,9 @@
      "fwd_per_pos": 165710080.0,
      "train_per_pos": 506305280.0
     },
-    "T962_r3": {
-     "fwd_per_pos": 104147200.0,
-     "train_per_pos": 322292480.0
+    "T1394_r3": {
+     "fwd_per_pos": 112994560.0,
+     "train_per_pos": 353258240.0
     },
     "T512_train_expected_over_r": 288415329.6314181
    },
@@ -1909,7 +1914,8 @@
     "d": 896,
     "h": 14,
     "ffn": 4032,
-    "L": 8
+    "L": 8,
+    "goal_max": 1200
    },
    "n_params": 83982976,
    "components": {
@@ -1932,9 +1938,9 @@
      "fwd_per_pos": 182448896.0,
      "train_per_pos": 554686720.0
     },
-    "T962": {
-     "fwd_per_pos": 195351296.0,
-     "train_per_pos": 599845120.0
+    "T1394": {
+     "fwd_per_pos": 207737600.0,
+     "train_per_pos": 643197184.0
     }
    },
    "init_seed": 1234,
@@ -2522,42 +2528,42 @@
  "tiny_fixtures": {
   "D4-42M": {
    "file": "tiny_D4-42M.pt",
-   "sha256": "2c9888d011640f0c5489cea536d96432fe5b80c911c80b3b1eb1387c4f3f8483",
+   "sha256": "2ea81d8ae4d8de5eab2032bc3860d267d12b11cbf75796777fc0f6edb07916e8",
    "train_loss": 6.123458385467529,
    "eval_loss": 6.123458385467529,
    "n_params": 161984
   },
   "D8-42M": {
    "file": "tiny_D8-42M.pt",
-   "sha256": "392df165893ff2b8d568ac45b29f5f81af144ceb10f6a315ca9f4a63ef8344d1",
+   "sha256": "a068f046ab63f252f2ca40005655d72ca1c346b04c40dabdf86551e83f8eb1a7",
    "train_loss": 6.1315412521362305,
    "eval_loss": 6.1315412521362305,
    "n_params": 295872
   },
   "R-LN-42M": {
    "file": "tiny_R-LN-42M.pt",
-   "sha256": "68cf1eaf3c7f359d41a0b78d75218039d9ccd8455bd9ae86952aab2ede48d1a9",
+   "sha256": "1779f4193cc82c9b929432819beccec25a58bed859dace2b5d794fd46fba8441",
    "train_loss": 6.128021717071533,
    "eval_loss": 6.1272196769714355,
    "n_params": 162112
   },
   "G4-42M": {
    "file": "tiny_G4-42M.pt",
-   "sha256": "2062190e55f4fd880427a412e84c23a3c4e03d163ad5fcc690cd7c165dc2e1c9",
+   "sha256": "27e21f8996e8c892340d3d2f7d2c12fe2cddf348ecfa1adf4be7b79c7e88f57c",
    "train_loss": 6.123848915100098,
    "eval_loss": 6.123848915100098,
    "n_params": 161984
   },
   "R-LN-21M": {
    "file": "tiny_R-LN-21M.pt",
-   "sha256": "6c2d2590d1736904ea701635b435f0b364508bc60d903ff9fb6df5c57891ba72",
+   "sha256": "c503f0755b52340bcdfa15d0aeef3562ef4e86b17fc902b95ec9a6d9b0e728b7",
    "train_loss": 6.128021717071533,
    "eval_loss": 6.1272196769714355,
    "n_params": 162112
   },
   "D8-84M": {
    "file": "tiny_D8-84M.pt",
-   "sha256": "0453e8ab34d82b9c6aeb20e4e87e769a60b23c4c9b1da8d5940a31e1c964fd5b",
+   "sha256": "ca89166975f74602d20a610b7533cc9009b58325e5daec3a441bd315f3eebd43",
    "train_loss": 6.1315412521362305,
    "eval_loss": 6.1315412521362305,
    "n_params": 295872

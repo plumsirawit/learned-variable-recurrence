@@ -8,7 +8,7 @@
    "EOS": 2,
    "UNK": 3
   },
-  "goal_max_chars": 768,
+  "goal_max_chars": 1200,
   "tac_max_chars": 192,
   "norm": "pre-LN LayerNorm (eps 1e-5, affine)",
   "act": "GELU (exact erf)",
@@ -24,13 +24,15 @@
    "d": 896,
    "h": 14,
    "ffn": 4032,
-   "L": 4
+   "L": 4,
+   "goal_max": 1200
   },
   "D8-42M": {
    "d": 640,
    "h": 10,
    "ffn": 2816,
-   "L": 8
+   "L": 8,
+   "goal_max": 1200
   },
   "R-LN-42M": {
    "d": 896,
@@ -42,7 +44,8 @@
     "coda": 1,
     "r": 3,
     "ln": true
-   }
+   },
+   "goal_max": 1200
   },
   "G4-42M": {
    "d": 896,
@@ -51,7 +54,8 @@
    "L": 4,
    "gmask": {
     "band": 16
-   }
+   },
+   "goal_max": 1200
   },
   "R-LN-21M": {
    "d": 640,
@@ -63,13 +67,15 @@
     "coda": 1,
     "r": 3,
     "ln": true
-   }
+   },
+   "goal_max": 1200
   },
   "D8-84M": {
    "d": 896,
    "h": 14,
    "ffn": 4032,
-   "L": 8
+   "L": 8,
+   "goal_max": 1200
   }
  }
 }
