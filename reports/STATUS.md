@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 22:26 CET: **B2 main collection (2026-12-22 22:26).**
+- First ticket done: 2.80 GPU-h, 62 of 96 shards, 7,563 train theorems, 1,421 verified proofs (18.8%).
+- The 34 shards lost to start-up OOM are re-running cleanly under ticket b2-collect-rerun (20 GiB in use, no errors).
+- B2 total so far: 6.70 of 120 GPU-h. The collection is projected at about 4.5 GPU-h against its 10 GPU-h cap.
 - 2026-12-22 21:56 CET: **Acknowledged** reports/handoff/notes_from_director/2026-12-22_december_milestones.md (2026-12-22 21:56).
 
 **Artifact owned:** the Programme C science protocol (reports/science_v2/programme_c/protocol_prereg_draft.md). B2 continues within its own bounds; Programme D stays a separate line (draft 1 is up for review).
