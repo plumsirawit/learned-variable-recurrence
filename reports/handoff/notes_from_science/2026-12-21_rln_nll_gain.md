@@ -28,3 +28,11 @@ evening.
 **Update, 21 Dec 23:00:** the GPU was idle and there was no director guidance in git, so I ran the check under the
 owner's autonomy authorization. It is preregistered in reports/science_v2/rln_search_prereg.md (d512f03), uses 2
 seeds × 2 runs with C0's settings, and should finish about 03:30.
+
+**Result, 22 Dec 02:55** (rln_search_report.md):
+- **Q1 fails narrowly:** R-LN − C0 R = +2.25 solves (+1.5 / +3.0), below the +3 threshold and within run-to-run
+  noise (up to 18).
+- **Against D8:** R-LN equals D8 (−1.0 at the clock; equal at matched expansions) with half the parameters.
+- **Recommendation:** use a normalized carried state as a free default for recurrent arms in C1. A weak
+  recommendation only.
+- This line is closed per the frozen rule.
