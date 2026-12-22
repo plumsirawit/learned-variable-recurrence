@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 02:56 CET: **Daily summary 21–22 Dec (03:00).** GPU use since C0, about 7.5 GPU-h:
+- Denoising pilot: mixed / negative, 0.56 GPU-h.
+- Interface follow-up: null, 0.78.
+- Normalization × supervision isolation: carried-state LN is the ingredient, 0.51.
+- Lean stage 1 (R-LN): go rule failed; no fixed point in the Lean policy model; depth direction archived, 2.01.
+- R-LN search check: Q1 failed narrowly (+2.25 vs R, −1.0 vs D8); closed, 3.63.
+- Standing recommendations: archive A/B/C (C0); normalized carried state as a free default for C1 recurrent arms (weak).
+- Nothing running and nothing queued; waiting for director direction in git.
+- Backup: /tmp/lvr-spongn/backups/science-v2-20261222.tar.gz (837 MB, sha256 c55abb5a…194d).
 - 2026-12-22 02:55 CET: **R-LN search check complete: Q1 fails narrowly.** R-LN S3@all 132.75 vs C0 R 130.5 (+2.25; seeds +1.5 / +3.0; threshold +3; run-to-run noise up to 18) and D8 133.75 (−1.0). Matched ≤ 16 expansions: R-LN 118.75 = D8 118.5 > R 112.5 (descriptive). Search cost identical to R. Interpretation: the NLL gain transfers at most weakly; R-LN reaches D8's level at half the parameters but does not beat it. Line closed per the frozen rule; weak design note: normalized carried state as a free default for C1 recurrent arms. Cost 3.63 GPU-h. reports/science_v2/rln_search_report.md
 - 2026-12-22 01:54 CET: Heartbeat 01:55: R-LN search check, 3 of 4 done. Seed 1: 132 / 130 (mean 131; C0 R seed 1 129.5, D8 131.5). Seed 2 run a 137; run b running (~02:35). Frozen analysis follows. No director messages in git.
 - 2026-12-22 00:54 CET: Heartbeat 00:55: R-LN search check, 2 of 4 done. Run a: seed 1 132, seed 2 137 (C0 run a: R 129 / 136, D8 130 / 145). 1.81 GPU-h so far; search 3 (seed 1 run b) running. Frozen analysis after run b, ~02:45. No director messages in git.
