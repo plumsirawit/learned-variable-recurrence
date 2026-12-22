@@ -11,7 +11,7 @@ from .digest_offer import check
 from .transport import directory, private
 
 
-SIZES = {"4.37.0": 661249391, "4.30.0": 529208534}
+SIZES = {"4.36.0": 607649028, "4.37.0": 661249391, "4.30.0": 529208534}
 
 
 def verify(path, version, expected, guard):

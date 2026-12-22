@@ -6561,5 +6561,21 @@
     "scoring": false,
     "manual_pairs": 0,
     "uses": []
+  },
+  "economics_preflight_65": {
+    "revision": "d8863a6e174d5c6d210595c9367280f187fda8bf",
+    "origin": "matheconlib/matheconlib",
+    "notice": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "source_inventory": "882622b409cd734e428949dfa9f69891d7f3cd020a49bea13c3745791162f45d",
+    "dependency_notices": "e9af9ad929094423ddc93fc00ab0e764ceb9cce6e95e5bacd2213ffb3587a3ff",
+    "dependencies": 9,
+    "matched_original_files": 29,
+    "compiler": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+    "runtime": "f63b8342d735c0ceb8c0e3cf03260037ef0145bfe207911d979d1b54bec8207f",
+    "verified": 0,
+    "admitted": 0,
+    "uses": [],
+    "training": false,
+    "release": false
   }
 }
