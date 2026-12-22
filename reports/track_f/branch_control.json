@@ -1,0 +1,22 @@
+{
+  "receipt": "1e3303fbbf99fd0d22d9f8da7cd44d4bdb98562329e1b5b7c544bbcc5867537e",
+  "summary": {
+    "admitted": 0,
+    "all": {
+      "ok": 7
+    },
+    "initial_residual": {
+      "ok": 3
+    },
+    "parent": "d367888b539f1e75686ced74d2677e9df32692dd624ae13c7b56f51abe73594e",
+    "plan": "787845fea1c61580557dc998f93af9ce6df752d9b17cf685cb4831c6ef9dac72",
+    "release": false,
+    "rows": "1a0eea41e178c0836db84304312172502c5c881bdd75fd3207313d41c5c4a17c",
+    "training": false,
+    "uses": []
+  },
+  "runner": "76b05df74354e6a9452abfae4fc3a52e8c5c2e235f14f91cb4c8e399d71b9567",
+  "cpu_seconds": 8,
+  "gpu_seconds": 0,
+  "decision": "stop F06"
+}

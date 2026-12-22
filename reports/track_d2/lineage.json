@@ -5417,5 +5417,11 @@
     "training_authorization": false,
     "release_approved": false,
     "proof_lengths": "fc4a7b683457892f22df55f98fbca5d9a7c0224fb4ef3e82c70c75ca9c80f1d1"
+  },
+  "branch_control_62": {
+    "receipt": "bbb1495a42fbf57933f45ad16f883200e08174c9baa541f50aa57993b37b8db7",
+    "uses": [],
+    "admitted": 0,
+    "training": false
   }
 }
