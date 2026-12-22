@@ -9839,5 +9839,156 @@
     "training": false,
     "release": false,
     "teacher": null
+  },
+  "source_geometrydefinitionspilot": {
+    "status": "candidate",
+    "manifest": "bd8527aa12f3f452175dcde2bc5a5321eef8b541375f6ecc49aa38a2231b7a46",
+    "evidence": "source_verification_77",
+    "decision": {
+      "admitted": 18,
+      "audit": "028502e433656c49322817a9060c111e0feb933eb4d5e21efddebf589b0fe898",
+      "batch": "e-source-geometrydefinitionspilot-20261222-01",
+      "content": 731,
+      "counts": {
+        "admitted": 18
+      },
+      "files": {
+        "ancestry.jsonl": "cdf39081fdb3283b49a8b77fe36c806100628b86a1c7654aa9d8ea9826a95677",
+        "direct.jsonl": "665afd2ce69e62857a7f7344750c748518f7d0266a92a3fbc1cc2f401e628266"
+      },
+      "grant_register": "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281",
+      "kind": "definition",
+      "license": "Apache-2.0",
+      "offer": "e4d889a33ef8cdf2a3a99baf8d5033c2fd5db40d711ab7ba8a3b55d7b12f5201",
+      "original": "a8c06ab44e16190cdf47f5c74f85a513e8f1b34a1cd68d22620ba579bf8a9410",
+      "original_packet": "79a7144fb8c7303e510e7b14a6a8880dbde7c239c0a5053f73aadc14c9d88c1a",
+      "packet": "fdc36162aca5fe30a3a1d55e06dff778c4a42ac6db16799e45f5aeb685a8c388",
+      "producer": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
+      "release": false,
+      "replay": {
+        "owner": "94971b215855429a958f076ade00c1ceaf6ff877a64f8156861403bd3a34fd19",
+        "source": "e5586546e809ee85d5d72332118869e2fc18d9f18b2d6b56a2610c778a67b1b9"
+      },
+      "retained": 18,
+      "review": "GREEN",
+      "rights": "d6a11d3e4fda8e8f08646c1da7062797dd38c6cd2c4ae984426819b4ae1223e7",
+      "subset": "0d1072ad50240f85de3c5e89f8ec95864e85247ecae54d5ab2cd0838117130b7",
+      "supplement": "5aaaa4ad94bb34287fdc0063c1838eeaf9e34d79e3104360af1e1d0960670daf",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 18,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Apache-2.0 original definitions under pinned source grants. Retain original license, notices, attribution, revisions, compiler and import review. Source LM only. No proof or transition role, training campaign or release."
+  },
+  "source_geometrydefinitionsvolume": {
+    "status": "candidate",
+    "manifest": "29b80422ee8947b3125a5bb1a1aa4afd434afe7e5c33632c7d23b7e373876ef3",
+    "evidence": "source_verification_77",
+    "decision": {
+      "admitted": 48,
+      "audit": "3d061bba0360869a623710ae826d2f8f4e0ac54b622df39d3fd46f1a9c10db31",
+      "batch": "e-source-geometrydefinitionsvolume-20261222-01",
+      "content": 2356,
+      "counts": {
+        "admitted": 48
+      },
+      "files": {
+        "ancestry.jsonl": "3f601532dfae386c6d7684aecc644d2f12d61003f3d913e044ef7576c0c2460c",
+        "direct.jsonl": "f1703d883885da5e91b40eaf29ccbcb2c2952c79c022298b2e27157fff63e186"
+      },
+      "grant_register": "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281",
+      "kind": "definition",
+      "license": "Apache-2.0",
+      "offer": "fa44d39c7286e490727c2a4411188d65b0016d5ed79f11984634ced73450ffd6",
+      "original": "a849395af8d8e0a4bdc7f66642addc179473ec5ddc3da6082d63eb21230258d3",
+      "original_packet": "d3a7f69b765896c4f81efc938881018720f8e06df7e54646996a69431420a053",
+      "packet": "fb27c4dd0d8fb3f6fa7aeee5c6df7a847bb2c41820c93b943c5f96d2f9618809",
+      "producer": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
+      "release": false,
+      "replay": {
+        "owner": "94971b215855429a958f076ade00c1ceaf6ff877a64f8156861403bd3a34fd19",
+        "source": "e5586546e809ee85d5d72332118869e2fc18d9f18b2d6b56a2610c778a67b1b9"
+      },
+      "retained": 48,
+      "review": "GREEN",
+      "rights": "ad2b6530aa027e55686ceeca22b8acd96a57e1f8edd8d843de749ea65da741ec",
+      "subset": "82794be5916d79ba5111922dba8e83b86f80d97216ffdc9f8b7ab78be444a297",
+      "supplement": "486e85a4c72415e9c67736683a17592e071c123e4b91eb1978a378e682098620",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 48,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Apache-2.0 original definitions under pinned source grants. Retain original license, notices, attribution, revisions, compiler and import review. Source LM only. No proof or transition role, training campaign or release."
+  },
+  "source_verification_77": {
+    "roles": {
+      "source_geometrydefinitionspilot": "bd8527aa12f3f452175dcde2bc5a5321eef8b541375f6ecc49aa38a2231b7a46",
+      "source_geometrydefinitionsvolume": "29b80422ee8947b3125a5bb1a1aa4afd434afe7e5c33632c7d23b7e373876ef3"
+    },
+    "registry": "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281",
+    "review": {
+      "source": {
+        "admitted": 0,
+        "engine": "efa9f27c1a53a75a1be41f99855a8fc3be85bbe812b22859ade10fef30496ad7",
+        "files": {
+          "ok": 50
+        },
+        "library": "52460d098d497cd6a471b6820fdbff1fb1079d18feb46e6293b457d7e583f491",
+        "matched": 66,
+        "mode": "source",
+        "modules": 0,
+        "receipt": "76181ed040b6ae5d8b381626254c203004840d7cb1a2536d3631c91dfc706eaf",
+        "release": false,
+        "training_authorization": false,
+        "uses": []
+      },
+      "owner": {
+        "admitted": 0,
+        "engine": "0d373141c4bdd1a0b0bb429cf9d77741fb9aa791fca8424fda0f93d3ba7bfb83",
+        "files": {
+          "ok": 50
+        },
+        "library": "52460d098d497cd6a471b6820fdbff1fb1079d18feb46e6293b457d7e583f491",
+        "matched": 66,
+        "mode": "owner",
+        "modules": 170,
+        "receipt": "60453c5b4401e635c809e9dcd2aae8a2989ffb3926c495b4c588e97b8a2b3863",
+        "release": false,
+        "training_authorization": false,
+        "uses": []
+      }
+    },
+    "pins": {
+      "source": "e5586546e809ee85d5d72332118869e2fc18d9f18b2d6b56a2610c778a67b1b9",
+      "owner": "94971b215855429a958f076ade00c1ceaf6ff877a64f8156861403bd3a34fd19"
+    },
+    "software": {
+      "Definition436.lean": "ab22357eb1c9ed20bc38242697303f5d13065fa911273b12792938cadc867dfb",
+      "definition_replay.py": "2c732eb9de605fe885fb9138531db53b3732927d1c5b761d070fe1af1416efaa",
+      "definition_export.py": "605684da6d680031c44f817525278829df51b742940d93e8e57e2bd35db78838",
+      "geometry_grants.py": "f6c2a0912dabbd9df5fe594282ea14a6650986ff1a0fe21712d15e765677fd61",
+      "geometry_definitions.py": "f0531156ccd70dad4b4c47a3b00f9f600c4ef57bcb1fac686f875d713b1cda8f",
+      "definition_pilot.py": "b7a3618c90e2b656a820d660661442293b377fa19807ca68c6b321dc94b6c87a",
+      "definition_surface.py": "0d40a15357c891588a6ecc7e99e30f4d1016ac9cf6fb412a6e37698163065b88",
+      "definition_grant.py": "34adabe31bb9d0dc88eab16c88944b1aa578f235f51d4099b77daec1b9241087",
+      "project_export.py": "58e75411b4a641839421e775d2d402965cc5b9ca408b3c432081dbfadb089513",
+      "breadth_audit.py": "189af26be9fa2c28f3b59ffc2c7220947af3fdc9634d0a1a1f2c5376a0b8ee77",
+      "extended_command.py": "92715f3b524f8de360f37fb864afa572e52429380a3076ac4ffbbf891216659e"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "screen": "9ab45acdf03909d4cbe89ed1d1db3ec7c25d31e8980d4a89d3c726ccfb8090e4",
+    "projection": "b068149e26390a1c96b419cef380d7835620e55358a90171b41683e39cffc27c",
+    "teacher": null,
+    "source_only": true,
+    "training": false,
+    "release": false
   }
 }
