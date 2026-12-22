@@ -1,4 +1,4 @@
-"""ExactOverlaps original-only audit. Neither permissions nor coverage inferred across projects."""
+"""Original-only audit of pinned Axel projects. Neither permissions nor coverage inferred across projects."""
 
 from collections import Counter
 from pathlib import Path
@@ -73,12 +73,22 @@ def covered(raw):
 
 
 def rights(private, guard, sources, imports):
-    raw = t.read(private, "tree79-" + PROJECT + ".json")
-    check(pin(raw) == TREE)
+    return _rights(private, guard, sources, imports, PROJECT, TREE, {})
+
+
+def _rights(private, guard, sources, imports, project, tree_pin, docs):
+    raw = t.read(private, "tree79-" + project + ".json")
+    check(pin(raw) == tree_pin)
     tree = json.loads(raw)
-    check(tree["truncated"] is False)
+    check(tree["truncated"] is False and tree["sha"] == g.e.c.PROJECTS[project][1])
     blobs = {x["path"]: x for x in tree["tree"] if x["type"] == "blob"}
-    check(all(k.endswith(".lean") for k in blobs if k.startswith("formal/")))
+    other = {k for k in blobs if k.startswith("formal/") and not k.endswith(".lean")}
+    check(other == {k for k in docs if k.startswith("formal/")})
+    for path, digest in docs.items():
+        guard()
+        data = t.read(private, "note80-" + digest)
+        check(pin(data) == digest and blobs[path]["mode"] == "100644")
+        check(hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() == blobs[path]["sha"])
     check(not any(v["mode"] == "160000" for v in tree["tree"] if v["path"].startswith("formal/")))
     root = next(iter(sources.values()))[0]
     license_hash = g.e.c.MIT
@@ -108,7 +118,8 @@ def rights(private, guard, sources, imports):
         root,
         notices,
         dict(
-            license=license_hash, tree=TREE, modules=len(imports), review=digest, notices=notices
+            license=license_hash, tree=tree_pin, modules=len(imports), review=digest, notices=notices,
+            **({"reviewed_documents": docs} if docs else {}),
         ),
     )
 
@@ -116,11 +127,21 @@ def rights(private, guard, sources, imports):
 def review(private, guard, formal, suffix=None, vocab=None):
     sources, imports, verified, grants = readback(private, guard)
     root, notices, rights_report = rights(private, guard, sources, imports)
+    rows = [g.e.EXPANSION, *[r for r in g.BATCHES if r[1] == PROJECT]]
+    return _decide(private, guard, formal, suffix, vocab, verified, grants, imports, root,
+                   notices, rights_report, rows, PROJECT, BUILD, LANES, {}, "79")
+
+
+def _decide(private, guard, formal, suffix, vocab, verified, grants, imports, root,
+            notices, rights_report, groups, project, build, lanes, excluded, version):
+    check(set(verified).isdisjoint(excluded))
+    check({row[0] for row in groups} == grants.keys())
     decisions = {}
     seen = set()
     manifests = {}
     outputs = {}
-    for row in [g.e.EXPANSION, *[r for r in g.BATCHES if r[1] == PROJECT]]:
+    for row in groups:
+        check(project == "ExactOverlaps" or row[1] == project)
         label = row[0]
         rows, r = g.selected(private, guard, row)
         check(pin(encode(r)) == grants[label])
@@ -147,6 +168,9 @@ def review(private, guard, formal, suffix=None, vocab=None):
                 check(uid not in verified)
                 holds[uid] = "lexical_hold"
                 continue
+            if uid in excluded:
+                holds[uid] = excluded.pop(uid)
+                continue
             check(verified.pop(uid) == x["path"] and x["path"] in imports)
             head, body = ex["input_lean"], ex["target_lean"]
             if not all(
@@ -168,12 +192,12 @@ def review(private, guard, formal, suffix=None, vocab=None):
             excluded=pin(encode(holds)),
         )
         for data in (sorted(passed), holds):
-            t.put(private, "decision79-" + pin(encode(data)) + ".json", encode(data))
+            t.put(private, "decision" + version + "-" + pin(encode(data)) + ".json", encode(data))
         outputs[label] = (pair, all_rows, passed, holds)
-    check(not verified)
+    check(not verified and not excluded)
     report = dict(
-        lanes=LANES,
-        build=BUILD,
+        lanes=lanes,
+        build=build,
         dependencies=rights_report,
         decisions=decisions,
         grants=grants,
@@ -182,7 +206,7 @@ def review(private, guard, formal, suffix=None, vocab=None):
         release=False,
         training=False,
     )
-    digest = t.put(private, "claims79-" + PROJECT + ".json", encode(report))
+    digest = t.put(private, "claims" + version + "-" + project + ".json", encode(report))
     if suffix is not None:
         check(suffix in ("c", "d") and vocab)
         for label, (pair, visible, passed, holds) in outputs.items():
@@ -201,7 +225,7 @@ def review(private, guard, formal, suffix=None, vocab=None):
                     holds=holds,
                     license_id="MIT",
                     replays=[
-                        *LANES.items(),
+                        *lanes.items(),
                         ("imports", rights_report["review"]),
                         ("claims", digest),
                     ],
