@@ -73,3 +73,16 @@ class BudgetTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     with budget.reserve("other", 1, 1):
                         self.fail()
+
+    def test_eopt(self):
+        from unittest.mock import patch
+
+        with patch.dict(budget.os.environ, CUDA_VISIBLE_DEVICES=""), patch.object(
+            budget.time, "time", return_value=budget.PREP_END - 10
+        ):
+            budget.eo_room(115200 - 36, [(4, 1)], 8, 4)
+            for used, sec, cores in [(115165, 8, 4), (0, 10, 1), (0, 1, 5)]:
+                with self.assertRaises(ValueError):
+                    budget.eo_room(used, [(4, 1)], sec, cores)
+            with patch.dict(budget.os.environ, CUDA_VISIBLE_DEVICES="0"), self.assertRaises(ValueError):
+                budget.eo_room(0, [], 1, 1)

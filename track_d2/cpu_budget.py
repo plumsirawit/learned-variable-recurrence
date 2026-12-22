@@ -22,6 +22,8 @@ LIMIT = 280
 MILESTONES = (140, 180, BASE_LIMIT, 260, LIMIT)
 PREP_END = dt.datetime.fromisoformat("2026-12-24T23:59:00+01:00").timestamp()
 CORES = 32
+EO_LIMIT = 32 * 3600
+EO_CORES = 8
 
 
 def require(ok):
@@ -68,6 +70,18 @@ def check_room(used, mark, seconds, cores, active=()):
     require(used + sum(n * s for n, s in active) + seconds * cores <= mark * 3600)
 
 
+def eo_rows():
+    lines = LEDGER.read_text().splitlines(keepends=True)
+    return [lines[0], *(line for line in lines[1:] if line.split("\t")[1].startswith("eo_"))]
+
+
+def eo_room(used, active, seconds, cores):
+    require(os.environ.get("CUDA_VISIBLE_DEVICES") == "")
+    require(time.time() + seconds < PREP_END)
+    require(sum(n for n, _ in active) + cores <= EO_CORES)
+    require(used + sum(n * s for n, s in active) + seconds * cores <= EO_LIMIT)
+
+
 @contextmanager
 def reserve(name, seconds, cores):
     """Reserve a job's hard outer bound. Use inside taskset and an external timeout.
@@ -89,13 +103,18 @@ def reserve(name, seconds, cores):
     with (root / "lock").open("ab") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         active = []
+        eo_active = []
         for job in root.glob("*.start"):
             if not job.with_suffix(".end").exists():
                 old = json.loads(job.read_bytes())
                 require(old["name"] != name)
                 active.append((old["cores"], old["seconds"]))
+                if old["name"].startswith("eo_"):
+                    eo_active.append(active[-1])
         used, mark = state()
         check_room(used, mark, seconds, cores, active)
+        if name.startswith("eo_"):
+            eo_room(total(eo_rows()), eo_active, seconds, cores)
         if name.startswith("pc_"):
             require(time.time() + seconds < PREP_END)
         else:
@@ -121,6 +140,11 @@ def reserve(name, seconds, cores):
                 )
                 log.flush()
                 os.fsync(log.fileno())
+            if name.startswith("eo_"):
+                mirror = REPORTS / "e_opt/ledger.tsv"
+                tmp = mirror.with_suffix(".tmp")
+                tmp.write_text("".join(eo_rows()))
+                tmp.replace(mirror)
             with (root / (token + ".end")).open("x") as f:
                 json.dump(dict(end=time.time(), elapsed=elapsed, cpu_s=charge), f)
 

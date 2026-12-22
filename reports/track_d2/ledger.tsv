@@ -1679,3 +1679,7 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T18:39:58+00:00	collect91g	0.17	2	0	completed, 2-core ceiling rounded up
 2026-12-22T18:41:36+00:00	pc_parity92	1.18	4	0	completed, 2-core ceiling rounded up
 2026-12-22T18:43:04+00:00	closure92	13.86	42	0	completed, 3-core ceiling rounded up
+2026-12-22T20:10:51+00:00	eo_tests	1.48	4	0	completed, 2-core ceiling rounded up
+2026-12-22T20:10:54+00:00	eo_closuren	4.62	10	0	completed, 2-core ceiling rounded up
+2026-12-22T20:11:02+00:00	eo_closureg	12.92	26	0	completed, 2-core ceiling rounded up
+2026-12-22T20:11:05+00:00	eo_rights	15.47	32	0	completed, 2-core ceiling rounded up

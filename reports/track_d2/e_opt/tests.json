@@ -1,0 +1,20 @@
+{
+  "added": 0,
+  "cores": 2,
+  "gpu_s": 0,
+  "mode": "tests",
+  "result": {
+    "passed": 15
+  },
+  "stages": {
+    "tests": {
+      "cpu_s": 1.097072,
+      "disk_write_B": 3508791,
+      "process_peak_KiB": 472064,
+      "read_B": 32592625,
+      "wall_s": 1.470694,
+      "write_B": 3695400
+    }
+  },
+  "worker": "76130ce99b39239d7bc6fe9b87d314a73169dc4f704e028c2dbedc8975edcf16"
+}

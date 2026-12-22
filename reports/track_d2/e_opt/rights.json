@@ -1,0 +1,22 @@
+{
+  "added": 0,
+  "cores": 2,
+  "gpu_s": 0,
+  "mode": "rights",
+  "result": {
+    "check": "rights88",
+    "matched": true,
+    "units": 3520
+  },
+  "stages": {
+    "rights": {
+      "cpu_s": 15.423056,
+      "disk_write_B": 0,
+      "process_peak_KiB": 500716,
+      "read_B": 383574357,
+      "wall_s": 15.425477,
+      "write_B": 0
+    }
+  },
+  "worker": "76130ce99b39239d7bc6fe9b87d314a73169dc4f704e028c2dbedc8975edcf16"
+}
