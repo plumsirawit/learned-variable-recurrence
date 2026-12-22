@@ -190,5 +190,11 @@
     "rights": "8b2d76efb8dcfd31bb63c85aaa39e44cd09b533f8b32f0eca3a7f1be63a1c74b",
     "parser": "ee424197fbc2e99a3ba6dc1399fed1db35bd8d118d31c9db91a5c6e43f67cf61",
     "rows": "733b53f54640cc433c4c838bf60f13f490b3e9c95767ebb956564bbb35f16755"
+  },
+  "horizlane1": {
+    "offer": "072224825994efad8ddb83b7e667a542ccf0d9dda0c40b322b730b64ab85fa80",
+    "rights": "7777e728c5c2a205a35f08e7344b9012dfdb10b4ae2af625c68cf26b57880d5c",
+    "rows": "71aa1af169eac58f0669bbcaf3433dae592c7cc34702f58a7db9e5dffcbc98d6",
+    "parser": "30c971203c0065217113beda392469f45bb2e9e66dab37b46c1b957a09ab2721"
   }
 }

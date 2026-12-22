@@ -75,6 +75,8 @@ def selection(private, accepted, label):
         slot = 0
     else:
         profiles = [
+            (11, domains.HORIZ, domains.HORIZ_EVIDENCE, 37, domains.HORIZ_DRAFT, "horizontal", "horizontal"),
+            (12, domains.PAR, domains.PAR_EVIDENCE, 43, domains.PAR_DRAFT, "parallel", "parallel"),
             (9, domains.FRONT, domains.FRONT_EVIDENCE, 34, domains.FRONT_DRAFT, "front", "front"),
             (5, domains.REGISTER, domains.EVIDENCE, 9, DOMAIN_DRAFT, "domains", "domain"),
             (6, domains.WAVES, domains.WAVE_EVIDENCE, 15, domains.WAVE_DRAFT, "waves", "wave"),
@@ -88,7 +90,8 @@ def selection(private, accepted, label):
         check(len(matches) == 1)
         entries, register, evidence, first, draft, name, scope = matches[0]
         check(entries[label]["retained"] > 0)
-        jobs, kind = (name + "_a", name + "_b"), scope + "-draft"
+        copies = "cd" if scope == "parallel" else "ab"
+        jobs, kind = tuple(name + "_" + suffix for suffix in copies), scope + "-draft"
         slot = list(entries).index(label) + first
     for job in jobs:
         check(not any((private / job / flag).exists() for flag in ("STOP", "REVOKED")))

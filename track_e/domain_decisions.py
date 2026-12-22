@@ -86,6 +86,17 @@ def reconcile(private, group="domain"):
         reg = pinned(reports / "screening10.json", dist.EXTRA_REGISTER)
         check(reg.keys() == dist.EXTRA_SLOTS.keys())
         records, grants = 19, 2
+    elif group == "horizontal":
+        from .domain_replay import HORIZ, HORIZ_DRAFT
+
+        register, replay = HORIZ, HORIZ_DRAFT
+        producer = "5485db96116021a1f262eaf3d04472b17487b55f"
+        reg = pinned(reports / "screening11.json", register)
+        draft = pinned(
+            private / "horizontal_a/result.json",
+            "3166d982ea79fabd9c985236ed734f9bc50616356851f27d8fc5de222561ab8b",
+        )
+        records, grants = 1, 2
     elif group == "front":
         register, replay = FRONT, FRONT_DRAFT
         producer = "c12aa4ec5a289ef05f2935592646b76b79978937"
