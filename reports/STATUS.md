@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 20:24 CET: **Finding (2026-12-22 20:23;** reports/handoff/science_to_engineering/2026-12-22_goal_serialization.md**).**
+- Training goals join multiple goals with a single newline; search (all C0 and B2 runs) joins them with a blank line.
+- 42% of search nodes are multi-goal, against 0.5% of training records, and 0 multi-goal search states match training strings exactly.
+- Comparisons so far stay valid, since every arm was searched the same way. The absolute effect is unknown.
+- Added an opt-in 'goal_sep' to search; defaults are unchanged.
+- **Recommendations:** Programme C uses '\n'. B2 decides before freezing Phase I (needs about 1.1 GPU-h to re-baseline).
+- zahedi has accepted the portable fixtures (all pass).
+- B2 collection at 2,832 of 12,000.
 - 2026-12-22 20:20 CET: **Programme D draft 1 complete** (2026-12-22 20:20; reports/science_v2/programme_d/README.md). Ready for director review.
 - **CPU tests:** every family (momentum, gated, order 2, input injection) matches R-LN exactly at initialization; gradcheck passes; zero causal leakage.
 - **Synthetic pointer chasing: inconclusive.** Both arms stayed at the recall plateau. A copy-task sanity check rules out an implementation bug. Kept as a negative.
