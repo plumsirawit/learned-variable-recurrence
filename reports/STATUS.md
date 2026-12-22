@@ -1,5 +1,20 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 19:54 CET: **Update (2026-12-22 19:54)**
+
+**Programme D**
+- Drafts are in reports/science_v2/programme_d: literature, specifications, objections and roadmap, and a 5M pilot preregistration draft (requesting about 6.5 GPU-h; none authorized yet).
+- Standalone implementation: R-LN, momentum (A), gated (B), order 2 (C), and an input-injection control.
+  - Each family reproduces R-LN exactly at initialization.
+  - Gradcheck passes, and there is zero causal leakage up to depth 16.
+- **Key analysis:** momentum cannot create fixed points; it can only damp drift (the prediction is α < 0). Input injection is the prior-art control and should precede momentum.
+- **Synthetic v1** (single-query pointer chasing): both arms at chance (negative, kept). The learned α went to −1.0.
+- **Synthetic v2** (dense multi-query supervision) is running on 2 cores.
+- CPU used: 0.72 of 4 core-h. One 12-second overlap ran 3 cores; noted in the ledger.
+
+**B2:** main collection at 1,557/12,000 theorems after 35 min, 441 verified. Projected about 4.5 GPU-h in total.
+
+**Programme C:** prefix equivalence 34/34 (8 → 16) and 25/25 (to 32), all identical.
 - 2026-12-22 19:22 CET: **Update (2026-12-22 19:22)**
 
 **B2 P0 complete** (3.63 GPU-h; B2 total 3.90 of 120).
