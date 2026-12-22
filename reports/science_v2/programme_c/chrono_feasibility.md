@@ -31,9 +31,14 @@
   but it must be measured (zahedi's census).
 
 **Consequences for the protocol (draft 2):**
-- **Denominator and power:** recompute for the actual chrono n. With n ≈ 400, the theorem-sampling SE scales by
-  about √(400/710) ≈ 0.75 in proportion terms. Margins should be restated as proportions of the panel, not fixed
-  solve counts.
+- **Denominator and power:** recompute for the actual chrono n. **Correction (23 Dec, from zahedi 040c531):** the
+  standard error of a *proportion* (or mean paired difference) grows as the panel shrinks: at n ≈ 400 vs 710 it is
+  larger by √(710/400) ≈ 1.33. The earlier "≈ 0.75" applied to the sum, not the proportion, and was wrong as
+  stated. A smaller chrono panel therefore *reduces* power at a fixed proportional margin. Recompute from the
+  observed pairing structure and family clustering once the panel exists.
+- **Not comparable counts:** the 1,634 name additions (pin → 22 Dec master, regex on names) and zahedi's 520 parsed
+  signature leads (stable-lock window to 8 Dec) measure different things over different windows. zahedi's
+  stable-lock window is the better first source: no toolchain or lock change.
 - **Difficulty is unknown:** new Mathlib declarations may be harder or easier than the old dev panel. The symbolic
   baseline (portfolio + grind) must be re-run on the chrono panel. Its solve rate is part of the panel description.
 - **Prefix environment:** each target needs the pinned environment plus the pre-target part of its file as it
