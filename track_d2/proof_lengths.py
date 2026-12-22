@@ -31,6 +31,8 @@ def inspect(root):
     for i, name in enumerate(store.OFFERS, 1):
         if i < 29:  # First 14 paired grants are the pre-wave baseline.
             groups.append("prior_e")
+        elif name in ("parnumbers0", "parrings1", "parlinear0", "parlinear1"):
+            groups.append("parallel_mathlib")
         elif name == "horizlane1":
             groups.append("horizontal_mathlib")
         elif name == "frontorder0":

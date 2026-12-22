@@ -1,3 +1,9 @@
+## 22 December 2026 · 01:45 UTC · Paired builds and release audit
+
+[Producer ffb38a9](https://github.com/plumsirawit/proto-lean-corpus/commit/ffb38a9) delivered 36 objects totaling 662,056 bytes through scratch. Both proofs and source views of the four Mathlib grants agreed between exports. [Consumer 36952cd](https://github.com/plumsirawit/learned-variable-recurrence/commit/36952cd) is the immutable parent. The 196-shard builds took 12.76 and 12.98 seconds with 38.32 CPU seconds combined. All whole proofs fit the 2,048 shifted context. Reader partition and recovery checks passed. All 108 D2/F tests passed.
+
+The [consumer preflight](https://github.com/plumsirawit/learned-variable-recurrence/commit/849b0dd) binds the official release archives, two root MIT grants and four project library commitments. The release archive hashes and embedded Lean and Lake executable hashes matched on both checks. Exact source reconstruction covered 209 selections from 90 original files. Three lexical holds. No script from the producer or external sources ran. No local kernel verification claim. Fifty E tests passed. [Ledger](ledger.tsv) includes schema inspection and rechecks. All 21 December and Track F completion receipts checked. No active or queued jobs, unchanged scheduler.
+
 ## 22 December 2026 · 01:03 UTC · Synthetic controls and scratch adoption
 
 [Track F report and costs](../track_f/RESULTS.md). All pilot jobs finished, no GPU work queued. Empty context released by voluntary peer yield. No job or scheduler settings changed. A formatter stalled after writing files and left idle workers. Interrupted only our formatter and used in-process formatting afterwards. D2 discovery required explicit module paths. All 105 D2/F and 47 consumer tests passed. Keep pilot outputs frozen. No 21 December queue restarts.

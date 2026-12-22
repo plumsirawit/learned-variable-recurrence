@@ -1,5 +1,5 @@
 {
-  "consumer": "e43a2188ddea067ef33fdf1bd251b8024827f6f2519b4af4904fbab4d3b6d6ea",
+  "consumer": "36952cdff9231db24091d1a2ec68369468a9fcda26494f7a678871ea29f512b6",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -340,12 +340,52 @@
       "key": "source_horizlane1",
       "commitment": "5118cf6ed6be2415636404bafe31c23d87f1f366e8480f3f1b22ab6c0bbab9d2",
       "pin": "c25b1e38a13475a1f4ef5549b4271f8b0a2ee9717aa204f042c381e660ace8d4"
+    },
+    "parnumbers0": {
+      "key": "proof_parnumbers0",
+      "commitment": "3fd5f09ef4cb48a2b2736960ff7b0e4ef7c2b473c91b87c0715f40a2f898ad7e",
+      "pin": "63cb86af8e5446f8904e527fa85018175e9b9b9d22f7584e3641e6098ffa7650"
+    },
+    "source_parnumbers0": {
+      "key": "source_parnumbers0",
+      "commitment": "f93f4fd207eab1c2072e0c29662c431ec7a7ebaf86ed6ae1e6a0b48461e36173",
+      "pin": "a2e00f0c311e7f846af0467199b00007306f6824225f4a75e1606bef40db26ef"
+    },
+    "parrings1": {
+      "key": "proof_parrings1",
+      "commitment": "8c6a0f8fdbd0d6e211d95513251b03eec90a3e5801ce4d49c30c329175e22a25",
+      "pin": "00ecec73f12d9c5539633665fd893042dc06ba778b569dbd071eae8d314cd695"
+    },
+    "source_parrings1": {
+      "key": "source_parrings1",
+      "commitment": "d5769f4358458e69cacfa8e10b3586a14c28d025f5b695a54a2449b0e8d9f822",
+      "pin": "7768d4990ff515cbdcd95da94864f182e270c3f556720806fa8bfa3deb43dc95"
+    },
+    "parlinear0": {
+      "key": "proof_parlinear0",
+      "commitment": "cf4a865994cc598606aaf02732ca05d78167bb6d8fd6f39a22ab38abdf6e783d",
+      "pin": "3931a2b55132765726c9258edd91d719325d6b294b73c584ff7602984b81a33d"
+    },
+    "source_parlinear0": {
+      "key": "source_parlinear0",
+      "commitment": "e08fb300b4c0623c3760323c9350060242f99185c40a39fc0f0a2aa8b9798d69",
+      "pin": "48e7a1bd2e9b0bc8c35c0ffd661bd5eda9c413691fc93e57d6f05697b80d6f44"
+    },
+    "parlinear1": {
+      "key": "proof_parlinear1",
+      "commitment": "7527897cd194d4ca3c2e1f8b6c6aec6f64e77db823ede346c434047b14d2d8eb",
+      "pin": "60bbbf03d4831271d33daa0a7d12f9c16fd5f399ad1b2c9cb980638721edd6e6"
+    },
+    "source_parlinear1": {
+      "key": "source_parlinear1",
+      "commitment": "6d604c8ae721d5f143d6d28ff7cd7aba6d9144ae366a58714a34dc07a0bc0abf",
+      "pin": "13688b43813d4540e96562ad8be7db8f25c00ea5606faea9027373268bd69464"
     }
   },
-  "previous_parents": 67,
-  "previous_prefix": "ba0981d733f9bd1b63938d51ee9c61e772e16aa6eb8afaada38c0b026da40bb6",
+  "previous_parents": 69,
+  "previous_prefix": "b4afd969654d91094a77b6e8315c527a7b314c07453498308cfb02f1b28b3938",
   "stores": [
-    "scale_w",
-    "scale_x"
+    "scale_y",
+    "scale_z"
   ]
 }

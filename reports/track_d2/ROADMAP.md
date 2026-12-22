@@ -1,3 +1,7 @@
+## 22 December 2026 · 01:45 UTC · Released environments
+
+Use [389055ad](SUPPLY.md) as the frozen D2 planning snapshot. All 51 parallel Mathlib proofs are incorporated. Next reconstruct the four project environments without executing fetched scripts. Match the producer library and proof evidence and require local verification and both detached role grants. Preserve the three PivotGray lexical holds. Track F continues independently with branching induction. The larger CPU proposal is pending.
+
 ## 22 December 2026 · 01:03 UTC · D2 and F in parallel
 
 Use [e247a560](SUPPLY.md) for D2 planning only. Reconcile the 51 pending proofs on grant delivery. The [first synthetic comparisons](../track_f/RESULTS.md) favor constructive search over more whole-proof teacher sampling. Test witness graphs before increasing volume. Keep real jobs, pending decisions and remaining budget in the next handoff. The half-hour scheduler remains unchanged.

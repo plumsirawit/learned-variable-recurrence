@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "e247a56075362aba013a738882dd0720921b7a9e8dc9ba87b20d5220f0906eca"
+SNAPSHOT = "389055ad26cb8a0212fce57bacb62999ca4627a016b553974d2c4aef596b8e78"
 
 
 def load(p):
@@ -414,7 +414,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 8.185855042014737
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 8.46409337199293
         ),
         training=False,
         scoring=False,

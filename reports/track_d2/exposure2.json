@@ -1014,6 +1014,22 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "tautology": {
+      "receipt": "2227ce0ee584d50c9fc48bca4968da7fbf35346d5cda011f540680ac73787fab",
+      "candidate": "cfc82da88ce83e33ab765aaef5ea80be0dffd576f70323547d70c3c3e803394c",
+      "audit_families": 56,
+      "audit_members": 56,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 2,
+          "screen_negative": 56
+        }
+      },
+      "negative_families": 56,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -1225,6 +1241,9 @@
     },
     "additional54": {
       "proof_supervision": 78
+    },
+    "additional55": {
+      "proof_supervision": 56
     },
     "additional6": {
       "proof_supervision": 595
@@ -3085,6 +3104,50 @@
       "end_utc": "2026-12-22T01:06:33+00:00",
       "exit": 0,
       "audit": "7ff9c401b9495b303173b9622d63f1980cfec5b1cf5e1f15bcd067c8599e61a0",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "tautology_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T01:38:13+00:00",
+      "end_utc": "2026-12-22T01:38:15+00:00",
+      "exit": 0,
+      "audit": "2fedf25e70b854b8d8203e48b22012c7056f29457c7abdfed1550e7c1bcc55ab",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "tautology_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T01:38:15+00:00",
+      "end_utc": "2026-12-22T01:38:26+00:00",
+      "exit": 0,
+      "audit": "9f96365751506ec89a099bf1c03667c93461377171680329421c049864a684b1",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "fiftyeight_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T01:38:26+00:00",
+      "end_utc": "2026-12-22T01:38:28+00:00",
+      "exit": 0,
+      "audit": "fae4b74a74151f0cd3d3c8381090dac225f012318b8e87c5128200aec1b3ae03",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "fiftyeight_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T01:38:26+00:00",
+      "end_utc": "2026-12-22T01:38:28+00:00",
+      "exit": 0,
+      "audit": "f7805bb5b2d5f4920272860afc689f7203bcbf180f2239dd97ba4db3b78d5834",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
