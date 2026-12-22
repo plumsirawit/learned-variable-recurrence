@@ -1,0 +1,42 @@
+{
+  "mateconvolume": {
+    "offer": {
+      "batch_id": "e-screen-mateconvolume-20261222-01",
+      "distinct_structural": 215,
+      "files": [
+        {
+          "bytes": 589934,
+          "path": "screen.jsonl.gz",
+          "rows": 215,
+          "sha256": "4d9c0dfddd91dd8e9b7991b7a3907ec99bfc7518646ba3fda1087c75827194c2",
+          "uncompressed_bytes": 1282432,
+          "uncompressed_sha256": "1e5a7fcbebdf2501e005c4d4f51b433862a09bce46ed44562d81f8543e08dc9c"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "71e6ddad201cf0c45b587a3fda8ae616f6c6cab9",
+      "projection_sha256": "99e569afb56d442e1672f52761b01752c360aad5ebd5fe099b778f16f4ed8ef0",
+      "roles": {
+        "proof_supervision": 215
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "matheconlib/matheconlib": "d8863a6e174d5c6d210595c9367280f187fda8bf"
+      },
+      "staging_sha256": "f474534d8275d99f2a8951173493a741c6da6d2bdd9b719972bdadc300e2ecd2",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "6cd31399cd2bb4b68cd7a0e4102628e93477b71c120154c2dccdb070066e6e4b",
+    "comparison": "0aafa097a7b6fac1cf5419d6ef88f46640753d51eb9c1f747784b79e4ae00295",
+    "outcomes": {
+      "hold": 29,
+      "screen_negative": 186
+    },
+    "audit_families": 186,
+    "subset": "c3dc576fde21f07c0166b12962f922c34db9c70d7e2ea35fea1185aed2d08e98",
+    "retained": 186,
+    "uses": []
+  }
+}
