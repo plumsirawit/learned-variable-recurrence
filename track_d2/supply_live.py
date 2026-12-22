@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "771444cfa0208fe483b2ce1dd2497b4d9b6478d11fb05d27c23083419ac435b0"
+SNAPSHOT = "8a35fa73898f80dd4e14b97b8fc4bdcc37b234cf871ed70f663ab0ee501cae48"
 
 
 def load(p):
@@ -361,6 +361,8 @@ def census():
         outcomes.update(offer["outcomes"])
         retained += offer["retained"]
     for name, r in e.items():
+        if name in store.DEFINITIONS:
+            continue
         name = name.removeprefix("source_")
         if name == "bhptrecovery":
             continue
@@ -430,7 +432,16 @@ def census():
     sources = {}
     extra = Counter()
     added = Counter()
+    definitions = Counter()
     for i, (name, v) in enumerate(e.items(), 1):
+        if name in store.DEFINITIONS:
+            block = doc["totals"][i]
+            require(set(block) == {"source"})
+            totals = block["source"]
+            require(totals["records"] == v["admitted"] and not totals.get("duplicates", 0))
+            require(totals["content"] == v["content"] and not totals.get("labels", 0))
+            definitions.update(totals)
+            continue
         inventory = dict(v["inventory"])
         # The supplement reclassifies only the original dependency holds.
         if name.removeprefix("source_") == "bhptscalebhpt":
@@ -457,9 +468,11 @@ def census():
         and extra["records"] == added["records"] == sources["admitted"]["records"]
     )
     require(extra["content"] == sources["admitted"]["input"])
-    dense += extra["content"]
+    dense += extra["content"] + definitions["content"]
     # Type identities were globally deduplicated in custody before the text filter.
-    families = streams["source"]["records"] + streams["whole"]["records"] - extra["records"]
+    # Definitions have a separate type/value identity. Never inflate theorem coverage.
+    families = (streams["source"]["records"] + streams["whole"]["records"]
+                - extra["records"] - definitions["records"])
     return dict(
         snapshot=SNAPSHOT,
         parents=doc["parents"],
@@ -500,6 +513,8 @@ def census():
             draft_only=drafts,
             review_revision="b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5",
         ),
+        source_only_definitions=dict(records=definitions["records"], content=definitions["content"],
+                                     proof_labels=0, register=store.DEFINITION_REVIEW),
         proof_supply=dict(
             inventory=inv,
             verified_original=sum(
@@ -571,7 +586,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 16.38554732594639
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 16.356067113985773
         ),
         training=False,
         scoring=False,

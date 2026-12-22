@@ -1,6 +1,12 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/decd7db/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/cc3f7ff/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · 09:46 UTC · Geometry definitions
+
+**8a35fa73** adds 18 pilot and 48 volume definitions for 731 and 2,356 dense content positions respectively. Both checks passed on all 66. The ten previously held definitions remain excluded. The candidate now contains 3,802,646 formal content positions across 39,433 source records. The gap to 10M is 6,197,354 positions. See [conditional forecasts](supply.json). The 3,087 added positions are separate from the 1,927,115 shared with E proof supervision.
+
+No change to 51,411 structural types, 26,848 whole proofs, 22,742 distinct answers, 1,338,253 answer positions before EOS or 1,365,101 supervised labels. Count standalone definitions separately. Zero new proof, transition, synthetic or teacher credit. No new fit or training.
 
 ## 22 December 2026 · 09:28 UTC · Geometry and combinatorics
 

@@ -1,25 +1,25 @@
 {
-  "dense_content": 3799559,
-  "e_consumer": "decd7db0d659f060bf113a1e0a0f74faec6ba7a8fefafe8c487472c3cd8b6003",
+  "dense_content": 3802646,
+  "e_consumer": "cc3f7fff8e030057837b97546efd7d897c14250c9315dda9350a4aee996ba249",
   "forecast_days": {
     "10000000": {
-      "100000": 62.004,
-      "1000000": 6.2,
+      "100000": 61.974,
+      "1000000": 6.197,
       "10000000": 0.62
     },
     "2000000000": {
-      "100000": 19962.004,
-      "1000000": 1996.2,
+      "100000": 19961.974,
+      "1000000": 1996.197,
       "10000000": 199.62
     },
     "250000000": {
-      "100000": 2462.004,
-      "1000000": 246.2,
+      "100000": 2461.974,
+      "1000000": 246.197,
       "10000000": 24.62
     },
     "50000000": {
-      "100000": 462.004,
-      "1000000": 46.2,
+      "100000": 461.974,
+      "1000000": 46.197,
       "10000000": 4.62
     }
   },
@@ -181,7 +181,9 @@
     "6286a6139d08f0c0856db42354b90320645a1319bfd0cd8318b15da6f2adbcad",
     "fc652d9d993eaba4ba9029e53a8fc56863345c9532e1c1669d93a1deaa9788c5",
     "b9291736316db5fbda902080f0331dd3de01fb9c633577e3055a6c4ce598c6c7",
-    "4fb4ab8a5674ed94ac174e81a21c16682a35f670770c760a6041f7b243b28cfa"
+    "4fb4ab8a5674ed94ac174e81a21c16682a35f670770c760a6041f7b243b28cfa",
+    "bd8527aa12f3f452175dcde2bc5a5321eef8b541375f6ecc49aa38a2231b7a46",
+    "29b80422ee8947b3125a5bb1a1aa4afd434afe7e5c33632c7d23b7e373876ef3"
   ],
   "producer": {
     "bhptrecovery": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
@@ -270,6 +272,8 @@
     "source_extstructures": "2be35105454da4ff73642cd6f6971014732c4237",
     "source_fields": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
     "source_frontorder0": "c12aa4ec5a289ef05f2935592646b76b79978937",
+    "source_geometrydefinitionspilot": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
+    "source_geometrydefinitionsvolume": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
     "source_horizlane1": "5485db96116021a1f262eaf3d04472b17487b55f",
     "source_infinitarynative": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
     "source_init": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
@@ -443,7 +447,7 @@
     "unmeasured_held_waves": 3020,
     "verified_original": 15777
   },
-  "real_build_content_per_second": 424286,
+  "real_build_content_per_second": 425240,
   "register": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
   "release": false,
   "replay_rows_per_second": {
@@ -528,8 +532,14 @@
     "screening19_register": "2b8600a657332b5731d0379971c3b439b04e28f3bcba6791e05ab4a4347eda83",
     "wave_register": "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44"
   },
-  "shards": 278,
-  "snapshot": "771444cfa0208fe483b2ce1dd2497b4d9b6478d11fb05d27c23083419ac435b0",
+  "shards": 280,
+  "snapshot": "8a35fa73898f80dd4e14b97b8fc4bdcc37b234cf871ed70f663ab0ee501cae48",
+  "source_only_definitions": {
+    "content": 3087,
+    "proof_labels": 0,
+    "records": 66,
+    "register": "91e87adfb7cfbc2d64d3366c856124d2521ec099ed97fb44bece7d6e40d3fbe0"
+  },
   "streams": {
     "segment": {
       "answer": 138244,
@@ -539,8 +549,8 @@
     },
     "source": {
       "labels": 0,
-      "positions": 3838926,
-      "records": 39367
+      "positions": 3842079,
+      "records": 39433
     },
     "whole": {
       "answer": 1338253,

@@ -1,3 +1,9 @@
+## 22 December 2026 · Extend 8a35fa73
+
+1. Completed both original and compiled checks for all 66 definition grants. Preserve the separate source-only register and unchanged proof views. Keep the ten earlier holds.
+2. Match expanded 4.29 compiler and dependency evidence for both MIT projects. Test a native lemma and a definition separately before running bounded replay lanes. Reconcile the 140 requested proof grants with screening27. Keep the 183 definition proposals separate for type and value screening.
+3. Recheck new offers on arrival. Preserve unresolved compiler extension and arithmetic port holds. Do not infer eligibility from upstream source review alone.
+
 ## 22 December 2026 · Extend 771444cf
 
 1. Prioritize the 66 geometry definition grants for local type, value and dependency checks. Keep type and value linked during screening. The ten recovered definitions remain excluded. Definitions carry no proof credit.

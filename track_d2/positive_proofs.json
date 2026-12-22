@@ -1,5 +1,5 @@
 {
-  "consumer": "decd7db0d659f060bf113a1e0a0f74faec6ba7a8fefafe8c487472c3cd8b6003",
+  "consumer": "cc3f7fff8e030057837b97546efd7d897c14250c9315dda9350a4aee996ba249",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -780,12 +780,22 @@
       "key": "source_differentialbreadth",
       "commitment": "792dd6d69c8278391b6eefd8ac14209e68e7aff6e1d6a4704ffc276b994b92df",
       "pin": "4fb4ab8a5674ed94ac174e81a21c16682a35f670770c760a6041f7b243b28cfa"
+    },
+    "source_geometrydefinitionspilot": {
+      "key": "source_geometrydefinitionspilot",
+      "commitment": "75e55c7a70931248a24e33c5e032c6f5361d66d22211f37c3071bd39b945ea13",
+      "pin": "bd8527aa12f3f452175dcde2bc5a5321eef8b541375f6ecc49aa38a2231b7a46"
+    },
+    "source_geometrydefinitionsvolume": {
+      "key": "source_geometrydefinitionsvolume",
+      "commitment": "6b52174d525e8a54ec6f1d63fdbeb08790855796e10f07b2d2df1583dd27b5ea",
+      "pin": "29b80422ee8947b3125a5bb1a1aa4afd434afe7e5c33632c7d23b7e373876ef3"
     }
   },
-  "previous_parents": 153,
-  "previous_prefix": "93f64df0955f67ea1ab65deb63f8945d12b203538e05db06698b2298e74cad4a",
+  "previous_parents": 157,
+  "previous_prefix": "ab297ba0e82e8e09163549e5c0d5f8e55c7cdef6012013646240abd78f0428cf",
   "stores": [
-    "scale_as",
-    "scale_at"
+    "scale_au",
+    "scale_av"
   ]
 }

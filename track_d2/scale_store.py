@@ -28,10 +28,37 @@ BASE = OUT / "screened_a"
 ROLES = ["source", "whole", "segment"]
 
 
+# Detached source grants have no proof parent, label stream or role conversion.
+DEFINITIONS = {
+    "source_geometrydefinitionspilot": ("pilot", 18),
+    "source_geometrydefinitionsvolume": ("volume", 48),
+}
+DEFINITION_REVIEW = "91e87adfb7cfbc2d64d3366c856124d2521ec099ed97fb44bece7d6e40d3fbe0"
+
+
+def definition_receipt(label, manifest, review):
+    scope, count = DEFINITIONS[label]
+    require(sha256(shards.encode(review)).hexdigest() == DEFINITION_REVIEW)
+    require(review["source_only"] and not review["training"] and not review["release"])
+    require(review["roles"][label] == OFFERS[label]["pin"])
+    require(manifest["kind"] == "definition" and "proof_parent" not in manifest)
+    require(manifest["uses"] == ["source_lm"] and manifest["review"] == "GREEN")
+    require(manifest["license"] == "Apache-2.0" and manifest["teacher"] is None)
+    require(manifest["batch"] == f"e-source-geometrydefinitions{scope}-20261222-01")
+    require(manifest["replay"] == review["pins"] and set(review["pins"]) == {"source", "owner"})
+    require(manifest["grant_register"] == review["registry"])
+    require(manifest["retained"] == manifest["admitted"] == manifest["verified"] == count)
+    require(manifest["counts"] == {"admitted": count} and manifest["content"] > 0)
+    require(not manifest["training"] and not manifest["release"])
+
+
 def paths(label):
     if label.startswith("source_"):
         name = label.removeprefix("source_")
-        require(name in OFFERS and not name.startswith("source_"))
+        if label in DEFINITIONS:
+            require(name not in OFFERS)
+        else:
+            require(name in OFFERS and not name.startswith("source_"))
         return E / f"dense_{name}_c", E / f"dense_{name}_d"
     if label == "init":
         return (E / "admit_b", E / "admit_c")
@@ -162,6 +189,13 @@ def verified():
     for label, offer in admitted.items():
         if not label.startswith("source_"):
             continue
+        if label in DEFINITIONS:
+            lineage = ROOT.parent / "lvr-track-e/reports/track_e/lineage.json"
+            review = json.loads(lineage.read_bytes())["source_verification_77"]
+            definition_receipt(label, offer, review)
+            for folder in paths(label):
+                require(sha(private(folder / "audit.json")) == offer["audit"])
+            continue
         parent = label.removeprefix("source_")
         require(offer["proof_parent"] == admitted[parent]["offer"])
 
@@ -182,7 +216,10 @@ def valid(row, i):
     require(k in ([role] if i else ROLES) and sha256((x + y).encode()).hexdigest() == uid)
     for text in [x, y] if k != "source" else [x]:
         # Only the pinned, replayed original E offer has operator exceptions.
-        if i:
+        if label in DEFINITIONS:
+            require(x.startswith(("def ", "abbrev ", "noncomputable def ", "noncomputable abbrev ")))
+            require(":=" in x and not y)
+        elif i:
             label = label.removeprefix("source_")
             text = re.sub(r"<\||\|>", "f", text)
             # A replayed qualified identifier, distinct from the lowercase

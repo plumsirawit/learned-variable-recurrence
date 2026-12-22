@@ -108,7 +108,7 @@ class DualIntake(TestCase):
         self.assertEqual(math + lean, Counter(records=23, input=995, answer=2895))
         self.assertEqual(
             {k for k in store.OFFERS if not k.startswith("source_")},
-            {k.removeprefix("source_") for k in store.OFFERS if k.startswith("source_")},
+            {k.removeprefix("source_") for k in store.OFFERS if k.startswith("source_") and k not in store.DEFINITIONS},
         )
         self.assertNotIn("midpilot", store.OFFERS)
         self.assertNotIn("frontorder1", store.OFFERS)
@@ -175,3 +175,27 @@ class QualifiedIdentifierTests(TestCase):
                 check(bad)
         with self.assertRaises(ValueError):
             check("Example.Partial", 1)
+
+
+class DetachedSourceTests(TestCase):
+    def test_no_proof_role_or_scope_drift(self):
+        from .supply_live import store, load
+        from hashlib import sha256
+
+        graph = load(store.ROOT.parent / "lvr-track-e/reports/track_e/lineage.json")
+        review = graph["source_verification_77"]
+        for label in store.DEFINITIONS:
+            self.assertNotIn(label.removeprefix("source_"), store.OFFERS)
+            entry = graph[label]["decision"]
+            store.definition_receipt(label, entry, review)
+            for edit in (dict(proof_parent="x"), dict(uses=["proof_supervision"]),
+                         dict(training=True), dict(release=True), dict(replay={}),
+                         dict(kind="proof"), dict(teacher="x"), dict(admitted=0)):
+                with self.assertRaises(ValueError):
+                    store.definition_receipt(label, dict(entry, **edit), review)
+            i = list(store.OFFERS).index(label) + 1
+            for role, x, y in [("whole", "def x : Nat :=", " 1"),
+                               ("source", "theorem x : True := by trivial", ""),
+                               ("source", "def x : Nat := 1 -- note", "")]:
+                with self.assertRaises(ValueError):
+                    store.valid([role, sha256((x+y).encode()).hexdigest(), x, y], i)
