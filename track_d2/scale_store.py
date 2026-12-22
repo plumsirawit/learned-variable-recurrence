@@ -109,6 +109,10 @@ def paths(label):
             "classfieldpartial",
             "privaterecoverclassfieldpartial",
             "classfieldvolume",
+            "differentialvolume",
+            "privaterecovergeometrynative",
+            "privaterecovergeometryscale",
+            "privaterecovergeometryvolume",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")

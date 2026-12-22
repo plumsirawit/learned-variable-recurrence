@@ -1,5 +1,5 @@
 {
-  "consumer": "857e6fa589466a22339bee291d9488adf6f96df69106216d06aa53c3c99d3881",
+  "consumer": "662a1a2a017549ffec4502cc23ea57808ebed720f070f25e953057a97a08f51a",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -720,12 +720,52 @@
       "key": "source_classfieldvolume",
       "commitment": "3b141bdc319884eb74b0a8f0e52ccc2fec292f104bd78570fe087450c9fcf32c",
       "pin": "8d78900b9dd75533e3f901de5ff96f274d21177cd55e4f9bdc7f3cdc7de622b9"
+    },
+    "differentialvolume": {
+      "key": "proof_differentialvolume",
+      "commitment": "b0c274c677a03904a4305f8818eafaf9f8de3bcc02da829425f9a370268f3019",
+      "pin": "2192dacb5065cef46dd6fd363473b4a3fcb334d3a71aaf6b5f8a415156eb4e86"
+    },
+    "source_differentialvolume": {
+      "key": "source_differentialvolume",
+      "commitment": "1752e13275b818e6b10a66c716b1cc4d854e6595b609dac9932eddf0c433ef84",
+      "pin": "76090ca382dcd1b02f727c2c7f9615343dca226e9ea73a02ca9fa670a1b90edb"
+    },
+    "privaterecovergeometrynative": {
+      "key": "proof_privaterecovergeometrynative",
+      "commitment": "aa7de9a78b093bf5d1086bd478929c8cecb0162ab9774ae50664780528d9e65b",
+      "pin": "73dce457bf8b9c51c2dffc627daad7fd2c8c344be4998caef18d5c0ae5cf5c16"
+    },
+    "source_privaterecovergeometrynative": {
+      "key": "source_privaterecovergeometrynative",
+      "commitment": "700429103e2744d144489cb560a46aee57ad5bb1e96811de96002dbcaee42490",
+      "pin": "93d5a239153498a8abd811ecb7535a314ac28820eb29096c8bba2ca1767655a0"
+    },
+    "privaterecovergeometryscale": {
+      "key": "proof_privaterecovergeometryscale",
+      "commitment": "37f251fb305de9268ec69b9dbe528f8a628d19473a77bfd719982c1bfdcde4c4",
+      "pin": "10777ae51e0cdc93155c300cb0703f79d979f3d3fe4fd0f128695b87506bfce9"
+    },
+    "source_privaterecovergeometryscale": {
+      "key": "source_privaterecovergeometryscale",
+      "commitment": "486aa74172136dc5b27441270f517dedb0eb7da46b84cf6818400dd5886be757",
+      "pin": "5aa99fdda61db70d6f92fce2f8a7c2e9c6b7f621b7092d91e08539c09b2d60df"
+    },
+    "privaterecovergeometryvolume": {
+      "key": "proof_privaterecovergeometryvolume",
+      "commitment": "65391c90149f6daf25048b85e5b2a5d906d68d7d2acb363d3074af2b23486826",
+      "pin": "fa868d02ff8753834b9d791e4f4d87861c642330f3fcf8a8fb81224e8033d90c"
+    },
+    "source_privaterecovergeometryvolume": {
+      "key": "source_privaterecovergeometryvolume",
+      "commitment": "4931850bcf9e04d2b01701b4a84df2455957bed324d8a736f5d77a5182aef91c",
+      "pin": "f09c4b31f734872c0659e4aef6dffcedd94fcf770c4496f90fd630e291c784d1"
     }
   },
-  "previous_parents": 143,
-  "previous_prefix": "1099344bda18d44268a6886a5d8531ebfdd522a02b0515bf5f1a086709457519",
+  "previous_parents": 145,
+  "previous_prefix": "82bf6244127ed9272e6059b4a95c125c0bf26f8f8d7c80a35cd944b8b9b553e0",
   "stores": [
-    "scale_ao",
-    "scale_ap"
+    "scale_aq",
+    "scale_ar"
   ]
 }

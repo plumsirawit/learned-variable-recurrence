@@ -1,3 +1,9 @@
+## 22 December 2026 · Extend b9e2fcff
+
+1. Reconcile the remaining screening26 pair with the original geometry subset and exact producer revision. Recheck the matched library and parser spans before paired offline proof replay, compiled owner checks, import review and separate F2 views. Keep the earlier library and pack unchanged.
+2. Build the 4.36 dependency closure for the old-style InfinitaryCombinatorics and YesMetaZFC modules in isolation. Require exact compiler, source, license and output bindings. Hold unsafe or unresolved imports and their dependents. Measure cost and verified gain for the 219 earlier and 16 new selections separately. Never assume module-mode output equivalence.
+3. Independently reconstruct the 4.29 compiler and dependency environment for both MIT pilots. Check native import licenses and upstream formal paths. Recheck the 65 selections against local proof receipts. Keep all source-only definitions separate pending local name, type, value and dependency checks. Maintain separate Track F generation and custody paths. No student run, scoring or release.
+
 ## 22 December 2026 · 08:05 UTC · Extend c5b7c242
 
 Verify the completed geometry library using the pinned E native_replay library check. Run its two separate replay lanes under the shared CPU guard, preserve partial receipts and compare those outcomes before native_owner and native_claims. Keep every build, dependency and parser hold. Treat the 219 combinatorics and logic proof selections and 225 source-only selections as pending. Check published grant digests before consumption. Independently replay definition names, type, value and imports in their native environments. Keep dependency-only and nested External paths out of any automatic grant. Preserve separate formal-only role views. No new fit, student run, scoring or release.

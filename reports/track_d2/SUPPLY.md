@@ -1,6 +1,12 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/857e6fa/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/662a1a2/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · 08:50 UTC · Four original geometry cohorts
+
+**b9e2fcff** adds 618 Lean-verified whole proofs, 605 distinct answer strings and 87,297 formal content positions including 42,381 answer positions before EOS. All 266 previous chunks are identical. Two new packs agree on 274 chunks with 3,732,579 dense positions, 26,361 whole proofs, 22,258 distinct answers and 50,924 structural types. The 14,317 shared external declarations contribute 1,860,135 dense positions and count once. Whole proofs contain 1,311,911 answer positions plus EOS. No new transitions, teacher targets or vocabulary fit.
+
+Three of the 622 earlier selections failed lexical checks. Both offline native replay lanes returned 619 successful proofs across 183 files in 263 and 264 seconds, about 2.35 proofs per second per lane. Compiled ownership and the import review passed. One more declaration failed F2 on the final combined view. The separate [screening26](https://github.com/plumsirawit/learned-variable-recurrence/blob/b415f7a/reports/track_e/screening26.json) retained 551 of 5,449 for further checks. The 66 geometry definition selections are also pending and carry no proof credit. No estimate of sustained admission rate. Another 6,267,421 positions would reach 10M. [Conditional forecasts](supply.json) remain scenarios.
 
 ## 22 December 2026 · 08:05 UTC · Class-field expansion
 

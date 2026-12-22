@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "c5b7c2429c579bb1210924b9f804b1abe932dec9aac29b39056db16d6abcd057"
+SNAPSHOT = "b9e2fcfff50913ab275afcdc722db1cea1082149446b4ccdaa75793b654a9305"
 
 
 def load(p):
@@ -313,29 +313,39 @@ def census():
             require(store.OFFERS[key]["pin"] == project["roles"][key])
         reg[label] = external[label] = load(path)[label]
     require(sum(e[k]["admitted"] for k in projects["cohorts"]) == projects["confirmed"])
-    update = ledger["release_verification_74"]
     native = reports / "native73.json"
-    require(sha(native) == update["registry"] == "2dca8473645be25d35c01892672887e0a59b450a8c6a96bb1593945c57f5f760")
-    label = "classfieldvolume"
-    require(update["cohorts"] == [label] and label not in reg)
-    grant = load(native)["grants"][label]
-    path = reports / "screening24.json"
-    require(sha(path) == grant["register"])
-    audit = update["review"]
-    for item in audit.values():
-        require(sha256(shards.encode(item["report"])).hexdigest() == item["pin"])
-    claims = audit["claims"]["report"]
-    require(claims["owner"] == audit["owners"]["pin"] and claims["dependencies"]["held"] == 0)
-    require(claims["lanes"] == update["paired"])
-    require(sha256(shards.encode(update["first"])).hexdigest() == update["paired"][0])
-    replay = [*update["paired"], claims["owner"], claims["dependencies"]["review"], audit["claims"]["pin"]]
-    for name, role in [(label, "proof_supervision"), ("source_" + label, "source_lm")]:
-        a = e[name]
-        require(a["license"] == "Apache-2.0" and a["replay"] == replay)
-        require(a["offer"] == grant["manifests"][role] and a["packet"] == grant["transport"])
-        require(a["producer"] == grant["producer"] and a["retained"] == grant["selected"])
-        require(a["admitted"] == a["verified"] == claims["decisions"][label]["ready"])
-    reg[label] = external[label] = load(path)[label]
+    registry = sha(native)
+    require(registry == "2dca8473645be25d35c01892672887e0a59b450a8c6a96bb1593945c57f5f760")
+    native_grants = load(native)["grants"]
+    native_registers = dict(projects["registers"])
+    for revision, screen in ((74, 24), (75, 23)):
+        update = ledger[f"release_verification_{revision}"]
+        require(update["registry"] == registry and not update["training"] and not update["release"])
+        audit = update["review"]
+        for item in audit.values():
+            require(sha256(shards.encode(item["report"])).hexdigest() == item["pin"])
+        claims = audit["claims"]["report"]
+        require(claims["owner"] == audit["owners"]["pin"] and claims["dependencies"]["held"] == 0)
+        require(claims["lanes"] == update["paired"])
+        require(sha256(shards.encode(update["first"])).hexdigest() == update["paired"][0])
+        require(audit["owners"]["report"]["matched"] == update["first"]["passed"])
+        require(set(update["cohorts"]) == claims["decisions"].keys())
+        replay = [*update["paired"], claims["owner"], claims["dependencies"]["review"], audit["claims"]["pin"]]
+        path = reports / f"screening{screen}.json"
+        for label in update["cohorts"]:
+            require(label not in reg)
+            grant = native_grants[label]
+            require(sha(path) == grant["register"])
+            native_registers[label] = grant["register"]
+            for name, role in [(label, "proof_supervision"), ("source_" + label, "source_lm")]:
+                original = e[name]
+                require(original["license"] == "Apache-2.0" and original["replay"] == replay)
+                require(original["offer"] == grant["manifests"][role] and original["packet"] == grant["transport"])
+                require(original["producer"] == grant["producer"] and original["retained"] == grant["selected"])
+                require(original["admitted"] == original["verified"] == claims["decisions"][label]["ready"])
+                if revision == 75:
+                    require(update["roles"][role.split("_")[0] + "_" + label] == store.OFFERS[name]["pin"])
+            reg[label] = external[label] = load(path)[label]
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -471,7 +481,7 @@ def census():
             screening19_register=follow["register"],
             screening19_cohorts=follow["cohorts"],
             economics_registers=economics["registers"],
-            native_registers={**projects["registers"], "classfieldvolume": grant["register"]},
+            native_registers=native_registers,
             release_volume=volume["registers"],
             release_volume_cohorts=volume["cohorts"],
             diagnostic_only=diagnostic["graphs"],
@@ -552,7 +562,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 15.124585608020425
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 15.784468018973712
         ),
         training=False,
         scoring=False,

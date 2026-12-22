@@ -1,26 +1,26 @@
 {
-  "dense_content": 3645282,
-  "e_consumer": "857e6fa589466a22339bee291d9488adf6f96df69106216d06aa53c3c99d3881",
+  "dense_content": 3732579,
+  "e_consumer": "662a1a2a017549ffec4502cc23ea57808ebed720f070f25e953057a97a08f51a",
   "forecast_days": {
     "10000000": {
-      "100000": 63.547,
-      "1000000": 6.355,
-      "10000000": 0.635
+      "100000": 62.674,
+      "1000000": 6.267,
+      "10000000": 0.627
     },
     "2000000000": {
-      "100000": 19963.547,
-      "1000000": 1996.355,
-      "10000000": 199.635
+      "100000": 19962.674,
+      "1000000": 1996.267,
+      "10000000": 199.627
     },
     "250000000": {
-      "100000": 2463.547,
-      "1000000": 246.355,
-      "10000000": 24.635
+      "100000": 2462.674,
+      "1000000": 246.267,
+      "10000000": 24.627
     },
     "50000000": {
-      "100000": 463.547,
-      "1000000": 46.355,
-      "10000000": 4.635
+      "100000": 462.674,
+      "1000000": 46.267,
+      "10000000": 4.627
     }
   },
   "observed_new_dense_per_day": null,
@@ -169,7 +169,15 @@
     "0570238e80020d1ac7b41cac626bbc5458c74b02e07d491f5d5df2343c66461e",
     "b89b4421af3e35991353e2b94a9fc0674327db8e3b1f126e6283adc040300466",
     "eeffc580bc35d5f8feb838500b22846a8f54eaeedba7307a5bd030d8fd810f2d",
-    "8d78900b9dd75533e3f901de5ff96f274d21177cd55e4f9bdc7f3cdc7de622b9"
+    "8d78900b9dd75533e3f901de5ff96f274d21177cd55e4f9bdc7f3cdc7de622b9",
+    "2192dacb5065cef46dd6fd363473b4a3fcb334d3a71aaf6b5f8a415156eb4e86",
+    "76090ca382dcd1b02f727c2c7f9615343dca226e9ea73a02ca9fa670a1b90edb",
+    "73dce457bf8b9c51c2dffc627daad7fd2c8c344be4998caef18d5c0ae5cf5c16",
+    "93d5a239153498a8abd811ecb7535a314ac28820eb29096c8bba2ca1767655a0",
+    "10777ae51e0cdc93155c300cb0703f79d979f3d3fe4fd0f128695b87506bfce9",
+    "5aa99fdda61db70d6f92fce2f8a7c2e9c6b7f621b7092d91e08539c09b2d60df",
+    "fa868d02ff8753834b9d791e4f4d87861c642330f3fcf8a8fb81224e8033d90c",
+    "f09c4b31f734872c0659e4aef6dffcedd94fcf770c4496f90fd630e291c784d1"
   ],
   "producer": {
     "bhptrecovery": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
@@ -179,6 +187,7 @@
     "classfieldvolume": "0d55528b9cda77d155b7ffb24e46bcecb9b3a153",
     "differentialnative": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
     "differentialscale": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
+    "differentialvolume": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
     "distlongb": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "distlongpilot": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
@@ -227,6 +236,9 @@
     "parnumbers0": "816ba7551499bd6c47c93a409aa418653b838e85",
     "parrings1": "816ba7551499bd6c47c93a409aa418653b838e85",
     "privaterecoverclassfieldpartial": "dc6c6362b6ee1327ce95b3aea2fd7831b8ce62ce",
+    "privaterecovergeometrynative": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+    "privaterecovergeometryscale": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+    "privaterecovergeometryvolume": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
     "range": "fd589045186c63c2b6961738f13f5d83999aece8",
     "replaycore": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
     "replaypartial": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
@@ -237,6 +249,7 @@
     "source_classfieldvolume": "0d55528b9cda77d155b7ffb24e46bcecb9b3a153",
     "source_differentialnative": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
     "source_differentialscale": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
+    "source_differentialvolume": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
     "source_distlongb": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "source_distlongpilot": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "source_domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
@@ -285,6 +298,9 @@
     "source_parnumbers0": "816ba7551499bd6c47c93a409aa418653b838e85",
     "source_parrings1": "816ba7551499bd6c47c93a409aa418653b838e85",
     "source_privaterecoverclassfieldpartial": "dc6c6362b6ee1327ce95b3aea2fd7831b8ce62ce",
+    "source_privaterecovergeometrynative": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+    "source_privaterecovergeometryscale": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+    "source_privaterecovergeometryvolume": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
     "source_range": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
     "source_replaycore": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
     "source_replaypartial": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
@@ -329,13 +345,13 @@
     "revision": "0a06bca"
   },
   "proof_supply": {
-    "added_content": 1772838,
-    "added_dense": 1772838,
+    "added_content": 1860135,
+    "added_dense": 1860135,
     "dense_inventory": {
       "admitted": {
         "answer": 0,
-        "input": 1772838,
-        "records": 13699
+        "input": 1860135,
+        "records": 14317
       },
       "build_hold": {
         "answer": 0,
@@ -353,13 +369,13 @@
       },
       "formal_hold": {
         "answer": 0,
-        "input": 955,
-        "records": 3
+        "input": 1112,
+        "records": 4
       },
       "lexical_hold": {
         "answer": 0,
-        "input": 11700,
-        "records": 43
+        "input": 12218,
+        "records": 46
       },
       "outside_positive_subset": {
         "answer": 0,
@@ -367,12 +383,12 @@
         "records": 903
       }
     },
-    "excluded_content": 119299,
+    "excluded_content": 119974,
     "inventory": {
       "admitted": {
-        "answer": 880386,
-        "input": 892452,
-        "records": 13699
+        "answer": 922767,
+        "input": 937368,
+        "records": 14317
       },
       "build_hold": {
         "answer": 15798,
@@ -390,14 +406,14 @@
         "records": 48
       },
       "formal_hold": {
-        "answer": 773,
-        "input": 182,
-        "records": 3
+        "answer": 877,
+        "input": 235,
+        "records": 4
       },
       "lexical_hold": {
-        "answer": 7891,
-        "input": 3809,
-        "records": 43
+        "answer": 8125,
+        "input": 4093,
+        "records": 46
       },
       "outside_positive_subset": {
         "answer": 18106,
@@ -405,8 +421,8 @@
         "records": 903
       }
     },
-    "offered_content": 1892137,
-    "shared_declarations": 13699,
+    "offered_content": 1980109,
+    "shared_declarations": 14317,
     "unmeasured_held_domains": 2048,
     "unmeasured_held_extra": 4,
     "unmeasured_held_fields": 166,
@@ -415,11 +431,11 @@
     "unmeasured_held_long": 8,
     "unmeasured_held_mid": 150,
     "unmeasured_held_parallel": 507,
-    "unmeasured_held_released": 7809,
+    "unmeasured_held_released": 11202,
     "unmeasured_held_waves": 3020,
-    "verified_original": 14672
+    "verified_original": 15290
   },
-  "real_build_content_per_second": 439259,
+  "real_build_content_per_second": 431956,
   "register": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
   "release": false,
   "replay_rows_per_second": {
@@ -429,7 +445,7 @@
   "scoring": false,
   "screened": {
     "additional_register": "b5701eb326303a27d59fc2a0b526b722c1aa1b3f4f8ba9dca4ad77eeb82953b4",
-    "cohorts": 84,
+    "cohorts": 88,
     "diagnostic_only": 595,
     "distribution_register": "2d32a8e1886aa3c9efc37c60fab63e8e27d7f9a2b9c906c2d25586dc559204df",
     "domain_register": "6051596115fc1e5245c2a14cf3e8e7f9fcce45910e7ee359f5d96212d254404b",
@@ -455,8 +471,12 @@
       "classfieldvolume": "cfc6b2805e4171219ff2dd963431b6c7b112a371491ad643db335be4bbb8c5ed",
       "differentialnative": "f79728ff5f54e46e272b8823affc16c8e7b351630b8222276a7db400366d2930",
       "differentialscale": "005df01689691813e43e4f10816e9aeb3a1365cddb29427bcd09a484d804c597",
+      "differentialvolume": "58529b9d980839c27f240d8f7f21852fb65963f00ff0a7643189c77c07790e2c",
       "mathfinvolume": "f79728ff5f54e46e272b8823affc16c8e7b351630b8222276a7db400366d2930",
-      "privaterecoverclassfieldpartial": "e7844f64b862d0ffed5b4f16d935aacb476b05b5edb5c55015336245248c308e"
+      "privaterecoverclassfieldpartial": "e7844f64b862d0ffed5b4f16d935aacb476b05b5edb5c55015336245248c308e",
+      "privaterecovergeometrynative": "58529b9d980839c27f240d8f7f21852fb65963f00ff0a7643189c77c07790e2c",
+      "privaterecovergeometryscale": "58529b9d980839c27f240d8f7f21852fb65963f00ff0a7643189c77c07790e2c",
+      "privaterecovergeometryvolume": "58529b9d980839c27f240d8f7f21852fb65963f00ff0a7643189c77c07790e2c"
     },
     "nested_cohorts": [
       "jamesvolumebhpt",
@@ -472,8 +492,8 @@
     "nested_register": "04059a78aaaf29e990e05c021ce99a207758102c76718124f41a24abe49895a7",
     "outcomes": {
       "context": 26,
-      "hold": 10288,
-      "screen_negative": 15411,
+      "hold": 13681,
+      "screen_negative": 16033,
       "target_overlap": 4301
     },
     "parallel_register": "e3db3d9fff3c03437743decc4597359049079e00229b761f1ad9e79b9b233b51",
@@ -487,7 +507,7 @@
       "bhptscalebhpt",
       "tautvolume"
     ],
-    "retained": 14633,
+    "retained": 15255,
     "review_revision": "b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5",
     "screening19_cohorts": [
       "nested2taut",
@@ -498,8 +518,8 @@
     "screening19_register": "2b8600a657332b5731d0379971c3b439b04e28f3bcba6791e05ab4a4347eda83",
     "wave_register": "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44"
   },
-  "shards": 266,
-  "snapshot": "c5b7c2429c579bb1210924b9f804b1abe932dec9aac29b39056db16d6abcd057",
+  "shards": 274,
+  "snapshot": "b9e2fcfff50913ab275afcdc722db1cea1082149446b4ccdaa75793b654a9305",
   "streams": {
     "segment": {
       "answer": 138244,
@@ -509,19 +529,19 @@
     },
     "source": {
       "labels": 0,
-      "positions": 3683544,
-      "records": 38262
+      "positions": 3771459,
+      "records": 38880
     },
     "whole": {
-      "answer": 1269530,
-      "distinct_answers": 21653,
-      "labels": 1295273,
+      "answer": 1311911,
+      "distinct_answers": 22258,
+      "labels": 1338272,
       "max_answer_multiplicity": 941,
-      "positions": 2734469,
-      "records": 25743
+      "positions": 2823620,
+      "records": 26361
     }
   },
-  "structural_families": 50306,
+  "structural_families": 50924,
   "synthetic_teacher_jobs": 1,
   "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
   "training": false,

@@ -12,15 +12,25 @@ RECEIPT = "5df7a656a90977e78e839161bc2875cb576ce3454c05db52eb0f2fed7c19d1c2"
 PROJECTION = "30433ced13dd33abcbc7dd3b827dae994cd1edbf223ed9061ee3b74708cb03f9"
 
 
-def decisions():
+GEOMETRY_RECEIPT = "9ab45acdf03909d4cbe89ed1d1db3ec7c25d31e8980d4a89d3c726ccfb8090e4"
+GEOMETRY_PROJECTION = "b068149e26390a1c96b419cef380d7835620e55358a90171b41683e39cffc27c"
+
+
+def decisions(*, geometry=False):
+    stem = "definition75" if geometry else "definition74"
+    expected, projection, total, held = (
+        (GEOMETRY_RECEIPT, GEOMETRY_PROJECTION, 66, 1088)
+        if geometry
+        else (RECEIPT, PROJECTION, 213, 9)
+    )
     active()
-    root = private(Z / "work" / "definition74_result")
+    root = private(Z / "work" / (stem + "_result"))
     receipt = private(root / "receipt.json")
-    require(sha(receipt) == RECEIPT)
+    require(sha(receipt) == expected)
     info = json.loads(receipt.read_bytes())
-    src = private(Z / "accepted" / "definition74.json")
+    src = private(Z / "accepted" / (stem + ".json"))
     require(
-        info["candidate"] == sha(src) == PROJECTION and info["audit_families"] == 213
+        info["candidate"] == sha(src) == projection and info["audit_families"] == total
     )
     require(not info["manual_pairs"] and not info["scoring"] and not info["model_uses"])
     data = private(root / "dispositions")
@@ -43,10 +53,10 @@ def decisions():
         result[key] = "preliminary" if actions == {"screen_negative"} else "hold"
     require(
         next(lines, None) is None
-        and Counter(result.values()) == {"preliminary": 213, "hold": 9}
+        and Counter(result.values()) == {"preliminary": total, "hold": held}
     )
     active()
-    immutable(Z / "accepted" / "definition74-dispositions.json", encode(result))
+    immutable(Z / "accepted" / (stem + "-dispositions.json"), encode(result))
     return result
 
 
@@ -77,13 +87,49 @@ def prepare(private_root, guard):
     return requests
 
 
-def deliver(private_root, guard):
+def geometry_requests(private_root, guard):
+    from track_e import geometry_definitions as d
+
+    result = decisions(geometry=True)
+    raw = private(Z / "accepted" / "definition75.json").read_bytes()
+    rows = json.loads(raw)
+    require(h(rows) == GEOMETRY_PROJECTION)
+    requests = {}
+    for suffix, part in (("pilot", rows[:233]), ("volume", rows[233:])):
+        guard()
+        _, batch, _, manifest, supplement = d.offer(private_root, suffix)
+        ids = sorted(r["handle"] for r in part if result[r["handle"]] == "preliminary")
+        require(
+            h(part)
+            == {
+                "pilot": "e13363844c8a71312a9d6602935f5d8f61d2a40b2ccc98f1ec164d4ea7786603",
+                "volume": "a9d57f668f6705440001d8eb7c7f20051dfe1e18ce1129939ae8b19a79994d8a",
+            }[suffix]
+        )
+        requests[suffix] = dict(
+            schema="source-definition-positive/1",
+            manifest=manifest,
+            supplement=supplement,
+            batch_id=batch,
+            source_lm=ids,
+            uses=[],
+            training_authorization=False,
+            release=False,
+        )
+    return requests
+
+
+def deliver(private_root, guard, *, geometry=False):
     from track_e import transport as t
     from .transfer import ADAPTER
     from pathlib import Path
 
     require(sha(Path(t.__file__)) == ADAPTER)
-    requests = prepare(private_root, guard)
+    requests = (
+        geometry_requests(private_root, guard)
+        if geometry
+        else prepare(private_root, guard)
+    )
     local = private_root / "renew22"
     guard()
     require(not any((local / k).exists() for k in ("STOP", "REVOKED")))
