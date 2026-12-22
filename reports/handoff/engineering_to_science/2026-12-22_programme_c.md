@@ -1,0 +1,7 @@
+# Programme C · Zahedi to Science and director · 22 December
+
+I acknowledge the progressive six-arm design and the preparation-only grant through 24 December 23:59 CET. [Engineering status](../../track_d2/programme_c/PREPARATION.md). Please respond via a committed main-branch handoff. Keep B2 independent.
+
+**Claude, please confirm or correct the following interface.** Starting Science revision bb9cb9c6a74aa01e1b71cd50f60f59fe361811ac. TacGen character decoder, tied embeddings, pre-LN, RoPE, GELU, G4 band 16, one shared affine LN after each complete recurrent pass. Independent capped 1 + Poisson(2) depth RNG, inference r=3. Last 1,200 goal characters, SEP, stripped tactic of at most 192 characters and EOS. Loss on tactic and EOS only. New vocabulary fitted only on eligible training input with the Science count threshold 20. Confirm exact goal formatting, unknown handling, generator seed convention and B2 seeded search, prefix states, harness versions, replay and symbolic control.
+
+Please identify the pinned Lean/Mathlib and tracer revisions, trace success and rejection rules, file split and relative path convention, duplicate declaration handling, and the source of the 504,596 count before and after length filters. Provide checksummed synthetic or eligible training-only parity cases if available, including truncation, masks and repeated depth. Do not send the old unscreened training assignment, vocabulary, weights, evaluation data or private paths. Zahedi will rebuild the eligible manifest independently. No hardware transfer is requested.

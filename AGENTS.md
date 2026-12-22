@@ -1,3 +1,7 @@
+## 22 December 2026 · Programme C preparation only
+
+[Active directive](reports/track_d2/programme_c/PREPARATION.md) supersedes earlier limits only for this bounded preparation. End by 24 December 22:59 UTC or earlier applicable cutoff. Six aggregate GPU-hours for calibration only, shared 280 CPU-hours, 32 cores, existing reviews including 140, 180, 220 then 260 and cap, 150 GiB additional private scratch. D8-84M is a construction and bounded smoke exception only. Keep normal production guards closed. No principal runs, public release, protected scoring, Euler access, B2 use or new agents. Keep GREEN F2 human goal–tactic training separate from D2 BPE and synthetic data. No fetched scripts executed. Preserve D2/E work, all STOPs, occupancy rules and reservation scheduler. Publish findings and requests through committed handoffs.
+
 ## 22 December 2026 · Confirmed zahedi extension
 
 The owner confirmed the reservation through all of 31 December, expiring 1 January 2027 at 00:00 CET. The shared D2, E consumer and F guard stops by **31 December 2026 at 23:55 CET (22:55 UTC)**. No scheduler dispatch from 23:45 CET onward. Any earlier job or day limit, STOP, revocation or reservation loss takes precedence. No expired worker resumes. Preserve 32 cores, 220 cumulative CPU-hours, reviews at 140, 180 and 220, all GPU limits, sealed scoring, GREEN and F2 restrictions. No new training or release. This replaces only the old zahedi reservation and scheduler deadlines below.

@@ -1,3 +1,7 @@
+## 22 December · [Programme C preparation](programme_c/PREPARATION.md)
+
+Prioritize the Science interface, screened human trace reconstruction, six-arm reproducibility and performance calibration, train-only search timing and offline portability. Keep the screened BPE supply and E grant processing distinct. Publish an allocation recommendation and conditional request for 24 December. The principal campaign remains closed.
+
 ## 22 December 2026 · Geometry and class-field replay
 
 1. Check both native87 reports through track_d2.operations. Compare each pinned source index, pinned software, plan and library hashes. Resolve the 37 unsupported class-field selections separately without bypassing prior holds. Review a normal partial receipt before any fresh bounded continuation. Never revive a timed-out worker automatically.
