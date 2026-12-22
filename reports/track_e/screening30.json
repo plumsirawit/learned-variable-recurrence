@@ -1,0 +1,42 @@
+{
+  "foundationexpansion": {
+    "offer": {
+      "batch_id": "e-screen-foundationexpansion-20261222-01",
+      "distinct_structural": 762,
+      "files": [
+        {
+          "bytes": 3038434,
+          "path": "screen.jsonl.gz",
+          "rows": 762,
+          "sha256": "64915399aae4f5c735bd62323619a83a762746726728cf5c4aa60ba659c535b2",
+          "uncompressed_bytes": 6327190,
+          "uncompressed_sha256": "9ebc83ce84a0c2230930e2053d46e3c2f2003d77fe7a2650ef1bf317ddaf1b98"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "b96add68c1b5388ec99e99b10dbbcb5aaf829136",
+      "projection_sha256": "a8d310ce225162f48e29bf13a8ebabcfc68f1bc4e04dfd5024a53f0c64cea948",
+      "roles": {
+        "proof_supervision": 762
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "FormalizedFormalLogic/Foundation": "9167f2d0e383d5ab6bd2ff4af6d00a4eca893de5"
+      },
+      "staging_sha256": "4a44f44dfe5c7fd416e06324bf818c7a13ab523b43161dd3f47bc92c6d0d9bb0",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "97e3e7811bd88747c9f0437d08d97dc31028b597683ad415ff5f2601d3914b4e",
+    "comparison": "a641317fa7fe655e1c8d79193f5acfd6162098168415a4cce893e2aa7200f8e3",
+    "outcomes": {
+      "hold": 228,
+      "screen_negative": 534
+    },
+    "audit_families": 300,
+    "subset": "5f86184f465735779acfe8864ab50bcf8dbb29624630f1d95236a5d662cffc41",
+    "retained": 534,
+    "uses": []
+  }
+}

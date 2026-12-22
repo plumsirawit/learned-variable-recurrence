@@ -1,0 +1,39 @@
+{
+  "deliveries": {
+    "2f1e50b31b0cc35f6592ff01df0e55b0f07a1af0c53e2e80db5b30653edf4d77": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-foundationexpansion-01": "40902d9a45dbabfa3a3688870dbfbadfd8200fbcceed02f919749f4e82b0aa88",
+        "e-screen-foundationexpansion-20261222-01": "97e3e7811bd88747c9f0437d08d97dc31028b597683ad415ff5f2601d3914b4e"
+      },
+      "size": 3673326
+    },
+    "7d21a14ee620b9b36a7a23b86d5ab0f2467c80543ec2d3373a1502ada649abe0": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-foundationexpansion-environment-01": "a43f445ac5af922b751fb41c4239ad13919578d900caac22ef495034b1d7511a"
+      },
+      "size": 800420
+    },
+    "de6fa8de891e02182d427b36325c686b37be026684f9f36bfa4c363077c59d2e": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-foundation-openprivate-provenance-01": "9f2f24828e04a23b6704f794303a5854dff3bb816cf0722b365a26ccb4d6915f"
+      },
+      "size": 5305
+    },
+    "fbc52eab0539a323481a02ad7f06436bda4e2ef8b42befd2bfee72ef2836ac47": {
+      "files": 6,
+      "manifests": {
+        "e-evidence-20261222-foundationexpansiondefinitions-surface-01": "2f11931133d6d0e949b1798532d343d62aa6e65514c7dcf6953e0f9f20fd5dd5",
+        "e-screen-foundationexpansiondefinitions-20261222-01": "d37d00b19f8a23b729e49938151cf585818d97c8fab6c83457384231a4f17e0f"
+      },
+      "size": 1596710
+    }
+  },
+  "upstream": "26c57d7aa2b28eddeb67eaa02763e950ae4b4ca2",
+  "admitted": 0,
+  "uses": [],
+  "release": false,
+  "training_authorization": false
+}
