@@ -1,0 +1,39 @@
+{
+  "receipt": "d367888b539f1e75686ced74d2677e9df32692dd624ae13c7b56f51abe73594e",
+  "summary": {
+    "admitted": 0,
+    "answer": 326,
+    "beyond_answer": 150,
+    "beyond_controls": 3,
+    "context_once": 259,
+    "distinct_answers": 7,
+    "families": 7,
+    "input": 215,
+    "outcomes": {
+      "grind": {
+        "rejected": 7
+      },
+      "induction": {
+        "ok": 4,
+        "rejected": 3
+      },
+      "reference": {
+        "ok": 7
+      }
+    },
+    "plan": "3cdf7680ba75c6161c1477c2e6a1459718b2772cb5d4a500efda4ed51fe541c4",
+    "reserved": 3,
+    "rows": "7d771686c051e37744f99d45013d5c6f644c5e4c829233aaa0ef332557060b1e",
+    "uses": [],
+    "verified": 7
+  },
+  "generator": "be612632884c899f2409a0c3850393c13bae9dff59fc1ee0a0c7f8a2f54a428c",
+  "credit": "Codex original synthetic",
+  "teacher": null,
+  "rights": "pending",
+  "screened": false,
+  "release": false,
+  "training": false,
+  "cpu_seconds": 12,
+  "gpu_seconds": 0
+}

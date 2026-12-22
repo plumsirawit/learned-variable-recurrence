@@ -41,6 +41,8 @@ def inspect(root):
             groups.append("extra_distribution")
         elif name in ("mida", "midb"):
             groups.append("nested_mathlib")
+        elif name.startswith("james") or name == "tautology":
+            groups.append("external_released")
         elif name.startswith("distlong"):
             groups.append("long_lean")
         else:

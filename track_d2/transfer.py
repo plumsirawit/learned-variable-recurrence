@@ -1,6 +1,6 @@
 """Bounded consumer for the locally authored Track E private transport adapter."""
 
-from csv import DictReader
+from .cpu_budget import reserve
 import json
 import os
 from pathlib import Path
@@ -13,16 +13,17 @@ from .guard import CUTOFF
 from .shards import require
 
 ADAPTER = "c8d8abf351fce7e86249740cfeeda658f44caa60009538062c1b01ffda3fde84"
-REPORTS = Path(__file__).resolve().parents[1] / "reports/track_d2"
 
 
 def run(action, pin):
+    with reserve("transport", 125, 4):
+        return _run(action, pin)
+
+
+def _run(action, pin):
     os.umask(0o077)
     end = time() + 120
     require(end < CUTOFF - 300)
-    with (REPORTS / "ledger.tsv").open() as ledger:
-        used = sum(float(row["cpu_s"]) for row in DictReader(ledger, delimiter="\t"))
-    require(used + 4 * 125 < 100 * 3600 and len(os.sched_getaffinity(0)) <= 4)
     local = Path(os.environ["LVR_E_ENDPOINT"])
 
     def guard():

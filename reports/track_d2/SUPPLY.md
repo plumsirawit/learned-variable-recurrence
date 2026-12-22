@@ -1,8 +1,25 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/36952cd/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/e96c362/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
-## 22 December 2026 · 01:40 UTC · 51 packed cohorts and seven more under review
+## 22 December 2026 · 02:18 UTC · 58 cohorts reconciled
+
+Snapshot `fba7f64e` includes 2,525,426 dense positions and 19,985 whole proofs. The latter contain 597,690 answer positions and 15,952 distinct answers. There are 44,548 structural types. No change to recorded transitions. All 196 previous chunks are preserved among 210 total. The separate E source and proof views now cover 7,941 shared declarations. No double counting of the same text.
+
+| Seven new released-environment groups | Count |
+| --- | ---: |
+| Original submissions | 298 |
+| Held by preliminary screening | 89 |
+| Exact source spans and paired grants | 209 |
+| Lexical holds | 3 |
+| Independently verified twice and packed | 206 |
+| Additional distinct answers | 205 |
+| Dense positions gained | 24,475 |
+| Answer positions gained within the declarations | 13,352 |
+
+Another 1,734 preliminary positives remain outside this frozen census. The 10M milestone is 7,474,574 dense positions away. The [scenario table](supply.json) reports hypothetical daily net rates for 10M, 50M, 250M and 2B. A first sample of 298 offered records is too small to estimate sustained arrivals or net eligible coverage for the next 1,734. The four project dependency trees contributed no automatic training credit.
+
+## Historical 22 December 2026 · 01:40 UTC · 51 packed cohorts and seven more under review
 
 [New role commitments](https://github.com/plumsirawit/proto-lean-corpus/commit/ffb38a9) added 51 statements and 3,664 dense positions, including 1,286 proof positions. Fifty new distinct answers. All 196 shards agree. No outstanding drafts from the first 51 cohorts. Additional screening-only waves cover 240 Lean 4.37.0 and 58 Lean 4.30.0 statements. The preliminary selections are 153 and 56. Keep the 89 holds separate. None of these 298 statements, Track F outputs or teacher outputs enter this snapshot. [Exposure](exposure2.json) · [Status](STATUS.md).
 

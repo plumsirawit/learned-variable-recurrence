@@ -1,3 +1,9 @@
+## 22 December 2026 · Approved increase and F06
+
+The owner approved the additional 120 cumulative CPU-hours across D2, E intake and F. Plan 48 for proof construction and Lean checks, 48 for independent screening and selection, 16 for D2/E recovery and eight for failures and review. Revisit the allocation at cumulative 140, 180 and 220 CPU-hours. [Operations](../track_d2/OPERATIONS.md) governs shared reservations. The original request below is historical.
+
+F06 compares structural induction with grind and induction plus simplification on binary trees. Count a gain only if both matched controls reject, the reference passes twice and the proof differs substantively. Keep definition context separate and avoid scaling repeated tree identities.
+
 # Track F · Zahedi · 22 December 2026
 
 ## Decision and scope

@@ -1,5 +1,5 @@
 {
-  "consumer": "36952cdff9231db24091d1a2ec68369468a9fcda26494f7a678871ea29f512b6",
+  "consumer": "7d31a70933b26bb97cec772fbfd3c3817ffe697c84e63fcdbbe3c673d3a99c07",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -380,12 +380,82 @@
       "key": "source_parlinear1",
       "commitment": "6d604c8ae721d5f143d6d28ff7cd7aba6d9144ae366a58714a34dc07a0bc0abf",
       "pin": "13688b43813d4540e96562ad8be7db8f25c00ea5606faea9027373268bd69464"
+    },
+    "jamesbhpt": {
+      "key": "proof_jamesbhpt",
+      "commitment": "10def63ba550c268bfc5b086a364d8dfd1d1771386c96dc173380da29c4ac870",
+      "pin": "1bc8647afb00caa82c13eb8cd3c4ad3a245172b7d9bb41224029b870cd6b36a9"
+    },
+    "source_jamesbhpt": {
+      "key": "source_jamesbhpt",
+      "commitment": "54ea9eec6a599e55b54dc07822721d56a87777fe4ad50eb7f0bb2bf94573bcfd",
+      "pin": "8d19d3f4cf802525dca0162dcd35a74b013a58b1437fbfae95d5e5369e6de06f"
+    },
+    "jameserdosposa": {
+      "key": "proof_jameserdosposa",
+      "commitment": "3c34bf982b6b444988f582aa265bf157315d852051a34f5e7988c55911bc38e6",
+      "pin": "e2f1dac8a421c724e517782ff15e397e51ab3c1b96d4b6a0431e9d486eb8793c"
+    },
+    "source_jameserdosposa": {
+      "key": "source_jameserdosposa",
+      "commitment": "1fc4cffcad5908a3d9b547ddfbde98b1fe3134f9e43aff3dd51512f968bf370c",
+      "pin": "86b820df79492a6b3cd4118779952af0c82dc4b5c55af73b456e7d6a8794ca19"
+    },
+    "jamespivotgray": {
+      "key": "proof_jamespivotgray",
+      "commitment": "1ec273973d83956f9faa3bbb48f58769f6e4064d02ac3fec521ab0ad144c7c7c",
+      "pin": "dabb77ac0db2b70b33a54302642268ec74e3e4f66aeb6c4428dd7eb9274b7ba1"
+    },
+    "source_jamespivotgray": {
+      "key": "source_jamespivotgray",
+      "commitment": "c7f7792edb5457dedb7ecbc1b32aba1c2251e50f086990f251f20373707648c0",
+      "pin": "908ed9d5545ff374ede0d8eb87eade9cc567893532952f00f8d7fa98f44cefc6"
+    },
+    "jamesexpbhpt": {
+      "key": "proof_jamesexpbhpt",
+      "commitment": "a78294c365b20ed8cfe01e3336dd62f00e1f93919b0204254b5715f44ba78ce6",
+      "pin": "6558db6fb81a053c09a1df17428db2749d9fca33f5af06c48748ac1fcbdbbf64"
+    },
+    "source_jamesexpbhpt": {
+      "key": "source_jamesexpbhpt",
+      "commitment": "9f2d3a0619327bc4c8ec8791624feb2bff8d77a65035e2b2527cc80a2b7fe28f",
+      "pin": "89dfb54481ba854376e6f9a55b9f3e7ce1318dfd6ea5c19a149e8c13085fbfdb"
+    },
+    "jamesexperdosposa": {
+      "key": "proof_jamesexperdosposa",
+      "commitment": "82884c3540ac161070d4df25eb5ae936c78666ec5a9cb09ec6aaa7fea82cbf25",
+      "pin": "3d31cac28420b17ed2fcc949a9afb7b93ad1071451f31bc5d859f269f925816f"
+    },
+    "source_jamesexperdosposa": {
+      "key": "source_jamesexperdosposa",
+      "commitment": "f74c69f8a67a2dfccf74dd4abf7c72b87b6110f8eafb602aed3993c18e966c6f",
+      "pin": "8616695e9ff235b40165d746c671035b8b7fb84a402a051a012edeb0a49da7be"
+    },
+    "jamesexppivotgray": {
+      "key": "proof_jamesexppivotgray",
+      "commitment": "ac2f916c85d7218375ff114e7ef6e8c850e82cb2898a2313c322f481169c7e7c",
+      "pin": "14de5235d293e3153b36ec21b927d366a2a280f778dd1e10fb87c145e6a766cf"
+    },
+    "source_jamesexppivotgray": {
+      "key": "source_jamesexppivotgray",
+      "commitment": "e6c12e89c983c520aaf588d65b8d58bcab3d8194d2149b3514d16ff9e10c2dee",
+      "pin": "960f4d0ff079db04263231ad043890d21ee9c2ad33b64a9aca509fae8ce6067c"
+    },
+    "tautology": {
+      "key": "proof_tautology",
+      "commitment": "cc0c4e7c73bcb985d9ca12fcd910db7e9e824b7c8fcbdf802e67e7e6d6489f58",
+      "pin": "1ca895013b7dec37c2eb1abb2471a8947242c1e7c972f4900edac9a42ca61d99"
+    },
+    "source_tautology": {
+      "key": "source_tautology",
+      "commitment": "1ca08544f0081d41b90273e0bb3eb1326de1aa13729918c39390c0c1c3ba1de2",
+      "pin": "7cd15a363643009f9ec32adafeef5844d207ce68b2a7c4cd5de77ce38b95d775"
     }
   },
-  "previous_parents": 69,
-  "previous_prefix": "b4afd969654d91094a77b6e8315c527a7b314c07453498308cfb02f1b28b3938",
+  "previous_parents": 77,
+  "previous_prefix": "8eefb8c4a0112b3ffd376e1d270e0b3137c3ced59ea5e9ddc3d567a798ed78dd",
   "stores": [
-    "scale_y",
-    "scale_z"
+    "scale_ac",
+    "scale_ad"
   ]
 }

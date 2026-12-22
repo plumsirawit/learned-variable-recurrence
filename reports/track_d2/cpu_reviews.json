@@ -1,0 +1,11 @@
+{
+  "limit_hours": 220,
+  "milestones": [
+    140,
+    180,
+    220
+  ],
+  "approval_prefix": "d7d25d686ca408c507db03c363c2c022d4bb2246511f651992576c719fe2d4a9",
+  "approval_utc_date": "2026-12-22",
+  "reviews": []
+}

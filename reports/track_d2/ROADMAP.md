@@ -1,3 +1,7 @@
+## 22 December 2026 · 02:18 UTC · Verified external supply
+
+Use the new [fba7f64e snapshot](SUPPLY.md) for planning. Reuse local tools and minimal library closures for the pending 141, then apply the same independent checks to the further 1,593 positive selections. Account for the different Tautology library commitments and the nine economics dependency grants. Keep every register and grant immutable. Stage the [source-only definition pilot](https://github.com/plumsirawit/learned-variable-recurrence/commit/e96c362) separately. [F06](../track_f/RESULTS.md) needs stronger automation before expanding induction. No new training or protected score. [Budget review protocol](OPERATIONS.md) applies at 140, 180 and 220 cumulative CPU-hours. GPU expansion still depends on measured incremental teacher yield.
+
 ## 22 December 2026 · 01:45 UTC · Released environments
 
 Use [389055ad](SUPPLY.md) as the frozen D2 planning snapshot. All 51 parallel Mathlib proofs are incorporated. Next reconstruct the four project environments without executing fetched scripts. Match the producer library and proof evidence and require local verification and both detached role grants. Preserve the three PivotGray lexical holds. Track F continues independently with branching induction. The larger CPU proposal is pending.

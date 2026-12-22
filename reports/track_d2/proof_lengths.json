@@ -2,17 +2,17 @@
   "eos_in_budget": true,
   "groups": {
     "all": {
-      "labels": 604117,
+      "labels": 617675,
       "labels_in_over_1024": 1418,
-      "labels_in_over_128": 123566,
+      "labels_in_over_128": 125979,
       "labels_in_over_256": 44959,
       "labels_in_over_512": 9634,
       "over_1024": 1,
-      "over_128": 573,
+      "over_128": 587,
       "over_2048_context": 0,
       "over_256": 120,
       "over_512": 14,
-      "records": 19779
+      "records": 19985
     },
     "direct": {
       "labels": 401188,
@@ -26,6 +26,19 @@
       "over_256": 112,
       "over_512": 14,
       "records": 12044
+    },
+    "external_released": {
+      "labels": 13558,
+      "labels_in_over_1024": 0,
+      "labels_in_over_128": 2413,
+      "labels_in_over_256": 0,
+      "labels_in_over_512": 0,
+      "over_1024": 0,
+      "over_128": 14,
+      "over_2048_context": 0,
+      "over_256": 0,
+      "over_512": 0,
+      "records": 206
     },
     "extra_distribution": {
       "labels": 2748,
@@ -135,6 +148,6 @@
   "pre_holdout": true,
   "release": false,
   "scoring": false,
-  "snapshot": "389055ad26cb8a0212fce57bacb62999ca4627a016b553974d2c4aef596b8e78",
+  "snapshot": "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1",
   "training": false
 }

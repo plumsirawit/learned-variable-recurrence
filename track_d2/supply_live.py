@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "389055ad26cb8a0212fce57bacb62999ca4627a016b553974d2c4aef596b8e78"
+SNAPSHOT = "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1"
 
 
 def load(p):
@@ -216,6 +216,20 @@ def census():
     ):
         require(sha(path) == decisions["sha256"] and reg.keys().isdisjoint(batch))
         reg.update(batch)
+    release_registers = ledger["release_verification_62"]["registers"]
+    external = {}
+    for i in ("13", "14"):
+        path = reports / ("screening" + i + ".json")
+        require(sha(path) == release_registers[i])
+        batch = load(path)
+        require(reg.keys().isdisjoint(batch))
+        for label, entry in batch.items():
+            a, b = e[label], e["source_" + label]
+            require(a["replay"] == b["replay"] == [x[-1] for x in ledger["release_verification_62"]["replays"]])
+            require(a["license"] == b["license"] == "MIT")
+            require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
+        reg.update(batch)
+        external.update(batch)
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -339,6 +353,7 @@ def census():
             extra_register=sha(extra_path),
             parallel_register=sha(parallel_path),
             horizontal_register=sha(horiz_path),
+            external_registers={k: release_registers[k] for k in ("13", "14")},
             diagnostic_only=diagnostic["graphs"],
             outcomes=outcomes,
             retained=retained,
@@ -357,6 +372,9 @@ def census():
             added_dense=extra["content"],
             dense_inventory=sources,
             shared_declarations=extra["records"],
+            unmeasured_held_released=sum(
+                r["offer"]["roles"]["proof_supervision"] - r["retained"] for r in external.values()
+            ),
             unmeasured_held_domains=sum(
                 r["offer"]["roles"]["proof_supervision"] - r["retained"]
                 for r in domain_reg.values()

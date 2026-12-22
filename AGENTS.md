@@ -1,3 +1,7 @@
+## 22 December 2026 · Cumulative CPU allowance
+
+The owner raised the shared D2, Track E consumer and Track F ceiling from 100 to **220 CPU-hours**. Record cost, yield, coverage and the continuation decision at cumulative 140, 180 and 220 hours. Use the [ledger and reservation guard](reports/track_d2/OPERATIONS.md) and respect concurrent jobs together. Stay within 32 cores, existing per-job limits and the earlier of reservation end, 30 December 22:55 UTC, STOP or revocation. No change to GPU, training, screening, release, scheduler or closed queue permissions. Older cap statements below are historical.
+
 ## 22 December 2026 · Concurrent D2 and Track F
 
 The director authorized [synthetic formal mathematics](reports/track_f/PLAN.md) on this branch alongside D2 and external Track E integration. Start with bounded constructive and symbolic comparisons. Measure incremental value before expanding eligible local teacher inference. Split generator families before rendering. Keep generation entirely independent from custody and rejection information. Maintain separate provenance, costs and admission for synthetic outputs. GREEN, strict F2, existing CPU and GPU ceilings, deadlines, STOPs, unchanged scheduler and historical evidence apply. No student training, scoring, release, paid work or new agents.

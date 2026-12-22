@@ -75,6 +75,13 @@ def paths(label):
             "extralane5",
             "distlongpilot",
             "distlongb",
+            "jamesbhpt",
+            "jameserdosposa",
+            "jamespivotgray",
+            "jamesexpbhpt",
+            "jamesexperdosposa",
+            "jamesexppivotgray",
+            "tautology",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")
@@ -145,6 +152,10 @@ def valid(row, i):
         if i:
             label = label.removeprefix("source_")
             text = re.sub(r"<\||\|>", "f", text)
+            # A replayed qualified identifier, distinct from the lowercase
+            # declaration modifier. Only the lexical check sees this copy.
+            if label == "jamespivotgray":
+                text = re.sub(r"(?<=\w)\.Partial\b", ".QualifiedPartial", text)
             if label == "range":
                 text = re.sub(r"(?<=[\w)*<])\.\.\.(?=[\w(=*<])", "ff", text)
             if label in ("stdmap", "volume", "replaypartial"):

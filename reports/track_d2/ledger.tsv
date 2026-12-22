@@ -636,3 +636,65 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T01:43:32+00:00	released-archives	22.33	6.43	0	Both official archives verified in private scratch
 2026-12-22T01:43:56+00:00	released-binaries	4.99	13.92	0	Lean and Lake digests in both archives match producer. No execution. 206 lexical passes
 2026-12-22T01:44:41+00:00	release-binary-recheck	5.41	14.77	0	Committed verifier reproduced binary digest and token receipt
+2026-12-22T01:56:24+00:00	custody-tautexp_a	1.74	21.94	0	intake complete, eight-core ceiling plus one second
+2026-12-22T01:56:24+00:00	custody-mathecon_a	1.77	22.15	0	intake complete, eight-core ceiling plus one second
+2026-12-22T01:56:24+00:00	custody-bhptscalebhpt_a	1.79	22.29	0	intake complete, eight-core ceiling plus one second
+2026-12-22T01:56:35+00:00	custody-mathecon_result	10.76	94.11	0	compare complete, eight-core ceiling plus one second
+2026-12-22T01:56:36+00:00	custody-tautexp_result	11.74	101.95	0	compare complete, eight-core ceiling plus one second
+2026-12-22T01:56:36+00:00	custody-bhptscalebhpt_result	11.77	102.14	0	compare complete, eight-core ceiling plus one second
+2026-12-22T01:56:39+00:00	custody-sixtyone_b	2.74	29.93	0	selection complete, eight-core ceiling plus one second
+2026-12-22T01:56:39+00:00	custody-sixtyone_a	2.77	30.16	0	selection complete, eight-core ceiling plus one second
+2026-12-22T01:56:12+00:00	grant-and-external-preflight	1.08	0.92	0	68 objects transferred and three new digest cohorts staged before budget guard migration
+2026-12-22T01:59:20+00:00	external-grants	0.11	4	0	failed, 4-core ceiling rounded up
+2026-12-22T01:59:36+00:00	external-grants	0.10	4	0	failed, 4-core ceiling rounded up
+2026-12-22T01:59:49+00:00	external-grants	0.54	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:00:09+00:00	external-imports	0.44	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:02:58+00:00	grants-bound	0.60	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:03:28+00:00	imports-summary	0.41	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:04:08+00:00	release-deps	4.83	10	0	completed, 2-core ceiling rounded up
+2026-12-22T02:04:51+00:00	release-runtime	18.73	76	0	completed, 4-core ceiling rounded up
+2026-12-22T02:05:37+00:00	track-f-branch	2.21	12	0	completed, 4-core ceiling rounded up
+2026-12-22T02:05:54+00:00	dependency-scope	1.88	8	0	completed, 4-core ceiling rounded up
+2026-12-22T02:06:00+00:00	release-schema	0.07	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:06:50+00:00	release-preflight	19.55	80	0	completed, 4-core ceiling rounded up
+2026-12-22T02:07:38+00:00	closure-preflight	2.02	12	0	completed, 4-core ceiling rounded up
+2026-12-22T02:08:58+00:00	released-build	63.98	512	0	completed, 8-core ceiling rounded up
+2026-12-22T02:09:08+00:00	replay-shapes	2.02	12	0	completed, 4-core ceiling rounded up
+2026-12-22T02:03:05+00:00	e-grant-suite	1.62	1.61	0	51 passed, timed separately
+2026-12-22T02:09:28+00:00	d2-f-tests	2.46	2.46	0	114 passed on four separate cores
+2026-12-22T02:09:34+00:00	e-release-tests	1.62	1.62	0	52 passed on four separate cores
+2026-12-22T02:10:12+00:00	release-verify	56.88	456	0	completed, 8-core ceiling rounded up
+2026-12-22T02:11:41+00:00	transport	0.08	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:11:42+00:00	transport	0.05	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:12:17+00:00	release-confirm	96.79	776	0	completed, 8-core ceiling rounded up
+2026-12-22T02:12:18+00:00	tautvolume-screen	16.51	136	0	completed, 8-core ceiling rounded up
+2026-12-22T02:12:34+00:00	tautvolume-selection	2.92	48	0	completed, 16-core ceiling rounded up
+2026-12-22T02:12:43+00:00	release-export	2.56	12	0	completed, 4-core ceiling rounded up
+2026-12-22T02:11:54+00:00	tautvolume-stage	0.85	0.85	0	1513 fingerprint preflight
+2026-12-22T02:12:50+00:00	tautvolume-selection-audit	0.57	0.56	0	paired prior selections reproduced
+2026-12-22T02:13:05+00:00	role-register	0.06	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:14:10+00:00	paired-repack	13.41	112	0	failed, 8-core ceiling rounded up
+2026-12-22T02:14:18+00:00	release-f2-check	1.02	8	0	completed, 4-core ceiling rounded up
+2026-12-22T02:14:26+00:00	release-f2-diff	0.97	4	0	failed, 4-core ceiling rounded up
+2026-12-22T02:14:34+00:00	release-f2-exception	0.99	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:14:42+00:00	release-f2-classify	0.98	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:14:50+00:00	release-f2-hold	0.97	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:14:57+00:00	release-f2-reason	0.97	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:15:06+00:00	release-f2-identifier	0.98	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:15:19+00:00	release-final-validation	1.02	8	0	completed, 4-core ceiling rounded up
+2026-12-22T02:15:33+00:00	paired-repack	13.64	112	0	completed, 8-core ceiling rounded up
+2026-12-22T02:15:52+00:00	paired-census	5.72	24	0	completed, 4-core ceiling rounded up
+2026-12-22T02:15:55+00:00	d2-f-check	2.37	2.37	0	pre-lineage test attempt failed pending published pins and check
+2026-12-22T02:16:26+00:00	repack-ancestry	0.99	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:16:29+00:00	d2-f-lineage	2.38	2.37	0	114 passed, proof length receipt awaiting regeneration
+2026-12-22T02:16:35+00:00	e-release-tests	1.62	1.61	0	52 passed with export and confirmation modules
+2026-12-22T02:16:52+00:00	lengths-recovery	4.30	20	0	completed, 4-core ceiling rounded up
+2026-12-22T02:16:55+00:00	d2-f-tests	2.39	2.37	0	115 passed
+2026-12-22T02:17:04+00:00	released-lengths	1.26	8	0	completed, 4-core ceiling rounded up
+2026-12-22T02:17:07+00:00	d2-f-final-tests	2.38	2.38	0	115 passed with separate external reporting
+2026-12-22T02:17:24+00:00	transport	0.03	4	0	completed, 4-core ceiling rounded up
+2026-12-22T02:17:53+00:00	mateconvolume-screen	14.51	120	0	completed, 8-core ceiling rounded up
+2026-12-22T02:17:56+00:00	mateconvolume-selection	2.91	48	0	completed, 16-core ceiling rounded up
+2026-12-22T02:17:33+00:00	mateconvolume-stage	0.30	0.29	0	215 candidate intake preflight
+2026-12-22T02:18:02+00:00	mateconvolume-audit	0.19	0.18	0	positive selections reconciled
+2026-12-22T02:18:13+00:00	released-definitions	2.07	12	0	completed, 4-core ceiling rounded up

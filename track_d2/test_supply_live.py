@@ -155,3 +155,23 @@ class SyntheticSeparation(TestCase):
             Counter(records=51, input=2378, answer=1286),
         )
         self.assertFalse(any("synthetic" in k for k in store.OFFERS))
+
+
+class QualifiedIdentifierTests(TestCase):
+    def test_modifier_still_excluded(self):
+        from . import scale_store as s
+        from hashlib import sha256
+
+        i = list(s.OFFERS).index("jamespivotgray") + 1
+
+        def check(label, idx=i):
+            x = "theorem test : " + label + " :="
+            y = " by rfl"
+            s.valid(["whole", sha256((x + y).encode()).hexdigest(), x, y], idx)
+
+        check("Example.Partial")
+        for bad in ["Partial", "Example.partial", "Example.Partial -- text", "partial"]:
+            with self.assertRaises(ValueError):
+                check(bad)
+        with self.assertRaises(ValueError):
+            check("Example.Partial", 1)
