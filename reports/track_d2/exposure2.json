@@ -1430,6 +1430,70 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "differentialvolume": {
+      "receipt": "d14bf0c71b59a05ea39383f39c2b990911601bb631314c7e072bc25d0268d2ea",
+      "candidate": "fb6508f7da154f0a1e986736decc0fd92c2e7f92fb432dc3e6da5bece6c03c7f",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 2609,
+          "screen_negative": 417
+        }
+      },
+      "negative_families": 417,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "privaterecovergeometrynative": {
+      "receipt": "517160a54d41722e34310932d61213c1bb0c1b479be7017d937d5d5a275f5612",
+      "candidate": "e7ffa5d9d6cba29bf4f42d4a0c920609e078e5f2f102a81a9c0fc975f5842383",
+      "audit_families": 138,
+      "audit_members": 138,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 107,
+          "screen_negative": 138
+        }
+      },
+      "negative_families": 138,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "privaterecovergeometryscale": {
+      "receipt": "a1e54372e9cd4b6beb28577d10eea6933ca5d9934da7460f6a76c94cadab43f4",
+      "candidate": "4d55d664cdda5d8ef74669cb739f6909fe334b8b0a6a71647a509451aaab9a89",
+      "audit_families": 31,
+      "audit_members": 31,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 198,
+          "screen_negative": 31
+        }
+      },
+      "negative_families": 31,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "privaterecovergeometryvolume": {
+      "receipt": "0e15c93e493e20b451f2c2acf2bebc98e332a4d29e5cfdca01d9753f21fca596",
+      "candidate": "8136385b5375c48c5ce8169147126d382c5c63a43d37e7ad6523d5100607271d",
+      "audit_families": 36,
+      "audit_members": 36,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 479,
+          "screen_negative": 36
+        }
+      },
+      "negative_families": 36,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -1730,6 +1794,18 @@
     },
     "additional80": {
       "proof_supervision": 13
+    },
+    "additional81": {
+      "proof_supervision": 417
+    },
+    "additional82": {
+      "proof_supervision": 138
+    },
+    "additional83": {
+      "proof_supervision": 31
+    },
+    "additional84": {
+      "proof_supervision": 36
     },
     "additional9": {
       "all_base_matches": 80,
@@ -4395,6 +4471,116 @@
       "end_utc": "2026-12-22T06:19:52+00:00",
       "exit": 0,
       "audit": "0809f675b64f79c27dad913b7f4db363301005a6aeaad4e531d1a0b00b1ec5c7",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialvolume_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T06:38:35+00:00",
+      "end_utc": "2026-12-22T06:38:41+00:00",
+      "exit": 0,
+      "audit": "bb3e6765b81d73fc5a17585d64d49a1e7ac6f0bb19c19831872bc784adc8d42a",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialvolume_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T06:38:41+00:00",
+      "end_utc": "2026-12-22T06:39:04+00:00",
+      "exit": 0,
+      "audit": "ed8a3d863d24f25c8a89eadf5a250bd455a22031054715ac7fc215c1d62c44b7",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "privaterecovergeometrynative_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T06:38:35+00:00",
+      "end_utc": "2026-12-22T06:38:37+00:00",
+      "exit": 0,
+      "audit": "4b4073ce8b5f2f0fc0689c3bc700600c1611afd0cc360a6b9322f8d854a52416",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "privaterecovergeometrynative_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T06:38:37+00:00",
+      "end_utc": "2026-12-22T06:38:50+00:00",
+      "exit": 0,
+      "audit": "e939791900e793f8d7206d64723679a7e953225cdfd73feda97a1ae28e1bcde9",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "privaterecovergeometryscale_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T06:38:35+00:00",
+      "end_utc": "2026-12-22T06:38:37+00:00",
+      "exit": 0,
+      "audit": "60328ce8aa884c9a18e7c0451da754a72222c3b8e31bfee399d60a5395737c69",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "privaterecovergeometryscale_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T06:38:37+00:00",
+      "end_utc": "2026-12-22T06:38:49+00:00",
+      "exit": 0,
+      "audit": "ea635ea4dfe9b057ed6f53b37e983ebacdb8c6c96524b60e4ce9aa6c8cef6828",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "privaterecovergeometryvolume_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T06:38:35+00:00",
+      "end_utc": "2026-12-22T06:38:37+00:00",
+      "exit": 0,
+      "audit": "d9b087da369f9a2aea206077b14bee10a63169422c4bb91364f7f068ca4874d5",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "privaterecovergeometryvolume_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T06:38:37+00:00",
+      "end_utc": "2026-12-22T06:38:50+00:00",
+      "exit": 0,
+      "audit": "1843569e0570ab2040dd15e96c7c988c2cea6b8c4d25f181d9118a31c678513b",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "seventyone_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T06:39:04+00:00",
+      "end_utc": "2026-12-22T06:39:08+00:00",
+      "exit": 0,
+      "audit": "144f557a0cee2b8dd58ce774f16e8f7952f1696b6750865063c5256de36aac00",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "seventyone_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T06:39:04+00:00",
+      "end_utc": "2026-12-22T06:39:08+00:00",
+      "exit": 0,
+      "audit": "a34dfb9e029d72e327788929902183d9d751527ce162a9b87580da910976e103",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []

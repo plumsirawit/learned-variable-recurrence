@@ -8127,5 +8127,47 @@
     "registry": "7be23c27a74e98a0aab4d59d9fda42a9ded6a6ec08e217d8dbe149734e928cd7",
     "training_authorization": false,
     "release_approved": false
+  },
+  "external_71": {
+    "producer_review": "64e2ca2cd916f218746255d1c7022924dd6844a6",
+    "consumer": "160b499ce5451652c999472ffc10cd52d196e26c39ca50dc2c23ccf25fedfcaf",
+    "project_register": "0a131312e9919583d8730082181f8327e6ff8d32d5d2a1c41d84f30f4a0d2550",
+    "replay_register": "48d0e6c810d8e3dbc1e8d53fabd6ba7b7025e12aa7fcaad98e32beb915581258",
+    "replay_checker": "32604079f87db617c9bd7379d6e61385cf9b4b302629220f864489501b045cbd",
+    "screening23": {
+      "register": "58529b9d980839c27f240d8f7f21852fb65963f00ff0a7643189c77c07790e2c",
+      "selection": "d2eab5b718fca9aaf5fcf54eebf24ff72eeaef882d9c91ed57fcf5cf1775ad61",
+      "transport": [
+        "aa34c0f6e0da87e7ea51aa3e4a212e97d9108ac6c39cdd8ff81ccd3e0c816db2",
+        "a29730e61bab0ad99feb0de6f315e64cac7f80cf7caaa24fca6f6e59d7d981da",
+        "a71814023870bd2cc729080fcfc3cca61cf5311849eba2f9b84ff68a8ef33f45",
+        "19d6e943dcf79ef2be328e65d1b646d9923cd803f66f3e496a17ccc8f75451f6"
+      ],
+      "submitted": 4015,
+      "retained": 622,
+      "held": 3393,
+      "admitted": 0
+    },
+    "screening22_grant": [
+      "privaterecoverclassfieldpartial",
+      22,
+      80,
+      "e7844f64b862d0ffed5b4f16d935aacb476b05b5edb5c55015336245248c308e",
+      "d40edb9607e5a7b3a7abdcf695dda3ac1a741afb7a0820092e0ee37941c915db",
+      "b1c9a1254812c1e32d42a9352fc0979a6a2fdbf383c1c25763e0ff8a5c152130",
+      "dc6c6362b6ee1327ce95b3aea2fd7831b8ce62ce"
+    ],
+    "matched_infrastructure_modules": 953,
+    "preliminary": 1420,
+    "lexical_holds": 5,
+    "build_holds": 166,
+    "paired_lean_replays": 1249,
+    "files": 315,
+    "admitted": 0,
+    "uses": [],
+    "teacher": null,
+    "training": false,
+    "release": false,
+    "review_commit": "1e35454"
   }
 }

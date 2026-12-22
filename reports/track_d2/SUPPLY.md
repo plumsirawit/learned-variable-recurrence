@@ -2,6 +2,12 @@
 
 22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/f7e685b/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
+## 22 December 2026 · 07:00 UTC · Paired verification of native projects
+
+The [consumer build report](https://github.com/plumsirawit/learned-variable-recurrence/blob/160b499/reports/track_e/PROJECTS436.md) separates 1,420 preliminary positives from the frozen corpus. Of these, 166 have no matched dependency environment, five failed the F2 text filter and 1,249 passed [both isolated replays](https://github.com/plumsirawit/learned-variable-recurrence/blob/1e35454/reports/track_e/paired436.json). Each wave used the same pinned library. The slower wave took 171 seconds for about 7.3 proof checks per wall second including source and grant validation. Geometry contributed 354, finance 49 and class-field theory 846, including seven previously held private names. Reproducing original source and proof views adds no separate source credit. The remaining six recovered private names lack matching local builds. Maintain the original module identity during replay.
+
+The 4,015 new screening23 offers are separate. Of these, 622 await paired role grants and 3,393 remain held. [Selection commitments](https://github.com/plumsirawit/learned-variable-recurrence/blob/dcec9d9/reports/track_e/screening23.json). No new model-visible BPE positions, accepted proofs, transitions or families from either group yet. Use the ad7a2cfe totals and historical rate range below until a further verified pair of packed snapshots exists.
+
 ## 22 December 2026 · 06:20 UTC · Economics adopted
 
 Both ad7a2cfe builds agree on **3,458,003 dense positions**, 24,419 proofs, 20,340 distinct answers, 1,189,944 answer positions before EOS and 48,982 structural types. The 12,375 E records have separately verified source and proof roles. Count their dense content once. No new teacher or transition data.

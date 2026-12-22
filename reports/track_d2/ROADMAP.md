@@ -1,3 +1,9 @@
+## 22 December 2026 · 06:57 UTC · From exact builds to portable supervision
+
+Use [consumer 160b499](https://github.com/plumsirawit/learned-variable-recurrence/blob/160b499/reports/track_e/PROJECTS436.md). Both original-module replay lanes agree. Next check source-specific rights and dependency closure, original compiled ownership, projection and grant evidence. Require all of these before exporting each objective to a new paired pack. Check duplicate families, new private-name context, structural keys, BPE count and proof lengths independently of the held material. Do not change ad7a2cfe in place.
+
+Resolve the finance private and server hash differences using isolated compiler option and metadata checks on a bounded sample. Preserve all 40 mismatches and 78 additional dependent holds. Keep the geometry exit-137 files and the Nyll axiom closure out of the new library. Prioritize new verified coverage over repetitions. Retrieve screening23 grants and the 845-module inventory when offered. No student runs, protected scores or release.
+
 ## 22 December 2026 · 06:20 UTC · Extend exact project verification
 
 Plan against ad7a2cfe. Use [the five environment inventories](https://github.com/plumsirawit/learned-variable-recurrence/blob/f7e685b/track_e/project_inventories.py) to recover native project dependency closures for 358 geometry, 144 finance and 905 class-field candidates. Respect native source scopes, dependency notices, the finance supplement and class-field import holds. Derive compiler package identities locally, recheck original compiled-owner relationships and replay under paired grants. Keep screening22 private-name recovery separate. Do not admit pending definitions as proofs. No new fit, training, protected scoring or release.
