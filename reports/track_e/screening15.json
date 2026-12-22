@@ -1,0 +1,122 @@
+{
+  "tautexp": {
+    "offer": {
+      "batch_id": "e-screen-tautexp-20261222-01",
+      "distinct_structural": 62,
+      "files": [
+        {
+          "bytes": 110025,
+          "path": "screen.jsonl.gz",
+          "rows": 62,
+          "sha256": "37597d7bd9fbb9720438ba67bdb799910fe8500ecd7f04568bbaee28fe687ef0",
+          "uncompressed_bytes": 252849,
+          "uncompressed_sha256": "b5f530779c4c7ba789ff4807f24bd291f085fe1d300acf4714be0b7a48ce4997"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "7d87522a12a4d57659a28d97690cc0b3803ce64e",
+      "projection_sha256": "fda3510eeb2c5900d56f0e09c5f5df6c6ef979da3685afad32d177c26078663a",
+      "roles": {
+        "proof_supervision": 62
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "siqiliu-tsinghua/tautology": "261012c7540673d59a4015371b7618b7573d43da"
+      },
+      "staging_sha256": "6a64e05491da4b5bc99c92270a71eac8d1f1f62c182f9a835f76297800db14fe",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "2aa02ba4a54c9bded435c630e167a9ce56e982a32d9051a103d030e5fb735f68",
+    "comparison": "fea2c6eb0f4175e9d3e5b4411c18857143ecf9a6fe9c2433491ddf4c2dbe0c68",
+    "outcomes": {
+      "hold": 1,
+      "screen_negative": 61
+    },
+    "audit_families": 61,
+    "subset": "8382fabfc2a02d32bd053a4002d59bff2fb63d99b26a18212cfedc336f621d64",
+    "retained": 61,
+    "uses": []
+  },
+  "bhptscalebhpt": {
+    "offer": {
+      "batch_id": "e-screen-bhptscalebhpt-20261222-01",
+      "distinct_structural": 68,
+      "files": [
+        {
+          "bytes": 228388,
+          "path": "screen.jsonl.gz",
+          "rows": 68,
+          "sha256": "eb3a417984f3e20a57bdcffdefacbf91a89ebf4b495435f3ee2913c2e77ad191",
+          "uncompressed_bytes": 507165,
+          "uncompressed_sha256": "c24d54862b6d1ed2d3a6c4ae33939eedc3d08190b58cebfcea27182541bceae6"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "7d87522a12a4d57659a28d97690cc0b3803ce64e",
+      "projection_sha256": "44144a9c622a5f19505d1189e55251f3ee7f23e4c5810218fd7c4576f5620211",
+      "roles": {
+        "proof_supervision": 68
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "00128111e8ff9ae98c3de560787db2fbe79dc635dcb2f8d78d5151d94f74da6c",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "7095ab4a4c7f96f3ea1d9cd3b28169c45f5e9b2e7a7acc3aa4a987d1e2cf99df",
+    "comparison": "48fc15d931aa61fc9a7915e165c476eb6012df34248983ac8bc256f20c31dca3",
+    "outcomes": {
+      "hold": 7,
+      "screen_negative": 61
+    },
+    "audit_families": 61,
+    "subset": "6e986639bf9477c4b3573dc24660d49b66250f50d88f0ee4927b10c4f7c4045d",
+    "retained": 61,
+    "uses": []
+  },
+  "mathecon": {
+    "offer": {
+      "batch_id": "e-screen-mathecon-20261222-01",
+      "distinct_structural": 25,
+      "files": [
+        {
+          "bytes": 84992,
+          "path": "screen.jsonl.gz",
+          "rows": 25,
+          "sha256": "76038310baaa38584c60bfe82fa9cc7ea3e49dbe7e704b28179fbbabd5c19759",
+          "uncompressed_bytes": 188851,
+          "uncompressed_sha256": "a24fd0c9feec7fbb53cb92992dfdbbdc167d2c9780340e96384efe5116748484"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "7d87522a12a4d57659a28d97690cc0b3803ce64e",
+      "projection_sha256": "b8cc86de9ef38296333fa0a7d2268a9072453df69e69602019e0844814a39721",
+      "roles": {
+        "proof_supervision": 25
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "matheconlib/matheconlib": "d8863a6e174d5c6d210595c9367280f187fda8bf"
+      },
+      "staging_sha256": "1bdf01f56f7d22c0fcb8ea119b7e8051880f38890f4969f0ca7ae9f3dffca026",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "014d38a42464d8deab042dcb898a55e2ce55a86c25d448b4e4c7f7d7f2f9c386",
+    "comparison": "20d9717a327b99c46c70e960c1437c55ad3b64a4b4f247f4cc6007a59a68ca1f",
+    "outcomes": {
+      "hold": 6,
+      "screen_negative": 19
+    },
+    "audit_families": 19,
+    "subset": "047427e468b3bc4840541673bfd79aa79df36c79c6c8bb024bd451265ce80981",
+    "retained": 19,
+    "uses": []
+  }
+}

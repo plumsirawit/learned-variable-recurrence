@@ -1,3 +1,7 @@
+## 22 December 2026 · Zahedi CPU allowance
+
+The owner raised the shared zahedi D2, E consumer and F ceiling from 100 to 220 cumulative CPU-hours. Review at 140, 180 and 220 hours against the [D2 ledger](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-d2-zahedi/reports/track_d2/ledger.tsv). Account for parallel jobs together, including unsuccessful attempts. Use the D2 budget guard for new work. No change to the 32-core maximum, other limits, reservation, scheduler, STOPs or closed queues. No change to ribeiro.
+
 ## Effective 21 December 2026 · Recurring technical screening
 
 The owner designated the existing zahedi operator as custodian and technical administrator. Automated preparation of answer-free representations, exact, structural, approximate and family screening, limited logged review of suspicious answer-free pairs, recurring batches and admission of eligible verified GREEN formal data to a new candidate are authorized. No independent appointment, per-batch owner signoff, one-run restriction, 3,431 cap or seven-day expiry applies. Keep reservation boundaries. Screening is isolated from training, retrieval, teachers and scoring. No protected data on Ribeiro, no benchmark answers or traces in model pipelines, no tuning against protected results, no new training or release. [Current handoff](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/reports/track_e/SCREENING.md). Earlier conflicting text and the v1 receipt are historical only.
