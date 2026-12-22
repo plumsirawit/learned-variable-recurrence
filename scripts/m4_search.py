@@ -395,6 +395,7 @@ class Policy:
 
 
 STATS = {}
+EXTRA_LOG = {}       # B2 (22 Dec): optional per-theorem logs (root candidates, alternative closers); search unchanged
 
 
 def replay(R, rebuild, tr, goal=None):
@@ -441,6 +442,7 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
     seen = {goal0}
     STATS.clear(); STATS.update(cand=0, run=0, err=0, dup=0)    # instrumentation only; search unchanged
     STATS.update(restarts=0, replay_calls=0, replay_fail=0)
+    EXTRA_LOG.clear()
     ep = {0: R.n_restarts}                       # REPL epoch in which each node's proof state was created
     nodes = [] if tree is not None else None    # optional tree dump (P1): node id == heap counter
     fails, others = [], []                        # others: executed calls that are neither new nodes nor errors
@@ -463,7 +465,9 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
             cands = [(t, 0.0) for t in PORTFOLIO + sp.get("extra", [])] if not tr else []
         else:
             cands = _sample_retry(pol, goal, sp.get("k", 8), sp.get("temp", 1.0))
-        for tac, l in cands:
+        if exp == 1:
+            EXTRA_LOG["root_cands"] = [t_ for t_, _ in cands]
+        for ci, (tac, l) in enumerate(cands):
             STATS["cand"] += 1
             if sp["track"] == "atomic" and MD.cls_of(MD.head_of(tac)) != "atomic":
                 continue
@@ -489,6 +493,18 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
                 continue
             if r.get("proofStatus") == "Completed" or not r.get("goals"):
                 if r.get("proofStatus", "Completed").startswith("Completed"):
+                    if sp.get("collect_closers"):              # B2 collection only: try the node's other candidates
+                        alts = []                               # (at most k-1 extra Lean calls; search result unchanged)
+                        for tac2, l2 in cands[ci + 1:]:
+                            if any(w in tac2 for w in ("sorry", "admit", "native_decide")):
+                                continue
+                            if rebuild is not None and ep.get(nid) != R.n_restarts:
+                                break
+                            r2 = R.tactic(ps, tac2); STATS["run"] += 1; STATS["alt_calls"] = STATS.get("alt_calls", 0) + 1
+                            if "error" not in r2 and (r2.get("proofStatus") == "Completed" or not r2.get("goals")) \
+                                    and r2.get("proofStatus", "Completed").startswith("Completed"):
+                                alts.append({"path": tr, "tac": tac2, "logp": l2})
+                        EXTRA_LOG["alt_closers"] = alts
                     if nodes is not None:
                         tree.update(nodes=nodes, closer={"parent": nid, "tac": tac, "logp": l, "t": tl, "seq": STATS["run"]},
                                     fails=fails, others=others)
@@ -617,12 +633,20 @@ def main():
             if pol is not None:
                 pol.ctx = (rel, t["decl"])
             tree = {} if sp.get("dump") else None
+            if sp.get("sample_seed") is not None and pol is not None:   # B2 P0.1 (22 Dec): seeded sampling per theorem
+                import torch, zlib
+                _sd = zlib.crc32(f"{sp['sample_seed']}|{rel}|{t['decl']}".encode())
+                torch.manual_seed(_sd); torch.cuda.manual_seed_all(_sd)
             proof, exp, secs = search(R, ps, t["goal"], pol, sp, tree, rebuild)
             if tree is not None:
                 tree_f.write(json.dumps({"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], **tree}) + "\n")
                 tree_f.flush()
             rec = {"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], "solved": proof is not None,
                    "proof": proof, "exp": exp, "s": round(secs, 1), "stats": dict(STATS)}
+            if sp.get("log_root"):
+                rec["root_cands"] = list(EXTRA_LOG.get("root_cands", []))
+            if sp.get("collect_closers"):
+                rec["alt_closers"] = list(EXTRA_LOG.get("alt_closers", []))
             if SPEC.get("states") == "prefix":
                 rec["prefix"] = t["decl_line"] in PREFIX_OK
             if proof is not None:
