@@ -38,3 +38,16 @@ class Guards(unittest.TestCase):
         for bad in (-1,12,True):
             with self.assertRaises(ValueError):
                 slot(bad)
+
+    def test_reserve_boundary(self):
+        from itertools import combinations
+        from .prefix import rank, upper, rows, C21
+
+        train = sorted((str(i) for i in range(9)),key=rank)
+        for pool in combinations(train,5):
+            exclude = set(train)-set(pool)
+            n = upper(train,[],pool[:3],exclude)
+            self.assertEqual(n,len(train)-2)
+            self.assertLessEqual(upper(train,[],pool[:3],[]),n)
+        with self.assertRaises(ValueError):
+            rows(b"[]",C21,1540,{},rank,1)
