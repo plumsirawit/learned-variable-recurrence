@@ -1,3 +1,7 @@
+## 22 December 2026 · Programme C evaluation v2
+
+[Director decision](https://github.com/plumsirawit/learned-variable-recurrence/blob/445e59c/reports/handoff/notes_from_director/2026-12-22_programme_c_evaluation.md) supersedes historical Mathlib reservation gates for Programme C only. Use a new full-tree source and eligible human trace manifest at 0c200c9b. Preserve historic artifacts sealed. Keep miniF2F Valid and Test and PutnamBench quarantined including copies, derivatives and uncertainty. LVR-Dev is diagnostic. Assess later first appearances for LVR-Chrono, with prefix-only environments. No change to E, H9, FormalMath, historical decisions, budgets, training or scoring authority.
+
 ## 22 December 2026 · Ordinary library reuse
 
 Owner amendment for D2 and Track E. [Current screening policy](reports/track_d2/CONTAMINATION.md) permits an independently sourced candidate to cite ordinary library results. A reference alone does not identify the target. Keep actual benchmark exclusions, own-name alerts, all statement and type comparisons, family holds, provenance and role-specific rights and verification. Preserve historical decisions. Use fresh, reproducible dispositions, positive bindings and matching grants before any new admission. No feedback to generation, scoring, training or publication.
