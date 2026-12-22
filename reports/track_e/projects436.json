@@ -1,0 +1,177 @@
+{
+  "software": {
+    "Project436.lean": "40d2fe693825810759a81436b1166c88707ac2fa11081db8488fa90744e236b9",
+    "project_sources.py": "41c11c708b46bfb8dc7fd44b7e4fe5605e0276ce90302426e4e5c58fe8a1033c",
+    "project_build.py": "9d8a3252166629d34f354b921db6226174e7f63d0185d658bbcd6eadd59df36f",
+    "evidence_join.py": "345e7b7655d4187d06301c2870014098eda20177efbe5c125e981a963cb17a63",
+    "project_link.py": "7f5e8b161d641abfa8541c3292f7acd10e2d8666fe25aab79670257da748d0a4",
+    "project_replay.py": "5f3e91a044ba03b9acd47e0c147bec7e4cb86914f5d1ca25e17aee706ddd9d95",
+    "project_audit.py": "f7fc1ad3095881fee4cfaa826af8af23545f8c27d562479211f9eb52e7f633bf"
+  },
+  "screening23": {
+    "register": "58529b9d980839c27f240d8f7f21852fb65963f00ff0a7643189c77c07790e2c",
+    "selection": "d2eab5b718fca9aaf5fcf54eebf24ff72eeaef882d9c91ed57fcf5cf1775ad61",
+    "transport": [
+      "aa34c0f6e0da87e7ea51aa3e4a212e97d9108ac6c39cdd8ff81ccd3e0c816db2",
+      "a29730e61bab0ad99feb0de6f315e64cac7f80cf7caaa24fca6f6e59d7d981da",
+      "a71814023870bd2cc729080fcfc3cca61cf5311849eba2f9b84ff68a8ef33f45",
+      "19d6e943dcf79ef2be328e65d1b646d9923cd803f66f3e496a17ccc8f75451f6"
+    ],
+    "submitted": 4015,
+    "retained": 622,
+    "held": 3393,
+    "admitted": 0
+  },
+  "screening22_grant": [
+    "privaterecoverclassfieldpartial",
+    22,
+    80,
+    "e7844f64b862d0ffed5b4f16d935aacb476b05b5edb5c55015336245248c308e",
+    "d40edb9607e5a7b3a7abdcf695dda3ac1a741afb7a0820092e0ee37941c915db",
+    "b1c9a1254812c1e32d42a9352fc0979a6a2fdbf383c1c25763e0ff8a5c152130",
+    "dc6c6362b6ee1327ce95b3aea2fd7831b8ce62ce"
+  ],
+  "project_builds": {
+    "MathFinLib": {
+      "admitted": 0,
+      "affected": 40,
+      "all_files": "1bfc52daec28a5a0ad16a09e34984298aaa40de5410d381d4d38b99750947020",
+      "dependency_holds": 78,
+      "differences": {
+        "olean.private": 40,
+        "olean.server": 40
+      },
+      "excluded_before_build": 82,
+      "failures": {
+        "compiler": 1
+      },
+      "files": 1580,
+      "inventory": "898622e1a1558437c967a76dd45e1171fb2ab4b2fed072120181407666e339fe",
+      "matched_files": "a605f2c7156544fde47be9df366475e55e855ae9eb1cad36ad490a67104ecba5",
+      "matched_inventory": "9f074b2b02250d6dec6ed4494ceaddac82c97c5435dd75be00649aea94fcb885",
+      "matched_modules": 198,
+      "primary_matches": 316,
+      "source_index": "63b092ee926cdf79f80b557844d04ca2e4b75ca6520dedac79813b4c70ad6711",
+      "uses": []
+    },
+    "DifferentialGeometry": {
+      "admitted": 0,
+      "affected": 0,
+      "all_files": "480f961c8287791c2e680c3d8253a44a6d41c01ddb6e1c8652dd0907fd0447df",
+      "dependency_holds": 0,
+      "differences": {},
+      "excluded_before_build": 0,
+      "failures": {
+        "compiler": 2,
+        "dependency": 1
+      },
+      "files": 1595,
+      "inventory": "33aa1487b483051e34ef7edf72e86cc079e7adcef47a8630c8563676ec499302",
+      "matched_files": "480f961c8287791c2e680c3d8253a44a6d41c01ddb6e1c8652dd0907fd0447df",
+      "matched_inventory": "33aa1487b483051e34ef7edf72e86cc079e7adcef47a8630c8563676ec499302",
+      "matched_modules": 319,
+      "primary_matches": 319,
+      "source_index": "a3b5bff69dd5683dad7d8ad64772a51f70520fe126fd6d1a07c0b93daac3bef6",
+      "uses": []
+    },
+    "Nyll": {
+      "admitted": 0,
+      "affected": 0,
+      "all_files": "9cbdd18df5b8667128657af7268f11ddbc2311468720cc65069d3e74f7d2d28a",
+      "dependency_holds": 0,
+      "differences": {},
+      "excluded_before_build": 84,
+      "failures": {},
+      "files": 2180,
+      "inventory": "e6a8db37b016d593c247dab3ef6e1e02492bb48556e8d35437a6d3dbffe9df7f",
+      "matched_files": "9cbdd18df5b8667128657af7268f11ddbc2311468720cc65069d3e74f7d2d28a",
+      "matched_inventory": "e6a8db37b016d593c247dab3ef6e1e02492bb48556e8d35437a6d3dbffe9df7f",
+      "matched_modules": 436,
+      "primary_matches": 436,
+      "source_index": "f2c3549b4c2429ad2fda00c450e05c349f770cd697fd789f3d8273fe8c9466f2",
+      "uses": []
+    }
+  },
+  "source_commitments": {
+    "mathfinvolume": "c2c1aaa4923f0d0765284a5cbd9877a6966efd5a973fd741ea99128393deef5e",
+    "differentialnative": "2ccc8c69d27737fa0b124c4fd303b888f9bbdd1f4a94b5d2d7dbba6fcf7ae2a3",
+    "classfieldclean": "a48548a5530b006432e00de1eea478469e947414433d1af1ae539240ecfb5810",
+    "differentialscale": "70dd3cb3a8068010df64aaa4f4c30462694da46757e0fd13aa735143275fca59",
+    "classfieldpartial": "5bf05a65709e55f54c79c6a8608cf3217b48127932459f20bbeae6ec7e85c441",
+    "privaterecoverclassfieldpartial": "5bdb6af42d09fb4eeba38db65c3deb1daec1edcddda31fce100723534fa097a6"
+  },
+  "coverage": {
+    "MathFinLib": {
+      "mathfinvolume": {
+        "admitted": 0,
+        "counts": {
+          "build_hold": 93,
+          "hold_other": 1,
+          "hold_pipe": 1,
+          "requires_replay": 49
+        },
+        "files": 30,
+        "selected": 144,
+        "uses": []
+      }
+    },
+    "DifferentialGeometry": {
+      "differentialnative": {
+        "admitted": 0,
+        "counts": {
+          "requires_replay": 122
+        },
+        "files": 25,
+        "selected": 122,
+        "uses": []
+      },
+      "differentialscale": {
+        "admitted": 0,
+        "counts": {
+          "build_hold": 4,
+          "requires_replay": 232
+        },
+        "files": 94,
+        "selected": 236,
+        "uses": []
+      }
+    },
+    "Nyll": {
+      "classfieldclean": {
+        "admitted": 0,
+        "counts": {
+          "hold_pipe": 3,
+          "requires_replay": 629
+        },
+        "files": 76,
+        "selected": 632,
+        "uses": []
+      },
+      "classfieldpartial": {
+        "admitted": 0,
+        "counts": {
+          "build_hold": 63,
+          "requires_replay": 210
+        },
+        "files": 89,
+        "selected": 273,
+        "uses": []
+      },
+      "privaterecoverclassfieldpartial": {
+        "admitted": 0,
+        "counts": {
+          "build_hold": 6,
+          "requires_replay": 7
+        },
+        "files": 5,
+        "selected": 13,
+        "uses": []
+      }
+    }
+  },
+  "teacher": null,
+  "admitted": 0,
+  "uses": [],
+  "training_authorization": false,
+  "release": false
+}

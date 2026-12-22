@@ -101,7 +101,7 @@ def match_released(q, rec, c, *, libraries=None):
     return _match(q, rec, c, True, libraries)
 
 
-def _match(q, rec, c, released, libraries=None):
+def _match(q, rec, c, released, libraries=None, *, geometry_root=None):
     ev = q["evidence"]
     row = q["row"]
     x = row["local_receipt"]
@@ -160,6 +160,10 @@ def _match(q, rec, c, released, libraries=None):
     )
     check(all(obj["uses"] == [] for obj in (x, s, row, k, file)))
     check(x["stable"] and x["paired"] and x["compiled"] and set(x["axioms"]) <= AXIOMS)
+    if geometry_root is not None:
+        from .project_link import native_geometry
+        check(not released)
+        native_geometry(geometry_root, r, p, file)
     if released:
         from .released import validate_origin
         if libraries is None:
@@ -170,7 +174,7 @@ def _match(q, rec, c, released, libraries=None):
         check(
             file["license"] == "Apache-2.0"
             and file["review"] == "candidate"
-            and file["notice"]
+            and (file["notice"] or geometry_root is not None)
             and r["teacher"] is None
         )
     check(
