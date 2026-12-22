@@ -1,0 +1,86 @@
+{
+  "admitted": 0,
+  "deliveries": {
+    "15cb1ed9877315f39c113733372607f6ddaf1d9600b3b70cb0081f2b9f102320": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-foundationpilot-01": "5a6c7b83c20c1c9397c4f7300cab2268890c008be6c6e3e4dba1e269a40c920c",
+        "e-screen-foundationpilot-20261222-01": "37bd3b1654c8584a445158e32df430bb54c7fd817cf644053616a0b4fd534383"
+      },
+      "size": 728816
+    },
+    "1ffb85376e9b5a987be19fd02f79fbba307aeb942a090648b0984eb698a5ab98": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-axeloverlapswide-01": "ac4f51adcbb2dd108f225f60c21bb216e1610cfead354bcae439720fb1792c7c",
+        "e-screen-axeloverlapswide-20261222-01": "64528867c2fe469f8332052179db07959588d330b4910ede9260117e087e6d15"
+      },
+      "size": 813114
+    },
+    "7c5ead2b0189961851e26e1bec6d05de4ce98372bc28986957752b896f31dfdc": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-axelhu-expansion-environments-01": "7637b10dfa3eb917be6f61ddc2b7941c18f37e71a2bab0ec2c68c81905d9105b"
+      },
+      "size": 11040813
+    },
+    "953637029e8801f19003f52dde8683f4b203fb1df6db5615f5e182cac27e7817": {
+      "files": 6,
+      "manifests": {
+        "e-evidence-20261222-foundationdefinitions-surface-01": "b313b730dc55244170ec0e0dadcd649f26eefa34fea564efeb0f38e15129be9c",
+        "e-screen-foundationdefinitions-20261222-01": "d066130a9682b3f8c3e80056e1a2b1bc70c66b71e57a4911c0f434fcefea1bc9"
+      },
+      "size": 267951
+    },
+    "a7cb8a3a5a73798ac44bbe11cd55debe61d757f4dca25c48cbddb8d647a28ee6": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-axeloverlapsvolume-01": "7fbf645a9ebccd1d7e923fc984cb3d6abc6a6e1c2606c82083d1301864a79390",
+        "e-screen-axeloverlapsvolume-20261222-01": "4fce25d6ad81cdb37695533bc7d4e984a0054561d3192b92569a02210434a97a"
+      },
+      "size": 3840501
+    },
+    "a95c1e750548b890ff12254c4181153ad301777dc7a6e9c04ceffa4db86d99fd": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-axelhu-volume-environments-01": "20822f28e9517f59ea9102d74034113aec14f36c95d77fd4ac89e2c4cdc69049"
+      },
+      "size": 11326518
+    },
+    "d96885b9578f2e7678d2bf1be0f9985a66de1dd3504fad5528fc66e065b49df5": {
+      "files": 8,
+      "manifests": {
+        "e-original-axeloverlapsexpansion-20261222-01": "3402d2b6dea2d680133ff3ddc4eeb901036deb25d080d5e944607659db441b41",
+        "e-source-axeloverlapsexpansion-20261222-01": "318ddecf5036d6ec696341e55ddd9477bf5be42646264015c57cfe4a11d05756"
+      },
+      "size": 1903037
+    },
+    "e07585d8bde062427b526f441dc3e421e9ce45abc9c2ce6c59cca3d829a6f7f4": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-axelresearchvolume-01": "a3accd5ffe64638539ca6ef2e42c7e65cf0600470627803a8c96d51d057ff5bf",
+        "e-screen-axelresearchvolume-20261222-01": "a8a3f97942521329396fa404b50772a62d81727bc14ec21d171393911507dc0d"
+      },
+      "size": 29871236
+    },
+    "f3e55d72577f8489072ae425c4f88c88f98ee029a52e389e105765567c685fec": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-foundationpilot-environment-01": "371a5075411ee9c28e2eaf94530935f888d945e6f3af3b44c14ec0d7b5c7d992"
+      },
+      "size": 741848
+    },
+    "f7a06cbfbd2b69fb356a3881a3de76ba6220c2060aa52ebe8e592e2773f2cd7c": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-axelresearchexpansion-01": "952e4a87dccd27249b3094a0af3693883a0f01b76651568cab281cb5cf089a24",
+        "e-screen-axelresearchexpansion-20261222-01": "0cd4d7f83514866a05b5535b9239e569a7a9edc9003e687b918ba7852892dc09"
+      },
+      "size": 10331741
+    }
+  },
+  "release": false,
+  "screening28": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
+  "training_authorization": false,
+  "uses": []
+}
