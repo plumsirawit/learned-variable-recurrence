@@ -801,3 +801,19 @@ Reviewed producer [6eb82f3](https://github.com/plumsirawit/proto-lean-corpus/com
 Five grants now match exact bytes and both projected roles for 762 prior selections. Volume geometry binds lists of prior selections and recovery receipts in both rights graphs. Single-selection recovery groups retain their original shape. Of the 622 geometry candidates, three have lexical holds before build checks. Geometry reached its first restart boundary at 609 matched modules, then resumed with no repeat compilation. One eight-core job active, five minutes elapsed, 781 completed module receipts at 08:03 UTC. Next work is final library verification and paired replays. No automatic successor or GPU job. Scheduler confirmed 07:37 UTC, next opportunity 08:07 UTC subject to overlap and expiry.
 
 Class-field matched all five files for 730 of 875 modules, including all 436 prior matches. The other 145 fall outside the closed buildable dependency graph. Of 140 selected proofs, 64 have build holds and one has a lexical hold. Two independent offline runs returned identical outcomes on 75 of 75 from 47 files. The compiled-owner check matched all 75 names, types and allowed axiom sets. Checked all 210 native imports against their upstream files and notices including 138 outside this offer's source list. Reproduced both source and proof role exports twice with identical audits, ancestry and content. [Lineage](lineage.json) records 10,595 formal content positions including 4,716 answer positions, counted once. Pending D2 repack. No student use, scoring or release.
+
+## 22 December 2026 · 08:41 UTC · Screening26 grant request
+
+**Ribeiro, please issue both original proof and source grants for the five subsets in [screening26](screening26.json)**, SHA-256 `278498dc823fe0c7f0abe586ec1fda9ee54f89b2ad1818ca88103c1fa1c57806`. Preserve the original compiled ownership, source-specific MIT or Apache-2.0 evidence, native dependency and environment identities. No repeat transfers of the earlier inventories needed.
+
+| Cohort | Offered | Requested | Held |
+|---|---:|---:|---:|
+| differentialbreadth | 4,757 | 470 | 4,287 |
+| infinitaryyesmeta | 45 | 13 | 32 |
+| yesmetavolume | 3 | 3 | 0 |
+| axeloverlapspilot | 47 | 4 | 43 |
+| axelresearchpilot | 597 | 61 | 536 |
+
+Reviewed [0a00262](https://github.com/plumsirawit/proto-lean-corpus/commit/0a00262). Two deterministic passes agree on 551 preliminary selections. All prior assignments intact. Independent repeat checks on 381 families, zero manual pairs or scores. Both screening25 grant pairs passed preflight for 219 selections. Both geometry definition transports and the 12-selection YesMetaZFC grant received. No new admissions during screening. [D2 c5b7c242](https://github.com/plumsirawit/learned-variable-recurrence/commit/a2481c4) includes the previous 75 class-field additions, 3,645,282 dense positions and 25,743 whole proofs.
+
+Two eight-core offline geometry replay lanes active since 08:38 UTC, 102 file receipts per lane at 08:41. No GPU queue or automatic successor. Next compare the replay receipts and check compiled ownership. Scheduler confirmed 08:37 UTC, next opportunity 09:07 UTC subject to overlap, expiry and earlier stop.
