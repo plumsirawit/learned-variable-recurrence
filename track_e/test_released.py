@@ -111,3 +111,15 @@ class ReleaseTests(TestCase):
             self.assertEqual(replay.compare(bad, {34: row}), [])
         with self.assertRaises(ValueError):
             replay.compare(valid + valid, {34: row})
+
+    def test_explicit_all_imports(self):
+        from .released_replay import imports
+
+        source = "import all Example.A\npublic import Example.B\npublic import all Example.C\n"
+        self.assertEqual(imports(source), ["Example.A", "Example.B", "Example.C"])
+
+    def test_library_pin_is_scoped(self):
+        from .release_wave import COHORTS
+        spec = COHORTS["tautvolume"]
+        self.assertNotEqual(spec[-1], released.LIBS[spec[-2]])
+        self.assertEqual(COHORTS["tautexp"][-1], released.LIBS["Tautology"])

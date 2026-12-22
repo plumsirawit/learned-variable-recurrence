@@ -16,19 +16,24 @@ PRODUCERS = (
 )
 
 
-def pair(private, rows, pins):
+def pair(private, rows, pins, *, scope=None):
     _, _, r, _, cohort, entry = rows[0]
     label = cohort["batch"].split("-")[2]
     is_old = label == "tautology"
     packet = PACKETS[int(is_old)]
     producer = PRODUCERS[2 if is_old else int(label == "jamesexppivotgray")]
+    if scope is not None:
+        packet, producer, libraries = scope
+    else:
+        libraries = released.LIBS
+    sources = private / ("released_dependencies" if scope else "released_sources")
     root = transport.private(private / "direct22" / "quarantine" / packet)
     check(len(rows) == entry["retained"] and not entry["uses"])
     views = []
     for q, x, source, file, c, record in rows:
         check(c is cohort and record is entry and source["origin"] == r["origin"])
-        released.validate_origin(source, x["path"], file)
-        raw = transport.read(private / "released_sources", file["sha256"], 4 << 20)
+        released.validate_origin(source, x["path"], file, libraries=libraries)
+        raw = transport.read(sources, file["sha256"], 4 << 20)
         released.ej.reconstruct(q, x, source, file, raw, [])
         example, audit, receipt = original_offer.render(q, raw, x, source)
         views.append((example, dict(audit, rights="MIT"), receipt))
@@ -70,7 +75,7 @@ def pair(private, rows, pins):
             for q, x, source, file, _, _ in rows:
                 check(grants[q["source_id"]]["review"] == file)
                 ev = parser["modules"][x["path"]]
-                raw = transport.read(private / "released_sources", file["sha256"], 4 << 20)
+                raw = transport.read(sources, file["sha256"], 4 << 20)
                 check(pin(raw[: ev["prefix_end"]]) == ev["prefix_sha256"])
         else:
             check(grants == first_grants and parser == dict(first_parser, manifest=digest))

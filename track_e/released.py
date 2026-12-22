@@ -51,9 +51,9 @@ REGISTERS = {
 }
 
 
-def validate_origin(r, path, f):
+def validate_origin(r, path, f, *, libraries=LIBS):
     project = r["project"]
-    check(project in LIBS and r["origin"] in SOURCES)
+    check(project in libraries and r["origin"] in SOURCES)
     rev, grant, version, release, commit = SOURCES[r["origin"]]
     standalone = project == "Tautology"
     check(standalone == (r["origin"] == "siqiliu-tsinghua/tautology"))
@@ -64,7 +64,7 @@ def validate_origin(r, path, f):
         == f"Lean (version {version}, x86_64-unknown-linux-gnu, commit {commit}, Release)"
     )
     check(tool["uses"] == build["uses"] == r["uses"] == [] and r["teacher"] is None)
-    check(build["library"] == LIBS[project] and build.get("project", "Tautology") == project)
+    check(build["library"] == libraries[project] and build.get("project", "Tautology") == project)
     check(r["revision"] == rev and r["license"] == grant and f["license"] == "MIT")
     check(
         f["notice"] == "" and f["review"] == "candidate" and f["attribution"] and f["uses"] == []

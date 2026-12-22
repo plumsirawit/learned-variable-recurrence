@@ -130,7 +130,11 @@ def preflight(private, guard):
     return engines
 
 
-def closure(private, guard):
+def imports(text):
+    return re.findall(r"(?m)^[ \t]*(?:public[ \t]+)?import[ \t]+(?:all[ \t]+)?([\w.]+)", text)
+
+
+def closure(private, guard, *, inputs=None):
     root = private / "released_dependencies"
     index = {s: deps.validate(root, s, guard) for s in deps.INDEX}
     modules = {}
@@ -152,23 +156,26 @@ def closure(private, guard):
                 text,
             )
         )
-        imports = []
-        for mod in re.findall(r"(?m)^\s*(?:public )?import\s+([\w.]+)", text):
+        required = []
+        for mod in imports(text):
             if mod.split(".")[0] not in ("Lean", "Std", "Init"):
                 dep = mod.replace(".", "/") + ".lean"
-                imports.append((project, dep))
-        modules[key] = (root / file, e.SOURCES[origin][2], imports)
-        for _, rel in imports:
+                required.append((project, dep))
+        modules[key] = (root / file, e.SOURCES[origin][2], required)
+        for _, rel in required:
             visit(project, origin, rel)
 
-    for q, x, r, f in e.positives(private, guard):
-        e.validate_origin(r, x["path"], f)
+    entries = inputs if inputs is not None else e.positives(private, guard)
+    for q, x, r, f in entries:
+        if inputs is None:
+            e.validate_origin(r, x["path"], f)
         raw = t.read(root, f["sha256"], 4 << 20)
         check(index[r["origin"]][f["upstream_path"]] == f["sha256"])
         visit(r["project"], r["origin"], x["path"])
         if e.ej.reconstruct(q, x, r, f, raw, []) == "lexical_pass":
             tasks[(r["project"], x["path"])].append((q, x))
-    check(len(modules) == 234 and sum(map(len, tasks.values())) == 206)
+    if inputs is None:
+        check(len(modules) == 234 and sum(map(len, tasks.values())) == 206)
     return modules, tasks
 
 
@@ -294,17 +301,25 @@ def verify(private, guard):
     root = t.directory(
         private, "libs-" + pin(encode([HARNESS, RUNTIMES, deps.INDEX, "isolated-release-v2"]))
     )
+    return check_modules(
+        private, guard, modules, tasks, root, GRANTS, pin(Path(__file__).read_bytes())
+    )
+
+
+def check_modules(private, guard, modules, tasks, root, grants, checker):
     engines = preflight(private, guard)
     libs, built = build(private, guard, engines, modules, root)
     expected = {(key[0], name) for key, rec in built.items() for name in rec.get("outputs", {})}
     check(all(rec["status"] == "ok" for rec in built.values()))
-    actual = {(project, str(f.relative_to(lib))) for project, lib in libs.items()
-              for f in lib.rglob("*") if not f.is_dir() and not f.name.startswith(".pending-")}
+    actual = {
+        (project, str(f.relative_to(lib)))
+        for project, lib in libs.items()
+        for f in lib.rglob("*")
+        if not f.is_dir() and not f.name.startswith(".pending-")
+    }
     check(expected == actual)
     binding = pin(encode([[k, built[k]] for k in sorted(built)]))
-    receipts = t.directory(
-        private, "checks-" + pin(encode([binding, GRANTS, pin(Path(__file__).read_bytes())]))
-    )
+    receipts = t.directory(private, "checks-" + pin(encode([binding, grants, checker])))
 
     def one(key):
         guard()
@@ -351,8 +366,8 @@ def verify(private, guard):
         verified=len(ok),
         counts=counts,
         library=binding,
-        grants=GRANTS,
-        checker=pin(Path(__file__).read_bytes()),
+        grants=grants,
+        checker=checker,
         receipts=pin(encode(results)),
         examples=ok,
         uses=[],
@@ -362,3 +377,4 @@ def verify(private, guard):
     name = pin(encode(receipt))
     t.put(receipts, name + ".json", encode(receipt))
     print(name, {k: v for k, v in receipt.items() if k != "examples"})
+    return name, receipt

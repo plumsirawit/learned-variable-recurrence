@@ -39,7 +39,9 @@ def verified(private):
     return identities[0]
 
 
-def write(private, vocab, label, suffix, pair, rows, passed, source):
+def write(
+    private, vocab, label, suffix, pair, rows, passed, source, *, replays=REPLAYS, holds=None
+):
     use = "source_lm" if source else "proof_supervision"
     path = ("dense_" if source else "admit_") + label + "_" + suffix
     root = t.directory(private, path)
@@ -55,7 +57,7 @@ def write(private, vocab, label, suffix, pair, rows, passed, source):
         uid = a["original_sha256"]
         check(pin((x + y).encode()) == uid)
         if proof not in passed:
-            audit[ex["example_id"]] = "lexical_hold"
+            audit[ex["example_id"]] = "lexical_hold" if holds is None else holds[proof]
             continue
         check(original_offer.clean_checked_original(x, label))
         if not source:
@@ -86,7 +88,7 @@ def write(private, vocab, label, suffix, pair, rows, passed, source):
         admitted=len(data),
         audit=digest,
         inventory=counts,
-        replay=[r[-1] for r in REPLAYS],
+        replay=[r[-1] for r in replays],
         license="MIT",
         vocab_measurement=pin(vocab.read_bytes()),
         files=files,

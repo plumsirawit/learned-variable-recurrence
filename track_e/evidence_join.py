@@ -96,12 +96,12 @@ def match(q, rec, c):
     return _match(q, rec, c, False)
 
 
-def match_released(q, rec, c):
+def match_released(q, rec, c, *, libraries=None):
     """Screening evidence only. Original Apache intake never uses this path."""
-    return _match(q, rec, c, True)
+    return _match(q, rec, c, True, libraries)
 
 
-def _match(q, rec, c, released):
+def _match(q, rec, c, released, libraries=None):
     ev = q["evidence"]
     row = q["row"]
     x = row["local_receipt"]
@@ -162,7 +162,10 @@ def _match(q, rec, c, released):
     check(x["stable"] and x["paired"] and x["compiled"] and set(x["axioms"]) <= AXIOMS)
     if released:
         from .released import validate_origin
-        validate_origin(r, p, file)
+        if libraries is None:
+            validate_origin(r, p, file)
+        else:
+            validate_origin(r, p, file, libraries=libraries)
     else:
         check(
             file["license"] == "Apache-2.0"
