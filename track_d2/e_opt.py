@@ -150,6 +150,10 @@ def main():
             result = evidence(mode)
         elif mode in {"append", "fresh", "parallel"}:
             result = packing(mode, cores)
+        elif mode in {"ownerg", "ownern"}:
+            from . import e_opt_owner
+            result = e_opt_owner.run(mode[-1], measure, STAGES)
+            result["harness"] = sha(Path(e_opt_owner.__file__))
         elif mode == "tests":
             result = tests()
         else:
