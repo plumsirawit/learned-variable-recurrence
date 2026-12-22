@@ -1,6 +1,12 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/7ae6163/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/02ce4ab/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · MathResearch
+
+**3575a788** adds 447 eligible Lean 4.29 proof declarations, 447 structural families by the current key, 445 distinct answer strings and 42,858 formal content positions. Of those positions 19,938 are answers. Two answers repeat existing or within-batch text. The 1,992,366 positions shared across the two E roles count once. One proof passing both replays still failed the formal filter.
+
+The [paired census](supply.json) now has 3,867,897 dense content positions across 40,075 records, 52,053 structural families and 27,490 whole proofs with 23,382 distinct answers. Whole proof labels total 1,397,431 including 27,490 EOS labels. No change to transitions, 66 source-only definitions, synthetic or teacher admissions. The 10M gap is 6,132,103 positions. Later targets and uncertainty remain conditional on net yield.
 
 ## 22 December 2026 · ExactOverlaps
 

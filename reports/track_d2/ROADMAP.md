@@ -1,3 +1,9 @@
+## 22 December 2026 · After MathResearch
+
+1. Preserve 3575a788 and its independent readback. Verify incoming screening29 grants separately from the two completed MathResearch cohorts. Keep prior selection and failure evidence fixed.
+2. Reconcile [Foundation evidence](https://github.com/plumsirawit/learned-variable-recurrence/blob/42f4107/reports/track_e/foundation80.json). Verify source-specific rights and compiled dependencies before any export of the 33 pilot proofs. Check the 232 expansion definitions separately by type and value. Keep unrelated pending offers separate.
+3. The existing extension filter excludes dependencies shared by all 74 new Foundation target files. Review the common dependencies first, including syntax and elaborator use. Require independent execution controls and exact artifact readback. No blanket exception. Keep unverified records held while processing supported inputs.
+
 ## 22 December 2026 · After ExactOverlaps
 
 1. Preserve [5c7bdc6b](lineage.json). All five screening28 grant pairs matched and both ExactOverlaps builds passed. Keep original 4.29 proof supervision distinct from portable 4.37 targets.

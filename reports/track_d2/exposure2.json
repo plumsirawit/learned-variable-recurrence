@@ -1735,6 +1735,22 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "foundationexpansion": {
+      "receipt": "a641317fa7fe655e1c8d79193f5acfd6162098168415a4cce893e2aa7200f8e3",
+      "candidate": "97e3e7811bd88747c9f0437d08d97dc31028b597683ad415ff5f2601d3914b4e",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 228,
+          "screen_negative": 534
+        }
+      },
+      "negative_families": 534,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -1750,6 +1766,9 @@
       "all_base_matches": 224,
       "matched_negative": 72,
       "proof_supervision": 12
+    },
+    "additional100": {
+      "proof_supervision": 534
     },
     "additional11": {
       "all_base_matches": 176,
@@ -5419,6 +5438,50 @@
       "end_utc": "2026-12-22T12:09:11+00:00",
       "exit": 0,
       "audit": "800d3aff6fea7d56d16ceef27a1c62c4e8a94bf6682aace94c601905f367021b",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "foundationexpansion_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T12:42:49+00:00",
+      "end_utc": "2026-12-22T12:42:51+00:00",
+      "exit": 0,
+      "audit": "41f05b02da955d2b2e60b7860899b0f75411db7ed9eb8d1341591662952ae555",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "foundationexpansion_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T12:42:51+00:00",
+      "end_utc": "2026-12-22T12:43:07+00:00",
+      "exit": 0,
+      "audit": "518453eee45d7b9a15a57bae949c17f8f3be304d662bc7505a7634ba23ad27c8",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "eighty_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T12:43:07+00:00",
+      "end_utc": "2026-12-22T12:43:12+00:00",
+      "exit": 0,
+      "audit": "ef62866d3199e798128d5c7f6b640990ff9f29c2f5321ef1447207076073009b",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "eighty_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T12:43:12+00:00",
+      "end_utc": "2026-12-22T12:43:16+00:00",
+      "exit": 0,
+      "audit": "9a4038f2d5d2e211367c16fb604557cd2077e29fe725a61ca957365f727ac0c3",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []

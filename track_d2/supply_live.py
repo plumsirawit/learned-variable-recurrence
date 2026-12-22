@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "5c7bdc6b63bdb76cd402862a3cd6a166a9b3350cf77271bb7c3c28ca9fad8b20"
+SNAPSHOT = "3575a7883c4462f7b9e1e8455ece40b11781e9244872f6d281c5a36d63b268ba"
 
 
 def load(p):
@@ -355,36 +355,46 @@ def census():
                 if revision != "74":
                     require(update["roles"][role.split("_")[0] + "_" + label] == store.OFFERS[name]["pin"])
             reg[label] = external[label] = load(path)[label]
-    axel = ledger["release_verification_79"]
-    native79 = reports / "native79.json"
-    require(sha(native79) == axel["registry"] == "ddd62a3b473e36a9afda0789e1fed147a6374e7fcb507e905075d59ddd70cc78")
-    grants79 = load(native79)["grants"]
-    checked = axel["review"]
-    require(not axel["training"] and not axel["release"] and axel["teacher"] is None)
-    require(sha256(shards.encode(checked)).hexdigest() == axel["claims"])
-    require(set(checked["lanes"]) == {"a", "b", "owner"})
-    require(set(axel["cohorts"]) == checked["decisions"].keys())
-    for lane, receipt in checked["lanes"].items():
-        report = axel["reports"][lane]
-        require(sha256(shards.encode(report)).hexdigest() == receipt)
-        require(report["finished"] and report["build"] == checked["build"] and report["lane"] == lane)
-        require(report["passed"] == report["submitted"] == 195)
-    serial = [checked["lanes"][lane] for lane in ("a", "b", "owner")]
-    serial.extend([checked["dependencies"]["review"], axel["claims"]])
-    for label in axel["cohorts"]:
-        grant = grants79[label]
-        path = reports / ("screening27.json" if label == "axeloverlapsexpansion" else "screening28.json")
-        require(label not in reg and sha(path) == grant["register"])
-        require(sha256(shards.encode(grant)).hexdigest() == checked["grants"][label])
-        native_registers[label] = grant["register"]
-        for name, role in [(label, "proof_supervision"), ("source_" + label, "source_lm")]:
-            original = e[name]
-            require(original["license"] == "MIT" and original["replay"] == serial)
-            require(original["offer"] == grant["manifests"][role] and original["packet"] == grant["transport"])
-            require(original["producer"] == grant["producer"] and original["retained"] == grant["selected"])
-            require(original["admitted"] == original["verified"] == checked["decisions"][label]["ready"])
-            require(axel["roles"][role.split("_")[0] + "_" + label] == store.OFFERS[name]["pin"])
-        reg[label] = external[label] = load(path)[label]
+    for revision, project, files, submitted in (
+        (79, "ExactOverlaps", 111, 195),
+        (80, "MathResearch", 269, 448),
+    ):
+        axel = ledger[f"release_verification_{revision}"]
+        native79 = reports / "native79.json"
+        require(sha(native79) == axel["registry"] == "ddd62a3b473e36a9afda0789e1fed147a6374e7fcb507e905075d59ddd70cc78")
+        grants79 = load(native79)["grants"]
+        checked = axel["review"]
+        require(not axel["training"] and not axel["release"] and axel["teacher"] is None)
+        require(sha256(shards.encode(checked)).hexdigest() == axel["claims"])
+        require(set(checked["lanes"]) == {"a", "b", "owner"})
+        require(set(axel["cohorts"]) == checked["decisions"].keys())
+        for lane, receipt in checked["lanes"].items():
+            report = axel["reports"][lane]
+            require(sha256(shards.encode(report)).hexdigest() == receipt)
+            require(report["finished"] and report["build"] == checked["build"] and report["lane"] == lane)
+            require(report["project"] == project and report["files"] == files)
+            require(report["passed"] == report["submitted"] == submitted)
+        if revision == 80:
+            build = axel["build_report"]
+            require(sha256(shards.encode(build)).hexdigest() == checked["build"])
+            require(build["finished"] and build["matched"] == 2171 and not build["pilot"])
+            require(checked["dependencies"]["modules"] == 534)
+        serial = [checked["lanes"][lane] for lane in ("a", "b", "owner")]
+        serial.extend([checked["dependencies"]["review"], axel["claims"]])
+        for label in axel["cohorts"]:
+            grant = grants79[label]
+            path = reports / ("screening27.json" if label == "axeloverlapsexpansion" else "screening28.json")
+            require(label not in reg and sha(path) == grant["register"])
+            require(sha256(shards.encode(grant)).hexdigest() == checked["grants"][label])
+            native_registers[label] = grant["register"]
+            for name, role in [(label, "proof_supervision"), ("source_" + label, "source_lm")]:
+                original = e[name]
+                require(original["license"] == "MIT" and original["replay"] == serial)
+                require(original["offer"] == grant["manifests"][role] and original["packet"] == grant["transport"])
+                require(original["producer"] == grant["producer"] and original["retained"] == grant["selected"])
+                require(original["admitted"] == original["verified"] == checked["decisions"][label]["ready"])
+                require(axel["roles"][role.split("_")[0] + "_" + label] == store.OFFERS[name]["pin"])
+            reg[label] = external[label] = load(path)[label]
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -616,7 +626,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 16.78409636899596
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 17.196929327968974
         ),
         training=False,
         scoring=False,
