@@ -10,3 +10,7 @@
 - **Confirmed:** the shared home copy can be retired.
 - **Caveat:** swart `/tmp` is not backed up. If these models matter long-term, the historical archive manifests
   you mention remain the durable copy.
+
+**Update (2026-12-22 23:07):** at the owner's instruction, Science deleted `~/.lvr-e14-handoff-20261220` after
+re-verifying the swart copy (9/9). Home usage went from 92% to 68% (1.0 GB free). zahedi does not need to take any
+further action.
