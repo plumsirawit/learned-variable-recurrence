@@ -1,0 +1,43 @@
+{
+  "admitted": 0,
+  "builds": {
+    "g": {
+      "module_receipts": 1084,
+      "planned": 1084,
+      "reports": [
+        {
+          "coverage": "0ac86121d85a889cd0378b9dc05fcd1ef923feaf71a5917514dd5e1d26f32c7b",
+          "covered": 534,
+          "failures": {},
+          "finished": true,
+          "matched": 1084,
+          "report": "0010e42f209e15d7edaed76e520fde45161ae58a9f593f469f4f28e352eeb7a0",
+          "reused": 462
+        }
+      ],
+      "selected": 534,
+      "supported": 534
+    },
+    "n": {
+      "module_receipts": 369,
+      "planned": 369,
+      "reports": [
+        {
+          "coverage": "3b21594dc0ea7cda4bd28870c752aea49ecb0861645b34c2de1ba1b06471ee6d",
+          "covered": 157,
+          "failures": {},
+          "finished": true,
+          "matched": 369,
+          "report": "02cf8aa93acf50ae818a6317bd97bf54294da1698611289b9c3a1a1eb8d0adfc",
+          "reused": 209
+        }
+      ],
+      "selected": 194,
+      "supported": 157
+    }
+  },
+  "parent": "972d55c513a723f2229c48df3d5d6b5795a51d765b2326ebedef87978ae7af81",
+  "release": false,
+  "training_authorization": false,
+  "uses": []
+}
