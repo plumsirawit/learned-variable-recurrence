@@ -95,6 +95,17 @@ def read_at(fd, name, limit):
 
 
 def manifest(data, offer):
+    return _manifest(data, offer, None)
+
+
+def released_manifest(data, offer, environment):
+    """Only for a known released compiler and library pair from the validated evidence."""
+    require(type(environment) is list and len(environment) == 2 and
+            all(type(x) is dict and x for x in environment), "released_environment")
+    return _manifest(data, offer, environment)
+
+
+def _manifest(data, offer, released):
     require(digest(data) == offer["sha256"], "manifest_digest")
     m = parse(data)
     exact(
@@ -114,7 +125,10 @@ def manifest(data, offer):
         "supersedes",
     )
     require(canonical(m) + b"\n" == data, "canonical")
-    for field, typ in [("source_revisions", str), ("environment_pins", dict)]:
+    if released is not None:
+        require(m["environment_pins"] == {"environment-v1-" + identity(released): released},
+                "released_environment")
+    for field, typ in [("source_revisions", str), ("environment_pins", dict if released is None else list)]:
         d = m[field]
         require(type(d) == dict and d and all(k and type(v) == typ and v for k, v in d.items()), "pins")
     for env, pin in m["environment_pins"].items():

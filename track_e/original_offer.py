@@ -20,10 +20,15 @@ VERIFIED = "54d243b401771c8b93dc3e20411f111c4f09f145de4e865804fbc500612a9398"
 
 
 def grants(g, m, c, offer=OFFER, use="proof_supervision"):
+    return _grants(g, m, c, offer, use, "Apache-2.0")
+
+
+def _grants(g, m, c, offer, use, license_id):
+    check(license_id in ("Apache-2.0", "MIT"))
     check(use in ("proof_supervision", "source_lm"))
     nodes = g["nodes"]
     for k, n in nodes.items():
-        check(digest(n) == k and n["review"] == "GREEN" and n["license"] == "Apache-2.0")
+        check(digest(n) == k and n["review"] == "GREEN" and n["license"] == license_id)
         check(n["uses"] == [use] and n["objections"] is False and n["unauthorized"] is False)
     root = nodes[g["root"]]
     check(root["role"] == "batch" and root["sha256"] == offer)

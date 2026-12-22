@@ -73,3 +73,41 @@ class ReleaseTests(TestCase):
         for path in ("../secret.lean", "x.sh", "/x.lean", "foo/../bar.lean"):
             with self.assertRaises(ValueError):
                 released.fetch(None, "jamesyc/proofs", path, "b" * 64, lambda: None)
+
+    def test_released_pins_require_exact_separate_contract(self):
+        from . import wire
+        from .test_intake import fixture
+
+        with TemporaryDirectory() as temp:
+            root, offer, _ = fixture(Path(temp))
+            m = wire.parse((root / "manifest.json").read_bytes())
+        pair = [{"release": "a" * 64}, {"library": "b" * 64}]
+        m["environment_pins"] = {"environment-v1-" + wire.identity(pair): pair}
+        raw = wire.canonical(m) + b"\n"
+        offer["sha256"] = wire.digest(raw)
+        self.assertEqual(wire.released_manifest(raw, offer, pair), m)
+        with self.assertRaises(wire.Reject):
+            wire.manifest(raw, offer)
+        for other in (pair[::-1], pair[:1], [pair[0], {"library": "c" * 64}]):
+            with self.assertRaises(wire.Reject):
+                wire.released_manifest(raw, offer, other)
+
+    def test_checker_requires_type_name_span_and_axioms(self):
+        from . import released_replay as replay
+        from .digest_offer import encode
+
+        span = [0, 20, 22, 23, 34]
+        expected = [0, ["sort", "zero"]]
+        row = (span, "probe", replay.e.ej.digest(expected), [], "synthetic")
+        def stream(*args):
+            return b"CHECKED " + encode(list(args)) + b"\nCOMPLETE\n"
+
+        valid = stream(span, "probe", expected, [])
+        self.assertEqual(replay.compare(valid, {34: row}), ["synthetic"])
+        for bad in (stream(span, "other", expected, []),
+                    stream([1, *span[1:]], "probe", expected, []),
+                    stream(span, "probe", [0, []], []),
+                    stream(span, "probe", expected, ["sorryAx"])):
+            self.assertEqual(replay.compare(bad, {34: row}), [])
+        with self.assertRaises(ValueError):
+            replay.compare(valid + valid, {34: row})

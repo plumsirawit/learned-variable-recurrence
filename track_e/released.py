@@ -76,6 +76,11 @@ def validate_origin(r, path, f):
 
 
 def positives(private, guard):
+    for q, x, r, f, _, _ in linked(private, guard):
+        yield q, x, r, f
+
+
+def linked(private, guard):
     guard()
     reports = Path(__file__).resolve().parents[1] / "reports/track_e"
     registers = {}
@@ -112,7 +117,7 @@ def positives(private, guard):
                 check(m["source_revisions"] == {r["origin"]: r["revision"]})
                 if handle in subset:
                     check(subset.pop(handle) == ej.digest(q["evidence"]))
-                    yield q, x, r, f
+                    yield q, x, r, f, c, entry
             check(not records and not subset)
     check(not registers and slot == 56)
     guard()
