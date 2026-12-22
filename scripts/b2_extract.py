@@ -40,7 +40,7 @@ def gz_rows(path):
 def main():
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     sym_dir = Path(sys.argv[2]); cdirs = [Path(p) for p in sys.argv[3:]]
-    sym = {(r["file"], r["decl"]) for f in glob.glob(str(sym_dir / "results_*.jsonl")) for r in map(json.loads, open(f))
+    sym = {(r["file"], r["decl_line"]) for f in glob.glob(str(sym_dir / "results_*.jsonl")) for r in map(json.loads, open(f))
            if r.get("verified")}
     rng = random.Random(0)
     proofs = defaultdict(list)            # theorem -> [(steps[(goal, tac)], alt_closers, closing_goal)]
@@ -48,10 +48,10 @@ def main():
     app = []
     st = {"theorems": set(), "solved_repl": 0, "verified": 0, "runs": len(cdirs)}
     for cd in cdirs:
-        res = {(r["file"], r["decl"]): r for f in glob.glob(str(cd / "results_*.jsonl")) for r in map(json.loads, open(f))}
+        res = {(r["file"], r["decl_line"]): r for f in glob.glob(str(cd / "results_*.jsonl")) for r in map(json.loads, open(f))}
         for f in glob.glob(str(cd / "trees_*.jsonl.gz")):
             for t in gz_rows(f):
-                key = (t["file"], t["decl"]); r = res.get(key)
+                key = (t["file"], t["decl_line"]); r = res.get(key)
                 if r is None:
                     continue
                 st["theorems"].add(key)
@@ -102,7 +102,15 @@ def main():
                 nxt[g].add(a); dmin[g] = min(dmin[g], L - i); traj.append((g, L - i))
             for a in alts:
                 nxt[cg].add(a); dmin[cg] = 1
-    pos = [{"goal": g, "positives": sorted(v)} for g, v in nxt.items()]
+    # Human proofs are verified too: where a collected state equals a human training state exactly, the human tactic
+    # joins the positive set (22 Dec, after the pilot: found-only sets rarely have >= 2 members).
+    H = defaultdict(set)
+    for l in gzip.open("/tmp/lvr-spongn/mathlib_ds/train.jsonl.gz", "rt"):
+        r = json.loads(l)
+        if r["goal"] in nxt:
+            H[r["goal"]].add(r["tactic"].strip())
+    pos = [{"goal": g, "positives": sorted(v | H.get(g, set())), "n_found": len(v), "n_human": len(H.get(g, set())),
+            "found_new": len(v - H.get(g, set()))} for g, v in nxt.items()]
     val = [{"goal": g, "d_traj": d, "d_min": dmin[g]} for g, d in traj]
     val += [{"goal": g, "d_traj": 99, "d_min": 99} for g in unsolved_states if g not in nxt]
     for name, rows in (("ei", ei), ("pos", pos), ("app", app), ("val", val)):
@@ -115,7 +123,8 @@ def main():
              "theorems_with_proof_nonsym": sum(k not in sym for k in proofs),
              "symbolic_solved_in_pool": len(sym & st["theorems"]),
              "ei_pairs": len(ei), "ei_pairs_nonsym": sum(not r["sym"] for r in ei),
-             "pos_states": len(pos), "pos_states_ge2": sum(n >= 2 for n in npos), "pos_mean": sum(npos) / max(1, len(npos)),
+             "pos_states": len(pos), "pos_states_ge2": sum(n >= 2 for n in npos),
+             "pos_states_match_human": sum(p["n_human"] > 0 for p in pos), "pos_states_found_new": sum(p["found_new"] > 0 for p in pos), "pos_mean": sum(npos) / max(1, len(npos)),
              "app_rows": len(app), "app_pos_frac": sum(r["applies"] for r in app) / max(1, len(app)),
              "val_rows": len(val), "val_dmin_lt_dtraj": sum(r["d_min"] < r["d_traj"] for r in val if r["d_traj"] < 99)}
     (out / "stats.json").write_text(json.dumps(stats, indent=1))
