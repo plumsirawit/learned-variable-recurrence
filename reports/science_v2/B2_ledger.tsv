@@ -1,1 +1,3 @@
 date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
+2026-12-22 15:41	P0.1	seed probe (root only, 3 x 652 train thms, D4 s1)	0.27	-	0.27	same seed 652/652 identical root sets; different seed 0/652
+2026-12-22 15:41	P0.3	symbolic control dev (portfolio+grind, CPU)	0	0.24	0.27	80/710 verified (old harness-v2 portfolio 79)
