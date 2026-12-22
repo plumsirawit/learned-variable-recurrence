@@ -7,7 +7,12 @@ sys.path.insert(0, "/app")
 from features import encode, features, file_hash, finish, h, seal, sealed
 
 manifest = file_hash("/definitions")
-if manifest != "a5ff8e09dea94bd14374d5dfd7c36355c125762964337777369d0d0d36498039":
+counts = {
+    "a5ff8e09dea94bd14374d5dfd7c36355c125762964337777369d0d0d36498039": 24,
+    "a6a4abe8098dfeb50212009801a57e208add908053a6853f80fc832653718d9d": 18,
+    "30433ced13dd33abcbc7dd3b827dae994cd1edbf223ed9061ee3b74708cb03f9": 222,
+}
+if manifest not in counts:
     raise ValueError("unregistered definition projection")
 key = Path("/key").read_bytes()
 rows = json.loads(Path("/definitions").read_bytes())
@@ -31,7 +36,7 @@ with open("members", "xb") as out:
                              [q["qualified"], *q["dependencies"], *q["type_refs"], *q["value_refs"]]]
             item["origins"] = []
             out.write(encode(item) + b"\n")
-if len(bindings) != 48:
+if len(bindings) != 2 * counts[manifest]:
     raise ValueError("no checks")
 finish(dict(schema="candidate-index/2",key_id=h(key.hex()),manifest=manifest,
             members=len(bindings),binding=h(bindings),incomplete=0,

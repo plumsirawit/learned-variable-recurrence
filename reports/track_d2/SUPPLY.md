@@ -1,6 +1,12 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/603c53b/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/857e6fa/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · 08:05 UTC · Class-field expansion
+
+**c5b7c242** contains 3,645,282 dense formal positions, 50,306 structural types, 25,743 whole proofs and 21,653 distinct answers. The 13,699 E originals contribute 1,772,838 dense positions. Both roles share the same visible content and count once. All 75 new class-field proofs survived cross-offer deduplication, adding 10,595 dense and 4,716 answer positions. Whole-proof targets now contain 1,269,530 answer positions before EOS. Of 140 selected records, 64 remain held on dependency closure and one on lexical review. No new verified transitions, teacher material or vocabulary fit.
+
+[Consumer 857e6fa](https://github.com/plumsirawit/learned-variable-recurrence/commit/857e6fa) registered both original grants, verified 47 owning files twice in parallel and checked 210 native dependencies. The 225 preliminary source-only definitions and 219 preliminary proof selections are excluded from the totals. No defensible sustained growth rate yet. [Conditional forecast](supply.json) still requires another 6,354,718 positions to reach 10M.
 
 ## 22 December 2026 · 07:18 UTC · Native projects adopted
 

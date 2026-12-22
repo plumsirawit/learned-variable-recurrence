@@ -1,3 +1,7 @@
+## 22 December 2026 · 08:05 UTC · Extend c5b7c242
+
+Verify the completed geometry library using the pinned E native_replay library check. Run its two separate replay lanes under the shared CPU guard, preserve partial receipts and compare those outcomes before native_owner and native_claims. Keep every build, dependency and parser hold. Treat the 219 combinatorics and logic proof selections and 225 source-only selections as pending. Check published grant digests before consumption. Independently replay definition names, type, value and imports in their native environments. Keep dependency-only and nested External paths out of any automatic grant. Preserve separate formal-only role views. No new fit, student run, scoring or release.
+
 ## 22 December 2026 · 07:18 UTC · Extend 932a3c00
 
 Use the [reconciled 264-chunk snapshot](SUPPLY.md) and [new matched label budget](PROGRESSIVE.md). Process screening23 and screening24 grants independently when delivered. Pin their original environment expansions and compare inherited modules to the local inventories. Keep new private names bound to their actual original modules, including the independent compiled-owner test. Treat pre-module Lean for the proposed infinitary pilot separately. Preserve the build holds and inspect finance sidecar differences on a bounded sample. No student training or scoring.

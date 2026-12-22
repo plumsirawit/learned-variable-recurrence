@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "932a3c00abbb8464e5ef351a3d4a0c48bdddb433e2d6d45883444abfa107f566"
+SNAPSHOT = "c5b7c2429c579bb1210924b9f804b1abe932dec9aac29b39056db16d6abcd057"
 
 
 def load(p):
@@ -313,6 +313,29 @@ def census():
             require(store.OFFERS[key]["pin"] == project["roles"][key])
         reg[label] = external[label] = load(path)[label]
     require(sum(e[k]["admitted"] for k in projects["cohorts"]) == projects["confirmed"])
+    update = ledger["release_verification_74"]
+    native = reports / "native73.json"
+    require(sha(native) == update["registry"] == "2dca8473645be25d35c01892672887e0a59b450a8c6a96bb1593945c57f5f760")
+    label = "classfieldvolume"
+    require(update["cohorts"] == [label] and label not in reg)
+    grant = load(native)["grants"][label]
+    path = reports / "screening24.json"
+    require(sha(path) == grant["register"])
+    audit = update["review"]
+    for item in audit.values():
+        require(sha256(shards.encode(item["report"])).hexdigest() == item["pin"])
+    claims = audit["claims"]["report"]
+    require(claims["owner"] == audit["owners"]["pin"] and claims["dependencies"]["held"] == 0)
+    require(claims["lanes"] == update["paired"])
+    require(sha256(shards.encode(update["first"])).hexdigest() == update["paired"][0])
+    replay = [*update["paired"], claims["owner"], claims["dependencies"]["review"], audit["claims"]["pin"]]
+    for name, role in [(label, "proof_supervision"), ("source_" + label, "source_lm")]:
+        a = e[name]
+        require(a["license"] == "Apache-2.0" and a["replay"] == replay)
+        require(a["offer"] == grant["manifests"][role] and a["packet"] == grant["transport"])
+        require(a["producer"] == grant["producer"] and a["retained"] == grant["selected"])
+        require(a["admitted"] == a["verified"] == claims["decisions"][label]["ready"])
+    reg[label] = external[label] = load(path)[label]
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -448,7 +471,7 @@ def census():
             screening19_register=follow["register"],
             screening19_cohorts=follow["cohorts"],
             economics_registers=economics["registers"],
-            native_registers=projects["registers"],
+            native_registers={**projects["registers"], "classfieldvolume": grant["register"]},
             release_volume=volume["registers"],
             release_volume_cohorts=volume["cohorts"],
             diagnostic_only=diagnostic["graphs"],
@@ -529,7 +552,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 14.3153592190356
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 15.124585608020425
         ),
         training=False,
         scoring=False,

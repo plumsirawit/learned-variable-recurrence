@@ -108,6 +108,7 @@ def paths(label):
             "classfieldclean",
             "classfieldpartial",
             "privaterecoverclassfieldpartial",
+            "classfieldvolume",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")

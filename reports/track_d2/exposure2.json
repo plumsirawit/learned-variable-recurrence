@@ -1511,6 +1511,38 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "infinitarynative": {
+      "receipt": "e90518425a5be7b8a6c477e2e20ac43184b466e3e9aa241cfa98ebea52fd4fdb",
+      "candidate": "6ba9027d25441ce16f7592d8ca4f78882ab405a502b09b704c955ddd1fed012e",
+      "audit_families": 30,
+      "audit_members": 30,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 38,
+          "screen_negative": 30
+        }
+      },
+      "negative_families": 30,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "yesmetapilot": {
+      "receipt": "e47dea027b914825988762d37aeab67be82b7137ca003c439d27e79704894638",
+      "candidate": "efbd6decc978d667e30254257db71700d0f2651af08725753165577ff0050682",
+      "audit_families": 189,
+      "audit_members": 189,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 26,
+          "screen_negative": 189
+        }
+      },
+      "negative_families": 189,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -1828,6 +1860,12 @@
       "all_base_matches": 1,
       "matched_negative": 1,
       "proof_supervision": 140
+    },
+    "additional86": {
+      "proof_supervision": 30
+    },
+    "additional87": {
+      "proof_supervision": 189
     },
     "additional9": {
       "all_base_matches": 80,
@@ -4650,6 +4688,116 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    {
+      "job": "infinitarynative_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T07:38:37+00:00",
+      "end_utc": "2026-12-22T07:38:38+00:00",
+      "exit": 0,
+      "audit": "ce383d002aff686d27c8d361b1004b8adce7846aaf6a6430e8e596aca6c87599",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "infinitarynative_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T07:38:39+00:00",
+      "end_utc": "2026-12-22T07:38:49+00:00",
+      "exit": 0,
+      "audit": "dea4952dc7515191744fa46d4f29ec7e93cbb59af3a6c30e3c825fad17d71462",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "yesmetapilot_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T07:38:37+00:00",
+      "end_utc": "2026-12-22T07:38:38+00:00",
+      "exit": 0,
+      "audit": "8d40bc914a8a0d81561806ae0b32e79b1b5fe73c6937a2bbf6da9e5b86d82f94",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "yesmetapilot_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T07:38:39+00:00",
+      "end_utc": "2026-12-22T07:38:51+00:00",
+      "exit": 0,
+      "audit": "02997f0796e267f365caf29f625551c88c24a82f2f978e2395a0d9a1eb2990a2",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "seventythree_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T07:38:52+00:00",
+      "end_utc": "2026-12-22T07:38:55+00:00",
+      "exit": 0,
+      "audit": "4b270aabe15d4cb6d4447a4f8ebeed79ae108d34f36aedf3de316d0cd42314a3",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "seventythree_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T07:38:52+00:00",
+      "end_utc": "2026-12-22T07:38:55+00:00",
+      "exit": 0,
+      "audit": "0c389530f5d85e1d56c4c7f968ff81dd7199461518691abda59fe65340147918",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "definition73_a",
+      "task": "definition_tokens",
+      "start_utc": "2026-12-22T07:45:38+00:00",
+      "end_utc": "2026-12-22T07:45:40+00:00",
+      "exit": 0,
+      "audit": "9cffa618251f6a249a37b2448bb6f887ab3873aaa5a6b23f30deca2228da2ea6",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "definition73_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T07:45:40+00:00",
+      "end_utc": "2026-12-22T07:45:51+00:00",
+      "exit": 0,
+      "audit": "2bd4257a4b502059687d54aa27b70e893ae8196192ff56c19bdf42b91ad29540",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "definition74_a",
+      "task": "definition_tokens",
+      "start_utc": "2026-12-22T07:53:49+00:00",
+      "end_utc": "2026-12-22T07:53:51+00:00",
+      "exit": 0,
+      "audit": "243e546b228b4e2bfa24a14c256c7dbaae8393b975eabb2bafad90d848f2f908",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "definition74_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T07:53:51+00:00",
+      "end_utc": "2026-12-22T07:54:05+00:00",
+      "exit": 0,
+      "audit": "ade2690800b4518ab3f53a8a050175f2122ece8d36a5f0ecd2b4e131829a3358",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   ],
   "synthetic_first": {
@@ -4694,6 +4842,59 @@
       "hold": 11,
       "preliminary": 13
     },
+    "admitted": 0,
+    "scoring": false,
+    "manual_pairs": 0,
+    "uses": []
+  },
+  "yesmeta_definitions": {
+    "packet": "a5ec039bc202d28f83f3c650e43fe7ab3b18b5f3505ffcec76a827f054523313",
+    "manifest": "30c8efc42f71750d7f710ce66eb6fee2eff3268600537712e2a0a3c344b37155",
+    "supplement": "691359557e7862948fa457252c28fb956c407b5d7bb1d157b65d4e0f30851b84",
+    "receipt": "a0dad75e893add91050f123af8aa4d1328f0e1404511ce0c849d29145293b76c",
+    "decisions": "7e2cb78eacc905ddc7d3bc348335bdd8782e739018eae118c6989f94250e9a12",
+    "outcomes": {
+      "hold": 6,
+      "preliminary": 12
+    },
+    "audit_families": 12,
+    "admitted": 0,
+    "scoring": false,
+    "manual_pairs": 0,
+    "uses": []
+  },
+  "yesmeta_extension": {
+    "packets": {
+      "pilotextension": {
+        "alias_holds": 6,
+        "attempts": 66,
+        "bytes": 2079,
+        "candidates": 31,
+        "manifest": "714496177c4abe65751a332e7078c5914bc92a8409719d208dfde57146d92bcd",
+        "packet": "e883e5101e37cd9f4f82527f0dbc0ba980abc53c0afaef1766cddab2884d14b6",
+        "positive": 26,
+        "returned": "0bf48a60d03c7902805d1f6d2ceaa897ee6e790e204e2ef1f8a4288f5a1343c8",
+        "supplement": "8e30a1f1f38b3ffcd15238702db7703277731bc73caeaaaaa68f5c231d094767"
+      },
+      "volume": {
+        "alias_holds": 4,
+        "attempts": 213,
+        "bytes": 12858,
+        "candidates": 191,
+        "manifest": "cc4852775c7ff93a3be7deba28c3066a5b2eee87f604db794f9618eed83bc5ec",
+        "packet": "4efb6bf299faf79e26b6a960d45f968e69f120cd6dee75565ba3d4716bbe660d",
+        "positive": 187,
+        "returned": "74515b5ccbc9bfc34f7f72818a074c658747159b87da5ef902f2d6ab3d606361",
+        "supplement": "407590a6ee6f515ae48b8cf98cc8c700225b6eb6b0d04c3ec74703850ad6f953"
+      }
+    },
+    "receipt": "5df7a656a90977e78e839161bc2875cb576ce3454c05db52eb0f2fed7c19d1c2",
+    "decisions": "627d5b5b98de6854d840e55ce3f5bf059089b01bfa944281a5b159e2d99588eb",
+    "outcomes": {
+      "hold": 9,
+      "preliminary": 213
+    },
+    "audit_families": 213,
     "admitted": 0,
     "scoring": false,
     "manual_pairs": 0,

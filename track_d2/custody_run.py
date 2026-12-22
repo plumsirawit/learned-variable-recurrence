@@ -93,8 +93,19 @@ def run(task, label, *args):
                 mounts.append((private(folder / n), "/" + who + "/" + n))
             mounts.append((private(candidate / "members"), "/" + who + "/members"))
             mounts.append((private(candidate / "receipt.json"), "/" + who + "/input.json"))
-    elif task == "definition_tokens" and not args:
-        mounts.append((private(Z / "accepted" / "definition65.json"), "/definitions"))
+    elif task == "definition_tokens":
+        registered = {
+            (): ("definition65.json", "a5ff8e09dea94bd14374d5dfd7c36355c125762964337777369d0d0d36498039"),
+            ("yesmeta",): ("definition73.json", "a6a4abe8098dfeb50212009801a57e208add908053a6853f80fc832653718d9d"),
+            ("expanded",): ("definition74.json", "30433ced13dd33abcbc7dd3b827dae994cd1edbf223ed9061ee3b74708cb03f9"),
+        }
+        if args not in registered:
+            raise ValueError("unregistered definition scope")
+        filename, digest = registered[args]
+        projection = private(Z / "accepted" / filename)
+        if sha(projection) != digest:
+            raise ValueError("definition projection")
+        mounts.append((projection, "/definitions"))
     elif task == "definitions" and not args:
         mounts.append((private(Z / "accepted" / "definition64.json"), "/definitions"))
     elif task == "synthetic" and not args:
