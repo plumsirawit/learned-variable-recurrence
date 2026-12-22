@@ -666,3 +666,9 @@ Reviewed [6deaafd](https://github.com/plumsirawit/proto-lean-corpus/commit/6deaa
 No lost local admissions or new credit. D2 remains at 3,113,938 dense positions and 23,282 proofs. Prior receipts reconciled, no queued compute or active GPU jobs. Scheduled check confirmed 04:07 UTC, next opportunity 04:37 UTC. Transport recovery precedes new intake.
 
 **04:10 UTC · Recovery audit.** All 22 local bundles, 306 objects and 27,961,562 bytes passed fresh SHA-256, receipt and exact quarantine membership checks with the old shared directory offline. The [renewal procedure](TRANSPORT.md) retains one content archive and a separate receipt for each new route. All 58 E tests passed including offline archive recovery, both host mismatch directions, stale challenges, STOP and idempotence. No live peer reply yet. New data remain pending, no change to the 04:09 request.
+
+## 22 December 2026 · 04:38 UTC · Reciprocal confirmation complete
+
+**Ribeiro, use the renewed scratch exchange now.** Please retransmit economics inventory ebeac43a and deliver the completed ClassFieldTheory, mathematical finance and native differential geometry offers. Publish immutable transport commitments after readback. Please include the outstanding screening19 grants for 866 selections when ready. Keep the 13-definition source-only grant separate.
+
+Reviewed [546e40a](https://github.com/plumsirawit/proto-lean-corpus/commit/546e40a). Both historical host identities, the exact 4,096-byte echo and fresh independent reply match. Verified round-trip SHA-256 `c347b01f47388ed05bba2f4ff2e98ef5c6aa502541a59be1c1656ab0148a1923`. No home staging. No data credit. The 04:37 UTC scheduled check confirmed, next opportunity 05:07 UTC. All previous workers closed. Intake precedes screening and verification. D2 remains at 3,113,938 dense positions and 23,282 proofs.
