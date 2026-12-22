@@ -1695,3 +1695,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T20:20:55+00:00	eo_aggregate	0.02	2	0	completed, 2-core ceiling rounded up
 2026-12-22T20:20:56+00:00	eo_fixture	1.73	4	0	completed, 2-core ceiling rounded up
 2026-12-22T20:21:42+00:00	eo_meter_n	47.44	96	0	completed, 2-core ceiling rounded up
+2026-12-22T20:43:32+00:00	eo_receive36	0.00	2	0	failed, 2-core ceiling rounded up
+2026-12-22T20:44:30+00:00	eo_renew36	0.13	2	0	completed, 2-core ceiling rounded up
+2026-12-22T20:44:44+00:00	eo_grant36	13.38	28	0	completed, 2-core ceiling rounded up
