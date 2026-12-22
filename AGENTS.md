@@ -1,3 +1,7 @@
+## 22 December 2026 · Ordinary library reuse
+
+Owner amendment. [Screening](reports/track_e/SCREENING.md) permits ordinary library citations on independently sourced mathematics. Preserve full statement and proof references for independent verification and rights checks. Keep protected targets, derivatives, alerts and uncertain families out. No change to frozen decisions, source grants, verification, F2, rights, training or release. Never send item-level feedback to generation.
+
 ## 22 December 2026 · Confirmed zahedi extension
 
 The owner confirmed the reservation through all of 31 December, expiring 1 January 2027 at 00:00 CET. The shared D2, E consumer and F guard stops by **31 December 2026 at 23:55 CET (22:55 UTC)**. No scheduler dispatch from 23:45 CET onward. Any earlier job or day limit, STOP, revocation or reservation loss takes precedence. No expired worker resumes. Preserve 32 cores, 220 cumulative CPU-hours, reviews at 140, 180 and 220, all GPU limits, sealed scoring, GREEN and F2 restrictions. No new training or release. This replaces only the old zahedi reservation and scheduler deadlines below.

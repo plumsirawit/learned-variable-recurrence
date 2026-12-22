@@ -1,3 +1,7 @@
+## 22 December 2026 · Ordinary library reuse
+
+The owner now permits ordinary library reuse. The [D2 custodian](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-d2-zahedi/reports/track_d2/CONTAMINATION.md) separates a reviewed external theorem's name and mathematical identity from references in its statement or proof. Keep the same complete digest sidecar and original environment evidence. Do not trim dependencies or omit implicit references. Preserve all restrictions on benchmark provenance, matching and family identity. No automatic change to earlier bindings, grants, frozen packs or model use. A new subset needs matching proof and source grants with its new exclusion digest. Keep generation and acquisition independent of screening outcomes.
+
 # Recurring candidate-side handoff · zahedi-screen/2
 
 Ribeiro retains acquisition, generation, source rights and proof verification. The owner assigned automated benchmark preparation and screening to the existing zahedi operator in a technically isolated pipeline. No protected access or protected match details for the producer. Keep the standard track-e/v1 delivery separate from screening metadata.
