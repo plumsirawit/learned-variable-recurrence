@@ -40,7 +40,30 @@ Nothing looks ahead at the remaining budget.
 3. GPU nondeterminism across different hardware or kernels (objections O9).
 
 **Empirical test** (CPU, D4-5M, 40 train theorems, sample seed 41, budgets 8, 16 and 32; `scripts/pc_prefix_test.sh`
-and `scripts/pc_prefix_check.py`): RESULT PENDING; it is appended below when the runs finish.
+and `scripts/pc_prefix_check.py`; 39 theorems completed at every budget; 39.3 CPU core-h, 5.3 h wall;
+`prefix_check.json`):
+
+| comparison | theorems | event prefix identical | outcome identical |
+|---|---:|---:|---:|
+| 8 → 16 | 39 | 39 | 39 |
+| 8 → 32 | 39 | 39 | 39 |
+| 16 → 32 | 39 | **38** | **38** |
+
+- **The one mismatch** is an unsolved theorem in both runs. Its event sequences agree for the first 121 events.
+  At event 122 the same tactic on the same goal returned `Unknown proof state` after 0.0 s in the 16-expansion
+  run, but a new node in the 32-expansion run.
+- **Cause:** a REPL-side state-handle loss (the restart-guard or replay path), not policy sampling and not a
+  wall-clock tactic timeout.
+- **Policy determinism holds exactly.** The prefix property is exact modulo Lean REPL faults: 116/117 comparisons,
+  1 REPL-attributable divergence.
+- **Consequences for the protocol:**
+  1. Count and report `Unknown proof state` events per run, as a harness-fault rate.
+  2. A proof found at budget B in a larger run is still a valid, kernel-verified proof (full-file verification),
+     so anytime counts remain sound. They can differ from a separate run at budget B only through such faults.
+  3. Run the primary endpoint (8 expansions) as its own run, or report the fault rate next to anytime counts
+     derived from a larger run.
+  4. zahedi: a REPL fix (re-replaying the path on `Unknown proof state` instead of recording a failure) would
+     remove this source of divergence. It is worth checking before freeze.
 
 **Consequences:**
 - **Anytime counts at 1, 2, 4, 8 (16, 32) come from one run at the largest budget,** using the expansion at which

@@ -1,0 +1,33 @@
+{
+ "8->16": {
+  "theorems": 39,
+  "event_prefix_identical": 39,
+  "outcome_identical": 39,
+  "mismatches": []
+ },
+ "8->32": {
+  "theorems": 39,
+  "event_prefix_identical": 39,
+  "outcome_identical": 39,
+  "mismatches": []
+ },
+ "16->32": {
+  "theorems": 39,
+  "event_prefix_identical": 38,
+  "outcome_identical": 38,
+  "mismatches": [
+   {
+    "exp_a": 16,
+    "exp_b": 32,
+    "solved": [
+     false,
+     false
+    ],
+    "n_ev": [
+     126,
+     251
+    ]
+   }
+  ]
+ }
+}

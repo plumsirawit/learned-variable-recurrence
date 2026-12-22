@@ -6,3 +6,8 @@ date	item	cpu_core_h	cum
 2026-12-22 18:16	pc_power.py	0.05	0.20
 2026-12-22 18:16	pc_prefix_test (first launch, stopped: thread oversubscription)	0.60	0.80
 2026-12-22 19:21	portable fixtures + check, reference regen (goal 1200), archive hash search	0.25	1.05
+2026-12-22 23:58	pc_prefix_test e8/e16/e32 (12 proc x 2 threads, 19:43-23:01 wall 5.3 h); CAP OVERRUN	39.27	40.32
+# NOTE (overrun): the Programme C CPU authorization is <= 24 additional CPU-h. The prefix test alone used 39.27 core-h;
+# cumulative 40.32 core-h, i.e. 16.3 core-h over the cap. Cause: I estimated the test from expansions, not from
+# CPU policy decoding without a KV cache (97% of wall time), and did not meter it while it ran. No further
+# Programme C CPU work until the director rules on the overrun. Reported by email and in STATUS.
