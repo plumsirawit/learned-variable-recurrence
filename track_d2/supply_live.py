@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "3575a7883c4462f7b9e1e8455ece40b11781e9244872f6d281c5a36d63b268ba"
+SNAPSHOT = "ff6126ff9caeebbc5b65283af4a56001299e83b64f8955535533ad69b60c9a3f"
 
 
 def load(p):
@@ -395,6 +395,41 @@ def census():
                 require(original["admitted"] == original["verified"] == checked["decisions"][label]["ready"])
                 require(axel["roles"][role.split("_")[0] + "_" + label] == store.OFFERS[name]["pin"])
             reg[label] = external[label] = load(path)[label]
+    extra81 = ledger["release_verification_81"]
+    intake = reports / "intake81.json"
+    require(sha(intake) == extra81["registry"] == "6343e28ac7cc4b99391427e6eb829bac93fe758d578f588c62735d8313aae5c1")
+    require(not extra81["training"] and not extra81["release"] and extra81["teacher"] is None)
+    grants81 = dict(load(intake)["grants"], foundationpilot=grants79["foundationpilot"])
+    for project, license_id, submitted, cohorts in (
+        ("MathResearch", "MIT", 301, {"axelresearchwide": 29}),
+        ("Foundation", "Apache-2.0", 251, {"foundationpilot": 28, "foundationexpansion": 30}),
+    ):
+        item = extra81["projects"][project]
+        reviewed = item["review"]
+        require(sha256(shards.encode(reviewed)).hexdigest() == item["claims"])
+        require(reviewed["project"] == project and reviewed["license"] == license_id)
+        require(set(reviewed["lanes"]) == {"a", "b", "owner"})
+        require(set(reviewed["decisions"]) == set(cohorts))
+        for lane, digest in reviewed["lanes"].items():
+            report = reviewed["reports"][lane]
+            require(report["project"] == project and report["lane"] == lane)
+            require(report["finished"] and report["passed"] == report["submitted"] == submitted)
+            require(sha256(shards.encode(report)).hexdigest() == digest)
+        for label, decision in reviewed["decisions"].items():
+            grant = grants81[label]
+            path = reports / f"screening{cohorts[label]}.json"
+            require(label not in reg and sha(path) == grant["register"])
+            require(sha256(shards.encode(grant)).hexdigest() == reviewed["grants"][label])
+            native_registers[label] = grant["register"]
+            replay = reviewed["evidence"][label] + [reviewed["dependencies"]["review"], item["claims"]]
+            for name, role in [(label, "proof_supervision"), ("source_" + label, "source_lm")]:
+                original = e[name]
+                require(original["license"] == license_id and original["replay"] == replay)
+                require(original["offer"] == grant["manifests"][role] and original["packet"] == grant["transport"])
+                require(original["producer"] == grant["producer"] and original["retained"] == grant["selected"])
+                require(original["admitted"] == original["verified"] == decision["ready"])
+                require(extra81["roles"][role.split("_")[0] + "_" + label] == store.OFFERS[name]["pin"])
+            reg[label] = external[label] = load(path)[label]
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -626,7 +661,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 17.196929327968974
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 17.572416940005496
         ),
         training=False,
         scoring=False,

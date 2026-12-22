@@ -16,13 +16,21 @@ GEOMETRY_RECEIPT = "9ab45acdf03909d4cbe89ed1d1db3ec7c25d31e8980d4a89d3c726ccfb80
 GEOMETRY_PROJECTION = "b068149e26390a1c96b419cef380d7835620e55358a90171b41683e39cffc27c"
 
 
-def decisions(*, geometry=False):
+FOUNDATION_PROJECTION = "2daa4bfe7ed1062ae836a1a11779843ec557221e3b53a6765ddd93c9e1dfe1b5"
+FOUNDATION_RECEIPT = "4aba06445e692b0dc32e52b0b1ea5d1279ade4cae45691c03bf863000eee975c"
+
+
+def decisions(*, geometry=False, foundation=False):
+    require(not (geometry and foundation))
     stem = "definition75" if geometry else "definition74"
     expected, projection, total, held = (
         (GEOMETRY_RECEIPT, GEOMETRY_PROJECTION, 66, 1088)
         if geometry
         else (RECEIPT, PROJECTION, 213, 9)
     )
+    if foundation:
+        stem = "definition81"
+        expected, projection, total, held = FOUNDATION_RECEIPT, FOUNDATION_PROJECTION, 117, 115
     active()
     root = private(Z / "work" / (stem + "_result"))
     receipt = private(root / "receipt.json")
@@ -119,13 +127,29 @@ def geometry_requests(private_root, guard):
     return requests
 
 
-def deliver(private_root, guard, *, geometry=False):
+def foundation_request(private_root, guard):
+    from track_e import foundation_definitions as d
+
+    selected = decisions(foundation=True)
+    rows = d.bind(private_root, guard)
+    require(h(rows) == FOUNDATION_PROJECTION)
+    ids = sorted(r["handle"] for r in rows if selected[r["handle"]] == "preliminary")
+    require(len(ids) == len(set(ids)) == 117)
+    main, supplement = d.offer()
+    return {"expansion": dict(
+        schema="source-definition-positive/1", manifest=main, supplement=supplement,
+        batch_id=d.BATCH, source_lm=ids, uses=[], training_authorization=False, release=False,
+    )}
+
+
+def deliver(private_root, guard, *, geometry=False, foundation=False):
     from track_e import transport as t
     from .transfer import ADAPTER
     from pathlib import Path
 
     require(sha(Path(t.__file__)) == ADAPTER)
-    requests = (
+    require(not (geometry and foundation))
+    requests = foundation_request(private_root, guard) if foundation else (
         geometry_requests(private_root, guard)
         if geometry
         else prepare(private_root, guard)

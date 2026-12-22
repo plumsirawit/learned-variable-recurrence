@@ -1,26 +1,26 @@
 {
-  "dense_content": 3867897,
-  "e_consumer": "02ce4ab82bbc286fdce60c2d9eee4d1220a2fc9cd105a92d1631186afcbe135f",
+  "dense_content": 3910537,
+  "e_consumer": "6f152123b7a1a58fb816957a37713fea4d18d3a110a7d54dcf114657c67f10fb",
   "forecast_days": {
     "10000000": {
-      "100000": 61.321,
-      "1000000": 6.132,
-      "10000000": 0.613
+      "100000": 60.895,
+      "1000000": 6.089,
+      "10000000": 0.609
     },
     "2000000000": {
-      "100000": 19961.321,
-      "1000000": 1996.132,
-      "10000000": 199.613
+      "100000": 19960.895,
+      "1000000": 1996.089,
+      "10000000": 199.609
     },
     "250000000": {
-      "100000": 2461.321,
-      "1000000": 246.132,
-      "10000000": 24.613
+      "100000": 2460.895,
+      "1000000": 246.089,
+      "10000000": 24.609
     },
     "50000000": {
-      "100000": 461.321,
-      "1000000": 46.132,
-      "10000000": 4.613
+      "100000": 460.895,
+      "1000000": 46.089,
+      "10000000": 4.609
     }
   },
   "observed_new_dense_per_day": null,
@@ -193,7 +193,13 @@
     "e861d5327d825ab6857791658aae8129319b6d1686db2f088c9d2cbd4274d057",
     "7e8405ce77a9ebee63dae0ac0482f42b54a31bd0c9229604f92717077f1d337c",
     "170e53504c530450b0ec26246bc33cecbc4297418107099d32ffa0091bbbdac2",
-    "b266f35ee24d311d05258f641c6db7c9c0d7b57ea2ec0b7be217fbf1582c84ae"
+    "b266f35ee24d311d05258f641c6db7c9c0d7b57ea2ec0b7be217fbf1582c84ae",
+    "b25283aed2cba7e35b6759c1445d9324a48f9fab698994b995e7cfd294f9a043",
+    "8fd19ce1889109c2a0787cc89e65f65a9605a49bb8567b2fa1219fa772d445a1",
+    "1b4c0c769140d7ee86b54f6df40dca21b53afaa1e28c7708f0ff45bbf034c150",
+    "48474559f676f05948b326b3389175ef17d6e5995728298e2819c81dd9ed9cef",
+    "5b1b8143cb837f9a6bc5d7f9131630e013057107f23d3bb0229bd60c83f5dc7b",
+    "8bd300fd9a2a3816a36df034964ae833d14524ee3b0ed3e1e56b047754f57ce0"
   ],
   "producer": {
     "axeloverlapsexpansion": "50c280dbd0aed57032f6d4547c9dc5240d272856",
@@ -201,6 +207,7 @@
     "axeloverlapswide": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
     "axelresearchexpansion": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
     "axelresearchvolume": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+    "axelresearchwide": "43046dfe36bb6b44538a2423f7025cb5f17095f2",
     "bhptrecovery": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "classfieldclean": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
@@ -222,6 +229,8 @@
     "extscalars": "2be35105454da4ff73642cd6f6971014732c4237",
     "extstructures": "2be35105454da4ff73642cd6f6971014732c4237",
     "fields": "6fd23d8ba1f081c18a046696a3787047792b5b97",
+    "foundationexpansion": "361c31a1c58bd6faa3d3a7ac35ed1212fd1c96dc",
+    "foundationpilot": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
     "frontorder0": "c12aa4ec5a289ef05f2935592646b76b79978937",
     "horizlane1": "5485db96116021a1f262eaf3d04472b17487b55f",
     "infinitarynative": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
@@ -270,6 +279,7 @@
     "source_axeloverlapswide": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
     "source_axelresearchexpansion": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
     "source_axelresearchvolume": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+    "source_axelresearchwide": "43046dfe36bb6b44538a2423f7025cb5f17095f2",
     "source_bhptrecovery": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "source_bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "source_classfieldclean": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
@@ -291,6 +301,8 @@
     "source_extscalars": "2be35105454da4ff73642cd6f6971014732c4237",
     "source_extstructures": "2be35105454da4ff73642cd6f6971014732c4237",
     "source_fields": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+    "source_foundationexpansion": "361c31a1c58bd6faa3d3a7ac35ed1212fd1c96dc",
+    "source_foundationpilot": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
     "source_frontorder0": "c12aa4ec5a289ef05f2935592646b76b79978937",
     "source_geometrydefinitionspilot": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
     "source_geometrydefinitionsvolume": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
@@ -377,18 +389,18 @@
     "revision": "0a06bca"
   },
   "proof_supply": {
-    "added_content": 1992366,
-    "added_dense": 1992366,
+    "added_content": 2035006,
+    "added_dense": 2035006,
     "dense_inventory": {
       "admitted": {
         "answer": 0,
-        "input": 1992366,
-        "records": 15446
+        "input": 2035006,
+        "records": 15883
       },
       "build_hold": {
         "answer": 0,
-        "input": 45142,
-        "records": 283
+        "input": 70891,
+        "records": 534
       },
       "cross_offer_duplicate": {
         "input": 1848,
@@ -396,36 +408,41 @@
       },
       "duplicate_text": {
         "answer": 0,
-        "input": 3235,
-        "records": 48
+        "input": 3417,
+        "records": 51
       },
       "formal_hold": {
         "answer": 0,
-        "input": 1562,
-        "records": 8
+        "input": 1816,
+        "records": 10
       },
       "lexical_hold": {
         "answer": 0,
-        "input": 13412,
-        "records": 53
+        "input": 21318,
+        "records": 126
       },
       "outside_positive_subset": {
         "answer": 0,
         "input": 62947,
         "records": 903
+      },
+      "source_review": {
+        "answer": 0,
+        "input": 15416,
+        "records": 168
       }
     },
-    "excluded_content": 128146,
+    "excluded_content": 177653,
     "inventory": {
       "admitted": {
-        "answer": 980797,
-        "input": 1011569,
-        "records": 15446
+        "answer": 1001220,
+        "input": 1033786,
+        "records": 15883
       },
       "build_hold": {
-        "answer": 19073,
-        "input": 26069,
-        "records": 283
+        "answer": 32538,
+        "input": 38353,
+        "records": 534
       },
       "cross_offer_duplicate": {
         "answer": 722,
@@ -433,28 +450,33 @@
         "records": 15
       },
       "duplicate_text": {
-        "answer": 1280,
-        "input": 1955,
-        "records": 48
+        "answer": 1384,
+        "input": 2033,
+        "records": 51
       },
       "formal_hold": {
-        "answer": 1007,
-        "input": 555,
-        "records": 8
+        "answer": 1178,
+        "input": 638,
+        "records": 10
       },
       "lexical_hold": {
-        "answer": 8829,
-        "input": 4583,
-        "records": 53
+        "answer": 13420,
+        "input": 7898,
+        "records": 126
       },
       "outside_positive_subset": {
         "answer": 18106,
         "input": 44841,
         "records": 903
+      },
+      "source_review": {
+        "answer": 6464,
+        "input": 8952,
+        "records": 168
       }
     },
-    "offered_content": 2120512,
-    "shared_declarations": 15446,
+    "offered_content": 2212659,
+    "shared_declarations": 15883,
     "unmeasured_held_domains": 2048,
     "unmeasured_held_extra": 4,
     "unmeasured_held_fields": 166,
@@ -463,11 +485,11 @@
     "unmeasured_held_long": 8,
     "unmeasured_held_mid": 150,
     "unmeasured_held_parallel": 507,
-    "unmeasured_held_released": 21019,
+    "unmeasured_held_released": 25602,
     "unmeasured_held_waves": 3020,
-    "verified_original": 16419
+    "verified_original": 16856
   },
-  "real_build_content_per_second": 412036,
+  "real_build_content_per_second": 408084,
   "register": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
   "release": false,
   "replay_rows_per_second": {
@@ -477,7 +499,7 @@
   "scoring": false,
   "screened": {
     "additional_register": "b5701eb326303a27d59fc2a0b526b722c1aa1b3f4f8ba9dca4ad77eeb82953b4",
-    "cohorts": 95,
+    "cohorts": 98,
     "diagnostic_only": 595,
     "distribution_register": "2d32a8e1886aa3c9efc37c60fab63e8e27d7f9a2b9c906c2d25586dc559204df",
     "domain_register": "6051596115fc1e5245c2a14cf3e8e7f9fcce45910e7ee359f5d96212d254404b",
@@ -503,6 +525,7 @@
       "axeloverlapswide": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
       "axelresearchexpansion": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
       "axelresearchvolume": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
+      "axelresearchwide": "ba13b3cd56576c6c1b73686c7ae6ba3278a21fb7f6703e43322a7f3290120548",
       "classfieldclean": "f79728ff5f54e46e272b8823affc16c8e7b351630b8222276a7db400366d2930",
       "classfieldpartial": "005df01689691813e43e4f10816e9aeb3a1365cddb29427bcd09a484d804c597",
       "classfieldvolume": "cfc6b2805e4171219ff2dd963431b6c7b112a371491ad643db335be4bbb8c5ed",
@@ -510,6 +533,8 @@
       "differentialnative": "f79728ff5f54e46e272b8823affc16c8e7b351630b8222276a7db400366d2930",
       "differentialscale": "005df01689691813e43e4f10816e9aeb3a1365cddb29427bcd09a484d804c597",
       "differentialvolume": "58529b9d980839c27f240d8f7f21852fb65963f00ff0a7643189c77c07790e2c",
+      "foundationexpansion": "54f356b494d7c2b3c86b2e6caa20173f6c2f03804a58b67cfa2bfed6c2dbc43d",
+      "foundationpilot": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
       "infinitarynative": "fe0faf203550819ef87fb1cd4d85977d694c64984638b0aae2cf9d591c0a848f",
       "mathfinvolume": "f79728ff5f54e46e272b8823affc16c8e7b351630b8222276a7db400366d2930",
       "privaterecoverclassfieldpartial": "e7844f64b862d0ffed5b4f16d935aacb476b05b5edb5c55015336245248c308e",
@@ -531,9 +556,9 @@
     "nested_register": "04059a78aaaf29e990e05c021ce99a207758102c76718124f41a24abe49895a7",
     "outcomes": {
       "context": 26,
-      "hold": 23498,
-      "screen_negative": 17226,
-      "target_overlap": 4301
+      "hold": 28080,
+      "screen_negative": 18160,
+      "target_overlap": 4302
     },
     "parallel_register": "e3db3d9fff3c03437743decc4597359049079e00229b761f1ad9e79b9b233b51",
     "pending_projection": 0,
@@ -546,7 +571,7 @@
       "bhptscalebhpt",
       "tautvolume"
     ],
-    "retained": 16448,
+    "retained": 17382,
     "review_revision": "b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5",
     "screening19_cohorts": [
       "nested2taut",
@@ -557,8 +582,8 @@
     "screening19_register": "2b8600a657332b5731d0379971c3b439b04e28f3bcba6791e05ab4a4347eda83",
     "wave_register": "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44"
   },
-  "shards": 290,
-  "snapshot": "3575a7883c4462f7b9e1e8455ece40b11781e9244872f6d281c5a36d63b268ba",
+  "shards": 296,
+  "snapshot": "ff6126ff9caeebbc5b65283af4a56001299e83b64f8955535533ad69b60c9a3f",
   "source_only_definitions": {
     "content": 3087,
     "proof_labels": 0,
@@ -574,19 +599,19 @@
     },
     "source": {
       "labels": 0,
-      "positions": 3907972,
-      "records": 40075
+      "positions": 3951049,
+      "records": 40512
     },
     "whole": {
-      "answer": 1369941,
-      "distinct_answers": 23382,
-      "labels": 1397431,
+      "answer": 1390364,
+      "distinct_answers": 23799,
+      "labels": 1418291,
       "max_answer_multiplicity": 941,
-      "positions": 2959238,
-      "records": 27490
+      "positions": 3003189,
+      "records": 27927
     }
   },
-  "structural_families": 52053,
+  "structural_families": 52490,
   "synthetic_teacher_jobs": 1,
   "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
   "training": false,

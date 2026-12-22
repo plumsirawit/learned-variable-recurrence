@@ -583,7 +583,7 @@
     "exposure_claim": "conservative superset identity, no benchmark membership inference"
   },
   "incremental_candidate": {
-    "snapshot": "3575a7883c4462f7b9e1e8455ece40b11781e9244872f6d281c5a36d63b268ba",
+    "snapshot": "ff6126ff9caeebbc5b65283af4a56001299e83b64f8955535533ad69b60c9a3f",
     "parents": [
       "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
       "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3",
@@ -753,16 +753,23 @@
       "e861d5327d825ab6857791658aae8129319b6d1686db2f088c9d2cbd4274d057",
       "7e8405ce77a9ebee63dae0ac0482f42b54a31bd0c9229604f92717077f1d337c",
       "170e53504c530450b0ec26246bc33cecbc4297418107099d32ffa0091bbbdac2",
-      "b266f35ee24d311d05258f641c6db7c9c0d7b57ea2ec0b7be217fbf1582c84ae"
+      "b266f35ee24d311d05258f641c6db7c9c0d7b57ea2ec0b7be217fbf1582c84ae",
+      "b25283aed2cba7e35b6759c1445d9324a48f9fab698994b995e7cfd294f9a043",
+      "8fd19ce1889109c2a0787cc89e65f65a9605a49bb8567b2fa1219fa772d445a1",
+      "1b4c0c769140d7ee86b54f6df40dca21b53afaa1e28c7708f0ff45bbf034c150",
+      "48474559f676f05948b326b3389175ef17d6e5995728298e2819c81dd9ed9cef",
+      "5b1b8143cb837f9a6bc5d7f9131630e013057107f23d3bb0229bd60c83f5dc7b",
+      "8bd300fd9a2a3816a36df034964ae833d14524ee3b0ed3e1e56b047754f57ce0"
     ],
     "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
-    "consumer": "02ce4ab82bbc286fdce60c2d9eee4d1220a2fc9cd105a92d1631186afcbe135f",
+    "consumer": "6f152123b7a1a58fb816957a37713fea4d18d3a110a7d54dcf114657c67f10fb",
     "producer": {
       "axeloverlapsexpansion": "50c280dbd0aed57032f6d4547c9dc5240d272856",
       "axeloverlapsvolume": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
       "axeloverlapswide": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
       "axelresearchexpansion": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
       "axelresearchvolume": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "axelresearchwide": "43046dfe36bb6b44538a2423f7025cb5f17095f2",
       "bhptrecovery": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "classfieldclean": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
@@ -784,6 +791,8 @@
       "extscalars": "2be35105454da4ff73642cd6f6971014732c4237",
       "extstructures": "2be35105454da4ff73642cd6f6971014732c4237",
       "fields": "6fd23d8ba1f081c18a046696a3787047792b5b97",
+      "foundationexpansion": "361c31a1c58bd6faa3d3a7ac35ed1212fd1c96dc",
+      "foundationpilot": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
       "frontorder0": "c12aa4ec5a289ef05f2935592646b76b79978937",
       "horizlane1": "5485db96116021a1f262eaf3d04472b17487b55f",
       "infinitarynative": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
@@ -832,6 +841,7 @@
       "source_axeloverlapswide": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
       "source_axelresearchexpansion": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
       "source_axelresearchvolume": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "source_axelresearchwide": "43046dfe36bb6b44538a2423f7025cb5f17095f2",
       "source_bhptrecovery": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "source_bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "source_classfieldclean": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
@@ -853,6 +863,8 @@
       "source_extscalars": "2be35105454da4ff73642cd6f6971014732c4237",
       "source_extstructures": "2be35105454da4ff73642cd6f6971014732c4237",
       "source_fields": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+      "source_foundationexpansion": "361c31a1c58bd6faa3d3a7ac35ed1212fd1c96dc",
+      "source_foundationpilot": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
       "source_frontorder0": "c12aa4ec5a289ef05f2935592646b76b79978937",
       "source_geometrydefinitionspilot": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
       "source_geometrydefinitionsvolume": "bb017bdbfdd2bdc5955c80c79ca0dcc415255a49",
@@ -8673,9 +8685,393 @@
           "verified": 325,
           "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
         }
+      },
+      "foundationexpansion": {
+        "status": "candidate",
+        "manifest": "b25283aed2cba7e35b6759c1445d9324a48f9fab698994b995e7cfd294f9a043",
+        "source_policy": "Apache-2.0 original Lean only. Retain credit, version, notices, transformations, license and role evidence. No teacher, training or release.",
+        "evidence": "release_verification_81",
+        "decision": {
+          "admitted": 83,
+          "audit": "4d32fe64660cec6b18fa18c83abd138e4803bb34a442013b8b150145337b891c",
+          "batch": "e-original-foundationexpansion-20261222-01",
+          "files": {
+            "ancestry.jsonl": "2c9209486a1b377259dd5005abb11e2030f7593d448d994fe2e462f1f36bcda4",
+            "direct.jsonl": "463934adc3752c72ef4012db28d5cabac727ee8e3ec6f9a4f9130553dc63494f"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 2804,
+              "input": 3923,
+              "records": 83
+            },
+            "build_hold": {
+              "answer": 11786,
+              "input": 9888,
+              "records": 218
+            },
+            "lexical_hold": {
+              "answer": 4163,
+              "input": 2969,
+              "records": 65
+            },
+            "source_review": {
+              "answer": 6464,
+              "input": 8952,
+              "records": 168
+            }
+          },
+          "license": "Apache-2.0",
+          "offer": "5850c1599509627b1de04615e98185860ba6b5034e542dc656122505be1269d7",
+          "packet": "2c6c0a8fe7a3ecdb3fd42a898d125b0d01b07dd16601878ddae8708abb36f2c3",
+          "parser": "9ccbbe672daedd5b47acd49f6d98f6e4f2bb1823a715b44ca9e5679ce7732ce7",
+          "producer": "361c31a1c58bd6faa3d3a7ac35ed1212fd1c96dc",
+          "proof_parent": "5850c1599509627b1de04615e98185860ba6b5034e542dc656122505be1269d7",
+          "release": false,
+          "replay": [
+            "d99bcd9df211073bd3026a89cab2ba275dc7dc67c772d96bf43ed3675f26df12",
+            "55f1f0ff85b6d5fef530e1dd04dbe35b3203af108b152272dbd30e88b55d8e50",
+            "83bd2ad05f77317aa258acb21f2ee9daf6f5be66759d7b6c13ab29795c170570",
+            "e2137369af6550563af4133a956199a8c7606264bc92aed2474890eef3bd2561",
+            "19b6a9d91794563ea142c47bdd1fdbbbce0b3dc5c9839cdbffbc3ee8e89f5cc1"
+          ],
+          "retained": 534,
+          "review": "GREEN",
+          "rights": "eaea29bdeecdcb078d1e5f6042aa5c2d5cb75feb629d762626f2629e42de5b15",
+          "rows": "0294f3fb146a7cb695208759a4113725863e6eb45a961ed7686213226d7eaa85",
+          "subset": "5f86184f465735779acfe8864ab50bcf8dbb29624630f1d95236a5d662cffc41",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 83,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
+      },
+      "foundationpilot": {
+        "status": "candidate",
+        "manifest": "8fd19ce1889109c2a0787cc89e65f65a9605a49bb8567b2fa1219fa772d445a1",
+        "source_policy": "Apache-2.0 original Lean only. Retain credit, version, notices, transformations, license and role evidence. No teacher, training or release.",
+        "evidence": "release_verification_81",
+        "decision": {
+          "admitted": 56,
+          "audit": "14f8dc6c46a5728d32bb8b41d65dd9e9fabca166ccd8ea4b3ccaa4be27428d42",
+          "batch": "e-original-foundationpilot-20261222-01",
+          "files": {
+            "ancestry.jsonl": "5e2da13f826d81c769b2551ac917f7b3804a3eac4f690bd05dedde4db26d4a46",
+            "direct.jsonl": "eb5c40ce45189e33438cf33af871b86f41cae4a58f9dc3161dc75aa5c9769e7b"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 2115,
+              "input": 2266,
+              "records": 56
+            },
+            "build_hold": {
+              "answer": 152,
+              "input": 38,
+              "records": 1
+            },
+            "duplicate_text": {
+              "answer": 72,
+              "input": 52,
+              "records": 2
+            },
+            "lexical_hold": {
+              "answer": 428,
+              "input": 346,
+              "records": 8
+            }
+          },
+          "license": "Apache-2.0",
+          "offer": "1e8241fba70829a88bcad63c72c1bb82319426e82574eeb8197d82b55983ff09",
+          "packet": "b9ef768e46bc67fd5636b6bb9a64eb990df37b873f9bbe6852f3d0c7784c1099",
+          "parser": "772d4b0a40f86fddd75399a6912d62761426acc90f29299821acea67f4ddb489",
+          "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+          "proof_parent": "1e8241fba70829a88bcad63c72c1bb82319426e82574eeb8197d82b55983ff09",
+          "release": false,
+          "replay": [
+            "230fd698c857432c137d7066fed387233a9564b1e637f99a69311f480860c98d",
+            "5c6e214ab6d12707bb73476ee7b201742f80fa3f8d990be3a7369bbc3bd87881",
+            "4885f9ebd30cb09a286fd9e87d43bd84e9b4aceaf3b6b9bff2334dd8697f820b",
+            "9b4dae331e88fad47800e349a852aa28267fc0853af4f4a521e5bbb63715017b",
+            "13d1db2c5cb53936313b4b0e636c7e4dd634edfb0c47b2418f86b5d2a40f3efc",
+            "4a12a9eec934a54e524398d219bc9b809c4a03f37e1bb2972a78ca7acd5e33ef",
+            "e2137369af6550563af4133a956199a8c7606264bc92aed2474890eef3bd2561",
+            "19b6a9d91794563ea142c47bdd1fdbbbce0b3dc5c9839cdbffbc3ee8e89f5cc1"
+          ],
+          "retained": 67,
+          "review": "GREEN",
+          "rights": "f9e373d9427251455fa9e79b9e49e8cc674da96bc5972fe2e22a124c3c401ae8",
+          "rows": "37f7c730cf3d4f74a9125bb19e4d5d84cb0afe77ba453210df56743056f11bcd",
+          "subset": "168423e2312aaefbc27d252f0adbb15700c7d30fd26e932b07f7f9e9b4a9834b",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 56,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
+      },
+      "source_foundationexpansion": {
+        "status": "candidate",
+        "manifest": "1b4c0c769140d7ee86b54f6df40dca21b53afaa1e28c7708f0ff45bbf034c150",
+        "source_policy": "Apache-2.0 original Lean only. Retain credit, version, notices, transformations, license and role evidence. No teacher, training or release.",
+        "evidence": "release_verification_81",
+        "decision": {
+          "admitted": 83,
+          "audit": "c0e536262fb6fe64244b9fd5046a48a1a0314f4cc906b5b5a9f5bb6201248ea6",
+          "batch": "e-source-foundationexpansion-20261222-01",
+          "files": {
+            "ancestry.jsonl": "1194aebcc97710e73139ddf51bcc42a2a0f52e3d676acf465f53f114acab537a",
+            "direct.jsonl": "76924806f662a7c10237799647522a6f9ee909a8de1268d19943787a6cf4e0c1"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 6727,
+              "records": 83
+            },
+            "build_hold": {
+              "answer": 0,
+              "input": 21674,
+              "records": 218
+            },
+            "lexical_hold": {
+              "answer": 0,
+              "input": 7132,
+              "records": 65
+            },
+            "source_review": {
+              "answer": 0,
+              "input": 15416,
+              "records": 168
+            }
+          },
+          "license": "Apache-2.0",
+          "offer": "c230eab388e3df50c1214db412223cc228238acc74504ae8c80d80b221e1914a",
+          "packet": "2c6c0a8fe7a3ecdb3fd42a898d125b0d01b07dd16601878ddae8708abb36f2c3",
+          "parser": "d4ed57877ea21d9fd93373e47a85421a7c8657c5a7cb99543acf51b2aa1fafac",
+          "producer": "361c31a1c58bd6faa3d3a7ac35ed1212fd1c96dc",
+          "proof_parent": "5850c1599509627b1de04615e98185860ba6b5034e542dc656122505be1269d7",
+          "release": false,
+          "replay": [
+            "d99bcd9df211073bd3026a89cab2ba275dc7dc67c772d96bf43ed3675f26df12",
+            "55f1f0ff85b6d5fef530e1dd04dbe35b3203af108b152272dbd30e88b55d8e50",
+            "83bd2ad05f77317aa258acb21f2ee9daf6f5be66759d7b6c13ab29795c170570",
+            "e2137369af6550563af4133a956199a8c7606264bc92aed2474890eef3bd2561",
+            "19b6a9d91794563ea142c47bdd1fdbbbce0b3dc5c9839cdbffbc3ee8e89f5cc1"
+          ],
+          "retained": 534,
+          "review": "GREEN",
+          "rights": "83e5360c29a10e7bfc03cb8e8fce4ce66dcbd16e51a7c167bc13e24a692f349e",
+          "rows": "c8f4e748f7db4a68388fb097ccb15a5be8b86ddbcc247d593d3c099cae753382",
+          "subset": "5f86184f465735779acfe8864ab50bcf8dbb29624630f1d95236a5d662cffc41",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 83,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
+      },
+      "source_foundationpilot": {
+        "status": "candidate",
+        "manifest": "48474559f676f05948b326b3389175ef17d6e5995728298e2819c81dd9ed9cef",
+        "source_policy": "Apache-2.0 original Lean only. Retain credit, version, notices, transformations, license and role evidence. No teacher, training or release.",
+        "evidence": "release_verification_81",
+        "decision": {
+          "admitted": 56,
+          "audit": "69cd3f772efeda914d01acdca354937a1b6e4e8d51d5216e657b701f01c009e4",
+          "batch": "e-source-foundationpilot-20261222-01",
+          "files": {
+            "ancestry.jsonl": "7c2921c900816ab80ceb2e93b30f50c0c0e8fc69b24924cfc3978f51620319e1",
+            "direct.jsonl": "1cbf788e893fa290ec675a063a0eb0d9e719583e6e5b9a56f8a7d377f6cef6a1"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 4381,
+              "records": 56
+            },
+            "build_hold": {
+              "answer": 0,
+              "input": 190,
+              "records": 1
+            },
+            "duplicate_text": {
+              "answer": 0,
+              "input": 124,
+              "records": 2
+            },
+            "lexical_hold": {
+              "answer": 0,
+              "input": 774,
+              "records": 8
+            }
+          },
+          "license": "Apache-2.0",
+          "offer": "ff9da0dea317f1ead6b7c78bad4a22bd92e68dc1e1c544dca480635c11b18c93",
+          "packet": "b9ef768e46bc67fd5636b6bb9a64eb990df37b873f9bbe6852f3d0c7784c1099",
+          "parser": "66e2925bad292005fc645a0107124665a3dc0672cc1d221bf6b54b98d5422efc",
+          "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+          "proof_parent": "1e8241fba70829a88bcad63c72c1bb82319426e82574eeb8197d82b55983ff09",
+          "release": false,
+          "replay": [
+            "230fd698c857432c137d7066fed387233a9564b1e637f99a69311f480860c98d",
+            "5c6e214ab6d12707bb73476ee7b201742f80fa3f8d990be3a7369bbc3bd87881",
+            "4885f9ebd30cb09a286fd9e87d43bd84e9b4aceaf3b6b9bff2334dd8697f820b",
+            "9b4dae331e88fad47800e349a852aa28267fc0853af4f4a521e5bbb63715017b",
+            "13d1db2c5cb53936313b4b0e636c7e4dd634edfb0c47b2418f86b5d2a40f3efc",
+            "4a12a9eec934a54e524398d219bc9b809c4a03f37e1bb2972a78ca7acd5e33ef",
+            "e2137369af6550563af4133a956199a8c7606264bc92aed2474890eef3bd2561",
+            "19b6a9d91794563ea142c47bdd1fdbbbce0b3dc5c9839cdbffbc3ee8e89f5cc1"
+          ],
+          "retained": 67,
+          "review": "GREEN",
+          "rights": "9726d15ea1d5f9ced5fdf149ed3c231c046fc36ee2960ced31133152147a110e",
+          "rows": "d8ab9eadf702fc2c44b1e11f98818d5bdda2c3fb1e65a9000f830ee66ffba15c",
+          "subset": "168423e2312aaefbc27d252f0adbb15700c7d30fd26e932b07f7f9e9b4a9834b",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 56,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
+      },
+      "axelresearchwide": {
+        "status": "candidate",
+        "manifest": "5b1b8143cb837f9a6bc5d7f9131630e013057107f23d3bb0229bd60c83f5dc7b",
+        "source_policy": "MIT original Lean only. Retain credit, version, notices, transformations, license and role evidence. No teacher, training or release.",
+        "evidence": "release_verification_81",
+        "decision": {
+          "admitted": 298,
+          "audit": "6062ec18b89eed2107f1eeda640a3b426b0375816574ac2dcda25007c3af36c8",
+          "batch": "e-original-axelresearchwide-20261222-01",
+          "files": {
+            "ancestry.jsonl": "1ec49d308e556ae591db9013fac8994f13d77f8202ab0272030dccf371019214",
+            "direct.jsonl": "83f41a7161341d8105b10b0c5808275d77ad83acb51da99b22d90eb121593bb4"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 15504,
+              "input": 16028,
+              "records": 298
+            },
+            "build_hold": {
+              "answer": 1527,
+              "input": 2358,
+              "records": 32
+            },
+            "duplicate_text": {
+              "answer": 32,
+              "input": 26,
+              "records": 1
+            },
+            "formal_hold": {
+              "answer": 171,
+              "input": 83,
+              "records": 2
+            }
+          },
+          "license": "MIT",
+          "offer": "bbf41de7c1155c8997da872148443a93f03ef051b952a6b2b7530f5e6f199be7",
+          "packet": "80d11bcaaa06239272daef567a7691fba5beb8df2452c0d9c46fc45078f4ef29",
+          "parser": "c0cbeb80e4c04d5140924d3354a28720414f28032225b41eba033eecf4b21a8d",
+          "producer": "43046dfe36bb6b44538a2423f7025cb5f17095f2",
+          "proof_parent": "bbf41de7c1155c8997da872148443a93f03ef051b952a6b2b7530f5e6f199be7",
+          "release": false,
+          "replay": [
+            "57c033ff5ebd4f50459998253e8d339c63c0d3d497b5d6464c1cc12d1ea07d47",
+            "23aa3e1741005c0991ed411c120c0960473ebfe59ca41d53b40e454dba2deec6",
+            "fc8fee2dfc762a9ee07db9a0db8e583ea4f8c52c0e37cfc6dfeb33eab10a12e7",
+            "b340e8c1274fa99f5bf2cb2597a52079367bd150544f7d93c75cbb4adf7ae8a9",
+            "b360e400bc06fe51ea1aa06bb622895299e08d0b4009359c7053fad10a1df96c"
+          ],
+          "retained": 333,
+          "review": "GREEN",
+          "rights": "e729ba513e3fccf510446bffdaa0a936e38a0a1fa3b8df326f25e4aa91d5976c",
+          "rows": "0f61b15bc2bdb5ef8711cbd1e46accaa827518864bdf69dc7fa181cf9baa7d2e",
+          "subset": "55e5032d5cc6832a0b102e6ed4ca8808c816c1941a295a7e10672606e651083a",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 298,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
+      },
+      "source_axelresearchwide": {
+        "status": "candidate",
+        "manifest": "8bd300fd9a2a3816a36df034964ae833d14524ee3b0ed3e1e56b047754f57ce0",
+        "source_policy": "MIT original Lean only. Retain credit, version, notices, transformations, license and role evidence. No teacher, training or release.",
+        "evidence": "release_verification_81",
+        "decision": {
+          "admitted": 298,
+          "audit": "f44bda4c10be2780075d12ade6fcca70ec7aedb037ddd9e44a82d74c46cc1ebd",
+          "batch": "e-source-axelresearchwide-20261222-01",
+          "files": {
+            "ancestry.jsonl": "14a3433cc8e7ac53f92d2d6eed23aa9a105d9a8d0d35b81fc80c12f0c6d71701",
+            "direct.jsonl": "817c80a8ee0e1139ba2308d512531dc6f4826f52b323be548b3b492c31574f52"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 31532,
+              "records": 298
+            },
+            "build_hold": {
+              "answer": 0,
+              "input": 3885,
+              "records": 32
+            },
+            "duplicate_text": {
+              "answer": 0,
+              "input": 58,
+              "records": 1
+            },
+            "formal_hold": {
+              "answer": 0,
+              "input": 254,
+              "records": 2
+            }
+          },
+          "license": "MIT",
+          "offer": "b50cd033d41e252cc80ea7a97be594e03a8ec4e21dd4735195155d6fab2b46d0",
+          "packet": "80d11bcaaa06239272daef567a7691fba5beb8df2452c0d9c46fc45078f4ef29",
+          "parser": "7a73145cf942a0983400d1be6c638e388db6c958098e22e671d736019f96ee35",
+          "producer": "43046dfe36bb6b44538a2423f7025cb5f17095f2",
+          "proof_parent": "bbf41de7c1155c8997da872148443a93f03ef051b952a6b2b7530f5e6f199be7",
+          "release": false,
+          "replay": [
+            "57c033ff5ebd4f50459998253e8d339c63c0d3d497b5d6464c1cc12d1ea07d47",
+            "23aa3e1741005c0991ed411c120c0960473ebfe59ca41d53b40e454dba2deec6",
+            "fc8fee2dfc762a9ee07db9a0db8e583ea4f8c52c0e37cfc6dfeb33eab10a12e7",
+            "b340e8c1274fa99f5bf2cb2597a52079367bd150544f7d93c75cbb4adf7ae8a9",
+            "b360e400bc06fe51ea1aa06bb622895299e08d0b4009359c7053fad10a1df96c"
+          ],
+          "retained": 333,
+          "review": "GREEN",
+          "rights": "1d14c15d5f1bba77feca30edbf41579934532ae950338601518f9b606dc46a9a",
+          "rows": "ec78e7b27f09dd4c399753445fe33ffe11e04e1116e47c07d8f79def37e61091",
+          "subset": "55e5032d5cc6832a0b102e6ed4ca8808c816c1941a295a7e10672606e651083a",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 298,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
       }
     },
-    "census": "3c8cded97f7255c2511ee49d784d9444a637ad7085d1f9ee41a0b9712fe83178",
+    "census": "1daad18112c8fc77c9818a6dd5f09b953e11d81e62eece6b3836f07ca64e8b59",
     "teacher": null,
     "modifications": "Original declaration bytes with exact syntax boundary. Remove repeated visible text. Frozen v7 tokenization. Per-file attributed upstream licenses retained in the E graph.",
     "direct_parent": "screened v7, unchanged",
@@ -8683,115 +9079,121 @@
     "weights": null,
     "training_authorization": false,
     "release_approved": false,
-    "shared_declarations": 15446,
-    "pre_holdout_views": "dd9e3ddc5eeafd8b5bd63bde6658592312bacfc46c86d4fa06b5a65e4c9bbbf9",
+    "shared_declarations": 15883,
+    "pre_holdout_views": "507cb7f809eb1dea0095534a147cb9ea44108ecd79cfa4261bd39334cf858dde",
     "previous": {
-      "snapshot": "5c7bdc6b63bdb76cd402862a3cd6a166a9b3350cf77271bb7c3c28ca9fad8b20",
-      "census": "119f9e27c9095a8281a15bbc3587ca47f1cecd403ebf2527b615bb7d80fa57da",
-      "views": "1883a65bffddac91cd664ba8b53d304ea03c9c2ab8389c06feed631867dcd1fa",
-      "revision": "70e3306",
+      "snapshot": "3575a7883c4462f7b9e1e8455ece40b11781e9244872f6d281c5a36d63b268ba",
+      "census": "3c8cded97f7255c2511ee49d784d9444a637ad7085d1f9ee41a0b9712fe83178",
+      "views": "dd9e3ddc5eeafd8b5bd63bde6658592312bacfc46c86d4fa06b5a65e4c9bbbf9",
+      "revision": "78d8cec",
       "previous": {
-        "snapshot": "8a35fa73898f80dd4e14b97b8fc4bdcc37b234cf871ed70f663ab0ee501cae48",
-        "census": "585b150074028b0f5f8fff3528ff6ce1b09d70fe73163b54d12ac0e9b3ae4d00",
-        "views": "2a53257f0d8aa7f6250ff1fd2c644b3f4c2fb5b86403593eecf181b29c06ba82",
-        "revision": "5a5c878",
+        "snapshot": "5c7bdc6b63bdb76cd402862a3cd6a166a9b3350cf77271bb7c3c28ca9fad8b20",
+        "census": "119f9e27c9095a8281a15bbc3587ca47f1cecd403ebf2527b615bb7d80fa57da",
+        "views": "1883a65bffddac91cd664ba8b53d304ea03c9c2ab8389c06feed631867dcd1fa",
+        "revision": "70e3306",
         "previous": {
-          "snapshot": "771444cfa0208fe483b2ce1dd2497b4d9b6478d11fb05d27c23083419ac435b0",
-          "census": "6eaec69b2f6891366834702a210c92a74e95bc134a67846940032328512b6d05",
-          "views": "b19847c4e1a418716d2474ce204e245ea403eae260f1f15f7f854c231a16b30c",
-          "revision": "534f26f",
+          "snapshot": "8a35fa73898f80dd4e14b97b8fc4bdcc37b234cf871ed70f663ab0ee501cae48",
+          "census": "585b150074028b0f5f8fff3528ff6ce1b09d70fe73163b54d12ac0e9b3ae4d00",
+          "views": "2a53257f0d8aa7f6250ff1fd2c644b3f4c2fb5b86403593eecf181b29c06ba82",
+          "revision": "5a5c878",
           "previous": {
-            "snapshot": "b9e2fcfff50913ab275afcdc722db1cea1082149446b4ccdaa75793b654a9305",
-            "census": "1230ab60c73b344f02865445de1c1a61b91bbf980e2e92af80af49063b369808",
-            "views": "7119f4d5c7587908f889a46f59ed87e48c180c497268ae6f7e05dbde7c621361",
-            "revision": "8459885",
+            "snapshot": "771444cfa0208fe483b2ce1dd2497b4d9b6478d11fb05d27c23083419ac435b0",
+            "census": "6eaec69b2f6891366834702a210c92a74e95bc134a67846940032328512b6d05",
+            "views": "b19847c4e1a418716d2474ce204e245ea403eae260f1f15f7f854c231a16b30c",
+            "revision": "534f26f",
             "previous": {
-              "snapshot": "c5b7c2429c579bb1210924b9f804b1abe932dec9aac29b39056db16d6abcd057",
-              "census": "6fe2445545d55ed97080af02a19ab499ae68a572b3d1a7e19b98c2b7e33febac",
-              "views": "c9fd225b20476e57744866a5e26c0a4324fecc713517fc7366168de9b05431cb",
-              "revision": "a2481c4",
+              "snapshot": "b9e2fcfff50913ab275afcdc722db1cea1082149446b4ccdaa75793b654a9305",
+              "census": "1230ab60c73b344f02865445de1c1a61b91bbf980e2e92af80af49063b369808",
+              "views": "7119f4d5c7587908f889a46f59ed87e48c180c497268ae6f7e05dbde7c621361",
+              "revision": "8459885",
               "previous": {
-                "snapshot": "932a3c00abbb8464e5ef351a3d4a0c48bdddb433e2d6d45883444abfa107f566",
-                "census": "c175e4fe95bcdaf10c0139b40fb55db375205e4f5c7da8ee735a665673baffcc",
-                "views": "50b0f8a8ad567d4f031c824ea0edeb14dff9b6234ecfd6c1e43c5dc3fbb28dd2",
-                "revision": "67be744",
+                "snapshot": "c5b7c2429c579bb1210924b9f804b1abe932dec9aac29b39056db16d6abcd057",
+                "census": "6fe2445545d55ed97080af02a19ab499ae68a572b3d1a7e19b98c2b7e33febac",
+                "views": "c9fd225b20476e57744866a5e26c0a4324fecc713517fc7366168de9b05431cb",
+                "revision": "a2481c4",
                 "previous": {
-                  "snapshot": "ad7a2cfe3a472ff38fa3549293692522ce094421abf099bc1c5b3afbc5c820db",
-                  "census": "225619d0a719ea10321522850cf90df1442c05920cda929bf577c456db897b0d",
-                  "views": "9620924fbd4f2957c05e025f991915504560e2ca709fc9ba74847961051f0eea",
-                  "revision": "1b5b06a",
+                  "snapshot": "932a3c00abbb8464e5ef351a3d4a0c48bdddb433e2d6d45883444abfa107f566",
+                  "census": "c175e4fe95bcdaf10c0139b40fb55db375205e4f5c7da8ee735a665673baffcc",
+                  "views": "50b0f8a8ad567d4f031c824ea0edeb14dff9b6234ecfd6c1e43c5dc3fbb28dd2",
+                  "revision": "67be744",
                   "previous": {
-                    "snapshot": "75fb14eb4b98a91ccc9cfb146231fbdb0ad098a7a25fdbb1919945298e6cec1e",
-                    "census": "aee84060308b14eeb1d689d145be05abaf0884717955fc5e7a0b5eabd5c0701c",
-                    "views": "c88ecdb23769f76b862b98b18910acccddd9da3a2339f85758573599473a25dc",
-                    "revision": "46fa677",
+                    "snapshot": "ad7a2cfe3a472ff38fa3549293692522ce094421abf099bc1c5b3afbc5c820db",
+                    "census": "225619d0a719ea10321522850cf90df1442c05920cda929bf577c456db897b0d",
+                    "views": "9620924fbd4f2957c05e025f991915504560e2ca709fc9ba74847961051f0eea",
+                    "revision": "1b5b06a",
                     "previous": {
-                      "snapshot": "7d06c355d5ae0a07d3cb21847ea5026425d97f06e4d4b240b21be0e6558e782c",
-                      "census": "8a786d4450ac07fb180b8f7246f0819c8ea2309f7bc1364dccefe9c48a6c43be",
-                      "views": "a3ce1aed6e0b8b8b1584883428ced4132cbb40b48e6ebd4f86b33075a2f1c924",
-                      "revision": "9ddd6c6",
+                      "snapshot": "75fb14eb4b98a91ccc9cfb146231fbdb0ad098a7a25fdbb1919945298e6cec1e",
+                      "census": "aee84060308b14eeb1d689d145be05abaf0884717955fc5e7a0b5eabd5c0701c",
+                      "views": "c88ecdb23769f76b862b98b18910acccddd9da3a2339f85758573599473a25dc",
+                      "revision": "46fa677",
                       "previous": {
-                        "snapshot": "3987130f74d45113b05c67bfd91e9c725e30fcad5eb303bdf462efaaa8e60c99",
-                        "census": "c11b06b6b7fd9ef9200206a552e3dec57b03d1272f6043890ca67627bf08fdcb",
-                        "views": "c9cf4118e62a44bbb9dfaad9161f27e4ba185ab46ced91668576266bf0b6fbc4",
-                        "revision": "26a187e",
+                        "snapshot": "7d06c355d5ae0a07d3cb21847ea5026425d97f06e4d4b240b21be0e6558e782c",
+                        "census": "8a786d4450ac07fb180b8f7246f0819c8ea2309f7bc1364dccefe9c48a6c43be",
+                        "views": "a3ce1aed6e0b8b8b1584883428ced4132cbb40b48e6ebd4f86b33075a2f1c924",
+                        "revision": "9ddd6c6",
                         "previous": {
-                          "snapshot": "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1",
-                          "census": "41b09f7c655c99de1eb0dfcd4b63683d4ab9abd23713df8cd54716a88ff14205",
-                          "views": "30a13c9e6a12223cea457661393d6f1e7d378191e4c4aa5f12b44f00f6317451",
-                          "revision": "ea048fe",
+                          "snapshot": "3987130f74d45113b05c67bfd91e9c725e30fcad5eb303bdf462efaaa8e60c99",
+                          "census": "c11b06b6b7fd9ef9200206a552e3dec57b03d1272f6043890ca67627bf08fdcb",
+                          "views": "c9cf4118e62a44bbb9dfaad9161f27e4ba185ab46ced91668576266bf0b6fbc4",
+                          "revision": "26a187e",
                           "previous": {
-                            "snapshot": "389055ad26cb8a0212fce57bacb62999ca4627a016b553974d2c4aef596b8e78",
-                            "census": "9620ab1c78126be02aea2ebff044d9ab33d7f519054f6804e4929c162c7e6474",
-                            "views": "3f7d6e95734bdf417c25cd5cec662cd6ce4998273e5e005755275234c9dddd65",
-                            "revision": "c688a06",
+                            "snapshot": "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1",
+                            "census": "41b09f7c655c99de1eb0dfcd4b63683d4ab9abd23713df8cd54716a88ff14205",
+                            "views": "30a13c9e6a12223cea457661393d6f1e7d378191e4c4aa5f12b44f00f6317451",
+                            "revision": "ea048fe",
                             "previous": {
-                              "snapshot": "e247a56075362aba013a738882dd0720921b7a9e8dc9ba87b20d5220f0906eca",
-                              "census": "5bba433710a4dca957ec4239e6f87b3cfe4ca4eff97c4d32d92fb8a76149a145",
-                              "views": "5788e346132302e3620e6e423465ffe91c15345390937051b4d110af59a54b6d",
-                              "revision": "3b50789",
+                              "snapshot": "389055ad26cb8a0212fce57bacb62999ca4627a016b553974d2c4aef596b8e78",
+                              "census": "9620ab1c78126be02aea2ebff044d9ab33d7f519054f6804e4929c162c7e6474",
+                              "views": "3f7d6e95734bdf417c25cd5cec662cd6ce4998273e5e005755275234c9dddd65",
+                              "revision": "c688a06",
                               "previous": {
-                                "snapshot": "bda791e57ff478b79a65bd77637af74aea23288cca0798a5305e575513cb0258",
-                                "census": "cb8fdc91a27306a519e10bc70e640894985672a3fd650caef4d58f8530aa5067",
-                                "views": "344726e2972295991de70f49eb90921af6d5fbf1698f1b41e6c3afda503bc3a8",
-                                "revision": "3e2796c",
+                                "snapshot": "e247a56075362aba013a738882dd0720921b7a9e8dc9ba87b20d5220f0906eca",
+                                "census": "5bba433710a4dca957ec4239e6f87b3cfe4ca4eff97c4d32d92fb8a76149a145",
+                                "views": "5788e346132302e3620e6e423465ffe91c15345390937051b4d110af59a54b6d",
+                                "revision": "3b50789",
                                 "previous": {
-                                  "snapshot": "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb",
-                                  "census": "aaedfa10806dd8207519b9f9b40f95b5831f590e01eca56cf803bbf1d90b0cf9",
-                                  "views": "cb597581e8ef16d371a99a13a275c3b66fb446516da8cec1ebe979a133e5d6b6",
-                                  "revision": "588371a",
+                                  "snapshot": "bda791e57ff478b79a65bd77637af74aea23288cca0798a5305e575513cb0258",
+                                  "census": "cb8fdc91a27306a519e10bc70e640894985672a3fd650caef4d58f8530aa5067",
+                                  "views": "344726e2972295991de70f49eb90921af6d5fbf1698f1b41e6c3afda503bc3a8",
+                                  "revision": "3e2796c",
                                   "previous": {
-                                    "snapshot": "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0",
-                                    "census": "09e24fde4fe8befd5aca6e92b05354f7c51657af4ba7cd6add409571934683c0",
-                                    "views": "5ee11361f6b5bbf362b0e6706e5c189554553b7d485acfd76a9ed251171a49e1",
-                                    "revision": "68aa697",
-                                    "initial_census": "0b53c5a035212c11ecc3d4e646d4be935eeda8f33ea51459369164b781f224b5",
+                                    "snapshot": "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb",
+                                    "census": "aaedfa10806dd8207519b9f9b40f95b5831f590e01eca56cf803bbf1d90b0cf9",
+                                    "views": "cb597581e8ef16d371a99a13a275c3b66fb446516da8cec1ebe979a133e5d6b6",
+                                    "revision": "588371a",
                                     "previous": {
-                                      "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
-                                      "census": "b3958ec46355936d07a1d892186a045595fecfaa2dd057e5019489923a9e99a8",
-                                      "views": "8344e4c9c2772e65ce554efbb85e898c10c41f49494e103dab5d1f42e8f18c71",
-                                      "revision": "fc88561",
-                                      "initial_census": {
-                                        "revision": "3ee72e4",
-                                        "sha256": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14"
-                                      },
+                                      "snapshot": "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0",
+                                      "census": "09e24fde4fe8befd5aca6e92b05354f7c51657af4ba7cd6add409571934683c0",
+                                      "views": "5ee11361f6b5bbf362b0e6706e5c189554553b7d485acfd76a9ed251171a49e1",
+                                      "revision": "68aa697",
+                                      "initial_census": "0b53c5a035212c11ecc3d4e646d4be935eeda8f33ea51459369164b781f224b5",
                                       "previous": {
-                                        "snapshot": "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91",
-                                        "census": "a02c610cc29cdbf507db1ef84cd8c5ff4f9cdad9d84c9568b5cac97bb8bd628c",
-                                        "views": "37c28d99bfe8ae72cb515077186eb8885d6b4398e8a883e125cebcf87c10cc86",
-                                        "revision": "b17d641",
-                                        "initial_census": "a63b15bb11a062d61b16e6839513304cd00e9b29ce42c549ff9c0b924d158c7a",
-                                        "initial_revision": "081d7cd",
+                                        "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
+                                        "census": "b3958ec46355936d07a1d892186a045595fecfaa2dd057e5019489923a9e99a8",
+                                        "views": "8344e4c9c2772e65ce554efbb85e898c10c41f49494e103dab5d1f42e8f18c71",
+                                        "revision": "fc88561",
+                                        "initial_census": {
+                                          "revision": "3ee72e4",
+                                          "sha256": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14"
+                                        },
                                         "previous": {
-                                          "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
-                                          "census": "8ab023fd028d84c21a18faf8784801d9cef99728e8303d9051ed18a63ab74e07",
-                                          "views": "57403bf2fbcd56d62cde702ef81d9c9a5cd16a73ec6af775437ba6c5fe833db3",
-                                          "revision": "2bf52d6",
+                                          "snapshot": "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91",
+                                          "census": "a02c610cc29cdbf507db1ef84cd8c5ff4f9cdad9d84c9568b5cac97bb8bd628c",
+                                          "views": "37c28d99bfe8ae72cb515077186eb8885d6b4398e8a883e125cebcf87c10cc86",
+                                          "revision": "b17d641",
+                                          "initial_census": "a63b15bb11a062d61b16e6839513304cd00e9b29ce42c549ff9c0b924d158c7a",
+                                          "initial_revision": "081d7cd",
                                           "previous": {
-                                            "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
-                                            "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
-                                            "views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b",
-                                            "revision": "c8b54cf"
+                                            "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
+                                            "census": "8ab023fd028d84c21a18faf8784801d9cef99728e8303d9051ed18a63ab74e07",
+                                            "views": "57403bf2fbcd56d62cde702ef81d9c9a5cd16a73ec6af775437ba6c5fe833db3",
+                                            "revision": "2bf52d6",
+                                            "previous": {
+                                              "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
+                                              "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
+                                              "views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b",
+                                              "revision": "c8b54cf"
+                                            }
                                           }
                                         }
                                       }
@@ -11634,6 +12036,476 @@
     "unchanged_chunks": 286,
     "proof_lengths": "fbac4bb8f90dd8119edbd855588a39eeee3c108f90e72f30297b5c8f67051563",
     "registry": "4f2be7ad2aa00b5a59c39fe5d8d68be53523ae2f7d9a315f6c38b9f6aadb4645",
+    "training_authorization": false,
+    "release_approved": false
+  },
+  "definitions_81": {
+    "register": "c3cd9bad6a47eada3f7c3fd26666d03dcba832180ae0910a341ed0e3fa287830",
+    "projection": "2daa4bfe7ed1062ae836a1a11779843ec557221e3b53a6765ddd93c9e1dfe1b5",
+    "returns": {
+      "expansion": {
+        "positive": 117,
+        "bytes": 8174,
+        "sha256": "f402e83b9a1734d1791545016add1e84f4d5a153702161a033a27208a5ee4fab"
+      }
+    },
+    "receipt": "4aba06445e692b0dc32e52b0b1ea5d1279ade4cae45691c03bf863000eee975c",
+    "decisions": "201a31fa073e5a99e87be0a906ade23ec118b769ddf05643c735405551af4523",
+    "outcomes": {
+      "hold": 115,
+      "preliminary": 117
+    },
+    "audit_families": 117,
+    "admitted": 0,
+    "scoring": false,
+    "manual_pairs": 0,
+    "uses": []
+  },
+  "external_81": {
+    "roles": {
+      "proof_foundationexpansion": "b25283aed2cba7e35b6759c1445d9324a48f9fab698994b995e7cfd294f9a043",
+      "proof_foundationpilot": "8fd19ce1889109c2a0787cc89e65f65a9605a49bb8567b2fa1219fa772d445a1",
+      "source_foundationexpansion": "1b4c0c769140d7ee86b54f6df40dca21b53afaa1e28c7708f0ff45bbf034c150",
+      "source_foundationpilot": "48474559f676f05948b326b3389175ef17d6e5995728298e2819c81dd9ed9cef",
+      "proof_axelresearchwide": "5b1b8143cb837f9a6bc5d7f9131630e013057107f23d3bb0229bd60c83f5dc7b",
+      "source_axelresearchwide": "8bd300fd9a2a3816a36df034964ae833d14524ee3b0ed3e1e56b047754f57ce0"
+    },
+    "projects": {
+      "Foundation": {
+        "review": {
+          "decisions": {
+            "foundationexpansion": {
+              "excluded": "788aa08a1fba13475179b0c7f1c110092799f18c5a3c5ab7046dad7c8592582d",
+              "holds": {
+                "build_hold": 218,
+                "lexical_hold": 65,
+                "source_review": 168
+              },
+              "positive": "55a306dfd59a46416fba63a6de6d8e7536b84723dba2b48bb7d2ee2a21bd185d",
+              "ready": 83,
+              "selected": 534
+            },
+            "foundationpilot": {
+              "excluded": "ad5be310d86c152fbe7631c3e8ac695ba5f57fc646deacda0657088c373592be",
+              "holds": {
+                "build_hold": 1,
+                "duplicate_text": 2,
+                "lexical_hold": 8
+              },
+              "positive": "089f2d25e030f8baa44d06fa142449c04366c22e54e8b58ca4ae35627dd56b37",
+              "ready": 56,
+              "selected": 67
+            }
+          },
+          "dependencies": {
+            "held_modules": 1,
+            "license": "37823cdb626011c7f658442954b53cfca18c34c589c5326d4fe307f1158b1145",
+            "metamath": "3e0f5b2a1c83f5966a946c03502de0103a867c719bad6e5bf4f7d5cc6980390c",
+            "modules": 41,
+            "notices": {
+              "Cli": {
+                "license": "MIT",
+                "notice": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
+                "revision": "34f029c3662d55f9d83b8231c636030769aaa555",
+                "uses": []
+              },
+              "LeanSearchClient": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+                "uses": []
+              },
+              "Qq": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+                "uses": []
+              },
+              "aesop": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+                "uses": []
+              },
+              "batteries": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+                "uses": []
+              },
+              "importGraph": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+                "uses": []
+              },
+              "mathlib": {
+                "license": "Apache-2.0",
+                "notice": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+                "revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+                "uses": []
+              },
+              "plausible": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+                "uses": []
+              },
+              "proofwidgets": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+                "uses": []
+              }
+            },
+            "review": "e2137369af6550563af4133a956199a8c7606264bc92aed2474890eef3bd2561",
+            "reviewed_documents": {
+              "AGENTS.md": "dcdc1e6d81f2350678ac0dc849d4ade7e4140b402ffa1efa17010355db6b7317",
+              "CONTRIBUTING.md": "0a63ee7b1e7e1c02511f05c6b1463065bf48ae206d4fbd05b46879200c457e1a",
+              "README.md": "abdac8e9ab3bd87e4bdff4e7b98aa206ea1c88677fbeac80b42b19b944c79bf1"
+            },
+            "signals": "3c9446e00aeb3c9737cfb3b0f44a59b4cc36f57af25ade8cbb90cb5ce35dd3cd",
+            "tree": "a33443d142521db147e102de27e2950113517e15a0366d27bbfae6f63a29416a"
+          },
+          "evidence": {
+            "foundationexpansion": [
+              "d99bcd9df211073bd3026a89cab2ba275dc7dc67c772d96bf43ed3675f26df12",
+              "55f1f0ff85b6d5fef530e1dd04dbe35b3203af108b152272dbd30e88b55d8e50",
+              "83bd2ad05f77317aa258acb21f2ee9daf6f5be66759d7b6c13ab29795c170570"
+            ],
+            "foundationpilot": [
+              "230fd698c857432c137d7066fed387233a9564b1e637f99a69311f480860c98d",
+              "5c6e214ab6d12707bb73476ee7b201742f80fa3f8d990be3a7369bbc3bd87881",
+              "4885f9ebd30cb09a286fd9e87d43bd84e9b4aceaf3b6b9bff2334dd8697f820b",
+              "9b4dae331e88fad47800e349a852aa28267fc0853af4f4a521e5bbb63715017b",
+              "13d1db2c5cb53936313b4b0e636c7e4dd634edfb0c47b2418f86b5d2a40f3efc",
+              "4a12a9eec934a54e524398d219bc9b809c4a03f37e1bb2972a78ca7acd5e33ef"
+            ]
+          },
+          "grants": {
+            "foundationexpansion": "98fd9c67e6ab6d6843f680d2cb3951163efb346d21396425c462f134d722c7f9",
+            "foundationpilot": "247988588c800f9481f707a5a1840a7a0311435d78a7eceb56b4ab9407f055a5"
+          },
+          "lanes": {
+            "a": "d99bcd9df211073bd3026a89cab2ba275dc7dc67c772d96bf43ed3675f26df12",
+            "b": "55f1f0ff85b6d5fef530e1dd04dbe35b3203af108b152272dbd30e88b55d8e50",
+            "owner": "83bd2ad05f77317aa258acb21f2ee9daf6f5be66759d7b6c13ab29795c170570"
+          },
+          "license": "Apache-2.0",
+          "project": "Foundation",
+          "release": false,
+          "reports": {
+            "a": {
+              "admitted": 0,
+              "build": "6574dfd3ed772ef99aab057a95d7dbfc6beee807ae1c9d0d621bf5e3418135ac",
+              "coverage": {
+                "foundationexpansion": {
+                  "build_hold": 218,
+                  "hold_pipe": 65,
+                  "lexical_pass": 251
+                }
+              },
+              "engine": "97e5fd6e0cbe01a9fac20b8317d82986a850e0feeac365e34ba9bbc54a069531",
+              "files": 37,
+              "finished": true,
+              "grants": {
+                "foundationexpansion": "98fd9c67e6ab6d6843f680d2cb3951163efb346d21396425c462f134d722c7f9"
+              },
+              "lane": "a",
+              "outcomes": {
+                "ok": 37
+              },
+              "passed": 251,
+              "project": "Foundation",
+              "receipt": "cf3c958fd506124f297c481d97d72b2722e8d7e73d596a0a61118acc28f8c023",
+              "selected": 534,
+              "submitted": 251,
+              "uses": []
+            },
+            "b": {
+              "admitted": 0,
+              "build": "6574dfd3ed772ef99aab057a95d7dbfc6beee807ae1c9d0d621bf5e3418135ac",
+              "coverage": {
+                "foundationexpansion": {
+                  "build_hold": 218,
+                  "hold_pipe": 65,
+                  "lexical_pass": 251
+                }
+              },
+              "engine": "7eb960cfc88f16c540fb50b2ba3919c548d1cd15af5f313cb603029880b489d4",
+              "files": 37,
+              "finished": true,
+              "grants": {
+                "foundationexpansion": "98fd9c67e6ab6d6843f680d2cb3951163efb346d21396425c462f134d722c7f9"
+              },
+              "lane": "b",
+              "outcomes": {
+                "ok": 37
+              },
+              "passed": 251,
+              "project": "Foundation",
+              "receipt": "2d417538af01d9a5fed78d27b240f5139a60dee5ce94518b2229fe2a4be66f58",
+              "selected": 534,
+              "submitted": 251,
+              "uses": []
+            },
+            "owner": {
+              "admitted": 0,
+              "build": "6574dfd3ed772ef99aab057a95d7dbfc6beee807ae1c9d0d621bf5e3418135ac",
+              "coverage": {
+                "foundationexpansion": {
+                  "build_hold": 218,
+                  "hold_pipe": 65,
+                  "lexical_pass": 251
+                }
+              },
+              "engine": "206c32886dd4d001813adb52ee0938e5f9a7a44e543a56cd598e735d389fe2cd",
+              "files": 37,
+              "finished": true,
+              "grants": {
+                "foundationexpansion": "98fd9c67e6ab6d6843f680d2cb3951163efb346d21396425c462f134d722c7f9"
+              },
+              "lane": "owner",
+              "outcomes": {
+                "ok": 37
+              },
+              "passed": 251,
+              "project": "Foundation",
+              "receipt": "72c4afe5dbc897404151e7be36c459c521c158fd0c2697d35c00e2a300260fb1",
+              "selected": 534,
+              "submitted": 251,
+              "uses": []
+            }
+          },
+          "teacher": null,
+          "training": false,
+          "uses": []
+        },
+        "claims": "19b6a9d91794563ea142c47bdd1fdbbbce0b3dc5c9839cdbffbc3ee8e89f5cc1",
+        "exports": "9466527e37b90f3116ceb50352e70738546dbd16003d09396f28fcacfc5d3a2c"
+      },
+      "MathResearch": {
+        "review": {
+          "decisions": {
+            "axelresearchwide": {
+              "excluded": "5f44ea5dd54e939d70e8f542c97984ce4d2dce49d271b443b78f452bc6db8ecc",
+              "holds": {
+                "build_hold": 32,
+                "duplicate_text": 1,
+                "formal_hold": 2
+              },
+              "positive": "a622eed9f109117100e41f1ccf81b4b62c50c7931cf5e9a34c9719e8ad8553f0",
+              "ready": 298,
+              "selected": 333
+            }
+          },
+          "dependencies": {
+            "held_modules": 0,
+            "license": "9826cc7b61d70e0bad7e938c5d1b049c29ece942368c325abe2d1def1afbdc0a",
+            "modules": 879,
+            "notices": {
+              "Cli": {
+                "license": "MIT",
+                "notice": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
+                "revision": "7802da01beb530bf051ab657443f9cd9bc3e1a29",
+                "uses": []
+              },
+              "LeanSearchClient": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+                "uses": []
+              },
+              "Qq": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "707efb56d0696634e9e965523a1bbe9ac6ce141d",
+                "uses": []
+              },
+              "aesop": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "7152850e7b216a0d409701617721b6e469d34bf6",
+                "uses": []
+              },
+              "batteries": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "756e3321fd3b02a85ffda19fef789916223e578c",
+                "uses": []
+              },
+              "importGraph": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "48d5698bc464786347c1b0d859b18f938420f060",
+                "uses": []
+              },
+              "mathlib": {
+                "license": "Apache-2.0",
+                "notice": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+                "revision": "8a178386ffc0f5fef0b77738bb5449d50efeea95",
+                "uses": []
+              },
+              "plausible": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "83e90935a17ca19ebe4b7893c7f7066e266f50d3",
+                "uses": []
+              },
+              "proofwidgets": {
+                "license": "Apache-2.0",
+                "notice": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                "revision": "3c52dee17f0cd89c1ec14de78920d1bdaa3d26b3",
+                "uses": []
+              }
+            },
+            "review": "b340e8c1274fa99f5bf2cb2597a52079367bd150544f7d93c75cbb4adf7ae8a9",
+            "reviewed_documents": {
+              "README.md": "7c0adf0756b16fb69b3f57e472d76e921922d2c8280abb721df388669d654000",
+              "formal/README.md": "a04b8e5e7880a58d92b739c1ed5e4f5df4910572b91639c0decca6949a23991f"
+            },
+            "tree": "cba3f4222599076e421dc098169549b248068386611a32b175b4bac8ffdafce8"
+          },
+          "evidence": {
+            "axelresearchwide": [
+              "57c033ff5ebd4f50459998253e8d339c63c0d3d497b5d6464c1cc12d1ea07d47",
+              "23aa3e1741005c0991ed411c120c0960473ebfe59ca41d53b40e454dba2deec6",
+              "fc8fee2dfc762a9ee07db9a0db8e583ea4f8c52c0e37cfc6dfeb33eab10a12e7"
+            ]
+          },
+          "grants": {
+            "axelresearchwide": "b8f9058adb39d5a6f3cf338ebd1bea9f45cecb6af34215f81e065a17270116bb"
+          },
+          "lanes": {
+            "a": "57c033ff5ebd4f50459998253e8d339c63c0d3d497b5d6464c1cc12d1ea07d47",
+            "b": "23aa3e1741005c0991ed411c120c0960473ebfe59ca41d53b40e454dba2deec6",
+            "owner": "fc8fee2dfc762a9ee07db9a0db8e583ea4f8c52c0e37cfc6dfeb33eab10a12e7"
+          },
+          "license": "MIT",
+          "project": "MathResearch",
+          "release": false,
+          "reports": {
+            "a": {
+              "admitted": 0,
+              "build": "560fabbcf5a908d8a319568e0c9eaf9358334487a347156b6769f6c6ac3c3038",
+              "coverage": {
+                "axelresearchwide": {
+                  "build_hold": 32,
+                  "lexical_pass": 301
+                }
+              },
+              "engine": "68acbc3a65a9ec193ed3e6192f497939bff37facac5bf1d23016cee29dfe8a51",
+              "files": 206,
+              "finished": true,
+              "grants": {
+                "axelresearchwide": "b8f9058adb39d5a6f3cf338ebd1bea9f45cecb6af34215f81e065a17270116bb"
+              },
+              "lane": "a",
+              "outcomes": {
+                "ok": 206
+              },
+              "passed": 301,
+              "project": "MathResearch",
+              "receipt": "3925ad465d86b3bee10bf46559afd36f0a93caba1a532f41de1473902e82d628",
+              "selected": 333,
+              "submitted": 301,
+              "uses": []
+            },
+            "b": {
+              "admitted": 0,
+              "build": "560fabbcf5a908d8a319568e0c9eaf9358334487a347156b6769f6c6ac3c3038",
+              "coverage": {
+                "axelresearchwide": {
+                  "build_hold": 32,
+                  "lexical_pass": 301
+                }
+              },
+              "engine": "e11ef6eac2de1f2c28bc5c60194d8e265a2e752eb4a62f6ce4212127d5a6e82f",
+              "files": 206,
+              "finished": true,
+              "grants": {
+                "axelresearchwide": "b8f9058adb39d5a6f3cf338ebd1bea9f45cecb6af34215f81e065a17270116bb"
+              },
+              "lane": "b",
+              "outcomes": {
+                "ok": 206
+              },
+              "passed": 301,
+              "project": "MathResearch",
+              "receipt": "eddd6fa55babfd15251fc6444c9e42b0b3558f964961517d0375c8f3630af117",
+              "selected": 333,
+              "submitted": 301,
+              "uses": []
+            },
+            "owner": {
+              "admitted": 0,
+              "build": "560fabbcf5a908d8a319568e0c9eaf9358334487a347156b6769f6c6ac3c3038",
+              "coverage": {
+                "axelresearchwide": {
+                  "build_hold": 32,
+                  "lexical_pass": 301
+                }
+              },
+              "engine": "95ef3d2fe1515d1c99414cb1826a870c7f8e80edafba1d019ff8599180e57751",
+              "files": 206,
+              "finished": true,
+              "grants": {
+                "axelresearchwide": "b8f9058adb39d5a6f3cf338ebd1bea9f45cecb6af34215f81e065a17270116bb"
+              },
+              "lane": "owner",
+              "outcomes": {
+                "ok": 206
+              },
+              "passed": 301,
+              "project": "MathResearch",
+              "receipt": "04e61916001c34272b66b8ded7583cd6d85d39d42d6ea8d05066ea5a7a07fbc9",
+              "selected": 333,
+              "submitted": 301,
+              "uses": []
+            }
+          },
+          "teacher": null,
+          "training": false,
+          "uses": []
+        },
+        "claims": "b360e400bc06fe51ea1aa06bb622895299e08d0b4009359c7053fad10a1df96c",
+        "exports": "9d726c2c4e444e457c59e099a6fa83d77f093fc1edd94a9f6b5211a994b00fd3"
+      }
+    },
+    "registry": "6343e28ac7cc4b99391427e6eb829bac93fe758d578f588c62735d8313aae5c1",
+    "software": {
+      "legacy_build.py": "e4834062b9ebc99082a758b0ebc6bee378c988b7e81cba135d5306a915dfc112",
+      "axel_review.py": "36729bb3a91222cdfab7f33a1876b5700fb3d7264b6948be2fcce8b74df9626d",
+      "extended_link.py": "9a0c7d3e4ace39eb3b9a22953f3c5ad290b5afe71caa4fb6c1e9684e4e208abd",
+      "released_export.py": "506d7a6da86ba48f6d0f614dbf6cae3f97d863ad4787e36ae3fa6aac8c5347df",
+      "breadth_grants.py": "3499eb840a6eb16fea92d904dc92119c016ee4e171e4374dfffab6a3eeff8029",
+      "extended_command.py": "92715f3b524f8de360f37fb864afa572e52429380a3076ac4ffbbf891216659e",
+      "paired79.py": "a2d9275c8664a9291a281f821c38d0e5d89ba911bfe732e3d8d92b8284923bfe",
+      "expansion.py": "9918d7426d5d30e981e45e8481d469ad7677616424eb0155dfec7803c66b16b9",
+      "axel_replay.py": "78be38dce6fa9d794acc0174f7b5e81adb4b6bd980ad02a35d250c92a2dae040",
+      "axel_build.py": "096e869993c277921ab8935eeccc3805133bb26b2e72d52fc29eebfe20598092",
+      "project_owner.py": "5312f83be0c9ab77da9fa23141c97a664fa3caa23f93bec85334419ad84b92dd",
+      "math_research.py": "b1d5dae643835ee30a9c31a10163fbac1dc1656ff792d969b0b8da009026e906",
+      "notation_check.py": "d5b7088946572e0e2af8f3925e4eee7fb45130af564ff1db8f6684f1510970da",
+      "foundation_notation.py": "b914c1aba30729bd1bf5f8165f38505a2788c138489af0f39dd5be669f1f848d",
+      "foundation_definitions.py": "a244b4ddbfd8c731b34f67935d8e3bc058f97a869a93df668a7a5b19119e3c50",
+      "foundation_expansion.py": "0556381fff94e3880b7ee0d6ca4583b4359f3276defb87c4840ad2243dfb583b",
+      "paired81.py": "a9eb6db94de89db8008cac5c485c6bcd8d3ac376e12befb2f868068a8d831439",
+      "replay81.py": "e6748bf62e2311d287628fe0442d5df7a4bff3ca827d8f3949f92ebdbcaef53a",
+      "review81.py": "8b3acb2e3f1a8e7e2e5a2969c45a161e5f7402a57ad393726b8ce3df00455ea6"
+    },
+    "export_review_source": {
+      "review81.py_with_extra_final_newline": "eb01a64914015328cefeb4940bec61f9408ac3644561ddf45aeb27b69f3449a3"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "teacher": null,
+    "training": false,
+    "release": false
+  },
+  "paired_repack_81": {
+    "unchanged_chunks": 290,
+    "proof_lengths": "7898e2705c20d872634dd14cddbc7be0fdc9410eb1726ea66db090587a28672f",
+    "registry": "7b43369ff7cf398a5020a0e52fbf64af77532187b3a0f7928e4207ea1b27ecc3",
     "training_authorization": false,
     "release_approved": false
   }

@@ -1,3 +1,9 @@
+## 22 December 2026 · After Foundation and MathResearch wide
+
+1. Keep ff6126ff immutable. Reconcile the [breadth worker](OPERATIONS.md) and continue only uncompleted modules under the same guarded plan. Recheck the incoming paired grants against screening31, compiler identity, provenance and lexical, dual replay, ownership and formal gates. Preserve the 19 initial dependency holds.
+2. Reproduce the [Foundation credit diagnostic](https://github.com/plumsirawit/learned-variable-recurrence/blob/adc32e5/reports/track_e/credit82.json) locally. Check exact credited declaration identities, compiled uses through types and available values, unresolved references and actual visible bytes. Keep unresolved code or terms out. Require new grant and snapshot commitments for any change in eligible roles.
+3. Reconcile the 117 definition requests separately and screen any future AlphaCentauri projection through isolated custody. No credit for preliminary handles, repeated text, pending proofs or extra roles.
+
 ## 22 December 2026 · After MathResearch
 
 1. Preserve 3575a788 and its independent readback. Verify incoming screening29 grants separately from the two completed MathResearch cohorts. Keep prior selection and failure evidence fixed.

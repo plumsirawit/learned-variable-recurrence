@@ -147,6 +147,9 @@ def paths(label):
             "axeloverlapswide",
             "axelresearchexpansion",
             "axelresearchvolume",
+            "axelresearchwide",
+            "foundationexpansion",
+            "foundationpilot",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")

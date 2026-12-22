@@ -8,6 +8,7 @@ from features import encode, features, file_hash, finish, h, seal, sealed
 
 manifest = file_hash("/definitions")
 counts = {
+    "2daa4bfe7ed1062ae836a1a11779843ec557221e3b53a6765ddd93c9e1dfe1b5": 232,
     "5949dbab62335c69f9cd26c537fd7f7fe5d9cfcdb113f54e6ae7168aceda5736": 10,
     "b068149e26390a1c96b419cef380d7835620e55358a90171b41683e39cffc27c": 1154,
     "a5ff8e09dea94bd14374d5dfd7c36355c125762964337777369d0d0d36498039": 24,

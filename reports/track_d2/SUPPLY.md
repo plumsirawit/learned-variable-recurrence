@@ -1,6 +1,19 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/02ce4ab/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/6f15212/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · Foundation and MathResearch wide
+
+**ff6126ff** contains 3,910,537 dense formal content positions in 40,512 source records, 52,490 structural families, 27,927 whole proofs, 23,799 distinct answers and 1,390,364 answer positions before EOS. Both copies give 1,418,291 supervised labels including EOS. Structural families are a proxy for diversity. Twenty new proofs reuse answer text within the new or prior supply.
+
+| Original environment | Selected | Replayed and owned | Added proofs | Added content | Of which answers |
+|---|---:|---:|---:|---:|---:|
+| Foundation pilot | 67 | 58 | 56 | 4,381 | 2,115 |
+| Foundation expansion | 534 | 251 | 83 | 6,727 | 2,804 |
+| MathResearch wide | 333 | 301 | 298 | 31,532 | 15,504 |
+| Total | 934 | 610 | 437 | 42,640 | 20,423 |
+
+The 15,883 external proofs share 2,035,006 positions with dense source. Count them once. No added definitions, transitions, synthetic or teacher credit. At this point 6,089,463 further eligible positions would reach 10M. The supply rate depends on upstream overlap, supported imports and rights, so a single append gives no reliable arrival date. [Updated study](PROGRESSIVE.md).
 
 ## 22 December 2026 · MathResearch
 

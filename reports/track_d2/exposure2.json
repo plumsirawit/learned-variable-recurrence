@@ -1751,6 +1751,22 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "axelresearchbreadth": {
+      "receipt": "2c67a40d09a9f198ba541b261815935340ee99e74eb826f2d25a8d870d1243a5",
+      "candidate": "34f45ef8f78ded156e7343c1447929568f034717c7d212b3d83b59a6e894335c",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 3893,
+          "screen_negative": 349
+        }
+      },
+      "negative_families": 349,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -1769,6 +1785,9 @@
     },
     "additional100": {
       "proof_supervision": 534
+    },
+    "additional101": {
+      "proof_supervision": 349
     },
     "additional11": {
       "all_base_matches": 176,
@@ -5485,6 +5504,72 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    {
+      "job": "definition81_a",
+      "task": "definition_tokens",
+      "start_utc": "2026-12-22T13:13:03+00:00",
+      "end_utc": "2026-12-22T13:13:05+00:00",
+      "exit": 0,
+      "audit": "f7a4e43192f653d1ff3029e3924b1344803fabf6823df067cb31d106ac984b7c",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "definition81_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T13:13:05+00:00",
+      "end_utc": "2026-12-22T13:13:19+00:00",
+      "exit": 0,
+      "audit": "60154423a9c959063d71aa3b5ddabfa783a38eca8f62cce836cf70d07f005e1d",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "axelresearchbreadth_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T13:26:38+00:00",
+      "end_utc": "2026-12-22T13:26:46+00:00",
+      "exit": 0,
+      "audit": "98e200ec47f7e353d3e103757763c278e24564d0313bee1718b7f3d41d06f263",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "axelresearchbreadth_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T13:26:46+00:00",
+      "end_utc": "2026-12-22T13:27:10+00:00",
+      "exit": 0,
+      "audit": "2f0d433eb011ee2d81785a2e41585116100817ef0aa74035b3a4198bd789fa83",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "eightytwo_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T13:27:10+00:00",
+      "end_utc": "2026-12-22T13:27:15+00:00",
+      "exit": 0,
+      "audit": "d77f852b8e4f9aedb94d3cd8cd4ae0869a880885e089dcf1234cfc26f7060476",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "eightytwo_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T13:27:15+00:00",
+      "end_utc": "2026-12-22T13:27:18+00:00",
+      "exit": 0,
+      "audit": "b45d85440128fe8f3bbe72af2688074b976629085d9ec851b00f86555d65b472",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   ],
   "synthetic_first": {
@@ -5625,6 +5710,28 @@
       "hold": 10
     },
     "audit_families": 0,
+    "admitted": 0,
+    "scoring": false,
+    "manual_pairs": 0,
+    "uses": []
+  },
+  "foundation_definitions": {
+    "register": "c3cd9bad6a47eada3f7c3fd26666d03dcba832180ae0910a341ed0e3fa287830",
+    "projection": "2daa4bfe7ed1062ae836a1a11779843ec557221e3b53a6765ddd93c9e1dfe1b5",
+    "returns": {
+      "expansion": {
+        "positive": 117,
+        "bytes": 8174,
+        "sha256": "f402e83b9a1734d1791545016add1e84f4d5a153702161a033a27208a5ee4fab"
+      }
+    },
+    "receipt": "4aba06445e692b0dc32e52b0b1ea5d1279ade4cae45691c03bf863000eee975c",
+    "decisions": "201a31fa073e5a99e87be0a906ade23ec118b769ddf05643c735405551af4523",
+    "outcomes": {
+      "hold": 115,
+      "preliminary": 117
+    },
+    "audit_families": 117,
     "admitted": 0,
     "scoring": false,
     "manual_pairs": 0,
