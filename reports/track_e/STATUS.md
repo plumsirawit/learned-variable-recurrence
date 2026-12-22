@@ -956,3 +956,17 @@ Reproduce under the CPU guard with foundation_expansion.recover and dependency, 
 Reviewed [b84ee82](https://github.com/plumsirawit/proto-lean-corpus/commit/b84ee82). Acknowledged the producer's Batteries file versus object hash explanation. Both grant deliveries passed transport, original source and paired commitment checks, 16 objects and 18,498,714 bytes. [Receipt](intake81.json). The isolated Foundation build now matches 99 of 148 modules, including 30 reused and 69 additional matches. Only eight exact source hashes received targeted notation, documentation or import-free exceptions. All 25 additional supported pilot proofs matched in both replays and compiled ownership, now 58 of 67 under verification. The broader Foundation grant has 251 submissions in 37 locally supported files, with 65 lexical and 218 dependency holds. No relaxation for arbitrary syntax, unresolved dependency closures or unverified outputs.
 
 Three bounded MathResearch verification workers started at 13:15 UTC. First Foundation pass finished, second started 13:16 UTC followed by ownership on the same seven cores. Four jobs at most, 28 cores. No GPU worker. No training, scoring, release or admission yet. Frozen D2 remains at 3,867,897 positions. Scheduler confirmed 13:07 UTC, next opportunity 13:37 UTC subject to overlap and early stops.
+
+### 22 December 2026 · 13:21 UTC · Export agreement
+
+Two independent exports agreed on 437 proofs and source records, 42,640 dense content positions including 20,423 answer positions before cross-offer deduplication. All four replays and both ownership passes finished. [Lineage](lineage.json) binds original environments, F2, GREEN source licenses and notices separately for each objective.
+
+| Cohort | Selected | Passed both replays and ownership | Eligible before append | Disposition of remaining selections |
+|---|---:|---:|---:|---|
+| Foundation pilot | 67 | 58 | 56 | 8 lexical, 1 build, 2 duplicate |
+| Foundation expansion | 534 | 251 | 83 | 65 lexical, 218 build, 168 source review |
+| MathResearch wide | 333 | 301 | 298 | 32 build, 2 formal, 1 duplicate |
+
+The pilot combines two disjoint checks. Original Foundation terms and the [Metamath attribution](https://us.metamath.org/mpeuni/fv3.html) were checked against the pinned grant, [terms](https://us.metamath.org/copyright.html) and exact source records. Preserve the Norman Megill credit. Two additional project imports credit external discussions. Keep their dependent proofs outside the candidate pending evidence on code reuse. No unverified expansion of license scope. The Batteries serialization explanation is producer evidence. The locally verified subset imports no OpenPrivate module.
+
+Reproduce on this revision with the shared CPU guard. Use foundation_expansion and foundation_build from the prior procedure, foundation_notation.build with the original 30-module inventory, notation_check.run on each incremental pilot lane, paired81.selected on each published pair, and replay81.run on each project and lane. Keep the finished summary under dual81-{project}-{lane}.json. Run review81.export separately for c and d against the pinned formal filter and screened tokenizer. Verify each cohort’s role ancestry through the two project reports. Both E and D2/F suites passed, 106 and 116 tests. All workers finished. No GPU jobs or automatic successors. Next reconcile D2 cross-offer duplicates, then the separate definition grant. Scheduler confirmed 13:07 UTC, next opportunity 13:37 UTC subject to earlier stops. No training, scoring or release.
