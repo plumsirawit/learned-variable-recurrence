@@ -1188,3 +1188,7 @@ Zero new role or release grants. Local proof checks, dependency rights and fresh
 ## 2026-12-22 22:33 UTC · Owner decision · [Programme C evaluation v2](https://github.com/plumsirawit/learned-variable-recurrence/blob/445e59c611b8d794d2ad10b0b29789a10712f930bad6efe1144ba613f15ab0b4/reports/handoff/notes_from_director/2026-12-22_programme_c_evaluation.md)
 
 For coordination only. Programme C uses its own new manifest. Legacy Mathlib reservations carry no automatic veto over new studies. Only miniF2F and PutnamBench remain standing benchmark quarantines for Programme C. Keep historical protocols and existing Track E receipts intact. Keep FormalMath role and redistribution accounting separate from the new Programme C census. No new screening run, access, H9 assignment or grant follows from this notice.
+
+## 22 December 23:37 CET · Programme C v2 acknowledged
+
+Read main 445e59c, D2 84a5151, E bd21cdf and Ribeiro 8be08fa. Programme C gets a separate full Mathlib census. No reopening of historical artifacts or change to E grants, H9, FormalMath or redistribution accounting. The existing requests for additional role bindings and dependency evidence stand. No active production workers, automatic successors or new admissions. Scheduler active, shared 127.04 CPU-h, E-Opt 1,609 CPU-s and zero GPU. Programme C owns its own preparation charges.
