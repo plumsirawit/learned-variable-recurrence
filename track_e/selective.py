@@ -19,19 +19,26 @@ DOMAIN_DRAFT = "7a0a0e7c4ea51df983a0ef3bcd6c926b6e6698c1de8e75ed76f57968838da0c4
 
 
 LONG_RESULTS = {
+    "extralane5": "a317986c8f5a95e6703d71e1ca25f963e8b61af5b026466ece2d19fb003316c8",
     "distlongpilot": "bef328e7d5b49cf8a8d0063a67c0f6547214a0e7444825d911c2dcf58d5aaee9",
     "distlongb": "5b828888e862d987349f5b990f86c91969535e56df03054469b836e8f2dcf71d",
 }
 
 
+def distribution_profile(label):
+    if label in dist.EXTRA_SLOTS:
+        return 10, dist.EXTRA_REGISTER, dist.EXTRA_EVIDENCE, "p", 16, dist.EXTRA_SLOTS
+    check(label in dist.LONG_SLOTS)
+    return 7, dist.LONG_REGISTER, dist.LONG_EVIDENCE, "m", 13, dist.LONG_SLOTS
+
+
 def long_draft(private, label):
+    _, register, evidence, _, _, _ = distribution_profile(label)
     for copy in ("a", "b"):
         folder = private / f"{label}_{copy}"
         check(not any((folder / f).exists() for f in ("STOP", "REVOKED")))
         result = pinned(folder / "result.json", LONG_RESULTS[label])
-        check(
-            result["register"] == dist.LONG_REGISTER and result["evidence"] == dist.LONG_EVIDENCE
-        )
+        check(result["register"] == register and result["evidence"] == evidence)
         check(not result["uses"] and result["admitted"] == 0)
         audit = pinned(folder / "receipt.json", result["replay"])
         check(audit["tool"] == REPLAY and audit["profile"] == label + "-draft")
@@ -47,14 +54,19 @@ def long_draft(private, label):
 
 def selection(private, accepted, label):
     reports = Path(__file__).resolve().parents[1] / "reports/track_e"
-    if label in dist.LONG_SLOTS:
-        reg = pinned(reports / "screening7.json", dist.LONG_REGISTER)[label]
+    if label in LONG_RESULTS:
+        number, register, evidence, letter, index, slots = distribution_profile(label)
+        reg = pinned(reports / f"screening{number}.json", register)[label]
         result, ids = long_draft(private, label)
-        archive = ej.archive(private / "evidence_m", dist.LONG_EVIDENCE, "crosswalk13.json.xz", 2)
+        archive = ej.archive(
+            private / ("evidence_" + letter), evidence, f"crosswalk{index}.json.xz", len(slots)
+        )
         (cohort,) = [c for c in archive if c["batch"] == reg["offer"]["batch_id"]]
-        slot = dist.LONG_SLOTS[label]
+        slot = slots[label]
         allowed = screen_subset.load(
-            accepted / label, private / f"screening2/additional{slot}.json", reg
+            accepted / domains.WAVE_ALIASES.get(label, label),
+            private / f"screening2/additional{slot}.json",
+            reg,
         )
         check(len(allowed) == len(ids) == reg["retained"] and not reg["uses"])
         return result["replay"], ids, reg, cohort, allowed
@@ -63,6 +75,7 @@ def selection(private, accepted, label):
         slot = 0
     else:
         profiles = [
+            (9, domains.FRONT, domains.FRONT_EVIDENCE, 34, domains.FRONT_DRAFT, "front", "front"),
             (5, domains.REGISTER, domains.EVIDENCE, 9, DOMAIN_DRAFT, "domains", "domain"),
             (6, domains.WAVES, domains.WAVE_EVIDENCE, 15, domains.WAVE_DRAFT, "waves", "wave"),
             (8, domains.MID, domains.MID_EVIDENCE, 31, domains.MID_DRAFT, "mid", "mid"),
@@ -131,7 +144,7 @@ def run(base, private, accepted, frontier, out, vocab, label="fields"):
     count = reg["offer"]["roles"]["proof_supervision"]
     check(count == len(c["strict"]) and m["counts"]["proof"] == count)
     sources = grants(g, m, c, pins["offer"])
-    if label in dist.LONG_SLOTS:
+    if label in LONG_RESULTS:
         root = base / "lean-4.37.0-rc2-linux"
         trusted = set()
         origin, revision = "leanprover/lean4", "97c12b4b3a30da846df0acb6ea9bedffa21428ea"

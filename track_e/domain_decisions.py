@@ -6,7 +6,7 @@ import os
 import sys
 
 from .digest_offer import check, pin
-from .domain_replay import REGISTER, WAVES, WAVE_DRAFT, MID, MID_DRAFT
+from .domain_replay import REGISTER, WAVES, WAVE_DRAFT, MID, MID_DRAFT, FRONT, FRONT_DRAFT
 from .original import pinned, profile
 from .selective import DOMAIN_DRAFT, long_draft, dist
 
@@ -81,6 +81,20 @@ def reconcile(private, group="domain"):
         reg = pinned(reports / "screening7.json", dist.LONG_REGISTER)
         check(reg.keys() == dist.LONG_SLOTS.keys())
         records, grants = 53, 4
+    elif group == "extra":
+        producer = "c12aa4ec5a289ef05f2935592646b76b79978937"
+        reg = pinned(reports / "screening10.json", dist.EXTRA_REGISTER)
+        check(reg.keys() == dist.EXTRA_SLOTS.keys())
+        records, grants = 19, 2
+    elif group == "front":
+        register, replay = FRONT, FRONT_DRAFT
+        producer = "c12aa4ec5a289ef05f2935592646b76b79978937"
+        reg = pinned(reports / "screening9.json", register)
+        draft = pinned(
+            private / "front_a/result.json",
+            "0200b2d08c9f679ab6e89f1c8a65103f06097d2e0e4c1be2b603544c4443967b",
+        )
+        records, grants = 4, 2
     elif group == "mid":
         register, replay = MID, MID_DRAFT
         producer = "63a812919dd4e78feda09182b26661ce48f6c7f1"
@@ -108,14 +122,14 @@ def reconcile(private, group="domain"):
             "17e3296c9678575a2c4882df2d83346d0275fb104caa7197cfc573d5015bc777",
         )
         records, grants = 92, 10
-    if group != "long":
+    if group not in ("long", "extra"):
         check(draft["register"] == register and draft["replay"] == replay)
     entries = {}
     seen = set()
     for label, entry in reg.items():
         if not entry["retained"]:
             continue
-        if group == "long":
+        if group in ("long", "extra"):
             result, _ = long_draft(private, label)
             replay = result["replay"]
             expected = result["inventory"]["replayed"]

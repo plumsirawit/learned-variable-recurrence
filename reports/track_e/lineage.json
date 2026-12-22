@@ -3621,5 +3621,233 @@
       }
     },
     "loader": "8306e6fc0de3c98c4d3a6ea5da22cd90ad35412e772898b192a0d9a12356a197"
+  },
+  "proof_frontorder0": {
+    "manifest": "128a8e26db9db3112d41a8a2b9219b7aff1d770407a7ab628c6e8d1c392a523f",
+    "decision": {
+      "admitted": 4,
+      "audit": "2e0ee29b043f7e242b20920a68181144465324e651956685b158d2991ca17547",
+      "batch": "e-original-frontorder0-20261221-01",
+      "files": {
+        "ancestry.jsonl": "33e959892ab3964a890258dcb7fd20c708e82f717b24530e00f7e4828d5e08a8",
+        "direct.jsonl": "f8fab60e6b0bbf77cf8333c890745cd9a4a4e4af1d188f18bb33827753cfa85b"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 166,
+          "input": 158,
+          "records": 4
+        }
+      },
+      "offer": "8f10fc7dd2784d4fdd519c02c0ea1303883b026f2d2f5d26ed8094d69a7bedfa",
+      "parser": "82063430412df2491be9aac96ae551c1811af97aa3058f506484ca692f5ea997",
+      "producer": "c12aa4ec5a289ef05f2935592646b76b79978937",
+      "proof_parent": "8f10fc7dd2784d4fdd519c02c0ea1303883b026f2d2f5d26ed8094d69a7bedfa",
+      "release": false,
+      "replay": "0f797caf1340f1e5a4002be4e4ce2c8e1ffa6f7c9c170e37bcac2e4253858fbf",
+      "retained": 4,
+      "review": "GREEN",
+      "rights": "2e50d74c2f58c6eb3b362e942757ba17236639db6a1aad57e3e51ba790cb17be",
+      "rows": "fecdf871f559e976f52ad6ac1405fa9e322da36329eddf21a7c210679b02fd69",
+      "subset": "5eae5f17b1168129dfd04676b5cf691061f22ab2d9fe5a5063675b82d9145192",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 4,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "c12aa4e",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "source_frontorder0": {
+    "manifest": "edf344bac136cc489fb2ac6f55eb9e96503dd98462abfe3159412ae1fac72923",
+    "decision": {
+      "admitted": 4,
+      "audit": "874259c6235aceeda8770748e26ed30402afc628657af6b9ba384f23b983f032",
+      "batch": "e-source-frontorder0-20261221-01",
+      "files": {
+        "ancestry.jsonl": "f28663afcc586409b20c1d560655e23fb8f5f2021974d2051a22302cb881d267",
+        "direct.jsonl": "44986d6af80abb197d0b57afdb1b805965a9b9ae83aaf071671b49f97d501922"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 324,
+          "records": 4
+        }
+      },
+      "offer": "b2dc05a7e267956bad22cee2c3e39bfbecd4691c923a14bc4cb21c85d734abbe",
+      "parser": "11344a705812289f009ab871e02715ff7593d96715a8f282b65442b2253a0f7a",
+      "producer": "c12aa4ec5a289ef05f2935592646b76b79978937",
+      "proof_parent": "8f10fc7dd2784d4fdd519c02c0ea1303883b026f2d2f5d26ed8094d69a7bedfa",
+      "release": false,
+      "replay": "0f797caf1340f1e5a4002be4e4ce2c8e1ffa6f7c9c170e37bcac2e4253858fbf",
+      "retained": 4,
+      "review": "GREEN",
+      "rights": "3d1059dac40140f945a3f65133a8125c0516f82e2cf26e5bdfa22b630239de62",
+      "rows": "e58dfa2313fa1a52fb0b5ba1a33e31f0e76ecd24a4f68f24ec564b37b72280f1",
+      "subset": "5eae5f17b1168129dfd04676b5cf691061f22ab2d9fe5a5063675b82d9145192",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 4,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "c12aa4e",
+    "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+  },
+  "proof_extralane5": {
+    "manifest": "0b3e8498dbec4680f42a4848718f498efd7165250e7b4f44be218ec47059995c",
+    "decision": {
+      "admitted": 19,
+      "audit": "fd87f517b04036fd2bdf431fa05e85f8df6c774427b6f3cfaeb68caa50b1c272",
+      "batch": "e-original-extralane5-20261221-01",
+      "files": {
+        "ancestry.jsonl": "c2371df37ee17fa3073c2c7461012a84a5d4bd6b152d5a1f680f8c85e20c4583",
+        "direct.jsonl": "286199fd59f704d8b3716b9ea1cc43e0cf495044c6c9802579f0ea87addc8382"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 2729,
+          "input": 837,
+          "records": 19
+        }
+      },
+      "offer": "56cfa5ed972c9b35f7f80a2fb1aa8dbbc9d91a9561fc59b0c3f8e7e9d9ced739",
+      "parser": "ee424197fbc2e99a3ba6dc1399fed1db35bd8d118d31c9db91a5c6e43f67cf61",
+      "producer": "c12aa4ec5a289ef05f2935592646b76b79978937",
+      "proof_parent": "56cfa5ed972c9b35f7f80a2fb1aa8dbbc9d91a9561fc59b0c3f8e7e9d9ced739",
+      "release": false,
+      "replay": "1a2f48ef7fff5e156779e488c2333b9ba8e7959af34ee61cc29df05cdf04ac46",
+      "retained": 19,
+      "review": "GREEN",
+      "rights": "8b2d76efb8dcfd31bb63c85aaa39e44cd09b533f8b32f0eca3a7f1be63a1c74b",
+      "rows": "733b53f54640cc433c4c838bf60f13f490b3e9c95767ebb956564bbb35f16755",
+      "subset": "7422e6c86e9c699633cc606bd4a41456ec8a85cbd2a0cffa3235223d3505ed2d",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 19,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "c12aa4e",
+    "source_policy": "Original Lean distribution declarations only. Retain upstream attribution, notices, Apache-2.0 grant and exact modifications. No teacher, tokenizer fit, retrieval, training or release grant."
+  },
+  "source_extralane5": {
+    "manifest": "e9b134154cc25392ad9eed4bf5fb61ccd8f351a08b77da92a560c58af4fb26db",
+    "decision": {
+      "admitted": 19,
+      "audit": "e15e97b618023359f24a7385ff6dcc0f78a1d0365e3674e5e097b80b9c1c700a",
+      "batch": "e-source-extralane5-20261221-01",
+      "files": {
+        "ancestry.jsonl": "33039594a3805936d5e0a93709af2418aa461a7c9cfdafc372b4dcdd6f69c518",
+        "direct.jsonl": "70f7780a181c0384cf9f52ae7232f65e3daa606a8f9c1b59ac618935f843bb8b"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 3566,
+          "records": 19
+        }
+      },
+      "offer": "6d6cce68f34c17e568f74c0192f3fef27bd5ea065e8c6d6c1786956b426b4f81",
+      "parser": "71609d8ca1fd67fef0aacc63b06bde3e20a10ae39f12d67db361d412d5befd56",
+      "producer": "c12aa4ec5a289ef05f2935592646b76b79978937",
+      "proof_parent": "56cfa5ed972c9b35f7f80a2fb1aa8dbbc9d91a9561fc59b0c3f8e7e9d9ced739",
+      "release": false,
+      "replay": "1a2f48ef7fff5e156779e488c2333b9ba8e7959af34ee61cc29df05cdf04ac46",
+      "retained": 19,
+      "review": "GREEN",
+      "rights": "404e5be9fd1eb42c5b1ae03195a4b38660a7bccd72ac5b110576e9f7d76c9def",
+      "rows": "f59e24bb67e15f22dde457d86f513431e388f3c449a22bdb57e2b7cfe943b076",
+      "subset": "7422e6c86e9c699633cc606bd4a41456ec8a85cbd2a0cffa3235223d3505ed2d",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 19,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "status": "candidate",
+    "handoff": "c12aa4e",
+    "source_policy": "Original Lean distribution declarations only. Retain upstream attribution, notices, Apache-2.0 grant and exact modifications. No teacher, tokenizer fit, retrieval, training or release grant."
+  },
+  "screening11": {
+    "producer": "6efd5edf4b7ad67854beb6721e0f275331f39612",
+    "register": "screening11.json",
+    "sha256": "c8d97705bbda670849afd4febf01c2ca47f18e6ffe34617408ed9760f5764822",
+    "loader": "9ae4215c2d249f917ba8ce6c48f76aa73d3fa8ac65177dda0c8ceb36971439ba",
+    "draft": {
+      "admitted": 0,
+      "evidence": [
+        "f7f8a47148b6574abbcbd91ab135d3a3037926e36debbabfd8d2be749e3cbc55"
+      ],
+      "inventory": {
+        "horizlane1": {
+          "verified": {
+            "answer": 23,
+            "input": 116,
+            "records": 1
+          }
+        }
+      },
+      "register": "c8d97705bbda670849afd4febf01c2ca47f18e6ffe34617408ed9760f5764822",
+      "release": false,
+      "replay": "d41ca8d4b7de6beaa5b240164277f004b6abc71fa08f9d0e40d35f6a641e17d1",
+      "selection": {
+        "horizlane0": {
+          "selected": 0
+        },
+        "horizlane1": {
+          "lexical_pass": 1,
+          "selected": 1
+        },
+        "horizlane2": {
+          "selected": 0
+        },
+        "horizlane3": {
+          "selected": 0
+        },
+        "horizlane4": {
+          "selected": 0
+        },
+        "horizlane5": {
+          "selected": 0
+        }
+      },
+      "uses": []
+    },
+    "post_replay": {
+      "admitted": 0,
+      "inventory": {
+        "horizlane1": {
+          "clean": {
+            "answer": 23,
+            "input": 116,
+            "records": 1
+          }
+        }
+      },
+      "parent": "3166d982ea79fabd9c985236ed734f9bc50616356851f27d8fc5de222561ab8b",
+      "uses": []
+    },
+    "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "uses": [],
+    "admitted": 0,
+    "training_authorization": false,
+    "release": false,
+    "teacher": null,
+    "review": "Paired replay of original Mathlib declarations on the assigned training frontier. Per-file notices, upstream revisions, Apache-2.0 and original spans checked. Screening only. Separate proof and source grants outstanding.",
+    "recovery_loader": "70e5fa6b5c2467317207b34ec944ed47ef0608c6213661b6c2e4a4a48180f879"
   }
 }
