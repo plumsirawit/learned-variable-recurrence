@@ -1,0 +1,123 @@
+{
+  "mathfinvolume": {
+    "offer": {
+      "batch_id": "e-screen-mathfinvolume-20261222-01",
+      "distinct_structural": 1570,
+      "files": [
+        {
+          "bytes": 12630646,
+          "path": "screen.jsonl.gz",
+          "rows": 1570,
+          "sha256": "e4c01af42e8215a79ac322bca3d36d9dcf3dd92b062c2cf116edb45d01b79948",
+          "uncompressed_bytes": 26271583,
+          "uncompressed_sha256": "1fb00e698a5768c86a22b5b334f85dc2e9f0119cbb953cce7a7fec9437f76c31"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "b6697abd20d63ba2e67c64cec16438abcb1f943b",
+      "projection_sha256": "396129ae96d89c465a5060ccae6662b46515b0f4b0db50d84887ef2f2934311a",
+      "roles": {
+        "proof_supervision": 1570
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "formal-applied-math/mathfinlib": "93491b7b6d0d2c5f4996d8c6b03c188d418cccfc"
+      },
+      "staging_sha256": "b8e3fc2f0bbef96fa79787a0cd45cada94da5f5724af139883e5706698b93f3b",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "da6a0b1395a31c607e3bf34b545651b06a283e79ef07ea011819fd59d2ef77a3",
+    "comparison": "c5f9f4fc50c265b37049e045b114ddf9febe7812ed18d021097090e72f11788b",
+    "outcomes": {
+      "hold": 1426,
+      "screen_negative": 144
+    },
+    "audit_families": 144,
+    "subset": "22eb489287be828389556b8a8f72f70a570d94eb597b918b7c030a36fd476f29",
+    "retained": 144,
+    "uses": []
+  },
+  "differentialnative": {
+    "offer": {
+      "batch_id": "e-screen-differentialnative-20261222-01",
+      "distinct_structural": 906,
+      "files": [
+        {
+          "bytes": 6357399,
+          "path": "screen.jsonl.gz",
+          "rows": 906,
+          "sha256": "1204fe086fddd6bcbd1af83f4217df9858c5c39e33454c545e22ce9727708196",
+          "uncompressed_bytes": 13459827,
+          "uncompressed_sha256": "de3bef8edf339096f379f62207ff17a1c8fcb24eb9cf5798d086c33ecec5380e"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "6deaafd937b0bfe1e4054f1bcc1c9fe58449e0fc",
+      "projection_sha256": "a95787a84bf83bc48029487068dc455c62261e4b8c7fd3324f532c0d5cb8545b",
+      "roles": {
+        "proof_supervision": 906
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "749c2e72b421dbbf998fee091ec968a5dbf62a8f732022fda2c996b6dc626776",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "3bb3d68b1696a62850c1d3bc6afe438dee84d5a362f47beb31b8cd373389447a",
+    "comparison": "ab95303fd56b859ca6be55264334bb5347ff0f25efeb46ea515090de91d917c5",
+    "outcomes": {
+      "hold": 784,
+      "screen_negative": 122
+    },
+    "audit_families": 122,
+    "subset": "38ff8c820890bd89b782c94804fbf097b0a4fb62169941e555ef8389ad7f740a",
+    "retained": 122,
+    "uses": []
+  },
+  "classfieldclean": {
+    "offer": {
+      "batch_id": "e-screen-classfieldclean-20261222-01",
+      "distinct_structural": 2067,
+      "files": [
+        {
+          "bytes": 16893532,
+          "path": "screen.jsonl.gz",
+          "rows": 2067,
+          "sha256": "84696b613373b59ac8fdf06c475bd336be7f14e658fd2e0e39e568ae5fdc88ea",
+          "uncompressed_bytes": 32222024,
+          "uncompressed_sha256": "594de6b3e163750f50d6e9cb015d4975bd87fec82f28c41dea8d9de1ef7856e3"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "50a9201511c4e086bb9739314c4af9b6b4057bc9",
+      "projection_sha256": "5ccb9f1cba1c40c43979f307ba98cb4e7895fe561848c8c68c0bad5cc7ebc88c",
+      "roles": {
+        "proof_supervision": 2067
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "n-yamaguchi-0729/ClassFieldTheory": "dd6dad148c10d51f94b4d1972d89a4fcaff89314"
+      },
+      "staging_sha256": "eb58598f405a0280e6738403913bbbbd2e382f9c9b294b27f4d5c768475ac989",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "e9db140e5652c68f6504210ee16df17596f21c7afb271e8939cabd0d6fee9f7f",
+    "comparison": "3f73c12994d16feffe25a7b308163bc87a7dbafe9c5830479489810597e25c11",
+    "outcomes": {
+      "hold": 1432,
+      "screen_negative": 633,
+      "target_overlap": 2
+    },
+    "audit_families": 300,
+    "subset": "f3cc37b23c044f4999dbccf7f5f473ad4f69c5b8f1a0856adb5d1132eaff53b0",
+    "retained": 632,
+    "uses": []
+  }
+}
