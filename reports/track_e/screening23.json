@@ -1,0 +1,162 @@
+{
+  "differentialvolume": {
+    "offer": {
+      "batch_id": "e-screen-differentialvolume-20261222-01",
+      "distinct_structural": 3026,
+      "files": [
+        {
+          "bytes": 27570173,
+          "path": "screen.jsonl.gz",
+          "rows": 3026,
+          "sha256": "acb14c7ce90903d6c7f796f45a307e2fd42edc8e8d920119b9ca5f3cef963ba6",
+          "uncompressed_bytes": 54170163,
+          "uncompressed_sha256": "af946b7906714740be7c965bd23e1465b8563e7104458a54b56fc971f6317bb6"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
+      "projection_sha256": "0d4937ea76e14f56edf25dcfc66ec81a2be465288b542b69f81cd6504fb8ba16",
+      "roles": {
+        "proof_supervision": 3026
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "eb1f723a34faa297685f939e86bbd059fe04859c368c901a972b51714290b7f5",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "fb6508f7da154f0a1e986736decc0fd92c2e7f92fb432dc3e6da5bece6c03c7f",
+    "comparison": "d14bf0c71b59a05ea39383f39c2b990911601bb631314c7e072bc25d0268d2ea",
+    "outcomes": {
+      "hold": 2609,
+      "screen_negative": 417
+    },
+    "audit_families": 300,
+    "subset": "759106299da35592b9ad243cf813fe9b356a575f58b4c9820883f1b00bfa617c",
+    "retained": 417,
+    "uses": []
+  },
+  "privaterecovergeometrynative": {
+    "offer": {
+      "batch_id": "e-screen-privaterecovergeometrynative-20261222-01",
+      "distinct_structural": 245,
+      "files": [
+        {
+          "bytes": 1113370,
+          "path": "screen.jsonl.gz",
+          "rows": 245,
+          "sha256": "0c069de67400ec8cefa27c93519206c27e088c0378bf2a69e47464d3095e83c6",
+          "uncompressed_bytes": 2833201,
+          "uncompressed_sha256": "33f1f590d24e81039cae718df1f72460436f9a18d65541c51c428f97749e4e0e"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "6df14c136d414b3318f7bda8ffe30e42604239e3",
+      "projection_sha256": "9c5c08846548bbe0d33f3073f2c0feac72c36b1d7afbc6135e106ea768960e80",
+      "roles": {
+        "proof_supervision": 245
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "438709aece46f9c95bc60882d4a6d45b5a5b6470aae96b1a9ed9f5f503fae42b",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "e7ffa5d9d6cba29bf4f42d4a0c920609e078e5f2f102a81a9c0fc975f5842383",
+    "comparison": "517160a54d41722e34310932d61213c1bb0c1b479be7017d937d5d5a275f5612",
+    "outcomes": {
+      "hold": 107,
+      "screen_negative": 138
+    },
+    "audit_families": 138,
+    "subset": "61224473c4405141bb432df057fd0c9abcd22e3ac593da847cd29b64fcc50cc3",
+    "retained": 138,
+    "uses": []
+  },
+  "privaterecovergeometryscale": {
+    "offer": {
+      "batch_id": "e-screen-privaterecovergeometryscale-20261222-01",
+      "distinct_structural": 229,
+      "files": [
+        {
+          "bytes": 1825079,
+          "path": "screen.jsonl.gz",
+          "rows": 229,
+          "sha256": "7bab37a8aae2f3cd347c82172e5471036d394d2ef804e651dc828225bced1180",
+          "uncompressed_bytes": 3576229,
+          "uncompressed_sha256": "133cd7e53ddcdce774e24b2bcf0c5e131a4ad591eb8ae5a182563d0b9aca7053"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "6df14c136d414b3318f7bda8ffe30e42604239e3",
+      "projection_sha256": "af9646cb67515fbcc5df7df450be9c332cab4b3ea63bf2a4b148ee3c219da26c",
+      "roles": {
+        "proof_supervision": 229
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "7fdc912dac30600fc7fb6db59f26b1c429b75ea84e610716a41ebf396e1228e2",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "4d55d664cdda5d8ef74669cb739f6909fe334b8b0a6a71647a509451aaab9a89",
+    "comparison": "a1e54372e9cd4b6beb28577d10eea6933ca5d9934da7460f6a76c94cadab43f4",
+    "outcomes": {
+      "hold": 198,
+      "screen_negative": 31
+    },
+    "audit_families": 31,
+    "subset": "3e3674398d01908c5710b33841f8040730ab29c0e300a8d383b9da1ac3c4e26d",
+    "retained": 31,
+    "uses": []
+  },
+  "privaterecovergeometryvolume": {
+    "offer": {
+      "batch_id": "e-screen-privaterecovergeometryvolume-20261222-01",
+      "distinct_structural": 515,
+      "files": [
+        {
+          "bytes": 5659840,
+          "path": "screen.jsonl.gz",
+          "rows": 515,
+          "sha256": "74dbbea2e68a7f895dd33a2ff5f017777c713b26ca613d5f5bc0484ab4287a28",
+          "uncompressed_bytes": 11198972,
+          "uncompressed_sha256": "370fe52b9d765e973604c716f5363506c2a7eb87720a9d9ac0f73f8d3ffcd97e"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "6df14c136d414b3318f7bda8ffe30e42604239e3",
+      "projection_sha256": "126c0daebd035e7bdeb9fc97ddb9afc0486f8b0de582e4f1cac5b542ce8402d0",
+      "roles": {
+        "proof_supervision": 515
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "fa4536d7dee93f1bf0a5c2866ddf7c33e42c1f6074f6daa4930a79cf58ad208c",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "8136385b5375c48c5ce8169147126d382c5c63a43d37e7ad6523d5100607271d",
+    "comparison": "0e15c93e493e20b451f2c2acf2bebc98e332a4d29e5cfdca01d9753f21fca596",
+    "outcomes": {
+      "hold": 479,
+      "screen_negative": 36
+    },
+    "audit_families": 36,
+    "subset": "4ccece353d0ebb791c686b116f52f924e263c8c7eef6992679f762aea1368fcb",
+    "retained": 36,
+    "uses": []
+  }
+}
