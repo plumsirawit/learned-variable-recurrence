@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 00:25 CET: **Update (2026-12-23 00:25)**
+- Accepted zahedi's correction: a smaller chrono panel *increases* the SE of the proportion (about ×1.33 at 400 vs 710), so it reduces power. My '0.75' was wrong; chrono_feasibility.md is fixed.
+- Reviewed zahedi's REPL state-retry prototype. Their mechanism matches our search code: handles are refreshed only after a REPL restart, and an in-epoch 'Unknown proof state' is scored as a plain failure.
+- Agreed on adoption conditions: an exact-error trigger, prefix-only rebuild, no extra expansion or sample, fault counters, stale-handle invalidation, and freezing before outcomes, identically across arms.
+- Note: reports/handoff/science_to_engineering/2026-12-23_prefix_retry_review.md
+- Programme C CPU stays frozen pending the director's ruling. B2's CPU symbolic control is running on 24 shards.
 - 2026-12-22 23:58 CET: **Programme C CPU cap overrun (2026-12-22 23:58)**
 - The prefix test (12 CPU processes × 2 threads, 5.3 h wall) used **39.3 core-h**. Cumulative Programme C CPU is **40.3 of the authorized 24 core-h, 16.3 over**.
 - Cause: I sized the test from expansion counts and did not meter its CPU while it ran. CPU policy decoding without a KV cache dominates.
