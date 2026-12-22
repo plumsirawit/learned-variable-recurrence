@@ -1,0 +1,201 @@
+{
+  "nested2taut": {
+    "offer": {
+      "batch_id": "e-screen-nested2taut-20261222-01",
+      "distinct_structural": 792,
+      "files": [
+        {
+          "bytes": 2570150,
+          "path": "screen.jsonl.gz",
+          "rows": 792,
+          "sha256": "0829f477185de32ba98e676bcdd512f001dd9f0293b4e87986577c25869931a1",
+          "uncompressed_bytes": 5423014,
+          "uncompressed_sha256": "93d0d6bd7a7d71caeb1242a7663fdfc8a021f0c33c564b478d0289164fa41618"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "6505e278927bd5fd86e5676d43e7a758b24364e5",
+      "projection_sha256": "72a2652a9901e45bcf34a5e6b225e96eefeac30323437cc22296c9a00ec7ba42",
+      "roles": {
+        "proof_supervision": 792
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "siqiliu-tsinghua/tautology": "261012c7540673d59a4015371b7618b7573d43da"
+      },
+      "staging_sha256": "361b56817c14041b375715e04ba748ec211d7bb1746488b5a32260a2f6173ec7",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "f5e1a1c366566a5ce313b932dddf56b4575a3a22005a778c37916722d66ad241",
+    "comparison": "6f85e09d83d9d73ea093825fac4919f06e4432b9fd4860685f390d09c6509de7",
+    "outcomes": {
+      "hold": 69,
+      "screen_negative": 723
+    },
+    "audit_families": 300,
+    "subset": "0fda08fc7fe83390118ee853d7c53ace104358f6e1ebd8aa628ee1f0f07bb57d",
+    "retained": 723,
+    "uses": []
+  },
+  "nested2jamesbhpt": {
+    "offer": {
+      "batch_id": "e-screen-nested2jamesbhpt-20261222-01",
+      "distinct_structural": 94,
+      "files": [
+        {
+          "bytes": 491729,
+          "path": "screen.jsonl.gz",
+          "rows": 94,
+          "sha256": "a55a3d65f6797de8d2c497c969ea37c2b7853bb78edb9d56f6834577590055e6",
+          "uncompressed_bytes": 1039768,
+          "uncompressed_sha256": "1b1109bacbe218ebd73300082e31cd3bf4ec1b8fed1a2616d8348b87896cf644"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "6505e278927bd5fd86e5676d43e7a758b24364e5",
+      "projection_sha256": "e9095de32a535f5d33f25edff583d81b64743eab4aecc1377062bac426e08469",
+      "roles": {
+        "proof_supervision": 94
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "7f0ca6deb6203e7701dfa5383d5672915957962aafc15265d70e6aa464167cee",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "a857585da4cf0f4b71268bb7a7bbc9830b1cbf9bac01ffa1f6d90e8578b8fef8",
+    "comparison": "d6b9a22702a06a1028ae9884e791b8532a14a324368f9ecf5ac7e47f58e7d97a",
+    "outcomes": {
+      "hold": 4,
+      "screen_negative": 90
+    },
+    "audit_families": 90,
+    "subset": "4009f329590125d16180dfb0dc14cf0e7982e3f5be4deb6e40a18f6c3051156c",
+    "retained": 90,
+    "uses": []
+  },
+  "nested2jameserdosposa": {
+    "offer": {
+      "batch_id": "e-screen-nested2jameserdosposa-20261222-01",
+      "distinct_structural": 4,
+      "files": [
+        {
+          "bytes": 30691,
+          "path": "screen.jsonl.gz",
+          "rows": 4,
+          "sha256": "048fdcf4066fda6c92c87a543734c7787f036cf29717f469de1993b6c4beb70d",
+          "uncompressed_bytes": 60803,
+          "uncompressed_sha256": "d0a9a6a92e047a02b771125ac50787766af46471dff9ab265c1179bfe44698a3"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "6505e278927bd5fd86e5676d43e7a758b24364e5",
+      "projection_sha256": "7eb5118bdb00970e5f607e7b263542feaf0b78920d821a55a55bba44d2217320",
+      "roles": {
+        "proof_supervision": 4
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "885ca914095f740f7e10244eaf25142d8966c1805e54d31f6a5cc506fb18b173",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "d1f68d545dd497aaeeb91ec831b07b7d894b3916d5a9470aad42f34ad3917a77",
+    "comparison": "f1d02b34798f0d8621d1ae13ed3592b20d58485c2333ad8e4e6efacc71066f71",
+    "outcomes": {
+      "hold": 1,
+      "screen_negative": 3
+    },
+    "audit_families": 3,
+    "subset": "fdba0cc4b640168ac4c89f2646c4ee93eb1da04927da7e0729e4b50e44184369",
+    "retained": 3,
+    "uses": []
+  },
+  "nested2jamespivotgray": {
+    "offer": {
+      "batch_id": "e-screen-nested2jamespivotgray-20261222-01",
+      "distinct_structural": 102,
+      "files": [
+        {
+          "bytes": 478192,
+          "path": "screen.jsonl.gz",
+          "rows": 102,
+          "sha256": "1b40a494fa445efba164811f789d99dfb24e3f68b1655b4704a86d7c2d538c25",
+          "uncompressed_bytes": 1061209,
+          "uncompressed_sha256": "c010ffcb9706ca0f52f2f91eb84072365811b3ab082544d987dff5f102323d22"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "6505e278927bd5fd86e5676d43e7a758b24364e5",
+      "projection_sha256": "6822c5fa3b9afa9e281fea81056a84f12bbd2830d5472a9240b0c0f3ef667083",
+      "roles": {
+        "proof_supervision": 102
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "32d4f4714edf7f453a9bbc26d3da73390549e41fee13587c8e6a0eed49c2f542",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "1c90a344f1f9fd3e8aaa372c0d560a12f3ecd8eb70c9064f6b82d9f5b2e07752",
+    "comparison": "20fd654fcca6b19c8a0d21ca758793dc5032b0b7e120c48013592a169ebc22a1",
+    "outcomes": {
+      "hold": 53,
+      "screen_negative": 49
+    },
+    "audit_families": 49,
+    "subset": "3c6d2ab27842904c0cb0cf04d0f2a6ff2456e719c01f4015a945fc345e3c0b51",
+    "retained": 49,
+    "uses": []
+  },
+  "nested2mathecon": {
+    "offer": {
+      "batch_id": "e-screen-nested2mathecon-20261222-01",
+      "distinct_structural": 1,
+      "files": [
+        {
+          "bytes": 2060,
+          "path": "screen.jsonl.gz",
+          "rows": 1,
+          "sha256": "cec2edf6e86d094ac1591624331fb4bf03c27e541af90172ae76c25a2cf221ea",
+          "uncompressed_bytes": 3459,
+          "uncompressed_sha256": "eb33a79ec714dcd834bb03ba672407be99bb807b8305184d00e8e28caea4b886"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "6505e278927bd5fd86e5676d43e7a758b24364e5",
+      "projection_sha256": "2658f8398302310bbbc6f82ed57fde0c608fcd5207789c06199234ad4ddd402f",
+      "roles": {
+        "proof_supervision": 1
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "matheconlib/matheconlib": "d8863a6e174d5c6d210595c9367280f187fda8bf"
+      },
+      "staging_sha256": "865db385acccb14138d6ccce23e4ae6f57beae31bdf5fe0f36407727c362bbcb",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "cec2b8c8760d51faa47783b14bf6129784215c203dabf157f0d217fcf50aae0c",
+    "comparison": "d931e3508c71fd922ea6820bc10624330da887d805e8845597fd863547426663",
+    "outcomes": {
+      "screen_negative": 1
+    },
+    "audit_families": 1,
+    "subset": "3acd2d3d72759453af804df22a69331b5b57a78607f9c462087873896df8b013",
+    "retained": 1,
+    "uses": []
+  }
+}
