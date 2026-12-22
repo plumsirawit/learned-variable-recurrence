@@ -76,7 +76,7 @@ def run(task, label, *args):
             }[who]
             for n in names + ["receipt.json"]:
                 mounts.append((private(folder / n), who + "/" + n))
-    elif task == "h9":
+    elif task in ("h9", "reference_review"):
         from .h9_audit import sources
         if list(args) != sources():
             raise ValueError("fixed audit cohort")
@@ -98,8 +98,14 @@ def run(task, label, *args):
             c, _ = verified_folder(a["args"][1], "intake")
             mounts.extend([(private(c / "receipt.json"), f"/batch{i}/input.json"),
                            (private(c / "members"), f"/batch{i}/members")])
-        for name, kind, files in [("protected_e", "prepare", ["surface", "types"]),
-                                  ("contest_b", "contest", ["prefixes"])]:
+        inventories = [("protected_e", "prepare", ["surface", "types"]),
+                       ("contest_b", "contest", ["prefixes"])]
+        if task == "reference_review":
+            if not re.fullmatch("h9refs[0-9]+", label):
+                raise ValueError("review label")
+            mounts.append((private(Z / "accepted" / label), "/positions"))
+            inventories = []
+        for name, kind, files in inventories:
             f, _ = verified_folder(name, kind)
             for item in ["receipt.json", *files]:
                 mounts.append((private(f / item), "/" + kind + "/" + item))

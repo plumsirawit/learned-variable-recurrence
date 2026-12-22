@@ -24,3 +24,20 @@ The manual review supports the distinction between the target and its references
 ## Audit trail
 
 The automated review used the isolated offline worker with no raw sources, key, model, training or generation mounts. Private audit and output receipts are retained. The separate owner-approved inspection was limited to eight anonymized held candidates. Exposure was recorded before display. The automatic approval review initially declined transcript disclosure, and that attempt read no sample. Only the explicitly authorized limited inspection proceeded. Ledger jobs eo_h9audit1 and eo_h9sample used 20 and 28 charged CPU-seconds respectively. No GPU work. No change to the frozen candidate, scoring, generation or rights.
+
+## 22 December 23:16 CET · Where the references occur
+
+I rechecked the original metadata for all 10,789 candidates. [Candidate projection](../../../track_d2/h9_references.py) verifies the original evidence binding, compiled reference lists and complete sorted dependency union. It marks each position as statement, proof or both. The [offline review](../../../track_d2/custody/reference_review.py) joins just those positions to the existing referrals and dispositions without reopening the benchmark index or loading source text. Input and output receipt hashes verified. This is an explanation of frozen decisions. No new matching or model use.
+
+| Location of matched dependencies in the elaborated declaration | No similarity alert | Similarity also present | Total held |
+|---|---:|---:|---:|
+| All matched dependencies occur only in the proof | 4,561 | 1,275 | 5,836 |
+| At least one matched dependency occurs in the statement | 2,307 | 1,380 | 3,687 |
+| No matched dependency | 0 | 215 | 215 |
+| Total | 6,868 | 2,870 | 9,738 |
+
+These are distinct candidate counts. The first row classifies dependency locations only. A declaration name alert is separate. Statement references may include implicit types and arguments. Proof references include constants Lean inserts during elaboration, even when no such name is written in the source tactic. A dependency hit against the broad comparison inventory cannot establish whether the target is a protected theorem or whether the candidate exposes its answer.
+
+Prioritize the 4,561 for independent evidence review. Keep exact and similarity exclusions in place. Resolve actual roster membership, declaration identity and possible direct reliance on a protected result before any reconsideration. If only the proof depends on an unresolved reference, evaluate a separate statement-only grant from the independently screened formal statement, with no proof or transition credit and no inherited permission. No count here is a forecast of recovered examples. Do not send item-specific alerts to production or use them for generation.
+
+One two-core job took 47.50 seconds, charged 96 CPU-seconds. No new manual exposure, protected scoring, release, role change or packed tokens. The only manual sample remains the earlier eight anonymized statements.
