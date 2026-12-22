@@ -4479,5 +4479,77 @@
     },
     "training_authorization": false,
     "release": false
+  },
+  "released_audit_58": {
+    "admitted": 0,
+    "local_kernel_replay": false,
+    "positive_spans": {
+      "BHPT": {
+        "lexical_pass": 35
+      },
+      "ErdosPosa": {
+        "lexical_pass": 18
+      },
+      "PivotGray": {
+        "hold_other": 3,
+        "lexical_pass": 97
+      },
+      "Tautology": {
+        "lexical_pass": 56
+      }
+    },
+    "registrations": {
+      "13": "74b0dda035bd88e5539cd2eb576500bdcf3e212f552caa26b5df8dc4cae0bc45",
+      "14": "eebbbf81177d909255b55ccec9cd636c890b8f558d70567e45f2459f01176e78"
+    },
+    "release": false,
+    "requests": "3a329abd4a437732d6925862771b0fff489a913e27aa2aa4af2666e55ae01593",
+    "schema": "released-audit/v1",
+    "training_authorization": false,
+    "unique_files": 90,
+    "uses": [],
+    "tools": {
+      "4.30.0": {
+        "lake": "d3e1f322c08d87f0d5850132a0b0309c1edbe53d641276b344717da448c8bc8b",
+        "lean": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf"
+      },
+      "4.37.0": {
+        "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+        "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490"
+      }
+    },
+    "stats": {
+      "answer": 13352,
+      "input": 11123,
+      "records": 206
+    },
+    "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "release_sources": {
+      "jamesyc/proofs": [
+        "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0",
+        "66b58a09e7e68c8b9b1299be0dcb63f49be3a29066e2b94b7df6083fbf1a57c0",
+        "4.37.0",
+        "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+        "8ace68f13a4e75a6379035dc8cb6366221ca8c1d"
+      ],
+      "siqiliu-tsinghua/tautology": [
+        "261012c7540673d59a4015371b7618b7573d43da",
+        "03f22eab8d0a57c38d5072228f15101ca36cd57c62975e426771d576c5795b2f",
+        "4.30.0",
+        "4dad74141c2c119ca1aa626656be83b8e14238afba97271fd7bf1eb3f081b319",
+        "d024af099ca4bf2c86f649261ebf59565dc8c622"
+      ]
+    },
+    "producer_library_pins": {
+      "BHPT": "300263c129588da6a4bd719777e70a7dd339a868581d1801dedd2d2799ffdd66",
+      "ErdosPosa": "4fcc009fd0cd2459c1f3a1681f818a6c26ea0b344ae3e8d57f34864512494a13",
+      "PivotGray": "7ffcfcc4d1b88881c351e291ca0fe30ee945e40297f55958c3a463f7993cf01f",
+      "Tautology": "7deaecd46c9f44f12f5eba2c94a0b50bbcde77d38ea660314893dfa69b92d53a"
+    },
+    "compiler_receipt": "763923701e8a0c063e78bd66ae139d57e06dacce8eacf41e31dd144e0fb1f840",
+    "source_receipt": "cbdb4f8f4175f8ee0bd0870f33f9da94d27cf9c7f285181fbeb37ec158fd548a",
+    "producer": "d39418f",
+    "attribution": "Retain pinned upstream root MIT notices in full for each original source. No new redistribution or training rights inferred.",
+    "grants_pending": true
   }
 }

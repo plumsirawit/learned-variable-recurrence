@@ -93,6 +93,15 @@ def receipt_object(q):
 
 
 def match(q, rec, c):
+    return _match(q, rec, c, False)
+
+
+def match_released(q, rec, c):
+    """Screening evidence only. Original Apache intake never uses this path."""
+    return _match(q, rec, c, True)
+
+
+def _match(q, rec, c, released):
     ev = q["evidence"]
     row = q["row"]
     x = row["local_receipt"]
@@ -151,12 +160,16 @@ def match(q, rec, c):
     )
     check(all(obj["uses"] == [] for obj in (x, s, row, k, file)))
     check(x["stable"] and x["paired"] and x["compiled"] and set(x["axioms"]) <= AXIOMS)
-    check(
-        file["license"] == "Apache-2.0"
-        and file["review"] == "candidate"
-        and file["notice"]
-        and r["teacher"] is None
-    )
+    if released:
+        from .released import validate_origin
+        validate_origin(r, p, file)
+    else:
+        check(
+            file["license"] == "Apache-2.0"
+            and file["review"] == "candidate"
+            and file["notice"]
+            and r["teacher"] is None
+        )
     check(
         r["modification"]
         and r["permission"]
