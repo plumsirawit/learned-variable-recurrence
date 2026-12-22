@@ -246,7 +246,7 @@ def run(private, guard):
     modules, tasks = closure(private, guard)
     engines = preflight(private, guard)
     root = t.directory(
-        private, "libs-" + pin(encode([HARNESS, RUNTIMES, deps.INDEX, "isolated-release-v1"]))
+        private, "libs-" + pin(encode([HARNESS, RUNTIMES, deps.INDEX, "isolated-release-v2"]))
     )
     libs, built = build(private, guard, engines, modules, root)
     print(len(tasks), len(built))
@@ -292,10 +292,15 @@ def verify(private, guard):
     check(pin(encode(released_grants.inspect(private, guard))) == GRANTS)
     modules, tasks = closure(private, guard)
     root = t.directory(
-        private, "libs-" + pin(encode([HARNESS, RUNTIMES, deps.INDEX, "isolated-release-v1"]))
+        private, "libs-" + pin(encode([HARNESS, RUNTIMES, deps.INDEX, "isolated-release-v2"]))
     )
     engines = preflight(private, guard)
     libs, built = build(private, guard, engines, modules, root)
+    expected = {(key[0], name) for key, rec in built.items() for name in rec.get("outputs", {})}
+    check(all(rec["status"] == "ok" for rec in built.values()))
+    actual = {(project, str(f.relative_to(lib))) for project, lib in libs.items()
+              for f in lib.rglob("*") if not f.is_dir() and not f.name.startswith(".pending-")}
+    check(expected == actual)
     binding = pin(encode([[k, built[k]] for k in sorted(built)]))
     receipts = t.directory(
         private, "checks-" + pin(encode([binding, GRANTS, pin(Path(__file__).read_bytes())]))

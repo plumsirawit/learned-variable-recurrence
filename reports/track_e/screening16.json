@@ -1,0 +1,42 @@
+{
+  "tautvolume": {
+    "offer": {
+      "batch_id": "e-screen-tautvolume-20261222-01",
+      "distinct_structural": 1513,
+      "files": [
+        {
+          "bytes": 3670060,
+          "path": "screen.jsonl.gz",
+          "rows": 1513,
+          "sha256": "df4fccdb549cccb6e57694be659c634fd14f1885635a3d6c8b7992b690fd8ad5",
+          "uncompressed_bytes": 7520270,
+          "uncompressed_sha256": "a469bbe6ee889bcd55b2a96bb9908515ffd4b55eb7107b9144f6b9a895346e15"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+      "projection_sha256": "114e9c0041a6628948e90c3545cfad7264a7777c6475a68f268b171d10c5616a",
+      "roles": {
+        "proof_supervision": 1513
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "siqiliu-tsinghua/tautology": "261012c7540673d59a4015371b7618b7573d43da"
+      },
+      "staging_sha256": "8c114d822c5ea8629baffc2b79eeba0becf98c4a20b85e7188812081be75ef88",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "937e0c1d0ed9c216014427aa153cb89e7e65d6f9ccc81f4bf3738746c32f59cc",
+    "comparison": "c938d247db4088a38842188dd8df27fff69c3af6d3b61c238cd137c550fdd35f",
+    "outcomes": {
+      "hold": 106,
+      "screen_negative": 1407
+    },
+    "audit_families": 300,
+    "subset": "d16de6eb63d24d574b807163a7371bca4e3da24bf0979c9a7b229d4e3d672ed2",
+    "retained": 1407,
+    "uses": []
+  }
+}
