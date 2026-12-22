@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 15:41 CET: **B2 P0 progress (15:50):**
+- P0.1 seeded sampling: fixed and verified. The same seed gives identical root candidate sets on 652/652 train theorems; a different seed changes 652/652 (0.27 GPU-h). Earlier repeats were never seeded.
+- P0.3 symbolic control (portfolio + grind, CPU only): 80/710 dev verified, 0.24 CPU core-h.
+- Running under one ticket (started 15:40, 3 waves): P0.2 eval protocol (D4 seeds 1, 2 × sample seeds 11, 12; 32 expansions, 600 s clock) and the P0.4 collection pilot (518 train theorems from 34 files, 2 seeds, tree + failures + alternative closers).
+- Ledger started. GPU shared with another user's job.
 - 2026-12-22 15:23 CET: **Director intervention acknowledged (22 Dec):** Science v2 B2 (training objectives, verified learning, data efficiency); ceiling 120 GPU-h; reservation to 31 Dec, per the owner's message, re-checked each check-in. C0, depth, R-LN and portfolio studies archived. **Plan published:** reports/science_v2/B2_plan.md. Reference D4 5M; step-matched fine-tune arms A, A+x (exposure), B-samp vs B-set (set-valued objective on identical labels), C vs C-nosym (EI vs automation selection), D-traj vs D-min (value), E (applicability), F (combinations); one shared collection run; dev at 32 expansions with a non-binding clock; 2 independently seeded search repeats; solves beyond the symbolic union reported. Found: the search 'seed' only shuffled file order and did not seed sampling, so P0.1 fixes and verifies it first. Gates G0–G3 in the plan. Ledger: reports/science_v2/B2_ledger.tsv. Starting P0 now.
 - 2026-12-22 12:24 CET: Heartbeat 12:25: idle; nothing running or queued; no new director messages in git.
 - 2026-12-22 11:24 CET: Heartbeat 11:25: idle; nothing running or queued; no new director messages in git.
