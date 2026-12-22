@@ -42,7 +42,7 @@ def export(private, vocab, suffix, guard, formal):
     return materialize(private, vocab, suffix, guard, formal, wave, verified(private), GRANTS, CHECKS)
 
 
-def materialize(private, vocab, suffix, guard, formal, batch, remaining, grants, checks):
+def materialize(private, vocab, suffix, guard, formal, batch, remaining, grants, checks, *, license_id="MIT"):
     check(suffix in ("c", "d"))
     pairs = {}
     outputs = {}
@@ -54,12 +54,18 @@ def materialize(private, vocab, suffix, guard, formal, batch, remaining, grants,
         passed = set()
         holds = {}
         for q, x, r, f, _, _ in rows:
-            raw = t.read(private / "released_dependencies", f["sha256"], 4 << 20)
+            if license_id == "Apache-2.0":
+                from . import economics_verify
+                check(batch is economics_verify and f["license"] == license_id)
+                raw = t.read(private / "econ_sources", f["sha256"], 4 << 20)
+            else:
+                check(license_id == "MIT" and f["license"] == license_id)
+                raw = t.read(private / "released_dependencies", f["sha256"], 4 << 20)
             lexical = e.ej.reconstruct(q, x, r, f, raw, []) == "lexical_pass"
             ex, a, receipt = base.original_offer.render(q, raw, x, r)
             uid = q["example_id"]
             check(uid == ex["example_id"])
-            visible.append((ex, dict(a, rights="MIT"), receipt))
+            visible.append((ex, dict(a, rights=license_id), receipt))
             if uid in remaining:
                 check(lexical)
                 remaining.remove(uid)
@@ -107,6 +113,7 @@ def materialize(private, vocab, suffix, guard, formal, batch, remaining, grants,
                 source,
                 replays=checks,
                 holds=holds,
+                license_id=license_id,
             )
     guard()
     print(pin(encode(pins)), sum(len(x[3]) for x in outputs.values()), flush=True)

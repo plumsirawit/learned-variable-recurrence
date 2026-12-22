@@ -40,8 +40,10 @@ def verified(private):
 
 
 def write(
-    private, vocab, label, suffix, pair, rows, passed, source, *, replays=REPLAYS, holds=None
+    private, vocab, label, suffix, pair, rows, passed, source, *, replays=REPLAYS, holds=None, license_id="MIT"
 ):
+    check(license_id in ("MIT", "Apache-2.0"))
+    check(all(audit["rights"] == license_id for _, audit, _ in rows))
     use = "source_lm" if source else "proof_supervision"
     path = ("dense_" if source else "admit_") + label + "_" + suffix
     root = t.directory(private, path)
@@ -90,7 +92,7 @@ def write(
         audit=digest,
         inventory=counts,
         replay=[r[-1] for r in replays],
-        license="MIT",
+        license=license_id,
         vocab_measurement=pin(vocab.read_bytes()),
         files=files,
         teacher=None,
