@@ -1,0 +1,56 @@
+{
+  "receipt": {
+    "admitted": 0,
+    "library": "94b7e8a8433eb5c9417449d3d233ac63c0424968384931de18f2e6687ca649f0",
+    "manifests": {
+      "proof_supervision": "8df2c43d2f6bf5328c9578c3f0eb32b0d59517d826e46eea5884f883910b41f9",
+      "source_lm": "d72270ba36692049f7a011e0fb998c6c1168ceadf92d8c2cccad558054c57fbd"
+    },
+    "offered": 1158,
+    "producer": "7ff5e41c33cef1f87f6a8e8129f0e6be48161a1f",
+    "register": "ccb954cbb69ae5e01f0be855216ec8448ba18d76dcb3063b4ab29349bf56e645",
+    "release": false,
+    "screen": "b63ba7ee351b6b97b97d24cde004abf1b91e57f42881dbeabfb37926189b8ab6",
+    "selected": 108,
+    "subset": "98bc9cd8adc5e230a5dfc06975b3a563c48945d12a795091bd23df339706e5ed",
+    "training_authorization": false,
+    "transport": "f0ba7006a2e24f013e13f5f524a028bed039097841126a504e4c1d0139b19c23",
+    "uses": []
+  },
+  "scope": [
+    "classfieldmemoryrecovery",
+    36,
+    110,
+    "ccb954cbb69ae5e01f0be855216ec8448ba18d76dcb3063b4ab29349bf56e645",
+    "b63ba7ee351b6b97b97d24cde004abf1b91e57f42881dbeabfb37926189b8ab6",
+    "f0ba7006a2e24f013e13f5f524a028bed039097841126a504e4c1d0139b19c23",
+    "7ff5e41c33cef1f87f6a8e8129f0e6be48161a1f"
+  ],
+  "stages": {
+    "environment": {
+      "cpu_s": 1.359509,
+      "disk_write_B": 0,
+      "process_peak_KiB": 1031160,
+      "read_B": 47062278,
+      "wall_s": 1.359854,
+      "write_B": 0
+    },
+    "paired": {
+      "cpu_s": 5.135343,
+      "disk_write_B": 0,
+      "process_peak_KiB": 1003940,
+      "read_B": 74432441,
+      "wall_s": 5.135593,
+      "write_B": 0
+    },
+    "repeat": {
+      "cpu_s": 6.833095,
+      "disk_write_B": 0,
+      "process_peak_KiB": 1031160,
+      "read_B": 74432443,
+      "wall_s": 6.833513,
+      "write_B": 0
+    }
+  },
+  "worker": "d087714e19ab128ba102fea7104c613e0f1ed55e2dff2fe6f51adf1211ec146d"
+}
