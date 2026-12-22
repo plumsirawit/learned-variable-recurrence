@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 20:55 CET: **B2 main collection (2026-12-22 20:55).**
+- 34 of 96 shards died at start-up with CUDA OOM: 96 processes × about 470 MiB exceeded the 44.5 GiB card. They wrote no output.
+- The other 62 shards are running: 4,162 theorems so far, GPU at 99%.
+- A follow-up gpucoord ticket (b2-collect-rerun, cap 3 h) re-runs exactly the failed shards, with identical arguments, after the current ticket ends.
+- The total stays within the 10 GPU-h collection cap.
+- Lesson: keep concurrent GPU processes ≤ about 64 on this card.
 - 2026-12-22 20:24 CET: **Finding (2026-12-22 20:23;** reports/handoff/science_to_engineering/2026-12-22_goal_serialization.md**).**
 - Training goals join multiple goals with a single newline; search (all C0 and B2 runs) joins them with a blank line.
 - 42% of search nodes are multi-goal, against 0.5% of training records, and 0 multi-goal search states match training strings exactly.
