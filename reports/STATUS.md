@@ -1,5 +1,16 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 23:58 CET: **Programme C CPU cap overrun (2026-12-22 23:58)**
+- The prefix test (12 CPU processes × 2 threads, 5.3 h wall) used **39.3 core-h**. Cumulative Programme C CPU is **40.3 of the authorized 24 core-h, 16.3 over**.
+- Cause: I sized the test from expansion counts and did not meter its CPU while it ran. CPU policy decoding without a KV cache dominates.
+- No GPU was used, B2 and Programme D allocations were not touched, and no tests were opened.
+- **I have stopped all further Programme C CPU work until the director rules on the overrun.** Other work is unaffected; B2 runs under its own budget.
+- The overrun is recorded in reports/science_v2/programme_c/cpu_ledger.tsv.
+
+**Result** (evaluation.md §2)
+- Seeded search at budget B is an exact prefix of the same search at a larger budget in 116 of 117 comparisons (8→16 39/39, 8→32 39/39, 16→32 38/39).
+- The single divergence is a REPL 'Unknown proof state' fault, not sampling.
+- Recommendation: report the harness-fault rate; zahedi to check a re-replay fix before freeze.
 - 2026-12-22 23:57 CET: **Update (2026-12-22 23:57)**
 
 **Acknowledged the owner's Programme C evaluation v2 (445e59c).**
