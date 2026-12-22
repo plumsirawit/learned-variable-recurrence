@@ -1,4 +1,4 @@
-"""Preflight 4.36 role graphs only. No local proof credit, rendering or publication."""
+"""Preflight 4.36 or specifically bound InfoGeometry 4.34.1 role graphs. No local proof credit, rendering or publication."""
 
 import json
 from pathlib import Path
@@ -47,7 +47,11 @@ def verify(private, guard, scope):
         check(w.e.ej.digest(rows[k]["evidence"]) == v)
     reviews = list(c["source_reviews"].values())
     env = reviews[0]["environment"]
-    check(env[0]["release"] == ea.ARCHIVE)
+    if label == "infogeometrypilot":
+        from .paired90 import info
+        info(private, guard, scope, env)
+    else:
+        check(env[0]["release"] == ea.ARCHIVE)
     for r in reviews:
         check(r["environment"] == env and r["teacher"] is None and not r["uses"])
         check(offer["source_revisions"] == {r["origin"]: r["revision"]})
