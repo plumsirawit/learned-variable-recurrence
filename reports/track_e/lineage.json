@@ -5616,5 +5616,950 @@
     "scoring": false,
     "manual_pairs": 0,
     "uses": []
+  },
+  "proof_jamesvolumebhpt": {
+    "status": "candidate",
+    "manifest": "b72a5df016904bee8395de63187543c76120b81c0a0bc63d79913b80a5f61251",
+    "decision": {
+      "admitted": 235,
+      "audit": "ca3e16597ebd63b4d395a78bc974b044777aad6d19c92f5ddc0ca3d52319ea45",
+      "batch": "e-original-jamesvolumebhpt-20261222-01",
+      "files": {
+        "ancestry.jsonl": "0fe6e09ca3f372c603e515d68de0b8bf90bb0ac138c116fb90049d1aed77af13",
+        "direct.jsonl": "aff47141710d150b69f3ca84fdfc53edd7bbea9c7a3ca7a0c4c1984c242e89fa"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 10133,
+          "input": 13465,
+          "records": 235
+        },
+        "lexical_hold": {
+          "answer": 45,
+          "input": 60,
+          "records": 1
+        }
+      },
+      "license": "MIT",
+      "offer": "2fd200fcec0391b0d0e50a53cfb2860f8f19be5b7db554b6545f4220868e5736",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "45e1a5d0a43ee31ffb19d115ed863864e0e80bcfa4c6888022e98ed10524ebbf",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "2fd200fcec0391b0d0e50a53cfb2860f8f19be5b7db554b6545f4220868e5736",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 236,
+      "review": "GREEN",
+      "rights": "6e0ec0de1b61b9a504698511680a4159bccd12f624f7835fcf4548fac9242c52",
+      "rows": "8fc355cd16fa6887c6b8f5883422c0d28914d168a1d4f7d4b6b4073537c449d2",
+      "subset": "80bc37cbdf7f3f6c1998df202f84e9291e520aa1eeda8f80139836b8528a1a30",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 235,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "source_jamesvolumebhpt": {
+    "status": "candidate",
+    "manifest": "96d1d35eee139e47476bc6594272738a7c071678daddd17dd8da4915a1a6835f",
+    "decision": {
+      "admitted": 235,
+      "audit": "72baf81d3b0d0f9e3b8277f9c1877a3ea9901db11a2d3e8a6d54942fd542f370",
+      "batch": "e-source-jamesvolumebhpt-20261222-01",
+      "files": {
+        "ancestry.jsonl": "d1daeeb4eac7e07d70cee828adec73272b9de6c15c249f73b2b31cf9ccd78de9",
+        "direct.jsonl": "c844cb29e64cf14fd7e1eda655caab02a8f50df06185d68a11a4d24491bf3c42"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 23598,
+          "records": 235
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 105,
+          "records": 1
+        }
+      },
+      "license": "MIT",
+      "offer": "7b45b6fe85c66552f4e6f56377ee41b3e2e6eb79c6988b7539d670cf42ac29cb",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "61387c94b18de0c97edf458ff14006a482536bf05325fa627953e69ccf25333e",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "2fd200fcec0391b0d0e50a53cfb2860f8f19be5b7db554b6545f4220868e5736",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 236,
+      "review": "GREEN",
+      "rights": "d9857bd88e418c8e8a5ebb7be78dab17e5ad00254ddc18240aed6ca269ea15d2",
+      "rows": "f3cd472a6136212b09354578a767da992ff6b97d5c4b25ef8126efba6344aae3",
+      "subset": "80bc37cbdf7f3f6c1998df202f84e9291e520aa1eeda8f80139836b8528a1a30",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 235,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "proof_jamesvolumeerdosposa": {
+    "status": "candidate",
+    "manifest": "5e0ba1d78d3025d90cb58bb26c1bd490131d36b114e98de75ac4d476ddc25675",
+    "decision": {
+      "admitted": 19,
+      "audit": "a967e89ae5a6827bdca0dd0a9561d532b38313796218a203d4d1a03dc82ac0a8",
+      "batch": "e-original-jamesvolumeerdosposa-20261222-01",
+      "files": {
+        "ancestry.jsonl": "06464c5cff84335aae1a6e202b29ddd108d0fcf8548037bb7f38b347d5d551c0",
+        "direct.jsonl": "433971f72bf2055d3553a1ed42d66e0cf3afd4b5bb61a871796da4c28917b468"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 763,
+          "input": 1273,
+          "records": 19
+        }
+      },
+      "license": "MIT",
+      "offer": "0345a04debdb9902ce0c397d556faeae6c74d452588fdc8fd83dd2327781f1f8",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "9e0b4e531cec254ac4425929978357277345d5fb395091ef8a4b6eb00ac61f0b",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "0345a04debdb9902ce0c397d556faeae6c74d452588fdc8fd83dd2327781f1f8",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 19,
+      "review": "GREEN",
+      "rights": "65cc1939a06259bbbedcfa255e59b7ba715e04af0d6886fd84450e2f46ead281",
+      "rows": "c0d4e3a779ada2135e80785997b7a5542d9d9084f668291911aad4c7b0fe099a",
+      "subset": "d3f6bc1279a899fd169ec0704cd11932349ff41d9e4fb546ac44117c01f32337",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 19,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "source_jamesvolumeerdosposa": {
+    "status": "candidate",
+    "manifest": "7ce330d08eab204b601aaa232df9b18c4b7331efa2f839f78b6df0ad48f6d6e9",
+    "decision": {
+      "admitted": 19,
+      "audit": "e3b08ca18484313ccfa96e3242fa41b6d019d63a1d0847070b7c618730264f7b",
+      "batch": "e-source-jamesvolumeerdosposa-20261222-01",
+      "files": {
+        "ancestry.jsonl": "cdce1a7aded8e2075bbf4e3a3c9c34387a7b02b4a1727a61280019f5a5e6cd1e",
+        "direct.jsonl": "98c050f14da78aa0468df1d1e4103c5e4454f2c91586435c5703f2223445e38f"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 2036,
+          "records": 19
+        }
+      },
+      "license": "MIT",
+      "offer": "ed9510623adcfd0d1be88e63f8fb501def8ac201f15c8d714b857f8641c0e565",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "a98282f70c930ae96b0501489ae4bed0672a38d27d2c94d9d49c768a51009f61",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "0345a04debdb9902ce0c397d556faeae6c74d452588fdc8fd83dd2327781f1f8",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 19,
+      "review": "GREEN",
+      "rights": "77d49af0ab7560e8135f8dece861c4b871758fdecabd501f4b2fce57965f0f8a",
+      "rows": "91cfd8998da88f57576b7b5017f1d6c074726f1f59d7d32424e19e9de8afe374",
+      "subset": "d3f6bc1279a899fd169ec0704cd11932349ff41d9e4fb546ac44117c01f32337",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 19,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "proof_jamesvolumepivotgray": {
+    "status": "candidate",
+    "manifest": "b07c286a3dc33287c0542e3c60242864f8909e4b57af6dfc0b340b9b42d416d6",
+    "decision": {
+      "admitted": 44,
+      "audit": "fc9c4bcdaf502291a0e4ddec6b6c55c8257af6ff13551735657f98fe528504f5",
+      "batch": "e-original-jamesvolumepivotgray-20261222-01",
+      "files": {
+        "ancestry.jsonl": "51f74e44b8ce31e61feb4c9adbcfc965b8ff4a48d2e6627a3c5916041e133cb9",
+        "direct.jsonl": "394d62883da9f20a6e8f090a580b684b61e10fcca6e8055651816cf6255dfee1"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 1276,
+          "input": 1611,
+          "records": 44
+        }
+      },
+      "license": "MIT",
+      "offer": "26b9ed0c7c922d06eff5f5bf6f44515b5fb7d3e91fc041ae4b4e7e0ed84e672a",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "c314cdf36d69d16544e79b5ded01a96cebc6f00c0554374369a137e0f69bc22a",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "26b9ed0c7c922d06eff5f5bf6f44515b5fb7d3e91fc041ae4b4e7e0ed84e672a",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 44,
+      "review": "GREEN",
+      "rights": "ea20cfcb0947fdb48b5ab04391a6964c188bb70fa06061dd42bc1ddb9b0ad643",
+      "rows": "d6d0c79d6516969db76224136687ae3ed4071c23a784721561de478b0c5274a8",
+      "subset": "ec3a249a7e082ac864583e05536964cb2851fe2154ce1d3fab23fd3124cf5c28",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 44,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "source_jamesvolumepivotgray": {
+    "status": "candidate",
+    "manifest": "9f5d9392a690bba3bfb70dc1f8b4a2a1fae84ec9e4da8afcb936bb34a0e2d94f",
+    "decision": {
+      "admitted": 44,
+      "audit": "a321b7d54511f223c427dcb7b9eec3a7e921e350811c506c583666ce84a9b6c3",
+      "batch": "e-source-jamesvolumepivotgray-20261222-01",
+      "files": {
+        "ancestry.jsonl": "82635675d1f6df502021faf6de0828f26017fc81c8f1957a5cb088632785e9fb",
+        "direct.jsonl": "f1b388f6d9e971b31259472362f7dade6980b48019a9a6882e907d0fa28f06f5"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 2887,
+          "records": 44
+        }
+      },
+      "license": "MIT",
+      "offer": "bdf068b86ad1e244d298f88d7fc50eed83210b24ea10fa219e9e4615b0dbe44d",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "049658a8ab66530c0d692ce814142125e9fa981ea38e27f4885b230d9c49ed57",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "26b9ed0c7c922d06eff5f5bf6f44515b5fb7d3e91fc041ae4b4e7e0ed84e672a",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 44,
+      "review": "GREEN",
+      "rights": "47b76d9eeae98aa50a05bc85c1d0bd1721b1ea84f5b61bd217e86b90717e3d80",
+      "rows": "6b0e1c692b92fa9c76debfb51d442ded2355236a909e7116aa622f1075fbcded",
+      "subset": "ec3a249a7e082ac864583e05536964cb2851fe2154ce1d3fab23fd3124cf5c28",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 44,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "proof_tautfinal": {
+    "status": "candidate",
+    "manifest": "1ab9f3ddd7a0f3158d7a65b524fef229329845c1f391be2fe934bfeaea9d6763",
+    "decision": {
+      "admitted": 268,
+      "audit": "0d44b44a42a5d4546f389630c20245539674f5107402603efc73d1b44bc8656f",
+      "batch": "e-original-tautfinal-20261222-01",
+      "files": {
+        "ancestry.jsonl": "601410092ffc0b611b1496e0c49d0e2fe4b0ef2bec0aa3f0e438a8ea644acfed",
+        "direct.jsonl": "d8c26201d4367f73d5cc776bf305f0118cea936e263b97f90998543213ad536e"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 13347,
+          "input": 20563,
+          "records": 268
+        }
+      },
+      "license": "MIT",
+      "offer": "338139a843efcacd9af1e68b65135d0516644ae0fa1ac66890dab4f5f86b03d5",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "fabaf086441407e7ee7cf04acae8482d2f875e800f15f7caf86efcbdc25fb4ec",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "338139a843efcacd9af1e68b65135d0516644ae0fa1ac66890dab4f5f86b03d5",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 268,
+      "review": "GREEN",
+      "rights": "040958e98e23715a294ab6434f160562e616b861b6f13176e8237bdd3f42e0cb",
+      "rows": "71dd19d0ee71ae24d3df42efb50d87fb36236ca951acbd81ac9a52d36c2bb284",
+      "subset": "2e6e4b1fdc7b93107dcc5b0c9503c7cfc2cdb0dd8f7cb5469868f38f85941f23",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 268,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "source_tautfinal": {
+    "status": "candidate",
+    "manifest": "b56afbcb3f73fd136fbb09d1dbbd0bca25ac5b6b81713b5de96546ca11a906a9",
+    "decision": {
+      "admitted": 268,
+      "audit": "001cf10554bc98bef4eba3e7644cd0c6d312120908c458a6c2a03f3d57d9d9b4",
+      "batch": "e-source-tautfinal-20261222-01",
+      "files": {
+        "ancestry.jsonl": "b635e2db080f2273675709b6af081d041b009e7a42c1a5b41adbbe867188607e",
+        "direct.jsonl": "3ca841b6aff218632e42b032e67541bb7daac65d343db58b6c788032b394af22"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 33910,
+          "records": 268
+        }
+      },
+      "license": "MIT",
+      "offer": "f83e12d7e2c1f2ec9bb9d85cfd457be31a61aba086348a464555a393b02cc430",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "1fbbee5f9b9a69f506d2fe670f0fd30cb60c895d3e70a2d9651b8afed88687f2",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "338139a843efcacd9af1e68b65135d0516644ae0fa1ac66890dab4f5f86b03d5",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 268,
+      "review": "GREEN",
+      "rights": "26e1bafe4f6c0d5ca9ff775da062a1fe387c6c3471b340e60f317991c1f35876",
+      "rows": "0efd90943550a38f257d9ce33301dda99133d13732df361d2763e1e17f0424ed",
+      "subset": "2e6e4b1fdc7b93107dcc5b0c9503c7cfc2cdb0dd8f7cb5469868f38f85941f23",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 268,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "proof_nestedtaut": {
+    "status": "candidate",
+    "manifest": "91cdfac25836adb5bf21c39fe8fa68e4b58f9d12d928bda0232d32bd0464531f",
+    "decision": {
+      "admitted": 839,
+      "audit": "da2aa57f77e99a8f6376b3af8ee8ee7ce54bf04d92e3c431d967c987620ac40c",
+      "batch": "e-original-nestedtaut-20261222-01",
+      "files": {
+        "ancestry.jsonl": "5f286eaf5b8f85e2cb1fbf3459e06d578982a7ea69994690106004b60b5657f6",
+        "direct.jsonl": "3d417fd1123d82d340e508f59c69dfcbc07571db623e6d9a4728bfe519e4cb1e"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 197337,
+          "input": 70873,
+          "records": 839
+        },
+        "duplicate_text": {
+          "answer": 252,
+          "input": 74,
+          "records": 1
+        },
+        "lexical_hold": {
+          "answer": 2309,
+          "input": 1124,
+          "records": 5
+        }
+      },
+      "license": "MIT",
+      "offer": "b904ad2c96418430b16a67ce0908b9babff47e3dc1e434add58fe480bb1c6216",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "381aa3a5f42446a3f2bae3aa049b53ae73478492c1166a8c212d9ace5c933453",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "b904ad2c96418430b16a67ce0908b9babff47e3dc1e434add58fe480bb1c6216",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 845,
+      "review": "GREEN",
+      "rights": "a9b8cd24056520348ba8586fb8e493466618912b9de6491ed8f5de46c0958f34",
+      "rows": "a5d1e27bb3eed0be82fe6b808757169be7baab2ae578b7a3fa9a291411882317",
+      "subset": "a392f25e04b7cfbd9f452fb7a36833e6b018f10071599ba288be286e57a8b688",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 839,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "source_nestedtaut": {
+    "status": "candidate",
+    "manifest": "8c2c245ad72f55c92a0d140be801334df68a99e2e8e1ae7fdd0ca2361c8697f2",
+    "decision": {
+      "admitted": 839,
+      "audit": "ab1ad73e9f3a744d40be8e11418e7dfd9903e58dfa7d320c72e7c5ceb217e279",
+      "batch": "e-source-nestedtaut-20261222-01",
+      "files": {
+        "ancestry.jsonl": "ba7e8c7ef69de71181ca22c1b0e4005956de453af1fe930a808e43d78fb7ab51",
+        "direct.jsonl": "36a478b5641b6e6ffbfe3ee756a15488638593a5b52ca3e5d4bfe683e2ceb6a7"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 268210,
+          "records": 839
+        },
+        "duplicate_text": {
+          "answer": 0,
+          "input": 326,
+          "records": 1
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 3433,
+          "records": 5
+        }
+      },
+      "license": "MIT",
+      "offer": "0985b5f811ca0756039986a8b19ca6b6bf7f1a7549b6517c2f5325e236bc881e",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "2db53c6fdf3c1351fe87bac43c96b3f82f18ba5043ae441d2bc9873b7e0181b5",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "b904ad2c96418430b16a67ce0908b9babff47e3dc1e434add58fe480bb1c6216",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 845,
+      "review": "GREEN",
+      "rights": "3502e155f44c6ea66b939fa96d9eaeb5a3d22bb4469c13497f0e98df9226339c",
+      "rows": "7ccd417ace896a4fe9ac94d7a4bec2ad3da13013cb4d023cf28cb481f46b3854",
+      "subset": "a392f25e04b7cfbd9f452fb7a36833e6b018f10071599ba288be286e57a8b688",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 839,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "proof_nestedjamesbhpt": {
+    "status": "candidate",
+    "manifest": "0bdb29813bce24ff2457ae493ebc999caa9deaebd1f13b10cd0e4adc79996c40",
+    "decision": {
+      "admitted": 235,
+      "audit": "1a7223972a72be3c5ca7f39e1b50a69f5f7390f09a79c1a8b7309acc8c5d4fde",
+      "batch": "e-original-nestedjamesbhpt-20261222-01",
+      "files": {
+        "ancestry.jsonl": "bcdf26dbbe7c80fe56109396faa5d55690c2f7652f5d5eb452095d3f9bbf9cc2",
+        "direct.jsonl": "3bbe87779d3c2bc0ac6304f91e004cec49b0a058571509caed0c310edd111f5a"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 37262,
+          "input": 15146,
+          "records": 235
+        },
+        "lexical_hold": {
+          "answer": 1890,
+          "input": 365,
+          "records": 5
+        }
+      },
+      "license": "MIT",
+      "offer": "6bbb93d2f96eb16043ff50a97f5d89b528fe15813041e939e70d40ec01e19258",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "39c384d64c5928ef5de0ec3a396fb63ecc439a6fb2be3f2ef309645e1170f77c",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "6bbb93d2f96eb16043ff50a97f5d89b528fe15813041e939e70d40ec01e19258",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 240,
+      "review": "GREEN",
+      "rights": "7b196cc4502eade1e5af2ef4424685e474ccedf8be879ba919b12b8d8346717a",
+      "rows": "126e5e160ee461ed3fe43434e2b4207509caa5c4ba8ef1f26a02662d97b131db",
+      "subset": "ef4ff94baa047108942f4768e827fc537a385957cd189eb5b79188264618619f",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 235,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "source_nestedjamesbhpt": {
+    "status": "candidate",
+    "manifest": "047b0e439eb8637e1a0af1fbd5678c8013e52c2edd64a5e67da859a73a0cdd3c",
+    "decision": {
+      "admitted": 235,
+      "audit": "79859473e83da69a64fb6f90a6e73d5d6c6fb3e0975365c9e0f9dd1858da1320",
+      "batch": "e-source-nestedjamesbhpt-20261222-01",
+      "files": {
+        "ancestry.jsonl": "bf1c444d0eb5c2aaebf02c0f7352a15ac505dbf7ad74c6ef3e63fa600bc709a4",
+        "direct.jsonl": "3ea3a800312f8c3323b161932864569e03e1515899644417ceb40c2815d3b341"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 52408,
+          "records": 235
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 2255,
+          "records": 5
+        }
+      },
+      "license": "MIT",
+      "offer": "99ff6be04c91339b99097c652803c5098300d773a27059f53576eb864e08709b",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "4228e876cb5ad045a30b75bdb32fe0ab99ae200c2f767b4b1a676fbb2b302d50",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "6bbb93d2f96eb16043ff50a97f5d89b528fe15813041e939e70d40ec01e19258",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 240,
+      "review": "GREEN",
+      "rights": "d525892a391c53fd4cc1957949460d67223f3d5b862f13eb2606140130381ab2",
+      "rows": "0ce42a3c0b54d69aeddcd1661c6ce0694166ea9af2d722900d90240512ab2084",
+      "subset": "ef4ff94baa047108942f4768e827fc537a385957cd189eb5b79188264618619f",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 235,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "proof_nestedjameserdosposa": {
+    "status": "candidate",
+    "manifest": "2eb5dfb11e9ea3e40465c7aa94b8aa1b0284a536418b4bd72b9196dd8c4a1eb1",
+    "decision": {
+      "admitted": 35,
+      "audit": "63666452753f6abf9be3f219b39e2a340f6af438c54244ab625ba116812b62dc",
+      "batch": "e-original-nestedjameserdosposa-20261222-01",
+      "files": {
+        "ancestry.jsonl": "d3e26a8c673e047b836a7b054eee068af8a7b74a8bdd43c0ba229a5c5ab070d9",
+        "direct.jsonl": "c7db364d35de003eef6768a501b68f8e70c4f89edb0611b83f5839eaeb733cb8"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 5980,
+          "input": 3385,
+          "records": 35
+        },
+        "lexical_hold": {
+          "answer": 441,
+          "input": 251,
+          "records": 3
+        }
+      },
+      "license": "MIT",
+      "offer": "4a204ab5382d563aeb05d5686c1cd0979b0851d1c0b436e36298aad1493911fc",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "7970734b7353e955dff735bb340e674b05f4ba2fe0eac0dec3c0e28ee9cfb0d0",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "4a204ab5382d563aeb05d5686c1cd0979b0851d1c0b436e36298aad1493911fc",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 38,
+      "review": "GREEN",
+      "rights": "0f0a0793c5bb90b66955e36fd064d5134dcfa11bc776cb67c79486eb9aa6c1d4",
+      "rows": "1bb6aaf3bd9db18850053e7ea523084f6e9a591a01a481ab86ffbf7386072ec8",
+      "subset": "19288fad0363d7cba255d6f8bdf54b30cbd8d7b3ba5190496757331abc6e9df1",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 35,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "source_nestedjameserdosposa": {
+    "status": "candidate",
+    "manifest": "a24ef5ce17f735ab4ee59a534a282ca20c1ff25c2b2370a66ef6337119f44802",
+    "decision": {
+      "admitted": 35,
+      "audit": "ac3eafaa4d6e0241f0619b64a88792597d54b49ba8422427b156efb88a1ecd50",
+      "batch": "e-source-nestedjameserdosposa-20261222-01",
+      "files": {
+        "ancestry.jsonl": "822b04734a315c0f543d90eecb04e0f66d944a167172f65a789af5019637e287",
+        "direct.jsonl": "093ebe7897349b5193e771f0eb07332301360b646e885a2b85d94abc2da9ac6d"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 9365,
+          "records": 35
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 692,
+          "records": 3
+        }
+      },
+      "license": "MIT",
+      "offer": "99b8c48cc6320b07e6abfebdbebf1f9f59aa3c6d05a15ca6add99ab0861d8cbe",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "7809b935733eb64e39daa430e10f6fbbd733a60483a3d04634e33fcdc4ec7911",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "4a204ab5382d563aeb05d5686c1cd0979b0851d1c0b436e36298aad1493911fc",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 38,
+      "review": "GREEN",
+      "rights": "024bc2e8599b59c8131c7a7c202e6330e050d674bf18e3a141e9a4c44882507d",
+      "rows": "c0cd562762f797500c7fb967e9760f47932a45263fcb460c9ba8862a34fd118e",
+      "subset": "19288fad0363d7cba255d6f8bdf54b30cbd8d7b3ba5190496757331abc6e9df1",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 35,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "proof_nestedjamespivotgray": {
+    "status": "candidate",
+    "manifest": "36c9c8869d916ff6b3bfb9e7f694eb6d7f5382fe8394f805bb961515964f06bc",
+    "decision": {
+      "admitted": 105,
+      "audit": "0c7cf7f7bcdcbc17c65467617ec15c72e02f72358b45dc9c9c069d54c32c9864",
+      "batch": "e-original-nestedjamespivotgray-20261222-01",
+      "files": {
+        "ancestry.jsonl": "ed7e873086e2c03690e5a1ab2dfc2521e1c54ffdd326a41731c0b0d033b292dd",
+        "direct.jsonl": "dbad7516ff2ef1710172f4caf0340bde68abe7082a740442e82c8a9501df9350"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 17051,
+          "input": 6359,
+          "records": 105
+        },
+        "formal_hold": {
+          "answer": 606,
+          "input": 107,
+          "records": 2
+        },
+        "lexical_hold": {
+          "answer": 477,
+          "input": 77,
+          "records": 2
+        }
+      },
+      "license": "MIT",
+      "offer": "b1344b80f54cf58afd16db9c6cc82b02f966d4b6c786b517ab136fc081a61e2d",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "bbaf4e3c8a566daca27cde96ed2b071c08157a5180f8aa3adb074de76da4022d",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "b1344b80f54cf58afd16db9c6cc82b02f966d4b6c786b517ab136fc081a61e2d",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 109,
+      "review": "GREEN",
+      "rights": "259c300e4569c1656b7da9eb73deb377752b4f30df6cd5edc91cfc5a2ef92dd5",
+      "rows": "06a482feb1d9b2fe61a0bf9384600224b9fd5e30d0760e24b0912b58b867a18d",
+      "subset": "a5c4c691db4020e21f9a247b622af7a8a0830157bef798d91c1bcac88beb628a",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 105,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "source_nestedjamespivotgray": {
+    "status": "candidate",
+    "manifest": "e4fa2fcfdbf57e370838ed374bb70bd7e6f3c970d72f9a2120f284c357a1f27f",
+    "decision": {
+      "admitted": 105,
+      "audit": "bc296d9e3473ce691fe31a16021ff1728be098b6cff85f206c5f6fd072fe940d",
+      "batch": "e-source-nestedjamespivotgray-20261222-01",
+      "files": {
+        "ancestry.jsonl": "6cd5832031fd0c788e20bf05f6583e5170a2722609aec8a51d2195df00339b3f",
+        "direct.jsonl": "b628ef66da0ac9a22f4d328ac00a53d83a8b27981993b71028cf31f1c1161e67"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 23410,
+          "records": 105
+        },
+        "formal_hold": {
+          "answer": 0,
+          "input": 713,
+          "records": 2
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 554,
+          "records": 2
+        }
+      },
+      "license": "MIT",
+      "offer": "09cc358004c5532ec84481deec71fb52d7543722a3cfc6117fd42bde36e39bb8",
+      "packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+      "parser": "03354a76d78b2e52e183f13b418d9d36fbcbfd1d168152bb1107b4618f438e8a",
+      "producer": "5b50b43a12da8b97e889a0be61826ac0395fafa9",
+      "proof_parent": "b1344b80f54cf58afd16db9c6cc82b02f966d4b6c786b517ab136fc081a61e2d",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 109,
+      "review": "GREEN",
+      "rights": "1f8dcf06b22604014d8dc0b4141b55d53e7eb0673b60cc79ebe5de328130987b",
+      "rows": "3bd8202dae96ead31316b63c747edfeeeda1bee753a7a5a50ddad1e843af5c24",
+      "subset": "a5c4c691db4020e21f9a247b622af7a8a0830157bef798d91c1bcac88beb628a",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 105,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "proof_bhptrecovery": {
+    "status": "candidate",
+    "manifest": "cddac714bf9dd3ba5568c8151203ad516bd07665552c6eb88cdfc4ec414359a2",
+    "decision": {
+      "admitted": 29,
+      "audit": "186fe9ac70b075d0abdc06fde4ff669d48fadd16f4fc30d0095ffdc7ed2cd4a7",
+      "batch": "e-original-bhptscalebhpt-20261222-01",
+      "files": {
+        "ancestry.jsonl": "e2055e826b5613ad694d5d48baa5f8866b00f5038cf86a007e50fdf59ba23785",
+        "direct.jsonl": "7df569176d78a7416e7a33b73d79c1a86fedc6cde9c3ed749f9a9cc0e8885c87"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 2540,
+          "input": 1419,
+          "records": 29
+        }
+      },
+      "license": "MIT",
+      "offer": "9b92ddb5996407a14eabce2c9bc83f180d52b7de8060f7b19695c9d09b9a2891",
+      "packet": "36379825dfdfe04a43c479dafccf54ac91cb7e7c627c29a29a05b08a607427b8",
+      "parser": "3c4e057b7a4b0c39e31a49f54be99ad3dcfc1b2a857d8ca8cf399bef5650e6ab",
+      "producer": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+      "proof_parent": "9b92ddb5996407a14eabce2c9bc83f180d52b7de8060f7b19695c9d09b9a2891",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 29,
+      "review": "GREEN",
+      "rights": "5e5a2255511b3630b38c2e517c15000ca6e2864e2d5f51dba4c6067be72e28e0",
+      "rows": "00b9901087a9d4a5c0412bd10cc34a2634ddc06892bedce8d822967d11e406d0",
+      "subset": "6e986639bf9477c4b3573dc24660d49b66250f50d88f0ee4927b10c4f7c4045d",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 29,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "source_bhptrecovery": {
+    "status": "candidate",
+    "manifest": "74a69cabc87b1a73a5cf82447dc3eb081609fe74306a199d02c8a7be6b055938",
+    "decision": {
+      "admitted": 29,
+      "audit": "73f4f4bcf566c2ecd39f1cf46138cb8cd433a08b258f0a01d31517c05c9bd109",
+      "batch": "e-source-bhptscalebhpt-20261222-01",
+      "files": {
+        "ancestry.jsonl": "02f51462862d6ba38fe0d60b723ba7a38bdd16e0cc441cdf3b7c2e774628cde3",
+        "direct.jsonl": "ff5b72eec447b3da488077ee8c42414fbf0f52d07928513bcb5321cb60f77de3"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 3959,
+          "records": 29
+        }
+      },
+      "license": "MIT",
+      "offer": "963dcd5d24a6bdd99bfcbeed7dab5c65013b4276e111c1843e77e594420a5686",
+      "packet": "36379825dfdfe04a43c479dafccf54ac91cb7e7c627c29a29a05b08a607427b8",
+      "parser": "4cb0e6510b27dd3f147180e802793d352c2a47e972a177202ba93eca9f2a2f85",
+      "producer": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+      "proof_parent": "9b92ddb5996407a14eabce2c9bc83f180d52b7de8060f7b19695c9d09b9a2891",
+      "release": false,
+      "replay": [
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ],
+      "retained": 29,
+      "review": "GREEN",
+      "rights": "dd58e9df126f3535fe079a7040c27a097205461946fdc031dcbac84ead8d15b9",
+      "rows": "44e5b532f1f09b27ae1e093d8654d10ad41def3d98c0b237cd42ac4fa08f4aee",
+      "subset": "6e986639bf9477c4b3573dc24660d49b66250f50d88f0ee4927b10c4f7c4045d",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 29,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    },
+    "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+    "evidence": "release_verification_65"
+  },
+  "release_verification_65": {
+    "register": "04059a78aaaf29e990e05c021ce99a207758102c76718124f41a24abe49895a7",
+    "inputs": {
+      "jamesvolume": "f2471fc31e98f01236a5ccd5dfda359d3a01722426792c211b6fd54319e7504b",
+      "tautfinal": "37a5f78103434baca4c26c6fe7ee14c374e1ee03e1b46ef81059e513cbddace6",
+      "nestedtaut": "5d96590fc9f16a23097b76b423e8e3736b4d120e09ae29f9a753111697fe0f45",
+      "nestedjames": "5d96590fc9f16a23097b76b423e8e3736b4d120e09ae29f9a753111697fe0f45"
+    },
+    "grant_packet": "d41ee76b4b047151f6862bb1e8614658c0f13b291f693a6a982aef75d535aecc",
+    "bhpt_inventory": "ea6345ad9049cbfbc5da24ad51e656fd6b4eacf714084de0a43e4f9f12c6b906",
+    "cohorts": [
+      "jamesvolumebhpt",
+      "jamesvolumeerdosposa",
+      "jamesvolumepivotgray",
+      "tautfinal",
+      "nestedtaut",
+      "nestedjamesbhpt",
+      "nestedjameserdosposa",
+      "nestedjamespivotgray",
+      "bhptrecovery"
+    ],
+    "replays": [
+      [
+        "9fdacd0d7ad91de7b8cc0c3bf797ae5397302a69a3de7d0fc726c53fb832121d",
+        "fd75749515c71ab39f276c1117e691f15440514ddf29865cb18204bd4c6ef502"
+      ],
+      [
+        "71131719fdcfa09bd8a487427eaf08058b91f43d2de0f0cdd1c45107fde33983",
+        "0843239867fe2ecf05b2e940c1ae5b3ffec1bf90c4b996fda7e7b36240b5bf37"
+      ]
+    ],
+    "library": "36d5b63a046caebf62c17056f0b09b32c8949f5c7001274648f2234d20f2508a",
+    "grants": "472ae0bc66c43062215f8aed6c529c47cff1494c003925d78be535ad00a47e6e",
+    "verified_before_duplicate": 1812,
+    "submitted_for_verification": 1828,
+    "recovered_from_dependency_hold": 29,
+    "training": false,
+    "release": false,
+    "teacher": null,
+    "inventory": {
+      "admitted": 1809,
+      "lexical_hold": 16,
+      "duplicate_text": 1,
+      "formal_hold": 2
+    },
+    "granted_before_pack": {
+      "answer": 285689,
+      "input": 134094,
+      "records": 1809
+    }
+  },
+  "source_only_65": {
+    "manifest": "bca05fb07b9ae44ccf126a8c3090cd3af3857bd24b179f5d1f1fa343399e7431",
+    "packet": "bac78aee754f2cda512058a594f3d7dbd14da481e899787bd4217ec89668be31",
+    "receipt": "3e13c762f88acf3be44fd3263e6e4299c09a88b1da3d63db034f3d1bdef23a8b",
+    "decisions": "57ad38553c07158dda5b32368031bf2e240b86fa1c4667627d22059e12120508",
+    "outcomes": {
+      "hold": 11,
+      "preliminary": 13
+    },
+    "admitted": 0,
+    "scoring": false,
+    "manual_pairs": 0,
+    "uses": []
   }
 }

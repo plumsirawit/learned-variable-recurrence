@@ -640,3 +640,11 @@ The 03:07 UTC scheduler confirmation, legacy receipts and CPU ledger reconcile. 
 All 24 definition signatures and bodies matched the original file byte ranges including the previously missing surfaces. Rechecked each type and value together and retained earlier holds. Thirteen preliminary positives, eleven holds and no incomplete pairs. The private return excludes screening features and rejection information. No manual exposure. No admission without independent local checks.
 
 Recomputed the three BHPT library digests and joined 15, 105 and 186 module inventories to the upstream compiler and source hashes. Both new local builds compiled all 783 required modules using the explicit project settings, including the earlier blocked chain. No upstream scripts executed. Two independent CPU replay lanes remain active at an eight-core bound each, with a ten-minute limit per lane ending by 03:20:20 UTC. Next is agreement and paired packing. No GPU jobs or new pack credit yet. Scheduler unchanged.
+
+## 22 December 2026 · 03:15 UTC · BHPT holds resolved
+
+Both released-environment runs matched on 783 compiled modules and all 1,812 replayed proof candidates in 298 files. This includes all 29 earlier BHPT dependency holds. The supplemental export binds only those 29 to the original immutable grant and excludes the 32 earlier admissions. The local compiler used fixed options reviewed from the BHPT configuration, without invoking the producer's build commands.
+
+Across 1,799 new MIT selections and 29 recoveries there were 16 lexical holds, two additional F2 holds and one duplicate declaration. Both private export builds agree on 1,809 proofs and their separate source grants. Before cross-cohort deduplication these offer 419,783 dense positions including 285,689 answer positions. No source-only definition or economic data included. The 75 economics selections in screening18 join the earlier 205 awaiting original-environment checks.
+
+The two 8-core verification lanes finished in 245.89 and 245.59 seconds. Combined charge 3,936 CPU seconds before exports. Both exports finished in under 11 seconds, another 88 CPU seconds combined. Next CPU work is paired D2 rebuilding. No live GPU work. The scheduler is unchanged.
