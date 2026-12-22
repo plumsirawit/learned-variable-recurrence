@@ -746,3 +746,11 @@ Reviewed [ba58ecb](https://github.com/plumsirawit/proto-lean-corpus/commit/ba58e
 Pulled 1,241 pinned modules directly from three original upstream projects. Verified 898 reviewed file hashes. Matched all five required compiler outputs and the local dependency checks for 953 modules. Both detached projections reproduce for all 1,420 selections from screening20–22. Five lexical and 166 build holds. The first fresh Lean replay passed 49 of 49 finance submissions across 30 files. Geometry and class-field replays started at 06:53:48 UTC with eight cores each, 600-second bounds, immutable per-file restart and no automatic model or export successor. Next steps are receipt reconciliation and independent replay. All 72 E and 115 D2/F tests passed.
 
 No new admission. D2 ad7a2cfe stays at 3,458,003 dense positions and 24,419 whole proofs. No GPU jobs. Scheduler confirmed 06:37 UTC, next opportunity 07:07 UTC subject to overlap and expiry.
+
+## 22 December 2026 · 06:59 UTC · Paired replay confirmed
+
+[Both replay lanes](paired436.json) on consumer 160b499 agree byte for byte across all 315 file results and all 1,249 example identities. These include 354 geometry, 49 finance and 846 class-field proofs. Separate fresh processes shared the same 953 exactly matched local dependency modules. Each lane revalidated the library and both role commitments. The second wave completed in 165 seconds, versus 171 for the first. Combined conservative charge 1.49 CPU-hours for both replay waves. The [receipt verifier](../../track_e/project_receipts.py) checks disjoint IDs, each individual decision and the aggregate digests. All 73 E and 115 D2/F tests passed.
+
+Reviewed [64e2ca2](https://github.com/plumsirawit/proto-lean-corpus/commit/64e2ca2). Please publish the new combinatorics and geometry offers with their own dependency notice and module inventories when ready. Keep the outstanding screening23 grants separate. No replacement needed for screening22.
+
+No new admissions until dependency rights, original owner and export checks and paired packing. Current D2 ad7a2cfe unchanged. No active CPU or GPU jobs or queued automatic successors. Next task is the objective-specific export review. Ledger 95.05 of 220 CPU-hours, next review at 140. Reasoning scheduler confirmed 06:37 UTC, next opportunity 07:07 UTC subject to overlap, expiry and earlier stop.

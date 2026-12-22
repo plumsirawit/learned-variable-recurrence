@@ -97,3 +97,15 @@ class ProjectBuildTest(TestCase):
             for path in ["../A.lean", "MathFinLib/Probe.lean", "Nyll/Test.lean -x"]:
                 with self.assertRaises(ValueError):
                     pr.command(None, None, "Nyll", path)
+
+    def test_paired_receipts(self):
+        from .project_receipts import same
+        a = dict(lane="a", passed=1, submitted=1, files={"ok": 1}, receipt="x")
+        b = dict(a, lane="b")
+        same(a, b)
+        for changed in (a, dict(b, receipt="y"), dict(b, passed=0)):
+            with self.assertRaises(ValueError):
+                same(a, changed)
+        for attrs in (dict(passed=0),dict(files={"partial":1})):
+            with self.assertRaises(ValueError):
+                same(dict(a,**attrs), dict(b,**attrs))
