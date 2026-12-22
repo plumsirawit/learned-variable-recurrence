@@ -2,17 +2,17 @@
   "eos_in_budget": true,
   "groups": {
     "all": {
-      "labels": 1214363,
+      "labels": 1290482,
       "labels_in_over_1024": 17889,
-      "labels_in_over_128": 570420,
-      "labels_in_over_256": 350293,
-      "labels_in_over_512": 155770,
+      "labels_in_over_128": 595474,
+      "labels_in_over_256": 360474,
+      "labels_in_over_512": 157871,
       "over_1024": 15,
-      "over_128": 2009,
+      "over_128": 2124,
       "over_2048_context": 0,
-      "over_256": 775,
-      "over_512": 219,
-      "records": 24419
+      "over_256": 804,
+      "over_512": 222,
+      "records": 25668
     },
     "bhpt_recovery": {
       "labels": 2569,
@@ -40,6 +40,19 @@
       "over_512": 14,
       "records": 12044
     },
+    "external_classfield": {
+      "labels": 55292,
+      "labels_in_over_1024": 0,
+      "labels_in_over_128": 19393,
+      "labels_in_over_256": 8492,
+      "labels_in_over_512": 2101,
+      "over_1024": 0,
+      "over_128": 87,
+      "over_2048_context": 0,
+      "over_256": 23,
+      "over_512": 3,
+      "records": 846
+    },
     "external_economics": {
       "labels": 20780,
       "labels_in_over_1024": 0,
@@ -52,6 +65,32 @@
       "over_256": 13,
       "over_512": 1,
       "records": 280
+    },
+    "external_finance": {
+      "labels": 2161,
+      "labels_in_over_1024": 0,
+      "labels_in_over_128": 0,
+      "labels_in_over_256": 0,
+      "labels_in_over_512": 0,
+      "over_1024": 0,
+      "over_128": 0,
+      "over_2048_context": 0,
+      "over_256": 0,
+      "over_512": 0,
+      "records": 49
+    },
+    "external_geometry": {
+      "labels": 18666,
+      "labels_in_over_1024": 0,
+      "labels_in_over_128": 5661,
+      "labels_in_over_256": 1689,
+      "labels_in_over_512": 0,
+      "over_1024": 0,
+      "over_128": 28,
+      "over_2048_context": 0,
+      "over_256": 6,
+      "over_512": 0,
+      "records": 354
     },
     "external_nested": {
       "labels": 509959,
@@ -200,6 +239,6 @@
   "pre_holdout": true,
   "release": false,
   "scoring": false,
-  "snapshot": "ad7a2cfe3a472ff38fa3549293692522ce094421abf099bc1c5b3afbc5c820db",
+  "snapshot": "932a3c00abbb8464e5ef351a3d4a0c48bdddb433e2d6d45883444abfa107f566",
   "training": false
 }

@@ -1,5 +1,5 @@
 {
-  "consumer": "f7e685b7bf914e14c3d5e5d31f221b74757bab2cd52dd893824100c3c342268f",
+  "consumer": "603c53b94feda9a9c6a7bdee8aebb8c4dfec8624162fb7a5dba8b8540b296c1c",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -650,12 +650,72 @@
       "key": "source_nested2mathecon",
       "commitment": "5351769cc9a769cd344950312b18c772fd966640b42e04252e8f132a93b8c741",
       "pin": "bdf01a0306aecb518fbfde77d72ce9466cc205ab01bc977785568d6779e151b2"
+    },
+    "mathfinvolume": {
+      "key": "proof_mathfinvolume",
+      "commitment": "afadc77f8721e376477ac88fc1250b4e92d49f30b25cb868d12dc57f41ce8f79",
+      "pin": "f6750de19c830e77965101c60c5570ee53af67fd7adf74c9f8df5a721810555f"
+    },
+    "source_mathfinvolume": {
+      "key": "source_mathfinvolume",
+      "commitment": "b37d1abad12c952e1eacd47f2374c9dd247e37bb1bfe7c2dd2bb9563815538f5",
+      "pin": "fe0e8e9e442982b5f583ff13b187961871f739b705b898e3fcb118b0339df31c"
+    },
+    "differentialnative": {
+      "key": "proof_differentialnative",
+      "commitment": "5fd4646e209819db613301329ac2a1260accb5082e56e0a4831e0f9ef9a35e31",
+      "pin": "8aec623c2d6b6d1cd170d022eeaf9cbc9d7ef8f33f8d8b2fc1d56dc9c95944df"
+    },
+    "source_differentialnative": {
+      "key": "source_differentialnative",
+      "commitment": "dac696d7eb30b682e9dac926c52dc192d437e879b8763587ce6e8d816d906c1c",
+      "pin": "c65b8173ad6eee66a34009a76851e474512cb9c1ebcee25d7073616736dd23b6"
+    },
+    "differentialscale": {
+      "key": "proof_differentialscale",
+      "commitment": "89bc84fbc78696f6d34a4d8c104ef6f67513759add5e8aadca9e5e9c35ef65a1",
+      "pin": "e1fcf81c9af3f29fcf79c02f9b3a70727cd341f3cb45bf320c9f47b559d67dec"
+    },
+    "source_differentialscale": {
+      "key": "source_differentialscale",
+      "commitment": "6eace1fa13521cf3048f154fa792226c7c78c3b33d6d96dbaafb4a6cea45eee5",
+      "pin": "7a2ad480382c641ade815ed0e7c630414eb0ff25e9ff7d06d250b513dd02a431"
+    },
+    "classfieldclean": {
+      "key": "proof_classfieldclean",
+      "commitment": "1c16c6e285610372014274fa1c5c837b49cac1d049a38c89710058ff58a13a77",
+      "pin": "e169b95fdbf93a8094f853de3aeec1705b00165870e6c0a21c3c935cff8e718f"
+    },
+    "source_classfieldclean": {
+      "key": "source_classfieldclean",
+      "commitment": "fc4937bf686057e741fc1c619061269ae6541e12f1aef677bac7e748b99bdefb",
+      "pin": "26a9c2c539de7a6b0689fd67f29a3c6eb6312e413b5d63d07ec99ed756a7f875"
+    },
+    "classfieldpartial": {
+      "key": "proof_classfieldpartial",
+      "commitment": "2193890f73d4381bf143e6860886e1fef4f57d01be4706c2978dab4c7873910b",
+      "pin": "e07d2d7f5cfb8ea46abe66e6a963467b792ded29026c547cc55ad92ae001187b"
+    },
+    "source_classfieldpartial": {
+      "key": "source_classfieldpartial",
+      "commitment": "a5a75314b20151f5e05e733467111e72858387078872a5914ce8ece3e95819ca",
+      "pin": "86ddf21b85a6cc77db02685f13a048a39db4a5d917068d846078aa1d498fac1c"
+    },
+    "privaterecoverclassfieldpartial": {
+      "key": "proof_privaterecoverclassfieldpartial",
+      "commitment": "18ac2d08ed97e5e75ef7099b858d8265bec95e8f23f759da8274d2f3953a2078",
+      "pin": "0570238e80020d1ac7b41cac626bbc5458c74b02e07d491f5d5df2343c66461e"
+    },
+    "source_privaterecoverclassfieldpartial": {
+      "key": "source_privaterecoverclassfieldpartial",
+      "commitment": "584a827c83a5b81ce22472074398ad1c078355daf0adc489e3805c7323ea1f7a",
+      "pin": "b89b4421af3e35991353e2b94a9fc0674327db8e3b1f126e6283adc040300466"
     }
   },
-  "previous_parents": 123,
-  "previous_prefix": "e21874ae2740dbbc38bc8ded20f39db7231c9ddfd3bbf0380f4079ca04d3011e",
+  "previous_parents": 131,
+  "previous_prefix": "88d7e2c93b6540d7d42870d45e7827f35bbfce329c49fde285ffaa3760e634d5",
   "stores": [
-    "scale_ak",
-    "scale_al"
+    "scale_am",
+    "scale_an"
   ]
 }

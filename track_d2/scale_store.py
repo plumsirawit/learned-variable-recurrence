@@ -102,6 +102,12 @@ def paths(label):
             "mateconvolume",
             "nestedmathecon",
             "nested2mathecon",
+            "mathfinvolume",
+            "differentialnative",
+            "differentialscale",
+            "classfieldclean",
+            "classfieldpartial",
+            "privaterecoverclassfieldpartial",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")

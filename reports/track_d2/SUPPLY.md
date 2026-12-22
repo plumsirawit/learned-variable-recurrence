@@ -1,6 +1,21 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/f7e685b/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/603c53b/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · 07:18 UTC · Native projects adopted
+
+Both copies of **932a3c00** reproduce 3,634,687 formal dense content positions, 25,668 proofs, 21,579 distinct answers, 1,264,814 answer positions before EOS and 50,231 structural types. The 13,624 external declarations are shared between two separately authorized objective views and counted once. No new teacher data or checked transitions. No vocabulary fit.
+
+| Source | Selected | Added proofs | Build holds | F2 holds | Answer positions excluding EOS |
+|---|---:|---:|---:|---:|---:|
+| Class field theory | 918 | 846 | 69 | 3 | 54,446 |
+| Differential geometry | 358 | 354 | 4 | 0 | 18,312 |
+| Mathematical finance | 144 | 49 | 93 | 2 | 2,112 |
+| Total | 1,420 | 1,249 | 166 | 5 | 74,870 |
+
+[Original-module evidence](https://github.com/plumsirawit/learned-variable-recurrence/blob/603c53b/reports/track_e/PROJECTS436.md). All 1,249 both-role records survived packing. No extra credit for the mirrored language model view. Gains of 176,684 dense positions and 1,239 distinct answers in 57 minutes 59 seconds since the previous pack. The last two intervals yielded about 37.5k to 182.8k dense positions per hour, including preparation and scheduling. At those rates the remaining time to 10M, 50M, 250M and 2B would be 35–170, 254–1,236, 1,348–6,569 and 10,919–53,228 hours respectively. These two observed intervals are scenarios only. Continued supply at either rate is uncertain.
+
+Separately, 622 screening23 and 140 screening24 selections require detached grants and local verification. Exclude all 762 from admitted totals. No estimate of their eligible tokens from the digest offers alone.
 
 ## 22 December 2026 · 07:00 UTC · Paired verification of native projects
 

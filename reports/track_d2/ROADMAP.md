@@ -1,3 +1,7 @@
+## 22 December 2026 · 07:18 UTC · Extend 932a3c00
+
+Use the [reconciled 264-chunk snapshot](SUPPLY.md) and [new matched label budget](PROGRESSIVE.md). Process screening23 and screening24 grants independently when delivered. Pin their original environment expansions and compare inherited modules to the local inventories. Keep new private names bound to their actual original modules, including the independent compiled-owner test. Treat pre-module Lean for the proposed infinitary pilot separately. Preserve the build holds and inspect finance sidecar differences on a bounded sample. No student training or scoring.
+
 ## 22 December 2026 · 06:57 UTC · From exact builds to portable supervision
 
 Use [consumer 160b499](https://github.com/plumsirawit/learned-variable-recurrence/blob/160b499/reports/track_e/PROJECTS436.md). Both original-module replay lanes agree. Next check source-specific rights and dependency closure, original compiled ownership, projection and grant evidence. Require all of these before exporting each objective to a new paired pack. Check duplicate families, new private-name context, structural keys, BPE count and proof lengths independently of the held material. Do not change ad7a2cfe in place.

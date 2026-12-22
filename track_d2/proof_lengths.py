@@ -43,6 +43,12 @@ def inspect(root):
             groups.append("nested_mathlib")
         elif name == "bhptrecovery":
             groups.append("bhpt_recovery")
+        elif name in ("differentialnative", "differentialscale"):
+            groups.append("external_geometry")
+        elif name in ("classfieldclean", "classfieldpartial", "privaterecoverclassfieldpartial"):
+            groups.append("external_classfield")
+        elif name == "mathfinvolume":
+            groups.append("external_finance")
         elif name in ("mathecon", "mateconvolume", "nestedmathecon", "nested2mathecon"):
             groups.append("external_economics")
         elif name.startswith(("jamesvolume", "nested")) or name == "tautfinal":

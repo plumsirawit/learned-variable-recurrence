@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "ad7a2cfe3a472ff38fa3549293692522ce094421abf099bc1c5b3afbc5c820db"
+SNAPSHOT = "932a3c00abbb8464e5ef351a3d4a0c48bdddb433e2d6d45883444abfa107f566"
 
 
 def load(p):
@@ -291,6 +291,28 @@ def census():
         require(a["producer"] == b["producer"] == scope[6])
         require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
         reg[label] = external[label] = load(path)[label]
+    projects = ledger["release_verification_72"]
+    require(sha(reports / "paired436.json") == projects["paired"])
+    require(set(projects["cohorts"]) == set(projects["scopes"]) == set(projects["by_cohort"]))
+    for label in projects["cohorts"]:
+        scope = projects["scopes"][label]
+        path = reports / f"screening{scope[1]}.json"
+        require(sha(path) == scope[3] == projects["registers"][label])
+        require(label not in reg and label == scope[0])
+        project = projects["projects"][projects["by_cohort"][label]]
+        require(project["review"]["held"] == 0 and project["paired"] == projects["paired"])
+        require(project["software"] == projects["exporter"])
+        a, b = e[label], e["source_" + label]
+        require(a["replay"] == b["replay"] == [x[-1] for x in project["evidence"]])
+        require(a["replay"][-1] == project["review"]["review"])
+        require(a["license"] == b["license"] == "Apache-2.0")
+        require(a["packet"] == b["packet"] == scope[5])
+        require(a["producer"] == b["producer"] == scope[6])
+        require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
+        for key in (label, "source_" + label):
+            require(store.OFFERS[key]["pin"] == project["roles"][key])
+        reg[label] = external[label] = load(path)[label]
+    require(sum(e[k]["admitted"] for k in projects["cohorts"]) == projects["confirmed"])
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -426,6 +448,7 @@ def census():
             screening19_register=follow["register"],
             screening19_cohorts=follow["cohorts"],
             economics_registers=economics["registers"],
+            native_registers=projects["registers"],
             release_volume=volume["registers"],
             release_volume_cohorts=volume["cohorts"],
             diagnostic_only=diagnostic["graphs"],
@@ -506,7 +529,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 8.46409337199293
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 14.3153592190356
         ),
         training=False,
         scoring=False,

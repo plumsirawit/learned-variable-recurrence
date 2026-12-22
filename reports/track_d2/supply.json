@@ -1,26 +1,26 @@
 {
-  "dense_content": 3458003,
-  "e_consumer": "f7e685b7bf914e14c3d5e5d31f221b74757bab2cd52dd893824100c3c342268f",
+  "dense_content": 3634687,
+  "e_consumer": "603c53b94feda9a9c6a7bdee8aebb8c4dfec8624162fb7a5dba8b8540b296c1c",
   "forecast_days": {
     "10000000": {
-      "100000": 65.42,
-      "1000000": 6.542,
-      "10000000": 0.654
+      "100000": 63.653,
+      "1000000": 6.365,
+      "10000000": 0.637
     },
     "2000000000": {
-      "100000": 19965.42,
-      "1000000": 1996.542,
-      "10000000": 199.654
+      "100000": 19963.653,
+      "1000000": 1996.365,
+      "10000000": 199.637
     },
     "250000000": {
-      "100000": 2465.42,
-      "1000000": 246.542,
-      "10000000": 24.654
+      "100000": 2463.653,
+      "1000000": 246.365,
+      "10000000": 24.637
     },
     "50000000": {
-      "100000": 465.42,
-      "1000000": 46.542,
-      "10000000": 4.654
+      "100000": 463.653,
+      "1000000": 46.365,
+      "10000000": 4.637
     }
   },
   "observed_new_dense_per_day": null,
@@ -155,11 +155,27 @@
     "b0a940603c363537609cc20dcd78bf25550a81f172bae318cd48563a91d47b28",
     "a75909eb3595f753ba34a7ce15ee86ed756f8468c11e3c7a00688390f6e75b3b",
     "ee7af276e71657ffd80280f4a1a7cd695641e9a36f797a697c2bec0ba7c6c6b8",
-    "bdf01a0306aecb518fbfde77d72ce9466cc205ab01bc977785568d6779e151b2"
+    "bdf01a0306aecb518fbfde77d72ce9466cc205ab01bc977785568d6779e151b2",
+    "f6750de19c830e77965101c60c5570ee53af67fd7adf74c9f8df5a721810555f",
+    "fe0e8e9e442982b5f583ff13b187961871f739b705b898e3fcb118b0339df31c",
+    "8aec623c2d6b6d1cd170d022eeaf9cbc9d7ef8f33f8d8b2fc1d56dc9c95944df",
+    "c65b8173ad6eee66a34009a76851e474512cb9c1ebcee25d7073616736dd23b6",
+    "e1fcf81c9af3f29fcf79c02f9b3a70727cd341f3cb45bf320c9f47b559d67dec",
+    "7a2ad480382c641ade815ed0e7c630414eb0ff25e9ff7d06d250b513dd02a431",
+    "e169b95fdbf93a8094f853de3aeec1705b00165870e6c0a21c3c935cff8e718f",
+    "26a9c2c539de7a6b0689fd67f29a3c6eb6312e413b5d63d07ec99ed756a7f875",
+    "e07d2d7f5cfb8ea46abe66e6a963467b792ded29026c547cc55ad92ae001187b",
+    "86ddf21b85a6cc77db02685f13a048a39db4a5d917068d846078aa1d498fac1c",
+    "0570238e80020d1ac7b41cac626bbc5458c74b02e07d491f5d5df2343c66461e",
+    "b89b4421af3e35991353e2b94a9fc0674327db8e3b1f126e6283adc040300466"
   ],
   "producer": {
     "bhptrecovery": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+    "classfieldclean": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
+    "classfieldpartial": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
+    "differentialnative": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
+    "differentialscale": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
     "distlongb": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "distlongpilot": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
@@ -188,6 +204,7 @@
     "longstd": "6fd23d8ba1f081c18a046696a3787047792b5b97",
     "mateconvolume": "dbbeedd8b284a6778196784063ee67f92a5ec035",
     "mathecon": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+    "mathfinvolume": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
     "mida": "63a812919dd4e78feda09182b26661ce48f6c7f1",
     "midb": "63a812919dd4e78feda09182b26661ce48f6c7f1",
     "nestb": "2be35105454da4ff73642cd6f6971014732c4237",
@@ -206,11 +223,16 @@
     "parlinear1": "816ba7551499bd6c47c93a409aa418653b838e85",
     "parnumbers0": "816ba7551499bd6c47c93a409aa418653b838e85",
     "parrings1": "816ba7551499bd6c47c93a409aa418653b838e85",
+    "privaterecoverclassfieldpartial": "dc6c6362b6ee1327ce95b3aea2fd7831b8ce62ce",
     "range": "fd589045186c63c2b6961738f13f5d83999aece8",
     "replaycore": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
     "replaypartial": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
     "source_bhptrecovery": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "source_bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+    "source_classfieldclean": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
+    "source_classfieldpartial": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
+    "source_differentialnative": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
+    "source_differentialscale": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
     "source_distlongb": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "source_distlongpilot": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "source_domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
@@ -239,6 +261,7 @@
     "source_longstd": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
     "source_mateconvolume": "dbbeedd8b284a6778196784063ee67f92a5ec035",
     "source_mathecon": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+    "source_mathfinvolume": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
     "source_mida": "63a812919dd4e78feda09182b26661ce48f6c7f1",
     "source_midb": "63a812919dd4e78feda09182b26661ce48f6c7f1",
     "source_nestb": "2be35105454da4ff73642cd6f6971014732c4237",
@@ -257,6 +280,7 @@
     "source_parlinear1": "816ba7551499bd6c47c93a409aa418653b838e85",
     "source_parnumbers0": "816ba7551499bd6c47c93a409aa418653b838e85",
     "source_parrings1": "816ba7551499bd6c47c93a409aa418653b838e85",
+    "source_privaterecoverclassfieldpartial": "dc6c6362b6ee1327ce95b3aea2fd7831b8ce62ce",
     "source_range": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
     "source_replaycore": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
     "source_replaypartial": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
@@ -301,13 +325,18 @@
     "revision": "0a06bca"
   },
   "proof_supply": {
-    "added_content": 1585559,
-    "added_dense": 1585559,
+    "added_content": 1762243,
+    "added_dense": 1762243,
     "dense_inventory": {
       "admitted": {
         "answer": 0,
-        "input": 1585559,
-        "records": 12375
+        "input": 1762243,
+        "records": 13624
+      },
+      "build_hold": {
+        "answer": 0,
+        "input": 25908,
+        "records": 166
       },
       "cross_offer_duplicate": {
         "input": 1848,
@@ -325,8 +354,8 @@
       },
       "lexical_hold": {
         "answer": 0,
-        "input": 10295,
-        "records": 37
+        "input": 11640,
+        "records": 42
       },
       "outside_positive_subset": {
         "answer": 0,
@@ -334,12 +363,17 @@
         "records": 903
       }
     },
-    "excluded_content": 79280,
+    "excluded_content": 106533,
     "inventory": {
       "admitted": {
-        "answer": 800800,
-        "input": 784759,
-        "records": 12375
+        "answer": 875670,
+        "input": 886573,
+        "records": 13624
+      },
+      "build_hold": {
+        "answer": 9078,
+        "input": 16830,
+        "records": 166
       },
       "cross_offer_duplicate": {
         "answer": 722,
@@ -357,9 +391,9 @@
         "records": 3
       },
       "lexical_hold": {
-        "answer": 6970,
-        "input": 3325,
-        "records": 37
+        "answer": 7873,
+        "input": 3767,
+        "records": 42
       },
       "outside_positive_subset": {
         "answer": 18106,
@@ -367,8 +401,8 @@
         "records": 903
       }
     },
-    "offered_content": 1664839,
-    "shared_declarations": 12375,
+    "offered_content": 1868776,
+    "shared_declarations": 13624,
     "unmeasured_held_domains": 2048,
     "unmeasured_held_extra": 4,
     "unmeasured_held_fields": 166,
@@ -377,11 +411,11 @@
     "unmeasured_held_long": 8,
     "unmeasured_held_mid": 150,
     "unmeasured_held_parallel": 507,
-    "unmeasured_held_released": 763,
+    "unmeasured_held_released": 7179,
     "unmeasured_held_waves": 3020,
-    "verified_original": 13348
+    "verified_original": 14597
   },
-  "real_build_content_per_second": 740664,
+  "real_build_content_per_second": 462609,
   "register": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
   "release": false,
   "replay_rows_per_second": {
@@ -391,7 +425,7 @@
   "scoring": false,
   "screened": {
     "additional_register": "b5701eb326303a27d59fc2a0b526b722c1aa1b3f4f8ba9dca4ad77eeb82953b4",
-    "cohorts": 77,
+    "cohorts": 83,
     "diagnostic_only": 595,
     "distribution_register": "2d32a8e1886aa3c9efc37c60fab63e8e27d7f9a2b9c906c2d25586dc559204df",
     "domain_register": "6051596115fc1e5245c2a14cf3e8e7f9fcce45910e7ee359f5d96212d254404b",
@@ -411,6 +445,14 @@
     "horizontal_register": "c8d97705bbda670849afd4febf01c2ca47f18e6ffe34617408ed9760f5764822",
     "long_register": "8312927dd73e5ac264033efcf179129dbcbaf7dda93fa76f2ec75c1ca82ea920",
     "mid_register": "c12f117a989089adef32b15d9ccac48d51c639e34274c142783a1c3133bd4cf1",
+    "native_registers": {
+      "classfieldclean": "f79728ff5f54e46e272b8823affc16c8e7b351630b8222276a7db400366d2930",
+      "classfieldpartial": "005df01689691813e43e4f10816e9aeb3a1365cddb29427bcd09a484d804c597",
+      "differentialnative": "f79728ff5f54e46e272b8823affc16c8e7b351630b8222276a7db400366d2930",
+      "differentialscale": "005df01689691813e43e4f10816e9aeb3a1365cddb29427bcd09a484d804c597",
+      "mathfinvolume": "f79728ff5f54e46e272b8823affc16c8e7b351630b8222276a7db400366d2930",
+      "privaterecoverclassfieldpartial": "e7844f64b862d0ffed5b4f16d935aacb476b05b5edb5c55015336245248c308e"
+    },
     "nested_cohorts": [
       "jamesvolumebhpt",
       "jamesvolumeerdosposa",
@@ -425,9 +467,9 @@
     "nested_register": "04059a78aaaf29e990e05c021ce99a207758102c76718124f41a24abe49895a7",
     "outcomes": {
       "context": 26,
-      "hold": 3247,
-      "screen_negative": 13849,
-      "target_overlap": 4298
+      "hold": 9660,
+      "screen_negative": 15270,
+      "target_overlap": 4300
     },
     "parallel_register": "e3db3d9fff3c03437743decc4597359049079e00229b761f1ad9e79b9b233b51",
     "pending_projection": 0,
@@ -440,7 +482,7 @@
       "bhptscalebhpt",
       "tautvolume"
     ],
-    "retained": 13073,
+    "retained": 14493,
     "review_revision": "b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5",
     "screening19_cohorts": [
       "nested2taut",
@@ -451,8 +493,8 @@
     "screening19_register": "2b8600a657332b5731d0379971c3b439b04e28f3bcba6791e05ab4a4347eda83",
     "wave_register": "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44"
   },
-  "shards": 252,
-  "snapshot": "ad7a2cfe3a472ff38fa3549293692522ce094421abf099bc1c5b3afbc5c820db",
+  "shards": 264,
+  "snapshot": "932a3c00abbb8464e5ef351a3d4a0c48bdddb433e2d6d45883444abfa107f566",
   "streams": {
     "segment": {
       "answer": 138244,
@@ -462,19 +504,19 @@
     },
     "source": {
       "labels": 0,
-      "positions": 3494941,
-      "records": 36938
+      "positions": 3672874,
+      "records": 38187
     },
     "whole": {
-      "answer": 1189944,
-      "distinct_answers": 20340,
-      "labels": 1214363,
+      "answer": 1264814,
+      "distinct_answers": 21579,
+      "labels": 1290482,
       "max_answer_multiplicity": 941,
-      "positions": 2543218,
-      "records": 24419
+      "positions": 2723649,
+      "records": 25668
     }
   },
-  "structural_families": 48982,
+  "structural_families": 50231,
   "synthetic_teacher_jobs": 1,
   "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
   "training": false,
