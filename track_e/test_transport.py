@@ -75,6 +75,12 @@ class TransportTests(TestCase):
         receipt = t.delivery(self.local, pin, "scratch", lambda: None)
         self.assertEqual(receipt["bytes"], 11)
         self.assertEqual(receipt["admitted"], 0)
+        staged = t.stage(self.local, pin, lambda: None)
+        self.assertEqual(staged, t.stage(self.local, pin, lambda: None))
+        self.assertEqual(
+            sorted(f.name for f in (staged / "batch").iterdir()), ["0.json", "1.json"]
+        )
+        self.assertEqual(t.read(staged / "batch", "0.json"), b"first")
         self.assertEqual(t.delivery(self.local, pin, "scratch", lambda: None), receipt)
         with self.assertRaises(FileNotFoundError):
             t.delivery(self.local, pin, "scp", lambda: None)

@@ -272,3 +272,33 @@ def probe_direct(local, guard):
     receipt = dict(roundtrip=sha(encode(evidence)), challenge=sha(data), uses=[])
     put(private(local / "receipts"), "direct.json", encode(receipt))
     return receipt
+
+
+def stage(local, pin, guard):
+    """Expose an exact, isolated file layout for preflight only. No admission."""
+    guard()
+    private(local)
+    require(HASH.fullmatch(pin))
+    source = private(private(local / "inbox") / pin)
+    objects = private(source / "objects")
+
+    def cached(name, limit):
+        return read(source if name == "transport.json" else objects, name, limit)
+
+    receipt = read(private(local / "receipts"), pin + ".json", 4096)
+    require(receipt == encode(receive(local, pin, cached, guard)))
+    manifest = json.loads(read(source, "transport.json", 1 << 20))
+    root = directory(directory(local, "quarantine"), pin)
+    for digest, entry in manifest["files"].items():
+        guard()
+        parts = entry["path"].split("/")
+        dest = directory(root, parts[0]) if len(parts) == 2 else root
+        name = component(parts[-1])
+        if not (dest / name).exists():
+            try:
+                os.link(objects / digest, dest / name, follow_symlinks=False)
+            except FileExistsError:
+                pass
+        require(sha(read(dest, name, entry["bytes"])) == digest)
+    guard()
+    return root
