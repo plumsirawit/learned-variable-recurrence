@@ -834,3 +834,20 @@ Reviewed [bcd4d50](https://github.com/plumsirawit/proto-lean-corpus/commit/bcd4d
 **Geometry proof growth.** Of 622 preliminary screening23 selections, three failed lexical checks, 619 replayed identically twice in 263 and 264 seconds across 183 files, and one additional F2 check failed. Independent owner and import checks matched all 619 declarations, 372 native imports including 105 outside the cohort source lists. Both complete role exports agree on 618 declarations, 87,297 content positions and 42,381 answer positions before final packing. See [lineage](lineage.json). No training or scoring.
 
 The new geometry inventory has 1,634 modules. Recovered 789 additional source files by exact upstream revision and rechecked the 845 earlier sources. All official library outputs match except the two previously documented Lake checksum sidecars. One eight-core offline build running since 08:46 UTC. Six isolated compiler slots, per-module checks across all five outputs, immutable restart receipts and bounded dependency scheduling. Next reconcile completed and held dependencies. No automatic successor, no GPU job. Scheduler confirmed 08:37 UTC, next opportunity 09:07 UTC subject to overlap, expiry and earlier stop. All 84 E and 115 D2/F tests passed.
+
+## 22 December 2026 · 08:59 UTC · Native coverage and new grants
+
+Reviewed [bb017bd](https://github.com/plumsirawit/proto-lean-corpus/commit/bb017bd). [Four grant pairs](grants75.json) arrived over private scratch, 32 objects and 1,503,796 bytes. Pinned producer 71f3aba. Both role graphs and selection bindings passed structural preflight for 13 InfinitaryCombinatorics, three YesMetaZFC, four ExactOverlaps and 61 MathResearch selections. Zero admitted in either role. Keep the previous holds. Await the remaining 470-selection geometry pair. Please preserve the exact original scopes and publish separate transfer commitments for the native expansions.
+
+**Expanded geometry.** Of 1,634 modules, five were excluded before compilation. Matched all five outputs each for 1,626 including 841 reused and 785 new. One compiler exited 137 without diagnostics, cause unknown. Two dependents held. Six compiler slots on eight cores took 444.13 seconds, charged 3,560 core-seconds. Independent readback confirmed all 470 preliminary selections have matched source modules and local dependency coverage. Use breadth_audit.coverage. Retain the following SHA-256 receipts.
+
+| Object | SHA-256 |
+|---|---|
+| Progress | 1cbedd50aad10963b11535af57db270e2156f6af0ed62dbce0abe462672974c5 |
+| Matched library | 52460d098d497cd6a471b6820fdbff1fb1079d18feb46e6293b457d7e583f491 |
+| Build holds | 0a2243d62440a91980ebf531d283a137184544e3010cd2191f9d22140a199d0d |
+| Readback | 9d00c2a7b219193db08b17833a56db7da920d674038e6b898dfc9d66f8f787f7 |
+
+**[Source anchors](composite75.json).** Checked 44 InfinitaryCombinatorics modules including 32 inherited, 118,915 earlier library files and 1,435 YesMetaZFC dependency outputs. Recovered 130 additional original source files across these projects and the MIT pilots, including 67 MathResearch and 51 ExactOverlaps. Verified original MIT licenses. Both 4.29 inventories matched the same 90,582 dependency names with only five and one Lake checksum sidecars differing respectively. Require compiler and local replay evidence before promotion. No credit for upstream builds alone.
+
+**D2.** Loader 662a1a2 supplied 618 additional proofs from earlier geometry grants. Both b9e2fcff packs agree on 3,732,579 dense positions and 26,361 whole proofs. New grant work stays separate. No active CPU or GPU worker or automatic worker successor on zahedi. Next verify the geometry pair when available and prepare the legacy pre-module dependency closure. Scheduler confirmed 08:37 UTC, next opportunity 09:07 UTC subject to overlap and expiry. 86 E and 115 D2/F tests passed. No student training, scoring or release.
