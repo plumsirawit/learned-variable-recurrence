@@ -51,3 +51,17 @@ class Guards(unittest.TestCase):
             self.assertLessEqual(upper(train,[],pool[:3],[]),n)
         with self.assertRaises(ValueError):
             rows(b"[]",C21,1540,{},rank,1)
+
+    def test_science_order(self):
+        import numpy as np
+        from .sampler import stream
+
+        for n in (16, 63, 64, 65, 193):
+            lengths = [i % 9 for i in range(n)]
+            ids = [i for p in (1,2,3,4)
+                   for i in np.random.Generator(np.random.PCG64(2000+p)).permutation(n).tolist()]
+            batches = [sorted(ids[j:j+64], key=lengths.__getitem__) for j in range(0,4*n-63,64)]
+            for cursor in range(len(batches)+1):
+                self.assertEqual(list(stream(lengths,2,cursor)),batches[cursor:])
+            with self.assertRaises(ValueError):
+                list(stream(lengths,2,len(batches)+1))

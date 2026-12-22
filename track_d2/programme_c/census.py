@@ -15,6 +15,7 @@ from ..frontier import digest, inputs, MANIFEST, ROOT, split, NAME
 from ..frozen import BASE
 from ..release import stamp
 from .limits import check
+from .sampler import measure
 
 
 def stats(rows, seed=101, cap=1200):
@@ -111,10 +112,18 @@ def run():
             if not g.strip() or not a.strip() or len(a) > 192:
                 counts["science_filter"] += 1
                 continue
-            t = a.strip()
+            stripped = clean(a)
+            if stripped is None:
+                counts["ambiguous_or_unsafe"] += 1
+                continue
+            t = stripped.strip()
+            if stripped != a:
+                counts["comment_changed"] += 1
             if not goal(g) or not formal(t) or t not in y:
                 counts["formal_or_span_hold"] += 1
                 continue
+            if stripped != a:
+                counts["comment_changed_retained"] += 1
             seen.add(uid)
             families.add(compact(x[NAME.match(x).end(1):]))
             rows.append((g, t))
@@ -123,7 +132,7 @@ def run():
     return dict(prefix_inventory=inventory(), counters=counts, trace_manifest=TRACE_PIN, parent_manifest=screened_verify.CURRENT,
                 parent_records=meta["records"], binding=stamp(binding), possible_parents=len(parents),
                 matched_declarations=len(seen), normalized_header_proxy=len(families),
-                occurrences=stats(rows), unique=stats(list(dict.fromkeys(rows))),
+                four_pass=measure(rows), occurrences=stats(rows), unique=stats(list(dict.fromkeys(rows))),
                 reference768=stats(list(dict.fromkeys(rows)), cap=768), admitted=0)
 
 

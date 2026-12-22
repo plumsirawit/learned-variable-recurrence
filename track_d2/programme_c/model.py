@@ -1,10 +1,10 @@
 """Thin adapter to this checkout's Science decoder. No runner or dataset loading."""
 import math
-import random
 import torch
 from scripts import train_tacgen as tg
 
 from ..cpu_budget import require
+from .sampler import order
 
 SCIENCE = "bb9cb9c6a74aa01e1b71cd50f60f59fe361811ac2980d58fa319cff6e5b1f35d"
 GOAL = 1200
@@ -31,15 +31,6 @@ def depth(rng):
         if p <= math.exp(-2):
             return min(6, k)
         k += 1
-
-
-def order(n, seed, epoch):
-    require(0 <= epoch < 4)
-    indices = list(range(n))
-    rng = random.Random(seed)
-    for _ in range(epoch + 1):
-        rng.shuffle(indices)
-    return indices
 
 
 def encode(g, t, vocab):
