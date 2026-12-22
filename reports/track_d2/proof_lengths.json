@@ -2,17 +2,17 @@
   "eos_in_budget": true,
   "groups": {
     "all": {
-      "labels": 1441713,
+      "labels": 1442471,
       "labels_in_over_1024": 17889,
-      "labels_in_over_128": 635553,
+      "labels_in_over_128": 635787,
       "labels_in_over_256": 372217,
       "labels_in_over_512": 159792,
       "over_1024": 15,
-      "over_128": 2325,
+      "over_128": 2326,
       "over_2048_context": 0,
       "over_256": 837,
       "over_512": 225,
-      "records": 28421
+      "records": 28437
     },
     "bhpt_recovery": {
       "labels": 2569,
@@ -184,17 +184,17 @@
       "records": 53
     },
     "mathlib_wave": {
-      "labels": 79656,
+      "labels": 80414,
       "labels_in_over_1024": 0,
-      "labels_in_over_128": 13900,
+      "labels_in_over_128": 14134,
       "labels_in_over_256": 3646,
       "labels_in_over_512": 0,
       "over_1024": 0,
-      "over_128": 75,
+      "over_128": 76,
       "over_2048_context": 0,
       "over_256": 11,
       "over_512": 0,
-      "records": 1717
+      "records": 1733
     },
     "nested_mathlib": {
       "labels": 299,
@@ -252,6 +252,6 @@
   "pre_holdout": true,
   "release": false,
   "scoring": false,
-  "snapshot": "26f4dc653d10831612c7ba796e8b823d5e0ae9ae43e38164e6f523c8d95f8f56",
+  "snapshot": "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff",
   "training": false
 }

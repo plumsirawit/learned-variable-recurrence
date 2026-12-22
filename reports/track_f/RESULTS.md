@@ -50,3 +50,11 @@ Retain the incremental proofs for separate rights, formal context and screening 
 ## F06 follow-up · Stop at seven · 02:20 UTC
 
 A [stronger control](../../track_f/branch_control.py) added distributivity and arithmetic closure to induction and simplification. It solved all seven original heads twice under the same limits, including the three previously unsolved cases. This is a post hoc control on the original training sample. The apparent advantage of the reference proofs disappeared. Stop F06 without admission or screening. The 150 answer positions cannot be claimed as incremental yield over this baseline. [Receipt](branch_control.json). Additional charge eight CPU seconds at ceiling. Keep the earlier 23 synthetic candidates separate. Next test whether changing-accumulator traversal requires discovery of a stronger induction invariant.
+
+## F07 · Changing accumulators · 14:45 UTC
+
+[Generator](../../track_f/accumulator.py) · [Receipt](accumulator.json). Split four traversal families before rendering and left one reserve unopened. Three training problems implement a list builder, a running sum and depth propagation. Each states the result only at the initial accumulator. The reference generalizes the accumulator and proves the corresponding invariant over all subtrees. All three proofs passed twice in separate offline Lean processes. Eight charged CPU-seconds. No GPU.
+
+On those same three heads, grind, induction with simplification and arithmetic, and induction with grind each solved zero. Given the exact stronger auxiliary proposition and induction generalization, simplification and automation solved all three twice. This last control supplies information absent from the original problem. It tests proof completion after invariant choice. The small result motivates testing invariant discovery separately. The reference adds **zero** over the strongest supplied-invariant control. Stop this family at three. Do not scale template variants. The 331 context, 63 input and 260 answer positions are diagnostic only, with zero admission or teacher use.
+
+Next compare a fixed symbolic search over candidate generalizations against constructive references on a different traversal structure. Freeze variants and search budget before generating examples. Keep reserve families unopened.

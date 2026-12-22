@@ -1,5 +1,5 @@
 {
-  "consumer": "72b194d56261a80f142f484d959e508c45096bd4671efe5fb8483c7b850c8c07",
+  "consumer": "282eb08564c0d8f9c31534bd1cd58e11ca3867a3c6acc1ca10887f797905ab70",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -895,12 +895,27 @@
       "key": "source_foundationexpansiondefinitions",
       "commitment": "334dbd294edb13f780b3a1be54a6238b5199b7ecc1d5993d7595993e3d9211b4",
       "pin": "2becee9acb8bf88314557858453348c42f3efcb0dc3907c6f9302eefbddc2592"
+    },
+    "alphacentauripilot": {
+      "key": "proof_alphacentauripilot",
+      "commitment": "21ee85c296fc2ad5a47b5ddc16b296b9a95d4cdaed659bca8104fa6ec6c20cbd",
+      "pin": "e4705b5a6408d6403560bf7d7e4d107e98c7ebcff8df21bc1becf2635ccefd0f"
+    },
+    "source_alphacentauridefinitions": {
+      "key": "source_alphacentauridefinitions",
+      "commitment": "d42fb49ed7c2a2ec686fffab811015ebbd3a465d7fe1f6c4041fedce21ae9352",
+      "pin": "b9217cb04a05f9b7ba6839598ce9ad7f4a19997eb72c167639db02c7eb819a01"
+    },
+    "source_alphacentauripilot": {
+      "key": "source_alphacentauripilot",
+      "commitment": "b32e5357b34b6bd66432eb979eb56f4a2008845c036c492cab3300118f46190a",
+      "pin": "0bd9d83a9759ee1f0ea6084ca56182195648fbefe3dcbae71a741837845a0863"
     }
   },
-  "previous_parents": 177,
-  "previous_prefix": "4aca35c66b5022fed9fc1620dd51f1472247a1f831f4971421ff4567ed6e0a52",
+  "previous_parents": 180,
+  "previous_prefix": "17c078920938bb764a25899cda22e0600543a046bab25be694149b882e5f02e2",
   "stores": [
-    "scale_be",
-    "scale_bf"
+    "scale_bg",
+    "scale_bh"
   ]
 }

@@ -1,3 +1,9 @@
+## 22 December 2026 · After AlphaCentauri and F07
+
+1. Preserve d30645f2. Reconcile the geometry projections and pruned class-field environment against exact native imports and previous scopes as the batches arrive. Keep the separate parser diagnostic hold outside the 1,672 proposals.
+2. [F07](../track_f/RESULTS.md) motivates a bounded test of invariant discovery on new traversal structures. Compare a prespecified symbolic generalization search with constructive references. Record supplied-invariant completion separately. Do not bulk-render solved patterns.
+3. The [progressive comparison](PROGRESSIVE.md) remains unlaunched. Continue the shared compute ledger and preserve earlier limits.
+
 ## 22 December 2026 · After the confirmed reservation extension
 
 1. Keep 26f4dc65 immutable. Review the native Foundation imports and actual type and value dependencies of the 16 verified AlphaCentauri originals. Check attribution, reference obligations and exclusion of unresolved components. Recheck the distinct two-definition delivery when available. No training credit without full evidence and paired reconstruction.

@@ -184,13 +184,13 @@ class DetachedSourceTests(TestCase):
 
         graph = load(store.ROOT.parent / "lvr-track-e/reports/track_e/lineage.json")
         for label in store.DEFINITIONS:
-            wave = "84" if label == store.FOUNDATION_SOURCE else "77"
-            review = graph["source_verification_" + wave]
+            key = {store.FOUNDATION_SOURCE: "source_verification_84", store.ALPHA_SOURCE: "release_verification_86"}
+            review = graph[key.get(label, "source_verification_77")]
             self.assertNotIn(label.removeprefix("source_"), store.OFFERS)
             entry = graph[label]["decision"]
             store.definition_receipt(label, entry, review)
             with self.assertRaises(ValueError):
-                wrong = "77" if wave == "84" else "84"
+                wrong = "84" if label not in key else "77"
                 store.definition_receipt(label, entry, graph["source_verification_" + wrong])
             for edit in (dict(proof_parent="x"), dict(uses=["proof_supervision"]),
                          dict(training=True), dict(release=True), dict(replay={}),

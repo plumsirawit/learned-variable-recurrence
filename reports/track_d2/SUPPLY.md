@@ -1,6 +1,14 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/72b194d/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/282eb08/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · AlphaCentauri
+
+**d30645f2** adds 16 distinct structural theorem families with 16 distinct new answers and two source-only definitions. 1,511 dense proof declaration positions include 742 answer positions. The detached definitions add 54 positions and zero labels. Both builds agree on 3,965,111 dense content positions in 41,095 records, 53,000 structural families, 28,437 verified whole proofs, 24,298 distinct answers and 1,414,034 answer positions (1,442,471 labels including EOS). No additional segments, transitions, teacher or synthetic credit.
+
+The measured proof offer grew 4,970 positions to 2,254,909. Across all offers, 2,087,023 positions from 16,393 shared declarations are admitted and 167,886 excluded. The new 27 build and five lexical holds exclude 3,459 measured positions. The 173 earlier screening holds remain outside that measurement. 139 detached definitions now contribute 5,644 positions. Count common source and proof bytes once.
+
+Remaining to 10M, 50M, 250M and 2B are 6,034,889, 46,034,889, 246,034,889 and 1,996,034,889 positions. This small pilot and the preceding breadth delivery differ by a factor of 24 in net yield. The next large libraries are still undergoing independent verification. Their eligibility and overlap are unknown. No reliable calendar ETA.
 
 ## 22 December 2026 · MathResearch breadth and Foundation definitions
 

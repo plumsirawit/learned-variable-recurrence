@@ -31,7 +31,10 @@ ROLES = ["source", "whole", "segment"]
 # Detached source grants have no proof parent, label stream or role conversion.
 FOUNDATION_SOURCE = "source_foundationexpansiondefinitions"
 FOUNDATION_REVIEW = "0209d33a580496c9fa76d2b28a82da80901c6e2741cad411c0e497105dd7efc0"
+ALPHA_SOURCE = "source_alphacentauridefinitions"
+ALPHA_REVIEW = "b1b1e2bd17035f6c6cd10aa5435e3af81ed3ac62e391bff4f4232f15ad500b6f"
 DEFINITIONS = {
+    ALPHA_SOURCE: ("alpha", 2),
     FOUNDATION_SOURCE: ("foundation", 71),
     "source_geometrydefinitionspilot": ("pilot", 18),
     "source_geometrydefinitionsvolume": ("volume", 48),
@@ -41,14 +44,28 @@ DEFINITION_REVIEW = "91e87adfb7cfbc2d64d3366c856124d2521ec099ed97fb44bece7d6e40d
 
 def definition_receipt(label, manifest, review):
     scope, count = DEFINITIONS[label]
-    foundation = label == FOUNDATION_SOURCE
-    require(sha256(shards.encode(review)).hexdigest() == (FOUNDATION_REVIEW if foundation else DEFINITION_REVIEW))
-    require(review["source_only"] and not review["training"] and not review["release"])
+    expected = {FOUNDATION_SOURCE: FOUNDATION_REVIEW, ALPHA_SOURCE: ALPHA_REVIEW}
+    require(sha256(shards.encode(review)).hexdigest() == expected.get(label, DEFINITION_REVIEW))
+    require(not review["training"] and not review["release"])
+    require((review["grant"] if label == ALPHA_SOURCE else review)["source_only"])
     require(review["roles"][label] == OFFERS[label]["pin"])
     require(manifest["kind"] == "definition" and "proof_parent" not in manifest)
     require(manifest["uses"] == ["source_lm"] and manifest["review"] == "GREEN")
     require(manifest["license"] == "Apache-2.0" and manifest["teacher"] is None)
-    if foundation:
+    if label == ALPHA_SOURCE:
+        grant = review["grant"]
+        lanes = review["verification"]["lanes"]
+        require(manifest["batch"] == "e-source-alphacentauridefinitions-20261222-01")
+        require(manifest["retained"] == grant["roles"]["source"] == count)
+        require(manifest["counts"] == {"admitted": count})
+        require(manifest["packet"] == grant["transport"] and manifest["producer"] == grant["producer"])
+        require(manifest["offer"] == grant["manifest"] and manifest["rights"] == grant["grant"])
+        require(manifest["subset"] == grant["positive_return"])
+        require(manifest["dependency_review"] == review["dependency_review"])
+        require(manifest["traversal"] == {k: lanes[k] for k in ("a", "b")})
+        require(manifest["replay"] == {k: lanes[k] for k in ("source", "owner")})
+        require(manifest["grant_register"] == sha256(shards.encode(grant)).hexdigest())
+    elif label == FOUNDATION_SOURCE:
         require(manifest["batch"] == "e-source-foundationexpansiondefinitions-20261222-01")
         grant = review["grant"]
         require(manifest["traversal"] == review["closures"])
@@ -60,8 +77,9 @@ def definition_receipt(label, manifest, review):
     else:
         require(manifest["batch"] == f"e-source-geometrydefinitions{scope}-20261222-01")
         require(manifest["retained"] == count and manifest["counts"] == {"admitted": count})
-    require(manifest["replay"] == review["pins"] and set(review["pins"]) == {"source", "owner"})
-    require(manifest["grant_register"] == review["registry"])
+    if label != ALPHA_SOURCE:
+        require(manifest["replay"] == review["pins"] and set(review["pins"]) == {"source", "owner"})
+        require(manifest["grant_register"] == review["registry"])
     require(manifest["admitted"] == manifest["verified"] == count)
     require(manifest["content"] > 0)
     require(not manifest["training"] and not manifest["release"])
@@ -164,6 +182,7 @@ def paths(label):
             "axelresearchvolume",
             "axelresearchwide",
             "axelresearchbreadth",
+            "alphacentauripilot",
             "foundationexpansion",
             "foundationpilot",
             "foundationclosure",
@@ -216,7 +235,8 @@ def verified():
             continue
         if label in DEFINITIONS:
             lineage = ROOT.parent / "lvr-track-e/reports/track_e/lineage.json"
-            review = json.loads(lineage.read_bytes())["source_verification_84" if label == FOUNDATION_SOURCE else "source_verification_77"]
+            key = {FOUNDATION_SOURCE: "source_verification_84", ALPHA_SOURCE: "release_verification_86"}
+            review = json.loads(lineage.read_bytes())[key.get(label, "source_verification_77")]
             definition_receipt(label, offer, review)
             for folder in paths(label):
                 require(sha(private(folder / "audit.json")) == offer["audit"])

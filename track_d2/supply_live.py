@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "26f4dc653d10831612c7ba796e8b823d5e0ae9ae43e38164e6f523c8d95f8f56"
+SNAPSHOT = "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff"
 
 
 def load(p):
@@ -494,6 +494,32 @@ def census():
     require(source84["pins"] == batch84["source_pins"] and source84["closures"] == batch84["definition_closures"])
     for lane, receipt in source84["pins"].items():
         require(sha256(shards.encode(batch84["source_checks"][lane])).hexdigest() == receipt)
+    wave86 = ledger["release_verification_86"]
+    require(sha256(shards.encode(wave86)).hexdigest() == store.ALPHA_REVIEW)
+    reviewed = reports / "alpha85.json"
+    require(sha(reviewed) == wave86["registry"])
+    checks = wave86["verification"]
+    require(sha256(shards.encode(checks)).hexdigest() == wave86["dependency_review"])
+    require(checks["roots"] == 18 and checks["minimum"] > 0)
+    for lane, receipt in checks["lanes"].items():
+        require(sha256(shards.encode(checks["checks"][lane])).hexdigest() == receipt)
+    label = "alphacentauripilot"
+    path = reports / "screening32.json"
+    grant = wave86["proof"]
+    require(label not in reg and sha(path) == grant["register"])
+    proof = load(reviewed)["readback"]
+    require(proof["grant"] == grant and proof["formal_pass"] == proof["verified"] == 16)
+    series = [proof["lanes"][k] for k in ("a", "b", "owner")]
+    for name, role in [(label, "proof_supervision"), ("source_" + label, "source_lm")]:
+        original = e[name]
+        require(original["license"] == "Apache-2.0")
+        require(original["replay"] == series + [wave86["dependency_review"]])
+        require(original["packet"] == grant["transport"] and original["offer"] == grant["manifests"][role])
+        require(original["producer"] == grant["producer"] and original["retained"] == grant["selected"])
+        require(original["admitted"] == original["verified"] == proof["formal_pass"])
+        require(wave86["roles"][store.OFFERS[name]["key"]] == store.OFFERS[name]["pin"])
+    native_registers[label] = grant["register"]
+    reg[label] = external[label] = load(path)[label]
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -656,7 +682,8 @@ def census():
         ),
         source_only_definitions=dict(records=definitions["records"], content=definitions["content"],
                                      proof_labels=0, register=store.DEFINITION_REVIEW,
-                                     foundation_register=store.FOUNDATION_REVIEW),
+                                     foundation_register=store.FOUNDATION_REVIEW,
+                                     alpha_register=store.ALPHA_REVIEW),
         proof_supply=dict(
             inventory=inv,
             verified_original=sum(
@@ -728,7 +755,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 18.185796184989158
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 18.37930439802585
         ),
         training=False,
         scoring=False,
