@@ -554,3 +554,8 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T00:25:45+00:00	parallel-quarantine	0.13	0.12	0	Immutable readback, 7 manifests, no field substitution or admission
 2026-12-22T00:25:59+00:00	parallel-e-tests	1.50	1.49	0	38 E tests passed including malformed authorization
 2026-12-22T00:27:17+00:00	parallel-d2-tests	2.43	2.42	0	99 D2 tests passed including invalid-manifest exclusion and registry checks
+2026-12-22T00:29:53+00:00	private-transport-preflight	82.00	82.00	0	Conservative wall charge for SSH check, compute mount audit and 4096-byte synthetic challenge. No identity offered
+2026-12-22T00:32:27+00:00	transfer-unit	0.80	0.80	0	Initial five local synthetic fixtures, conservative charge
+2026-12-22T00:33:29+00:00	transfer-e-tests	1.56	1.56	0	44 tests passed including simulated SCP fingerprint mismatch
+2026-12-22T00:34:29+00:00	transfer-stage-tests	1.56	1.56	0	44 tests passed including repeated preflight staging
+2026-12-22T00:35:28+00:00	transfer-guard	0.18	0.17	0	Guarded synthetic fixture round trip and restart. No real admission

@@ -1,3 +1,7 @@
+## 22 December 2026 · Transfer priority
+
+Verify the peer reply under the [guarded procedure](../../track_d2/README.md). Prefer direct SCP when noninteractive authentication and the direct checksum probe succeed. Use the verified shared route for compact immutable transit if necessary. No new home staging. Continue [pending admission work](STATUS.md) separately from user authentication. Keep source samples out of the student lineage pending individual rights, verification and screening.
+
 ## 22 December 2026 · 00:26 UTC · Next deliveries
 
 Use [bda791e5](SUPPLY.md) for planning. Preserve the 186 shards. Validate seven corrected manifests for the 558 quarantined candidates, then screen under the recurring custody scope. Reconcile the single outstanding horizontal selection on receipt of the paired grants. Maintain compact private deliveries while seeking an approved larger private exchange. Measure useful answer growth per candidate and per CPU hour before pursuing more of the low-yield module sets. [Operations and schedule](OPERATIONS.md).
