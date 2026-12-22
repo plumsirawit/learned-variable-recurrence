@@ -583,7 +583,7 @@
     "exposure_claim": "conservative superset identity, no benchmark membership inference"
   },
   "incremental_candidate": {
-    "snapshot": "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb",
+    "snapshot": "bda791e57ff478b79a65bd77637af74aea23288cca0798a5305e575513cb0258",
     "parents": [
       "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
       "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3",
@@ -647,10 +647,14 @@
       "abd872a53d5500e4dc4a5d453752f068bd462251fde466f7939d0d9ca4671260",
       "e31652f22fb0334034de6e668906becaafa5019af9470ca9537a30adee689dd1",
       "59bbc9179f3ec9d69aa57476b1f998e77adf21a50cd9b71505825095f215e812",
-      "a222c06e274ba0a2e88a6c020b1a068e08a140609d0d242c1354e597471e3a7b"
+      "a222c06e274ba0a2e88a6c020b1a068e08a140609d0d242c1354e597471e3a7b",
+      "128a8e26db9db3112d41a8a2b9219b7aff1d770407a7ab628c6e8d1c392a523f",
+      "edf344bac136cc489fb2ac6f55eb9e96503dd98462abfe3159412ae1fac72923",
+      "0b3e8498dbec4680f42a4848718f498efd7165250e7b4f44be218ec47059995c",
+      "e9b134154cc25392ad9eed4bf5fb61ccd8f351a08b77da92a560c58af4fb26db"
     ],
     "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
-    "consumer": "4f542c442c0c6b4174d9e55b7b18c7cedb29c2152583025995d05e44c46f0521",
+    "consumer": "6c0e51e7f0d75c1f83857240d79b82983db63270a56d761e01d080c386fb0aa2",
     "producer": {
       "distlongb": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
       "distlongpilot": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
@@ -660,9 +664,11 @@
       "domainlinear": "b73d9d990a791b92656abe7aa15db5d01d009a60",
       "domainorders": "b73d9d990a791b92656abe7aa15db5d01d009a60",
       "extlattice": "2be35105454da4ff73642cd6f6971014732c4237",
+      "extralane5": "c12aa4ec5a289ef05f2935592646b76b79978937",
       "extscalars": "2be35105454da4ff73642cd6f6971014732c4237",
       "extstructures": "2be35105454da4ff73642cd6f6971014732c4237",
       "fields": "6fd23d8ba1f081c18a046696a3787047792b5b97",
+      "frontorder0": "c12aa4ec5a289ef05f2935592646b76b79978937",
       "init": "1ab3bc4001fe912d1cf8a11c899d8a77e0a0772a",
       "longmore": "6b58e5e3998dce6c0990e0e3ace40449f414efea",
       "longstd": "6fd23d8ba1f081c18a046696a3787047792b5b97",
@@ -681,9 +687,11 @@
       "source_domainlinear": "b73d9d990a791b92656abe7aa15db5d01d009a60",
       "source_domainorders": "b73d9d990a791b92656abe7aa15db5d01d009a60",
       "source_extlattice": "2be35105454da4ff73642cd6f6971014732c4237",
+      "source_extralane5": "c12aa4ec5a289ef05f2935592646b76b79978937",
       "source_extscalars": "2be35105454da4ff73642cd6f6971014732c4237",
       "source_extstructures": "2be35105454da4ff73642cd6f6971014732c4237",
       "source_fields": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+      "source_frontorder0": "c12aa4ec5a289ef05f2935592646b76b79978937",
       "source_init": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
       "source_longmore": "6b58e5e3998dce6c0990e0e3ace40449f414efea",
       "source_longstd": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
@@ -3329,9 +3337,169 @@
         "status": "candidate",
         "handoff": "63a8129",
         "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+      },
+      "frontorder0": {
+        "manifest": "128a8e26db9db3112d41a8a2b9219b7aff1d770407a7ab628c6e8d1c392a523f",
+        "decision": {
+          "admitted": 4,
+          "audit": "2e0ee29b043f7e242b20920a68181144465324e651956685b158d2991ca17547",
+          "batch": "e-original-frontorder0-20261221-01",
+          "files": {
+            "ancestry.jsonl": "33e959892ab3964a890258dcb7fd20c708e82f717b24530e00f7e4828d5e08a8",
+            "direct.jsonl": "f8fab60e6b0bbf77cf8333c890745cd9a4a4e4af1d188f18bb33827753cfa85b"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 166,
+              "input": 158,
+              "records": 4
+            }
+          },
+          "offer": "8f10fc7dd2784d4fdd519c02c0ea1303883b026f2d2f5d26ed8094d69a7bedfa",
+          "parser": "82063430412df2491be9aac96ae551c1811af97aa3058f506484ca692f5ea997",
+          "producer": "c12aa4ec5a289ef05f2935592646b76b79978937",
+          "proof_parent": "8f10fc7dd2784d4fdd519c02c0ea1303883b026f2d2f5d26ed8094d69a7bedfa",
+          "release": false,
+          "replay": "0f797caf1340f1e5a4002be4e4ce2c8e1ffa6f7c9c170e37bcac2e4253858fbf",
+          "retained": 4,
+          "review": "GREEN",
+          "rights": "2e50d74c2f58c6eb3b362e942757ba17236639db6a1aad57e3e51ba790cb17be",
+          "rows": "fecdf871f559e976f52ad6ac1405fa9e322da36329eddf21a7c210679b02fd69",
+          "subset": "5eae5f17b1168129dfd04676b5cf691061f22ab2d9fe5a5063675b82d9145192",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 4,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "status": "candidate",
+        "handoff": "c12aa4e",
+        "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+      },
+      "source_frontorder0": {
+        "manifest": "edf344bac136cc489fb2ac6f55eb9e96503dd98462abfe3159412ae1fac72923",
+        "decision": {
+          "admitted": 4,
+          "audit": "874259c6235aceeda8770748e26ed30402afc628657af6b9ba384f23b983f032",
+          "batch": "e-source-frontorder0-20261221-01",
+          "files": {
+            "ancestry.jsonl": "f28663afcc586409b20c1d560655e23fb8f5f2021974d2051a22302cb881d267",
+            "direct.jsonl": "44986d6af80abb197d0b57afdb1b805965a9b9ae83aaf071671b49f97d501922"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 324,
+              "records": 4
+            }
+          },
+          "offer": "b2dc05a7e267956bad22cee2c3e39bfbecd4691c923a14bc4cb21c85d734abbe",
+          "parser": "11344a705812289f009ab871e02715ff7593d96715a8f282b65442b2253a0f7a",
+          "producer": "c12aa4ec5a289ef05f2935592646b76b79978937",
+          "proof_parent": "8f10fc7dd2784d4fdd519c02c0ea1303883b026f2d2f5d26ed8094d69a7bedfa",
+          "release": false,
+          "replay": "0f797caf1340f1e5a4002be4e4ce2c8e1ffa6f7c9c170e37bcac2e4253858fbf",
+          "retained": 4,
+          "review": "GREEN",
+          "rights": "3d1059dac40140f945a3f65133a8125c0516f82e2cf26e5bdfa22b630239de62",
+          "rows": "e58dfa2313fa1a52fb0b5ba1a33e31f0e76ecd24a4f68f24ec564b37b72280f1",
+          "subset": "5eae5f17b1168129dfd04676b5cf691061f22ab2d9fe5a5063675b82d9145192",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 4,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "status": "candidate",
+        "handoff": "c12aa4e",
+        "source_policy": "Exact original Mathlib declarations only. Retain per-file Apache-2.0 notices, modifications and upstream attribution. No teacher, tokenizer fit, retrieval, model launch or release grant."
+      },
+      "extralane5": {
+        "manifest": "0b3e8498dbec4680f42a4848718f498efd7165250e7b4f44be218ec47059995c",
+        "decision": {
+          "admitted": 19,
+          "audit": "fd87f517b04036fd2bdf431fa05e85f8df6c774427b6f3cfaeb68caa50b1c272",
+          "batch": "e-original-extralane5-20261221-01",
+          "files": {
+            "ancestry.jsonl": "c2371df37ee17fa3073c2c7461012a84a5d4bd6b152d5a1f680f8c85e20c4583",
+            "direct.jsonl": "286199fd59f704d8b3716b9ea1cc43e0cf495044c6c9802579f0ea87addc8382"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 2729,
+              "input": 837,
+              "records": 19
+            }
+          },
+          "offer": "56cfa5ed972c9b35f7f80a2fb1aa8dbbc9d91a9561fc59b0c3f8e7e9d9ced739",
+          "parser": "ee424197fbc2e99a3ba6dc1399fed1db35bd8d118d31c9db91a5c6e43f67cf61",
+          "producer": "c12aa4ec5a289ef05f2935592646b76b79978937",
+          "proof_parent": "56cfa5ed972c9b35f7f80a2fb1aa8dbbc9d91a9561fc59b0c3f8e7e9d9ced739",
+          "release": false,
+          "replay": "1a2f48ef7fff5e156779e488c2333b9ba8e7959af34ee61cc29df05cdf04ac46",
+          "retained": 19,
+          "review": "GREEN",
+          "rights": "8b2d76efb8dcfd31bb63c85aaa39e44cd09b533f8b32f0eca3a7f1be63a1c74b",
+          "rows": "733b53f54640cc433c4c838bf60f13f490b3e9c95767ebb956564bbb35f16755",
+          "subset": "7422e6c86e9c699633cc606bd4a41456ec8a85cbd2a0cffa3235223d3505ed2d",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 19,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "status": "candidate",
+        "handoff": "c12aa4e",
+        "source_policy": "Original Lean distribution declarations only. Retain upstream attribution, notices, Apache-2.0 grant and exact modifications. No teacher, tokenizer fit, retrieval, training or release grant."
+      },
+      "source_extralane5": {
+        "manifest": "e9b134154cc25392ad9eed4bf5fb61ccd8f351a08b77da92a560c58af4fb26db",
+        "decision": {
+          "admitted": 19,
+          "audit": "e15e97b618023359f24a7385ff6dcc0f78a1d0365e3674e5e097b80b9c1c700a",
+          "batch": "e-source-extralane5-20261221-01",
+          "files": {
+            "ancestry.jsonl": "33039594a3805936d5e0a93709af2418aa461a7c9cfdafc372b4dcdd6f69c518",
+            "direct.jsonl": "70f7780a181c0384cf9f52ae7232f65e3daa606a8f9c1b59ac618935f843bb8b"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 3566,
+              "records": 19
+            }
+          },
+          "offer": "6d6cce68f34c17e568f74c0192f3fef27bd5ea065e8c6d6c1786956b426b4f81",
+          "parser": "71609d8ca1fd67fef0aacc63b06bde3e20a10ae39f12d67db361d412d5befd56",
+          "producer": "c12aa4ec5a289ef05f2935592646b76b79978937",
+          "proof_parent": "56cfa5ed972c9b35f7f80a2fb1aa8dbbc9d91a9561fc59b0c3f8e7e9d9ced739",
+          "release": false,
+          "replay": "1a2f48ef7fff5e156779e488c2333b9ba8e7959af34ee61cc29df05cdf04ac46",
+          "retained": 19,
+          "review": "GREEN",
+          "rights": "404e5be9fd1eb42c5b1ae03195a4b38660a7bccd72ac5b110576e9f7d76c9def",
+          "rows": "f59e24bb67e15f22dde457d86f513431e388f3c449a22bdb57e2b7cfe943b076",
+          "subset": "7422e6c86e9c699633cc606bd4a41456ec8a85cbd2a0cffa3235223d3505ed2d",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 19,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "status": "candidate",
+        "handoff": "c12aa4e",
+        "source_policy": "Original Lean distribution declarations only. Retain upstream attribution, notices, Apache-2.0 grant and exact modifications. No teacher, tokenizer fit, retrieval, training or release grant."
       }
     },
-    "census": "aaedfa10806dd8207519b9f9b40f95b5831f590e01eca56cf803bbf1d90b0cf9",
+    "census": "cb8fdc91a27306a519e10bc70e640894985672a3fd650caef4d58f8530aa5067",
     "teacher": null,
     "modifications": "Original declaration bytes with exact syntax boundary. Remove repeated visible text. Frozen v7 tokenization. Per-file attributed upstream licenses retained in the E graph.",
     "direct_parent": "screened v7, unchanged",
@@ -3339,40 +3507,46 @@
     "weights": null,
     "training_authorization": false,
     "release_approved": false,
-    "shared_declarations": 7660,
-    "pre_holdout_views": "cb597581e8ef16d371a99a13a275c3b66fb446516da8cec1ebe979a133e5d6b6",
+    "shared_declarations": 7683,
+    "pre_holdout_views": "344726e2972295991de70f49eb90921af6d5fbf1698f1b41e6c3afda503bc3a8",
     "previous": {
-      "snapshot": "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0",
-      "census": "09e24fde4fe8befd5aca6e92b05354f7c51657af4ba7cd6add409571934683c0",
-      "views": "5ee11361f6b5bbf362b0e6706e5c189554553b7d485acfd76a9ed251171a49e1",
-      "revision": "68aa697",
-      "initial_census": "0b53c5a035212c11ecc3d4e646d4be935eeda8f33ea51459369164b781f224b5",
+      "snapshot": "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb",
+      "census": "aaedfa10806dd8207519b9f9b40f95b5831f590e01eca56cf803bbf1d90b0cf9",
+      "views": "cb597581e8ef16d371a99a13a275c3b66fb446516da8cec1ebe979a133e5d6b6",
+      "revision": "588371a",
       "previous": {
-        "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
-        "census": "b3958ec46355936d07a1d892186a045595fecfaa2dd057e5019489923a9e99a8",
-        "views": "8344e4c9c2772e65ce554efbb85e898c10c41f49494e103dab5d1f42e8f18c71",
-        "revision": "fc88561",
-        "initial_census": {
-          "revision": "3ee72e4",
-          "sha256": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14"
-        },
+        "snapshot": "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0",
+        "census": "09e24fde4fe8befd5aca6e92b05354f7c51657af4ba7cd6add409571934683c0",
+        "views": "5ee11361f6b5bbf362b0e6706e5c189554553b7d485acfd76a9ed251171a49e1",
+        "revision": "68aa697",
+        "initial_census": "0b53c5a035212c11ecc3d4e646d4be935eeda8f33ea51459369164b781f224b5",
         "previous": {
-          "snapshot": "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91",
-          "census": "a02c610cc29cdbf507db1ef84cd8c5ff4f9cdad9d84c9568b5cac97bb8bd628c",
-          "views": "37c28d99bfe8ae72cb515077186eb8885d6b4398e8a883e125cebcf87c10cc86",
-          "revision": "b17d641",
-          "initial_census": "a63b15bb11a062d61b16e6839513304cd00e9b29ce42c549ff9c0b924d158c7a",
-          "initial_revision": "081d7cd",
+          "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
+          "census": "b3958ec46355936d07a1d892186a045595fecfaa2dd057e5019489923a9e99a8",
+          "views": "8344e4c9c2772e65ce554efbb85e898c10c41f49494e103dab5d1f42e8f18c71",
+          "revision": "fc88561",
+          "initial_census": {
+            "revision": "3ee72e4",
+            "sha256": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14"
+          },
           "previous": {
-            "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
-            "census": "8ab023fd028d84c21a18faf8784801d9cef99728e8303d9051ed18a63ab74e07",
-            "views": "57403bf2fbcd56d62cde702ef81d9c9a5cd16a73ec6af775437ba6c5fe833db3",
-            "revision": "2bf52d6",
+            "snapshot": "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91",
+            "census": "a02c610cc29cdbf507db1ef84cd8c5ff4f9cdad9d84c9568b5cac97bb8bd628c",
+            "views": "37c28d99bfe8ae72cb515077186eb8885d6b4398e8a883e125cebcf87c10cc86",
+            "revision": "b17d641",
+            "initial_census": "a63b15bb11a062d61b16e6839513304cd00e9b29ce42c549ff9c0b924d158c7a",
+            "initial_revision": "081d7cd",
             "previous": {
-              "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
-              "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
-              "views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b",
-              "revision": "c8b54cf"
+              "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
+              "census": "8ab023fd028d84c21a18faf8784801d9cef99728e8303d9051ed18a63ab74e07",
+              "views": "57403bf2fbcd56d62cde702ef81d9c9a5cd16a73ec6af775437ba6c5fe833db3",
+              "revision": "2bf52d6",
+              "previous": {
+                "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
+                "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
+                "views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b",
+                "revision": "c8b54cf"
+              }
             }
           }
         }
@@ -3721,7 +3895,8 @@
     "staged_prefix": "984656b7491b6dccf9eb731df17bb9776148a3ec5b67db6d5141c3120dadc583",
     "unchanged_chunks": 178,
     "training_authorization": false,
-    "release_approved": false
+    "release_approved": false,
+    "revision": "588371a"
   },
   "screening9": {
     "consumer": "4f542c442c0c6b4174d9e55b7b18c7cedb29c2152583025995d05e44c46f0521",
@@ -3789,5 +3964,76 @@
     "admitted": 0,
     "training_authorization": false,
     "release_approved": false
+  },
+  "paired_repack_45": {
+    "previous_revision": "588371a",
+    "registry": "78c12d76eb7eb9f5b78cfe58107a485402c706580409c4a0e855d6f7768c78c1",
+    "proof_lengths": "e6a96a6cc6d3005dc2713059e37ab90ab55d36481c7f55283c8036471f0cc1c6",
+    "staged_prefix": "77355ea783e38d4067d1f0c4d2950fd21a57becc9b77894cd6e6523e1931fbaa",
+    "unchanged_chunks": 182,
+    "training_authorization": false,
+    "release_approved": false
+  },
+  "screening11": {
+    "consumer": "6c0e51e7f0d75c1f83857240d79b82983db63270a56d761e01d080c386fb0aa2",
+    "register": "c8d97705bbda670849afd4febf01c2ca47f18e6ffe34617408ed9760f5764822",
+    "producer": "6efd5ed",
+    "received": 369,
+    "replayed": 1,
+    "draft": {
+      "admitted": 0,
+      "evidence": [
+        "f7f8a47148b6574abbcbd91ab135d3a3037926e36debbabfd8d2be749e3cbc55"
+      ],
+      "inventory": {
+        "horizlane1": {
+          "verified": {
+            "answer": 23,
+            "input": 116,
+            "records": 1
+          }
+        }
+      },
+      "register": "c8d97705bbda670849afd4febf01c2ca47f18e6ffe34617408ed9760f5764822",
+      "release": false,
+      "replay": "d41ca8d4b7de6beaa5b240164277f004b6abc71fa08f9d0e40d35f6a641e17d1",
+      "selection": {
+        "horizlane0": {
+          "selected": 0
+        },
+        "horizlane1": {
+          "lexical_pass": 1,
+          "selected": 1
+        },
+        "horizlane2": {
+          "selected": 0
+        },
+        "horizlane3": {
+          "selected": 0
+        },
+        "horizlane4": {
+          "selected": 0
+        },
+        "horizlane5": {
+          "selected": 0
+        }
+      },
+      "uses": []
+    },
+    "uses": [],
+    "admitted": 0,
+    "training_authorization": false,
+    "release_approved": false
+  },
+  "quarantine18a": {
+    "consumer": "b1e99cf7e15fcb8b4f1b5c2d0d380e9309032b958d2bbeec6080b5089919d604",
+    "receipt": "a1b37c73699f1c99a822882903b7628fa364f1cdffeac69ac094f4583fdc7b3a",
+    "records": 558,
+    "reason": "training_authorization absent, unexpected training_autparation on seven manifests",
+    "uses": [],
+    "screened": 0,
+    "admitted": 0,
+    "training_authorization": false,
+    "release": false
   }
 }

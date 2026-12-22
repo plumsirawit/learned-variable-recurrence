@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb"
+SNAPSHOT = "bda791e57ff478b79a65bd77637af74aea23288cca0798a5305e575513cb0258"
 
 
 def load(p):
@@ -198,6 +198,9 @@ def census():
     mid_reg = load(mid_path)
     require(reg.keys().isdisjoint(mid_reg))
     reg.update(mid_reg)
+    horiz_path = reports / "screening11.json"
+    horiz_review = ledger["screening11"]
+    horiz_reg = load(horiz_path)
     front_path = reports / "screening9.json"
     extra_path = reports / "screening10.json"
     front_review, extra_review = ledger["screening9"], ledger["screening10"]
@@ -205,6 +208,7 @@ def census():
     for path, batch, decisions in (
         (front_path, front_reg, front_review),
         (extra_path, extra_reg, extra_review),
+        (horiz_path, horiz_reg, horiz_review),
     ):
         require(sha(path) == decisions["sha256"] and reg.keys().isdisjoint(batch))
         reg.update(batch)
@@ -227,6 +231,7 @@ def census():
         (wave_reg, wave_review),
         (mid_reg, mid_review),
         (front_reg, front_review),
+        (horiz_reg, horiz_review),
     ):
         projected = pending_math(entries, cohort_review, m["tokenizer"])
         pending = Counter()
@@ -327,6 +332,7 @@ def census():
             mid_register=sha(mid_path),
             front_register=sha(front_path),
             extra_register=sha(extra_path),
+            horizontal_register=sha(horiz_path),
             diagnostic_only=diagnostic["graphs"],
             outcomes=outcomes,
             retained=retained,
@@ -355,6 +361,10 @@ def census():
             ),
             unmeasured_held_mid=sum(
                 r["offer"]["roles"]["proof_supervision"] - r["retained"] for r in mid_reg.values()
+            ),
+            unmeasured_held_horizontal=sum(
+                r["offer"]["roles"]["proof_supervision"] - r["retained"]
+                for r in horiz_reg.values()
             ),
             unmeasured_held_front=sum(
                 r["offer"]["roles"]["proof_supervision"] - r["retained"]
@@ -393,7 +403,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 8.270699156972114
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 8.234802038001362
         ),
         training=False,
         scoring=False,

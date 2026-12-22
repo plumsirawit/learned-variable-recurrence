@@ -66,6 +66,8 @@ def paths(label):
             "nestb",
             "mida",
             "midb",
+            "frontorder0",
+            "extralane5",
             "distlongpilot",
             "distlongb",
         )

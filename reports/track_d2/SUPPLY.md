@@ -1,8 +1,16 @@
 # Formal data supply and processing capacity
 
-21 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/4f542c4/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/6c0e51e/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
-## 39 cohorts through 23:43 UTC
+## 45 cohorts through 22 December 00:24 UTC
+
+[Paired grants](https://github.com/plumsirawit/proto-lean-corpus/commit/c12aa4e) added four order theory and 19 Lean distribution proofs. Both reconstructions agreed on all 186 shards, including 182 identical prior chunks. All 23 answers are distinct additions. Their 995 prompt and 2,895 answer positions add 3,890 dense positions under the separate source grants. The 19 Lean distribution records contributed 94.3% of the new answer positions.
+
+[Six further groups](https://github.com/plumsirawit/proto-lean-corpus/commit/d943d97) produced only one draft from 369 screening candidates. The cumulative totals are 3,947 broad overlaps, 2,374 holds, 9,069 negatives and 26 context-only. Of 8,339 retained, 595 are diagnostic, one awaits grants, and 7,743 reviewed declarations yielded 7,683 after lexical and duplicate exclusions. The pending 116 prompt and 23 answer positions are outside the snapshot. A compiled match rate alone substantially overstates useful growth in these groups. Prioritize fresh developments and measure net answer yield after exclusions.
+
+[The subsequent 558 offers](https://github.com/plumsirawit/learned-variable-recurrence/blob/b1e99cf/reports/track_e/STATUS.md) are quarantined at preflight. They are outside the screened and measured counts.
+
+## Historical 39 cohorts through 21 December 23:43 UTC
 
 [Grant revision](https://github.com/plumsirawit/proto-lean-corpus/commit/63a8129) added six nested Mathlib proofs. Their 247 prompt and 293 answer positions add 540 distinct dense positions. Both 182-shard builds agreed and reproduced all 178 earlier chunks. All six answers are new. [Consumer 4f542c4](https://github.com/plumsirawit/learned-variable-recurrence/commit/4f542c4) also verified 23 drafts from [166 new offers](https://github.com/plumsirawit/proto-lean-corpus/commit/7f85d48). The order theory subset contributes four drafts with 324 positions. The distribution subset contributes 19 with 3,566 positions. Their combined 995 prompt and 2,895 answer positions have no packed credit. Continue seeking broader mathematics and longer original proofs.
 
@@ -30,13 +38,13 @@ Screened v7 plus the separately verified proof and source subsets from E. No cha
 
 | Supply | Records | Content | Answer positions | Labels with EOS |
 |---|---:|---:|---:|---:|
-| Eligible dense theorems | 32,223 | 2,493,258 | — | — |
+| Eligible dense theorems | 32,246 | 2,497,148 | — | — |
 | Direct whole proofs | 12,044 | 884,402 | 389,144 | 401,188 |
-| E original whole proofs | 7,660 | 620,814 | 190,990 | 198,650 |
-| Total whole proofs | 19,704 | 1,505,216 | 580,134 | 599,838 |
+| E original whole proofs | 7,683 | 624,704 | 193,885 | 201,568 |
+| Total whole proofs | 19,727 | 1,509,106 | 583,029 | 602,756 |
 | Optional overlapping segments | 2,237 | 341,085 | 138,244 | 140,481 |
 
-The positive selection removes identical elaborated types across objectives and prior candidates. After dropping duplicate visible E declarations, **44,267 distinct structural theorem families** remain across dense and whole roles. This proxy does not collapse every semantic equivalent or procedural template. Whole proofs have 15,673 distinct answer sequences. One answer occurs 941 times. Monitor concentration by generator and theorem family, including when alternative proofs share the same problem.
+The positive selection removes identical elaborated types across objectives and prior candidates. After dropping duplicate visible E declarations, **44,290 distinct structural theorem families** remain across dense and whole roles. This proxy does not collapse every semantic equivalent or procedural template. Whole proofs have 15,696 distinct answer sequences. One answer occurs 941 times. Monitor concentration by generator and theorem family, including when alternative proofs share the same problem.
 
 Whole proofs were Lean-verified in their recorded environments. E proof supervision uses exact original declarations, without source prefixes. No claim of standalone replay in another import context. In screened direct parents, 5,430 complete tactic chains contain 11,518 observed steps. 2,695 multistep chains contain 8,783 steps. Rechecked the original span, state continuity and completion against earlier evidence. **Zero admitted transition examples.** No proof states, records of teacher reasoning, metadata or diagnostics in the stream. Segments reuse whole proof positions. They add no independent families.
 
@@ -60,16 +68,16 @@ Of 3,164 new offers, 1,956 hit broad exclusions, 756 remain unresolved and 308 m
 
 ## Current proof inventory
 
-| 31 proof offers, measurable subset | Records | Prompt BPE | Answer BPE | Total |
+| 33 proof offers, measurable subset | Records | Prompt BPE | Answer BPE | Total |
 |---|---:|---:|---:|---:|
-| Offered and locally replayed | 8,623 | 477,273 | 210,298 | 687,571 |
+| Offered and locally replayed | 8,646 | 478,268 | 213,193 | 691,461 |
 | Outside positive roster | 903 | 44,841 | 18,106 | 62,947 |
 | Within-offer visible repeats | 45 | 1,763 | 962 | 2,725 |
 | Cross-offer visible repeats | 5 | 165 | 47 | 212 |
 | Lexical holds | 10 | 680 | 193 | 873 |
-| Admitted to proof candidate | 7,660 | 429,824 | 190,990 | 620,814 |
+| Admitted to proof candidate | 7,683 | 430,819 | 193,885 | 624,704 |
 
-The subtotal per role excludes 166 unmeasured Fields entries, 2,048 unselected Mathlib domain rows, 3,020 unselected follow-up Mathlib rows, eight Lean distribution holds, 150 unselected nested records and 143 further unselected order theory or distribution records. The 245 screened affine candidates had no positive projection or source export. Admission by source is 2,870 Init and Batteries, 517 Range, 689 StdMap, 226 LongStd, 136 LongMore, 11 Fields, 1,831 Volume, 665 replaycore, 420 replaypartial, 10 finite, 12 linear, 25 functions, 34 collections, 11 order, 144 follow-up Mathlib, 53 longer Lean distribution proofs and six additional nested proofs.
+The subtotal per role excludes 166 unmeasured Fields entries, 2,048 unselected Mathlib domain rows, 3,020 unselected follow-up Mathlib rows, eight Lean distribution holds, 150 unselected nested records, 143 unselected order theory or distribution records and all 369 new screening candidates. The 245 screened affine candidates had no positive projection or source export. Admission by source is 2,870 Init and Batteries, 517 Range, 689 StdMap, 226 LongStd, 136 LongMore, 11 Fields, 1,831 Volume, 665 replaycore, 420 replaypartial, 10 finite, 12 linear, 25 functions, 34 collections, 11 order, 144 follow-up Mathlib, 53 longer Lean distribution proofs, six additional nested proofs, four order theory proofs and 19 additional distribution proofs.
 
 **Priority.** Seek new mathematical developments and verified procedural problems with disjoint templates. Preserve separate elapsed generation, verification and admission rates. A new source grant on the same proof can help test exposure order but adds no new problems.
 
@@ -82,8 +90,8 @@ The subtotal per role excludes 166 unmeasured Fields entries, 2,048 unselected M
 | Longer-proof acquisition pilot | 0.99 stable pairs/s | [Ribeiro](https://github.com/plumsirawit/proto-lean-corpus/blob/e2f2dbf/docs/track_e/PROFILES.md) found 324 stable pairs in 328.82 s, before compiled checks and screening |
 | Teacher proof generation | 85.8 decode tokens/s | [Ribeiro guided pilot](https://github.com/plumsirawit/proto-lean-corpus/blob/0a06bca/docs/track_e/PRODUCTION.md), 2,269 tokens in 26.45 s. 16 attempts in 78.29 s including invocation overhead, excluding Lean. 11 first-pass successes on already covered problems. |
 | Procedural paired checks | 4.16 examples/s | Ribeiro checked 595 distinct constructions in 143.04 s on 14 workers. Only two related strategies. Zero admitted. |
-| Real BPE and shard build | 524,691 content positions/s | 4,339,559 positions in 8.27 s including overlapping segments, excludes initial parent checks |
-| End-to-end local rebuild | 12.98 s | Parent and mask checks, tokenization, deduplication, 182 chunks, three logical reader ranks. Excludes acquisition and Lean. |
+| Real BPE and shard build | 527,923 content positions/s | 4,347,339 positions in 8.23 s including overlapping segments, excludes initial parent checks |
+| End-to-end local rebuild | 13.06 s | Parent and mask checks, tokenization, deduplication, 186 chunks, three logical reader ranks. Excludes acquisition and Lean. |
 
 [Two local pilots](OPERATIONS.md) on 32 screened training problems added no teacher answers. No further inference scheduled. Keep raw text and diagnostic evidence out of student inputs.
 
@@ -91,16 +99,16 @@ The subtotal per role excludes 166 unmeasured Fields entries, 2,048 unselected M
 
 | Target | Net 100k/day | Net 1M/day | Net 10M/day |
 |---|---:|---:|---:|
-| 10M | 75.07 | 7.51 | 0.75 |
-| 50M | 475.07 | 47.51 | 4.75 |
-| 250M | 2,475.07 | 247.51 | 24.75 |
-| 2B | 19,975.07 | 1,997.51 | 199.75 |
+| 10M | 75.03 | 7.50 | 0.75 |
+| 50M | 475.03 | 47.50 | 4.75 |
+| 250M | 2,475.03 | 247.50 | 24.75 |
+| 2B | 19,975.03 | 1,997.50 | 199.75 |
 
-At the new E density the first deficit is 7,506,742 positions, about 93k additional eligible theorem equivalents. This is a sizing request, not a quality gate. Update on each immutable offer. Record acquisition wall time, attempts, successful distinct families, rejections and net dense growth with idle periods included. Replace scenarios with observed rolling daily rates once multiple days of eligible dense batches exist. Zero growth leaves the upper time bound open. Processing bandwidth alone cannot predict mathematical supply.
+At the new E density the first deficit is 7,502,852 positions, about 92k additional eligible theorem equivalents. This is a sizing request, not a quality gate. Update on each immutable offer. Record acquisition wall time, attempts, successful distinct families, rejections and net dense growth with idle periods included. Replace scenarios with observed rolling daily rates once multiple days of eligible dense batches exist. Zero growth leaves the upper time bound open. Processing bandwidth alone cannot predict mathematical supply.
 
 ## Scale and recovery measurements
 
-The [loader runbook](../../track_d2/README.md) specifies block bounds, masks and recovery. A fresh pack and a staged append reproduced the same 182 shards and final manifest. Three disjoint logical readers reproduced suffixes at interior cuts for every objective. A separate crash test exited between durable shard publication and the SQLite commit. The restart sought directly to the last committed input offset and reproduced the clean manifest. Source drift, cursor drift and a corrupted shard failed closed. The writer operates one catalog at a time. Verification workers and independent production can proceed concurrently. Exact content deduplication is disk backed. Near-duplicate and family screening remain upstream of this loader.
+The [loader runbook](../../track_d2/README.md) specifies block bounds, masks and recovery. A fresh pack and a staged append reproduced the same 186 shards and final manifest. Three disjoint logical readers reproduced suffixes at interior cuts for every objective. A separate crash test exited between durable shard publication and the SQLite commit. The restart sought directly to the last committed input offset and reproduced the clean manifest. Source drift, cursor drift and a corrupted shard failed closed. The writer operates one catalog at a time. Verification workers and independent production can proceed concurrently. Exact content deduplication is disk backed. Near-duplicate and family screening remain upstream of this loader.
 
 | Numeric storage workload | Records | Token positions | Write and verify | Warm read | Peak process RSS |
 |---|---:|---:|---:|---:|---:|

@@ -1,3 +1,7 @@
+## 22 December 2026 · 00:26 UTC · Next deliveries
+
+Use [bda791e5](SUPPLY.md) for planning. Preserve the 186 shards. Validate seven corrected manifests for the 558 quarantined candidates, then screen under the recurring custody scope. Reconcile the single outstanding horizontal selection on receipt of the paired grants. Maintain compact private deliveries while seeking an approved larger private exchange. Measure useful answer growth per candidate and per CPU hour before pursuing more of the low-yield module sets. [Operations and schedule](OPERATIONS.md).
+
 ## 21 December 2026 · 23:43 UTC · 39 screened cohorts
 
 Use [e07d43df](SUPPLY.md) for planning. Check the requested grants for four order theory and 19 Lean distribution proofs and continue independent screening as the producer finishes its remaining modules. Preserve all 182 chunks and earlier assignments. Track substantive answer yield and new families separately. No student training. [Queue and scheduler](STATUS.md).

@@ -115,3 +115,27 @@ class DualIntake(TestCase):
         g["screening10"]["draft"]["extralane5"]["evidence"] = "changed"
         with self.assertRaises(ValueError):
             distribution_counts(g["screening10"], extra)
+
+
+class QuarantineAudit(TestCase):
+    def test_preserved_invalid_receipt_is_never_an_offer(self):
+        from hashlib import sha256
+        from pathlib import Path
+        from .supply_live import load, store
+        from .shards import encode
+
+        reports = store.ROOT.parent / "lvr-track-e/reports/track_e"
+        if not (reports / "lineage.json").exists():
+            self.skipTest("requires companion E worktree")
+        receipt = load(reports / "lineage.json")["quarantine18a"]
+        local = Path(__file__).resolve().parents[1] / "reports/track_d2"
+        record = load(local / "lineage.json")["quarantine18a"]
+        self.assertEqual(sha256(encode(receipt)).hexdigest(), record["receipt"])
+        self.assertEqual(len(receipt["files"]), 7)
+        for entry in (record, receipt):
+            self.assertEqual(entry["records"], 558)
+            self.assertFalse(entry["screened"] or entry["admitted"] or entry["uses"])
+            self.assertFalse(entry["training_authorization"] or entry["release"])
+        original = {v["manifest"] for v in receipt["files"].values()}
+        self.assertTrue(original.isdisjoint(load(Path(__file__).parent / "custody/offers.json")))
+        self.assertTrue(original.isdisjoint(v["pin"] for v in store.OFFERS.values()))
