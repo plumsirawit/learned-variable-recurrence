@@ -2,7 +2,7 @@
 
 21 December 2026 · [Current supply](SUPPLY.md) · [Historical 126.64M infrastructure](demo/RUN.md) · [Prior smaller reference](PROPOSAL.md)
 
-**Design only.** [Three separately pinned pre-holdout views](study_views.json) were read in full from both reconstructions. The common dense view contains exactly 24,563 direct parents. The 9,438 E additions occur only in the additional-proof view. Rebuild after holding out any family. The original 126.64M authorization is spent. No run, development score or release requested here. No reuse of earlier weights or fit. No benchmark scoring. All future starts use random weights, the applicable screened GREEN vocabulary, causal RoPE dense Transformer, BF16, 2,048 context and a verified exact cursor. Preserve 4,096 as a separate engineering check if the observed long-proof tail warrants it.
+**Design only.** [Three separately pinned pre-holdout views](study_views.json) were read in full from both reconstructions. The common dense view contains exactly 24,563 direct parents. The 11,238 E additions occur only in the additional-proof view. Rebuild after holding out any family. The original 126.64M authorization is spent. No run, development score or release requested here. No reuse of earlier weights or fit. No benchmark scoring. All future starts use random weights, the applicable screened GREEN vocabulary, causal RoPE dense Transformer, BF16, 2,048 context and a verified exact cursor. Preserve 4,096 as a separate engineering check if the observed long-proof tail warrants it.
 
 ## First useful comparison on available data
 

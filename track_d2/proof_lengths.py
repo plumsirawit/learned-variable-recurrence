@@ -41,6 +41,10 @@ def inspect(root):
             groups.append("extra_distribution")
         elif name in ("mida", "midb"):
             groups.append("nested_mathlib")
+        elif name == "bhptrecovery":
+            groups.append("bhpt_recovery")
+        elif name.startswith(("jamesvolume", "nested")) or name == "tautfinal":
+            groups.append("external_nested")
         elif name in ("tautexp", "tautvolume", "bhptscalebhpt"):
             groups.append("external_volume")
         elif name.startswith("james") or name == "tautology":

@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "3987130f74d45113b05c67bfd91e9c725e30fcad5eb303bdf462efaaa8e60c99"
+SNAPSHOT = "7d06c355d5ae0a07d3cb21847ea5026425d97f06e4d4b240b21be0e6558e782c"
 
 
 def load(p):
@@ -244,6 +244,25 @@ def census():
             require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
             reg[label] = external[label] = entry
     require(set(volume["cohorts"]) <= set(external))
+    nested = ledger["release_verification_65"]
+    path = reports / "screening18.json"
+    require(sha(path) == nested["register"])
+    entries = load(path)
+    for label in nested["cohorts"]:
+        a, b = e[label], e["source_" + label]
+        require(a["replay"] == b["replay"] == [x[-1] for x in nested["replays"]])
+        require(a["license"] == b["license"] == "MIT")
+        require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
+        if label == "bhptrecovery":
+            for prefix in ("", "source_"):
+                old = e[prefix + "bhptscalebhpt"]
+                retry = e[prefix + label]
+                require(all(old[k] == retry[k] for k in ("offer", "subset", "rights", "parser", "rows")))
+                counts = sum(map(Counter, retry["inventory"].values()), Counter())
+                require(counts == Counter(old["inventory"]["dependency_hold"]))
+            continue
+        require(label not in reg)
+        reg[label] = external[label] = entries[label]
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -251,6 +270,8 @@ def census():
         retained += offer["retained"]
     for name, r in e.items():
         name = name.removeprefix("source_")
+        if name == "bhptrecovery":
+            continue
         require(reg[name]["subset"] == r["subset"] and reg[name]["retained"] == r["retained"])
     review = ledger["screened_offers"]["fourth_crosswalk"]
     require(
@@ -311,19 +332,23 @@ def census():
         drafts["records"]
         == retained
         - diagnostic["graphs"]
-        - sum(r["retained"] for k, r in e.items() if not k.startswith("source_"))
+        - sum(r["retained"] for k, r in e.items() if not k.startswith("source_") and k != "bhptrecovery")
     )
     inv = {}
     sources = {}
     extra = Counter()
     added = Counter()
     for i, (name, v) in enumerate(e.items(), 1):
+        inventory = dict(v["inventory"])
+        # The supplement reclassifies only the original dependency holds.
+        if name.removeprefix("source_") == "bhptscalebhpt":
+            inventory.pop("dependency_hold")
         if name.startswith("source_"):
-            for role, r in v["inventory"].items():
+            for role, r in inventory.items():
                 sources.setdefault(role, Counter()).update(r)
             extra.update(doc["totals"][i]["source"])
             continue
-        for role, r in v["inventory"].items():
+        for role, r in inventory.items():
             inv.setdefault(role, Counter()).update(r)
         added.update(doc["totals"][i]["whole"])
     reconcile_visible(inv, added, True)
@@ -368,6 +393,8 @@ def census():
             parallel_register=sha(parallel_path),
             horizontal_register=sha(horiz_path),
             external_registers={k: release_registers[k] for k in ("13", "14")},
+            nested_register=nested["register"],
+            nested_cohorts=nested["cohorts"],
             release_volume=volume["registers"],
             release_volume_cohorts=volume["cohorts"],
             diagnostic_only=diagnostic["graphs"],

@@ -93,6 +93,8 @@ def run(task, label, *args):
                 mounts.append((private(folder / n), "/" + who + "/" + n))
             mounts.append((private(candidate / "members"), "/" + who + "/members"))
             mounts.append((private(candidate / "receipt.json"), "/" + who + "/input.json"))
+    elif task == "definition_tokens" and not args:
+        mounts.append((private(Z / "accepted" / "definition65.json"), "/definitions"))
     elif task == "definitions" and not args:
         mounts.append((private(Z / "accepted" / "definition64.json"), "/definitions"))
     elif task == "synthetic" and not args:

@@ -85,6 +85,15 @@ def paths(label):
             "tautexp",
             "bhptscalebhpt",
             "tautvolume",
+            "jamesvolumebhpt",
+            "jamesvolumeerdosposa",
+            "jamesvolumepivotgray",
+            "tautfinal",
+            "nestedtaut",
+            "nestedjamesbhpt",
+            "nestedjameserdosposa",
+            "nestedjamespivotgray",
+            "bhptrecovery",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")

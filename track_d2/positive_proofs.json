@@ -1,5 +1,5 @@
 {
-  "consumer": "d12f9dedd2271427a3ebde1e908c9867261a688246e8b53c1e40606709eb753e",
+  "consumer": "f1236f4a44b0d954273a144fa66aaedd2666e7f0ab6a017d9ea1eb20b999bcd8",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -480,12 +480,102 @@
       "key": "source_tautvolume",
       "commitment": "5c20fa3e068e4b789370f7faf06393a91ff386f8eae52a0ce20b2cbd8a96869e",
       "pin": "239727f7a32e99b1706008ea8e94a8532f9cb44dd2cb308bd25a2c25ef5a511d"
+    },
+    "jamesvolumebhpt": {
+      "key": "proof_jamesvolumebhpt",
+      "commitment": "a8e18f3b81fbabdcbd9cd2d22d0b28851f72393d7d506c6a342d76e922f34b9a",
+      "pin": "b72a5df016904bee8395de63187543c76120b81c0a0bc63d79913b80a5f61251"
+    },
+    "source_jamesvolumebhpt": {
+      "key": "source_jamesvolumebhpt",
+      "commitment": "a2be13cbcee15b9a4d0cbd572cc8b8b244ac3c601e145868bba5105560325d10",
+      "pin": "96d1d35eee139e47476bc6594272738a7c071678daddd17dd8da4915a1a6835f"
+    },
+    "jamesvolumeerdosposa": {
+      "key": "proof_jamesvolumeerdosposa",
+      "commitment": "9bf92f13006d0bfb4061784cbf24cf4c23d5f4546a0351e70551f402515c3135",
+      "pin": "5e0ba1d78d3025d90cb58bb26c1bd490131d36b114e98de75ac4d476ddc25675"
+    },
+    "source_jamesvolumeerdosposa": {
+      "key": "source_jamesvolumeerdosposa",
+      "commitment": "4d21d9c7d1aa2652947a72b009c9da0e275dc23f234e13bbb06cbef368c9b27a",
+      "pin": "7ce330d08eab204b601aaa232df9b18c4b7331efa2f839f78b6df0ad48f6d6e9"
+    },
+    "jamesvolumepivotgray": {
+      "key": "proof_jamesvolumepivotgray",
+      "commitment": "5ed5b00bd7173ef3aeb15fc0dc3b97cb82c8369ff9391ebf7ac2b5507978a4b6",
+      "pin": "b07c286a3dc33287c0542e3c60242864f8909e4b57af6dfc0b340b9b42d416d6"
+    },
+    "source_jamesvolumepivotgray": {
+      "key": "source_jamesvolumepivotgray",
+      "commitment": "5d8ffa40692d4ded5b086ac204cca0787abc72e6cb0967505f6a4fb477cee453",
+      "pin": "9f5d9392a690bba3bfb70dc1f8b4a2a1fae84ec9e4da8afcb936bb34a0e2d94f"
+    },
+    "tautfinal": {
+      "key": "proof_tautfinal",
+      "commitment": "308e0b3f952b5fc6bde9f24f1ddba2bae3744ddd2a2218e959539ed4c66febc2",
+      "pin": "1ab9f3ddd7a0f3158d7a65b524fef229329845c1f391be2fe934bfeaea9d6763"
+    },
+    "source_tautfinal": {
+      "key": "source_tautfinal",
+      "commitment": "d843dc4c0b9e8c31d4baf4f9bc77e9dded044ebfb93354e01c3b28b66cf6c17e",
+      "pin": "b56afbcb3f73fd136fbb09d1dbbd0bca25ac5b6b81713b5de96546ca11a906a9"
+    },
+    "nestedtaut": {
+      "key": "proof_nestedtaut",
+      "commitment": "ca97826b1b04d16a17f43ddd2a537d9f2b5caac0ec65fc5d737f0b17b35b3e93",
+      "pin": "91cdfac25836adb5bf21c39fe8fa68e4b58f9d12d928bda0232d32bd0464531f"
+    },
+    "source_nestedtaut": {
+      "key": "source_nestedtaut",
+      "commitment": "20d72de17544f1a3406d0ac2788d0b6568ea116b17c67abf5bc53105e4c6667d",
+      "pin": "8c2c245ad72f55c92a0d140be801334df68a99e2e8e1ae7fdd0ca2361c8697f2"
+    },
+    "nestedjamesbhpt": {
+      "key": "proof_nestedjamesbhpt",
+      "commitment": "83e0770739d54e5bbef52bbc0b332d120289b1db99d124e013398b8c6c8dd09a",
+      "pin": "0bdb29813bce24ff2457ae493ebc999caa9deaebd1f13b10cd0e4adc79996c40"
+    },
+    "source_nestedjamesbhpt": {
+      "key": "source_nestedjamesbhpt",
+      "commitment": "eb373d61bc786deaff347e47098ba0411f60bbfeeb1ad66934eb50198eedc126",
+      "pin": "047b0e439eb8637e1a0af1fbd5678c8013e52c2edd64a5e67da859a73a0cdd3c"
+    },
+    "nestedjameserdosposa": {
+      "key": "proof_nestedjameserdosposa",
+      "commitment": "ced403dee5147368dc6007400624310203cab2937c45b840753d89098af32400",
+      "pin": "2eb5dfb11e9ea3e40465c7aa94b8aa1b0284a536418b4bd72b9196dd8c4a1eb1"
+    },
+    "source_nestedjameserdosposa": {
+      "key": "source_nestedjameserdosposa",
+      "commitment": "c77c449833f2668f4c4c3961cff34a9af714765b49399dde558c93c4b3ba8304",
+      "pin": "a24ef5ce17f735ab4ee59a534a282ca20c1ff25c2b2370a66ef6337119f44802"
+    },
+    "nestedjamespivotgray": {
+      "key": "proof_nestedjamespivotgray",
+      "commitment": "f6bfe1f25edd27b1ea530c612ce8699aca8050d571ec2a823cc55990ad1d0971",
+      "pin": "36c9c8869d916ff6b3bfb9e7f694eb6d7f5382fe8394f805bb961515964f06bc"
+    },
+    "source_nestedjamespivotgray": {
+      "key": "source_nestedjamespivotgray",
+      "commitment": "0779de94e56a1f1da10bf8a11f1bb0f707acafd31ab5bd0c2416d2ed3569fa32",
+      "pin": "e4fa2fcfdbf57e370838ed374bb70bd7e6f3c970d72f9a2120f284c357a1f27f"
+    },
+    "bhptrecovery": {
+      "key": "proof_bhptrecovery",
+      "commitment": "c6a5f2ed3b77eec3f27c7b5f6fb8bcef55769abdc3ac51fbce24e79072523f69",
+      "pin": "cddac714bf9dd3ba5568c8151203ad516bd07665552c6eb88cdfc4ec414359a2"
+    },
+    "source_bhptrecovery": {
+      "key": "source_bhptrecovery",
+      "commitment": "5d871aeb45e71f6111d3ae7a81e6b4907d07be5b6f261d1a9062e889f8d15a4c",
+      "pin": "74a69cabc87b1a73a5cf82447dc3eb081609fe74306a199d02c8a7be6b055938"
     }
   },
-  "previous_parents": 91,
-  "previous_prefix": "2904585b13832ef20a3de9538f38eb5e01de080cebf651baf686f90f0d4ced6f",
+  "previous_parents": 97,
+  "previous_prefix": "a2fbc6db9698f8093629d393f2c6a214f572ffe1074e37e0c1a93e719775379e",
   "stores": [
-    "scale_ae",
-    "scale_af"
+    "scale_ag",
+    "scale_ah"
   ]
 }

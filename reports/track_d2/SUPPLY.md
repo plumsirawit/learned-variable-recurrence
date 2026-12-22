@@ -1,8 +1,24 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/63539e8/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/16af862/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
-## 22 December 2026 · 02:49 UTC · First high-volume admission
+## 22 December 2026 · 03:18 UTC · Nested declarations
+
+Snapshot `7d06c355` contains **3,113,938 dense positions**, 23,282 whole proofs with 944,938 answer positions, 19,213 distinct answers and 47,845 structural types. Both reconstructions match at 236 chunks. The 11,238 E declarations have separate source and proof grants. Their overlapping text is counted once for dense supply.
+
+| Stage | Records |
+| --- | ---: |
+| New MIT selections | 1,799 |
+| Prior dependency holds reconsidered | 29 |
+| Passed both local replays after 16 lexical holds | 1,812 |
+| Eligible in both exports after two additional formal holds and one duplicate | 1,809 |
+| Net growth after nine cross-cohort duplicates | 1,800 |
+
+Net growth is 418,582 dense positions, 285,365 answer positions and 1,792 distinct answers. The increment includes all 29 prior BHPT holds. Of the remaining 1,771, 322 exceed 256 answer labels including EOS and 98 exceed 512. The existing 2,048 context accommodates all. Transition counts unchanged.
+
+New screening19 selections and pending economics and definition checks have zero pack credit. The remaining gap to 10M is 6,886,062 dense positions. The updated [scenario estimates](supply.json) remain conditional on sustained net supply across varied sources. The high answer share of the nested proof wave is specific to the parser-driven acquisition strategy.
+
+## Historical 22 December 2026 · 02:49 UTC · First high-volume admission
 
 Snapshot `3987130f` has 2,695,356 dense positions, 21,482 whole proofs, 659,573 answer positions and 17,421 distinct answers. There are 46,045 structural types and 9,438 paired E declarations. The longest whole record is 1,552 positions. Transition coverage is unchanged.
 

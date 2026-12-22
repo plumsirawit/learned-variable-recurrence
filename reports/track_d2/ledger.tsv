@@ -740,3 +740,45 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T02:48:15+00:00	wave-recovery-plan	6.21	28	0	completed, 4-core ceiling rounded up
 2026-12-22T02:48:38+00:00	e-recovery-tests	1.63	1.62	0	55 tests passed
 2026-12-22T02:48:46+00:00	wave-recovery-check	0.04	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:07:58+00:00	transport	0.08	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:07:58+00:00	transport	0.21	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:07:58+00:00	transport	0.02	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:07:58+00:00	transport	0.02	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:08:10+00:00	incoming-intake	1.67	8	0	completed, 4-core ceiling rounded up
+2026-12-22T03:08:26+00:00	supplement-inspect	0.06	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:08:36+00:00	bhpt-evidence	0.06	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:08:46+00:00	second-multistep-comparison	29.49	720	0	completed, 24-core ceiling rounded up
+2026-12-22T03:08:50+00:00	second-multistep-selection	3.92	64	0	completed, 16-core ceiling rounded up
+2026-12-22T03:08:50+00:00	bhpt-evidence	0.05	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:08:56+00:00	second-multistep-reconcile	0.56	0.55	0	prior selections unchanged, five fresh groups
+2026-12-22T03:09:19+00:00	bhpt-evidence	0.05	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:10:09+00:00	nested-grants	8.78	36	0	completed, 4-core ceiling rounded up
+2026-12-22T03:10:35+00:00	definition-supplement	0.06	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:10:41+00:00	definition-supplement	0.06	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:10:50+00:00	definition-supplement	0.06	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:11:17+00:00	definition-lineage	1.26	8	0	completed, 4-core ceiling rounded up
+2026-12-22T03:11:45+00:00	definition-tokens	13.50	112	0	completed, 8-core ceiling rounded up
+2026-12-22T03:12:00+00:00	definition-reconcile	0.05	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:12:33+00:00	nested-e-tests	1.62	1.61	0	57 passed
+2026-12-22T03:13:01+00:00	definition-selection	0.05	4	0	failed, 4-core ceiling rounded up
+2026-12-22T03:13:09+00:00	definition-selection	0.05	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:14:26+00:00	nested-replay-b	245.59	1968	0	completed, 8-core ceiling rounded up
+2026-12-22T03:14:26+00:00	nested-replay-a	245.89	1968	0	completed, 8-core ceiling rounded up
+2026-12-22T03:14:45+00:00	nested-export-c	10.27	44	0	completed, 4-core ceiling rounded up
+2026-12-22T03:14:45+00:00	nested-export-d	10.29	44	0	completed, 4-core ceiling rounded up
+2026-12-22T03:14:52+00:00	nested-role-register	0.08	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:14:59+00:00	nested-context	0.40	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:15:42+00:00	paired-repack	16.17	136	0	completed, 8-core ceiling rounded up
+2026-12-22T03:15:52+00:00	paired-census	5.95	24	0	completed, 4-core ceiling rounded up
+2026-12-22T03:16:01+00:00	repack-ancestry	1.31	8	0	completed, 4-core ceiling rounded up
+2026-12-22T03:16:03+00:00	nested-d2-tests	2.39	2.38	0	115 passed
+2026-12-22T03:16:16+00:00	economics-inventory	0.20	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:16:26+00:00	compiler-receipt	0.24	2	0	completed, 2-core ceiling rounded up
+2026-12-22T03:16:44+00:00	econ-compiler	8.15	18	0	completed, 2-core ceiling rounded up
+2026-12-22T03:16:46+00:00	econ-dep-pins	0.06	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:16:59+00:00	econ-dep-pins	0.08	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:17:05+00:00	econ-dep-pins	0.07	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:17:07+00:00	econ-runtime	14.52	60	0	completed, 4-core ceiling rounded up
+2026-12-22T03:17:43+00:00	econ-upstream	1.21	8	0	completed, 4-core ceiling rounded up
+2026-12-22T03:18:00+00:00	econ-upstream	0.21	4	0	completed, 4-core ceiling rounded up
+2026-12-22T03:18:03+00:00	econ-e-tests	1.62	1.62	0	57 passed

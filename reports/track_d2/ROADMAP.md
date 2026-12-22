@@ -1,3 +1,7 @@
+## 22 December 2026 · 03:18 UTC · Use the paired 7d06c355 pack
+
+Prioritize the incoming 866 preliminary selections when the two grants arrive. Reconcile exact package builds for MathEconLib under the pinned compiler without running received scripts. Original upstream notices are now present. The BHPT environment issue is resolved using fixed compiler options. Preserve the earlier failed builds and use the supplement only for those original 29 holds. Keep the 13 preliminary definitions in a separate source-only workflow requiring local compilation and explicit grant evidence. No release, student run or scoring.
+
 ## 22 December 2026 · 02:49 UTC · Prioritize verified multistep proofs
 
 Plan against [3987130f](SUPPLY.md). Prepare nested-assignment checks on the next grant delivery. Verify proof spans by original parser positions and keep all source and proof permissions separate. Preserve the 29 BHPT dependency holds until an exact environment resolves them. Reconstruct economics dependencies for the 205 prior selections without executing received build scripts. Require both surface probes and independent local checks before any definition admission. Keep Track F separate and retain the stronger arithmetic control. No training authority.
