@@ -1,3 +1,9 @@
+## 22 December 2026 · Native 4.29 replay
+
+1. Use [E expansion78](https://github.com/plumsirawit/learned-variable-recurrence/blob/4db4347/reports/track_e/expansion78.json) for original source and runtime pins. Check imports and source restrictions before the native build. Reconstruct the dependencies of the 140 selected ExactOverlaps declarations first. Compare locally compiled ownership, original command offsets and types, accepted axioms and F2. Keep the proof and source roles distinct.
+2. Apply the separate definition type and value checks to the 183 MIT and 44 Foundation proposals. Confirm the Foundation closure, Metamath provenance and cited grants. Keep unresolved arithmetic ports held.
+3. Verify the five paired grant packets for the 620 screening28 selections when published. Require the final ExactOverlaps environment for its wide cohort. Preserve 8a35fa73 until full admission and both fresh and staged reconstructions pass.
+
 ## 22 December 2026 · Extend 8a35fa73
 
 1. Completed both original and compiled checks for all 66 definition grants. Preserve the separate source-only register and unchanged proof views. Keep the ten earlier holds.
