@@ -88,7 +88,7 @@ def run():
             require(not occupants(gpu))
 
         ready()
-        from .smoke import profile
+        from .recovery import profile
         result = profile(ready)
         ready()
         write(receipt.with_suffix(".profile"), result)

@@ -17,7 +17,7 @@ from ..release import stamp
 from .limits import check
 
 
-def stats(rows, seed=101):
+def stats(rows, seed=101, cap=1200):
     counts = Counter()
     for g, t in rows:
         counts.update(g)
@@ -26,7 +26,7 @@ def stats(rows, seed=101):
     lengths = []
     total = Counter()
     for g, t in rows:
-        x = g[-1200:]
+        x = g[-cap:]
         lengths.append(len(x) + len(t) + 2)
         total.update(dict(payload_bytes=len((g + t).encode()), raw_chars=len(g + t),
                           truncated_goals=int(len(x) != len(g)), removed=len(g) - len(x),
@@ -37,7 +37,10 @@ def stats(rows, seed=101):
     padded = sum(len(b) * max(b) for i in range(0, len(lengths), 64) if (b := lengths[i:i+64]))
     windowed = [x for i in range(0, len(lengths), 1024) for x in sorted(lengths[i:i+1024])]
     grouped = sum(len(b) * max(b) for i in range(0, len(windowed), 64) if (b := windowed[i:i+64]))
-    return dict(total, window1024_padded=grouped, pairs=len(rows), goals=len({g for g, _ in rows}), tactics=len({t for _, t in rows}),
+    ordered = [x for i in range(0, len(lengths), 64) for x in sorted(lengths[i:i+64])]
+    cost = {str(m): sum(len(b)*max(b) for i in range(0,len(ordered),m)
+                        if (b := ordered[i:i+m])) for m in (4,8,16,32,64)}
+    return dict(total, fixed_batch_padded=cost, window1024_padded=grouped, pairs=len(rows), goals=len({g for g, _ in rows}), tactics=len({t for _, t in rows}),
                 distinct_pairs=len(set(rows)), vocab_including_controls=4+len(vocab),
                 nonpadding=sum(lengths), padded=padded, pad_only=padded-sum(lengths), shuffle_seed=seed)
 
@@ -120,7 +123,8 @@ def run():
     return dict(prefix_inventory=inventory(), counters=counts, trace_manifest=TRACE_PIN, parent_manifest=screened_verify.CURRENT,
                 parent_records=meta["records"], binding=stamp(binding), possible_parents=len(parents),
                 matched_declarations=len(seen), normalized_header_proxy=len(families),
-                occurrences=stats(rows), unique=stats(list(dict.fromkeys(rows))), admitted=0)
+                occurrences=stats(rows), unique=stats(list(dict.fromkeys(rows))),
+                reference768=stats(list(dict.fromkeys(rows)), cap=768), admitted=0)
 
 
 if __name__ == "__main__":

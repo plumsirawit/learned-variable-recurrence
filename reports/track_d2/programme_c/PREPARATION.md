@@ -46,3 +46,41 @@ One L40S cleared the existing voluntary handoff check. The card with normal-prio
 | D8-84M | 83,982,976 | 101,110 | 2.80 | 2,214 |
 
 [Protocol](../../../track_d2/programme_c/smoke.py) uses original Lean fixtures with fresh IDs and unused numeric head slots for size parity, BF16 eager, 64 examples, eight microbatches, 19,104 forward positions and 1,600 labels. Four throwaway optimizer steps per arm, warm rates from steps 2–3 only. All norms exceeded 1 before clipping on these repetitive fixtures. The forced r=6 step cost 302 and 271 ms versus 179 and 169 ms at r=3 for large and small R. G4 cost about 13% more time than D4. Prefix throughput is fixed-length forward scoring. No autoregressive decode, Lean search, long-tail memory, compiler or sustained throughput claims from this smoke.
+
+## 17:14 UTC · Reconciliation, hardware options and 24 December decision
+
+**Readiness.** [First GPU implementation 8c5244e](https://github.com/plumsirawit/learned-variable-recurrence/commit/8c5244e) → [current model](../../../track_d2/programme_c/model.py), SHA-256 3219d8e3. Register shared LN before final LN and tied head so the optimizer sees Science parameter order. [All six fresh FP32 state byte streams](reordered.json) now exactly match Science 0954f4e at its seed 1234 and dimensional placeholder 437. The Science reference ran Torch 2.15.0+cu132, engineering 2.16.0+cu132. No Science weights or vocabulary were transferred. Remaining checks include cross-implementation forward, gradient, prefix and search parity, compiler cost, long-run LR and clipping behavior, deterministic throughput and cold process recovery. Fourteen budget, interface, planning and guard tests pass.
+
+**Context and update design.** [Paired cap comparison](contexts.json) on the same 17,856 candidate pairs, same illustrative seed 101. At 768, 329 goals truncate (1.84%). At 1,200, 36 truncate (0.20%). With the same shuffled 64-example updates, sorting each update internally into eight microbatches of eight gives 5,355,184 and 5,679,480 padded positions respectively, versus 13,822,912 and 16,417,280 at full padding. Prefer 1,200 if Science confirms. This retains 54,801 more formal positions at about 6% extra padded work. Use the same order per paired seed for every arm, preserve one depth draw per update and divide the summed loss by total supervised labels across all microbatches.
+
+**Recovery.** [Journal and profile](recovery.json). First restart failed a joint exact comparison, costing 11 GPU-seconds. The failed check cannot isolate a single kernel. Repeating with deterministic algorithms enabled and diagnostic logging cost 14 seconds and passed all six. Require deterministic replay for further validation. A fresh model and AdamW restored from an anonymous, fsynced temporary file produced identical next-step cursor selections, depth, loss, gradient norm, parameters and AdamW states on the same process and device. This is an eight-row stress and reload exercise. Still test interruption from another process, complete global batches, LR schedule, four-pass cursors and transfers with hash verification. No persistent checkpoint. The synthetic fixture is original engineering test code with no student or distribution grant. Input code hashes and initialization are recorded. The test optimizer state has no parent model.
+
+| Arm | Peak allocated GiB at 8 × 1,394 | Temporary MB | Save / reload seconds |
+|---|---:|---:|---:|
+| D8-42M | 2.75 | 508 | 0.202 / 0.616 |
+| R-LN-42M r=6 | 6.45 | 506 | 0.189 / 0.421 |
+| R-LN-21M r=6 | 4.54 | 256 | 0.099 / 0.176 |
+| D4-42M | 2.12 | 506 | 0.187 / 0.397 |
+| G4-42M | 2.16 | 506 | 0.186 / 0.449 |
+| D8-84M | 3.99 | 1,008 | 0.486 / 1.028 |
+
+### Conditional costs
+
+[Calculator](../../../track_d2/programme_c/estimate.py) and [18 scenarios](estimates.json). Sensitivity case only. Assume 480k pairs × 4 passes × 512 padded positions, charge 1.5 times the short eager update timings and reserve all 6 preparation GPU-hours. Search still uses the earlier assumption of 2 GPU-hours and 16 CPU-hours per seed at eight expansions, linearly scaled for sensitivity. No measured end-to-end search rate yet. Figures exclude extra pilot, downtime and cold verification costs. A stage barrier separates fits in the scheduling estimate. The 32-core ceiling allows at most four eight-core search workers with no concurrent CPU work.
+
+| Through stage | Fits | Fit GPU-h | Fit wall h on 1 / 3 / 6 GPUs | Search wall h on 3 GPUs at 8 | Total GPU-h at 8 / 16 / 32 |
+|---|---:|---:|---:|---:|---:|
+| A | 6 | 20.69 | 20.69 / 7.26 / 3.85 | 8 | 50.69 / 74.69 / 122.69 |
+| B | 10 | 30.56 | 30.56 / 11.90 / 6.46 | 14 | 76.56 / 116.56 / 196.56 |
+| C | 12 | 38.67 | 38.67 / 15.95 / 10.51 | 16 | 92.67 / 140.67 / 236.67 |
+| C stretch | 18 | 58.00 | 58.00 / 19.33 / 13.17 | 24 | 136 / 208 / 352 |
+
+Eight expansions across 24 searches consume an estimated 384 CPU-hours. If preparation reaches 280, the proposed 800 cumulative leaves 136 for fits, controls, independent checks, analysis and other work. At two CPU cores per fit the nominal fit charge alone is 77.34 hours. Reassess against measured CPU utilization before launch. Sixteen expansions and a third training seed both exceed the projected GPU envelope at this supply. Keep the two knobs separate.
+
+### Deployment and decision requested on 24 December
+
+Prefer three independent L40S workers on zahedi if available. Avoid splitting a paired contrast across different hardware until deterministic and numerical checks pass. Treat a 4090 as a candidate for the same microbatch after an on-device preflight and a 96 GB Blackwell as another independent worker after checking the target CUDA stack, rather than increasing global batch. No hardware speedup assumed. Reserve Euler as optional capacity only. No access or submission.
+
+[Hardware-independent plan](portable.json) binds 12 provisional slots and seeds 1 and 2, based on the Science depth fixtures. Dataset, alphabet, LR, goal cap and search seeds remain unset. [Offline template](../../../track_d2/programme_c/preflight.sbatch.in) validates metadata only. Test locally with `python -m track_d2.programme_c.portable 0` through slot 11. Stage A indices 0–5, B 6–9, C 10–11. Future deployment requires approved cluster/account, partition, GPU model, runtime and array limits. Use a pinned checkout and independent environment, verify immutable snapshot and software hashes on node-local scratch, keep global reservations central and fail closed on missing or expired leases. Bind receipts to slot, host class, snapshot, code, seed and cursor. Transfer only privately with hash-verified destination and atomic publication. No automatic requeue. Do not touch any existing extraction project.
+
+**Conditional request for 24 December, not a launch today.** Approve A first only if exact GREEN human action manifest, fresh tokenizer, shared Science semantics, equivalent numerical checks, recovery, LR calibration, train-only search and CPU estimates close. Then progress to B and C on the same fixed endpoint, subject to approved stage ceilings and remaining coverage. Retain the proposed 60/96/120 cumulative GPU-hours and 520/700/800 cumulative CPU-hours including preparation, two training seeds, two search seeds at eight expansions. Re-cost on measured supply and require an explicit choice on reduced scope if the 350k target cannot be reached. No substitutions from BPE, synthetic or external proofs. Third seed, protected evaluation and release excluded.

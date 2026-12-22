@@ -1638,3 +1638,11 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T17:09:31+00:00	pc_numerical	12.77	39	0	completed, 3-core ceiling rounded up
 2026-12-22T17:09:53+00:00	pc_card	10.34	44	0	completed, 4-core ceiling rounded up
 2026-12-22T17:10:32+00:00	pc_parity	3.44	8	0	completed, 2-core ceiling rounded up
+2026-12-22T17:11:17+00:00	pc_reorder	3.44	8	0	completed, 2-core ceiling rounded up
+2026-12-22T17:11:42+00:00	pc_capcheck	11.30	24	0	completed, 2-core ceiling rounded up
+2026-12-22T17:12:08+00:00	pc_estimate	1.85	4	0	completed, 2-core ceiling rounded up
+2026-12-22T17:12:48+00:00	pc_longfixture	0.94	2	0	completed, 2-core ceiling rounded up
+2026-12-22T17:13:08+00:00	pc_card	9.68	40	0	failed, 4-core ceiling rounded up
+2026-12-22T17:13:34+00:00	pc_card	12.90	52	0	completed, 4-core ceiling rounded up
+2026-12-22T17:13:47+00:00	pc_gpu_settlement1	0	0	36	3 card receipts 11+11+14 incl failed restart, see programme_c/recovery.json
+2026-12-22T17:14:09+00:00	pc_preflight	1.86	4	0	completed, 2-core ceiling rounded up

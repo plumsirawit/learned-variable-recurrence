@@ -85,7 +85,12 @@ class Policy(tg.TacGen):
         self.arm, self.vocab = arm, vocab
         self.r_now = 3
         if arm.startswith("R-"):
+            # Science registers the shared LN before final LN and head. Preserve
+            # parameter iteration and optimizer state ordering as well as names.
+            ln, head = self.ln, self.head
+            del self.ln, self.head
             self.loop_ln = torch.nn.LayerNorm(d)
+            self.ln, self.head = ln, head
         require(sum(p.numel() for p in self.parameters()) == count(arm, nv))
 
     def forward(self, ids, keep=None, hidden=False):

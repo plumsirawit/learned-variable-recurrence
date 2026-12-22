@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=pc-preflight
+#SBATCH --array=0-5%3
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --time=00:02:00
+#SBATCH --no-requeue
+# Offline template only. No account, queue, GPU request or training command.
+set -euo pipefail
+umask 077
+: "${PC_CODE:?supply a pinned, clean checkout}"
+: "${PC_PYTHON:?supply an absolute interpreter path}"
+: "${SLURM_ARRAY_TASK_ID:?supply an array slot}"
+cd "$PC_CODE"
+export PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=""
+exec "$PC_PYTHON" -m track_d2.programme_c.portable "$SLURM_ARRAY_TASK_ID"
