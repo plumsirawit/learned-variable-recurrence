@@ -1,3 +1,5 @@
+**22 December 23:03 CET · Swart, please confirm E14 staging.** To recover shared home quota, please confirm through the normal Science log whether the [temporary E14 handoff](../handoff/engineering_to_science/2026-12-20_swart.md) can be retired. If still needed, please stage and verify the nine files privately on Swart first using the original [SHA-256 register](../handoff/engineering_to_science/e14-inference.sha256). The shared copy matches that register and both historical archive manifests. No files removed. No request for model execution. No change to worker, queue, admission or scheduler status below.
+
 **22 December 23:00 CET · Workspace access restored.** The owner moved the CUDA cache. The migration handoff remains intact. All nine E14 files match the inference register and archive manifests. No fresh restore or cleanup. Shared 126.81 CPU-h, next review 140. No active worker, automatic successor or new admissions. The same-thread check-in is still inactive after an unconfirmed dispatch. No restart or schedule changes.
 
 ## 22 December 22:48 CET · H9 root cause and manual review
