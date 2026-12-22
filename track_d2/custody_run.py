@@ -76,6 +76,33 @@ def run(task, label, *args):
             }[who]
             for n in names + ["receipt.json"]:
                 mounts.append((private(folder / n), who + "/" + n))
+    elif task == "h9":
+        from .h9_audit import sources
+        if list(args) != sources():
+            raise ValueError("fixed audit cohort")
+        mounts = [(APP, "/app")]  # no key, raw source, model, or generator
+
+        def verified_folder(name, kind):
+            f = private(Z / "work" / name)
+            a = json.loads(private(Z / "audit" / (name + ".end")).read_bytes())
+            if a["exit"] or a["task"] != kind or sha(private(f / "receipt.json")) != a["receipt"]:
+                raise ValueError("unverified audit input")
+            return f, a
+
+        for i, name in enumerate(args):
+            f, a = verified_folder(name, "compare")
+            if a["args"] != ["protected_e", name.removesuffix("_result") + "_a", "contest_b"]:
+                raise ValueError("wrong input")
+            for item in ("receipt.json", "dispositions", "referrals"):
+                mounts.append((private(f / item), f"/batch{i}/" + item))
+            c, _ = verified_folder(a["args"][1], "intake")
+            mounts.extend([(private(c / "receipt.json"), f"/batch{i}/input.json"),
+                           (private(c / "members"), f"/batch{i}/members")])
+        for name, kind, files in [("protected_e", "prepare", ["surface", "types"]),
+                                  ("contest_b", "contest", ["prefixes"])]:
+            f, _ = verified_folder(name, kind)
+            for item in ["receipt.json", *files]:
+                mounts.append((private(f / item), "/" + kind + "/" + item))
     elif task == "selection" and len(args) >= 3:
         tags = ["base", "init", "range"] + ["additional" + str(i) for i in range(len(args) - 3)]
         (dest / "tags").write_bytes(json.dumps(tags).encode())
