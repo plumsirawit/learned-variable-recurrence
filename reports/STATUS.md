@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 15:23 CET: **Director intervention acknowledged (22 Dec):** Science v2 B2 (training objectives, verified learning, data efficiency); ceiling 120 GPU-h; reservation to 31 Dec, per the owner's message, re-checked each check-in. C0, depth, R-LN and portfolio studies archived. **Plan published:** reports/science_v2/B2_plan.md. Reference D4 5M; step-matched fine-tune arms A, A+x (exposure), B-samp vs B-set (set-valued objective on identical labels), C vs C-nosym (EI vs automation selection), D-traj vs D-min (value), E (applicability), F (combinations); one shared collection run; dev at 32 expansions with a non-binding clock; 2 independently seeded search repeats; solves beyond the symbolic union reported. Found: the search 'seed' only shuffled file order and did not seed sampling, so P0.1 fixes and verifies it first. Gates G0–G3 in the plan. Ledger: reports/science_v2/B2_ledger.tsv. Starting P0 now.
 - 2026-12-22 12:24 CET: Heartbeat 12:25: idle; nothing running or queued; no new director messages in git.
 - 2026-12-22 11:24 CET: Heartbeat 11:25: idle; nothing running or queued; no new director messages in git.
 - 2026-12-22 10:24 CET: Heartbeat 10:25: idle; nothing running or queued; no new director messages in git.
