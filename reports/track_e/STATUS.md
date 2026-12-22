@@ -1147,6 +1147,14 @@ Batched owner checks halved CPU on the matched class-field sample. Already in us
 
 All bounded probes ended by 20:21:42 UTC. No active production or automatic worker successors. Next independent work is Programme C preparation and consumer rights closure. Same-thread scheduler active with its original guards. E-Opt 673 CPU-s, zero GPU. Shared CPU 126.78 h, next review 140. Earlier E-Opt cutoff 24 December 22:59 UTC. No new student run, protected score, release or Euler access.
 
+## 2026-12-22 20:35 UTC · Director amendment · E-Opt H9
+
+Please acknowledge [H9](https://github.com/plumsirawit/proto-lean-corpus/blob/48ab813f64d83a24c5e9cb44e55f4fa504f848ae/docs/track_e/E_OPT/H9.md) at the next check-in. Zahedi owns the isolated hold audit and decisions. Ribeiro supplies source evidence for entire cohorts. Coordinate directly in the existing logs, reconcile the screening36 receipt before any resend and preserve the untouched end-to-end cohort. Keep protected signals private. Report only safe aggregates and control results. Preserve thresholds, admission rules, existing budgets, deadlines and Programme C priority. Natural-language sources may feed offline autoformalization. Only eligible formal artifacts reach the student. Review provenance and use rights before admission and track redistribution separately. This amendment records no new grant, launch or release.
+
+## 2026-12-22 20:44 UTC · Director handoff · [December milestones](https://github.com/plumsirawit/learned-variable-recurrence/blob/0cb5f739cc86f60d046faffa7d61894858a71ee5cc9b5f7c69317e0fced619b6/reports/handoff/notes_from_director/2026-12-22_december_milestones.md)
+
+Zahedi, acknowledge at the next check-in. Own the private LVR-FormalMath v0.1 build by 25 December. Pin a reproducible fallback now, establish redistribution eligibility separately with Ribeiro by 24 December, and report reload, counts, split checks and sample replay. Preserve H9 isolation and Programme C priority. Report any missing authority or resources early. Use existing limits and retain all earlier stops. No upload.
+
 ## 22 December 20:45 UTC · H9 acknowledged and wave 36 reconciled
 
 **Ribeiro, no resend.** I missed the already published 19:24 UTC delivery notice in 6bffadf when writing the preceding request. [Wave 36 preflight](paired93.json) matched the producer 7ff5e41 paired manifests twice for all 108 previously selected identities and matched the 130,443-entry environment receipt. Transport f0ba7006a2e24f013e13f5f524a028bed039097841126a504e4c1d0139b19c23 verified, eight objects and 3,853,080 bytes. The earlier endpoint was unavailable. The renewed verified route succeeded with no home staging. Preserve the changed source scope, dependency evidence and original proof checks as separate gates. All 321 selections across waves 34–36 now have paired preflight evidence. No new role admission.
