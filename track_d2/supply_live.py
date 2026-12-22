@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "b9e2fcfff50913ab275afcdc722db1cea1082149446b4ccdaa75793b654a9305"
+SNAPSHOT = "771444cfa0208fe483b2ce1dd2497b4d9b6478d11fb05d27c23083419ac435b0"
 
 
 def load(p):
@@ -318,9 +318,18 @@ def census():
     require(registry == "2dca8473645be25d35c01892672887e0a59b450a8c6a96bb1593945c57f5f760")
     native_grants = load(native)["grants"]
     native_registers = dict(projects["registers"])
-    for revision, screen in ((74, 24), (75, 23)):
+    newer = reports / "extended76.json"
+    extension = sha(newer)
+    require(extension == "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281")
+    expanded = load(newer)["grants"]
+    require(not expanded.keys() & native_grants.keys())
+    native_grants.update(expanded)
+    for revision, screen, evidence in (
+        ("74", 24, registry), ("75", 23, registry),
+        ("76i", 25, extension), ("76g", 26, extension),
+    ):
         update = ledger[f"release_verification_{revision}"]
-        require(update["registry"] == registry and not update["training"] and not update["release"])
+        require(update["registry"] == evidence and not update["training"] and not update["release"])
         audit = update["review"]
         for item in audit.values():
             require(sha256(shards.encode(item["report"])).hexdigest() == item["pin"])
@@ -343,7 +352,7 @@ def census():
                 require(original["offer"] == grant["manifests"][role] and original["packet"] == grant["transport"])
                 require(original["producer"] == grant["producer"] and original["retained"] == grant["selected"])
                 require(original["admitted"] == original["verified"] == claims["decisions"][label]["ready"])
-                if revision == 75:
+                if revision != "74":
                     require(update["roles"][role.split("_")[0] + "_" + label] == store.OFFERS[name]["pin"])
             reg[label] = external[label] = load(path)[label]
     outcomes = Counter()
@@ -562,7 +571,7 @@ def census():
         ),
         replay_rows_per_second=dict(init=round(3420 / 13.52, 2), draft=round(1594 / 23.99, 2)),
         real_build_content_per_second=round(
-            sum(t["content"] for p in doc["totals"] for t in p.values()) / 15.784468018973712
+            sum(t["content"] for p in doc["totals"] for t in p.values()) / 16.38554732594639
         ),
         training=False,
         scoring=False,

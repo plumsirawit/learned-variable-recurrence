@@ -113,6 +113,8 @@ def paths(label):
             "privaterecovergeometrynative",
             "privaterecovergeometryscale",
             "privaterecovergeometryvolume",
+            "infinitarynative",
+            "differentialbreadth",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")

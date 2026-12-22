@@ -1,5 +1,5 @@
 {
-  "consumer": "662a1a2a017549ffec4502cc23ea57808ebed720f070f25e953057a97a08f51a",
+  "consumer": "decd7db0d659f060bf113a1e0a0f74faec6ba7a8fefafe8c487472c3cd8b6003",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -760,12 +760,32 @@
       "key": "source_privaterecovergeometryvolume",
       "commitment": "4931850bcf9e04d2b01701b4a84df2455957bed324d8a736f5d77a5182aef91c",
       "pin": "f09c4b31f734872c0659e4aef6dffcedd94fcf770c4496f90fd630e291c784d1"
+    },
+    "infinitarynative": {
+      "key": "proof_infinitarynative",
+      "commitment": "e69a7d7eb4e89ac49e17dfb4baddf8b1ba6e242643f29a816d7cb9644b8e60e5",
+      "pin": "6286a6139d08f0c0856db42354b90320645a1319bfd0cd8318b15da6f2adbcad"
+    },
+    "source_infinitarynative": {
+      "key": "source_infinitarynative",
+      "commitment": "b2bc4a9f500858b26c4f486f4b634a37960894dbe751b8fd8efa361d824ffaa0",
+      "pin": "fc652d9d993eaba4ba9029e53a8fc56863345c9532e1c1669d93a1deaa9788c5"
+    },
+    "differentialbreadth": {
+      "key": "proof_differentialbreadth",
+      "commitment": "cf5bc24842a849fe00fb27981741865ff7584479d4bda36c7a57bef5808585c9",
+      "pin": "b9291736316db5fbda902080f0331dd3de01fb9c633577e3055a6c4ce598c6c7"
+    },
+    "source_differentialbreadth": {
+      "key": "source_differentialbreadth",
+      "commitment": "792dd6d69c8278391b6eefd8ac14209e68e7aff6e1d6a4704ffc276b994b92df",
+      "pin": "4fb4ab8a5674ed94ac174e81a21c16682a35f670770c760a6041f7b243b28cfa"
     }
   },
-  "previous_parents": 145,
-  "previous_prefix": "82bf6244127ed9272e6059b4a95c125c0bf26f8f8d7c80a35cd944b8b9b553e0",
+  "previous_parents": 153,
+  "previous_prefix": "93f64df0955f67ea1ab65deb63f8945d12b203538e05db06698b2298e74cad4a",
   "stores": [
-    "scale_aq",
-    "scale_ar"
+    "scale_as",
+    "scale_at"
   ]
 }

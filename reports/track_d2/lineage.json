@@ -583,7 +583,7 @@
     "exposure_claim": "conservative superset identity, no benchmark membership inference"
   },
   "incremental_candidate": {
-    "snapshot": "b9e2fcfff50913ab275afcdc722db1cea1082149446b4ccdaa75793b654a9305",
+    "snapshot": "771444cfa0208fe483b2ce1dd2497b4d9b6478d11fb05d27c23083419ac435b0",
     "parents": [
       "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
       "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3",
@@ -737,16 +737,21 @@
       "10777ae51e0cdc93155c300cb0703f79d979f3d3fe4fd0f128695b87506bfce9",
       "5aa99fdda61db70d6f92fce2f8a7c2e9c6b7f621b7092d91e08539c09b2d60df",
       "fa868d02ff8753834b9d791e4f4d87861c642330f3fcf8a8fb81224e8033d90c",
-      "f09c4b31f734872c0659e4aef6dffcedd94fcf770c4496f90fd630e291c784d1"
+      "f09c4b31f734872c0659e4aef6dffcedd94fcf770c4496f90fd630e291c784d1",
+      "6286a6139d08f0c0856db42354b90320645a1319bfd0cd8318b15da6f2adbcad",
+      "fc652d9d993eaba4ba9029e53a8fc56863345c9532e1c1669d93a1deaa9788c5",
+      "b9291736316db5fbda902080f0331dd3de01fb9c633577e3055a6c4ce598c6c7",
+      "4fb4ab8a5674ed94ac174e81a21c16682a35f670770c760a6041f7b243b28cfa"
     ],
     "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
-    "consumer": "662a1a2a017549ffec4502cc23ea57808ebed720f070f25e953057a97a08f51a",
+    "consumer": "decd7db0d659f060bf113a1e0a0f74faec6ba7a8fefafe8c487472c3cd8b6003",
     "producer": {
       "bhptrecovery": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "classfieldclean": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
       "classfieldpartial": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
       "classfieldvolume": "0d55528b9cda77d155b7ffb24e46bcecb9b3a153",
+      "differentialbreadth": "71f3abaea3ee4af3de565dc4f0be186bb5f99b45",
       "differentialnative": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
       "differentialscale": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
       "differentialvolume": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
@@ -764,6 +769,7 @@
       "fields": "6fd23d8ba1f081c18a046696a3787047792b5b97",
       "frontorder0": "c12aa4ec5a289ef05f2935592646b76b79978937",
       "horizlane1": "5485db96116021a1f262eaf3d04472b17487b55f",
+      "infinitarynative": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
       "init": "1ab3bc4001fe912d1cf8a11c899d8a77e0a0772a",
       "jamesbhpt": "9626bc3853a7964840a46221115c09649a639f19",
       "jameserdosposa": "9626bc3853a7964840a46221115c09649a639f19",
@@ -809,6 +815,7 @@
       "source_classfieldclean": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
       "source_classfieldpartial": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
       "source_classfieldvolume": "0d55528b9cda77d155b7ffb24e46bcecb9b3a153",
+      "source_differentialbreadth": "71f3abaea3ee4af3de565dc4f0be186bb5f99b45",
       "source_differentialnative": "9ec08b536ca052b9ff15fbc2c561622f285e9367",
       "source_differentialscale": "e7ff0a8b49c8d9f9451d69aeae483c75925a3535",
       "source_differentialvolume": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
@@ -826,6 +833,7 @@
       "source_fields": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
       "source_frontorder0": "c12aa4ec5a289ef05f2935592646b76b79978937",
       "source_horizlane1": "5485db96116021a1f262eaf3d04472b17487b55f",
+      "source_infinitarynative": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
       "source_init": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
       "source_jamesbhpt": "9626bc3853a7964840a46221115c09649a639f19",
       "source_jameserdosposa": "9626bc3853a7964840a46221115c09649a639f19",
@@ -7801,9 +7809,231 @@
           "verified": 36,
           "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
         }
+      },
+      "infinitarynative": {
+        "status": "candidate",
+        "manifest": "6286a6139d08f0c0856db42354b90320645a1319bfd0cd8318b15da6f2adbcad",
+        "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+        "evidence": "release_verification_76i",
+        "decision": {
+          "admitted": 23,
+          "audit": "6535ac4e8534eee060226aa12bbf73cb82047b10c57a76b855462505369b21a4",
+          "batch": "e-original-infinitarynative-20261222-01",
+          "files": {
+            "ancestry.jsonl": "4663689f9f1f2a571559fa19de3b553219acb93f812100ab57ea35e991fb6fc1",
+            "direct.jsonl": "24dbc794b65b1db8fc9c446b68b1b87a19a9b2901b0c41d43c034b6a252f317a"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 1174,
+              "input": 1213,
+              "records": 23
+            },
+            "build_hold": {
+              "answer": 344,
+              "input": 248,
+              "records": 7
+            }
+          },
+          "license": "Apache-2.0",
+          "offer": "03382a7d7a4b2c72889e5ba981307efa48ffe3a286ab7360cfde9510f812b029",
+          "packet": "d31965d4350fff394697acf2d012928e266dc4175433fe03f3b7df7a8077efa4",
+          "parser": "fa066642bda7fae7ad3227353a1f1880dec15719792042a8b52bdec29e468c1e",
+          "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
+          "proof_parent": "03382a7d7a4b2c72889e5ba981307efa48ffe3a286ab7360cfde9510f812b029",
+          "release": false,
+          "replay": [
+            "81ae9558b65a413a05c184b2e3402cd87c004f3f36457bc75e92686ec40bab61",
+            "0298dcc37468fbf574562fe1b7a4d55fa7bb4f40e17e229d92a1758c947197a2",
+            "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee",
+            "72a30de05ce11eb93ca5058bda9a6c1b569489b8d1689f2b27f375feaab57538",
+            "a9d4f36b2c5dad0c7fdbb61766877e150755881c14baeb57c79bdf319aa1883d"
+          ],
+          "retained": 30,
+          "review": "GREEN",
+          "rights": "ba5d68d672ff0824289b9c0598fdb67cf7e5c44df8391b60cb79b91af03e1d67",
+          "rows": "297c93c1bf9806bba04b50687f0369f89eb873b5f0d55667d52e950920c56a47",
+          "subset": "3ba5670c4048dbd23fa4ccde126267190f4ec04f9cfdf97ff5c933094de93cd9",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 23,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
+      },
+      "source_infinitarynative": {
+        "status": "candidate",
+        "manifest": "fc652d9d993eaba4ba9029e53a8fc56863345c9532e1c1669d93a1deaa9788c5",
+        "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+        "evidence": "release_verification_76i",
+        "decision": {
+          "admitted": 23,
+          "audit": "4e5868433bfe1ed306dbe0d3068528d83483a2349e07e552a417d86fcf141f9a",
+          "batch": "e-source-infinitarynative-20261222-01",
+          "files": {
+            "ancestry.jsonl": "15e5f67d72f9198c37833001b82dff04f845b9fe4e5e3aeefcb508f5aee2a7b9",
+            "direct.jsonl": "4a15eec496e76b463cab7743cd783c2f1b119f783335926dee2d440ce7d46043"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 2387,
+              "records": 23
+            },
+            "build_hold": {
+              "answer": 0,
+              "input": 592,
+              "records": 7
+            }
+          },
+          "license": "Apache-2.0",
+          "offer": "9e2a9e2300dd90115da77e643e342ac7c07989a23bb7b039f609ef1693cc8b0f",
+          "packet": "d31965d4350fff394697acf2d012928e266dc4175433fe03f3b7df7a8077efa4",
+          "parser": "021eca6ee7dbc1521d17ad628a1894b5b7d5df5ca7c12562632a34b4f2d7a09b",
+          "producer": "6eb82f37917bdf0849982a6f05e8a40e54b37de2",
+          "proof_parent": "03382a7d7a4b2c72889e5ba981307efa48ffe3a286ab7360cfde9510f812b029",
+          "release": false,
+          "replay": [
+            "81ae9558b65a413a05c184b2e3402cd87c004f3f36457bc75e92686ec40bab61",
+            "0298dcc37468fbf574562fe1b7a4d55fa7bb4f40e17e229d92a1758c947197a2",
+            "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee",
+            "72a30de05ce11eb93ca5058bda9a6c1b569489b8d1689f2b27f375feaab57538",
+            "a9d4f36b2c5dad0c7fdbb61766877e150755881c14baeb57c79bdf319aa1883d"
+          ],
+          "retained": 30,
+          "review": "GREEN",
+          "rights": "dd7e1f8a8e0fdb02397b12a2bd53bc39e202911dbf173e3cfc385c251b041785",
+          "rows": "1b60573974d3c82a4ed551555791775c9c3d5545ffa53500243d0cdeef0636f4",
+          "subset": "3ba5670c4048dbd23fa4ccde126267190f4ec04f9cfdf97ff5c933094de93cd9",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 23,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
+      },
+      "differentialbreadth": {
+        "status": "candidate",
+        "manifest": "b9291736316db5fbda902080f0331dd3de01fb9c633577e3055a6c4ce598c6c7",
+        "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+        "evidence": "release_verification_76g",
+        "decision": {
+          "admitted": 464,
+          "audit": "625133057b56f9029695a612b06d83d8b1d68b03f5db02c27f93d076df4f6fd3",
+          "batch": "e-original-differentialbreadth-20261222-01",
+          "files": {
+            "ancestry.jsonl": "2ffca4079400455a1ec8bca2f599a4fc84e4e27fd2bc601d95ec70fb106a5502",
+            "direct.jsonl": "0614f80b07394829db419b2c23d9302a623de0ee42ae7fe637206131e2018906"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 25168,
+              "input": 39425,
+              "records": 464
+            },
+            "formal_hold": {
+              "answer": 101,
+              "input": 297,
+              "records": 3
+            },
+            "lexical_hold": {
+              "answer": 206,
+              "input": 279,
+              "records": 3
+            }
+          },
+          "license": "Apache-2.0",
+          "offer": "9480f39d8dedc9717b73c8006ffe5a1800db499215fd53456e94c2ad5fc7c2f6",
+          "packet": "8e5716b2fda154edf31f6d8e43c9d0d22452a769e506f3cade7d50484bf1633d",
+          "parser": "ea76a9f33287aa81e0c78666324967b5014574f83a7397a256b6e3604c346b05",
+          "producer": "71f3abaea3ee4af3de565dc4f0be186bb5f99b45",
+          "proof_parent": "9480f39d8dedc9717b73c8006ffe5a1800db499215fd53456e94c2ad5fc7c2f6",
+          "release": false,
+          "replay": [
+            "8e0b8c9e0f138a6093b50835de815967976f42befe9ac9a569f5a0bdbb90728d",
+            "96877a80e147db12e037c439f64cfdf704f1955e5264c31698076036297c010f",
+            "fe350293f9c41e6b4ca2326cbc681cb5b280474cd087bcc6160dba8f339e285a",
+            "f610e3c9c7b0e9d8ccc9568cb831a26de0e96f054ef15bda920b4c23df4e07de",
+            "4f5fbc51d2bada612218ac857ef371b40e8d1c15819827d538832c9947a8557d"
+          ],
+          "retained": 470,
+          "review": "GREEN",
+          "rights": "6d4aef6a5fece0a91e60829fa8abdaaa801f5b7c4495f62d36dbe188711eadb3",
+          "rows": "4b7ab6ae1fa2fcbbe5973dff1c985bca0eb69510038a35edab59ac0fb20ade9b",
+          "subset": "2dedfe3bed18618729c777b778a8eff622d9d224439bec073c893eee87902e7e",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 464,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
+      },
+      "source_differentialbreadth": {
+        "status": "candidate",
+        "manifest": "4fb4ab8a5674ed94ac174e81a21c16682a35f670770c760a6041f7b243b28cfa",
+        "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+        "evidence": "release_verification_76g",
+        "decision": {
+          "admitted": 464,
+          "audit": "fc3387fd50312143c23b6d426d375581ca03439d937f34e85123262d79958f90",
+          "batch": "e-source-differentialbreadth-20261222-01",
+          "files": {
+            "ancestry.jsonl": "fd3af45f09c647faa933fd2053c70bb4d6df7938396f73a6c85652c3a64aa63d",
+            "direct.jsonl": "1e03a9196bb0b5302b6e9670c3a093a41e6948d8ee8eab920f376cd6054a8522"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 64593,
+              "records": 464
+            },
+            "formal_hold": {
+              "answer": 0,
+              "input": 398,
+              "records": 3
+            },
+            "lexical_hold": {
+              "answer": 0,
+              "input": 485,
+              "records": 3
+            }
+          },
+          "license": "Apache-2.0",
+          "offer": "c9097f31ab6a7019167e62fe01f69cc78329aa8a30f540302445ba9d72f87d39",
+          "packet": "8e5716b2fda154edf31f6d8e43c9d0d22452a769e506f3cade7d50484bf1633d",
+          "parser": "7c224ed34dbe62a3b1d6f139d62cf35a5657d022d521edcb72dea71b8e104e56",
+          "producer": "71f3abaea3ee4af3de565dc4f0be186bb5f99b45",
+          "proof_parent": "9480f39d8dedc9717b73c8006ffe5a1800db499215fd53456e94c2ad5fc7c2f6",
+          "release": false,
+          "replay": [
+            "8e0b8c9e0f138a6093b50835de815967976f42befe9ac9a569f5a0bdbb90728d",
+            "96877a80e147db12e037c439f64cfdf704f1955e5264c31698076036297c010f",
+            "fe350293f9c41e6b4ca2326cbc681cb5b280474cd087bcc6160dba8f339e285a",
+            "f610e3c9c7b0e9d8ccc9568cb831a26de0e96f054ef15bda920b4c23df4e07de",
+            "4f5fbc51d2bada612218ac857ef371b40e8d1c15819827d538832c9947a8557d"
+          ],
+          "retained": 470,
+          "review": "GREEN",
+          "rights": "f21858c1dcf654265de4781b115718285c97ff4b4191352f075603ae974efc57",
+          "rows": "8c2755e7c0876ef46f8eb4bec2934f9a46448872a2fca7ac0adc3fc71b290682",
+          "subset": "2dedfe3bed18618729c777b778a8eff622d9d224439bec073c893eee87902e7e",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 464,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        }
       }
     },
-    "census": "1230ab60c73b344f02865445de1c1a61b91bbf980e2e92af80af49063b369808",
+    "census": "6eaec69b2f6891366834702a210c92a74e95bc134a67846940032328512b6d05",
     "teacher": null,
     "modifications": "Original declaration bytes with exact syntax boundary. Remove repeated visible text. Frozen v7 tokenization. Per-file attributed upstream licenses retained in the E graph.",
     "direct_parent": "screened v7, unchanged",
@@ -7811,95 +8041,101 @@
     "weights": null,
     "training_authorization": false,
     "release_approved": false,
-    "shared_declarations": 14317,
-    "pre_holdout_views": "7119f4d5c7587908f889a46f59ed87e48c180c497268ae6f7e05dbde7c621361",
+    "shared_declarations": 14804,
+    "pre_holdout_views": "b19847c4e1a418716d2474ce204e245ea403eae260f1f15f7f854c231a16b30c",
     "previous": {
-      "snapshot": "c5b7c2429c579bb1210924b9f804b1abe932dec9aac29b39056db16d6abcd057",
-      "census": "6fe2445545d55ed97080af02a19ab499ae68a572b3d1a7e19b98c2b7e33febac",
-      "views": "c9fd225b20476e57744866a5e26c0a4324fecc713517fc7366168de9b05431cb",
-      "revision": "a2481c4",
+      "snapshot": "b9e2fcfff50913ab275afcdc722db1cea1082149446b4ccdaa75793b654a9305",
+      "census": "1230ab60c73b344f02865445de1c1a61b91bbf980e2e92af80af49063b369808",
+      "views": "7119f4d5c7587908f889a46f59ed87e48c180c497268ae6f7e05dbde7c621361",
+      "revision": "8459885",
       "previous": {
-        "snapshot": "932a3c00abbb8464e5ef351a3d4a0c48bdddb433e2d6d45883444abfa107f566",
-        "census": "c175e4fe95bcdaf10c0139b40fb55db375205e4f5c7da8ee735a665673baffcc",
-        "views": "50b0f8a8ad567d4f031c824ea0edeb14dff9b6234ecfd6c1e43c5dc3fbb28dd2",
-        "revision": "67be744",
+        "snapshot": "c5b7c2429c579bb1210924b9f804b1abe932dec9aac29b39056db16d6abcd057",
+        "census": "6fe2445545d55ed97080af02a19ab499ae68a572b3d1a7e19b98c2b7e33febac",
+        "views": "c9fd225b20476e57744866a5e26c0a4324fecc713517fc7366168de9b05431cb",
+        "revision": "a2481c4",
         "previous": {
-          "snapshot": "ad7a2cfe3a472ff38fa3549293692522ce094421abf099bc1c5b3afbc5c820db",
-          "census": "225619d0a719ea10321522850cf90df1442c05920cda929bf577c456db897b0d",
-          "views": "9620924fbd4f2957c05e025f991915504560e2ca709fc9ba74847961051f0eea",
-          "revision": "1b5b06a",
+          "snapshot": "932a3c00abbb8464e5ef351a3d4a0c48bdddb433e2d6d45883444abfa107f566",
+          "census": "c175e4fe95bcdaf10c0139b40fb55db375205e4f5c7da8ee735a665673baffcc",
+          "views": "50b0f8a8ad567d4f031c824ea0edeb14dff9b6234ecfd6c1e43c5dc3fbb28dd2",
+          "revision": "67be744",
           "previous": {
-            "snapshot": "75fb14eb4b98a91ccc9cfb146231fbdb0ad098a7a25fdbb1919945298e6cec1e",
-            "census": "aee84060308b14eeb1d689d145be05abaf0884717955fc5e7a0b5eabd5c0701c",
-            "views": "c88ecdb23769f76b862b98b18910acccddd9da3a2339f85758573599473a25dc",
-            "revision": "46fa677",
+            "snapshot": "ad7a2cfe3a472ff38fa3549293692522ce094421abf099bc1c5b3afbc5c820db",
+            "census": "225619d0a719ea10321522850cf90df1442c05920cda929bf577c456db897b0d",
+            "views": "9620924fbd4f2957c05e025f991915504560e2ca709fc9ba74847961051f0eea",
+            "revision": "1b5b06a",
             "previous": {
-              "snapshot": "7d06c355d5ae0a07d3cb21847ea5026425d97f06e4d4b240b21be0e6558e782c",
-              "census": "8a786d4450ac07fb180b8f7246f0819c8ea2309f7bc1364dccefe9c48a6c43be",
-              "views": "a3ce1aed6e0b8b8b1584883428ced4132cbb40b48e6ebd4f86b33075a2f1c924",
-              "revision": "9ddd6c6",
+              "snapshot": "75fb14eb4b98a91ccc9cfb146231fbdb0ad098a7a25fdbb1919945298e6cec1e",
+              "census": "aee84060308b14eeb1d689d145be05abaf0884717955fc5e7a0b5eabd5c0701c",
+              "views": "c88ecdb23769f76b862b98b18910acccddd9da3a2339f85758573599473a25dc",
+              "revision": "46fa677",
               "previous": {
-                "snapshot": "3987130f74d45113b05c67bfd91e9c725e30fcad5eb303bdf462efaaa8e60c99",
-                "census": "c11b06b6b7fd9ef9200206a552e3dec57b03d1272f6043890ca67627bf08fdcb",
-                "views": "c9cf4118e62a44bbb9dfaad9161f27e4ba185ab46ced91668576266bf0b6fbc4",
-                "revision": "26a187e",
+                "snapshot": "7d06c355d5ae0a07d3cb21847ea5026425d97f06e4d4b240b21be0e6558e782c",
+                "census": "8a786d4450ac07fb180b8f7246f0819c8ea2309f7bc1364dccefe9c48a6c43be",
+                "views": "a3ce1aed6e0b8b8b1584883428ced4132cbb40b48e6ebd4f86b33075a2f1c924",
+                "revision": "9ddd6c6",
                 "previous": {
-                  "snapshot": "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1",
-                  "census": "41b09f7c655c99de1eb0dfcd4b63683d4ab9abd23713df8cd54716a88ff14205",
-                  "views": "30a13c9e6a12223cea457661393d6f1e7d378191e4c4aa5f12b44f00f6317451",
-                  "revision": "ea048fe",
+                  "snapshot": "3987130f74d45113b05c67bfd91e9c725e30fcad5eb303bdf462efaaa8e60c99",
+                  "census": "c11b06b6b7fd9ef9200206a552e3dec57b03d1272f6043890ca67627bf08fdcb",
+                  "views": "c9cf4118e62a44bbb9dfaad9161f27e4ba185ab46ced91668576266bf0b6fbc4",
+                  "revision": "26a187e",
                   "previous": {
-                    "snapshot": "389055ad26cb8a0212fce57bacb62999ca4627a016b553974d2c4aef596b8e78",
-                    "census": "9620ab1c78126be02aea2ebff044d9ab33d7f519054f6804e4929c162c7e6474",
-                    "views": "3f7d6e95734bdf417c25cd5cec662cd6ce4998273e5e005755275234c9dddd65",
-                    "revision": "c688a06",
+                    "snapshot": "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1",
+                    "census": "41b09f7c655c99de1eb0dfcd4b63683d4ab9abd23713df8cd54716a88ff14205",
+                    "views": "30a13c9e6a12223cea457661393d6f1e7d378191e4c4aa5f12b44f00f6317451",
+                    "revision": "ea048fe",
                     "previous": {
-                      "snapshot": "e247a56075362aba013a738882dd0720921b7a9e8dc9ba87b20d5220f0906eca",
-                      "census": "5bba433710a4dca957ec4239e6f87b3cfe4ca4eff97c4d32d92fb8a76149a145",
-                      "views": "5788e346132302e3620e6e423465ffe91c15345390937051b4d110af59a54b6d",
-                      "revision": "3b50789",
+                      "snapshot": "389055ad26cb8a0212fce57bacb62999ca4627a016b553974d2c4aef596b8e78",
+                      "census": "9620ab1c78126be02aea2ebff044d9ab33d7f519054f6804e4929c162c7e6474",
+                      "views": "3f7d6e95734bdf417c25cd5cec662cd6ce4998273e5e005755275234c9dddd65",
+                      "revision": "c688a06",
                       "previous": {
-                        "snapshot": "bda791e57ff478b79a65bd77637af74aea23288cca0798a5305e575513cb0258",
-                        "census": "cb8fdc91a27306a519e10bc70e640894985672a3fd650caef4d58f8530aa5067",
-                        "views": "344726e2972295991de70f49eb90921af6d5fbf1698f1b41e6c3afda503bc3a8",
-                        "revision": "3e2796c",
+                        "snapshot": "e247a56075362aba013a738882dd0720921b7a9e8dc9ba87b20d5220f0906eca",
+                        "census": "5bba433710a4dca957ec4239e6f87b3cfe4ca4eff97c4d32d92fb8a76149a145",
+                        "views": "5788e346132302e3620e6e423465ffe91c15345390937051b4d110af59a54b6d",
+                        "revision": "3b50789",
                         "previous": {
-                          "snapshot": "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb",
-                          "census": "aaedfa10806dd8207519b9f9b40f95b5831f590e01eca56cf803bbf1d90b0cf9",
-                          "views": "cb597581e8ef16d371a99a13a275c3b66fb446516da8cec1ebe979a133e5d6b6",
-                          "revision": "588371a",
+                          "snapshot": "bda791e57ff478b79a65bd77637af74aea23288cca0798a5305e575513cb0258",
+                          "census": "cb8fdc91a27306a519e10bc70e640894985672a3fd650caef4d58f8530aa5067",
+                          "views": "344726e2972295991de70f49eb90921af6d5fbf1698f1b41e6c3afda503bc3a8",
+                          "revision": "3e2796c",
                           "previous": {
-                            "snapshot": "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0",
-                            "census": "09e24fde4fe8befd5aca6e92b05354f7c51657af4ba7cd6add409571934683c0",
-                            "views": "5ee11361f6b5bbf362b0e6706e5c189554553b7d485acfd76a9ed251171a49e1",
-                            "revision": "68aa697",
-                            "initial_census": "0b53c5a035212c11ecc3d4e646d4be935eeda8f33ea51459369164b781f224b5",
+                            "snapshot": "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb",
+                            "census": "aaedfa10806dd8207519b9f9b40f95b5831f590e01eca56cf803bbf1d90b0cf9",
+                            "views": "cb597581e8ef16d371a99a13a275c3b66fb446516da8cec1ebe979a133e5d6b6",
+                            "revision": "588371a",
                             "previous": {
-                              "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
-                              "census": "b3958ec46355936d07a1d892186a045595fecfaa2dd057e5019489923a9e99a8",
-                              "views": "8344e4c9c2772e65ce554efbb85e898c10c41f49494e103dab5d1f42e8f18c71",
-                              "revision": "fc88561",
-                              "initial_census": {
-                                "revision": "3ee72e4",
-                                "sha256": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14"
-                              },
+                              "snapshot": "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0",
+                              "census": "09e24fde4fe8befd5aca6e92b05354f7c51657af4ba7cd6add409571934683c0",
+                              "views": "5ee11361f6b5bbf362b0e6706e5c189554553b7d485acfd76a9ed251171a49e1",
+                              "revision": "68aa697",
+                              "initial_census": "0b53c5a035212c11ecc3d4e646d4be935eeda8f33ea51459369164b781f224b5",
                               "previous": {
-                                "snapshot": "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91",
-                                "census": "a02c610cc29cdbf507db1ef84cd8c5ff4f9cdad9d84c9568b5cac97bb8bd628c",
-                                "views": "37c28d99bfe8ae72cb515077186eb8885d6b4398e8a883e125cebcf87c10cc86",
-                                "revision": "b17d641",
-                                "initial_census": "a63b15bb11a062d61b16e6839513304cd00e9b29ce42c549ff9c0b924d158c7a",
-                                "initial_revision": "081d7cd",
+                                "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
+                                "census": "b3958ec46355936d07a1d892186a045595fecfaa2dd057e5019489923a9e99a8",
+                                "views": "8344e4c9c2772e65ce554efbb85e898c10c41f49494e103dab5d1f42e8f18c71",
+                                "revision": "fc88561",
+                                "initial_census": {
+                                  "revision": "3ee72e4",
+                                  "sha256": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14"
+                                },
                                 "previous": {
-                                  "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
-                                  "census": "8ab023fd028d84c21a18faf8784801d9cef99728e8303d9051ed18a63ab74e07",
-                                  "views": "57403bf2fbcd56d62cde702ef81d9c9a5cd16a73ec6af775437ba6c5fe833db3",
-                                  "revision": "2bf52d6",
+                                  "snapshot": "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91",
+                                  "census": "a02c610cc29cdbf507db1ef84cd8c5ff4f9cdad9d84c9568b5cac97bb8bd628c",
+                                  "views": "37c28d99bfe8ae72cb515077186eb8885d6b4398e8a883e125cebcf87c10cc86",
+                                  "revision": "b17d641",
+                                  "initial_census": "a63b15bb11a062d61b16e6839513304cd00e9b29ce42c549ff9c0b924d158c7a",
+                                  "initial_revision": "081d7cd",
                                   "previous": {
-                                    "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
-                                    "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
-                                    "views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b",
-                                    "revision": "c8b54cf"
+                                    "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
+                                    "census": "8ab023fd028d84c21a18faf8784801d9cef99728e8303d9051ed18a63ab74e07",
+                                    "views": "57403bf2fbcd56d62cde702ef81d9c9a5cd16a73ec6af775437ba6c5fe833db3",
+                                    "revision": "2bf52d6",
+                                    "previous": {
+                                      "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
+                                      "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
+                                      "views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b",
+                                      "revision": "c8b54cf"
+                                    }
                                   }
                                 }
                               }
@@ -9884,6 +10120,257 @@
     "unchanged_chunks": 266,
     "proof_lengths": "b1c12ba63b884c5f437987668bba10e33f392de4004a276125d3a0504fc21144",
     "registry": "7faaa08e298d331c120f0185607631f9bc0ff45b1e1040e7682aedca193cf47b",
+    "training_authorization": false,
+    "release_approved": false
+  },
+  "screening_76": {
+    "register": "extended76.json",
+    "sha256": "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281",
+    "uses": [],
+    "admitted": 0,
+    "release": false,
+    "training_authorization": false
+  },
+  "external_76i": {
+    "cohorts": [
+      "infinitarynative"
+    ],
+    "roles": {
+      "proof_infinitarynative": "6286a6139d08f0c0856db42354b90320645a1319bfd0cd8318b15da6f2adbcad",
+      "source_infinitarynative": "fc652d9d993eaba4ba9029e53a8fc56863345c9532e1c1669d93a1deaa9788c5"
+    },
+    "registry": "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281",
+    "paired": [
+      "81ae9558b65a413a05c184b2e3402cd87c004f3f36457bc75e92686ec40bab61",
+      "0298dcc37468fbf574562fe1b7a4d55fa7bb4f40e17e229d92a1758c947197a2"
+    ],
+    "first": {
+      "admitted": 0,
+      "coverage": {
+        "infinitarynative": {
+          "build_hold": 7,
+          "requires_replay": 23
+        }
+      },
+      "engine": "7b767498d66214c5194e13bda138865253ee86d183f6bf37b0abb39ad5a4d625",
+      "files": {
+        "ok": 13
+      },
+      "grants": "5f54182ee20d8024c62a73d6fdf6a609799b423db2cb4c936b070464adbd5801",
+      "inventory": {
+        "matched_inventory": "a82b12612b57ed064103a82da3b1af144b62d68c18d1b02fbd1401acf2584558",
+        "registry": "40dda1df9cb58d83a40e40392be2ef8e53bed1fd9642970457db89ad89842367",
+        "token": "1a36015e2793cb676121d361bda147e7f869d7568067950089c498cfc2553b3e"
+      },
+      "lane": "a",
+      "library": "a82b12612b57ed064103a82da3b1af144b62d68c18d1b02fbd1401acf2584558",
+      "passed": 23,
+      "project": "InfinitaryCombinatorics",
+      "receipt": "f93dc22d77ca212cc9c4afe61922460c981fa272066fa908d9018632b75f98dc",
+      "selected": 30,
+      "submitted": 23,
+      "uses": []
+    },
+    "review": {
+      "owners": {
+        "pin": "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee",
+        "report": {
+          "admitted": 0,
+          "affected": 5,
+          "files": {
+            "completed": 13
+          },
+          "key": "d47250ba740f505954fed22105e7d2fe64ec2cd62449829b418739c8f2e48d2d",
+          "matched": 23,
+          "project": "InfinitaryCombinatorics",
+          "receipt": "3cf770d7eef56ef7d2743755ce312358f8f766e1092e480e320a8d11dea65d7d",
+          "unreviewed_modules": 4,
+          "uses": []
+        }
+      },
+      "claims": {
+        "pin": "a9d4f36b2c5dad0c7fdbb61766877e150755881c14baeb57c79bdf319aa1883d",
+        "report": {
+          "admitted": 0,
+          "decisions": {
+            "infinitarynative": {
+              "excluded": "a89801c9172916cd2c8c9217825037918d516dc5bc83d37dd132a635c9a7f415",
+              "holds": {
+                "build_hold": 7
+              },
+              "positive": "ad0996f165b397ed54f924127b9ad25657cc0ff5d2b4be20bbcfc87dc7c683db",
+              "ready": 23,
+              "selected": 30
+            }
+          },
+          "dependencies": {
+            "held": 0,
+            "license": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+            "modules": 19,
+            "notice": "bed85b5e9df506ef7d69bbcb79b94d9d3c743ee3f3093943911a34a6f353f0fe",
+            "origin": "EgoFakeFantasy/InfinitaryCombinatorics",
+            "review": "72a30de05ce11eb93ca5058bda9a6c1b569489b8d1689f2b27f375feaab57538",
+            "revision": "fc2c313e9355eb4aeb876129e1c1f827664c6bab"
+          },
+          "lanes": [
+            "81ae9558b65a413a05c184b2e3402cd87c004f3f36457bc75e92686ec40bab61",
+            "0298dcc37468fbf574562fe1b7a4d55fa7bb4f40e17e229d92a1758c947197a2"
+          ],
+          "owner": "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee",
+          "project": "InfinitaryCombinatorics",
+          "release": false,
+          "training_authorization": false,
+          "uses": []
+        }
+      }
+    },
+    "software": {
+      "extended_command.py": "92715f3b524f8de360f37fb864afa572e52429380a3076ac4ffbbf891216659e",
+      "extended_link.py": "65356225859aec3d1689172efceccac64aad69ab012ca5ab90f8363bda18956b",
+      "extended_replay.py": "ee7413c07dbb1bea0d989f1cd2e174ad7e347d4f1a3cd398bf1334c3f769ef51",
+      "extended_owner.py": "3ad7f99ca906981f8448e84372f3de716a933994e5daae78974fa60d4a188a07",
+      "extended_claims.py": "866f2156304acbb98272502086dc881503287f27a2961aff715f96d8243d0c79",
+      "legacy_build.py": "6707c0fd6fd509baa489e6bb17585087c3373a15d1ad224b284edbd2c865bc6e",
+      "breadth_build.py": "62417b2b227c0aaefad92da70adfbf6e08557aab00f5ac3333c71cee33085642",
+      "breadth_audit.py": "189af26be9fa2c28f3b59ffc2c7220947af3fdc9634d0a1a1f2c5376a0b8ee77",
+      "native_audit.py": "ce14af28372d46008edf92e363e47e1839772c4c7f29fec0ddc520d925a1a240",
+      "project_build.py": "9d8a3252166629d34f354b921db6226174e7f63d0185d658bbcd6eadd59df36f",
+      "project_receipts.py": "32604079f87db617c9bd7379d6e61385cf9b4b302629220f864489501b045cbd",
+      "project_owner.py": "5312f83be0c9ab77da9fa23141c97a664fa3caa23f93bec85334419ad84b92dd",
+      "project_export.py": "58e75411b4a641839421e775d2d402965cc5b9ca408b3c432081dbfadb089513",
+      "released_replay.py": "877ab4f4524a4287856e036289cf772b637e1dbea8905e7cd579723e1e31e206",
+      "released_export.py": "506d7a6da86ba48f6d0f614dbf6cae3f97d863ad4787e36ae3fa6aac8c5347df",
+      "Extended436.lean": "3a6ac90b6dc71bd5f303fdbaf0fde51e578d0fcb4aa3679c650724a458e7a91f",
+      "Owner436.lean": "eb73ad982c98965a1a0e0fa0601ea9287523287edf5c7d15d5eba8edd56beb48"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "training": false,
+    "release": false,
+    "teacher": null
+  },
+  "external_76g": {
+    "cohorts": [
+      "differentialbreadth"
+    ],
+    "roles": {
+      "proof_differentialbreadth": "b9291736316db5fbda902080f0331dd3de01fb9c633577e3055a6c4ce598c6c7",
+      "source_differentialbreadth": "4fb4ab8a5674ed94ac174e81a21c16682a35f670770c760a6041f7b243b28cfa"
+    },
+    "registry": "ccba1b903957a14f55a8c0b0663b364743d1efca81b905e8f6b895896a7e9281",
+    "paired": [
+      "8e0b8c9e0f138a6093b50835de815967976f42befe9ac9a569f5a0bdbb90728d",
+      "96877a80e147db12e037c439f64cfdf704f1955e5264c31698076036297c010f"
+    ],
+    "first": {
+      "admitted": 0,
+      "coverage": {
+        "differentialbreadth": {
+          "hold_other": 2,
+          "hold_pipe": 1,
+          "requires_replay": 467
+        }
+      },
+      "engine": "2d8ec1e14340936f735fcb8a9ffcea6fb4b008584ef237734c1d6a1a7a299d50",
+      "files": {
+        "ok": 221
+      },
+      "grants": "abe83dbac88fab5d3d22d0a5b0e45fd599f7afd1e8df70dd923502c4e65b2f6f",
+      "inventory": {
+        "matched_inventory": "52460d098d497cd6a471b6820fdbff1fb1079d18feb46e6293b457d7e583f491",
+        "registry": "1cbedd50aad10963b11535af57db270e2156f6af0ed62dbce0abe462672974c5",
+        "token": "aa57ebe8cde7cdf2a3b6f86e7c71a5a8410f7f00c41bdd5755b019d90a5e586c"
+      },
+      "lane": "a",
+      "library": "52460d098d497cd6a471b6820fdbff1fb1079d18feb46e6293b457d7e583f491",
+      "passed": 467,
+      "project": "DifferentialGeometry",
+      "receipt": "6f327c0227ca28402744cd1ab9018c77112b6592fa169e7cdcf25fb089211830",
+      "selected": 470,
+      "submitted": 467,
+      "uses": []
+    },
+    "review": {
+      "owners": {
+        "pin": "fe350293f9c41e6b4ca2326cbc681cb5b280474cd087bcc6160dba8f339e285a",
+        "report": {
+          "admitted": 0,
+          "affected": 292,
+          "files": {
+            "completed": 221
+          },
+          "key": "2cb49d3d69eff07f9a26e25dab6f7be3fafb9ac211ff4025e6db310da5495f03",
+          "matched": 467,
+          "project": "DifferentialGeometry",
+          "receipt": "8ae996e2deaf543a8d69d7d0321f90753855f1da39c43a1e2ca00bb0ad581d08",
+          "unreviewed_modules": 227,
+          "uses": []
+        }
+      },
+      "claims": {
+        "pin": "4f5fbc51d2bada612218ac857ef371b40e8d1c15819827d538832c9947a8557d",
+        "report": {
+          "admitted": 0,
+          "decisions": {
+            "differentialbreadth": {
+              "excluded": "5a326a61bca0d2781f98f5631c3d9569ea3a06f9eebcb41355034478984a1a46",
+              "holds": {
+                "formal_hold": 3,
+                "lexical_hold": 3
+              },
+              "positive": "170f72638a88596e06c4e751c70a1a52b24929a091a64857bc35483821499d6d",
+              "ready": 464,
+              "selected": 470
+            }
+          },
+          "dependencies": {
+            "held": 0,
+            "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "modules": 589,
+            "notice": "2966ba1f8cdec6fb2cf08e2dfbb581320c3588ef70f958ecd416361b4b1e16e3",
+            "origin": "qinz1yang/differential-geometry",
+            "review": "f610e3c9c7b0e9d8ccc9568cb831a26de0e96f054ef15bda920b4c23df4e07de",
+            "revision": "260d78bde1734eea2c25ed8b015c254d680f481f"
+          },
+          "lanes": [
+            "8e0b8c9e0f138a6093b50835de815967976f42befe9ac9a569f5a0bdbb90728d",
+            "96877a80e147db12e037c439f64cfdf704f1955e5264c31698076036297c010f"
+          ],
+          "owner": "fe350293f9c41e6b4ca2326cbc681cb5b280474cd087bcc6160dba8f339e285a",
+          "project": "DifferentialGeometry",
+          "release": false,
+          "training_authorization": false,
+          "uses": []
+        }
+      }
+    },
+    "software": {
+      "extended_command.py": "92715f3b524f8de360f37fb864afa572e52429380a3076ac4ffbbf891216659e",
+      "extended_link.py": "65356225859aec3d1689172efceccac64aad69ab012ca5ab90f8363bda18956b",
+      "extended_replay.py": "ee7413c07dbb1bea0d989f1cd2e174ad7e347d4f1a3cd398bf1334c3f769ef51",
+      "extended_owner.py": "3ad7f99ca906981f8448e84372f3de716a933994e5daae78974fa60d4a188a07",
+      "extended_claims.py": "866f2156304acbb98272502086dc881503287f27a2961aff715f96d8243d0c79",
+      "legacy_build.py": "6707c0fd6fd509baa489e6bb17585087c3373a15d1ad224b284edbd2c865bc6e",
+      "breadth_build.py": "62417b2b227c0aaefad92da70adfbf6e08557aab00f5ac3333c71cee33085642",
+      "breadth_audit.py": "189af26be9fa2c28f3b59ffc2c7220947af3fdc9634d0a1a1f2c5376a0b8ee77",
+      "native_audit.py": "ce14af28372d46008edf92e363e47e1839772c4c7f29fec0ddc520d925a1a240",
+      "project_build.py": "9d8a3252166629d34f354b921db6226174e7f63d0185d658bbcd6eadd59df36f",
+      "project_receipts.py": "32604079f87db617c9bd7379d6e61385cf9b4b302629220f864489501b045cbd",
+      "project_owner.py": "5312f83be0c9ab77da9fa23141c97a664fa3caa23f93bec85334419ad84b92dd",
+      "project_export.py": "58e75411b4a641839421e775d2d402965cc5b9ca408b3c432081dbfadb089513",
+      "released_replay.py": "877ab4f4524a4287856e036289cf772b637e1dbea8905e7cd579723e1e31e206",
+      "released_export.py": "506d7a6da86ba48f6d0f614dbf6cae3f97d863ad4787e36ae3fa6aac8c5347df",
+      "Extended436.lean": "3a6ac90b6dc71bd5f303fdbaf0fde51e578d0fcb4aa3679c650724a458e7a91f",
+      "Owner436.lean": "eb73ad982c98965a1a0e0fa0601ea9287523287edf5c7d15d5eba8edd56beb48"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "training": false,
+    "release": false,
+    "teacher": null
+  },
+  "paired_repack_76": {
+    "unchanged_chunks": 274,
+    "proof_lengths": "946e715b50731bbf734c93d5944f45e6b690f40a79b2f7f06ddb1bd6714cd77f",
+    "registry": "61f927e6929953ddf9267970404d411640f68fbdece032d2ec68399cf498771e",
     "training_authorization": false,
     "release_approved": false
   }

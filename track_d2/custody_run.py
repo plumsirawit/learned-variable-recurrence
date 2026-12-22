@@ -95,6 +95,7 @@ def run(task, label, *args):
             mounts.append((private(candidate / "receipt.json"), "/" + who + "/input.json"))
     elif task == "definition_tokens":
         registered = {
+            ("recovered",): ("definition76.json","5949dbab62335c69f9cd26c537fd7f7fe5d9cfcdb113f54e6ae7168aceda5736"),
             ("geometry",): ("definition75.json","b068149e26390a1c96b419cef380d7835620e55358a90171b41683e39cffc27c"),
             (): ("definition65.json", "a5ff8e09dea94bd14374d5dfd7c36355c125762964337777369d0d0d36498039"),
             ("yesmeta",): ("definition73.json", "a6a4abe8098dfeb50212009801a57e208add908053a6853f80fc832653718d9d"),

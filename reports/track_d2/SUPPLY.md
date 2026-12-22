@@ -1,6 +1,12 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/662a1a2/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/decd7db/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · 09:28 UTC · Geometry and combinatorics
+
+**771444cf** adds 487 whole proofs and 484 distinct answers. Both packs match across 278 chunks. Added 66,980 dense formal positions and 26,342 answer positions before EOS. Total 3,799,559 dense positions, 26,848 whole proofs with 1,338,253 answer positions, 22,742 distinct answers and 51,411 structural types. The 14,804 E declarations share 1,927,115 dense positions with proof supervision. Count the same content once. The gap to 10M is 6,200,441 positions. [Scenarios](supply.json) remain conditional. No transition, synthetic or teacher growth.
+
+Of 470 earlier geometry selections, three failed lexical checks, 467 replayed twice in 296 and 291 seconds and matched compiled ownership. Three more failed combined F2 checks. Of 30 combinatorics selections, seven were held at build time and 23 passed both replays in about 11 seconds per lane. Checked 589 geometry and 19 combinatorics dependencies. The 140 preliminary [screening27](https://github.com/plumsirawit/learned-variable-recurrence/blob/6c54d95/reports/track_e/screening27.json) selections and all definitions remain outside these totals.
 
 ## 22 December 2026 · 08:50 UTC · Four original geometry cohorts
 

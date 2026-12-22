@@ -1,3 +1,9 @@
+## 22 December 2026 · Extend 771444cf
+
+1. Prioritize the 66 geometry definition grants for local type, value and dependency checks. Keep type and value linked during screening. The ten recovered definitions remain excluded. Definitions carry no proof credit.
+2. Recheck screening27 grants and original 4.29 sources on arrival. Match the expanded environment independently for both MIT projects. The declaration parser needs a native 4.29 lemma control before proof replay. The pilot inventories alone cannot cover these additions.
+3. For YesMetaZFC, all five roots contain compiler extensions outside the current allowlist. Seek a data-only reduction or independently reviewed compiler dependency route. Keep the package and its dependents held. Preserve the 24 matched combinatorics modules and the two editor-only matches separately. No scripts, fitted vocabulary, student campaign, protected score or release.
+
 ## 22 December 2026 · Extend b9e2fcff
 
 1. Reconcile the remaining screening26 pair with the original geometry subset and exact producer revision. Recheck the matched library and parser spans before paired offline proof replay, compiled owner checks, import review and separate F2 views. Keep the earlier library and pack unchanged.
