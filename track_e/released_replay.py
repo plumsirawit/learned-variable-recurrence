@@ -25,7 +25,12 @@ HARNESS_FILE = Path(__file__).with_name("Replay.lean")
 def runtime(private, version, archive, guard):
     base = t.private(private / "released_runtime" / archive)
     raw = t.read(base, "files.json")
-    check(pin(raw) == RUNTIMES[version])
+    if version == "4.29.0":
+        from .expansion import RUNTIME429, c
+
+        check(archive == c.RELEASE and pin(raw) == RUNTIME429)
+    else:
+        check(pin(raw) == RUNTIMES[version])
     entries = json.loads(raw)
     check(
         pin(HARNESS_FILE.read_bytes()) == HARNESS

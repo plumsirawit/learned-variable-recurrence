@@ -71,10 +71,25 @@ def fetch(folder, name, entry, guard, conn):
 
 
 def download(private, guard, *, limit=9117, seconds=420, workers=6):
+    return download_pinned(
+        private,
+        guard,
+        index(private, guard),
+        "mathlib436",
+        REVISION,
+        inv.INVENTORY,
+        limit,
+        seconds,
+        workers,
+    )
+
+
+def download_pinned(
+    private, guard, files, folder_name, revision, inventory_digest, limit, seconds, workers
+):
     stop = monotonic() + seconds
-    files = index(private, guard)
     check(0 < limit <= len(files) and 0 < workers <= 6)
-    root = t.directory(private, "mathlib436")
+    root = t.directory(private, folder_name)
     folder = t.directory(root, "archives")
     check(shutil.disk_usage(folder).free > 2 << 30)
     names = sorted(files)[:limit]
@@ -107,8 +122,8 @@ def download(private, guard, *, limit=9117, seconds=420, workers=6):
     print("verified", verified, "new", fresh, "requested", limit, flush=True)
     if verified == len(files):
         record = dict(
-            revision=REVISION,
-            inventory=inv.INVENTORY,
+            revision=revision,
+            inventory=inventory_digest,
             archives=pin(encode(files)),
             verified=verified,
             bytes=sum(x["bytes"] for x in files.values()),

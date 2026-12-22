@@ -16,12 +16,15 @@ RECEIPT = "ae5c9134b91e3d212d81e007a209fc7553cb6c026b905cd88d026988bf7be752"
 def run(private, guard, tag, count=9117):
     files = mc.index(private, guard)
     root = t.private(private / "mathlib436")
+    unpack(root, guard, tag, count, files, RECEIPT, root / "leantar")
+
+
+def unpack(root, guard, tag, count, files, receipt, tool, unpacker=UNPACKER, *, use_argv=False):
     archive = t.private(root / "archives")
-    tool = root / "leantar"
-    check(tool.resolve() == tool and pin(tool.read_bytes()) == UNPACKER)
+    check(tool.resolve() == tool and pin(tool.read_bytes()) == unpacker)
     check(pin(Path("/usr/bin/bwrap").read_bytes()) == rr.BWRAP)
     doc = t.read(root, "archives.json")
-    check(pin(doc) == RECEIPT and json.loads(doc)["archives"] == pin(encode(files)))
+    check(pin(doc) == receipt and json.loads(doc)["archives"] == pin(encode(files)))
     check(0 < count <= len(files) and shutil.disk_usage(root).free > 32 << 30)
     chosen = sorted(files)[:count]
     for name in chosen:
@@ -69,10 +72,15 @@ def run(private, guard, tag, count=9117):
             "-x",
             "-",
         ]
+        # leantar 0.1.17 expects JSON on stdin. Pass only checked digest names.
+        data = "".join("/in/" + x + "\n" for x in batch).encode()
+        if use_argv:
+            args[-1:] = ["/in/" + x for x in batch]
+            data = b""
         result = subprocess.run(
             args,
             env={},
-            input="".join("/in/" + x + "\n" for x in batch).encode(),
+            input=data,
             capture_output=True,
             timeout=60,
         )
@@ -100,16 +108,10 @@ def compare(actual, expected):
     check(actual.keys() <= expected.keys())
     check(all(actual[k] == expected[k] for k in actual))
     absent = expected.keys() - actual.keys()
-    check(
-        len(absent) == 234 and all(k.startswith(".lake/build/lib/lean/Cache/") for k in absent)
-    )
+    check(len(absent) == 234 and all(k.startswith(".lake/build/lib/lean/Cache/") for k in absent))
 
 
-def verify(private, guard, tag):
-    obj = mc.inventory(private, guard)
-    root = t.private(private / "mathlib436")
-    check(pin(t.read(root, "archives.json")) == RECEIPT)
-    folder = t.private(root / t.component(tag))
+def library_hashes(folder, guard):
     actual = {}
     for i, file in enumerate(folder.rglob("*")):
         if i % 256 == 0:
@@ -123,6 +125,15 @@ def verify(private, guard, tag):
             continue
         with file.open("rb") as f:
             actual[rel] = hashlib.file_digest(f, "sha256").hexdigest()
+    return actual
+
+
+def verify(private, guard, tag):
+    obj = mc.inventory(private, guard)
+    root = t.private(private / "mathlib436")
+    check(pin(t.read(root, "archives.json")) == RECEIPT)
+    folder = t.private(root / t.component(tag))
+    actual = library_hashes(folder, guard)
     compare(actual, obj["cache"]["library_files"])
     check(len(actual) == 118521 and pin(encode(actual)) == LIBRARY)
     counts = [mc.inv.compare(r["library_files"], actual) for r in obj["records"]]

@@ -11,7 +11,7 @@ from .digest_offer import check
 from .transport import directory, private
 
 
-SIZES = {"4.36.0": 607649028, "4.37.0": 661249391, "4.30.0": 529208534}
+SIZES = {"4.29.0": 539746558, "4.36.0": 607649028, "4.37.0": 661249391, "4.30.0": 529208534}
 
 
 def verify(path, version, expected, guard):
@@ -70,6 +70,10 @@ def binary_digests(root, tool, guard):
 
     version = tool["version"].split(",")[0].split()[-1]
     matches = [d for _, _, v, d, _ in SOURCES.values() if v == version]
+    if version == "4.29.0":
+        from .composite_intake import RELEASE
+
+        matches = [RELEASE]
     check(matches == [tool["release"]])
     archive = root / tool["release"]
     verify(archive, version, tool["release"], guard)

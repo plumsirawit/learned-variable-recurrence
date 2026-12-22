@@ -45,6 +45,10 @@ def packets(private):
 def inventory(private, guard, label):
     kind, size = INVENTORIES[label]
     entry = packets(private)[label]
+    return read_inventory(private, guard, entry, kind, size)
+
+
+def read_inventory(private, guard, entry, kind, size):
     root, pins = release_wave.packet(private, entry["packet"], guard)
     (name,) = entry["manifests"]
     root = t.private(root / name)

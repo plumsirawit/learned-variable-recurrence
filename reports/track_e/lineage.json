@@ -9990,5 +9990,29 @@
     "source_only": true,
     "training": false,
     "release": false
+  },
+  "native_preflight_78": {
+    "stage": "source_and_environment_checks",
+    "evidence": "expansion78.json",
+    "sha256": "51be6734c33bed336d0262c640425798ec22b62f6728da3944380abf60e13632",
+    "delivery_register": "b502ed2b4edebcac469f83c682d8e56a99e323bedcb7e97ef75ddfced9b8d432",
+    "producer_review": "982b53a",
+    "source_licenses": {
+      "MathResearch": "MIT",
+      "ExactOverlaps": "MIT",
+      "Foundation": "Apache-2.0"
+    },
+    "source_modules": 1405,
+    "paired_grants_checked": 140,
+    "holds": [
+      "local_project_build_and_replay",
+      "objective_and_source_review",
+      "foundation_port_and_dependencies"
+    ],
+    "teacher": null,
+    "admitted": 0,
+    "uses": [],
+    "training": false,
+    "release": false
   }
 }

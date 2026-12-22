@@ -42,9 +42,7 @@ def sidecars(expected, actual, count):
     delta = {k: [h, actual[k]] for k, h in expected.items() if actual[k] != h}
     check(
         len(delta) == count
-        and all(
-            k.endswith((".ilean.hash", ".olean.hash", ".olean.private.hash")) for k in delta
-        )
+        and all(k.endswith((".ilean.hash", ".olean.hash", ".olean.private.hash")) for k in delta)
     )
     return pin(encode(delta))
 
@@ -71,9 +69,7 @@ def candidates(private, guard, kind):
             }
             == z["library_files"]
         )
-        paths = {
-            m.replace(".", "/") + ".lean": h for m, h in r["closure_source_hashes"].items()
-        }
+        paths = {m.replace(".", "/") + ".lean": h for m, h in r["closure_source_hashes"].items()}
         check(
             len(paths) == 44
             and r["source_scope"].items() <= paths.items()
@@ -139,55 +135,61 @@ def candidates(private, guard, kind):
 
 
 def recover(private, guard, kind):
+    for job in candidates(private, guard, kind):
+        recover_one(private, guard, job)
+
+
+def recover_one(private, guard, job, prefix="original75-", suffix=""):
     deadline = monotonic() + 180
-    for r, paths, base, prior, count, delta in candidates(private, guard, kind):
-        origin, rev = r["origin"], r["source_revision"]
-        root = t.directory(private, "original75-" + rev)
-        names = sorted(paths)
+    r, paths, base, prior, count, delta = job
+    origin, rev = r["origin"], r["source_revision"]
+    root = t.directory(private, prefix + rev)
+    names = sorted(paths)
 
-        def worker(i):
-            conn = HTTPSConnection("raw.githubusercontent.com", timeout=12)
-            try:
-                for name in names[i::4]:
-                    guard()
-                    check(monotonic() < deadline)
-                    h = paths[name]
-                    if name in prior or (root / h).exists():
-                        data = t.read(base if name in prior else root, h, 4 << 20)
-                    else:
-                        conn.request(
-                            "GET",
-                            f"/{origin}/{rev}/{name}",
-                            headers={"Accept-Encoding": "identity"},
-                        )
-                        with conn.getresponse() as reply:
-                            check(reply.status == 200)
-                            data = reply.read((4 << 20) + 1)
-                    guard()
-                    check(len(data) <= 4 << 20 and pin(data) == h and b"\0" not in data)
-                    data.decode()
-                    t.put(root, h, data)
-            finally:
-                conn.close()
+    def worker(i):
+        conn = HTTPSConnection("raw.githubusercontent.com", timeout=12)
+        try:
+            for name in names[i::4]:
+                guard()
+                check(monotonic() < deadline)
+                h = paths[name]
+                if name in prior or (root / h).exists():
+                    data = t.read(base if name in prior else root, h, 4 << 20)
+                else:
+                    conn.request(
+                        "GET",
+                        f"/{origin}/{rev}/{name}",
+                        headers={"Accept-Encoding": "identity"},
+                    )
+                    with conn.getresponse() as reply:
+                        check(reply.status == 200)
+                        data = reply.read((4 << 20) + 1)
+                guard()
+                check(len(data) <= 4 << 20 and pin(data) == h and b"\0" not in data)
+                data.decode()
+                t.put(root, h, data)
+        finally:
+            conn.close()
 
-        with ThreadPoolExecutor(4) as pool:
-            list(pool.map(worker, range(4)))
-        guard()
-        index = t.put(root, "index.json", encode(paths))
-        report = dict(
-            project=r["project"],
-            origin=origin,
-            revision=rev,
-            index=index,
-            license=r["source_license"],
-            modules=sum(k.endswith(".lean") for k in paths),
-            reviewed=len(r["source_scope"]),
-            library=r["environment"]["library"],
-            checksum_sidecars=count,
-            delta=delta,
-            admitted=0,
-            uses=[],
-            training_authorization=False,
-            release=False,
-        )
-        print(r["project"], t.put(root, "source.json", encode(report)), flush=True)
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(worker, range(4)))
+    guard()
+    index = t.put(root, "index" + suffix + ".json", encode(paths))
+    report = dict(
+        project=r["project"],
+        origin=origin,
+        revision=rev,
+        index=index,
+        license=r["source_license"],
+        modules=sum(k.endswith(".lean") for k in paths),
+        reviewed=len(r["source_scope"]),
+        library=r["environment"]["library"],
+        checksum_sidecars=count,
+        delta=delta,
+        admitted=0,
+        uses=[],
+        training_authorization=False,
+        release=False,
+    )
+    print(r["project"], t.put(root, "source" + suffix + ".json", encode(report)), flush=True)
+    return report

@@ -34,7 +34,11 @@ def verify(private, guard, label):
     check(pin(inv) == INVENTORY)
     rec = json.loads(inv)["projects"][project]["report"]
     base = t.private(private / ("original75-" + rev))
-    raw = t.read(base, "index.json")
+    return verify_mit(private, guard, spec, origin, rev, rec, base, "index.json")
+
+
+def verify_mit(private, guard, spec, origin, rev, rec, base, index):
+    raw = t.read(base, index)
     check(pin(raw) == rec["index"])
     idx = json.loads(raw)
     check(idx["LICENSE"] == rec["license"] == composite.MIT)
