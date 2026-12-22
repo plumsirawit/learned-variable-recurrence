@@ -1,0 +1,224 @@
+{
+ "reconciliation": {
+  "n_theorems": 710,
+  "identical_id_sets": true,
+  "totals": {
+   "D8_s1a": 130,
+   "D8_s1b": 133,
+   "RLN_s1a": 132,
+   "RLN_s1b": 130,
+   "D8_s2a": 145,
+   "D8_s2b": 127,
+   "RLN_s2a": 137,
+   "RLN_s2b": 132
+  },
+  "totals_match_published": true,
+  "settings": "all 8 runs: scripts/p2_dev.sh, NSH=32, STATES=prefix, GUARD=true, reexpand 2.0, k=8, max_exp 32, max_s 120"
+ },
+ "per_anchor_full": {
+  "D8_s1a": {
+   "same_ckpt": {
+    "first": 130.0,
+    "coverage": 146.0,
+    "overlap": 117.0,
+    "added": 16.0
+   },
+   "other_seed": {
+    "first": 130.0,
+    "coverage": 156.0,
+    "overlap": 110.0,
+    "added": 26.0
+   },
+   "mixed_RLN": {
+    "first": 130.0,
+    "coverage": 151.5,
+    "overlap": 111.25,
+    "added": 21.5
+   }
+  },
+  "D8_s1b": {
+   "same_ckpt": {
+    "first": 133.0,
+    "coverage": 146.0,
+    "overlap": 117.0,
+    "added": 13.0
+   },
+   "other_seed": {
+    "first": 133.0,
+    "coverage": 160.0,
+    "overlap": 109.0,
+    "added": 27.0
+   },
+   "mixed_RLN": {
+    "first": 133.0,
+    "coverage": 155.5,
+    "overlap": 110.25,
+    "added": 22.5
+   }
+  },
+  "D8_s2a": {
+   "same_ckpt": {
+    "first": 145.0,
+    "coverage": 153.0,
+    "overlap": 119.0,
+    "added": 8.0
+   },
+   "other_seed": {
+    "first": 145.0,
+    "coverage": 163.5,
+    "overlap": 113.0,
+    "added": 18.5
+   },
+   "mixed_RLN": {
+    "first": 145.0,
+    "coverage": 164.5,
+    "overlap": 113.25,
+    "added": 19.5
+   }
+  },
+  "D8_s2b": {
+   "same_ckpt": {
+    "first": 127.0,
+    "coverage": 153.0,
+    "overlap": 119.0,
+    "added": 26.0
+   },
+   "other_seed": {
+    "first": 127.0,
+    "coverage": 152.5,
+    "overlap": 106.0,
+    "added": 25.5
+   },
+   "mixed_RLN": {
+    "first": 127.0,
+    "coverage": 150.5,
+    "overlap": 109.25,
+    "added": 23.5
+   }
+  }
+ },
+ "full_120s": {
+  "mean_added": {
+   "same_ckpt": 15.75,
+   "other_seed": 24.25,
+   "mixed_RLN": 21.75
+  },
+  "stronger_control": "other_seed",
+  "primary_mixed_minus_stronger": -2.5,
+  "by_anchor_seed_added": {
+   "s1": {
+    "same_ckpt": 14.5,
+    "other_seed": 26.5,
+    "mixed_RLN": 22.0
+   },
+   "s2": {
+    "same_ckpt": 17.0,
+    "other_seed": 22.0,
+    "mixed_RLN": 21.5
+   }
+  },
+  "advantage_by_anchor_seed": {
+   "s1": -4.5,
+   "s2": -0.5
+  },
+  "mean_coverage": {
+   "same_ckpt": 149.5,
+   "other_seed": 158.0,
+   "mixed_RLN": 155.5
+  },
+  "mean_overlap": {
+   "same_ckpt": 118.0,
+   "other_seed": 109.5,
+   "mixed_RLN": 111.0
+  },
+  "bootstrap": {
+   "ci90": [
+    -6.875,
+    1.875
+   ],
+   "p_le_0": 0.8405
+  }
+ },
+ "first16_expansions": {
+  "mean_added": {
+   "same_ckpt": 19.5,
+   "other_seed": 23.0,
+   "mixed_RLN": 21.25
+  },
+  "stronger_control": "other_seed",
+  "primary_mixed_minus_stronger": -1.75,
+  "by_anchor_seed_added": {
+   "s1": {
+    "same_ckpt": 19.5,
+    "other_seed": 25.0,
+    "mixed_RLN": 21.25
+   },
+   "s2": {
+    "same_ckpt": 19.5,
+    "other_seed": 21.0,
+    "mixed_RLN": 21.25
+   }
+  },
+  "advantage_by_anchor_seed": {
+   "s1": -3.75,
+   "s2": 0.25
+  },
+  "mean_coverage": {
+   "same_ckpt": 138.0,
+   "other_seed": 141.5,
+   "mixed_RLN": 139.75
+  },
+  "mean_overlap": {
+   "same_ckpt": 99.0,
+   "other_seed": 95.5,
+   "mixed_RLN": 97.5
+  },
+  "bootstrap": {
+   "ci90": [
+    -5.5625,
+    1.8125
+   ],
+   "p_le_0": 0.7875
+  }
+ },
+ "cost": {
+  "same_ckpt": {
+   "pair_clock_h": 36.795180555555554,
+   "pair_lean_calls": 212220.5
+  },
+  "other_seed": {
+   "pair_clock_h": 36.795180555555554,
+   "pair_lean_calls": 212220.5
+  },
+  "mixed_RLN": {
+   "pair_clock_h": 36.585458333333335,
+   "pair_lean_calls": 215084.0
+  },
+  "per_run_mean_s_per_theorem": {
+   "D8_s1a": 94.19197183098592,
+   "D8_s1b": 93.71619718309859,
+   "RLN_s1a": 92.33084507042254,
+   "RLN_s1b": 93.14056338028168,
+   "D8_s2a": 91.98281690140846,
+   "D8_s2b": 93.24323943661972,
+   "RLN_s2a": 91.71535211267606,
+   "RLN_s2b": 91.69394366197184
+  },
+  "per_run_mean_lean_calls_per_theorem": {
+   "D8_s1a": 149.17464788732394,
+   "D8_s1b": 148.68591549295775,
+   "RLN_s1a": 153.78028169014084,
+   "RLN_s1b": 155.04929577464787,
+   "D8_s2a": 148.2380281690141,
+   "D8_s2b": 151.7056338028169,
+   "RLN_s2a": 152.32535211267606,
+   "RLN_s2b": 152.78169014084506
+  }
+ },
+ "decision": {
+  "primary_ge_3": false,
+  "positive_both_anchor_seeds": false,
+  "cost_comparable_within_10pct": true,
+  "recommend_independent_confirmation": false
+ }
+}
