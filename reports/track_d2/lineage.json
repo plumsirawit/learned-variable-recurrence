@@ -583,7 +583,7 @@
     "exposure_claim": "conservative superset identity, no benchmark membership inference"
   },
   "incremental_candidate": {
-    "snapshot": "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1",
+    "snapshot": "3987130f74d45113b05c67bfd91e9c725e30fcad5eb303bdf462efaaa8e60c99",
     "parents": [
       "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
       "92013a70cbbb1c3ea80d2a7bb154788c7f7d8e23b33f7962c15911d7fcabbdc3",
@@ -675,11 +675,18 @@
       "14de5235d293e3153b36ec21b927d366a2a280f778dd1e10fb87c145e6a766cf",
       "960f4d0ff079db04263231ad043890d21ee9c2ad33b64a9aca509fae8ce6067c",
       "1ca895013b7dec37c2eb1abb2471a8947242c1e7c972f4900edac9a42ca61d99",
-      "7cd15a363643009f9ec32adafeef5844d207ce68b2a7c4cd5de77ce38b95d775"
+      "7cd15a363643009f9ec32adafeef5844d207ce68b2a7c4cd5de77ce38b95d775",
+      "e8f509dfdc652ec73f9535836cc2e07a51ac3a1525bbab6b5e6a453e75d5b7ed",
+      "149dabe561ef5b573dff6992250201378e44e1e651caf927df48aa25eb7cda33",
+      "977a767d043b0083fe284a7807601c6019ff353e38dd5dd38cbc5751bd08c80f",
+      "5abce0eaa053dfd84c9c41fc2b8f2bed2c80cae1739b6cb7b7d358f4c6fe0b23",
+      "ebe812349605ed7b4028d530cb42002fe40199ac478fb3676bf9d4bf5c9d0457",
+      "239727f7a32e99b1706008ea8e94a8532f9cb44dd2cb308bd25a2c25ef5a511d"
     ],
     "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
-    "consumer": "7d31a70933b26bb97cec772fbfd3c3817ffe697c84e63fcdbbe3c673d3a99c07",
+    "consumer": "d12f9dedd2271427a3ebde1e908c9867261a688246e8b53c1e40606709eb753e",
     "producer": {
+      "bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "distlongb": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
       "distlongpilot": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
       "domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
@@ -714,6 +721,7 @@
       "range": "fd589045186c63c2b6961738f13f5d83999aece8",
       "replaycore": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
       "replaypartial": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
+      "source_bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "source_distlongb": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
       "source_distlongpilot": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
       "source_domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
@@ -749,7 +757,9 @@
       "source_replaycore": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
       "source_replaypartial": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
       "source_stdmap": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+      "source_tautexp": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "source_tautology": "7d87522a12a4d57659a28d97690cc0b3803ce64e",
+      "source_tautvolume": "dbbeedd8b284a6778196784063ee67f92a5ec035",
       "source_volume": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
       "source_widecardinality": "2be35105454da4ff73642cd6f6971014732c4237",
       "source_wideorder0": "2be35105454da4ff73642cd6f6971014732c4237",
@@ -760,7 +770,9 @@
       "source_widerings": "2be35105454da4ff73642cd6f6971014732c4237",
       "source_widetopology": "2be35105454da4ff73642cd6f6971014732c4237",
       "stdmap": "fd589045186c63c2b6961738f13f5d83999aece8",
+      "tautexp": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
       "tautology": "7d87522a12a4d57659a28d97690cc0b3803ce64e",
+      "tautvolume": "dbbeedd8b284a6778196784063ee67f92a5ec035",
       "volume": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
       "widecardinality": "2be35105454da4ff73642cd6f6971014732c4237",
       "wideorder0": "2be35105454da4ff73642cd6f6971014732c4237",
@@ -4585,9 +4597,309 @@
         },
         "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
         "evidence": "release_verification_62"
+      },
+      "tautexp": {
+        "status": "candidate",
+        "manifest": "e8f509dfdc652ec73f9535836cc2e07a51ac3a1525bbab6b5e6a453e75d5b7ed",
+        "decision": {
+          "admitted": 61,
+          "audit": "f5a64704c180c10d26ced6aa75d38b0e9dd8998fd192e5b209f4430b93bbb643",
+          "batch": "e-original-tautexp-20261222-01",
+          "files": {
+            "ancestry.jsonl": "168c61db4483f784ed38c1220a0d85755570f67ca34e48ea9814eb843f15cd21",
+            "direct.jsonl": "19c18915e70f892dc0ed445a70669e2ea2505a1c8e51ac04cae9862fe1d06ab4"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 2616,
+              "input": 2900,
+              "records": 61
+            }
+          },
+          "license": "MIT",
+          "offer": "ca13a7521bbb0f303a13e2d7f124a476878ddd52f1d55c3409d1abd6da1cd239",
+          "packet": "36379825dfdfe04a43c479dafccf54ac91cb7e7c627c29a29a05b08a607427b8",
+          "parser": "31dddf562f9c2c5dce93776a7dfb4b94227c9e0ab52582a1c20d1b06970a6903",
+          "producer": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+          "proof_parent": "ca13a7521bbb0f303a13e2d7f124a476878ddd52f1d55c3409d1abd6da1cd239",
+          "release": false,
+          "replay": [
+            "f86462fe05b0d566a70419a4487254393a476143e4ea8506794ffe4cd522e429",
+            "a0a79557e5608644d1af8e03e495b10abb2075acb13136b68615837a160c2bbf"
+          ],
+          "retained": 61,
+          "review": "GREEN",
+          "rights": "b3aeb693089286b027fff5a69ede4fe5a199e122200427b961ed479185e095e0",
+          "rows": "1c2668f938f8951e9440ed66a9f818fd50aef891b0ff15528cdc2adfac449f26",
+          "subset": "8382fabfc2a02d32bd053a4002d59bff2fb63d99b26a18212cfedc336f621d64",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 61,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+        "evidence": "release_verification_64"
+      },
+      "source_tautexp": {
+        "status": "candidate",
+        "manifest": "149dabe561ef5b573dff6992250201378e44e1e651caf927df48aa25eb7cda33",
+        "decision": {
+          "admitted": 61,
+          "audit": "655d970d313870d8d03fb6510c58346aac44e517cdb819acd078f308907f922b",
+          "batch": "e-source-tautexp-20261222-01",
+          "files": {
+            "ancestry.jsonl": "68e66e89043e3274fb085d05d013c723f35f23137675d240c8ee6cc858305d18",
+            "direct.jsonl": "5dfc5f0752585a10790fd8c47652fea02d01935c6ac529be7542b29a86fef5a9"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 5516,
+              "records": 61
+            }
+          },
+          "license": "MIT",
+          "offer": "a521794649e4d1b743535456c91866074f8f53ba7f01867debc8f43a4f6f339c",
+          "packet": "36379825dfdfe04a43c479dafccf54ac91cb7e7c627c29a29a05b08a607427b8",
+          "parser": "9f4a9026e278fe69146097ff48764304d84c9eb94ad4fac3a97874ff8f1b7529",
+          "producer": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+          "proof_parent": "ca13a7521bbb0f303a13e2d7f124a476878ddd52f1d55c3409d1abd6da1cd239",
+          "release": false,
+          "replay": [
+            "f86462fe05b0d566a70419a4487254393a476143e4ea8506794ffe4cd522e429",
+            "a0a79557e5608644d1af8e03e495b10abb2075acb13136b68615837a160c2bbf"
+          ],
+          "retained": 61,
+          "review": "GREEN",
+          "rights": "5facdab383539468c4150932d9cb8770390aee7ff676b125efd073fb57fb765d",
+          "rows": "f64c6c3f5c813eb15d238d766f1cfcd3e7d2698329639f4910a2d35dc5dd6f12",
+          "subset": "8382fabfc2a02d32bd053a4002d59bff2fb63d99b26a18212cfedc336f621d64",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 61,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+        "evidence": "release_verification_64"
+      },
+      "bhptscalebhpt": {
+        "status": "candidate",
+        "manifest": "977a767d043b0083fe284a7807601c6019ff353e38dd5dd38cbc5751bd08c80f",
+        "decision": {
+          "admitted": 32,
+          "audit": "fd06fa0317b8b2a9f8e261b4df33ea74bd4253f5955cc6f231b8bd8c65576a41",
+          "batch": "e-original-bhptscalebhpt-20261222-01",
+          "files": {
+            "ancestry.jsonl": "ee5a92c7dfbbee6a62050dd20d2e9b2a2ebcbc0e65634a399ddac3de9460b34f",
+            "direct.jsonl": "5f90b7dfb2db879c1f68a2a03247ddd43d461524a0139c2eeac11d00d729f057"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 2263,
+              "input": 1539,
+              "records": 32
+            },
+            "dependency_hold": {
+              "answer": 2540,
+              "input": 1419,
+              "records": 29
+            }
+          },
+          "license": "MIT",
+          "offer": "9b92ddb5996407a14eabce2c9bc83f180d52b7de8060f7b19695c9d09b9a2891",
+          "packet": "36379825dfdfe04a43c479dafccf54ac91cb7e7c627c29a29a05b08a607427b8",
+          "parser": "3c4e057b7a4b0c39e31a49f54be99ad3dcfc1b2a857d8ca8cf399bef5650e6ab",
+          "producer": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+          "proof_parent": "9b92ddb5996407a14eabce2c9bc83f180d52b7de8060f7b19695c9d09b9a2891",
+          "release": false,
+          "replay": [
+            "f86462fe05b0d566a70419a4487254393a476143e4ea8506794ffe4cd522e429",
+            "a0a79557e5608644d1af8e03e495b10abb2075acb13136b68615837a160c2bbf"
+          ],
+          "retained": 61,
+          "review": "GREEN",
+          "rights": "5e5a2255511b3630b38c2e517c15000ca6e2864e2d5f51dba4c6067be72e28e0",
+          "rows": "00b9901087a9d4a5c0412bd10cc34a2634ddc06892bedce8d822967d11e406d0",
+          "subset": "6e986639bf9477c4b3573dc24660d49b66250f50d88f0ee4927b10c4f7c4045d",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 32,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+        "evidence": "release_verification_64"
+      },
+      "source_bhptscalebhpt": {
+        "status": "candidate",
+        "manifest": "5abce0eaa053dfd84c9c41fc2b8f2bed2c80cae1739b6cb7b7d358f4c6fe0b23",
+        "decision": {
+          "admitted": 32,
+          "audit": "f8eef5ecb05a445479561e54efb8e0c9fe756700ff0b3bd0b3b29e940d290b90",
+          "batch": "e-source-bhptscalebhpt-20261222-01",
+          "files": {
+            "ancestry.jsonl": "7b8d0787272157509b19a8d6192a4af1782a2b37adfcd4b79eca2e8ba4b85060",
+            "direct.jsonl": "2c8f224b505a78e4b1d9874622113fb4458e64900d16109538fec2e692fc6fa8"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 3802,
+              "records": 32
+            },
+            "dependency_hold": {
+              "answer": 0,
+              "input": 3959,
+              "records": 29
+            }
+          },
+          "license": "MIT",
+          "offer": "963dcd5d24a6bdd99bfcbeed7dab5c65013b4276e111c1843e77e594420a5686",
+          "packet": "36379825dfdfe04a43c479dafccf54ac91cb7e7c627c29a29a05b08a607427b8",
+          "parser": "4cb0e6510b27dd3f147180e802793d352c2a47e972a177202ba93eca9f2a2f85",
+          "producer": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
+          "proof_parent": "9b92ddb5996407a14eabce2c9bc83f180d52b7de8060f7b19695c9d09b9a2891",
+          "release": false,
+          "replay": [
+            "f86462fe05b0d566a70419a4487254393a476143e4ea8506794ffe4cd522e429",
+            "a0a79557e5608644d1af8e03e495b10abb2075acb13136b68615837a160c2bbf"
+          ],
+          "retained": 61,
+          "review": "GREEN",
+          "rights": "dd58e9df126f3535fe079a7040c27a097205461946fdc031dcbac84ead8d15b9",
+          "rows": "44e5b532f1f09b27ae1e093d8654d10ad41def3d98c0b237cd42ac4fa08f4aee",
+          "subset": "6e986639bf9477c4b3573dc24660d49b66250f50d88f0ee4927b10c4f7c4045d",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 32,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+        "evidence": "release_verification_64"
+      },
+      "tautvolume": {
+        "status": "candidate",
+        "manifest": "ebe812349605ed7b4028d530cb42002fe40199ac478fb3676bf9d4bf5c9d0457",
+        "decision": {
+          "admitted": 1404,
+          "audit": "1b5132c3636dbb29541ad8b5def52aea6503e41adc1053f20dd9f6d5edbc623a",
+          "batch": "e-original-tautvolume-20261222-01",
+          "files": {
+            "ancestry.jsonl": "659a1af5d97497b04205ddba0eb4da9b67cf0fc271f65c4108f51a21fef4e513",
+            "direct.jsonl": "f3577ef1a95b478f817a63c398086d83577eb7d4d6664bdd22364aa289a7de9b"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 57004,
+              "input": 103608,
+              "records": 1404
+            },
+            "duplicate_text": {
+              "answer": 21,
+              "input": 27,
+              "records": 1
+            },
+            "lexical_hold": {
+              "answer": 36,
+              "input": 78,
+              "records": 2
+            }
+          },
+          "license": "MIT",
+          "offer": "9ee8ff0c7af9cbd9a7d9b46f25519eb85af66ffeb05f1bcbeb5c62a8e8b8b74d",
+          "packet": "73752ee14d75ec07695e99b744b6d9a11efe10dd65cb417e5a8e528a33136d94",
+          "parser": "0ea3694672e6d1065ef395350f899577ab99398a92a1dd33ea2262609bdb5d85",
+          "producer": "dbbeedd8b284a6778196784063ee67f92a5ec035",
+          "proof_parent": "9ee8ff0c7af9cbd9a7d9b46f25519eb85af66ffeb05f1bcbeb5c62a8e8b8b74d",
+          "release": false,
+          "replay": [
+            "f86462fe05b0d566a70419a4487254393a476143e4ea8506794ffe4cd522e429",
+            "a0a79557e5608644d1af8e03e495b10abb2075acb13136b68615837a160c2bbf"
+          ],
+          "retained": 1407,
+          "review": "GREEN",
+          "rights": "5c20bff1025d0e95d9b8d666082e4a3a84e4dde92030555a31eaf7d51c1a3166",
+          "rows": "37b59647137d9e2c96e514207b3c8153e03da3c343697c0d0ca4b33841d51920",
+          "subset": "d16de6eb63d24d574b807163a7371bca4e3da24bf0979c9a7b229d4e3d672ed2",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "proof_supervision"
+          ],
+          "verified": 1404,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+        "evidence": "release_verification_64"
+      },
+      "source_tautvolume": {
+        "status": "candidate",
+        "manifest": "239727f7a32e99b1706008ea8e94a8532f9cb44dd2cb308bd25a2c25ef5a511d",
+        "decision": {
+          "admitted": 1404,
+          "audit": "dd08a2627a925f331ff3d785bd3bde735f7ead91ac61196767ccc7d16789780a",
+          "batch": "e-source-tautvolume-20261222-01",
+          "files": {
+            "ancestry.jsonl": "da1d2b36aab00df9f0ea2caf07fd25dca8000f7ea00c85551735bdf4eff33fab",
+            "direct.jsonl": "df71dea890c0ba44dcd2b3ed086800b7df7509b0ebef30a5912cb66992c9b61b"
+          },
+          "inventory": {
+            "admitted": {
+              "answer": 0,
+              "input": 160612,
+              "records": 1404
+            },
+            "duplicate_text": {
+              "answer": 0,
+              "input": 48,
+              "records": 1
+            },
+            "lexical_hold": {
+              "answer": 0,
+              "input": 114,
+              "records": 2
+            }
+          },
+          "license": "MIT",
+          "offer": "c00f8c73f44ee24a4c92a63af851d606687fb2cc518ef55ad961358ff087d865",
+          "packet": "73752ee14d75ec07695e99b744b6d9a11efe10dd65cb417e5a8e528a33136d94",
+          "parser": "f723e7c747f5a8d5150876f55c1d5ad681134317f102262e585092cd8cb3ddee",
+          "producer": "dbbeedd8b284a6778196784063ee67f92a5ec035",
+          "proof_parent": "9ee8ff0c7af9cbd9a7d9b46f25519eb85af66ffeb05f1bcbeb5c62a8e8b8b74d",
+          "release": false,
+          "replay": [
+            "f86462fe05b0d566a70419a4487254393a476143e4ea8506794ffe4cd522e429",
+            "a0a79557e5608644d1af8e03e495b10abb2075acb13136b68615837a160c2bbf"
+          ],
+          "retained": 1407,
+          "review": "GREEN",
+          "rights": "012852749aa9afd5ab0bb968333014509b8e8f844c820549fee7a45567900d63",
+          "rows": "49b8d93c96585c1b787763d93279bffe5fa703c4c6ea79ac0bd7b2408a141836",
+          "subset": "d16de6eb63d24d574b807163a7371bca4e3da24bf0979c9a7b229d4e3d672ed2",
+          "teacher": null,
+          "training": false,
+          "uses": [
+            "source_lm"
+          ],
+          "verified": 1404,
+          "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+        },
+        "source_policy": "Original MIT Lean declarations only. Preserve full upstream notices and attribution with the pinned project revisions. No teacher, fitting, retrieval, training or release.",
+        "evidence": "release_verification_64"
       }
     },
-    "census": "41b09f7c655c99de1eb0dfcd4b63683d4ab9abd23713df8cd54716a88ff14205",
+    "census": "c11b06b6b7fd9ef9200206a552e3dec57b03d1272f6043890ca67627bf08fdcb",
     "teacher": null,
     "modifications": "Original declaration bytes with exact syntax boundary. Remove repeated visible text. Frozen v7 tokenization. Per-file attributed upstream licenses retained in the E graph.",
     "direct_parent": "screened v7, unchanged",
@@ -4595,60 +4907,66 @@
     "weights": null,
     "training_authorization": false,
     "release_approved": false,
-    "shared_declarations": 7941,
-    "pre_holdout_views": "30a13c9e6a12223cea457661393d6f1e7d378191e4c4aa5f12b44f00f6317451",
+    "shared_declarations": 9438,
+    "pre_holdout_views": "c9cf4118e62a44bbb9dfaad9161f27e4ba185ab46ced91668576266bf0b6fbc4",
     "previous": {
-      "snapshot": "389055ad26cb8a0212fce57bacb62999ca4627a016b553974d2c4aef596b8e78",
-      "census": "9620ab1c78126be02aea2ebff044d9ab33d7f519054f6804e4929c162c7e6474",
-      "views": "3f7d6e95734bdf417c25cd5cec662cd6ce4998273e5e005755275234c9dddd65",
-      "revision": "c688a06",
+      "snapshot": "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1",
+      "census": "41b09f7c655c99de1eb0dfcd4b63683d4ab9abd23713df8cd54716a88ff14205",
+      "views": "30a13c9e6a12223cea457661393d6f1e7d378191e4c4aa5f12b44f00f6317451",
+      "revision": "ea048fe",
       "previous": {
-        "snapshot": "e247a56075362aba013a738882dd0720921b7a9e8dc9ba87b20d5220f0906eca",
-        "census": "5bba433710a4dca957ec4239e6f87b3cfe4ca4eff97c4d32d92fb8a76149a145",
-        "views": "5788e346132302e3620e6e423465ffe91c15345390937051b4d110af59a54b6d",
-        "revision": "3b50789",
+        "snapshot": "389055ad26cb8a0212fce57bacb62999ca4627a016b553974d2c4aef596b8e78",
+        "census": "9620ab1c78126be02aea2ebff044d9ab33d7f519054f6804e4929c162c7e6474",
+        "views": "3f7d6e95734bdf417c25cd5cec662cd6ce4998273e5e005755275234c9dddd65",
+        "revision": "c688a06",
         "previous": {
-          "snapshot": "bda791e57ff478b79a65bd77637af74aea23288cca0798a5305e575513cb0258",
-          "census": "cb8fdc91a27306a519e10bc70e640894985672a3fd650caef4d58f8530aa5067",
-          "views": "344726e2972295991de70f49eb90921af6d5fbf1698f1b41e6c3afda503bc3a8",
-          "revision": "3e2796c",
+          "snapshot": "e247a56075362aba013a738882dd0720921b7a9e8dc9ba87b20d5220f0906eca",
+          "census": "5bba433710a4dca957ec4239e6f87b3cfe4ca4eff97c4d32d92fb8a76149a145",
+          "views": "5788e346132302e3620e6e423465ffe91c15345390937051b4d110af59a54b6d",
+          "revision": "3b50789",
           "previous": {
-            "snapshot": "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb",
-            "census": "aaedfa10806dd8207519b9f9b40f95b5831f590e01eca56cf803bbf1d90b0cf9",
-            "views": "cb597581e8ef16d371a99a13a275c3b66fb446516da8cec1ebe979a133e5d6b6",
-            "revision": "588371a",
+            "snapshot": "bda791e57ff478b79a65bd77637af74aea23288cca0798a5305e575513cb0258",
+            "census": "cb8fdc91a27306a519e10bc70e640894985672a3fd650caef4d58f8530aa5067",
+            "views": "344726e2972295991de70f49eb90921af6d5fbf1698f1b41e6c3afda503bc3a8",
+            "revision": "3e2796c",
             "previous": {
-              "snapshot": "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0",
-              "census": "09e24fde4fe8befd5aca6e92b05354f7c51657af4ba7cd6add409571934683c0",
-              "views": "5ee11361f6b5bbf362b0e6706e5c189554553b7d485acfd76a9ed251171a49e1",
-              "revision": "68aa697",
-              "initial_census": "0b53c5a035212c11ecc3d4e646d4be935eeda8f33ea51459369164b781f224b5",
+              "snapshot": "e07d43dfd59437a9ff7fedc3ea0be81f1860d9edbe2455095b92280c7325b8fb",
+              "census": "aaedfa10806dd8207519b9f9b40f95b5831f590e01eca56cf803bbf1d90b0cf9",
+              "views": "cb597581e8ef16d371a99a13a275c3b66fb446516da8cec1ebe979a133e5d6b6",
+              "revision": "588371a",
               "previous": {
-                "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
-                "census": "b3958ec46355936d07a1d892186a045595fecfaa2dd057e5019489923a9e99a8",
-                "views": "8344e4c9c2772e65ce554efbb85e898c10c41f49494e103dab5d1f42e8f18c71",
-                "revision": "fc88561",
-                "initial_census": {
-                  "revision": "3ee72e4",
-                  "sha256": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14"
-                },
+                "snapshot": "dd403499c78bdd9d9d1f5d423e4bab65a70c2143a05cc6c4be46c4be8a5261f0",
+                "census": "09e24fde4fe8befd5aca6e92b05354f7c51657af4ba7cd6add409571934683c0",
+                "views": "5ee11361f6b5bbf362b0e6706e5c189554553b7d485acfd76a9ed251171a49e1",
+                "revision": "68aa697",
+                "initial_census": "0b53c5a035212c11ecc3d4e646d4be935eeda8f33ea51459369164b781f224b5",
                 "previous": {
-                  "snapshot": "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91",
-                  "census": "a02c610cc29cdbf507db1ef84cd8c5ff4f9cdad9d84c9568b5cac97bb8bd628c",
-                  "views": "37c28d99bfe8ae72cb515077186eb8885d6b4398e8a883e125cebcf87c10cc86",
-                  "revision": "b17d641",
-                  "initial_census": "a63b15bb11a062d61b16e6839513304cd00e9b29ce42c549ff9c0b924d158c7a",
-                  "initial_revision": "081d7cd",
+                  "snapshot": "ed993b92135684b3a7e0361cd6477633595e6747f706bc48c8eba1547300de59",
+                  "census": "b3958ec46355936d07a1d892186a045595fecfaa2dd057e5019489923a9e99a8",
+                  "views": "8344e4c9c2772e65ce554efbb85e898c10c41f49494e103dab5d1f42e8f18c71",
+                  "revision": "fc88561",
+                  "initial_census": {
+                    "revision": "3ee72e4",
+                    "sha256": "42088d428fb1120ac2facf739c722b68524995e70cb533c09209d39a35b96f14"
+                  },
                   "previous": {
-                    "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
-                    "census": "8ab023fd028d84c21a18faf8784801d9cef99728e8303d9051ed18a63ab74e07",
-                    "views": "57403bf2fbcd56d62cde702ef81d9c9a5cd16a73ec6af775437ba6c5fe833db3",
-                    "revision": "2bf52d6",
+                    "snapshot": "dad70a352c3415beaeb09616200272ceeb72342f185d7e2b3d0f292cf50c1f91",
+                    "census": "a02c610cc29cdbf507db1ef84cd8c5ff4f9cdad9d84c9568b5cac97bb8bd628c",
+                    "views": "37c28d99bfe8ae72cb515077186eb8885d6b4398e8a883e125cebcf87c10cc86",
+                    "revision": "b17d641",
+                    "initial_census": "a63b15bb11a062d61b16e6839513304cd00e9b29ce42c549ff9c0b924d158c7a",
+                    "initial_revision": "081d7cd",
                     "previous": {
-                      "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
-                      "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
-                      "views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b",
-                      "revision": "c8b54cf"
+                      "snapshot": "1626a959ca4d150894c16b5d7ccd61cb06634e6e8243d2d2f16fed8877c14c53",
+                      "census": "8ab023fd028d84c21a18faf8784801d9cef99728e8303d9051ed18a63ab74e07",
+                      "views": "57403bf2fbcd56d62cde702ef81d9c9a5cd16a73ec6af775437ba6c5fe833db3",
+                      "revision": "2bf52d6",
+                      "previous": {
+                        "snapshot": "489ed6227dd999825fc8e9bd822b584c240f746e7944e7f04282bcc5e19c6e0a",
+                        "census": "4a41f2d911f08db534cef2a1654ca030c3323eda85e33e6f5c83269f50a0acd3",
+                        "views": "0f05b5856f310729c23e1127beb9db5fb39301070e41d9823610e832abee6b1b",
+                        "revision": "c8b54cf"
+                      }
                     }
                   }
                 }
@@ -5423,5 +5741,88 @@
     "uses": [],
     "admitted": 0,
     "training": false
+  },
+  "external_64": {
+    "registers": {
+      "15": "ed80aa7f6c7f3c40ba02707836f4241f45af3e8b031d205189af7bc7c0a59b42",
+      "16": "74d8e661ad74a675ce093fdf14cc30a0393ef173f22c4c2607c829a7cb81ac84"
+    },
+    "packets": {
+      "15": [
+        "ed0c3fa854dd66901aedd6f7de60c68475bd9c7a09e9eec74529c2877c456c02",
+        "36379825dfdfe04a43c479dafccf54ac91cb7e7c627c29a29a05b08a607427b8",
+        "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d"
+      ],
+      "16": [
+        "efc846318f0d7802963a76dac0103b8de3db3b785fdc0260f785c7bdbc1fe7eb",
+        "73752ee14d75ec07695e99b744b6d9a11efe10dd65cb417e5a8e528a33136d94",
+        "dbbeedd8b284a6778196784063ee67f92a5ec035"
+      ]
+    },
+    "cohorts": [
+      "tautexp",
+      "bhptscalebhpt",
+      "tautvolume"
+    ],
+    "replays": [
+      [
+        "632206908c605a0cfc21548d00a499094c7e72a7b10306439ef061b3451a2da0",
+        "f86462fe05b0d566a70419a4487254393a476143e4ea8506794ffe4cd522e429"
+      ],
+      [
+        "3faa58dbb983e21400a6a8c16706a1586ec800d567b7f64d62a3b3302deeb96d",
+        "a0a79557e5608644d1af8e03e495b10abb2075acb13136b68615837a160c2bbf"
+      ]
+    ],
+    "library": "87c3e55dd52df91e01f7f53806511134e6f86384e134b37417aaaee7ff9a56e1",
+    "grants": "d5c5507a0be6744f43d55eba19d0553dc50a6ab7cc2c4073285b217d0c2857eb",
+    "verified_before_duplicate": 1498,
+    "retained": 1529,
+    "lexical_hold": 2,
+    "dependency_hold": 29,
+    "duplicate_text": 1,
+    "admitted": 1497,
+    "teacher": null,
+    "training": false,
+    "release": false,
+    "producer_review": "6505e27",
+    "definition_pilot": {
+      "manifest": "3972a562169ad62507ef828efb13c4c2841336546020bfd257ea9e584f20733c",
+      "packet": "9d98530289fac170370aa6f0afc12079f3d96cea77d4db30d67cf120731af2cb",
+      "receipt": "6b27b8d9a06ef2a96032fb23e00f1062a59bcb35e7b43537bd8fed6e856a4500",
+      "decisions": "94ccc0f513036abcd385dd0ea1ec39229ed8758d2e8f7e3a665a789cc05bf78b",
+      "outcomes": {
+        "incomplete": 12,
+        "preliminary": 11,
+        "hold": 1
+      },
+      "admitted": 0,
+      "scoring": false,
+      "manual_pairs": 0,
+      "uses": []
+    },
+    "deliveries": [
+      "f2471fc31e98f01236a5ccd5dfda359d3a01722426792c211b6fd54319e7504b",
+      "73752ee14d75ec07695e99b744b6d9a11efe10dd65cb417e5a8e528a33136d94",
+      "37a5f78103434baca4c26c6fe7ee14c374e1ee03e1b46ef81059e513cbddace6",
+      "9d98530289fac170370aa6f0afc12079f3d96cea77d4db30d67cf120731af2cb",
+      "5d96590fc9f16a23097b76b423e8e3736b4d120e09ae29f9a753111697fe0f45"
+    ],
+    "screening18": {
+      "retained": 1874,
+      "submitted": 2272,
+      "admitted": 0,
+      "register": "04059a78aaaf29e990e05c021ce99a207758102c76718124f41a24abe49895a7",
+      "selection": "cf65bcdeab5b811fa298530dc35d731725dc7640fe1657a436eef4665e663730"
+    },
+    "replay_selection": "Selected original declarations only. Retain MIT notices and project attribution. No dependency files, economics or source-only pilot."
+  },
+  "paired_repack_64": {
+    "unchanged_chunks": 210,
+    "maximum_whole_positions": 1552,
+    "proof_lengths": "966ab2b9998de56eb32c48a4e2c10d602e170edad92e19d2ac3901435826a774",
+    "registry": "0cfcbc0eb276754d718dc89fd0396c388872878a483fc412a369178eac199cf9",
+    "training_authorization": false,
+    "release_approved": false
   }
 }

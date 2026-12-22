@@ -1,5 +1,5 @@
 {
-  "consumer": "7d31a70933b26bb97cec772fbfd3c3817ffe697c84e63fcdbbe3c673d3a99c07",
+  "consumer": "d12f9dedd2271427a3ebde1e908c9867261a688246e8b53c1e40606709eb753e",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -450,12 +450,42 @@
       "key": "source_tautology",
       "commitment": "1ca08544f0081d41b90273e0bb3eb1326de1aa13729918c39390c0c1c3ba1de2",
       "pin": "7cd15a363643009f9ec32adafeef5844d207ce68b2a7c4cd5de77ce38b95d775"
+    },
+    "tautexp": {
+      "key": "proof_tautexp",
+      "commitment": "15c9b894f42e0884b6ac4e9e180fb20e69fc593c80e5964da7b232081534873d",
+      "pin": "e8f509dfdc652ec73f9535836cc2e07a51ac3a1525bbab6b5e6a453e75d5b7ed"
+    },
+    "source_tautexp": {
+      "key": "source_tautexp",
+      "commitment": "fcfa2a8b169d7f6a86013f140b9210dd9834837a8da57205bae5b349a737b1d4",
+      "pin": "149dabe561ef5b573dff6992250201378e44e1e651caf927df48aa25eb7cda33"
+    },
+    "bhptscalebhpt": {
+      "key": "proof_bhptscalebhpt",
+      "commitment": "1f19b9abdbe7c5108da5ba637c944784680dbe1f6d4ba329590c7f5f5e19dfc5",
+      "pin": "977a767d043b0083fe284a7807601c6019ff353e38dd5dd38cbc5751bd08c80f"
+    },
+    "source_bhptscalebhpt": {
+      "key": "source_bhptscalebhpt",
+      "commitment": "fa891e64ee101205503d50c307e0d792b3c7f4faba198dfd28df1c8ad471d5a4",
+      "pin": "5abce0eaa053dfd84c9c41fc2b8f2bed2c80cae1739b6cb7b7d358f4c6fe0b23"
+    },
+    "tautvolume": {
+      "key": "proof_tautvolume",
+      "commitment": "20135de5d258d506b84bee78fa9381d11e5dc88f92a99e9bc1739931f5f6f36a",
+      "pin": "ebe812349605ed7b4028d530cb42002fe40199ac478fb3676bf9d4bf5c9d0457"
+    },
+    "source_tautvolume": {
+      "key": "source_tautvolume",
+      "commitment": "5c20fa3e068e4b789370f7faf06393a91ff386f8eae52a0ce20b2cbd8a96869e",
+      "pin": "239727f7a32e99b1706008ea8e94a8532f9cb44dd2cb308bd25a2c25ef5a511d"
     }
   },
-  "previous_parents": 77,
-  "previous_prefix": "8eefb8c4a0112b3ffd376e1d270e0b3137c3ced59ea5e9ddc3d567a798ed78dd",
+  "previous_parents": 91,
+  "previous_prefix": "2904585b13832ef20a3de9538f38eb5e01de080cebf651baf686f90f0d4ced6f",
   "stores": [
-    "scale_ac",
-    "scale_ad"
+    "scale_ae",
+    "scale_af"
   ]
 }

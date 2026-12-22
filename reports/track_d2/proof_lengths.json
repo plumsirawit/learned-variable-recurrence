@@ -2,17 +2,17 @@
   "eos_in_budget": true,
   "groups": {
     "all": {
-      "labels": 617675,
+      "labels": 681055,
       "labels_in_over_1024": 1418,
-      "labels_in_over_128": 125979,
-      "labels_in_over_256": 44959,
+      "labels_in_over_128": 133522,
+      "labels_in_over_256": 45230,
       "labels_in_over_512": 9634,
       "over_1024": 1,
-      "over_128": 587,
+      "over_128": 632,
       "over_2048_context": 0,
-      "over_256": 120,
+      "over_256": 121,
       "over_512": 14,
-      "records": 19985
+      "records": 21482
     },
     "direct": {
       "labels": 401188,
@@ -39,6 +39,19 @@
       "over_256": 0,
       "over_512": 0,
       "records": 206
+    },
+    "external_volume": {
+      "labels": 63380,
+      "labels_in_over_1024": 0,
+      "labels_in_over_128": 7543,
+      "labels_in_over_256": 271,
+      "labels_in_over_512": 0,
+      "over_1024": 0,
+      "over_128": 45,
+      "over_2048_context": 0,
+      "over_256": 1,
+      "over_512": 0,
+      "records": 1497
     },
     "extra_distribution": {
       "labels": 2748,
@@ -148,6 +161,6 @@
   "pre_holdout": true,
   "release": false,
   "scoring": false,
-  "snapshot": "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1",
+  "snapshot": "3987130f74d45113b05c67bfd91e9c725e30fcad5eb303bdf462efaaa8e60c99",
   "training": false
 }

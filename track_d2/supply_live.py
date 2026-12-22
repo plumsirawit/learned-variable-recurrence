@@ -8,7 +8,7 @@ from . import current_actions, shards, scale_store as store
 from .corpus import sha
 from .shards import require
 
-SNAPSHOT = "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1"
+SNAPSHOT = "3987130f74d45113b05c67bfd91e9c725e30fcad5eb303bdf462efaaa8e60c99"
 
 
 def load(p):
@@ -230,6 +230,20 @@ def census():
             require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
         reg.update(batch)
         external.update(batch)
+    volume = ledger["release_verification_64"]
+    for i, expected in volume["registers"].items():
+        path = reports / ("screening" + i + ".json")
+        require(sha(path) == expected)
+        for label, entry in load(path).items():
+            if label not in volume["cohorts"]:
+                continue
+            require(label not in reg)
+            a, b = e[label], e["source_" + label]
+            require(a["replay"] == b["replay"] == [x[-1] for x in volume["replays"]])
+            require(a["license"] == b["license"] == "MIT")
+            require(a["admitted"] == b["admitted"] == a["verified"] == b["verified"])
+            reg[label] = external[label] = entry
+    require(set(volume["cohorts"]) <= set(external))
     outcomes = Counter()
     retained = 0
     for offer in reg.values():
@@ -354,6 +368,8 @@ def census():
             parallel_register=sha(parallel_path),
             horizontal_register=sha(horiz_path),
             external_registers={k: release_registers[k] for k in ("13", "14")},
+            release_volume=volume["registers"],
+            release_volume_cohorts=volume["cohorts"],
             diagnostic_only=diagnostic["graphs"],
             outcomes=outcomes,
             retained=retained,

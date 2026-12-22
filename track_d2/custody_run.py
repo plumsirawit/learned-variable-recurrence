@@ -51,7 +51,7 @@ def run(task, label, *args):
         with key.open("xb") as f:
             f.write(os.urandom(32))
     mounts = [(APP, "/app"), (private(key), "/key")]
-    if task in ("fixture", "prepare", "contest", "synthetic"):
+    if task in ("fixture", "prepare", "contest", "synthetic", "definitions"):
         mounts.extend([(private(Z / "build"), "/build")])
         mounts.extend((s, s) for s in LIBS.split(":") if Path(s).is_dir())
     if task == "contest":
@@ -93,6 +93,8 @@ def run(task, label, *args):
                 mounts.append((private(folder / n), "/" + who + "/" + n))
             mounts.append((private(candidate / "members"), "/" + who + "/members"))
             mounts.append((private(candidate / "receipt.json"), "/" + who + "/input.json"))
+    elif task == "definitions" and not args:
+        mounts.append((private(Z / "accepted" / "definition64.json"), "/definitions"))
     elif task == "synthetic" and not args:
         mounts.extend([(private(Z / "accepted" / "synthetic.json"), "/heads"), (LEAN, str(LEAN))])
     elif task == "recheck" and not args:

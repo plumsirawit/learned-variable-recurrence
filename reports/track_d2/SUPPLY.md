@@ -1,8 +1,23 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/e96c362/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/63539e8/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
-## 22 December 2026 · 02:18 UTC · 58 cohorts reconciled
+## 22 December 2026 · 02:49 UTC · First high-volume admission
+
+Snapshot `3987130f` has 2,695,356 dense positions, 21,482 whole proofs, 659,573 answer positions and 17,421 distinct answers. There are 46,045 structural types and 9,438 paired E declarations. The longest whole record is 1,552 positions. Transition coverage is unchanged.
+
+| Incoming MIT selections | Packed proofs | Dense positions | Answer positions |
+| --- | ---: | ---: | ---: |
+| Tautology expansion | 61 | 5,516 | 2,616 |
+| BHPT expansion | 32 | 3,802 | 2,263 |
+| Tautology volume | 1,404 | 160,612 | 57,004 |
+| Combined | 1,497 | 169,930 | 61,883 |
+
+Both roles share the same original bytes. The 1,529 preliminary selections lost two lexical holds, 29 dependency holds and one duplicate. Added 1,469 distinct answers. All 1,497 fit the current context. Of the 4,453 recent external submissions, 3,817 passed initial screening and type selection and 1,703 are now packed. This includes 206 from the previous pack. Another 1,874 await role commitments and 205 economics selections await verification. The 24-definition pilot has zero credit.
+
+The 10M gap is 7,304,644 positions. The [scenario table](supply.json) updates 10M through 2B with explicit assumed rates. A single real-analysis batch contributed 94.5% of this increment, so extrapolating that rate to dissimilar future sources is unreliable.
+
+## Historical 22 December 2026 · 02:18 UTC · 58 cohorts reconciled
 
 Snapshot `fba7f64e` includes 2,525,426 dense positions and 19,985 whole proofs. The latter contain 597,690 answer positions and 15,952 distinct answers. There are 44,548 structural types. No change to recorded transitions. All 196 previous chunks are preserved among 210 total. The separate E source and proof views now cover 7,941 shared declarations. No double counting of the same text.
 

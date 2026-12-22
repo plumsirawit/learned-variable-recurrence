@@ -1,26 +1,26 @@
 {
-  "dense_content": 2525426,
-  "e_consumer": "7d31a70933b26bb97cec772fbfd3c3817ffe697c84e63fcdbbe3c673d3a99c07",
+  "dense_content": 2695356,
+  "e_consumer": "d12f9dedd2271427a3ebde1e908c9867261a688246e8b53c1e40606709eb753e",
   "forecast_days": {
     "10000000": {
-      "100000": 74.746,
-      "1000000": 7.475,
-      "10000000": 0.747
+      "100000": 73.046,
+      "1000000": 7.305,
+      "10000000": 0.73
     },
     "2000000000": {
-      "100000": 19974.746,
-      "1000000": 1997.475,
-      "10000000": 199.747
+      "100000": 19973.046,
+      "1000000": 1997.305,
+      "10000000": 199.73
     },
     "250000000": {
-      "100000": 2474.746,
-      "1000000": 247.475,
-      "10000000": 24.747
+      "100000": 2473.046,
+      "1000000": 247.305,
+      "10000000": 24.73
     },
     "50000000": {
-      "100000": 474.746,
-      "1000000": 47.475,
-      "10000000": 4.747
+      "100000": 473.046,
+      "1000000": 47.305,
+      "10000000": 4.73
     }
   },
   "observed_new_dense_per_day": null,
@@ -115,9 +115,16 @@
     "14de5235d293e3153b36ec21b927d366a2a280f778dd1e10fb87c145e6a766cf",
     "960f4d0ff079db04263231ad043890d21ee9c2ad33b64a9aca509fae8ce6067c",
     "1ca895013b7dec37c2eb1abb2471a8947242c1e7c972f4900edac9a42ca61d99",
-    "7cd15a363643009f9ec32adafeef5844d207ce68b2a7c4cd5de77ce38b95d775"
+    "7cd15a363643009f9ec32adafeef5844d207ce68b2a7c4cd5de77ce38b95d775",
+    "e8f509dfdc652ec73f9535836cc2e07a51ac3a1525bbab6b5e6a453e75d5b7ed",
+    "149dabe561ef5b573dff6992250201378e44e1e651caf927df48aa25eb7cda33",
+    "977a767d043b0083fe284a7807601c6019ff353e38dd5dd38cbc5751bd08c80f",
+    "5abce0eaa053dfd84c9c41fc2b8f2bed2c80cae1739b6cb7b7d358f4c6fe0b23",
+    "ebe812349605ed7b4028d530cb42002fe40199ac478fb3676bf9d4bf5c9d0457",
+    "239727f7a32e99b1706008ea8e94a8532f9cb44dd2cb308bd25a2c25ef5a511d"
   ],
   "producer": {
+    "bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "distlongb": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "distlongpilot": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
@@ -152,6 +159,7 @@
     "range": "fd589045186c63c2b6961738f13f5d83999aece8",
     "replaycore": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
     "replaypartial": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
+    "source_bhptscalebhpt": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "source_distlongb": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "source_distlongpilot": "462d73c4994dbb61d5a6b1a7fab38873d97af82e",
     "source_domaincollections": "b73d9d990a791b92656abe7aa15db5d01d009a60",
@@ -187,7 +195,9 @@
     "source_replaycore": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
     "source_replaypartial": "10511c6634cfd6dd102a5ab1c414146d923a62fa",
     "source_stdmap": "687cca453a0fcbd322d02d192a02faabd6fcf1b7",
+    "source_tautexp": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "source_tautology": "7d87522a12a4d57659a28d97690cc0b3803ce64e",
+    "source_tautvolume": "dbbeedd8b284a6778196784063ee67f92a5ec035",
     "source_volume": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
     "source_widecardinality": "2be35105454da4ff73642cd6f6971014732c4237",
     "source_wideorder0": "2be35105454da4ff73642cd6f6971014732c4237",
@@ -198,7 +208,9 @@
     "source_widerings": "2be35105454da4ff73642cd6f6971014732c4237",
     "source_widetopology": "2be35105454da4ff73642cd6f6971014732c4237",
     "stdmap": "fd589045186c63c2b6961738f13f5d83999aece8",
+    "tautexp": "c43f6dfc22de63ca301f4b3ad9d76535e9b4341d",
     "tautology": "7d87522a12a4d57659a28d97690cc0b3803ce64e",
+    "tautvolume": "dbbeedd8b284a6778196784063ee67f92a5ec035",
     "volume": "47f5b793fbcbfe932b2b8449e46efcddefc2c71e",
     "widecardinality": "2be35105454da4ff73642cd6f6971014732c4237",
     "wideorder0": "2be35105454da4ff73642cd6f6971014732c4237",
@@ -221,27 +233,32 @@
     "revision": "0a06bca"
   },
   "proof_supply": {
-    "added_content": 652982,
-    "added_dense": 652982,
+    "added_content": 822912,
+    "added_dense": 822912,
     "dense_inventory": {
       "admitted": {
         "answer": 0,
-        "input": 652982,
-        "records": 7941
+        "input": 822912,
+        "records": 9438
       },
       "cross_offer_duplicate": {
         "input": 212,
         "records": 5
       },
+      "dependency_hold": {
+        "answer": 0,
+        "input": 3959,
+        "records": 29
+      },
       "duplicate_text": {
         "answer": 0,
-        "input": 2725,
-        "records": 45
+        "input": 2773,
+        "records": 46
       },
       "lexical_hold": {
         "answer": 0,
-        "input": 1423,
-        "records": 13
+        "input": 1537,
+        "records": 15
       },
       "outside_positive_subset": {
         "answer": 0,
@@ -249,27 +266,32 @@
         "records": 903
       }
     },
-    "excluded_content": 67307,
+    "excluded_content": 71428,
     "inventory": {
       "admitted": {
-        "answer": 208546,
-        "input": 444436,
-        "records": 7941
+        "answer": 270429,
+        "input": 552483,
+        "records": 9438
       },
       "cross_offer_duplicate": {
         "answer": 47,
         "input": 165,
         "records": 5
       },
+      "dependency_hold": {
+        "answer": 2540,
+        "input": 1419,
+        "records": 29
+      },
       "duplicate_text": {
-        "answer": 962,
-        "input": 1763,
-        "records": 45
+        "answer": 983,
+        "input": 1790,
+        "records": 46
       },
       "lexical_hold": {
-        "answer": 522,
-        "input": 901,
-        "records": 13
+        "answer": 558,
+        "input": 979,
+        "records": 15
       },
       "outside_positive_subset": {
         "answer": 18106,
@@ -277,8 +299,8 @@
         "records": 903
       }
     },
-    "offered_content": 720289,
-    "shared_declarations": 7941,
+    "offered_content": 894340,
+    "shared_declarations": 9438,
     "unmeasured_held_domains": 2048,
     "unmeasured_held_extra": 4,
     "unmeasured_held_fields": 166,
@@ -287,11 +309,11 @@
     "unmeasured_held_long": 8,
     "unmeasured_held_mid": 150,
     "unmeasured_held_parallel": 507,
-    "unmeasured_held_released": 89,
+    "unmeasured_held_released": 203,
     "unmeasured_held_waves": 3020,
-    "verified_original": 8904
+    "verified_original": 10401
   },
-  "real_build_content_per_second": 520303,
+  "real_build_content_per_second": 560456,
   "register": "c29c90226cd97f51681a6805881c4d87c18880907aed5d7c1bf1e208a712ddcc",
   "release": false,
   "replay_rows_per_second": {
@@ -301,7 +323,7 @@
   "scoring": false,
   "screened": {
     "additional_register": "b5701eb326303a27d59fc2a0b526b722c1aa1b3f4f8ba9dca4ad77eeb82953b4",
-    "cohorts": 58,
+    "cohorts": 61,
     "diagnostic_only": 595,
     "distribution_register": "2d32a8e1886aa3c9efc37c60fab63e8e27d7f9a2b9c906c2d25586dc559204df",
     "domain_register": "6051596115fc1e5245c2a14cf3e8e7f9fcce45910e7ee359f5d96212d254404b",
@@ -317,18 +339,27 @@
     "mid_register": "c12f117a989089adef32b15d9ccac48d51c639e34274c142783a1c3133bd4cf1",
     "outcomes": {
       "context": 26,
-      "hold": 2575,
-      "screen_negative": 9374,
+      "hold": 2689,
+      "screen_negative": 10903,
       "target_overlap": 4297
     },
     "parallel_register": "e3db3d9fff3c03437743decc4597359049079e00229b761f1ad9e79b9b233b51",
     "pending_projection": 0,
-    "retained": 8599,
+    "release_volume": {
+      "15": "ed80aa7f6c7f3c40ba02707836f4241f45af3e8b031d205189af7bc7c0a59b42",
+      "16": "74d8e661ad74a675ce093fdf14cc30a0393ef173f22c4c2607c829a7cb81ac84"
+    },
+    "release_volume_cohorts": [
+      "tautexp",
+      "bhptscalebhpt",
+      "tautvolume"
+    ],
+    "retained": 10128,
     "review_revision": "b15795d8bd8e13e0ff4f4cccefb7f6962093323039c0e0d0b21d8b20bd9ca0d5",
     "wave_register": "2fbc014094e0301af21b5bffad7a8062786c0eb1a0cfdbcc28928301f0441b44"
   },
-  "shards": 210,
-  "snapshot": "fba7f64ed72f0719c85e9e712bf7441da2e257e65bba8e8876bf2c918e351ae1",
+  "shards": 218,
+  "snapshot": "3987130f74d45113b05c67bfd91e9c725e30fcad5eb303bdf462efaaa8e60c99",
   "streams": {
     "segment": {
       "answer": 138244,
@@ -338,19 +369,19 @@
     },
     "source": {
       "labels": 0,
-      "positions": 2557930,
-      "records": 32504
+      "positions": 2729357,
+      "records": 34001
     },
     "whole": {
-      "answer": 597690,
-      "distinct_answers": 15952,
-      "labels": 617675,
+      "answer": 659573,
+      "distinct_answers": 17421,
+      "labels": 681055,
       "max_answer_multiplicity": 941,
-      "positions": 1597339,
-      "records": 19985
+      "positions": 1771760,
+      "records": 21482
     }
   },
-  "structural_families": 44548,
+  "structural_families": 46045,
   "synthetic_teacher_jobs": 1,
   "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
   "training": false,

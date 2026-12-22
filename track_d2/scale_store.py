@@ -82,6 +82,9 @@ def paths(label):
             "jamesexperdosposa",
             "jamesexppivotgray",
             "tautology",
+            "tautexp",
+            "bhptscalebhpt",
+            "tautvolume",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")
