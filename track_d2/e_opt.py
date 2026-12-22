@@ -52,6 +52,83 @@ def evidence(mode):
         return dict(check=expected, matched=True, units=result.get("modules", 3520))
 
 
+def packing(mode, cores):
+    from . import scale_store as s, shards
+    import tempfile
+    import sqlite3
+    from unittest.mock import patch
+    from collections import Counter
+
+    pin = "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff"
+    require(int(os.environ["RAYON_NUM_THREADS"]) == cores)
+    with measure("frozen_inputs"):
+        m, offers = s.verified()
+        files = [s.BASE / "direct.jsonl", *(s.paths(k)[0] / "direct.jsonl" for k in offers)]
+        hashes = [m["records"], *(r["files"]["direct.jsonl"] for r in offers.values())]
+        parents = [s.screened_verify.CURRENT, *(r["pin"] for r in s.OFFERS.values())]
+        for label in (s.STAGED, s.FRESH):
+            f = s.private(s.ROOT / label / pin)
+            require(sha(f) == pin)
+        reference = json.loads(f.read_bytes())
+        config = reference["config"]
+        require(parents == reference["parents"] and config["tokenizer"] == m["tokenizer"])
+        require(config["controls"] == m["controls"] and config["separate_views"])
+        require(not config["training"] and not config["release"])
+        require(config["builder"] == sha(Path(s.__file__)) and config["loader"] == sha(Path(shards.__file__)))
+        tok = s.Tokenizer.from_file(str(s.BASE / "tokenizer.json"))
+    root = Path(tempfile.mkdtemp(prefix="eopt-", dir=s.ROOT))
+    cost = Counter()
+    connect = sqlite3.connect
+    batch = s.packed_batch
+
+    def elapsed(tag, t, c):
+        cost[tag + "_wall_s"] += time.perf_counter() - t
+        cost[tag + "_cpu_s"] += time.process_time() - c
+
+    class Meter(sqlite3.Connection):
+        def execute(self, sql, *args):
+            if not sql.startswith("insert or ignore into seen"):
+                return super().execute(sql, *args)
+            t, c = time.perf_counter(), time.process_time()
+            value = super().execute(sql, *args)
+            elapsed("dedup", t, c)
+            cost["attempts"] += 1
+            cost["duplicates"] += int(not value.rowcount)
+            return value
+
+    def timed_batch(*args):
+        t, c = time.perf_counter(), time.process_time()
+        items = list(batch(*args))
+        elapsed("bpe", t, c)
+        return iter(items)
+
+    def blocks(i, pos):
+        yield from s.stream(files[i], i, tok, m["controls"], pos)
+        require(sha(files[i]) == hashes[i])
+
+    def run(name, prefix):
+        cost.clear()
+        with measure(name):
+            digest, doc = shards.append(root, config, prefix, blocks, s.guard)
+        STAGES[name]["nested"] = dict(cost)
+        STAGES[name]["store_B"] = sum(f.stat().st_size for f in root.iterdir())
+        return digest, doc
+
+    with patch.object(sqlite3, "connect", lambda *a, **kw: connect(*a, **kw, factory=Meter)), \
+            patch.object(s, "packed_batch", timed_batch):
+        if mode == "append":
+            run("prefix", parents[:s.REGISTRY["previous_parents"]])
+        digest, doc = run(mode, parents)
+        require(digest == pin and doc == reference)
+        digest2, doc2 = run("unchanged", parents)
+        require(digest2 == digest and doc2 == doc and not cost)
+    with measure("readback"):
+        totals = s.verify_read(root, digest, doc)
+        s.guard()
+    return dict(snapshot=digest, parents=len(parents), chunks=len(doc["chunks"]),
+                roles=totals, exact=True)
+
+
 def tests():
     import unittest
     with measure("tests"):
@@ -71,6 +148,8 @@ def main():
     with reserve("eo_" + mode, seconds + 3, cores):
         if mode in {"rights", "closureg", "closuren"}:
             result = evidence(mode)
+        elif mode in {"append", "fresh", "parallel"}:
+            result = packing(mode, cores)
         elif mode == "tests":
             result = tests()
         else:
