@@ -97,6 +97,15 @@ def snapshot():
         if native87.PRIVATE.is_dir() and (native87.PRIVATE / "runtime87.json").is_file():
             unit.update(replay88.observe(key))
         result["replay88" + key] = unit
+    from . import owner91
+    for key in ("g", "n"):
+        first = service("owner91" + key)
+        second = service("owner91x" + key)
+        unit = first if first["state"] == "active" else second
+        unit["initial_state"] = first["state"]
+        if native87.PRIVATE.is_dir() and (native87.PRIVATE / "runtime87.json").is_file():
+            unit.update(owner91.observe(key))
+        result["owner91" + key] = unit
     return result
 
 
