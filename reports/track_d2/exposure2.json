@@ -1718,6 +1718,23 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "axelresearchwide": {
+      "receipt": "6256bec089a22ed27878a9220451d0e1be380f734d8646c863b7de0f4aabc418",
+      "candidate": "90a2ad327254add90098fccbaf6793e720105816409fa2270f0acfebbd0c017a",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 4252,
+          "screen_negative": 333,
+          "target_overlap": 1
+        }
+      },
+      "negative_families": 333,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -2079,6 +2096,9 @@
     },
     "additional98": {
       "proof_supervision": 5
+    },
+    "additional99": {
+      "proof_supervision": 333
     },
     "base": {
       "formal_lm": 24563,
@@ -5355,6 +5375,50 @@
       "end_utc": "2026-12-22T10:10:09+00:00",
       "exit": 0,
       "audit": "16c85a790c21f0185255a58346daa7c364351ae49d0e8ae29078409c361ee5d8",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "axelresearchwide_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T12:08:36+00:00",
+      "end_utc": "2026-12-22T12:08:43+00:00",
+      "exit": 0,
+      "audit": "2da9167d91f79bef2a71a0411338cf7a3e86ceaa0b3f64fd184cc9f5f435e906",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "axelresearchwide_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T12:08:43+00:00",
+      "end_utc": "2026-12-22T12:09:06+00:00",
+      "exit": 0,
+      "audit": "4d0a61b15326cec67934ea8c0921d7a5055cf27c0d8d3e4e98d183969e320e60",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "seventynine_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T12:09:06+00:00",
+      "end_utc": "2026-12-22T12:09:11+00:00",
+      "exit": 0,
+      "audit": "2166909526c08ebe3c91ad6b64175372d43bed35a5ad4db12f65cf63deedd0fe",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "seventynine_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T12:09:06+00:00",
+      "end_utc": "2026-12-22T12:09:11+00:00",
+      "exit": 0,
+      "audit": "800d3aff6fea7d56d16ceef27a1c62c4e8a94bf6682aace94c601905f367021b",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []

@@ -1,6 +1,12 @@
 # Formal data supply and processing capacity
 
-22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/cc3f7ff/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/7ae6163/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
+
+## 22 December 2026 · ExactOverlaps
+
+**5c7bdc6b** contains 3,825,039 formal content positions in 39,628 source records, 51,606 structural families and 27,043 whole proofs with 22,937 distinct answers. The 195 new original-environment proofs add 22,393 dense positions and 11,750 answer positions. All 195 answers and structural types are new by the current keys. These keys do not establish independent mathematical topics.
+
+Count the 1,949,508 E dense positions shared with 14,999 proofs once. The separate 66 source definitions still contribute 3,087 positions and zero proof labels. Whole supervision totals 1,350,003 answer positions before EOS and 1,377,046 labels including EOS. No new transitions or teacher contributions. Gap to 10M is 6,174,961 positions. The [forecasts](supply.json) condition on future throughput. A single project extension gives no stable daily rate.
 
 ## 22 December 2026 · 09:46 UTC · Geometry definitions
 

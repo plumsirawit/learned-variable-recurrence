@@ -142,6 +142,9 @@ def paths(label):
             "privaterecovergeometryvolume",
             "infinitarynative",
             "differentialbreadth",
+            "axeloverlapsexpansion",
+            "axeloverlapsvolume",
+            "axeloverlapswide",
         )
     )
     return (E / f"admit_{label}_c", E / f"admit_{label}_d")

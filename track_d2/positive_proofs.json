@@ -1,5 +1,5 @@
 {
-  "consumer": "cc3f7fff8e030057837b97546efd7d897c14250c9315dda9350a4aee996ba249",
+  "consumer": "7ae6163fb575e9822bf3482757bdfbe1763e813463eebcc0d617f4fbab94a0f5",
   "offers": {
     "init": {
       "key": "original_proof_01",
@@ -790,12 +790,42 @@
       "key": "source_geometrydefinitionsvolume",
       "commitment": "6b52174d525e8a54ec6f1d63fdbeb08790855796e10f07b2d2df1583dd27b5ea",
       "pin": "29b80422ee8947b3125a5bb1a1aa4afd434afe7e5c33632c7d23b7e373876ef3"
+    },
+    "axeloverlapsexpansion": {
+      "key": "proof_axeloverlapsexpansion",
+      "commitment": "b292a6dbf99575ca044cd1f4c4ffcc617897222c8b83fb500e0052ed2b2b1c31",
+      "pin": "940e3de9418a3c3b7012f021e30c3e50229da5c3831eda38de71443d50712a9c"
+    },
+    "axeloverlapsvolume": {
+      "key": "proof_axeloverlapsvolume",
+      "commitment": "c662cb67c49232b041b54e61ab38d38d36d44f1666963efb4612cd35c8fe7357",
+      "pin": "bfcf3656b1dcdf0b8a60421afce10535ad4ab23d671c21b64720ae1000c8c078"
+    },
+    "axeloverlapswide": {
+      "key": "proof_axeloverlapswide",
+      "commitment": "cb22f450a0e31ab055e6d8cc3876ea8ff47bf3895a7ff4fc5604f6390000df98",
+      "pin": "aa74ec5c2f262fd68f45523a26a4856dd16314f2be64af0ec73bc0bcc25002ef"
+    },
+    "source_axeloverlapsexpansion": {
+      "key": "source_axeloverlapsexpansion",
+      "commitment": "236833978619181633ee7db0052568bba4064faf88550ec3192bd1d9feef90a9",
+      "pin": "5ccda6bc4c38491d440585a0e1f80c481b193e1438f61373e4cc2d8fb28597af"
+    },
+    "source_axeloverlapsvolume": {
+      "key": "source_axeloverlapsvolume",
+      "commitment": "5326ac836278dfd7565cd69c53bc77e99db97d4fe22e352cac9a17511149949a",
+      "pin": "ff17b2e7e1ffab27a894e0e21f5cc0f5862592c5238f9f536da7f80d2cb495ee"
+    },
+    "source_axeloverlapswide": {
+      "key": "source_axeloverlapswide",
+      "commitment": "927c8ba1c79761221449bebe9949d96ca2af444f3054c881175e546d25d89a9d",
+      "pin": "173b6c9511f31af89a5140ae2564b50d45ac307ffe4c08d98654f87be07584b8"
     }
   },
-  "previous_parents": 157,
-  "previous_prefix": "ab297ba0e82e8e09163549e5c0d5f8e55c7cdef6012013646240abd78f0428cf",
+  "previous_parents": 159,
+  "previous_prefix": "37d47d94838098e7fbb3c43547617cc4a83f4def1343c2c7c5035fddb1c9340c",
   "stores": [
-    "scale_au",
-    "scale_av"
+    "scale_aw",
+    "scale_ax"
   ]
 }

@@ -1,3 +1,10 @@
+## 22 December 2026 · After ExactOverlaps
+
+1. Preserve [5c7bdc6b](lineage.json). All five screening28 grant pairs matched and both ExactOverlaps builds passed. Keep original 4.29 proof supervision distinct from portable 4.37 targets.
+2. Resume the bounded MathResearch verification from its exact build receipt. For matched dependencies, run two prefix replays and a separate ownership readback. Audit that project's own dependency grants before exporting anything. Follow up on the 333 further screening29 selections separately.
+3. Resolve the missing Foundation dependency and check the Metamath and arithmetic port provenance before replays. Keep definition-only type and value checks separate. No credit for pending proposals, including the earlier 183 MIT and 44 Foundation definitions.
+4. Keep synthetic work separate and require incremental verified yield over the symbolic baseline before increasing teacher compute. The [matched comparison](PROGRESSIVE.md) remains a design.
+
 ## 22 December 2026 · Native 4.29 replay
 
 1. Use [E expansion78](https://github.com/plumsirawit/learned-variable-recurrence/blob/4db4347/reports/track_e/expansion78.json) for original source and runtime pins. Check imports and source restrictions before the native build. Reconstruct the dependencies of the 140 selected ExactOverlaps declarations first. Compare locally compiled ownership, original command offsets and types, accepted axioms and F2. Keep the proof and source roles distinct.
