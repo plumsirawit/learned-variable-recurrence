@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 04:54 CET: Heartbeat 04:55: idle; nothing running or queued; no director messages in git. Everything since C0 is reported (03:00 daily summary) and backed up.
 - 2026-12-22 03:54 CET: Heartbeat 03:55: nothing running or queued; all Science v2 lines since C0 reported and closed (see the 03:00 daily summary). No director messages in git. The GPU is in use by another user (dquell); untouched. No new compute planned without direction, since the reservation ends today.
 - 2026-12-22 02:56 CET: **Daily summary 21–22 Dec (03:00).** GPU use since C0, about 7.5 GPU-h:
 - Denoising pilot: mixed / negative, 0.56 GPU-h.
