@@ -1,3 +1,7 @@
+## 22 December 2026 · Concurrent D2 and Track F
+
+The director authorized [synthetic formal mathematics](../track_f/PLAN.md) on this branch alongside D2 and external Track E integration. Start with bounded constructive and symbolic comparisons. Measure incremental value before expanding eligible local teacher inference. Split generator families before rendering. Keep generation entirely independent from custody and rejection information. Maintain separate provenance, costs and admission for synthetic outputs. GREEN, strict F2, existing CPU and GPU ceilings, deadlines, STOPs, unchanged scheduler and historical evidence apply. No student training, scoring, release, paid work or new agents.
+
 ## 22 December 2026 · 00:41 UTC · Receive corrections
 
 The private scratch handshake passed. Check the next published transport digest, validate the seven replacements against frozen quarantine evidence, then repeat the ordinary admission checks. Process the separate grant pair independently. [Consumer preflight](https://github.com/plumsirawit/learned-variable-recurrence/blob/f562b45/reports/track_e/TRANSPORT.md). Retry direct transfer only after an identity becomes available to the scheduled runtime.

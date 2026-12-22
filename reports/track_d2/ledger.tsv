@@ -564,3 +564,23 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T00:39:08+00:00	corrections-tests	1.57	1.56	0	46 E tests passed
 2026-12-22T00:40:45+00:00	corrections-fixture	3.00	3.00	0	Conservative allowance for additional synthetic recovery test run
 2026-12-22T00:40:48+00:00	corrections-suite	1.62	1.61	0	47 E tests passed including bad final pin and recovery
+2026-12-22T00:44:17+00:00	custody-parringsa_a	1.74	21.92	0	intake complete, eight-core ceiling plus one second
+2026-12-22T00:44:17+00:00	custody-parnumbersa_a	1.77	22.17	0	intake complete, eight-core ceiling plus one second
+2026-12-22T00:44:17+00:00	custody-parnumbersb_a	1.79	22.31	0	intake complete, eight-core ceiling plus one second
+2026-12-22T00:44:28+00:00	custody-parringsa_result	10.74	93.96	0	compare complete, eight-core ceiling plus one second
+2026-12-22T00:44:28+00:00	custody-parnumbersa_result	10.77	94.16	0	compare complete, eight-core ceiling plus one second
+2026-12-22T00:44:28+00:00	custody-parnumbersb_result	10.78	94.24	0	compare complete, eight-core ceiling plus one second
+2026-12-22T00:44:30+00:00	custody-parlineara_a	1.74	21.94	0	intake complete, eight-core ceiling plus one second
+2026-12-22T00:44:30+00:00	custody-parringsb_a	1.77	22.15	0	intake complete, eight-core ceiling plus one second
+2026-12-22T00:44:30+00:00	custody-parlinearb_a	1.77	22.14	0	intake complete, eight-core ceiling plus one second
+2026-12-22T00:44:40+00:00	custody-parringsb_result	10.74	93.95	0	compare complete, eight-core ceiling plus one second
+2026-12-22T00:44:40+00:00	custody-parlinearb_result	10.77	94.19	0	compare complete, eight-core ceiling plus one second
+2026-12-22T00:44:42+00:00	custody-parlineara_result	12.79	110.29	0	compare complete, eight-core ceiling plus one second
+2026-12-22T00:44:45+00:00	custody-fiftyone_b	2.74	29.90	0	selection complete, eight-core ceiling plus one second
+2026-12-22T00:44:45+00:00	custody-fiftyone_a	2.77	30.14	0	selection complete, eight-core ceiling plus one second
+2026-12-22T00:43:39+00:00	scratch18	0.37	0.35	0	Three scratch shipments, 139386 bytes, 15 objects
+2026-12-22T00:44:00+00:00	recover18	0.24	0.23	0	Receipt writer attribute failure then verified restart
+2026-12-22T00:44:10+00:00	stage18	0.86	0.85	0	558 validated descriptors
+2026-12-22T00:45:16+00:00	parallel18-ab	1.79	3.60	0	Blocked namespace isolation twice, no credit
+2026-12-22T00:45:45+00:00	parallel18-cd	10.70	170.64	0	Two 8-core upper bounds. Identical 51 verified receipts, unregistered pin refused
+2026-12-22T00:45:53+00:00	parallel18-pinned	1.40	2.77	0	Reconciled pinned pair, 3664 positions pending grants

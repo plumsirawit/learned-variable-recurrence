@@ -1,3 +1,7 @@
+## 22 December 2026 · Concurrent D2 and Track F
+
+The director authorized [synthetic formal mathematics](reports/track_f/PLAN.md) on this branch alongside D2 and external Track E integration. Start with bounded constructive and symbolic comparisons. Measure incremental value before expanding eligible local teacher inference. Split generator families before rendering. Keep generation entirely independent from custody and rejection information. Maintain separate provenance, costs and admission for synthetic outputs. GREEN, strict F2, existing CPU and GPU ceilings, deadlines, STOPs, unchanged scheduler and historical evidence apply. No student training, scoring, release, paid work or new agents.
+
 ## 21 December 2026 · Frozen corpus verification and repacking renewed
 
 The owner renewed frozen-corpus verification and repacking for the existing reservation only. [Current supply](reports/track_d2/SUPPLY.md) and the [reproduction procedure](track_d2/README.md) apply. Use the reservation guard with the 30 December 22:55 UTC ceiling or earlier stop. Keep the 21 December job cutoffs, cumulative ledger, STOPs and revocations intact. Revalidate both frozen v7 copies and every E role grant, compare staged and fresh builds, and use new immutable destinations for changed inputs. No training, new fit, protected scoring, release, scheduler changes or revival of expired jobs.
