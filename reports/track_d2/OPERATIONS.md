@@ -1,3 +1,7 @@
+## 22 December 2026 · 00:41 UTC · Scratch route open
+
+The producer's independently published metadata digest bound the full response SHA-256. It matched the private reply and the challenge echo was byte-identical. Requested a correction to a separate truncated summary digest. [Receipt and protocol](https://github.com/plumsirawit/learned-variable-recurrence/blob/f562b45/reports/track_e/TRANSPORT.md). Accept only bounded deliveries with published pins through the guarded receiver. Keep direct SCP disabled until an approved identity is available and a fresh strict probe passes. The failed attempt received zero bytes. Preserve all originals. The compute allocation and scheduler are unchanged.
+
 ## 22 December 2026 · Director transport intervention
 
 The existing client configuration matched the host key but the session offered zero public keys. Noninteractive SSH returned 255. No interactive fallback. Both configured file-based identities and a visible authentication agent were absent. Owner action for direct SCP is to make an approved identity available to this same runtime, including scheduled turns. Verify strict batch login before the synthetic SCP probe. Existing host trust must remain unchanged.

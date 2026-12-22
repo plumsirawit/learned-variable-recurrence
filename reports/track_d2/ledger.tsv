@@ -559,3 +559,8 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T00:33:29+00:00	transfer-e-tests	1.56	1.56	0	44 tests passed including simulated SCP fingerprint mismatch
 2026-12-22T00:34:29+00:00	transfer-stage-tests	1.56	1.56	0	44 tests passed including repeated preflight staging
 2026-12-22T00:35:28+00:00	transfer-guard	0.18	0.17	0	Guarded synthetic fixture round trip and restart. No real admission
+2026-12-22T00:37:57+00:00	transport-echo	0.12	0.11	0	Guarded 4096-byte challenge and independent reply verified on private shared scratch
+2026-12-22T00:38:05+00:00	transport-scp	0.28	0.20	0	Direct probe failed with exit 1, zero bytes received
+2026-12-22T00:39:08+00:00	corrections-tests	1.57	1.56	0	46 E tests passed
+2026-12-22T00:40:45+00:00	corrections-fixture	3.00	3.00	0	Conservative allowance for additional synthetic recovery test run
+2026-12-22T00:40:48+00:00	corrections-suite	1.62	1.61	0	47 E tests passed including bad final pin and recovery

@@ -1,3 +1,7 @@
+## 22 December 2026 · 00:41 UTC · Receive corrections
+
+The private scratch handshake passed. Check the next published transport digest, validate the seven replacements against frozen quarantine evidence, then repeat the ordinary admission checks. Process the separate grant pair independently. [Consumer preflight](https://github.com/plumsirawit/learned-variable-recurrence/blob/f562b45/reports/track_e/TRANSPORT.md). Retry direct transfer only after an identity becomes available to the scheduled runtime.
+
 ## 22 December 2026 · Transfer priority
 
 Verify the peer reply under the [guarded procedure](../../track_d2/README.md). Prefer direct SCP when noninteractive authentication and the direct checksum probe succeed. Use the verified shared route for compact immutable transit if necessary. No new home staging. Continue [pending admission work](STATUS.md) separately from user authentication. Keep source samples out of the student lineage pending individual rights, verification and screening.
