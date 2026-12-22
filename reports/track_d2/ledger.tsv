@@ -1726,3 +1726,13 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T22:29:22+00:00	eo_igscope3	1.88	4	0	completed, 2-core ceiling rounded up
 2026-12-22T22:29:32+00:00	eo_igscope4	1.87	4	0	completed, 2-core ceiling rounded up
 2026-12-22T22:29:59+00:00	eo_igverify37	2.45	6	0	completed, 2-core ceiling rounded up
+2026-12-22T22:37:53+00:00	pc_chrono_history	1.05	4	0	completed, 2-core ceiling rounded up
+2026-12-22T22:39:31+00:00	pc_fulltree1	31.03	64	0	completed, 2-core ceiling rounded up
+2026-12-22T22:39:36+00:00	pc_same_lock_source	9.30	20	0	completed, 2-core ceiling rounded up
+2026-12-22T22:40:53+00:00	pc_chronology1	0.76	8	0	failed, 8-core ceiling rounded up
+2026-12-22T22:41:47+00:00	pc_chronology2	24.65	200	0	completed, 8-core ceiling rounded up
+2026-12-22T22:42:55+00:00	pc_tree_v2_verify	0.02	2	0	completed, 2-core ceiling rounded up
+2026-12-22T22:43:21+00:00	eo_h9packets	0.53	2	0	completed, 2-core ceiling rounded up
+2026-12-22T22:44:08+00:00	eo_h9fresh	15.39	32	0	failed, 2-core ceiling rounded up
+2026-12-22T22:45:07+00:00	pc_format_accounting	90	2	0	Late charge, formatting and pool shutdown, wall approximate, 1.16 measured CPU-s rounded up
+2026-12-22T22:46:15+00:00	eo_h9fresh2	80.05	162	0	completed, 2-core ceiling rounded up

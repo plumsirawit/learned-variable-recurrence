@@ -1,0 +1,16 @@
+{
+  "base": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "base_distinct_parsed_signatures": 161689,
+  "base_files_with_parse_diagnostics": 3990,
+  "commits": 135,
+  "evaluation_grants": 0,
+  "first_seen_since_base": 839,
+  "manifest": "118a320bc5a652bef7f19537c4c923a87dfe9963de23898a00255f6fef4a5e4b",
+  "modules": 148,
+  "parser": "4d9018104d0e5026fafd73080804ec3f062daaf8dbee83bb96b4a2d7afafa735",
+  "present_at_end": 831,
+  "scoring": false,
+  "single_occurrence_clean_same_path": 520,
+  "source_blobs": 10278,
+  "through": "81afe3a0946c01d15986110352287a067ed4f2e4"
+}

@@ -1,0 +1,75 @@
+{
+  "admitted": 0,
+  "chronology": {
+    "observed": {
+      "added": 65,
+      "commits": 488,
+      "modified": 8169,
+      "removed": 22,
+      "revision": "e5333192b6c8110bea3536856946caecd04f2065",
+      "total": 8786
+    },
+    "same_lean": {
+      "added": 42,
+      "commits": 287,
+      "modified": 4876,
+      "removed": 0,
+      "revision": "e06742a856ec7fa2ad4378f30e32e500e9015b08",
+      "total": 8785
+    },
+    "same_lock": {
+      "added": 19,
+      "commits": 135,
+      "modified": 1356,
+      "removed": 0,
+      "revision": "81afe3a0946c01d15986110352287a067ed4f2e4",
+      "total": 8762
+    }
+  },
+  "counts": {
+    "comments_changed": 201,
+    "length_ok": 235464,
+    "lexical_hold": 32604,
+    "position_hold": 23259,
+    "source_bytes": 100993759,
+    "steps": 244515
+  },
+  "declaration_locators": 49772,
+  "distinct_goals": 177464,
+  "distinct_pairs": 178504,
+  "distinct_tactics": 111556,
+  "files": 8743,
+  "goals_over_1200": 2258,
+  "local_traces": 3760,
+  "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "missing_traces": 4983,
+  "payload_bytes": 67396692,
+  "pilot_order": {
+    "numpy": "2.3.5",
+    "order": "PCG64(seed*1000+p), p=1..4, stable length sort within 64",
+    "seeds": {
+      "1": {
+        "dropped": 4,
+        "full64": 822519872,
+        "micro8": 287909328,
+        "nonpad": 236234326,
+        "sha256": "57eb49d59c3f1e8100af3ba36c84f92f285e4d2660b8dbcae734ad15a60c0bb4",
+        "steps": 11225,
+        "supervised": 23798779
+      },
+      "2": {
+        "dropped": 4,
+        "full64": 822092672,
+        "micro8": 287834576,
+        "nonpad": 236233724,
+        "sha256": "bb723c8a1dfd8f0d56fd02bf449309038172d4c8d6d5669ae8228e422a036e08",
+        "steps": 11225,
+        "supervised": 23798772
+      }
+    }
+  },
+  "preliminary_pairs": 179601,
+  "source_manifest": "e7bde639d4349e71bc2229f50dfd14608c23d360576b208c4799c132b960ad3c",
+  "untruncated_chars": 59694699,
+  "uses": []
+}
