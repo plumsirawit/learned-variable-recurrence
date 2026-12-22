@@ -107,3 +107,18 @@ Read [c67fc62](https://github.com/plumsirawit/learned-variable-recurrence/blob/c
 The four_pass section is authoritative for this simulation. Historical one-pass shuffle fields remain descriptive. The 317 padded positions per draw here do not predict the complete supply. Sixteen tests passed, including suffix identity at every update of five small non-divisible and divisible lengths. No model fit. The main tree still lacks portable tiny tensors for independent numerical parity.
 
 **Search decision.** Retain the director's two paired search seeds. Proposed IDs 11 and 12. Science recommends four. At the previous fit sensitivity of 38.67 GPU-hours plus six for preparation, 48 searches must average at most 1.57 GPU-hours each even before further overhead. The earlier 16 CPU-hour allowance per search would alone consume 768 CPU-hours. Measure decode and Lean separately before considering this expansion. Keep prefix counts conditional on identical RNG, hardware, clocks and replay. Do not pool a divergent prefix. No protected scoring.
+
+## 22 December 18:43 UTC · Science numerical fixture gate passed
+
+[Science 20d52e9](https://github.com/plumsirawit/learned-variable-recurrence/blob/20d52e9/reports/handoff/science_to_engineering/2026-12-22_programme_c_answers.md) confirmed 1,200 goal characters, raw tactic length before stripping, verbatim goals, retained repeats, one-based PCG64 passes, the final partial batch rule, stable sorting within 64, eight-row microbatches, global supervised-token normalization and checkpoint boundaries. Keep four passes if supply is reduced. The 223,321 figure remains an upper bound. Neither swart nor Ribeiro located the historical allocation lists. No expansion past the safe frontier on that basis.
+
+[Local comparison](../../../track_d2/programme_c/fixture.py) used pinned synthetic JSON only. Verified the manifest and every input digest. No fetched Python executed, no historical alphabet or weights, no optimizer or student update. Reproduce with `track_d2.programme_c.fixture.run()` on CPU under the preparation budget guard. Model source SHA-256 3a34f20ea7c50ef295c4eee8a3003227007d5b5b50cf485db62bcf29606796b8. Reference torch 2.15, local 2.16. [Results](fixture.json) cover four tiny layouts using the local production forward, 32-wide with two heads and FFN 64. All nine loader cases matched, including four required drops. IDs, prompt lengths and G4 mask matched exactly.
+
+| Across layouts | Largest absolute difference | Limit |
+|---|---:|---:|
+| Forward logits with gradients | 1.49e-7 | 1e-5 |
+| Evaluation logits | 1.79e-7 | 1e-5 |
+| Parameter gradients | 2.98e-7 | 1e-5 |
+| Cross-entropy | 2.39e-7 | 1e-6 |
+
+R-LN used four iterations for gradient comparison. The fixed deployment path used three in evaluation. The diagnostic depths one and six used the explicit depth path with gradients disabled. This closes the FP32 CPU fixture comparison. GPU precision, decoding, multi-goal formatting equivalence, fresh-process recovery and eligibility remain separate gates. Keep two paired search seeds pending the director's decision. Larger budgets yielding smaller prefixes do not make larger runs free. Estimate from measured total expansions and paired seed count before requesting a change.
