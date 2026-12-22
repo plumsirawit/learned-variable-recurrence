@@ -114,6 +114,17 @@ def run(task, label, *args):
                 mounts.append((private(f / item), "/" + kind + "/" + item))
     elif task == "selection" and len(args) >= 3:
         tags = ["base", "init", "range"] + ["additional" + str(i) for i in range(len(args) - 3)]
+        if len(args) > 114:
+            from .custody.external import AMENDMENT
+            prev = private(Z / "audit/ninety_a.end")
+            if (sha(prev) != "e099f38e97e36d89211c8dd19d670210fd0c4c714096d81e8026d4675c827525"
+                    or list(args[:114]) != json.loads(prev.read_bytes())["args"]):
+                raise ValueError("unbound prefix")
+            supplement = private(Z / "work/h9reuse1")
+            if sha(private(supplement / "receipt.json")) != AMENDMENT:
+                raise ValueError("unbound supplement")
+            for file in ["receipt.json", *(f"positive{i}.json" for i in range(8))]:
+                mounts.append((private(supplement / file), "/amendment/" + file))
         (dest / "tags").write_bytes(json.dumps(tags).encode())
         for label0, who in zip(args, tags):
             audit = json.loads((Z / "audit" / (label0 + ".end")).read_bytes())

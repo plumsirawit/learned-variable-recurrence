@@ -67,6 +67,10 @@ def register(private_root, guard, previous, current, labels, number, output, exp
             require(sha(private(old / name)) == digest)
     log = json.loads(exposure.read_bytes())
     require(log["selection"] == prior["counts"])
+    if len(aa["args"]) > 114:
+        from .custody.external import AMENDMENT
+        require(doc["amendment"] == AMENDMENT)
+        log["ordinary_library_amendment"] = dict(receipt=AMENDMENT, exposure="e_opt/reuse1.json")
     notes = [an, bn]
     result = {}
     for i, label in enumerate(labels, start):
@@ -111,6 +115,10 @@ def register(private_root, guard, previous, current, labels, number, output, exp
             retained=doc["counts"][slot].get("proof_supervision", 0),
             uses=[],
         )
+        if "reference_policy" in receipt:
+            from .custody.external import POLICY
+            require(receipt["reference_policy"] == POLICY)
+            log["results"][label]["reference_policy"] = entry["reference_policy"] = POLICY
         require(len(screen_subset.load(src, a / path, entry)) == entry["retained"])
         immutable(private(private_root / "screening2") / path, (a / path).read_bytes())
         # A failed staging attempt may require a fresh private audit label.

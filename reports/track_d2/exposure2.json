@@ -1912,6 +1912,74 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "infogeometryexpansion0": {
+      "receipt": "f1e70fe93147142b8bf05bce205bc3236da9b4a06ef8a021febb5443f0153a30",
+      "candidate": "88c4dae463c5261801770ee4b72cc643c2ce9b747176e0a7b50a51b2b604f64c",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 54,
+          "screen_negative": 1216
+        }
+      },
+      "negative_families": 1216,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": [],
+      "reference_policy": "external-mathlib-reference/1"
+    },
+    "infogeometryexpansion1": {
+      "receipt": "eeb64d8b636a16717f100b7ba28fac2ee191249ff9bdd70d325a5734eee99b03",
+      "candidate": "3854cc48274cb20a3c3a75f2139a89dfa9fa7e6e8c2cef2136009e6af4865be7",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 63,
+          "screen_negative": 1206
+        }
+      },
+      "negative_families": 1206,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": [],
+      "reference_policy": "external-mathlib-reference/1"
+    },
+    "infogeometryexpansion2": {
+      "receipt": "f0c3d6cbf44d4785411dfec6966076b5cd493c1e6429426298be8b4a9f9531b8",
+      "candidate": "8cd2776b6b1af43347da9583d11368f30442cfe0f1538292d61295ae1e1b855a",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 65,
+          "screen_negative": 1204
+        }
+      },
+      "negative_families": 1204,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": [],
+      "reference_policy": "external-mathlib-reference/1"
+    },
+    "infogeometryexpansion3": {
+      "receipt": "39b758e3f8df1e9ab9ff449479f8697d421e6ff22e239628f258e7281ea4658e",
+      "candidate": "7f848c13c5e3d39deeecff45830e45e5e602ed93a42953a44245bdd204504b86",
+      "audit_families": 300,
+      "audit_members": 300,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 69,
+          "screen_negative": 1200
+        }
+      },
+      "negative_families": 1200,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": [],
+      "reference_policy": "external-mathlib-reference/1"
     }
   },
   "selection": {
@@ -1965,6 +2033,18 @@
     },
     "additional110": {
       "proof_supervision": 108
+    },
+    "additional111": {
+      "proof_supervision": 1216
+    },
+    "additional112": {
+      "proof_supervision": 1206
+    },
+    "additional113": {
+      "proof_supervision": 1204
+    },
+    "additional114": {
+      "proof_supervision": 1200
     },
     "additional12": {
       "all_base_matches": 113,
@@ -6083,6 +6163,116 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    {
+      "job": "infogeometryexpansion0_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T22:27:26+00:00",
+      "end_utc": "2026-12-22T22:27:29+00:00",
+      "exit": 0,
+      "audit": "10dc5712f1c06d22ba0cbdd312732483f37c2702c6e4bf127d2dfae542493935",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "infogeometryexpansion1_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T22:27:26+00:00",
+      "end_utc": "2026-12-22T22:27:28+00:00",
+      "exit": 0,
+      "audit": "d1c17df95144119d9f0204f3b8a5e59c1a67daf094a994871345e4305e1fc5b2",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "infogeometryexpansion2_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T22:27:26+00:00",
+      "end_utc": "2026-12-22T22:27:29+00:00",
+      "exit": 0,
+      "audit": "b5ca1da4e9a93195c0e25c58367844b86b08dcf9a99d1493d4d0435a7d5fea8a",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "infogeometryexpansion3_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T22:27:26+00:00",
+      "end_utc": "2026-12-22T22:27:29+00:00",
+      "exit": 0,
+      "audit": "52eb6a1b3867f23f7c10874cda12e47084ff05032f16d37c7534a696d15b1712",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "infogeometryexpansion1_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T22:27:28+00:00",
+      "end_utc": "2026-12-22T22:27:44+00:00",
+      "exit": 0,
+      "audit": "3c3ab4edb62e60e6ff5f59f1b4a31fd3d09d6084fd623f0195c9c8817d09d0c7",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "infogeometryexpansion0_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T22:27:29+00:00",
+      "end_utc": "2026-12-22T22:27:45+00:00",
+      "exit": 0,
+      "audit": "099b57fa7594b9afc2699b72010d5f936cb2a98110f3bf7f697bd5591fc68f2a",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "infogeometryexpansion2_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T22:27:29+00:00",
+      "end_utc": "2026-12-22T22:27:45+00:00",
+      "exit": 0,
+      "audit": "ea06bde3aa0abac98d2c277300daaad5f58a4105de94a1bf549768ca0aedcd30",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "infogeometryexpansion3_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T22:27:29+00:00",
+      "end_utc": "2026-12-22T22:27:45+00:00",
+      "exit": 0,
+      "audit": "f4eea1aa77e7d65737be7ef3ee6d2d6a8b51022616716555c3e67444a6527039",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "ninetyone_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T22:27:50+00:00",
+      "end_utc": "2026-12-22T22:27:55+00:00",
+      "exit": 0,
+      "audit": "93d76bb524fd13120e1ce4e32927673c57f3ccdf71d187f3b7f583a5109f1dcb",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "ninetyone_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T22:27:50+00:00",
+      "end_utc": "2026-12-22T22:27:55+00:00",
+      "exit": 0,
+      "audit": "7e9d6a2984dd3629ef788b9d8062dcc215e0581e5c7866e08745838706589353",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   ],
   "synthetic_first": {
@@ -6271,5 +6461,9 @@
     "scoring": false,
     "manual_pairs": 0,
     "uses": []
+  },
+  "ordinary_library_amendment": {
+    "receipt": "0f147fc9e92cfaa4240de138a684177d7c4b2e88a723c9b42adb30d00d9de74a",
+    "exposure": "e_opt/reuse1.json"
   }
 }

@@ -24,3 +24,19 @@ class Reuse(TestCase):
         for tags, hits in (("",{"lib"}),("X",{"lib"}),("P",{"other"}),("P",set())):
             with self.assertRaises(ValueError):
                 classify(self.row, tags, Counter(type=8), hits)
+
+    def test_reviewed_scope_only(self):
+        from .custody.external import INDEX, POLICY, targets
+        old = [self.row]
+        cand = dict(manifest="a", source_revisions={"lib":"rev"},
+                    loader="69f33021363ef1105bec540a25009e03149f9e3dcd14da8ec0644b0151b07b98")
+        approved = {"a":cand["source_revisions"]}
+        self.assertEqual(targets(cand, old, INDEX, {}), (old,{}))
+        out, meta = targets(cand, old, INDEX, approved)
+        self.assertEqual(out[0]["names"], ["self"])
+        self.assertEqual(old[0]["names"], ["self","lib"])
+        self.assertEqual(meta["reference_policy"], POLICY)
+        for rows, index, approvals in ((old, "wrong", approved), (old,INDEX,{"a":{}}),
+                                       ([dict(self.row,names=[])],INDEX,approved)):
+            with self.assertRaises(ValueError):
+                targets(cand, rows, index, approvals)

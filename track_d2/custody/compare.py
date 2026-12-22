@@ -133,6 +133,7 @@ def dispositions(rows, flags):
 
 
 def main():
+    from external import targets
     root = Path("/index")
     src = Path("/candidates")
     ext = Path("/extra")
@@ -159,6 +160,7 @@ def main():
         raise ValueError("projection")
     if Path("/input").exists() or Path("/math.git").exists() or Path("/offer").exists():
         raise ValueError("separation")
+    rows, policy = targets(cand, rows, h(bench), json.loads(Path("/app/external.json").read_bytes()))
     flags = [Counter() for _ in rows]
     sizes = {}
     with open("referrals", "xb") as details:
@@ -191,6 +193,7 @@ def main():
     finish(
         dict(
             schema="screen-result/2",
+            **policy,
             candidate=cand["manifest"],
             binding=cand["binding"],
             index=h(bench),

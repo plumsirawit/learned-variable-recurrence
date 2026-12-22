@@ -8,11 +8,21 @@ from collections import Counter
 sys.path.insert(0, "/app")
 from features import file_hash, h, encode, finish
 
+from external import amendments, AMENDMENT
+
+tags = json.loads(Path("tags").read_bytes())
+pending = amendments(Path("/amendment"), file_hash) if len(tags) > 114 else {}
+reserved = set()
+policy = {"amendment": AMENDMENT} if pending else {}
 seen = set()
 stats = {}
 files = []
 base_types = set()
-for tag in json.loads(Path("tags").read_bytes()):
+for tag in tags:
+    if tag == "additional111":
+        if pending or len(reserved) != 6867 or not reserved.isdisjoint(base_types | seen):
+            raise ValueError("incomplete amendment")
+        seen.update(reserved)
     folder = Path("/" + tag)
     r = json.loads((folder / "receipt.json").read_bytes())
     c = json.loads((folder / "input.json").read_bytes())
@@ -41,6 +51,11 @@ for tag in json.loads(Path("tags").read_bytes()):
             if role == "context_only" and action != "context":
                 raise ValueError("context")
             t = row["type"][0]
+            key = (u, b, f, role)
+            if key in pending:
+                if pending.pop(key) != c["manifest"] or action != "hold" or t in reserved:
+                    raise ValueError("supplement identity")
+                reserved.add(t)
             if tag == "base":
                 base_types.add(t)
             if tag != "base" and t in base_types:
@@ -74,6 +89,6 @@ for tag in json.loads(Path("tags").read_bytes()):
     files.append(file)
     stats[tag] = tally
 finish(
-    dict(schema="selection/2", counts=stats, training_authorization=False, uses=[]),
+    dict(schema="selection/2", counts=stats, training_authorization=False, uses=[], **policy),
     [*files, "history"],
 )
