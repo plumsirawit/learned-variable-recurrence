@@ -1,0 +1,82 @@
+{
+  "infinitarynative": {
+    "offer": {
+      "batch_id": "e-screen-infinitarynative-20261222-01",
+      "distinct_structural": 68,
+      "files": [
+        {
+          "bytes": 192305,
+          "path": "screen.jsonl.gz",
+          "rows": 68,
+          "sha256": "6cfab934e58705c36e6bf46bc8c300a88b6a8245ba3bf937a545a8aa9b3f95f4",
+          "uncompressed_bytes": 422946,
+          "uncompressed_sha256": "2c804a480bfe72a7966cc0402a117b59404fc8d4a3acc6eebe573cb178924a7c"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "95408e68372178e71dc1bb8e5514acbcaf0a1970",
+      "projection_sha256": "bd543e5ade089d5d1f8ecb71338ad0f081d04ad07305d9d2e93b3795289784e8",
+      "roles": {
+        "proof_supervision": 68
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "EgoFakeFantasy/InfinitaryCombinatorics": "fc2c313e9355eb4aeb876129e1c1f827664c6bab"
+      },
+      "staging_sha256": "d386e75008cf4f274d48e2b36a86d66c0b36bff687dc5331f987079c83874142",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "6ba9027d25441ce16f7592d8ca4f78882ab405a502b09b704c955ddd1fed012e",
+    "comparison": "e90518425a5be7b8a6c477e2e20ac43184b466e3e9aa241cfa98ebea52fd4fdb",
+    "outcomes": {
+      "hold": 38,
+      "screen_negative": 30
+    },
+    "audit_families": 30,
+    "subset": "3ba5670c4048dbd23fa4ccde126267190f4ec04f9cfdf97ff5c933094de93cd9",
+    "retained": 30,
+    "uses": []
+  },
+  "yesmetapilot": {
+    "offer": {
+      "batch_id": "e-screen-yesmetapilot-20261222-01",
+      "distinct_structural": 215,
+      "files": [
+        {
+          "bytes": 714550,
+          "path": "screen.jsonl.gz",
+          "rows": 215,
+          "sha256": "00880e2cc93d8530c259fbb0408931be68272950c6728bad92316b1b9de9ee4d",
+          "uncompressed_bytes": 1587751,
+          "uncompressed_sha256": "210350654c8674a92707411bdbf4561b9d088a9eed4865ebbea29f962a77068a"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "851f82b513f7c22e6cb587a592163e3617a288e5",
+      "projection_sha256": "02d6f41e4232c220f81992ca6046a739a1b0420da9fa72012a4f3226428c818a",
+      "roles": {
+        "proof_supervision": 215
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "lanxinge/YesMetaZFC": "fdf328e5e071457225cbe981b98f7091b7e341b5"
+      },
+      "staging_sha256": "e0734f29bba02cd73c3cbf7c98714b960736e2bae1947ef95e25c4255a704d18",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "efbd6decc978d667e30254257db71700d0f2651af08725753165577ff0050682",
+    "comparison": "e47dea027b914825988762d37aeab67be82b7137ca003c439d27e79704894638",
+    "outcomes": {
+      "hold": 26,
+      "screen_negative": 189
+    },
+    "audit_families": 189,
+    "subset": "842843abc779733b651a94dfe83c9a7beabd5ce6728b96692449d07da5893b42",
+    "retained": 189,
+    "uses": []
+  }
+}
