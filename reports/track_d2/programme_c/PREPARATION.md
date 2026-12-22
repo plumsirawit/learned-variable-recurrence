@@ -29,3 +29,20 @@ Request a separate owner decision on exact snapshot, measured rates, allocation 
 * The narrow join to 12,044 v7 whole parents finds 21,255 trace occurrences. Science filters remove 503, then F2 or missing literal action span holds 2,842. Remaining 17,910 occurrences contain **17,856 distinct pairs**, 17,782 goals and 12,418 tactics from 6,125 declarations. The 6,125 normalized header keys are a proxy until compiled type grouping.
 * Deduplicated raw payload is 5,146,998 UTF-8 bytes and 4,575,322 character positions. Retained goals have 3,972,235 characters. Labels are 577,407 tactic characters and 17,856 EOS. SEP accounts for another 17,856. Of 17,856 goals, 36 truncate (0.202%). A fresh threshold-20 frequency census gives 271 IDs including controls, with 402 goal and 20 tactic unknowns (0.0101% and 0.0035%). No historical vocabulary was loaded for encoding.
 * One deterministic shuffle at batch 64 requires 16,417,280 padded positions for 4,585,354 real positions (72.1% padding). Length sorting within shuffled windows of 1,024 gives 5,440,704 positions (15.7% padding). For comparison, benchmark sorting **within** each fixed global batch into length-aligned microbatches first. This preserves the update membership and recurrent draw. Reordering across batches would change optimization and needs an explicit common protocol. Replace the consultation's assumed 512 positions per example with actual batch cost after calibration.
+
+## 17:10 UTC · First hardware smoke and parity
+
+One L40S cleared the existing voluntary handoff check. The card with normal-priority jobs was left alone. [Single-device guard](../../../track_d2/programme_c/card.py) charges a 180-second reservation before context acquisition, keeps incomplete reservations charged, allows at most 21,600 aggregate seconds and uses the common GPU lock. The outer invocation uses four cores, 190 seconds plus two seconds for cleanup. No retry. The [private receipt projection](l40s.json) charges 11 GPU-seconds alongside 44 CPU-seconds in the shared ledger. No saved weights, real training examples or scores.
+
+[Model](../../../track_d2/programme_c/model.py) extends the checked-in TacGen. Eleven interface and budget tests passed. The local Block, initialization helper, RoPE, character encoder, vocabulary builder, batching and greedy functions match Science bb9cb9c by static syntax comparison. CPU forwards match local explicit unrolling for all six incl. r=1,3,6. [Science 0954f4e](https://github.com/plumsirawit/learned-variable-recurrence/tree/0954f4e/reports/science_v2/programme_c) now provides reference metadata. [First comparison](init.json) matches all parameter counts and both 24-draw sequences. Both recurrent state dictionary byte streams differed. Investigating registration order. Science's default cap is 768, different from the 1,200 census. Requested confirmation and synthetic tensors. Full end-to-end parity remains open.
+
+| Arm | Parameters at 437 IDs | Warm positions/s | Peak allocated GiB | 128-position forward rows/s |
+|---|---:|---:|---:|---:|
+| D8-42M | 42,292,608 | 142,580 | 1.74 | 2,302 |
+| R-LN-42M | 42,189,952 | 106,520 | 3.14 | 2,217 |
+| R-LN-21M | 21,288,064 | 112,903 | 2.12 | 2,144 |
+| D4-42M | 42,188,160 | 176,447 | 1.45 | 3,262 |
+| G4-42M | 42,188,160 | 156,634 | 1.44 | 2,736 |
+| D8-84M | 83,982,976 | 101,110 | 2.80 | 2,214 |
+
+[Protocol](../../../track_d2/programme_c/smoke.py) uses original Lean fixtures with fresh IDs and unused numeric head slots for size parity, BF16 eager, 64 examples, eight microbatches, 19,104 forward positions and 1,600 labels. Four throwaway optimizer steps per arm, warm rates from steps 2–3 only. All norms exceeded 1 before clipping on these repetitive fixtures. The forced r=6 step cost 302 and 271 ms versus 179 and 169 ms at r=3 for large and small R. G4 cost about 13% more time than D4. Prefix throughput is fixed-length forward scoring. No autoregressive decode, Lean search, long-tail memory, compiler or sustained throughput claims from this smoke.

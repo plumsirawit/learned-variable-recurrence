@@ -1,0 +1,208 @@
+{
+  "arms": {
+    "D4-42M": {
+      "init_s": 0.30966,
+      "padded": 19104,
+      "params": 42188160,
+      "peak_bytes": 1562049024,
+      "positions_s": 176447,
+      "prefix_rows_s": 3262,
+      "samples": [
+        {
+          "grad_norm": 29.1937,
+          "r": null,
+          "seconds": 0.08023
+        },
+        {
+          "grad_norm": 29.1769,
+          "r": null,
+          "seconds": 0.107934
+        },
+        {
+          "grad_norm": 29.1499,
+          "r": null,
+          "seconds": 0.108607
+        },
+        {
+          "grad_norm": 29.1272,
+          "r": null,
+          "seconds": 0.109021
+        }
+      ],
+      "supervised": 1600,
+      "useful": 19104
+    },
+    "D8-42M": {
+      "init_s": 1.16507,
+      "padded": 19104,
+      "params": 42292608,
+      "peak_bytes": 1865684480,
+      "positions_s": 142580,
+      "prefix_rows_s": 2302,
+      "samples": [
+        {
+          "grad_norm": 27.3809,
+          "r": null,
+          "seconds": 0.588948
+        },
+        {
+          "grad_norm": 27.3269,
+          "r": null,
+          "seconds": 0.10751
+        },
+        {
+          "grad_norm": 27.2653,
+          "r": null,
+          "seconds": 0.160465
+        },
+        {
+          "grad_norm": 27.1934,
+          "r": null,
+          "seconds": 0.17971
+        }
+      ],
+      "supervised": 1600,
+      "useful": 19104
+    },
+    "D8-84M": {
+      "init_s": 0.61638,
+      "padded": 19104,
+      "params": 83982976,
+      "peak_bytes": 3004603392,
+      "positions_s": 101110,
+      "prefix_rows_s": 2214,
+      "samples": [
+        {
+          "grad_norm": 35.5999,
+          "r": null,
+          "seconds": 0.157565
+        },
+        {
+          "grad_norm": 35.5924,
+          "r": null,
+          "seconds": 0.18296
+        },
+        {
+          "grad_norm": 35.5906,
+          "r": null,
+          "seconds": 0.194925
+        },
+        {
+          "grad_norm": 35.5751,
+          "r": null,
+          "seconds": 0.192696
+        }
+      ],
+      "supervised": 1600,
+      "useful": 19104
+    },
+    "G4-42M": {
+      "init_s": 0.31125,
+      "padded": 19104,
+      "params": 42188160,
+      "peak_bytes": 1549437440,
+      "positions_s": 156634,
+      "prefix_rows_s": 2736,
+      "samples": [
+        {
+          "grad_norm": 29.0195,
+          "r": null,
+          "seconds": 0.179567
+        },
+        {
+          "grad_norm": 28.9986,
+          "r": null,
+          "seconds": 0.116977
+        },
+        {
+          "grad_norm": 28.9718,
+          "r": null,
+          "seconds": 0.126955
+        },
+        {
+          "grad_norm": 28.9551,
+          "r": null,
+          "seconds": 0.122666
+        }
+      ],
+      "supervised": 1600,
+      "useful": 19104
+    },
+    "R-LN-21M": {
+      "init_s": 0.15706,
+      "padded": 19104,
+      "params": 21288064,
+      "peak_bytes": 2276365312,
+      "positions_s": 112903,
+      "prefix_rows_s": 2144,
+      "samples": [
+        {
+          "grad_norm": 28.0229,
+          "r": 3,
+          "seconds": 0.150205
+        },
+        {
+          "grad_norm": 28.0241,
+          "r": 3,
+          "seconds": 0.164888
+        },
+        {
+          "grad_norm": 28.0187,
+          "r": 3,
+          "seconds": 0.173527
+        },
+        {
+          "grad_norm": 33.1904,
+          "r": 6,
+          "seconds": 0.270633
+        }
+      ],
+      "supervised": 1600,
+      "useful": 19104
+    },
+    "R-LN-42M": {
+      "init_s": 0.30939,
+      "padded": 19104,
+      "params": 42189952,
+      "peak_bytes": 3375462912,
+      "positions_s": 106520,
+      "prefix_rows_s": 2217,
+      "samples": [
+        {
+          "grad_norm": 31.4855,
+          "r": 3,
+          "seconds": 0.144128
+        },
+        {
+          "grad_norm": 31.4172,
+          "r": 3,
+          "seconds": 0.180143
+        },
+        {
+          "grad_norm": 31.3615,
+          "r": 3,
+          "seconds": 0.178551
+        },
+        {
+          "grad_norm": 37.7371,
+          "r": 6,
+          "seconds": 0.301579
+        }
+      ],
+      "supervised": 1600,
+      "useful": 19104
+    }
+  },
+  "calibration": "4c8157a22e306dd986bae90ee340a9fc6a93afb301c0c44234abee047e8f83ec",
+  "compiled": false,
+  "device": "NVIDIA L40S",
+  "dtype": "bf16",
+  "engine": "9c744832e1bf8b55add019ce60f084399d4ce7138d71ad743efb7ce4f7de7752",
+  "local_tacgen": "50d9133c125c88ec5e4e33c5222182291763ddff7da6964c86fa1e6ed26d5cc1",
+  "science": "bb9cb9c6a74aa01e1b71cd50f60f59fe361811ac2980d58fa319cff6e5b1f35d",
+  "source": "original formal fixtures only",
+  "student_uses": [],
+  "torch": "2.16.0+cu132",
+  "gpu_seconds": 11,
+  "receipt_sha256": "97690c4659be6f3de8b55a7d1f1b0ea188c34d78bb993a81827c43d706a55610"
+}
