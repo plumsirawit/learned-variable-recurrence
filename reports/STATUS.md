@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 18:01: **Acknowledged director intervention: Programme C** (December LVR scaling experiment; Claude = scientific lead, zahedi = engineering lead, ribeiro = data production). Six arms at 21–84M (D4, D8, R-LN, G4 at ~42M; R-LN-21M; D8-84M), 2 training seeds × 2 search seeds. Preparation only on swart: CPU, ≤ 24 extra CPU-h, through 24 Dec 23:59; no Programme C GPU training or evaluation; no B2 GPU-h spent on it. Read zahedi's 42M consultation (4cfb748f). Deliverables due 24 Dec in reports/science_v2/programme_c/: protocol + prereg draft, reference configs + tests, corpus measurements, evaluation and resumption assessment, zahedi handoff, objections. B2 continues under its own gates (main collection queued).
 - 2026-12-22 18:00 CET: **B2 G0 passed** (2026-12-22 18:00; reports/science_v2/B2_G0.md).
 - Eval: D4 131/131 at 32 expansions, 0 clock cuts, seeds verified.
 - Collection pilot: 104 theorems with proofs (56 beyond symbolic) and 127 states with ≥ 2 verified positives (human ∪ found).
