@@ -84,9 +84,18 @@ def verify(private, guard, row):
 
 
 def source(native, r, path, file, idx):
+    alpha = native["project"] == "AlphaCentauri"
     foundation = native["project"] == "Foundation"
     upstream = file["upstream_path"]
-    check(e.source_path(upstream, foundation) == path and file["sha256"] == idx[upstream])
+    if alpha:
+        from . import alpha83
+        check((native["origin"], native["source_revision"]) == (alpha83.ORIGIN, alpha83.REV))
+        check(path == upstream and path.startswith("AlphaCentauri/") and path.endswith(".lean"))
+        check(r["derived_build_plan"] == native["build_plan_sha256"])
+        check(r["source_manifest"] == native["configuration"]["original_manifest_sha256"])
+    else:
+        check(e.source_path(upstream, foundation) == path)
+    check(file["sha256"] == idx[upstream])
     check(file["attribution"] and not file["notice"] and file["review"] == "candidate")
     check(r["teacher"] is None and not r["uses"] and r["permission"] and not file["uses"])
     check(r["project"] == native["project"] and r["origin"] == native["origin"])
@@ -99,9 +108,9 @@ def source(native, r, path, file, idx):
         r["license"]
         == native["source_license"]
         == idx["LICENSE"]
-        == (e.APACHE if foundation else e.c.MIT)
+        == (e.APACHE if foundation or alpha else e.c.MIT)
     )
-    check(file["license"] == ("Apache-2.0" if foundation else "MIT"))
+    check(file["license"] == ("Apache-2.0" if foundation or alpha else "MIT"))
 
 
 def selected(private, guard, row):

@@ -45,7 +45,9 @@ def verify_mit(private, guard, spec, origin, rev, rec, base, index):
 def verify_source(private, guard, spec, origin, rev, rec, base, index):
     from . import expansion
 
-    if (origin, rev) == expansion.FOUNDATION:
+    from . import alpha83
+    alpha = (origin, rev) == (alpha83.ORIGIN, alpha83.REV)
+    if (origin, rev) == expansion.FOUNDATION or alpha:
         license_id, license_pin = "Apache-2.0", expansion.APACHE
         release = expansion.release_assets.SOURCES["jamesyc/proofs"][3]
         prefix = ""
@@ -87,7 +89,19 @@ def verify_source(private, guard, spec, origin, rev, rec, base, index):
         check(w.e.ej.digest(rows[k]["evidence"]) == v)
     reviews = list(c["source_reviews"].values())
     env = reviews[0]["environment"]
-    check(env[0]["release"] == release and env[1]["library"] == rec["library"])
+    check(env[0]["release"] == release)
+    if alpha:
+        # This compiler records a full build plan rather than a library field.
+        from . import alpha_definitions84
+        from .digest_offer import encode
+        native, source, _, _ = alpha_definitions84.verified_sources(private, guard)
+        check(source == base and index == "index.json")
+        check(env == [native["compiler"], native["environment"]])
+        check(len(reviews) == 1 and not env[1]["training_authorization"])
+        library = pin(encode(native["library_files"]))
+    else:
+        library = env[1]["library"]
+    check(library == rec["library"])
     for r in reviews:
         check((r["origin"], r["revision"], r["license"]) == (origin, rev, license_pin))
         for path, review in r["files"].items():
@@ -152,7 +166,7 @@ def verify_source(private, guard, spec, origin, rev, rec, base, index):
         manifests=result,
         offered=len(rows),
         selected=len(selected),
-        library=env[1]["library"],
+        library=library,
         admitted=0,
         uses=[],
         training_authorization=False,

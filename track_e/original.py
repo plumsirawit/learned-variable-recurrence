@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 import json
 import subprocess as sp
@@ -14,6 +15,7 @@ from . import evidence_join as ej
 from .digest_offer import check, encode, pin
 from .evidence_join import digest
 
+RESERVATION_STOP = datetime.fromisoformat("2027-01-01T00:00:00+01:00").timestamp() - 300
 OFFER = "4a07a0c97677dc03a49fadce7967f86c9c0bed9793c438da5db6d94970923d96"
 PARSER = "430550bac1f301aeaee67c41cde5ed236a2e806947bff86e3673d9edb540c6b8"
 RIGHTS = "c4aab8105e6123fb8c3b5726c43e0abe11432241b0a1b3220c4ad0876221abaa"
@@ -200,7 +202,7 @@ def check_jobs(base, private, dest, jobs, pins):
         raw = raw[: rows[-1]["row"]["syntax"]["proof"][1]]
         check(
             not any((p / "STOP").exists() for p in (base, private, base / "night21"))
-            and time.time() < 1798671300
+            and time.time() < RESERVATION_STOP
         )
         wanted = {}
         for q in rows:

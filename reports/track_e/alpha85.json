@@ -1,0 +1,124 @@
+{
+  "admitted": 0,
+  "build": "aa0c9b5ae027bbcd6fc991cc8d204f743dbafb7f02726d60db57046f029937a7",
+  "failed_before_lean": {
+    "a": "97bd4ee08b33883db9f91cb1e7df8f1d70414f900eaa2c1b86f12e5418a09c7c",
+    "b": "40e47a77615b1fcc1427f6888f48387dc8beaaf4c2efe48eef26001e461fa8c5",
+    "owner": "a960a207d4a9ba11e49efdb02264d9f7002d9e47ce3a68df28825b85cfa75dd7"
+  },
+  "grant": {
+    "admitted": 0,
+    "library": "44bcde1a4438f99af3068296159bc636a75678e1c0f5a0304ff15199e1d1048e",
+    "manifests": {
+      "proof_supervision": "e36b2f60118def5b6d4cb2efe06dcb2566531cf0d680a1ce3f20432f8366bed5",
+      "source_lm": "8af4256c752233c8521bd801241fdda87c723bd31359ae53630f8cb0a80da739"
+    },
+    "offered": 221,
+    "producer": "acb49bce015852f7625c49420e498105ed9f4e58",
+    "register": "93f87b88bef0c4435360fa10afcf19b469ea708e63d0a91f4a9e08682230500f",
+    "release": false,
+    "screen": "3007fd32079bb136bf871a093113de08f8ae99af76e071d02cc5f505ac428156",
+    "selected": 48,
+    "subset": "abc6479fc9348418381dee626a5a029e84694bae222251509ad8032c475ea60c",
+    "training_authorization": false,
+    "transport": "e2b6f1d10647cb018c5e6fa6ae852787dc0fc529471a9427c2f19ee58b34d4ef",
+    "uses": []
+  },
+  "in_plan": 16,
+  "notices": "8ba1680fe91c2eea04551519bb3899cfe5760a861fbb3adfa862bcfaf7077d3c",
+  "planned_modules": 7,
+  "readback": {
+    "admitted": 0,
+    "excluded": "cc4eda22e4d4cfcc797209fb77c52e89d75d19a1bac73f41b2aca45156b05947",
+    "formal_pass": 16,
+    "grant": {
+      "admitted": 0,
+      "library": "44bcde1a4438f99af3068296159bc636a75678e1c0f5a0304ff15199e1d1048e",
+      "manifests": {
+        "proof_supervision": "e36b2f60118def5b6d4cb2efe06dcb2566531cf0d680a1ce3f20432f8366bed5",
+        "source_lm": "8af4256c752233c8521bd801241fdda87c723bd31359ae53630f8cb0a80da739"
+      },
+      "offered": 221,
+      "producer": "acb49bce015852f7625c49420e498105ed9f4e58",
+      "register": "93f87b88bef0c4435360fa10afcf19b469ea708e63d0a91f4a9e08682230500f",
+      "release": false,
+      "screen": "3007fd32079bb136bf871a093113de08f8ae99af76e071d02cc5f505ac428156",
+      "selected": 48,
+      "subset": "abc6479fc9348418381dee626a5a029e84694bae222251509ad8032c475ea60c",
+      "training_authorization": false,
+      "transport": "e2b6f1d10647cb018c5e6fa6ae852787dc0fc529471a9427c2f19ee58b34d4ef",
+      "uses": []
+    },
+    "holds": {
+      "build": 27,
+      "lexical": 5
+    },
+    "lanes": {
+      "a": "d8460f9cafcde0c13937ccc1bf52e9a87ac2a416bb7e45f3793729cfcd0c96f2",
+      "b": "b13b4986fb2d842ae170f2a9ad4e29ba4041fb6b8260d352445878478d76f7ed",
+      "owner": "ad8348736c2914033e6c13bb58af59e4d393acd66a8358d06bdc530454fbea77"
+    },
+    "pending": "dependency review",
+    "positive": "4100819793be2ca8d711eb226191e00efe50d8f88c5a569f004bf4bf537d08ce",
+    "release": false,
+    "reports": {
+      "a": {
+        "admitted": 0,
+        "build": "9c5092f4c76e540fc5e3161dce0ceaeefc24a8225494022dbe23e578e6d14f09",
+        "engine": "6a801ea51d614182f6ce51a186b5318f1aa9d15d361f76add47cd276805a29d7",
+        "finished": true,
+        "grant": "3ac6735370f8d103a844805fcbae4d212d9c30096076286b9e2a8984f3e4ab65",
+        "inventory": "86b3e46278fcb345c060ae2019d602051ea0dee6ded0f28b7b77ecd4e0781329",
+        "lane": "a",
+        "passed": 16,
+        "release": false,
+        "statuses": {
+          "ok": 7
+        },
+        "submitted": 16,
+        "training_authorization": false,
+        "uses": []
+      },
+      "b": {
+        "admitted": 0,
+        "build": "9c5092f4c76e540fc5e3161dce0ceaeefc24a8225494022dbe23e578e6d14f09",
+        "engine": "85b980ab2af6c79e23528fc601ec15bab2a861dc42634555ba745c4584a15843",
+        "finished": true,
+        "grant": "3ac6735370f8d103a844805fcbae4d212d9c30096076286b9e2a8984f3e4ab65",
+        "inventory": "86b3e46278fcb345c060ae2019d602051ea0dee6ded0f28b7b77ecd4e0781329",
+        "lane": "b",
+        "passed": 16,
+        "release": false,
+        "statuses": {
+          "ok": 7
+        },
+        "submitted": 16,
+        "training_authorization": false,
+        "uses": []
+      },
+      "owner": {
+        "admitted": 0,
+        "build": "9c5092f4c76e540fc5e3161dce0ceaeefc24a8225494022dbe23e578e6d14f09",
+        "engine": "f49cddeeea1729a601f2f35773e37b4a36dff0c062802e0d1b6e4a97e352c5e8",
+        "finished": true,
+        "grant": "3ac6735370f8d103a844805fcbae4d212d9c30096076286b9e2a8984f3e4ab65",
+        "inventory": "2921c3e2e88e9f698c3ce2943527c4df3925d6455d3fb9bf2ec495cca6027946",
+        "lane": "owner",
+        "passed": 16,
+        "release": false,
+        "statuses": {
+          "ok": 7
+        },
+        "submitted": 16,
+        "training_authorization": false,
+        "uses": []
+      }
+    },
+    "training_authorization": false,
+    "uses": [],
+    "verified": 16
+  },
+  "release": false,
+  "training_authorization": false,
+  "uses": []
+}
