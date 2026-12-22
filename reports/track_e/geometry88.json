@@ -1,0 +1,33 @@
+{
+  "admitted": 0,
+  "coverage": {
+    "differentialfinalbreadth0": {
+      "requires_replay": 161
+    },
+    "differentialfinalbreadth1": {
+      "requires_replay": 197
+    },
+    "differentialfinalbreadth2": {
+      "hold_pipe": 1,
+      "requires_replay": 175
+    }
+  },
+  "files": {
+    "header": 13,
+    "ok": 300
+  },
+  "grants": "3ecf80b81be2f276a7de30f8bf828a72dbd0db37473f041b9443541cc1256655",
+  "matched_ids": "004bfe4ed16518f27c874157a9d8a90ff0e0c530b15b957ab83a2da425dcbfa4",
+  "outcomes": "1b208a65a879c65414628e93446ca6a6bc72cb50858d030795d37b983219bc45",
+  "passed": 511,
+  "pending": 22,
+  "pins": [
+    "0c58cd646e77744b26fcffcdaa74ff7aead917ae29474c7021aee4a7e4b717bd",
+    "38a2e112ef29504b2c31293232cf9bb19ab9085a464a177ff6e13c2e7f5e5085"
+  ],
+  "project": "DifferentialGeometry",
+  "release": false,
+  "submitted": 533,
+  "training_authorization": false,
+  "uses": []
+}

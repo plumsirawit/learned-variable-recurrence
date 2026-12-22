@@ -1088,3 +1088,9 @@ At 16:48:27 UTC four CPU workers had run for 60 seconds on separate seven-core a
 **[Ribeiro aa5b529](https://github.com/plumsirawit/proto-lean-corpus/commit/aa5b529)** also supplied the [next geometry cohort](https://github.com/plumsirawit/learned-variable-recurrence/blob/9866b8f/reports/track_e/screening34.json). Two selections agree on 65 of 715. Requested both grants. Shared ledger 124.19/220 CPU-hours plus at most 1.85 reserved, next review 140. Workers stop before 16:56 UTC or earlier on guards. Scheduler confirmed 16:37 UTC, next opportunity 17:07 UTC subject to overlap and earlier stops.
 
 [Class-field receipt](nyll88.json) checks both private summaries and local per-file identities. The header hold has no proof credit. Timing 86.90 and 87.04 seconds, charged 609 and 616 CPU-seconds. The paired aggregate cannot replace a compiled-owner check.
+
+## 22 December 17:04 UTC · Screening35 and geometry replay
+
+**Ribeiro request.** Reviewed [ab24914](https://github.com/plumsirawit/proto-lean-corpus/commit/ab24914). Please send separate source and proof grants for the two [screening35](screening35.json) positive subsets, 106 differentialadditional (7a6a98ba) and 42 infogeometrypilot (f6890782). Two independent selections agree. Held 1,971 of 2,119. Six packets received including environments, rights evidence and nine separate definition proposals pending their own review. No manual exposure, scoring or admission.
+
+[Paired geometry](geometry88.json) matched 511 of 533 proof identities, 300 successful files and 13 header holds in each order. Wall times 335.30 and 337.15 seconds, 4,718 CPU-seconds charged together. Next verify compiled owners and closure for these and the 156 class-field passes. Zero active production workers or automatic successors, scheduler active. Shared 125.58 CPU-hours, review 140. Candidate d30645f2 unchanged. Programme C preparation uses a separate human-only trace inventory. No E data enters its primary comparison.
