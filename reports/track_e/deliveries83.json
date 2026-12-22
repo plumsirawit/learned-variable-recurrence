@@ -1,0 +1,24 @@
+{
+  "admitted": 0,
+  "deliveries": {
+    "3007fd32079bb136bf871a093113de08f8ae99af76e071d02cc5f505ac428156": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-alphacentauripilot-01": "7f8f2dc6dfe3467c6664cce7a14d8ae86f045edc0b0608753d552d741bb7a422",
+        "e-screen-alphacentauripilot-20261222-01": "a1e5ba1905c859dff5d383233e05d7aad031d2d11397773a9f51f4eb41e6496a"
+      },
+      "size": 1423527
+    },
+    "b0b87b5c6e6d68733e01e97962f517cbe6052e87ba3141047105d10cbe807b9a": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-alphacentauri-environment-01": "e7a2d2bde56b2dc3a56aa7346fba5af7631c41875c210b2bd53f476f037e2be4"
+      },
+      "size": 1665424
+    }
+  },
+  "release": false,
+  "screening32": "93f87b88bef0c4435360fa10afcf19b469ea708e63d0a91f4a9e08682230500f",
+  "training_authorization": false,
+  "uses": []
+}
