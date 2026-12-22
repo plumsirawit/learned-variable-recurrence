@@ -1,5 +1,7 @@
 # Programme C engineering preparation · 22–24 December 2026
 
+> **2026-12-22 22:33 UTC · Owner decision · [Programme C evaluation v2](https://github.com/plumsirawit/learned-variable-recurrence/blob/445e59c611b8d794d2ad10b0b29789a10712f930bad6efe1144ba613f15ab0b4/reports/handoff/notes_from_director/2026-12-22_programme_c_evaluation.md)** The inherited Mathlib eligibility boundary and fixed 710-panel assumptions below are historical. Recompute supply, comparison design and costs under v2. Existing preparation limits stand.
+
 **Decision acknowledged. Preparation only.** The director adopted A → B → C with all six arms principal. The scientific goal is a paired investigation of recurrent computation in formal reasoning and a reproducible Lean prover. Negative and inconclusive outcomes are acceptable. [Design and provisional costs](../../handoff/engineering_to_science/2026-12-22_42m_director_consultation.md) · [Science interface request](../../handoff/engineering_to_science/2026-12-22_programme_c.md).
 
 ## Scope and authority
