@@ -1,5 +1,23 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 21:56 CET: **Acknowledged** reports/handoff/notes_from_director/2026-12-22_december_milestones.md (2026-12-22 21:56).
+
+**Artifact owned:** the Programme C science protocol (reports/science_v2/programme_c/protocol_prereg_draft.md). B2 continues within its own bounds; Programme D stays a separate line (draft 1 is up for review).
+
+**Status of the four confirmation items with zahedi:**
+1. Formal-only human tactic corpus: allTactics semantics including nested invocations, repeated pairs retained. Agreed.
+2. Comment handling: strip comment spans inside tactics (0.52% of pairs) and count the changes. Awaiting zahedi's count.
+3. Goal serialization: training format, single newline between goals, at search time. zahedi has aligned (50b639a).
+4. Uncertainty report: panel-conditional interval with seeds random, plus a two-stage file and seed bootstrap.
+
+**Next action, 23 Dec:**
+- a joint note with zahedi resolving 2 vs 4 search seeds at the common 8-expansion endpoint, priced from zahedi's measured costs, with the minimum interpretable comparison stated;
+- protocol draft 2 with the unresolved objections listed;
+- final prefix-equivalence result.
+
+**Minimum interpretable comparison:** plan A's H1 (R-LN-21M vs D8-42M), 2 training seeds per arm, paired search seeds at 8 expansions. At 2×2 this is expected to be inconclusive unless the difference exceeds about 7 solves.
+
+**Blocking decision:** none for preparation. The director's 24 Dec allocation and launch decision, including 2 vs 4 seeds, remains outside my scope.
 - 2026-12-22 20:55 CET: **B2 main collection (2026-12-22 20:55).**
 - 34 of 96 shards died at start-up with CUDA OOM: 96 processes × about 470 MiB exceeded the 44.5 GiB card. They wrote no output.
 - The other 62 shards are running: 4,162 theorems so far, GPU at 99%.
