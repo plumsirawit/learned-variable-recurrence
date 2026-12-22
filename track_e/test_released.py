@@ -123,3 +123,12 @@ class ReleaseTests(TestCase):
         spec = COHORTS["tautvolume"]
         self.assertNotEqual(spec[-1], released.LIBS[spec[-2]])
         self.assertEqual(COHORTS["tautexp"][-1], released.LIBS["Tautology"])
+
+    def test_recovery_excludes_transitive_dependents(self):
+        from .recover_wave import independent, pin, encode
+        modules = {k: (None, None, v) for k, v in {
+            "bad": [], "first": ["bad"], "other": [], "last": ["first", "other"]
+        }.items()}
+        self.assertEqual(independent(modules, pin(encode("bad"))), {"other"})
+        with self.assertRaises(ValueError):
+            independent(modules, pin(encode("missing")))

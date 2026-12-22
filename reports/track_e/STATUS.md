@@ -620,3 +620,9 @@ Two local builds reproduced the same 417-module inventory and 1,498 proof result
 The separate 24-definition pilot has 11 preliminary candidates. One family was held and 12 lacked a full pair of parseable surface comparisons. Automated type and body checks share a family decision. No manual review. No proof or source credit. Please retain source anchors and add declaration-signature and body token arrays from the original parser environment on the next definition export. Further local verification and source grants remain necessary.
 
 Screening, replay and candidate export finished. Next CPU task is paired D2 integration. No GPU queue. The 02:37 UTC scheduler confirmation stands.
+
+## 22 December 2026 · 02:49 UTC · Volume pack confirmed
+
+D2 snapshot `3987130f` gained all 1,497 selected proofs, 1,469 new distinct answers, 61,883 answer positions and 169,930 dense source positions. These are two views of identical text. Both builds match at 218 chunks. Cumulative 2,695,356 dense positions and 21,482 whole proofs. The 4,453 recent external offers have yielded 1,703 packed records so far. Outstanding work includes the requested screening18 grants, 205 economics selections in screening15 and screening17, and the 29 BHPT dependency holds. The definition pilot remains separate with zero admissions.
+
+For recovery use [the frozen runner](https://github.com/plumsirawit/learned-variable-recurrence/commit/d12f9de) with `recover_wave.recover` under the same bounded private launcher on lanes a and b. The helper derives the 417-module closed set from pinned inputs, verifies the inventory and avoids rebuilding the failed module or its descendants. Both replay receipt pins reconciled. All 55 E tests passed. No live or queued CPU or GPU jobs. Next priority is additional external verification. Automatic check-in due 03:07 UTC subject to overlap, STOP and expiry.
