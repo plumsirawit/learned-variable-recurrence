@@ -236,7 +236,7 @@ def verified_peer(local):
     return evidence, json.loads(packet)
 
 
-def delivery(local, pin, route, guard):
+def delivery(local, pin, route, guard, *, archive=None):
     """Read immutable, pinned objects via one explicitly verified route."""
     guard()
     require(route in ("scratch", "scp") and HASH.fullmatch(pin))
@@ -260,7 +260,39 @@ def delivery(local, pin, route, guard):
         def fetch(name, limit):
             return direct(remote, name, peer["sender_ed25519"], local, limit)
 
-    return receive(local, pin, fetch, guard)
+    if archive is None:
+        return receive(local, pin, fetch, guard)
+
+    # Scratch may expire between handoffs. Never rewrite either endpoint or
+    # require the former shared directory to remain online for local replays.
+    require(route == "scratch" and archive != local)
+    previous, prior_peer = verified_peer(archive)
+    for key in ("sender_ed25519", "expected_receiver_ed25519"):
+        require(peer[key] == prior_peer[key])
+    require(
+        not {previous["echo"], previous["challenge"]}
+        & {evidence["echo"], evidence["challenge"]}
+    )
+
+    def both():
+        guard()
+        private(local)
+        private(archive)
+        private(shared)
+
+    both()
+    receipt = receive(archive, pin, fetch, both)
+    both()
+    record = dict(
+        prior=sha(encode(previous)),
+        roundtrip=sha(encode(evidence)),
+        receipt=sha(encode(receipt)),
+        transport=pin,
+        uses=[],
+        training_authorization=False,
+    )
+    put(private(local / "receipts"), pin + ".json", encode(record))
+    return receipt
 
 
 def probe_direct(local, guard):

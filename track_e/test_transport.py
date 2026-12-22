@@ -167,3 +167,65 @@ class TransportTests(TestCase):
             self.assertEqual(t.direct("/tmp/fixture", "reply.bin", fp, self.local, 4096), b"test")
             with self.assertRaises(ValueError):
                 t.direct("/tmp/fixture", "reply.bin", "SHA256:" + "b" * 43, self.local, 4096)
+
+    def test_rotation_keeps_the_offline_archive_and_rechecks_identity(self):
+        t.confirm(self.local, self.reply)
+        old = t.directory(self.root, "old")
+        for folder in ("inbox", "receipts", "outbox"):
+            t.directory(old, folder)
+        raw = t.encode(self.manifest)
+        pin = t.sha(raw)
+        folder = t.directory(t.directory(self.shared, "deliveries"), pin)
+        for n, v in self.blobs.items():
+            t.put(folder, n, v)
+        t.put(folder, "transport.json", raw)
+        # Only the old immutable local round trip survives.
+        import json
+
+        peer = json.loads(t.read(self.shared, "reply.json"))
+        previous = t.verified_peer(self.local)[0]
+
+        def deliver():
+            return t.delivery(self.local, pin, "scratch", lambda: None, archive=old)
+
+        with self.assertRaises(FileNotFoundError):
+            deliver()
+        for altered in (
+            "sender_ed25519",
+            "expected_receiver_ed25519",
+            "echo",
+            "challenge",
+            None,
+        ):
+            with self.subTest(altered=altered):
+                old = t.directory(self.root, "old-" + str(altered))
+                inbox = t.directory(old, "inbox")
+                receipts = t.directory(old, "receipts")
+                reply = dict(peer)
+                if altered in reply:
+                    reply[altered] = "other"
+                echo = t.put(inbox, "echo.bin", (b"a" if altered == "echo" else b"x") * 4096)
+                challenge = t.put(
+                    inbox, "reply.bin", (b"b" if altered == "challenge" else b"y") * 4096
+                )
+                reply.update(echo_sha256=echo, sha256=challenge)
+                packet = t.put(inbox, "reply.json", t.encode(reply))
+                record = dict(
+                    previous, request="c" * 64, echo=echo, challenge=challenge, reply=packet
+                )
+                t.put(receipts, "roundtrip.json", t.encode(record))
+                if altered:
+                    with self.assertRaises(ValueError):
+                        deliver()
+                    self.assertFalse((inbox / pin).exists())
+        receipt = deliver()
+        self.assertEqual(receipt["admitted"], 0)
+        self.assertEqual(deliver(), receipt)
+        route = json.loads(t.read(self.local / "receipts", pin + ".json"))
+        self.assertEqual(route["receipt"], t.sha(t.encode(receipt)))
+        self.assertEqual(route["prior"], t.sha(t.encode(record)))
+        self.assertEqual(t.read(receipts, "roundtrip.json"), t.encode(record))
+        (self.local / "STOP").touch()
+        with self.assertRaises(ValueError):
+            deliver()
+        self.assertEqual(t.read(t.stage(old, pin, lambda: None) / "batch", "0.json"), b"first")
