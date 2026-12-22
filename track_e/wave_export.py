@@ -18,19 +18,19 @@ CHECKS = [
 ]
 
 
-def verified(private):
+def verified(private, *, checks=CHECKS, library=LIB, grants=GRANTS, expected=1498, counts=None):
     runs = []
-    for checker, digest in CHECKS:
-        root = private / ("checks-" + pin(encode([LIB, GRANTS, checker])))
+    for checker, digest in checks:
+        root = private / ("checks-" + pin(encode([library, grants, checker])))
         raw = t.read(root, digest + ".json")
         check(pin(raw) == digest)
         doc = json.loads(raw)
         check(
-            doc.pop("checker") == checker and doc["library"] == LIB and doc["grants"] == GRANTS
+            doc.pop("checker") == checker and doc["library"] == library and doc["grants"] == grants
         )
         check(
-            doc["counts"] == {"ok": 206}
-            and len(set(doc["examples"])) == doc["verified"] == 1498
+            doc["counts"] == ({"ok": 206} if counts is None else counts)
+            and len(set(doc["examples"])) == doc["verified"] == expected
         )
         runs.append(doc)
     check(runs[0] == runs[1])
@@ -39,13 +39,17 @@ def verified(private):
 
 def export(private, vocab, suffix, guard, formal):
     check(suffix in ("c", "d"))
-    remaining = verified(private)
+    return materialize(private, vocab, suffix, guard, formal, wave, verified(private), GRANTS, CHECKS)
+
+
+def materialize(private, vocab, suffix, guard, formal, batch, remaining, grants, checks):
+    check(suffix in ("c", "d"))
     pairs = {}
     outputs = {}
-    for label, settings in wave.COHORTS.items():
+    for label, settings in batch.COHORTS.items():
         guard()
-        rows, pair = wave.linked(private, guard, label, settings)
-        pairs[label] = pair
+        rows, pair = batch.linked(private, guard, label, settings)
+        pairs["bhptscalebhpt" if label == "bhptrecovery" else label] = pair
         visible = []
         passed = set()
         holds = {}
@@ -68,8 +72,11 @@ def export(private, vocab, suffix, guard, formal):
                 else:
                     holds[uid] = "formal_hold"
             elif lexical:
-                check(r["project"] == "BHPT")
-                holds[uid] = "dependency_hold"
+                if batch is wave:
+                    check(r["project"] == "BHPT")
+                    holds[uid] = "dependency_hold"
+                else:
+                    holds[uid] = "replay_hold"
             else:
                 holds[uid] = "lexical_hold"
         # Freeze one representative per visible declaration across both roles.
@@ -83,7 +90,7 @@ def export(private, vocab, suffix, guard, formal):
                     holds[uid] = "duplicate_text"
                 seen.add(digest)
         outputs[label] = (label, pair, visible, passed, holds)
-    check(not remaining and pin(encode(pairs)) == GRANTS)
+    check(not remaining and pin(encode(pairs)) == grants)
     pins = {}
     for label, pair, rows, passed, holds in outputs.values():
         guard()
@@ -98,7 +105,7 @@ def export(private, vocab, suffix, guard, formal):
                 rows,
                 passed,
                 source,
-                replays=CHECKS,
+                replays=checks,
                 holds=holds,
             )
     guard()

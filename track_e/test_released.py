@@ -132,3 +132,19 @@ class ReleaseTests(TestCase):
         self.assertEqual(independent(modules, pin(encode("bad"))), {"other"})
         with self.assertRaises(ValueError):
             independent(modules, pin(encode("missing")))
+
+    def test_project_options_isolated(self):
+        from .released_replay import compiler_options
+        self.assertEqual(compiler_options("Tautology", True), [])
+        self.assertEqual(compiler_options("BHPT", False), [])
+        args = compiler_options("BHPT", True)
+        self.assertIn("-Dbackward.privateInPublic=true", args)
+        self.assertIn("-DwarningAsError=true", args)
+
+    def test_parser_bytes(self):
+        from .definition_surface import recover
+        raw = "α + x".encode()
+        self.assertEqual(recover(raw, 0, 6, [(0, 2), (3, 4), (5, 6)]), ["α", "+", "x"])
+        for bad in [[(0, 2), (5, 6)], [(0, 3), (2, 6)], [(0, 7)], [(-1, 6)]]:
+            with self.assertRaises(ValueError):
+                recover(raw, 0, len(raw), bad)

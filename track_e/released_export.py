@@ -73,8 +73,9 @@ def write(
         for k, v in [("direct.jsonl", data), ("ancestry.jsonl", origins)]
     }
     grants = pair["grants"][use]
+    parent_label = "bhptscalebhpt" if label == "bhptrecovery" else label
     result = dict(
-        batch=f'e-{"source" if source else "original"}-{label}-20261222-01',
+        batch=f'e-{"source" if source else "original"}-{parent_label}-20261222-01',
         producer=pair["producer"],
         packet=pair["packet"],
         offer=grants["manifest"],

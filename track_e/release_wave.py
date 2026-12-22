@@ -52,13 +52,13 @@ def packet(private, digest, guard):
     return folder, pins
 
 
-def linked(private, guard, label, settings):
+def linked(private, guard, label, settings, *, packet_spec=None, register=None, groups=COHORTS):
     reg, slot, group, project, lib = settings
-    src, grant, producer = PACKETS[reg]
+    src, grant, producer = PACKETS[reg] if packet_spec is None else packet_spec
     raw = (
         Path(__file__).resolve().parents[1] / "reports/track_e" / f"screening{reg}.json"
     ).read_bytes()
-    check(pin(raw) == REGISTERS[reg])
+    check(pin(raw) == (REGISTERS[reg] if register is None else register))
     entry = json.loads(raw)[label]
     folder, pins = packet(private, src, guard)
     name = f"e-evidence-20261222-{group}-01"
@@ -66,7 +66,7 @@ def linked(private, guard, label, settings):
         folder / name,
         pins[name + "/manifest.json"],
         "crosswalk.json.xz",
-        sum(v[2] == group for v in COHORTS.values()),
+        sum(v[2] == group for v in groups.values()),
     )
     (c,) = [item for item in cohorts if item["batch"].split("-")[2] == label]
     m = entry["offer"]
@@ -119,8 +119,15 @@ def run(private, guard, lane):
     )
     # Retain the exact, independently generated compiler inventories from the
     # interrupted builds. The new checker still revalidates every output digest.
-    build_id = pin(encode(["2af6ceac722f3842bd0a7df8c3cb9619610043d027a7aa4a89c28a8513984fbb",
-                           "e883027763b5f59e7d316fc010dd0bf65e514c57d8df827524a7b2446e309e22", lane]))
+    build_id = pin(
+        encode(
+            [
+                "2af6ceac722f3842bd0a7df8c3cb9619610043d027a7aa4a89c28a8513984fbb",
+                "e883027763b5f59e7d316fc010dd0bf65e514c57d8df827524a7b2446e309e22",
+                lane,
+            ]
+        )
+    )
     root = t.directory(private, "wave-" + pin(encode([build_id, digest])))
     ready = {k for k in modules if (root / (pin(encode(k)) + ".json")).exists()}
     if ready:
@@ -128,5 +135,5 @@ def run(private, guard, lane):
         check(all(set(modules[k][2]).issubset(ready) for k in ready))
         modules = {k: modules[k] for k in ready}
         tasks = {k: rows for k, rows in tasks.items() if k in ready}
-        print(len(tasks),sum(map(len,tasks.values())),flush=True)
+        print(len(tasks), sum(map(len, tasks.values())), flush=True)
     return rr.check_modules(private, guard, modules, tasks, root, digest, checker)

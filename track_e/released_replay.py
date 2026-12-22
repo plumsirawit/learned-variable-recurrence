@@ -179,7 +179,20 @@ def closure(private, guard, *, inputs=None):
     return modules, tasks
 
 
-def build(private, guard, engines, modules, root):
+def compiler_options(project, configured):
+    # Fixed locally reviewed flags, never commands or options from the transport.
+    if configured and project == "BHPT":
+        return [
+            "--memory=4096",
+            "-DwarningAsError=true",
+            "-Dbackward.privateInPublic=true",
+            "-Dbackward.privateInPublic.warn=false",
+            "-Dbackward.proofsInPublic=true",
+        ]
+    return []
+
+
+def build(private, guard, engines, modules, root, *, configured=False):
     libraries = {k: t.directory(root, k) for k in e.LIBS}
     temp = t.directory(root, "outputs")
     built = {}
@@ -204,6 +217,7 @@ def build(private, guard, engines, modules, root):
         stem = Path(path).stem
         result = call(
             command(engines[version], lib, out, (source, path))
+            + compiler_options(project, configured)
             + ["--root=/src", "-o", "/out/" + stem + ".olean", "/src/" + path],
             b"",
         )
@@ -306,9 +320,9 @@ def verify(private, guard):
     )
 
 
-def check_modules(private, guard, modules, tasks, root, grants, checker):
+def check_modules(private, guard, modules, tasks, root, grants, checker, *, configured=False):
     engines = preflight(private, guard)
-    libs, built = build(private, guard, engines, modules, root)
+    libs, built = build(private, guard, engines, modules, root, configured=configured)
     expected = {(key[0], name) for key, rec in built.items() for name in rec.get("outputs", {})}
     check(all(rec["status"] == "ok" for rec in built.values()))
     actual = {
