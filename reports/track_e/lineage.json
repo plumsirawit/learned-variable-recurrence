@@ -7069,5 +7069,55 @@
     "uses": [],
     "admitted": 0,
     "training_authorization": false
+  },
+  "official_mathlib_436": {
+    "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "purpose": "Local verification dependencies only",
+    "receipts": {
+      "archives": {
+        "pin": "ae5c9134b91e3d212d81e007a209fc7553cb6c026b905cd88d026988bf7be752",
+        "record": {
+          "admitted": 0,
+          "archives": "935ebb9d00a8b943406aeafe374a7bf4684a3c7d97aa7c58d3e4881eb8453e87",
+          "bytes": 460999207,
+          "inventory": "02d006b8fc1fd23a939b475ecc492b310e2ef71540e4bfd6a469749dd4911b51",
+          "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "training_authorization": false,
+          "uses": [],
+          "verified": 9117
+        }
+      },
+      "official1-verified": {
+        "pin": "06571385da5e06fea202bc0083d5b556f955eb6ea4f340c1bd59ab0d7b3293b8",
+        "record": {
+          "admitted": 0,
+          "archive_receipt": "ae5c9134b91e3d212d81e007a209fc7553cb6c026b905cd88d026988bf7be752",
+          "excluded_cache_files": 234,
+          "files": 118521,
+          "library": "af3bd274fd88c9c6c4cd3317cc4a8d536957d51f386634c4ffaba8e8eb819c90",
+          "oleans": 9117,
+          "overlaps": [
+            671,
+            1071
+          ],
+          "training_authorization": false,
+          "unpacker": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3",
+          "uses": []
+        }
+      },
+      "real-smoke": {
+        "pin": "758c30b052e4fd99b58e1d78ae7c618a40adf8a3ddccc60efefb91e669a69b12",
+        "record": {
+          "admitted": 0,
+          "compiler": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+          "library": "af3bd274fd88c9c6c4cd3317cc4a8d536957d51f386634c4ffaba8e8eb819c90",
+          "source": "1505b5f5e07257432b37b0e244ae54b67cd8f179d46a7834ff4949678e898f9d",
+          "uses": []
+        }
+      }
+    },
+    "uses": [],
+    "training_authorization": false,
+    "release": false
   }
 }
