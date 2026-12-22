@@ -39,7 +39,13 @@ HORIZ_DRAFT = "d41ca8d4b7de6beaa5b240164277f004b6abc71fa08f9d0e40d35f6a641e17d1"
 HORIZ_EVIDENCE = [
     ("q", 17, 6, "f7f8a47148b6574abbcbd91ab135d3a3037926e36debbabfd8d2be749e3cbc55")
 ]
+PAR = "e3db3d9fff3c03437743decc4597359049079e00229b761f1ad9e79b9b233b51"
+PAR_DRAFT = "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502"
+PAR_EVIDENCE = [
+    ("r", 18, 6, "5880be685cbc6d5bb33876ef2f0222e8f9813e2cd4a754ee8eedcb4215956371")
+]
 WAVE_ALIASES = {
+    **{f"{k}{i}": k + s for k in ("parnumbers", "parrings", "parlinear") for i, s in enumerate("ab")},
     **{f"horizlane{i}": "horizlane" + suffix for i, suffix in enumerate("abcdef")},
     "extralane5": "extralanef",
     "frontorder0": "frontordera",
@@ -89,6 +95,7 @@ def selected_rows(folder, private, slot, entry, cohort, seen):
 
 def run(base, private, accepted, manifest, vocab, dest, profile="domain"):
     profiles = {
+        "parallel": (PAR, PAR_EVIDENCE, 43, "screening12.json"),
         "horizontal": (HORIZ, HORIZ_EVIDENCE, 37, "screening11.json"),
         "front": (FRONT, FRONT_EVIDENCE, 34, "screening9.json"),
         "domain": (REGISTER, EVIDENCE, 9, "screening5.json"),
@@ -149,12 +156,12 @@ def run(base, private, accepted, manifest, vocab, dest, profile="domain"):
             work,
             dict(register=register, frontier=ej.FRONTIER, profile=profile + "-draft", uses=[]),
         )
-    if profile in ("mid", "front", "horizontal"):
+    if profile in ("mid", "front", "horizontal", "parallel"):
         from .original import REPLAY
 
         audit = pinned(
             receipt,
-            {"mid": MID_DRAFT, "front": FRONT_DRAFT, "horizontal": HORIZ_DRAFT}[profile],
+            {"mid": MID_DRAFT, "front": FRONT_DRAFT, "horizontal": HORIZ_DRAFT, "parallel": PAR_DRAFT}[profile],
         )
         check(
             audit["tool"] == REPLAY

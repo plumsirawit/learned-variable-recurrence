@@ -3897,5 +3897,53 @@
     "uses": [],
     "training_authorization": false,
     "release": false
+  },
+  "corrections18a": {
+    "producer_handoff": "911b87f",
+    "transports": [
+      "581ec8d810cc93425b7c4f6aae566de315a7a27ea4d5402032e58328e57a4490",
+      "4bacc29022cfa946a8a9dcb5b1382b1416ba49dcb01fa9d2489d6ac66276f7ab",
+      "041da63eb27bd4faf859627798a68f6110dbbd585370bb224d6e6222ed529ccf"
+    ],
+    "original": "quarantine18a",
+    "reconciliation": "319f4d255d3bd7ccac4bdc5c9f73e30f1406db4f4f491c231ecb44983e787775",
+    "register": "e3db3d9fff3c03437743decc4597359049079e00229b761f1ad9e79b9b233b51",
+    "replay": "78e3ed0235ff672c23a7aedd78158b799b2d405b0ad5771461f2fa20c3cdc502",
+    "failed_isolation": "749c882c8b94ebcda7aa256d645b634a0c9d5fbb054a410f50e58da82afce99f",
+    "admitted": 0,
+    "inventory": {
+      "parlinear0": {
+        "clean": {
+          "answer": 848,
+          "input": 1759,
+          "records": 36
+        }
+      },
+      "parlinear1": {
+        "clean": {
+          "answer": 37,
+          "input": 89,
+          "records": 2
+        }
+      },
+      "parnumbers0": {
+        "clean": {
+          "answer": 328,
+          "input": 424,
+          "records": 10
+        }
+      },
+      "parrings1": {
+        "clean": {
+          "answer": 73,
+          "input": 106,
+          "records": 3
+        }
+      }
+    },
+    "parent": "a0adf70e6bdfa3d0c9fd1e1c2dc0e72faabfea4c2befb8741f54c37635338aa7",
+    "uses": [],
+    "training_authorization": false,
+    "release": false
   }
 }
