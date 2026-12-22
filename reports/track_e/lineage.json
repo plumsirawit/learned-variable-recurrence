@@ -11857,7 +11857,10 @@
       "foundation_expansion.py": "0556381fff94e3880b7ee0d6ca4583b4359f3276defb87c4840ad2243dfb583b",
       "paired81.py": "a9eb6db94de89db8008cac5c485c6bcd8d3ac376e12befb2f868068a8d831439",
       "replay81.py": "e6748bf62e2311d287628fe0442d5df7a4bff3ca827d8f3949f92ebdbcaef53a",
-      "review81.py": "eb01a64914015328cefeb4940bec61f9408ac3644561ddf45aeb27b69f3449a3"
+      "review81.py": "8b3acb2e3f1a8e7e2e5a2969c45a161e5f7402a57ad393726b8ce3df00455ea6"
+    },
+    "export_review_source": {
+      "review81.py_with_extra_final_newline": "eb01a64914015328cefeb4940bec61f9408ac3644561ddf45aeb27b69f3449a3"
     },
     "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
     "teacher": null,
