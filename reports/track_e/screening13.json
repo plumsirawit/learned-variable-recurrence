@@ -1,0 +1,238 @@
+{
+  "jamesbhpt": {
+    "offer": {
+      "batch_id": "e-screen-jamesbhpt-20261222-01",
+      "distinct_structural": 33,
+      "files": [
+        {
+          "bytes": 104654,
+          "path": "screen.jsonl.gz",
+          "rows": 33,
+          "sha256": "94246c8869f2de4c3a496f79a5f235a5703dd67725d90e7736be84ea3e2f2552",
+          "uncompressed_bytes": 219069,
+          "uncompressed_sha256": "05cbd666a1416150368220a9023e6a66773e4f92dbfe4b86b2cbabd258933924"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "efdd740a42bf2753429950fc4676290f14376149",
+      "projection_sha256": "bf6d50d67c91b7a25ae2ea9e749e61d5098d55c4542fcd32a84b1b176933cce2",
+      "roles": {
+        "proof_supervision": 33
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "c8f57040305af7f1c5272a6d42c3829eb4c6eba82efcdf231d21f07d3f4b7d86",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "c7b7e7cda5fe57b480e7bc59f75a18621db4bdcecebdf7bf0324b9409b089f1a",
+    "comparison": "17046bbc54595058d769fd5eba333ffc7570e9cfbe573c92b0542fb36fa769b5",
+    "outcomes": {
+      "screen_negative": 33
+    },
+    "audit_families": 33,
+    "subset": "7f60226c74a4c2fef96ab2c295e4a489976b8cff93d4c9906218cb4808cbe6cd",
+    "retained": 33,
+    "uses": []
+  },
+  "jameserdosposa": {
+    "offer": {
+      "batch_id": "e-screen-jameserdosposa-20261222-01",
+      "distinct_structural": 17,
+      "files": [
+        {
+          "bytes": 56190,
+          "path": "screen.jsonl.gz",
+          "rows": 17,
+          "sha256": "f30758b46a5683a44fd844bb197d1e96417a15e4da5606f083804e08a881965d",
+          "uncompressed_bytes": 120845,
+          "uncompressed_sha256": "620ba1eb221cf3da365a69ce05ea4dc770c745cbd6dea076cbaeae65dcf3c5e0"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "efdd740a42bf2753429950fc4676290f14376149",
+      "projection_sha256": "7215f2e7af61b5cc5adc99daeed25865b244d772f675672d9ae51cf9f23b0087",
+      "roles": {
+        "proof_supervision": 17
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "90f8734f2ff112ee1722e9c5d1e89f146aaeac4216050b891cdbe3be5a624b0e",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "9aa83c6474012f1ac4adf17f174aec03b0a93e57b8b30f443c0bef2ce22f5b81",
+    "comparison": "cd2aac08bfb8135023df7827730bb35f0f340c2dc1416fe96b3e5121fd564e97",
+    "outcomes": {
+      "screen_negative": 17
+    },
+    "audit_families": 17,
+    "subset": "4adf210169cfaeea30dbdc566dcf24f4cfc4fa96facbf34cf136bf1f32022495",
+    "retained": 17,
+    "uses": []
+  },
+  "jamespivotgray": {
+    "offer": {
+      "batch_id": "e-screen-jamespivotgray-20261222-01",
+      "distinct_structural": 33,
+      "files": [
+        {
+          "bytes": 94029,
+          "path": "screen.jsonl.gz",
+          "rows": 33,
+          "sha256": "c3af4072c0e95226f4bd32157f9054d693ae23e26ad00e8eb306cf072337c3b4",
+          "uncompressed_bytes": 221883,
+          "uncompressed_sha256": "340dfeca52913c60e80d9675b822deb76a960daa42a9a22e24e1fc4cd390a119"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "efdd740a42bf2753429950fc4676290f14376149",
+      "projection_sha256": "5c28f3e4046c2adf9bde592337f57c2128728dfd94ff8e3117413e161eedd222",
+      "roles": {
+        "proof_supervision": 33
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "201ddac4f95622f851e7101c8cc2ebf742fe0633438dcd5823b218447efb3d00",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "2bbfdc952a16e0b1f1094a93852c76d929d92151fb145d822d36d94a692be0a3",
+    "comparison": "bc07d1d7f9046a7393aa3ae0a7ee35050852da674898d00241c2670ba601144e",
+    "outcomes": {
+      "hold": 11,
+      "screen_negative": 22
+    },
+    "audit_families": 22,
+    "subset": "92babf7bc461b3ac3c8ab5009bec57c063bd02c88716df1ab225f1a9aa9b91cd",
+    "retained": 22,
+    "uses": []
+  },
+  "jamesexpbhpt": {
+    "offer": {
+      "batch_id": "e-screen-jamesexpbhpt-20261222-01",
+      "distinct_structural": 2,
+      "files": [
+        {
+          "bytes": 6241,
+          "path": "screen.jsonl.gz",
+          "rows": 2,
+          "sha256": "2b8884721e297e8c5a257e6b127a7aa06b31ff538b1ef6c6ad905a33ffca2e7e",
+          "uncompressed_bytes": 11474,
+          "uncompressed_sha256": "8e40f892c8111258c4bba73a765f117d25acd37e303fbab8a89b5472e1210cda"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "68f7e89d1abcb7d7d5ba40b14afe181ea8927257",
+      "projection_sha256": "d40f7eacfc096d1da29720a23318b795792b65aaf9353be1d5f2c0d01903e8d1",
+      "roles": {
+        "proof_supervision": 2
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "f290852f099261d378a41443820f308b260ab3e6234ddaa61b978c58ed9ae877",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "de475818e4ed831d184055a8e67e27f1d52a5ef73c2f2e9e673044a35026bcef",
+    "comparison": "d112cd3a17efacc02cad53d011741dae34e6c1bb0d144fc7df68869e4e199dba",
+    "outcomes": {
+      "screen_negative": 2
+    },
+    "audit_families": 2,
+    "subset": "486f46c38816e675913586450cb560ad61f095f711c4d81464361dbfdf2c606d",
+    "retained": 2,
+    "uses": []
+  },
+  "jamesexperdosposa": {
+    "offer": {
+      "batch_id": "e-screen-jamesexperdosposa-20261222-01",
+      "distinct_structural": 1,
+      "files": [
+        {
+          "bytes": 1900,
+          "path": "screen.jsonl.gz",
+          "rows": 1,
+          "sha256": "3f7de180734425009fd69e0ed072263e31fcf8762e99b84fba04f9fcc83ff7b7",
+          "uncompressed_bytes": 3191,
+          "uncompressed_sha256": "b10c060dabbd5fc48634099b8d2af2e436da43031aa6bb62283b6fecaab42c7a"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "68f7e89d1abcb7d7d5ba40b14afe181ea8927257",
+      "projection_sha256": "9d317aaa84068d52d8593dd8f0c62cf86f1e9c06ebdcd863f7e03d9883f8cd03",
+      "roles": {
+        "proof_supervision": 1
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "c1ef0556da1ae1c1867b9605b97419a37ebd49ce2cbd6072cb50646a577cff2c",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "0cd3894d86ac09d494d886e1aa260ee1fb44fb174d50b4842fea38e96bfb6155",
+    "comparison": "87bf572a755c5119459ee1cfdbb3b6201ccc730dea60c17825b50d399c47f57b",
+    "outcomes": {
+      "screen_negative": 1
+    },
+    "audit_families": 1,
+    "subset": "28a16f389be2eab72837c0fc608a2e6e3f7a46dd857dc044a985ed5c1f56ca6c",
+    "retained": 1,
+    "uses": []
+  },
+  "jamesexppivotgray": {
+    "offer": {
+      "batch_id": "e-screen-jamesexppivotgray-20261222-01",
+      "distinct_structural": 154,
+      "files": [
+        {
+          "bytes": 507368,
+          "path": "screen.jsonl.gz",
+          "rows": 154,
+          "sha256": "b2706893a7e4b5086abf3c371a94f5da87d3aecb1b9a8d81268cb24da10b6d91",
+          "uncompressed_bytes": 1140645,
+          "uncompressed_sha256": "4d02d88c901977aa1ecae9149c0097b656e0321a14c4654dd08eb9aaf84648eb"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "68f7e89d1abcb7d7d5ba40b14afe181ea8927257",
+      "projection_sha256": "bd724358229eec19f080a2198de7edc83c2cf589b9e2252eb07c6154cfe93174",
+      "roles": {
+        "proof_supervision": 154
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "jamesyc/proofs": "1d20ff7a90d31ef26fd354b6e46fea8178de0ed0"
+      },
+      "staging_sha256": "44156263bd1142a6c141084d33415b63cb890a822409a37a7f06bfe7e98d2ad6",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "489cc0bb1c39e0449b91bfd3cabd32aa92b6e89a83a6f5a96e3fe23182265d97",
+    "comparison": "b8ca21cd553cc9e194c5adb0c83142b0f584998531aa97d791c55af27b7776f2",
+    "outcomes": {
+      "hold": 76,
+      "screen_negative": 78
+    },
+    "audit_families": 78,
+    "subset": "407b56664faf32d026edd76f594b55947bfc4e0f8ceb56e48b12a7cfb23f3b57",
+    "retained": 78,
+    "uses": []
+  }
+}
