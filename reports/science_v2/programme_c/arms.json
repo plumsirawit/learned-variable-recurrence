@@ -1,0 +1,75 @@
+{
+ "shared": {
+  "vocab_size_embeddings": 437,
+  "alphabet_symbols": 433,
+  "specials": {
+   "PAD": 0,
+   "SEP": 1,
+   "EOS": 2,
+   "UNK": 3
+  },
+  "goal_max_chars": 768,
+  "tac_max_chars": 192,
+  "norm": "pre-LN LayerNorm (eps 1e-5, affine)",
+  "act": "GELU (exact erf)",
+  "attention": "causal SDPA, head dim d/h = 64, RoPE base 10000 on q,k (interleaved pairs)",
+  "embeddings": "tied input/output, no output bias",
+  "init": "Linear and Embedding weights N(0, 0.02), biases 0, LayerNorm (1, 0)",
+  "loss": "cross-entropy on tactic characters + EOS only (targets after SEP); goal positions unsupervised",
+  "rln": "prelude 1 block, core = 2 shared blocks applied r times, carried-state LayerNorm (one shared affine LN) after EVERY core pass incl. the last, coda 1 block, final LN, head; train r ~ 1 + Poisson(2) capped at 6 (Knuth sampler on random.Random(seed + 1000)), eval r = 3",
+  "g4": "band-16 character structure mask on goal positions (TacGen.struct_mask): band, innermost bracket group, enclosing openers, line starts, position 0; tactic rows unrestricted; combined with causal and left-pad keep masks; diagonal always allowed"
+ },
+ "arms": {
+  "D4-42M": {
+   "d": 896,
+   "h": 14,
+   "ffn": 4032,
+   "L": 4
+  },
+  "D8-42M": {
+   "d": 640,
+   "h": 10,
+   "ffn": 2816,
+   "L": 8
+  },
+  "R-LN-42M": {
+   "d": 896,
+   "h": 14,
+   "ffn": 4032,
+   "loop": {
+    "pre": 1,
+    "core": 2,
+    "coda": 1,
+    "r": 3,
+    "ln": true
+   }
+  },
+  "G4-42M": {
+   "d": 896,
+   "h": 14,
+   "ffn": 4032,
+   "L": 4,
+   "gmask": {
+    "band": 16
+   }
+  },
+  "R-LN-21M": {
+   "d": 640,
+   "h": 10,
+   "ffn": 2816,
+   "loop": {
+    "pre": 1,
+    "core": 2,
+    "coda": 1,
+    "r": 3,
+    "ln": true
+   }
+  },
+  "D8-84M": {
+   "d": 896,
+   "h": 14,
+   "ffn": 4032,
+   "L": 8
+  }
+ }
+}

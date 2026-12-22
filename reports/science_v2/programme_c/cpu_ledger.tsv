@@ -1,2 +1,5 @@
 # Programme C CPU ledger (cap 24 extra CPU-h, through 24 Dec 23:59 CET)
 date	item	cpu_core_h	cum
+2026-12-22 18:07	pc_reference.py (configs, counts, FLOPs, fixtures)	0.13	0.13
+2026-12-22 18:07	pc_parity_test.py	0.01	0.14
+2026-12-22 18:07	pc_corpus_measure.py	0.01	0.15

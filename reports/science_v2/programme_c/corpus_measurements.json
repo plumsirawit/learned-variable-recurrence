@@ -1,0 +1,92 @@
+{
+ "source": "/tmp/lvr-spongn/mathlib_ds/train.jsonl.gz (scripts/trace_mathlib.py -> scripts/mathlib_dataset.py), C0 loader",
+ "raw_train_records": 524110,
+ "usable_pairs": 504596,
+ "dropped_empty_or_tac_gt192": 19514,
+ "unique_pairs": 499022,
+ "duplicate_pair_records": 5574,
+ "max_pair_multiplicity": 42,
+ "unique_goals": 492832,
+ "unique_tactics": 317659,
+ "files": 6996,
+ "declarations": 113353,
+ "utf8_bytes_goal_full": 194849454,
+ "utf8_bytes_tactic": 21773620,
+ "goal_chars_full": {
+  "mean": 339.6722031090219,
+  "p50": 256,
+  "p90": 669,
+  "p95": 879,
+  "p99": 1478,
+  "p99.9": 3036,
+  "max": 12984
+ },
+ "goal_truncated_frac_at_1200": 0.02001006745990852,
+ "tactic_chars": {
+  "mean": 41.420863423411994,
+  "p50": 32,
+  "p90": 91,
+  "p95": 118,
+  "p99": 169,
+  "p99.9": 190,
+  "max": 192
+ },
+ "sequence_positions": {
+  "mean": 372.5936947577864,
+  "p50": 301,
+  "p90": 721,
+  "p95": 933,
+  "p99": 1244,
+  "p99.9": 1345,
+  "max": 1394
+ },
+ "nonpad_positions_per_pass": 188009288,
+ "supervised_tactic_chars_incl_eos_per_pass": 21405398,
+ "unk_rate_chars": 7.5401030810166e-07,
+ "vocab_symbols": 433,
+ "c0_exposure": {
+  "steps": 30000,
+  "bs": 64,
+  "example_draws": 1920000,
+  "passes_equiv": 3.8050242173937168,
+  "distinct_examples_seen": 493414,
+  "frac_never_seen": 0.022160302499425244,
+  "draws_per_example_dist": {
+   "1": 43094,
+   "2": 81125,
+   "3": 103123,
+   "4": 98028,
+   "5": 74371,
+   "6": 47320,
+   "7": 25962,
+   "8": 12214,
+   "9": 5223,
+   "10": 1956,
+   "11": 695,
+   "12": 221,
+   "13": 63,
+   "14": 14,
+   "15": 5
+  },
+  "padded_positions": 2335282304,
+  "nonpad_positions": 715393328,
+  "pad_efficiency": 0.30634126194277883,
+  "supervised_chars_incl_eos": 81388032,
+  "note": "simulated with an RNG stream of the same law, not the exact C0 stream (random.choice consumes differently)"
+ },
+ "shuffled_pass_1": {
+  "example_draws": 504596,
+  "steps_bs64": 7884.3125,
+  "supervised_chars_incl_eos": 21405398
+ },
+ "shuffled_pass_2": {
+  "example_draws": 1009192,
+  "steps_bs64": 15768.625,
+  "supervised_chars_incl_eos": 42810796
+ },
+ "shuffled_pass_4": {
+  "example_draws": 2018384,
+  "steps_bs64": 31537.25,
+  "supervised_chars_incl_eos": 85621592
+ }
+}
