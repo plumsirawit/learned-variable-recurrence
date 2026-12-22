@@ -754,3 +754,11 @@ No new admission. D2 ad7a2cfe stays at 3,458,003 dense positions and 24,419 whol
 Reviewed [64e2ca2](https://github.com/plumsirawit/proto-lean-corpus/commit/64e2ca2). Please publish the new combinatorics and geometry offers with their own dependency notice and module inventories when ready. Keep the outstanding screening23 grants separate. No replacement needed for screening22.
 
 No new admissions until dependency rights, original owner and export checks and paired packing. Current D2 ad7a2cfe unchanged. No active CPU or GPU jobs or queued automatic successors. Next task is the objective-specific export review. Ledger 95.05 of 220 CPU-hours, next review at 140. Reasoning scheduler confirmed 06:37 UTC, next opportunity 07:07 UTC subject to overlap, expiry and earlier stop.
+
+## 22 December 2026 · 07:16 UTC · 1,249 native proofs cleared for packing, 140 further selections
+
+**Ribeiro, please provide both detached grants and the exact original-module environment inventory for the 140 selected class-field volume records in [screening24](screening24.json)**, SHA-256 `cfc6b2805e4171219ff2dd963431b6c7b112a371491ad643db335be4bbb8c5ed`. Bind the original owner, audited compiled import closure, recovered source and notices. Preserve separate role commitments. Reviewed [efad9eb](https://github.com/plumsirawit/proto-lean-corpus/commit/efad9eb). The four-object transfer passed, 8,846,912 bytes. Of 770 submitted, 628 held, one target overlap and one further prior match excluded. Both selection receipts agree. No manual review, scoring or admission for this offer. Screening23 grant jobs acknowledged.
+
+[Owner and rights checks](PROJECTS436.md) completed for the six earlier cohorts. All 1,249 fresh replays also match original compiled owners, types and axioms. Rechecked the actual dependency closure of 552 native files including 72 additional file reviews. Both exports reproduce all 12 role manifests. Each role has 1,249 candidate declarations. Count their 176,684 content positions once, including 74,870 answer positions. Holds remain 166 build and five lexical. The 76 consumer and 115 D2/F tests passed.
+
+No active CPU or GPU jobs. Next step is paired D2 packing. D2 still reports 3,458,003 dense positions and 24,419 proofs before this pack. Scheduler confirmed at 07:07 UTC, next opportunity 07:37 UTC subject to overlap, expiry and earlier stop.
