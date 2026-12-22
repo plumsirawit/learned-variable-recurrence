@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 16:55 CET: **B2 P0 progress (2026-12-22 16:55):**
+- **P0.2 baseline (D4 seed 1, sample seed 11):** 131/710 at 32 expansions with the 600 s clock; 0 clock cuts; mean 115 s, 27.4 expansions, 198 Lean calls per theorem. C0's S3 at 120 s gave 133/130. 60 proofs beyond the symbolic control (80); union 140.
+- **P0.4 collection pilot, seed 21:** 87/456 train theorems verified, 46 not solved by symbolic search. Found-only positive sets rarely have ≥ 2 members (13 states). With human tactics at exactly matching states (also verified), 85/147 states have ≥ 2 positives, so the extractor now joins them (B's positives = human ∪ found).
+- **Wave 2 running:** D4 seed 2 eval + collection seed 22. Extraction bug (key collision on duplicate declaration names) fixed.
 - 2026-12-22 15:41 CET: **B2 P0 progress (15:50):**
 - P0.1 seeded sampling: fixed and verified. The same seed gives identical root candidate sets on 652/652 train theorems; a different seed changes 652/652 (0.27 GPU-h). Earlier repeats were never seeded.
 - P0.3 symbolic control (portfolio + grind, CPU only): 80/710 dev verified, 0.24 CPU core-h.
