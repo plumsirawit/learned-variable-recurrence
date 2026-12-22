@@ -17,8 +17,10 @@ from .guard import ROOT, CUTOFF, check
 REPORTS = Path(__file__).resolve().parents[1] / "reports/track_d2"
 LEDGER = REPORTS / "ledger.tsv"
 REVIEWS = REPORTS / "cpu_reviews.json"
-LIMIT = 220
-MILESTONES = (140, 180, LIMIT)
+BASE_LIMIT = 220
+LIMIT = 280
+MILESTONES = (140, 180, BASE_LIMIT, 260, LIMIT)
+PREP_END = dt.datetime.fromisoformat("2026-12-24T23:59:00+01:00").timestamp()
 CORES = 32
 
 
@@ -94,6 +96,10 @@ def reserve(name, seconds, cores):
                 active.append((old["cores"], old["seconds"]))
         used, mark = state()
         check_room(used, mark, seconds, cores, active)
+        if name.startswith("pc_"):
+            require(time.time() + seconds < PREP_END)
+        else:
+            require(used + sum(n * s for n, s in active) + seconds * cores <= BASE_LIMIT * 3600)
         with (root / (token + ".start")).open("x") as f:
             json.dump(dict(name=name, seconds=seconds, cores=cores, start=time.time()), f)
             f.flush()

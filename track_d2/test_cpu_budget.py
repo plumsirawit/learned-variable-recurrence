@@ -5,13 +5,30 @@ from . import cpu_budget as budget
 
 class BudgetTest(unittest.TestCase):
     def test_cap_and_boundaries(self):
-        self.assertEqual(budget.MILESTONES, (140, 180, 220))
+        self.assertEqual(budget.MILESTONES, (140, 180, 220, 260, 280))
         for mark in budget.MILESTONES:
             budget.check_room(mark * 3600 - 4, mark, 1, 4)
             with self.assertRaises(ValueError):
                 budget.check_room(mark * 3600 - 3, mark, 1, 4)
         with self.assertRaises(ValueError):
-            budget.check_room(0, 260, 1, 1)
+            budget.check_room(0, 270, 1, 1)
+
+    def test_ringfence(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.multiple(budget, ROOT=root, LEDGER=root / "ledger", CUTOFF=10**11), \
+                    patch.object(budget, "check"), patch.object(budget, "state", return_value=(220 * 3600, 260)), \
+                    patch.object(budget.os, "sched_getaffinity", return_value={1}), \
+                    patch.object(budget.time, "time", return_value=budget.PREP_END - 10):
+                for task, seconds in [("other", 1), ("pc_late", 10)]:
+                    with self.assertRaises(ValueError), budget.reserve(task, seconds, 1):
+                        self.fail()
+                with budget.reserve("pc_test", 9, 1):
+                    pass
 
     def test_overlap(self):
         budget.check_room(0, 140, 120, 8, [(24, 1)])
