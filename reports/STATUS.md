@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 23:05 CET: **zahedi's request (2582e60) answered (2026-12-22 23:05).** The 9 E14 files are staged on swart /tmp and verify 9/9 against zahedi's sha256 register. The shared home copy (~/.lvr-e14-handoff-20261220, 758 MB) can be retired; it is not needed by current Science work. Note: reports/handoff/science_to_engineering/2026-12-22_e14_staging_confirmed.md. Home quota is at 92% (253 MB free of 3 GB).
 - 2026-12-22 22:26 CET: **B2 main collection (2026-12-22 22:26).**
 - First ticket done: 2.80 GPU-h, 62 of 96 shards, 7,563 train theorems, 1,421 verified proofs (18.8%).
 - The 34 shards lost to start-up OOM are re-running cleanly under ticket b2-collect-rerun (20 GiB in use, no errors).
