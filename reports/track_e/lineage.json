@@ -8583,5 +8583,230 @@
     "release": false,
     "training_authorization": false,
     "decision": "Independent native library checks in progress. Preserve all project and dependency notices. Source-only grants pending. No proof or student eligibility inferred from screening."
+  },
+  "proof_classfieldvolume": {
+    "status": "candidate",
+    "manifest": "eeffc580bc35d5f8feb838500b22846a8f54eaeedba7307a5bd030d8fd810f2d",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_74",
+    "decision": {
+      "admitted": 75,
+      "audit": "6df5d3a3f62a7167e46eca10f8508db2497e34e3283963d01d730085a1a3b55a",
+      "batch": "e-original-classfieldvolume-20261222-01",
+      "files": {
+        "ancestry.jsonl": "6f71e324d30e68ff0beed8e7748edfd52724c4d61cde71165a149a4126215f78",
+        "direct.jsonl": "b308592ababc6e0e31674f4b31e4bd92a2518234fa4c63e600af03253c52d0ea"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 4716,
+          "input": 5879,
+          "records": 75
+        },
+        "build_hold": {
+          "answer": 6720,
+          "input": 5986,
+          "records": 64
+        },
+        "lexical_hold": {
+          "answer": 18,
+          "input": 42,
+          "records": 1
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "354b382400284e670a4e34d8852a96c11629a8e7bbd665ff560a9c3413b78044",
+      "packet": "e0cb375dc36bb2d5f18263c74239d574b6e5bf7f30171c6670f5d7d9336bd4f7",
+      "parser": "ac5e71bcf55fa108126fe84e27ae8eccd125e175b1c801f8992cbb59607b75bf",
+      "producer": "0d55528b9cda77d155b7ffb24e46bcecb9b3a153",
+      "proof_parent": "354b382400284e670a4e34d8852a96c11629a8e7bbd665ff560a9c3413b78044",
+      "release": false,
+      "replay": [
+        "0eaba77435bacaddfb3a9af819f7c92b2d857292a8aa76110ce133db6e385808",
+        "f83e51ea568c72880642659ed54a0ef23549d37ba70e50eb01a5357d4a25a6d7",
+        "32ef11b244adba7c44af702f3424c9f9b9fded41ad40a48c51f2c129d61461c6",
+        "21311281e2443007eb8d61cdbf1b778e763d77c6782aa27a7030b536c64485d4",
+        "291c04073aed95869292244f1c806950361eade9156a977243d36e8221266f26"
+      ],
+      "retained": 140,
+      "review": "GREEN",
+      "rights": "5be28a526a0cd9a081bc7379e1c7f63fc77ff7acce9ea6e04039fbd6c92d08a6",
+      "rows": "6b19f234115312db4aea35a4c8cfd0864a53972c26e9b41b6b17e6a2595ab2ab",
+      "subset": "d71c3e04c304668c60a49d88e2be5cc63c7dd3e58702eb80f1f38b0bf3218880",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "proof_supervision"
+      ],
+      "verified": 75,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "source_classfieldvolume": {
+    "status": "candidate",
+    "manifest": "8d78900b9dd75533e3f901de5ff96f274d21177cd55e4f9bdc7f3cdc7de622b9",
+    "source_policy": "Apache-2.0 original declarations only. Retain revision, source attribution, full license and notices, compiled dependency and paired replay receipts. F2, one role only, no release or training.",
+    "evidence": "release_verification_74",
+    "decision": {
+      "admitted": 75,
+      "audit": "d9424bdd2fed3b64993471d1220c7eecbe0ebc2ba0fd9f57e03c0ae13c7337ea",
+      "batch": "e-source-classfieldvolume-20261222-01",
+      "files": {
+        "ancestry.jsonl": "49e86ebb2ecbbe19f24a7a14c313965d2b514f38386e2a4d6957db03f2aba5f0",
+        "direct.jsonl": "baa5781322f46aeafef8f6ba41015f007c32804f0b29c1a026c12e890c58d684"
+      },
+      "inventory": {
+        "admitted": {
+          "answer": 0,
+          "input": 10595,
+          "records": 75
+        },
+        "build_hold": {
+          "answer": 0,
+          "input": 12706,
+          "records": 64
+        },
+        "lexical_hold": {
+          "answer": 0,
+          "input": 60,
+          "records": 1
+        }
+      },
+      "license": "Apache-2.0",
+      "offer": "75b475876d521894b0d8d28349baa0245dbc68bdc5a7ca1db93535ac999cad40",
+      "packet": "e0cb375dc36bb2d5f18263c74239d574b6e5bf7f30171c6670f5d7d9336bd4f7",
+      "parser": "208e85de0ce95542c474f21b21e0f6af5e4fcd387aba059c7a26bc7ea3b5c0ad",
+      "producer": "0d55528b9cda77d155b7ffb24e46bcecb9b3a153",
+      "proof_parent": "354b382400284e670a4e34d8852a96c11629a8e7bbd665ff560a9c3413b78044",
+      "release": false,
+      "replay": [
+        "0eaba77435bacaddfb3a9af819f7c92b2d857292a8aa76110ce133db6e385808",
+        "f83e51ea568c72880642659ed54a0ef23549d37ba70e50eb01a5357d4a25a6d7",
+        "32ef11b244adba7c44af702f3424c9f9b9fded41ad40a48c51f2c129d61461c6",
+        "21311281e2443007eb8d61cdbf1b778e763d77c6782aa27a7030b536c64485d4",
+        "291c04073aed95869292244f1c806950361eade9156a977243d36e8221266f26"
+      ],
+      "retained": 140,
+      "review": "GREEN",
+      "rights": "68505fce1c628c7ebd643d9ee434167f880f8bc8c827aa779fb801fbf9b34551",
+      "rows": "4bfeef3d920a4058b0ad137e5492ba054000ceb49adb25cd02d145073c53df17",
+      "subset": "d71c3e04c304668c60a49d88e2be5cc63c7dd3e58702eb80f1f38b0bf3218880",
+      "teacher": null,
+      "training": false,
+      "uses": [
+        "source_lm"
+      ],
+      "verified": 75,
+      "vocab_measurement": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+    }
+  },
+  "release_verification_74": {
+    "cohorts": [
+      "classfieldvolume"
+    ],
+    "registry": "2dca8473645be25d35c01892672887e0a59b450a8c6a96bb1593945c57f5f760",
+    "paired": [
+      "0eaba77435bacaddfb3a9af819f7c92b2d857292a8aa76110ce133db6e385808",
+      "f83e51ea568c72880642659ed54a0ef23549d37ba70e50eb01a5357d4a25a6d7"
+    ],
+    "first": {
+      "admitted": 0,
+      "coverage": {
+        "classfieldvolume": {
+          "build_hold": 64,
+          "hold_other": 1,
+          "requires_replay": 75
+        }
+      },
+      "engine": "162ab25acb8c50220d5278f801da64776427e5053edc31157d2e73ce659d570b",
+      "files": {
+        "ok": 47
+      },
+      "grants": "3e8eecf254d83b4df7272e29da5a287b0efb11a5ed421120372e05416d219b38",
+      "inventory": {
+        "matched_inventory": "a1f4fc6c14ba48fceb51787cb5bb1f4e9b166befe434d14e487075be36191155",
+        "registry": "2dca8473645be25d35c01892672887e0a59b450a8c6a96bb1593945c57f5f760",
+        "token": "68bbbb0040b6c3e1a6a17f26908ca03f4cbed2849188684e2d90b1d998831c11"
+      },
+      "lane": "a",
+      "library": "a1f4fc6c14ba48fceb51787cb5bb1f4e9b166befe434d14e487075be36191155",
+      "passed": 75,
+      "project": "Nyll",
+      "receipt": "c5e6f1c97695d5e7b3329bfe954154423e46ce8d04392e2d97e3ce074f46df85",
+      "selected": 140,
+      "submitted": 75,
+      "uses": []
+    },
+    "review": {
+      "owners": {
+        "pin": "32ef11b244adba7c44af702f3424c9f9b9fded41ad40a48c51f2c129d61461c6",
+        "report": {
+          "admitted": 0,
+          "affected": 50,
+          "files": {
+            "completed": 47
+          },
+          "key": "f68d2825ab029a9b0bfd794ea84e1ec53a7cdb9285d5d1b474e2e1c288441d2e",
+          "matched": 75,
+          "project": "Nyll",
+          "receipt": "5ecc9fc5479bd06693fe3a7e4dcea259b297756ccffef121d2495c0c2b300ccb",
+          "unreviewed_modules": 138,
+          "uses": []
+        }
+      },
+      "claims": {
+        "pin": "291c04073aed95869292244f1c806950361eade9156a977243d36e8221266f26",
+        "report": {
+          "admitted": 0,
+          "decisions": {
+            "classfieldvolume": {
+              "excluded": "cd81ba020f60851e0875a8cb61b5c2b42b366c49b4cbb5ac00a33f0c3d5c7b35",
+              "holds": {
+                "build_hold": 64,
+                "lexical_hold": 1
+              },
+              "positive": "742c55e95ff957c5cf4c6cc02dde2d0e43e5cada5d2353000cdf6cc65a295319",
+              "ready": 75,
+              "selected": 140
+            }
+          },
+          "dependencies": {
+            "held": 0,
+            "license": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+            "modules": 210,
+            "notice": "639d0387cdd87947a0e49193c5806bd111b47b8e5c1bdfea6619e08f861c1c97",
+            "origin": "n-yamaguchi-0729/ClassFieldTheory",
+            "review": "21311281e2443007eb8d61cdbf1b778e763d77c6782aa27a7030b536c64485d4",
+            "revision": "dd6dad148c10d51f94b4d1972d89a4fcaff89314"
+          },
+          "lanes": [
+            "0eaba77435bacaddfb3a9af819f7c92b2d857292a8aa76110ce133db6e385808",
+            "f83e51ea568c72880642659ed54a0ef23549d37ba70e50eb01a5357d4a25a6d7"
+          ],
+          "owner": "32ef11b244adba7c44af702f3424c9f9b9fded41ad40a48c51f2c129d61461c6",
+          "project": "Nyll",
+          "release": false,
+          "training_authorization": false,
+          "uses": []
+        }
+      }
+    },
+    "software": {
+      "native_replay.py": "67911b7d061731a92e60320295d25613369b4118994615f4c912e2b60904fb03",
+      "native_link.py": "8353ca18a63704d7911d74e0f05aeb2fb115d1b87a6f62b00711f75fc442549a",
+      "native_owner.py": "c86aa28b637644b3fe2dedc3b59b0a548ce8cf6fb169105df47ae7e0f8cdc3c2",
+      "native_claims.py": "ca72bcc8f9b92356fa781d3e3738e43ab132ee2d17fe5c499867abc9d6f5b74a",
+      "released_export.py": "506d7a6da86ba48f6d0f614dbf6cae3f97d863ad4787e36ae3fa6aac8c5347df",
+      "project_owner.py": "5312f83be0c9ab77da9fa23141c97a664fa3caa23f93bec85334419ad84b92dd",
+      "project_export.py": "58e75411b4a641839421e775d2d402965cc5b9ca408b3c432081dbfadb089513",
+      "project_receipts.py": "32604079f87db617c9bd7379d6e61385cf9b4b302629220f864489501b045cbd",
+      "project_replay.py": "5f3e91a044ba03b9acd47e0c147bec7e4cb86914f5d1ca25e17aee706ddd9d95",
+      "Project436.lean": "40d2fe693825810759a81436b1166c88707ac2fa11081db8488fa90744e236b9",
+      "Owner436.lean": "eb73ad982c98965a1a0e0fa0601ea9287523287edf5c7d15d5eba8edd56beb48"
+    },
+    "formal": "f3eea59fc64d3c027d3eda2b861c9e2b98e3e58dba462963f7b484c851cdf838",
+    "training": false,
+    "release": false,
+    "teacher": null
   }
 }
