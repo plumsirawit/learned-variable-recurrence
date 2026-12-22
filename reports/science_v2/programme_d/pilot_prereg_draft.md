@@ -57,7 +57,7 @@ it, a positive MOM result cannot be attributed to momentum rather than to "any a
 
 | Gate | Rule | Then |
 |---|---|---|
-| **G-D0** (preparation, CPU) | init equivalence, gradcheck and causality pass (**passed** 22 Dec); synthetic run done and reported | ask for GPU authorization |
+| **G-D0** (preparation, CPU) | init equivalence, gradcheck and causality pass (**passed** 22 Dec); synthetic run done and reported (**done: inconclusive**, the task stayed on the recall plateau; cpu_results.md §2) | ask for GPU authorization |
 | **G-D1** (go to search) | H-D2 holds **and** MOM's primary summary ≤ 0.5 × RLN's in **both** seeds (or INJ's, if run) | run the secondary search endpoint |
 | **G-D1 futility** | MOM's summary ≥ RLN's in either seed, or the r = 3 guard fails | stop family A; report; move to C or E per the roadmap |
 | **G-D2** (search) | at r = 6: MOM − RLN ≥ +5 verified solves (mean over 2 seeds × 2 search seeds) and lower 90% bound > 0; at r = 3: non-inferior at −5 | propose a replication seed and a larger-scale test |

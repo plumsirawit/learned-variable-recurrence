@@ -33,3 +33,21 @@ Acknowledged 2026-12-22 19:16. The director's intervention was dated 22 Dec 2026
 | 24 Dec | Objections, parameter and FLOP estimates, preregistration of the paired 5M Lean pilot (2 seeds per arm; depths 1, 2, 3, 4, 6, 8, 12, 16), gates, roadmap. Published for director review. |
 
 Deliverables will go in this folder. The ledger is `ledger.tsv`.
+
+## Deliverables (draft 1, 22 Dec evening)
+
+| Deliverable | File |
+|---|---|
+| Literature and prior art | `literature.md` |
+| Architecture specifications, parameter and FLOP estimates, confounders | `specifications.md` |
+| Critical objections and roadmap | `objections_roadmap.md` |
+| Implementation | `scripts/pd_models.py`; tests `scripts/pd_tests.py` → `tests.json`; synthetic tasks `scripts/pd_synth.py`, `scripts/pd_synth2.py` |
+| CPU results (tests pass; synthetic inconclusive) | `cpu_results.md`, `synth_v1_results.json` |
+| 5M GPU pilot preregistration draft and gates | `pilot_prereg_draft.md` |
+| Resource ledger | `ledger.tsv` (1.59 of 4 CPU core-h used, 0 GPU) |
+
+**Headline:**
+- Momentum (A) cannot create fixed points, so at best it damps the drift R-LN showed in stage 1.
+- The literature points to input injection as the primary fix for depth degradation. We recommend a three-arm
+  5M pilot: R-LN, MOM and INJ, 2 seeds each, about 6.5 GPU-h for training and the NLL depth sweep.
+- Verified search is gated on NLL depth robustness with an ordinary-depth guard.
