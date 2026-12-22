@@ -1,0 +1,27 @@
+{
+  "admitted": 0,
+  "coverage": {
+    "classfieldrecovery": {
+      "build_hold": 37,
+      "requires_replay": 157
+    }
+  },
+  "files": {
+    "header": 1,
+    "ok": 61
+  },
+  "grants": "a8d4883c8b42badf5c42e128d947da4fdb3a218880497944554a15e0b80e8395",
+  "matched_ids": "31e29a3223f4ada8b7c73fb99588535139d08ff23371d71842b6b5a76629785a",
+  "outcomes": "97a6d5d608ce35bffeb334dbe0ae6daf8dd1d09f30e672b010d8ee3ce5e2f6a1",
+  "passed": 156,
+  "pending": 1,
+  "pins": [
+    "5a931790f79ab04603c164cb2d5be62ff589ab97b72c7e041a49cf991fc36fa6",
+    "ac0f5da20b92c1ab625e4cbcf52bd4ce0ebca257cdb5635282e275613e27389c"
+  ],
+  "project": "Nyll",
+  "release": false,
+  "submitted": 157,
+  "training_authorization": false,
+  "uses": []
+}
