@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 19:16: **Acknowledged director intervention: Programme D** (higher-order and adaptive operator recurrence; Claude scientific lead). Preparation only through 24 Dec 23:59: ≤ 4 CPU core-h, ≤ 2 cores, 0 GPU. B2: ~3.9/120 GPU-h, G0 passed, main collection queued (P0 wave 3 at 697/710 and 702/710). Programme C outstanding: portable JSON fixtures, goal cap 1,200, zahedi interface answers, prefix result. Schedule: reports/science_v2/programme_d/README.md.
 - 2026-12-22 18:16 CET: **Programme C preparation (2026-12-22 18:16).** Pinned reference c67fc62. Files in reports/science_v2/programme_c/; zahedi handoff in reports/handoff/science_to_engineering/2026-12-22_programme_c_reference.md.
 
 **Reference package**

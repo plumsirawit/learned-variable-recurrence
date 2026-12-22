@@ -2,7 +2,7 @@
 # Programme C (CPU only): is a seeded S3 search at budget B an exact prefix of the same search at a larger budget?
 # Runs D4 s1 on 40 train theorems at max_exp 8, 16 and 32 (CPU policy, same sample seed), dumping trees.
 cd /home/c/spongn/Documents/learned-variable-recurrence
-export CUDA_VISIBLE_DEVICES=""; PY=/tmp/lvr-spongn/venv/bin/python; M=/tmp/lvr-spongn/runs_m4/sv2c0_D4_lr0.001_s1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2; PY=/tmp/lvr-spongn/venv/bin/python; M=/tmp/lvr-spongn/runs_m4/sv2c0_D4_lr0.001_s1
 for E in 8 16 32; do
   O=/tmp/lvr-spongn/runs_b2/pc_prefix/e$E; mkdir -p $O
   for S in 0 1 2 3; do
