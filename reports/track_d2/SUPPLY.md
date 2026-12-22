@@ -2,6 +2,10 @@
 
 22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/282eb08/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
+## 22 December 2026 · Screening 33 pending
+
+Four new projections contribute **zero** to the snapshot below. Of 6,797 screened candidates, 6,069 remain held and 728 were selected. Initial local dependency plans cover at most 534 geometry and 157 class-field selections. The other 37 class-field selections remain outside those plans. Screening counts do not measure additional distinct proofs, tokens or transitions. Count those only after receipt of the paired payloads, rights review, independent replay and deduplicated packing.
+
 ## 22 December 2026 · AlphaCentauri
 
 **d30645f2** adds 16 distinct structural theorem families with 16 distinct new answers and two source-only definitions. 1,511 dense proof declaration positions include 742 answer positions. The detached definitions add 54 positions and zero labels. Both builds agree on 3,965,111 dense content positions in 41,095 records, 53,000 structural families, 28,437 verified whole proofs, 24,298 distinct answers and 1,414,034 answer positions (1,442,471 labels including EOS). No additional segments, transitions, teacher or synthetic credit.

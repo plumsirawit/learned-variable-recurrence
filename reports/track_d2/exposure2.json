@@ -1783,6 +1783,70 @@
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []
+    },
+    "differentialfinalbreadth0": {
+      "receipt": "ffbb86b8d656e128e78869c22905ffdc2a0b5cf760e814a03f1f34ef7d572749",
+      "candidate": "8b4eed7ca98cc05b8cc4976a2400501c52a185bef6942bfbc51c0dd5f89f682b",
+      "audit_families": 161,
+      "audit_members": 161,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 1653,
+          "screen_negative": 161
+        }
+      },
+      "negative_families": 161,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "differentialfinalbreadth1": {
+      "receipt": "5e5865fbc6e9f8f500f8cb31ae7588a7ae3d8c6016f745651958d55d396fe530",
+      "candidate": "2122514485cc8c66690610d4f11f0709b663ecbaca63411dc101cf7f14b605e2",
+      "audit_families": 197,
+      "audit_members": 197,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 1729,
+          "screen_negative": 197
+        }
+      },
+      "negative_families": 197,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "differentialfinalbreadth2": {
+      "receipt": "a1516150ad95f9fee38fb8afe53de095dd6d851c35ab2c274f1f0ef5a4ddd111",
+      "candidate": "dde38d1b8615e56f8fe1f470b92e8df4162094d8cc02b84c8790833159665b53",
+      "audit_families": 176,
+      "audit_members": 176,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 1748,
+          "screen_negative": 176
+        }
+      },
+      "negative_families": 176,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    "classfieldrecovery": {
+      "receipt": "b9b5a64a07306616a57b8dbd7e81d1fa8d8df1e131cd357586ab01dc9faf30b2",
+      "candidate": "160cb093335dce0a7fe57abd501f129a9551a8bd1c3715c27f011da05b482279",
+      "audit_families": 194,
+      "audit_members": 194,
+      "objectives": {
+        "proof_supervision": {
+          "hold": 939,
+          "screen_negative": 194
+        }
+      },
+      "negative_families": 194,
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
     }
   },
   "selection": {
@@ -1807,6 +1871,18 @@
     },
     "additional102": {
       "proof_supervision": 48
+    },
+    "additional103": {
+      "proof_supervision": 161
+    },
+    "additional104": {
+      "proof_supervision": 197
+    },
+    "additional105": {
+      "proof_supervision": 176
+    },
+    "additional106": {
+      "proof_supervision": 194
     },
     "additional11": {
       "all_base_matches": 176,
@@ -5652,6 +5728,116 @@
       "end_utc": "2026-12-22T14:10:50+00:00",
       "exit": 0,
       "audit": "7765f877f813fd564d90d1d5acb3f458a9e2e4eeb6e59cb1a833d4cccf7357f8",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "classfieldrecovery_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T15:39:19+00:00",
+      "end_utc": "2026-12-22T15:39:22+00:00",
+      "exit": 0,
+      "audit": "f0e43c172869788476cbb59b3b246508b0bbfd38c1bf3e9d34412455e4327a2a",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialfinalbreadth0_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T15:39:19+00:00",
+      "end_utc": "2026-12-22T15:39:24+00:00",
+      "exit": 0,
+      "audit": "3027966cbe368fd937a3ec3431a712c121d9dc4ef1aee39208395de82fbed8b6",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialfinalbreadth1_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T15:39:19+00:00",
+      "end_utc": "2026-12-22T15:39:24+00:00",
+      "exit": 0,
+      "audit": "03e3067eaa561592b4bace3ca14ea35f8f3c097cf1a6a5d4cce04b688b6da282",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialfinalbreadth2_a",
+      "task": "intake",
+      "start_utc": "2026-12-22T15:39:19+00:00",
+      "end_utc": "2026-12-22T15:39:24+00:00",
+      "exit": 0,
+      "audit": "479013a8919dd50772c7bea176279fcb6a2cc20b6dbec88f091067e249c7eac7",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "classfieldrecovery_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T15:39:22+00:00",
+      "end_utc": "2026-12-22T15:39:41+00:00",
+      "exit": 0,
+      "audit": "512d3ccd2244f02666505f1264b123cd81ec81125335d9cf22fb03e4eeecfdd3",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialfinalbreadth0_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T15:39:24+00:00",
+      "end_utc": "2026-12-22T15:39:44+00:00",
+      "exit": 0,
+      "audit": "443d18581d5db52dd21b436d491ec102f60356967335d21915b15f88534db4dd",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialfinalbreadth1_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T15:39:24+00:00",
+      "end_utc": "2026-12-22T15:39:45+00:00",
+      "exit": 0,
+      "audit": "1ec7acb3acc6886931baeea571fa4ddb587a9a9abaf34f9f0f8d1acdbfac5fd6",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "differentialfinalbreadth2_result",
+      "task": "compare",
+      "start_utc": "2026-12-22T15:39:24+00:00",
+      "end_utc": "2026-12-22T15:39:44+00:00",
+      "exit": 0,
+      "audit": "6120ccc0ae8524690e06d37a895f8a6ec55390e4975666f48862dbd771df901d",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "eightyseven_a",
+      "task": "selection",
+      "start_utc": "2026-12-22T15:39:45+00:00",
+      "end_utc": "2026-12-22T15:39:50+00:00",
+      "exit": 0,
+      "audit": "252bbdacd656c48c9a8418ed1f5048417788f076b7b4e5f5f552ad22e1cc0976",
+      "manual_pairs": 0,
+      "scoring": false,
+      "model_uses": []
+    },
+    {
+      "job": "eightyseven_b",
+      "task": "selection",
+      "start_utc": "2026-12-22T15:39:45+00:00",
+      "end_utc": "2026-12-22T15:39:50+00:00",
+      "exit": 0,
+      "audit": "67571988b61120aa2150503257d8342a86d16e2967adeed6a60a37bf38ad011c",
       "manual_pairs": 0,
       "scoring": false,
       "model_uses": []

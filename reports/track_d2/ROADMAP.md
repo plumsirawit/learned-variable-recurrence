@@ -1,3 +1,9 @@
+## 22 December 2026 · Geometry and class-field replay
+
+1. Check both native87 reports through track_d2.operations. Compare each pinned source index, pinned software, plan and library hashes. Resolve the 37 unsupported class-field selections separately without bypassing prior holds. Review a normal partial receipt before any fresh bounded continuation. Never revive a timed-out worker automatically.
+2. [Request 5e8244c](https://github.com/plumsirawit/learned-variable-recurrence/blob/5e8244c/reports/track_e/screening33.json) covers 728 selections. Bind the incoming source and proof pairs and reviewed transitive rights to those selections. Require formal-only rendering and independent source and compiled owner verification. Publish only positive role grants, then reproduce both packs and all views. Keep incoming upstream recovery cohorts distinct.
+3. No change to d30645f2 or F07. No student training, scoring or release.
+
 ## 22 December 2026 · After AlphaCentauri and F07
 
 1. Preserve d30645f2. Reconcile the geometry projections and pruned class-field environment against exact native imports and previous scopes as the batches arrive. Keep the separate parser diagnostic hold outside the 1,672 proposals.

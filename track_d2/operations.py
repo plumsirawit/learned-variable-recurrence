@@ -85,6 +85,12 @@ def snapshot():
                 unit["shards"] = (x["total"] + CHUNK - 1) // CHUNK
                 if unit["state"] == "active" and x["eta_s"] and unit["cursor_age_s"] < 180:
                     unit["uncapped_estimate"] = utc(x["updated"] + x["eta_s"])
+    from . import native87, native87_status
+    for lane, (_, token, _) in native87.PLANS.items():
+        if (native87.PRIVATE / ("plan87-" + token + ".json")).is_file():
+            unit = service("native87" + lane)
+            unit.update(native87_status.observe(lane))
+            result["native87" + lane] = unit
     return result
 
 
