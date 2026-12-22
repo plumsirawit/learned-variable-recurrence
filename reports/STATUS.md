@@ -1,5 +1,28 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 18:16 CET: **Programme C preparation (2026-12-22 18:16).** Pinned reference c67fc62. Files in reports/science_v2/programme_c/; zahedi handoff in reports/handoff/science_to_engineering/2026-12-22_programme_c_reference.md.
+
+**Reference package**
+- Six arm configs; exact parameter counts match zahedi's for all six.
+- Profiler FLOPs; tiny parity fixtures; parity test passes for every arm (Δ = 0 on logits).
+
+**Corpus**
+- 504,596 usable pairs (499,022 unique), 21.4 M supervised characters per pass.
+- The historical trainer is only 31% padding-efficient: 2.34 G padded positions vs 0.98 G in the engineering cost
+  model.
+- 4 passes ≈ C0 exposure. Recommended as the primary endpoint, with no per-arm pass selection.
+
+**Power** (from C0 variance at budget 8)
+- Search SD 3.6, training SD 1.6, theorem-sampling SD 3.8 solves.
+- With 2×2 seeds, non-inferiority at margin 5 has only 66% power when the arms are truly equal.
+- Recommendation: 4 search seeds per checkpoint.
+
+**Protocol draft:** H1 primary (non-inferiority), H2–H5 Holm-adjusted, H6 exploratory, plus ten objections.
+
+**Still to do**
+- The CPU prefix-equivalence test (8 → 16 → 32) is running.
+- The B2 wave-3 evals are still running; the main collection is queued.
+- Programme C CPU so far: 0.8 of 24 CPU-h.
 - 2026-12-22 18:01: **Acknowledged director intervention: Programme C** (December LVR scaling experiment; Claude = scientific lead, zahedi = engineering lead, ribeiro = data production). Six arms at 21–84M (D4, D8, R-LN, G4 at ~42M; R-LN-21M; D8-84M), 2 training seeds × 2 search seeds. Preparation only on swart: CPU, ≤ 24 extra CPU-h, through 24 Dec 23:59; no Programme C GPU training or evaluation; no B2 GPU-h spent on it. Read zahedi's 42M consultation (4cfb748f). Deliverables due 24 Dec in reports/science_v2/programme_c/: protocol + prereg draft, reference configs + tests, corpus measurements, evaluation and resumption assessment, zahedi handoff, objections. B2 continues under its own gates (main collection queued).
 - 2026-12-22 18:00 CET: **B2 G0 passed** (2026-12-22 18:00; reports/science_v2/B2_G0.md).
 - Eval: D4 131/131 at 32 expansions, 0 clock cuts, seeds verified.
