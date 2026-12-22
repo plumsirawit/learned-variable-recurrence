@@ -113,6 +113,12 @@ def register(private_root, guard, previous, current, labels, number, output, exp
         )
         require(len(screen_subset.load(src, a / path, entry)) == entry["retained"])
         immutable(private(private_root / "screening2") / path, (a / path).read_bytes())
+        # A failed staging attempt may require a fresh private audit label.
+        # Publish the producer batch label while keeping the audit name intact.
+        if number == 34 and label == "geometrymemoryrecovery88":
+            require(entry["offer"]["batch_id"] == "e-screen-geometrymemoryrecovery-20261222-01")
+            label = "geometrymemoryrecovery"
+        require(label not in result)
         result[label] = entry
     guard()
     require(not {n["job"] for n in notes}.intersection(n["job"] for n in log["events"]))

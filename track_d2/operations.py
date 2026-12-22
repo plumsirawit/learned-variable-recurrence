@@ -91,6 +91,12 @@ def snapshot():
             unit = service("native87" + lane)
             unit.update(native87_status.observe(lane))
             result["native87" + lane] = unit
+    from . import replay88
+    for key in replay88.LANES:
+        unit = service("replay88" + key)
+        if native87.PRIVATE.is_dir() and (native87.PRIVATE / "runtime87.json").is_file():
+            unit.update(replay88.observe(key))
+        result["replay88" + key] = unit
     return result
 
 
