@@ -782,3 +782,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-22T03:17:43+00:00	econ-upstream	1.21	8	0	completed, 4-core ceiling rounded up
 2026-12-22T03:18:00+00:00	econ-upstream	0.21	4	0	completed, 4-core ceiling rounded up
 2026-12-22T03:18:03+00:00	econ-e-tests	1.62	1.62	0	57 passed
+2026-12-22T04:08:43+00:00	renew-scratch	0.20	1	0	completed, 1-core ceiling rounded up
+2026-12-22T04:09:52+00:00	transport-rotation-tests	4.05	20	0	completed, 4-core ceiling rounded up
+2026-12-22T04:10:16+00:00	transport-local-audit	0.48	1	0	completed, 1-core ceiling rounded up

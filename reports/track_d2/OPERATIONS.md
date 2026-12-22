@@ -1,3 +1,7 @@
+## 22 December 2026 · 04:11 UTC · Restore scratch connectivity
+
+[Consumer e7b5588](https://github.com/plumsirawit/learned-variable-recurrence/commit/e7b5588) adds a route receipt and preserves the existing archive. [Renewal commands](../../track_d2/README.md). A strict host check confirmed both original fingerprints without changing SSH settings. The fresh challenge and local copy matched after readback. No private transport details in Git. Revalidated 306 objects totalling 27,961,562 bytes in 22 local deliveries against the original receipt and quarantine layout. All 58 E and 115 D2/F tests passed. The ledger includes the synthetic handshake, test and local archive audit costs. Do not credit any proposed transfers until the separate intake and verification steps complete.
+
 ## 22 December 2026 · 03:18 UTC · Nested proofs and BHPT recovery
 
 [Consumer f1236f4](https://github.com/plumsirawit/learned-variable-recurrence/commit/f1236f4) binds screening18, separate MIT sources, compiler options and detached grants. Check the three BHPT library inventories and all original source hashes. Only the reviewed BHPT compiler flags are applied to that project's modules. No received scripts run. Reproduce nested_wave.run in lanes a and b under independent eight-core, 600-second limits, then compare both receipt sets via nested_export.verified. Both 783-module builds and 298-file replays agree. Charge 3,936 CPU seconds for verification, 88 for the two exports. All 29 dependency holds recovered. The export excludes the 32 previous successes from that grant.

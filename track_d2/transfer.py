@@ -12,7 +12,7 @@ from .corpus import sha
 from .guard import CUTOFF
 from .shards import require
 
-ADAPTER = "c8d8abf351fce7e86249740cfeeda658f44caa60009538062c1b01ffda3fde84"
+ADAPTER = "7a2366f08f30a6b1140c50983526d6432011eda404e529cdd3dcc65f9a502810"
 
 
 def run(action, pin):
@@ -26,10 +26,13 @@ def _run(action, pin):
     require(end < CUTOFF - 300)
     local = Path(os.environ["LVR_E_ENDPOINT"])
 
+    archive = Path(os.environ["LVR_E_ARCHIVE"]) if action == "renewed" else local
+    require(archive.parent == local.parent)
+
     def guard():
         frozen.guard()
         require(time() < end)
-        for directory in (local, local.parent):
+        for directory in (local, archive, local.parent):
             frozen.private(directory)
             require(not any((directory / k).exists() for k in ("STOP", "REVOKED")))
 
@@ -45,6 +48,9 @@ def _run(action, pin):
     elif action == "probe":
         require(pin == t.verified_peer(local)[0]["reply"])
         result = t.probe_direct(local, guard)
+    elif action == "renewed":
+        result = t.delivery(local, pin, "scratch", guard, archive=archive)
+        t.stage(archive, pin, guard)
     else:
         require(action in ("scratch", "scp"))
         result = t.delivery(local, pin, action, guard)
