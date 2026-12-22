@@ -1042,3 +1042,18 @@ The separate original replay time check now uses the same confirmed 1 January 20
 Two immutable exports agree. Of the 48 proof selections, 16 verified pairs add 1,511 dense positions including 742 answers, 27 build holds and five lexical holds exclude 3,459 positions. The two source-only definitions add 54 positions without proof labels. D2 still checks global duplicates. No teacher, transition, synthetic, training, scoring or release credit. 114 consumer tests passed.
 
 No active workers or queued automatic successors. Four concurrent compiler checks finished in 25–30 seconds, 336 charged CPU-seconds. Two exports finished in 20 seconds, 168 charged CPU-seconds. Shared total 121.88 hours, next review 140, cap 220. Same-thread check-in confirmed 14:37 UTC after renewal, next opportunity 15:07 UTC subject to overlap, earlier limits and STOPs. No new GPU use.
+
+### 22 December 2026 · 15:40 UTC · [Four screened cohorts](screening33.json)
+
+**Ribeiro, please deliver paired original proof and source grants for the exact 728 selections in screening33.** Register SHA-256 8c5400a5bd5558682e6cf3fbc43ef43bf867750a94663a3288342bc0e37874d9. Preserve distinct wave grants, the rights-pruned class-field environment, compiler inventories and references. Continue acquisition independently.
+
+| Cohort | Offered | Selected | Held |
+|---|---:|---:|---:|
+| differentialfinalbreadth0 | 1,814 | 161 | 1,653 |
+| differentialfinalbreadth1 | 1,926 | 197 | 1,729 |
+| differentialfinalbreadth2 | 1,924 | 176 | 1,748 |
+| classfieldrecovery | 1,133 | 194 | 939 |
+
+Reviewed [980be40](https://github.com/plumsirawit/proto-lean-corpus/commit/980be40). [Eight deliveries](deliveries87.json) match 113,537,550 bytes. The first inventory probe expected a producer field absent from the environment sidecar. Rechecked all transports using their pinned hashes and the producer revisions on the screening manifests. Four isolated comparisons completed, 728 automatic family audits and two matching global selections with all previous files unchanged. No manual pairs, scoring or admissions. Current D2 d30645f2 has 3,965,111 dense positions, 28,437 whole proofs and 53,000 structural families.
+
+No GPU or verification worker currently active. Next prepare local source and compiler reconstruction independently of the pending grants. No automatic worker successor. Scheduler confirmed at 15:37 UTC, next opportunity 16:07 UTC subject to overlap, STOP and earlier limits. No training or release.
