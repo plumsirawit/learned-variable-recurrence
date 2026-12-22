@@ -1,0 +1,20 @@
+{
+  "admitted": 0,
+  "affected": 404,
+  "dependency_rights_pending": true,
+  "files": {
+    "completed": 300
+  },
+  "key": "2e62eca55be90f42621ef1adb7313e6c7bac8000797978186695e2d2e264d29b",
+  "matched": 511,
+  "outside_grant_modules": 537,
+  "paired": "a4be886d6582fc8ebde1076faa39eaeb27863e1d50953bf8723d6e8d64feeba9",
+  "project": "DifferentialGeometry",
+  "receipt": "d4001e319167a67f000626fe8c556885e5299e5b147a257cb0f3b41cea8c60dd",
+  "release": false,
+  "submitted": 511,
+  "summary": "0f43ef2edff45de044d66320f8ac1b71fb27ed7944d73f4f175d4afb980edde2",
+  "training_authorization": false,
+  "uses": [],
+  "worker": "26b753b3b4e21b22966f47dd36279c68470a97bb86130da3c18f18047631d7bb"
+}
