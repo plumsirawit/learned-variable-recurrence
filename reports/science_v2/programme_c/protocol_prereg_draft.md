@@ -1,5 +1,7 @@
 # Programme C protocol and preregistration (DRAFT 1, 22 Dec 2026)
 
+> **22 December owner amendment · [Programme C evaluation v2](../../handoff/notes_from_director/2026-12-22_programme_c_evaluation.md).** Historical Mathlib reservations and the fixed 710-problem endpoint below are superseded for Programme C. Recount the full eligible snapshot and assess a chronological panel before freeze. Keep miniF2F and PutnamBench quarantined.
+
 **Status: DRAFT, not frozen.**
 - It freezes after zahedi's calibration and the director's 24 Dec hardware decision.
 - It must freeze before any principal architecture outcome is observed.

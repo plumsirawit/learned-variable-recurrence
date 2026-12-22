@@ -1,5 +1,7 @@
 # Programme C evaluation: semantics, 8 → 16 → 32 extension, and cost (22 Dec 2026)
 
+> **22 December owner amendment · [Programme C evaluation v2](../../handoff/notes_from_director/2026-12-22_programme_c_evaluation.md).** Historical Mathlib reservations and the fixed 710-problem endpoint below are superseded for Programme C. Recount the full eligible snapshot and assess a chronological panel before freeze. Keep miniF2F and PutnamBench quarantined.
+
 ## 1. Search semantics (retained, as corrected)
 
 Seeded S3 best-first search (`scripts/m4_search.py` at the pinned commit). Settings:
