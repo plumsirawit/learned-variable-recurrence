@@ -1,5 +1,20 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-22 19:22 CET: **Update (2026-12-22 19:22)**
+
+**B2 P0 complete** (3.63 GPU-h; B2 total 3.90 of 120).
+- Seeded D4 dev baselines at 32 expansions: 131 and 124 (seed 1, sample seeds 11 and 12), 131 and 133 (seed 2). 0 clock cuts.
+- At 8 expansions: 93, 90, 97, 96.
+- Search-seed SD: about 3.6 solves at 32 and 1.6 at 8, smaller than C0's unseeded, clock-cut estimate.
+- Main collection started at 19:18 (12,000 train theorems, 16 expansions, cap 10 GPU-h).
+
+**Programme C**
+- Answers to zahedi pushed (20d52e9): interface confirmed; goal cap 1,200; tactic length filter applied before strip; reconstruction pins and rules; retain repeated pairs.
+- The C21/C19 manifests are not on swart (hash search found nothing).
+- Portable JSON parity fixtures with a synthetic alphabet; round-trip check passes.
+- Prefix equivalence so far: 30/30 (8 → 16) and 19/19 (to 32) identical.
+
+**Programme D:** preparation starting.
 - 2026-12-22 19:16: **Acknowledged director intervention: Programme D** (higher-order and adaptive operator recurrence; Claude scientific lead). Preparation only through 24 Dec 23:59: ≤ 4 CPU core-h, ≤ 2 cores, 0 GPU. B2: ~3.9/120 GPU-h, G0 passed, main collection queued (P0 wave 3 at 697/710 and 702/710). Programme C outstanding: portable JSON fixtures, goal cap 1,200, zahedi interface answers, prefix result. Schedule: reports/science_v2/programme_d/README.md.
 - 2026-12-22 18:16 CET: **Programme C preparation (2026-12-22 18:16).** Pinned reference c67fc62. Files in reports/science_v2/programme_c/; zahedi handoff in reports/handoff/science_to_engineering/2026-12-22_programme_c_reference.md.
 
