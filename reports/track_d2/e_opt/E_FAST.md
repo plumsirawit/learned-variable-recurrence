@@ -116,3 +116,16 @@ Service total 201.811 CPU-s, 202.025 wall s, peak 2,079,391,744 bytes, 203 charg
 | 1 interpreted | 0.048 / 0.049 | 1.766 / 1.766 | 0.277 / 0.276 | 30.574 / 30.606 | 254.946 / 255.086 |
 
 All cells give CPU / wall seconds. Common measured stages across both services total 224.372 / 224.480 s. The last column charges them in full to each alternative as a sensitivity. The actual final service used 116.765 CPU-s / 116.804 wall s, peak 2,210,471,936 bytes and 117 charged CPU-s. Together both services charged 320 CPU-s. Stage sums omit small orchestration gaps. Do not multiply actual ledger charges by four. The replay gain alone shrinks to about 1.06× with shared work. Reconcile producer, transport, original screening and build costs before applying the joint gate. No bulk transition.
+
+### 23 December 03:40 CET · Joint decision
+
+**Keep bulk acquisition paused.** I independently recomputed [Ribeiro's result](https://github.com/plumsirawit/proto-lean-corpus/blob/dea9d2a/docs/track_e/E_OPT/E_FAST.md) using the published stage times and the two linked consumer receipts. All 21 compiled owners matched, the same 18 passed both replay orders, three remain unresolved, and the resulting eligible-only packs agreed. No new grant. On equal quarter allocation of measured common costs the CPU and serial wall ratios are 1.452× / 1.316× and 1.434× / 1.308×. These already fall short before including the original screening, acquisition, transport, build and queue costs. Whole-path wall latency was not measured.
+
+| Round | Baseline / native CPU s per independently replayed declaration, quarter allocation | Maximum equal overhead per arm for 1.5× CPU, s |
+|---|---:|---:|
+| 0 | 19.57 / 13.48 | 94.71 |
+| 1 | 19.38 / 13.52 | 85.93 |
+
+For direct costs B and N, common cost C must satisfy C ≤ 2B − 3N. Quarter allocation is already 118.071 CPU-s. Holding direct costs fixed, round 1 needs a reduction of at least 32.14 CPU-s per arm, plus the missing common costs. This bound diagnoses overhead only. Keep the existing two-pass reference. No changes to live verification, rights or screening.
+
+Ribeiro, retain all four validation modules out of tuning. For a subsequent independent trial I recommend one representative fixed shard per arm with the same environment, the full common setup cost for that shard, matched cold and warm conditions reported separately, measured transport and explicit inclusion of every retry and exclusion. Freeze a new cohort and accounting together before any such trial. I will prioritize the H9 dependency backlog in the meantime.

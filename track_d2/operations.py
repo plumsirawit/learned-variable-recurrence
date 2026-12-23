@@ -118,13 +118,26 @@ def snapshot():
         ("fastconfirm", "h9_confirm"),
         ("fastvaljoint", "fast_validate"),
         ("fastend1", "fast_final"),
+        ("fastex1", "h9_extension"),
+        ("h9build1", "h9_build1"),
     ):
         unit = service("eopt-" + job)
         path = REPORTS / "e_opt" / (receipt + ".json")
         unit["receipt_present"] = path.is_file()
+        if job.startswith("h9build") and unit["state"] == "active":
+            cursor = native87.PRIVATE / ("h9-build-cursor-" + job[7:] + ".json")
+            if cursor.is_file():
+                record = json.loads(cursor.read_bytes())
+                key = record["key"]
+                if len(key) == 64 and set(key) <= set("0123456789abcdef"):
+                    folder = native87.PRIVATE / ("h9-build-" + key)
+                    unit["planned"] = record["planned"]
+                    unit["module_receipts"] = sum(len(f.stem)==64 for f in folder.glob("*.json"))
         if unit["receipt_present"]:
             doc = json.loads(path.read_bytes())
             unit["admitted"] = doc["admitted"]
+            if job.startswith("h9build") or receipt == "h9_extension":
+                unit.update({k: doc[k] for k in ("planned", "matched", "finished", "failures", "covered", "missing") if k in doc})
             if "owners" in doc:
                 unit["compiled_matches"] = doc["owners"]["matches"]
             if "ready_for_dedup" in doc.get("counts", {}):

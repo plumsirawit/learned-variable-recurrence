@@ -1,0 +1,70 @@
+{
+  "admitted": 0,
+  "blocked": 2,
+  "implementation": "6ae2769f0d25f259fa4b940264639424ac84e654e1850eb5505d27e568c21b34",
+  "missing": 783,
+  "pending": 1896,
+  "plan": "1689ad1f97723ad211f33e723eae4c7df6da41f43e1f90e59ddabd1348a6413e",
+  "planned": 1768,
+  "release": false,
+  "reuse": {
+    "current": 695,
+    "extension": 290
+  },
+  "reuse_bytes": 581272152,
+  "roots": 670,
+  "stages": {
+    "bindings": {
+      "cpu_s": 93.688566,
+      "disk_write_B": 24,
+      "group_cpu_s": 93.688948,
+      "group_highwater_B": 2157793280,
+      "process_peak_KiB": 2285436,
+      "read_B": 1277272429,
+      "wall_s": 93.703338,
+      "write_B": 24
+    },
+    "closure": {
+      "cpu_s": 16.677255,
+      "disk_write_B": 0,
+      "group_cpu_s": 16.677877,
+      "group_highwater_B": 2157793280,
+      "process_peak_KiB": 2285436,
+      "read_B": 528375460,
+      "wall_s": 16.682012,
+      "write_B": 0
+    },
+    "library": {
+      "cpu_s": 12.537056,
+      "disk_write_B": 0,
+      "group_cpu_s": 12.537324,
+      "group_highwater_B": 736641024,
+      "process_peak_KiB": 899736,
+      "read_B": 815284024,
+      "wall_s": 12.544224,
+      "write_B": 0
+    },
+    "reuse_readback": {
+      "cpu_s": 2.413039,
+      "disk_write_B": 0,
+      "group_cpu_s": 2.413472,
+      "group_highwater_B": 2157793280,
+      "process_peak_KiB": 2285436,
+      "read_B": 581272274,
+      "wall_s": 2.414592,
+      "write_B": 0
+    },
+    "total": {
+      "cpu_s": 125.825598,
+      "disk_write_B": 410613,
+      "group_cpu_s": 125.826684,
+      "group_highwater_B": 2157793280,
+      "process_peak_KiB": 2285436,
+      "read_B": 3202673317,
+      "wall_s": 125.854444,
+      "write_B": 410613
+    }
+  },
+  "training": false,
+  "uses": []
+}
