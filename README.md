@@ -15,7 +15,9 @@ The trefoil is a procedural illustration drawn in Canvas. Rotation starts automa
 
 ## Join Us
 
-The [recruitment page](join/index.html) posts applications to Web3Forms with JavaScript. Each track link selects the track and moves to the form. The original email links remain available when JavaScript is disabled.
+Until 1 January 2027, `join/index.html` redirects to the homepage. The working form is preserved in commit `76aee770`.
+
+The recruitment page posts applications to Web3Forms with JavaScript. Each track link selects the track and moves to the form. The original email links remain available when JavaScript is disabled.
 
 The form access key is a public submission identifier. Keep account credentials, inbox contents and applicant data out of the repository. The verified destination and retention period are managed in the Web3Forms dashboard. Review those settings before changing the form owner.
 
