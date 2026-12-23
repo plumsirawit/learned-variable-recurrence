@@ -1,0 +1,27 @@
+{
+  "build_hold": 7,
+  "bytes": 650166,
+  "copies_checked": 2,
+  "counts": {
+    "answer_bpe": 1174,
+    "dense_bpe": 2387,
+    "distinct_types": 23,
+    "families": 23,
+    "modules": 13,
+    "proofs": 23,
+    "supervised_with_eos": 1197
+  },
+  "eligible_for_redistribution": 0,
+  "files": 14,
+  "implementation": "cae8f561754ec94dcdc2a2d0eccc9c1d5e1164c10fb8522408bdf123c16cca7c",
+  "new_admissions": 0,
+  "original": 68,
+  "package": "39aaa04ed883f5118b4fc03d94b2cbaf3e43c7be72a5b35f91b91137e1339c00",
+  "release": false,
+  "reload": true,
+  "revision": "fc2c313e9355eb4aeb876129e1c1f827664c6bab",
+  "selected": 30,
+  "snapshot": "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff",
+  "training": false,
+  "uses": []
+}

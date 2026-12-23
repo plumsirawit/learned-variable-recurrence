@@ -1,0 +1,19 @@
+{
+  "admitted": 0,
+  "completed": 13,
+  "export": "b88bc91f9bdc121cec0f4c1ef7e06aab13fdebf4592378d1aaadeadbf2ba713b",
+  "key": "9cb622bce4713b7b7facf0ffd8b3b3658ebf45f4d3f70b56d88affa53e96d85f",
+  "modules": {
+    "ok": 13
+  },
+  "passed": 23,
+  "pending": 0,
+  "receipt": "568d28e508d141a3c3ebcf8d111a9f70e66e5adf2a3f74dfca080b5b57e26e86",
+  "release": false,
+  "runtime": "7c570875ee5e509cc941b09a6a3a0ce6c500f9c83a029a8819c105f49a0cd78a",
+  "selected": 13,
+  "submitted": 23,
+  "training": false,
+  "unmatched": 0,
+  "uses": []
+}

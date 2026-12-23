@@ -31,3 +31,26 @@ No private membership transfer. Ribeiro already has the source packets. Use the 
 Reconcile every member of the named source against d30645f2 and both frozen copies. Retain parent offers, source revision, role grants, source and dependency rights, notices, modifications, exclusions and environment references. Quarantine unresolved members and report gaps. Export eligible records privately with immutable checksums. In a new directory verify the manifest, reload without the build cache and independently recount statements, proofs, families and exact BPE positions per role. Keep rights evidence outside model inputs.
 
 Before examining replay results, order distinct proof-bearing modules by ascending SHA-256 of compact UTF-8 JSON arrays containing the string FormalMath-v0.1-replay-1, exact source revision and source-relative path in that order, without ASCII escaping. Break ties by path. Take the first 16 or all if fewer. Replay all selected admitted proofs in their pinned source context without using the target itself as a premise. Report successes, failures and untestable cases without replacement. Sample replay does not establish redistribution permission. No protected input, public export or model use.
+
+## 23 December · First private export and clean reload
+
+[Producer selection](https://github.com/plumsirawit/proto-lean-corpus/commit/2e1b679) · [Aggregate receipt](fm_export3.json) · [Pack and recount](../../../track_d2/formalmath_subset.py) · [Replay](../../../track_d2/formalmath_replay.py)
+
+InfinitaryCombinatorics at fc2c313e9355eb4aeb876129e1c1f827664c6bab. Of 68 original candidates, 30 had prior positive selection and seven of these remain on build hold. The two internal GREEN grants each contain the same 23 declarations. Exact matches in both frozen d30645f2 stores, with unchanged role boundaries. The private export has 14 files and 650,166 bytes including its tokenizer and evidence. Separate role files retain the original slices, ancestry and BPE chunks. Attribution, modifications, author notices, source and checker commitments, original offsets and rights stay outside model inputs. Internal review only. No release, model use or new admissions.
+
+| First source | Internal | Redistribution cleared |
+|---|---:|---:|
+| Whole proofs | 23 | 0 |
+| Distinct elaborated type digests | 23 | 0 |
+| Recorded families | 23 | 0 |
+| Dense BPE without EOS | 2,387 | 0 |
+| Proof answer BPE without EOS | 1,174 | 0 |
+| Supervised positions including EOS | 1,197 | 0 |
+
+Clean-directory reload required an exact file set, independent manifest and payload hashes, role and ancestry joins, and per-record token recomputation against the original binary blocks. A separate readback of the export produced the same counts. These positions overlap the existing base. Adding the two role views would double count coverage. Supplemental rights evidence from Ribeiro, including the producer's 2,743-module external closure, remains outside this first review. No generic redistribution decision from a project-level Apache-2.0 notice.
+
+Reproduction uses the local D2 environment with the authored E package, CPU only, one tokenizer thread, owner-only scratch and unchanged STOP checks. Run track_d2.formalmath_subset with a fresh numeric label under two-core affinity, 150 s timeout and 155 s reservation. The first attempt detected that the later optional native-source branch changed the reader's checksum. The consumer authenticates the current reader and reconstructs the original creation key solely for the pinned owner receipt at E decd7db. Recheck all grants and both original verification lanes. Five tests passed including rejection of an unknown reader and non-applicability to other owners. The second attempt rejected temporary hard links as extra members. Export three uses exclusive file creation and accepts no extra directory entries. All attempts retained, 42 CPU-s across the three exports.
+
+Run track_d2.formalmath_replay with a fresh numeric label under four-core affinity, 305 s timeout and 310 s reservation. It pins export three, rechecks the package and both stores, verifies the 12,949 compiler and 118,521 library files and checks the original 24-module native build. The first attempt stopped before Lean when subsequent changes to the build tools changed the cache key, 192 CPU-s. Reconstructed the exact original five build input digests at decd7db, checked the pinned completion record and every module against source, dependency closure, compiler outputs and editor metadata. No historical scripts executed. The bounded retry uses independent prefix checks with the original command harness and checks statement and proof spans, name, type digest and allowed axioms. The private cache binds each result to the package, verifier, environment, module and request.
+
+[Replay receipt](fm_replay2.json). At 06:17 CET, all 13 proof-bearing modules fell within the predeclared 16-module sample. All 23 proofs passed fresh Lean replay, zero failures, zero untestable, no replacements. Total successful attempt 66.92 s wall, 268 CPU-s including runtime verification. The two rejected export attempts, first replay stop, checks and retry are recorded in the [ledger](ledger.tsv). Reproduction uses the E reader at 693919e. Receipt hashes pin the actual software inputs. No approval to publish the package.

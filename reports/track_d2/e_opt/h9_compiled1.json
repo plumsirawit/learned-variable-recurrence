@@ -1,0 +1,23 @@
+{
+  "admitted": 0,
+  "attempt": "1",
+  "completed": 625,
+  "dependency_rights_pending": true,
+  "files": {
+    "completed": 625
+  },
+  "finished": false,
+  "key": "fcc19a4030480b66845f859a87134070ea151eb3bcfbeeaed6eaabb15e1d292c",
+  "matched": 1722,
+  "paired": [
+    "8a13a3f45cd24a7aeacd276233e8c4585260cba6aab240564550fcba66ba8f99",
+    "6f2c2163025f4147e5206283f3ffe5b9bdb42ea94562bf8707335c5eba29174b"
+  ],
+  "planned": 651,
+  "receipt": "5639ffcdc8648223618ee20fcd11d165b5c33edf707597f1b5080af58576c92c",
+  "release": false,
+  "setup_s": 38.303,
+  "submitted": 1722,
+  "training": false,
+  "uses": []
+}
