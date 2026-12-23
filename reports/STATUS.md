@@ -1,5 +1,18 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 12:55 CET: **B2 Phase I (2026-12-23 12:55). B-samp complete.** Frozen analysis, 710 dev theorems, 32 expansions.
+
+**B-samp** (25% of batch = collected states, one uniformly sampled verified positive):
+- Solves 147.0 / 153.0 (seeds 1 / 2), vs A+x 137.5 / 136.5.
+- **Δ +13.0** (by seed +9.5 / +16.5); 90% interval [5.0, 21.25].
+- **Beyond symbolic Δ +4.0**; 90% [−0.5, 8.75].
+- **G1: PROMOTE** (Δ ≥ 4, beyond ≥ 2, positive in both seeds).
+
+**Caveats**, before any claim:
+- About 9 of the 13 gained solves are inside the symbolic ∪ A0 union, so part of the effect is selecting automation that already works.
+- 2 training seeds is a screening result. Replication (plan §4) applies to promoted arms.
+
+**Next:** B-set (set-valued likelihood on the same data) is running; its G1 is vs B-samp, so it isolates the objective. 12 of 36 complete. B2 total: 18.90 of 120.
 - 2026-12-23 11:55 CET: **B2 Phase I interim (2026-12-23 11:55).** Frozen analysis: scripts/b2_phase1_analyze.py. Results: reports/science_v2/B2_phaseI_results.json.
 
 **Panel:** 710 dev theorems. Symbolic control 80; union U (symbolic ∪ A0 proofs) 174.
