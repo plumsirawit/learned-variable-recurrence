@@ -123,3 +123,17 @@ Scripts:
    - G1 is applied only to complete arms.
 
 Nothing else changes.
+
+## Amendment 2 (2026-12-23 06:27): lr-selection panel (before any dev outcome)
+
+- **Problem:** the first selection launch (sel_panel: 200 theorems in 195 files) was stopped after about 4 minutes,
+  costing 0.06 GPU-h.
+  - Per-file setup (prefix environment and full-file verification) took about 90% of the time: about 47 theorems
+    per minute against a mean search time of 4.9 s, which would allow about 590 per minute.
+  - Projected about 2.6 h, past the 2 h ticket.
+- **Change:** `sel_panel2`, 200 train-split theorems as 10 random theorems from each of 20 random files with ≥ 10
+  theorems, from files outside every collection pool (seed 7).
+  - Everything else in §3 is unchanged: 8 expansions, sample seed 51, the same rule and ties.
+  - The partial results of the first launch (all from checkpoint A s1) are discarded unread for selection.
+- **Trade-off:** 20 files cover less of Mathlib than 195. For a two-way lr choice under a shared rule, this is
+  acceptable. The panel's coverage is reported.

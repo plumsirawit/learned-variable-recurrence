@@ -3,7 +3,7 @@
 summed over both training seeds; ties go to 3e-4. Writes sel/choice.json and prints the table."""
 import glob, json
 from pathlib import Path
-SO = Path("/tmp/lvr-spongn/runs_b2/sel"); ARMS = ["A", "Ax", "Bsamp", "Bset", "C", "Cnosym", "E", "Dtraj", "Dmin"]
+SO = Path("/tmp/lvr-spongn/runs_b2/sel2"); ARMS = ["A", "Ax", "Bsamp", "Bset", "C", "Cnosym", "E", "Dtraj", "Dmin"]
 def solves(n):
     return sum(1 for f in glob.glob(str(SO / n / "results_*.jsonl")) for l in open(f) if json.loads(l).get("verified"))
 def count(n):

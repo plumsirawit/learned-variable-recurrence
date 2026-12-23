@@ -4,7 +4,7 @@
 # B2 cumulative GPU-h + 1.6 <= 35.90 (amendment 1 hard stop). Writes eval/PHASE1_EVAL_DONE or _STOPPED or _FAILED.
 cd /home/c/spongn/Documents/learned-variable-recurrence
 PY=/tmp/lvr-spongn/venv/bin/python; FT=/tmp/lvr-spongn/runs_b2/ft; EV=/tmp/lvr-spongn/runs_b2/eval
-CH=/tmp/lvr-spongn/runs_b2/sel/choice.json
+CH=/tmp/lvr-spongn/runs_b2/sel2/choice.json
 G="$PY /tmp/lvr-spongn/coordination/gpucoord.py run --agent claude --sentinel-dir $PWD"
 mail_() { echo "$2" | mail -s "[LVR-Claude-swart] $1" work@sirawit.space; }
 [ -e $CH ] || { date > $EV/PHASE1_EVAL_FAILED; mail_ "B2 Phase I eval FAILED" "no selection choice"; exit 1; }

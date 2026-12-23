@@ -1,10 +1,10 @@
 #!/bin/bash
 # B2 Phase I lr selection (B2_phaseI_prereg.md §3): every fine-tuned checkpoint searched once on sel_panel
-# (200 train-split theorems outside all collection pools), S3 k 8, 8 expansions, sample seed 51, harness v2.
+# (sel_panel2: 200 train-split theorems, 10 from each of 20 files outside all collection pools; amendment 2), S3 k 8, 8 expansions, sample seed 51, harness v2.
 # 6 checkpoints concurrently x 8 shards, inside ONE gpucoord ticket. Outer: b2_phase1_sel.sh ; inner: ... inner
 cd /home/c/spongn/Documents/learned-variable-recurrence
-PY=/tmp/lvr-spongn/venv/bin/python; FT=/tmp/lvr-spongn/runs_b2/ft; SO=/tmp/lvr-spongn/runs_b2/sel
-PANEL=/tmp/lvr-spongn/runs_b2/extract_main/sel_panel.jsonl
+PY=/tmp/lvr-spongn/venv/bin/python; FT=/tmp/lvr-spongn/runs_b2/ft; SO=/tmp/lvr-spongn/runs_b2/sel2
+PANEL=/tmp/lvr-spongn/runs_b2/extract_main/sel_panel2.jsonl
 if [ "$1" != inner ]; then
   [ -e $FT/PHASE1_FT_DONE ] || { echo "fine-tunes not done" >&2; exit 1; }
   $PY /tmp/lvr-spongn/coordination/gpucoord.py run --agent claude --sentinel-dir $PWD --name b2-phase1-sel --hours 2 -- bash scripts/b2_phase1_sel.sh inner
