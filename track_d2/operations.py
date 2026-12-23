@@ -108,6 +108,26 @@ def snapshot():
     if (native87.PRIVATE / "cursorH9owner-DifferentialGeometry.json").is_file():
         unit.update(h9_owner.observe("g"))
     result["h9ownerg"] = unit
+    from .cpu_budget import REPORTS
+    for job, receipt in (
+        ("fastvalidation", "fast_validation"),
+        ("fastgapb", "fast_gap"),
+        ("fastjointdev", "fast_joint_dev"),
+    ):
+        unit = service("eopt-" + job)
+        path = REPORTS / "e_opt" / (receipt + ".json")
+        unit["receipt_present"] = path.is_file()
+        if unit["receipt_present"]:
+            doc = json.loads(path.read_bytes())
+            unit["admitted"] = doc["admitted"]
+            if "owners" in doc:
+                unit["compiled_matches"] = doc["owners"]["matches"]
+            if "builds" in doc:
+                unit["modules"] = sum(v["modules"] for v in doc["builds"].values())
+            if "rounds" in doc or "trials" in doc:
+                rounds = doc.get("rounds", doc.get("trials"))
+                unit["matches_by_round"] = [[a["matches"] for a in pair] for pair in rounds]
+        result[job] = unit
     from . import owner91
     for key in ("g", "n"):
         first = service("owner91" + key)
