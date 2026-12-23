@@ -194,6 +194,25 @@ def snapshot():
             doc = json.loads(last.read_bytes())
             unit["last_slice"] = {k: doc[k] for k in ("complete", "finished", "grants")}
         result[name] = unit
+    unit = service("eopt-overlapreplay")
+    logs = [p for p in native87.PRIVATE.glob("overlapreplay*.log")
+            if p.stem.removeprefix("overlapreplay").isdigit()]
+    if logs:
+        latest = max(logs, key=lambda p: int(p.stem.removeprefix("overlapreplay")))
+        for row in latest.read_bytes().splitlines():
+            parts = row.split()
+            if len(parts) == 4 and parts[0] == b"reloaded" and all(p.isdigit() for p in parts[1:]):
+                unit["proofs"], unit["selected"], unit["sample_size"] = map(int, parts[1:])
+            if len(parts) == 2 and parts[0] == b"verified" and parts[1].isdigit():
+                unit["completed"] = int(parts[1])
+    reports = list((REPORTS / "e_opt").glob("fm_overlap_replay[0-9]*.json"))
+    if reports:
+        last = max(reports, key=lambda p: int(p.stem.removeprefix("fm_overlap_replay")))
+        doc = json.loads(last.read_bytes())
+        unit["last_slice"] = {k: doc[k] for k in (
+            "selected", "completed", "sample_size", "passed", "unmatched", "pending", "finished", "admitted"
+        )}
+    result["overlapreplay"] = unit
     unit = service("eopt-h9compiled")
     cursor = native87.PRIVATE / "h9-compiled-cursor.json"
     if cursor.is_file():

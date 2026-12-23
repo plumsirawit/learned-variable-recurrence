@@ -146,3 +146,13 @@ The source-aligned projection contains 114,398,398 UTF-8 bytes, 101,280,467 char
 | C | 19.52 | 8.05 |
 
 Recount with span_readback, fresh numeric label, two cores, 200 s timeout and 205 s reservation. Charged 2 + 94 CPU-s. Re-estimate after final membership. These are projections without search, Lean verification, calibration or restart costs. No authorization to train.
+
+## 23 December · Repeated source locations
+
+[Audit](../../../track_d2/programme_c/span_repeats.py) · [Receipt](span_repeats1.json)
+
+Across both 69-chunk indexes and 8,743 modules, 7,527 tactic spans in 2,084 modules account for 19,998 occurrences. At each repeated location the recorded tactic and enclosing command bounds agree. 7,393 locations show multiple raw goal strings and 134 show just one. Maximum multiplicity is 96. There are 19,791 distinct combinations of location and displayed goal at these sites.
+
+Keeping only one example per location would discard 12,264 distinct local goal contexts along with 207 repeat observations. Removing only the 207 leaves 329,067 occurrences before further review. The earlier 327,590 count instead deduplicates preliminary goal–tactic pairs across locations. Preserve different contexts and group by parent declaration for splitting. Defer weights and collapsing identical renderings until execution and context checks. Equal display strings cannot establish kernel-state identity. No eligibility or protocol change.
+
+Reproduce with track_d2.programme_c.span_repeats and a fresh numeric label, one pinned core, 90 s timeout and 95 s reservation. Wall 3.01 s, charged 4 CPU-s. Next verify exact parent identity and successful action evidence. Keep 69,779 ambiguous or missing command bindings held and enforce independent contest, F2 and rights checks before admission.

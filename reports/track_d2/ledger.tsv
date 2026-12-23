@@ -1867,3 +1867,5 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T06:14:29+00:00	eo_fmprojection	10.48	22	0	completed, 2-core ceiling rounded up
 2026-12-23T06:15:13+00:00	pc_spanread	0.44	2	0	failed, 2-core ceiling rounded up
 2026-12-23T06:16:11+00:00	pc_spanread	46.04	94	0	completed, 2-core ceiling rounded up
+2026-12-23T06:39:28+00:00	pc_spanrepeats	3.01	4	0	completed, 1-core ceiling rounded up
+2026-12-23T06:42:25+00:00	eo_overlapreplay	93.33	376	0	completed, 4-core ceiling rounded up
