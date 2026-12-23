@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 08:54 CET: **Heartbeat (2026-12-23 08:54)**
+- B2 Phase I dev evaluation ticket 1: A s2 sd11 complete (710/710).
+- A s1 sd11 (666) and A s1 sd12 (631) are finishing their surviving shards.
+- The 6 OOM-dead shards will be re-run by the armed repair chain, which then continues at 60 processes per ticket.
+- No director or zahedi items for Science. No dev outcome analysed yet.
 - 2026-12-23 07:55 CET: **B2 Phase I (2026-12-23 07:55)**
 
 **lr selection done:** 1.19 GPU-h; 36 checkpoints × 192 panel theorems at 8 expansions.
