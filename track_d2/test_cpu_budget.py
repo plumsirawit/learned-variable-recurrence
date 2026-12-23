@@ -31,8 +31,12 @@ class BudgetTest(unittest.TestCase):
                     pass
 
     def test_overlap(self):
-        budget.check_room(0, 140, 120, 8, [(24, 1)])
-        for used, active in [(0, [(25, 1)]), (140 * 3600 - 960, [(1, 1)])]:
+        self.assertEqual(budget.CORES, 128)
+        budget.check_room(0, 140, 120, 128)
+        budget.check_room(0, 140, 120, 8, [(120, 1)])
+        with self.assertRaises(ValueError):
+            budget.check_room(0, 140, 1, 129)
+        for used, active in [(0, [(121, 1)]), (140 * 3600 - 960, [(1, 1)])]:
             with self.assertRaises(ValueError):
                 budget.check_room(used, 140, 120, 8, active)
 
@@ -61,7 +65,7 @@ class BudgetTest(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     with budget.reserve("probe", 20, 20):
                         with self.assertRaises(ValueError):
-                            with budget.reserve("overlap", 20, 13):
+                            with budget.reserve("overlap", 20, 109):
                                 self.fail()
                         with self.assertRaises(ValueError):
                             with budget.reserve("probe", 20, 1):
@@ -69,7 +73,7 @@ class BudgetTest(unittest.TestCase):
                         raise RuntimeError("failure")
                 self.assertIn("failed", log.read_text())
                 self.assertEqual(len(list((root / "cpu22").glob("*.end"))), 1)
-                (root / "cpu22/orphan.start").write_text('{"name":"prior","cores":32,"seconds":10}')
+                (root / "cpu22/orphan.start").write_text('{"name":"prior","cores":128,"seconds":10}')
                 with self.assertRaises(ValueError):
                     with budget.reserve("other", 1, 1):
                         self.fail()
@@ -80,8 +84,9 @@ class BudgetTest(unittest.TestCase):
         with patch.dict(budget.os.environ, CUDA_VISIBLE_DEVICES=""), patch.object(
             budget.time, "time", return_value=budget.PREP_END - 10
         ):
+            budget.eo_room(0, [(4, 1)], 1, 124)
             budget.eo_room(115200 - 36, [(4, 1)], 8, 4)
-            for used, sec, cores in [(115165, 8, 4), (0, 10, 1), (0, 1, 5)]:
+            for used, sec, cores in [(115165, 8, 4), (0, 10, 1), (0, 1, 125)]:
                 with self.assertRaises(ValueError):
                     budget.eo_room(used, [(4, 1)], sec, cores)
             with patch.dict(budget.os.environ, CUDA_VISIBLE_DEVICES="0"), self.assertRaises(ValueError):

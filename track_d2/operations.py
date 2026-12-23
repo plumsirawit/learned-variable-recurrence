@@ -216,6 +216,24 @@ def snapshot():
                 "selected", "completed", "sample_size", "passed", "unmatched", "pending", "finished", "admitted"
             )}
         result[worker] = unit
+    result["gpualert"] = service("gpualert")
+    for name, stage, attempt in (("views", "views", "1"), ("copy", "views", "3"),
+                                 ("pack", "pack", "1"), ("repack", "pack", "3")):
+        unit = service("eopt-h9next" + name)
+        log = native87.PRIVATE / f"h9next{stage}{attempt}.log"
+        if log.exists():
+            for line in log.read_bytes().splitlines():
+                fields = line.split()
+                if len(fields) == 2 and fields[1].isdigit():
+                    if fields[0] in (b"paired", b"rights"):
+                        unit[fields[0].decode()+"_modules"] = int(fields[1])
+                    elif fields[0] == b"joined":
+                        unit["scopes"] = int(fields[1])+1
+        report = REPORTS / "e_opt" / f"h9_next_{stage}{attempt}.json"
+        if report.is_file():
+            doc = json.loads(report.read_bytes())
+            unit.update(counts=doc.get("delta", doc["counts"]), admitted=doc["admitted"])
+        result["h9next"+name] = unit
     unit = service("eopt-h9compiled")
     cursor = native87.PRIVATE / "h9-compiled-cursor.json"
     if cursor.is_file():

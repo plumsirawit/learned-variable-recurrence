@@ -1,6 +1,10 @@
 # Formal data supply and processing capacity
 
-## 23 December 2026 · Current separate H9 candidate
+## 23 December 12:57 CET · Current separate H9 candidate
+
+[316ed687](e_opt/h9_next_candidate.json) extends 336e4716 by 553,518 dense positions and 1,769 proofs. **4,918,067 dense content positions**, 44,291 source records, 31,633 whole proofs, 27,480 distinct answers, 2,042,755 answer positions and 2,074,388 labels including EOS. Segment and transition counts unchanged. Roles share content. Remaining gaps to 10M, 50M, 250M and 2B are 5,081,933, 45,081,933, 245,081,933 and 1,995,081,933 positions. Catching up on already verified offers does not establish a sustained acquisition rate. No training or redistribution authority. Prior snapshots unchanged.
+
+## 23 December 2026 · First separate H9 candidate
 
 [336e4716](e_opt/h9_candidate.json) adds 399,438 distinct dense positions and 1,427 whole proofs to d30645f2. Both roles share the same content. The candidate contains **4,364,549 dense content positions**, 42,522 source records, 29,864 whole proofs, 25,718 distinct whole-proof answers and 1,677,598 answer positions before EOS. There are 1,707,462 whole-proof labels including EOS. Segment and transition counts unchanged. The remaining gaps to 10M, 50M, 250M and 2B are 5,635,451, 45,635,451, 245,635,451 and 1,995,635,451. No sustained ETA from one admission. [Audit and recovery](e_opt/REUSE.md). The frozen stores and supply.json remain pinned to the previous baseline. No training or release.
 

@@ -1,3 +1,7 @@
+## 23 December 2026 · Zahedi concurrency and occupancy
+
+Owner permits splitting all 128 logical CPUs across zahedi subtasks. This replaces the historical 32 concurrent CPU and eight concurrent E-Opt limits. Retain individual job bounds, all cumulative ceilings including 32 E-Opt core-hours and its zero GPU allocation, reviews, expiry, STOP and revocation. Use the shared D2 reservation ledger. This change applies only to zahedi. Authorized GPU jobs may use the full allocation after the existing voluntary empty-context handoff for dquell (maximum 60 seconds, release on failure). Never signal another account's processes. Report unexpected GPU users privately to the owner and leave occupied cards alone. Check the read-only occupancy monitor in D2 operations. No new training authority.
+
 ## 22 December 2026 · Programme C evaluation v2
 
 [Director decision](https://github.com/plumsirawit/learned-variable-recurrence/blob/445e59c/reports/handoff/notes_from_director/2026-12-22_programme_c_evaluation.md) supersedes historical Mathlib reservation gates for Programme C only. Use a new full-tree source and eligible human trace manifest at 0c200c9b. Preserve historic artifacts sealed. Keep miniF2F Valid and Test and PutnamBench quarantined including copies, derivatives and uncertainty. LVR-Dev is diagnostic. Assess later first appearances for LVR-Chrono, with prefix-only environments. No change to E, H9, FormalMath, historical decisions, budgets, training or scoring authority.

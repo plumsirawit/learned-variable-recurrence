@@ -21,9 +21,9 @@ BASE_LIMIT = 220
 LIMIT = 280
 MILESTONES = (140, 180, BASE_LIMIT, 260, LIMIT)
 PREP_END = dt.datetime.fromisoformat("2026-12-24T23:59:00+01:00").timestamp()
-CORES = 32
+CORES = 128
 EO_LIMIT = 32 * 3600
-EO_CORES = 8
+EO_CORES = CORES
 
 
 def require(ok):
