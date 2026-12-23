@@ -1,0 +1,26 @@
+{
+  "additional": {
+    "match": 19,
+    "mismatch": 1
+  },
+  "anchors": {
+    "match": 16
+  },
+  "commitment": "ae8f04ea8892725d6f2f17c077a43a1355bbc18ababc36d79ab30e60e4418492",
+  "completed": 16,
+  "controls": [
+    "match",
+    "goal"
+  ],
+  "engine": "68fec06035f34dfb6105a865ba07eb86089a340f7b16a8d406959683f63e8a41",
+  "finished": true,
+  "grants": 0,
+  "implementation": "c807aa7f97085c44167676c0ab89befb2a6fe0dda9999ba6f60f1b4dd54ab036",
+  "lean": "75ecea094902fe5e776506cf025373dfd4d302f782f619d2201fa5f4492d77b8",
+  "parent": "d8d50dd5767d2a3091c1069c1992ef8339710b5a6a8452c4db4ca8a8d874fb2b",
+  "release": false,
+  "reused": 0,
+  "scheduled": 16,
+  "training": false,
+  "uses": []
+}
