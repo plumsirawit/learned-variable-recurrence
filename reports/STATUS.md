@@ -1,5 +1,18 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 15:22 CET: **Owner direction (2026-12-23 15:22, in session):** low priority only means the director can focus elsewhere. Swart is fully reserved through 31 Dec, and Science runs should push compute as far as they usefully can.
+
+**Actions**
+1. **GPU queue kept full.** The GPU is at 100% on Phase I evaluation (18/36). B2 replication is FROZEN (reports/science_v2/B2_replication_prereg.md) and queued now, interleaving between Phase I tickets:
+   - training seed 3 (new D4 base, then A, A+x, B-samp, B-set);
+   - G2 for B-samp;
+   - about 5.4 GPU-h, 10 GPU-h stop.
+2. **Search speed.** Policy decoding without a KV cache is about 97% of search time.
+   - New opt-in KV-cached decoder: scripts/kv_decode.py, enabled with the m4_search spec "kv": true. Default off, so frozen runs are unchanged.
+   - CPU fp32: logits within 1.6e-5 of full recompute; sampled candidate sets identical (D4 5/5, R 3/3, R-LN 2/2); **49–61× faster**.
+   - A full-search equivalence test on CPU is running.
+   - Under GPU bf16 it is not bit-identical, so it is for new experiments with their own baselines (e.g. B2 Phase II, Programme C/D if authorized). It could cut search cost by a large factor.
+3. **CPU headroom:** about 60 cores idle. Programme D's CPU cap (4 core-h) and GPU authorization (0), and the Programme C compute pause, are director limits. I keep them until the owner or director says otherwise.
 - 2026-12-23 14:55 CET: **B2 Phase I (2026-12-23 14:55). B-set complete.**
 - B-set (set-valued likelihood −log Σ p(t|s), on the same states and positives as B-samp): solves 151.0 / 150.5.
 - vs B-samp 147.0 / 153.0: **Δ +0.75** (by seed +4.0 / −2.5); 90% [−6.5, 8.0]; beyond symbolic +0.5.
