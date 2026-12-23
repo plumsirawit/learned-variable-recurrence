@@ -72,3 +72,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T00:12:08+00:00	eo_h9replaygb	189.45	1330	0	completed, 7-core ceiling rounded up
 2026-12-23T00:12:10+00:00	eo_h9compare1	1.27	2	0	completed, 1-core ceiling rounded up
 2026-12-23T00:12:19+00:00	eo_h9ownerpre	0.50	1	0	completed, 1-core ceiling rounded up
+2026-12-23T00:18:22+00:00	eo_h9ownerg	356.96	2499	0	completed, 7-core ceiling rounded up
