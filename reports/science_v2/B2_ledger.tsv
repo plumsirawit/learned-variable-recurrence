@@ -10,4 +10,6 @@ date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
 2026-12-23 01:25	main	symbolic control on main pool (CPU, 24 shards, wall 1.16 h)	0	2.52	8.35	1,178/10,631 sym; model 1,996; union 2,161; model-only 983 (beyond-symbolic training signal)
 2026-12-23 02:16	Phase I	ticket b2-phase1-ft try 1 02:07:39-02:13 (6 concurrent OOM; killed, relaunched at 4)	0.10	-	8.45	no outputs kept
 2026-12-23 06:24	Phase I	ticket b2-phase1-ft 02:12:52-06:22:29 (36/36 fine-tunes, 4 concurrent)	4.16	-	12.61	dev NLL logged per run; first-try row was 0.10, true 0.07
-2026-12-23 06:24	Phase I	ticket b2-phase1-sel acquired ~06:23 (lr selection, 36 x 200 thms at 8 exp)	-	-	12.61	running
+2026-12-23 06:24	Phase I	ticket b2-phase1-sel acquired ~06:23 (lr selection, 36 x 200 thms at 8 exp)	-	-	12.61	superseded (stopped, see next rows)
+2026-12-23 06:31	Phase I	ticket b2-phase1-sel try 1 06:23:10-06:27:02 (195-file panel; stopped, amendment 2)	0.06	-	12.67	discarded
+2026-12-23 06:31	Phase I	ticket b2-phase1-sel acquired 06:27:46 (panel 2: 20 files x 10)	-	-	12.67	running, about 77 min projected
