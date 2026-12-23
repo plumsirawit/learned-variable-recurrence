@@ -390,3 +390,26 @@ Independent readbacks for the completed neighboring ranges use the unchanged ver
 [Ranges 136–147](range_readback136_1.json) yielded 2,655 matching blocks and 4,494 step occurrences, giving 4,486 distinct literal pairs. Hold the other 129 blocks. Charge 2,026 CPU-s. [Ranges 148–159](range_readback148_1.json) yielded 2,045 matching blocks and 3,621 occurrences, giving 3,618 distinct literal pairs. Hold 296 blocks including two timeouts. Charge 1,950 CPU-s. All 24 receipt hashes and counts matched.
 
 [Seventh recount](range_union7.json) cost one CPU-s. Across 7,950 completed modules, 30,058 matching blocks produced 51,560 occurrences. Removing 86 within-group and 12 cross-group repeats leaves 51,462 distinct literal pairs before admission. Range 114 still contributes zero. Next verify ranges 160–171 and 172–174. The final range contains 43 modules.
+
+### 23 December · Final simple-block diagnostic pass
+
+[Ranges 160–171](range_readback160_1.json) completed 600 modules, 2,797 exact blocks, 4,600 matched steps and 4,587 distinct literal pairs. Hold 157 other blocks. Charge 2,176 CPU-s through readback.
+
+[Ranges 172–174](range_readback172_2.json) required recovery. The original readback reached its wait limit while ranges 172 and 173 were still running. Both stopped issuing work at their normal dispatch cutoff after 44 and 45 modules. Range 174 completed all 43. The follow-ups reused validated cached output, processed the 11 missing modules and retained all 63 timed-out blocks on hold. Charge 1,368 CPU-s including the unsuccessful readback and 143 seconds for both follow-ups and the fresh readback. The recovered 143 modules produced 2,617 matching blocks, 4,364 matched steps and 4,359 distinct pairs. Hold the remaining 206 blocks.
+
+[Updated reader](../../../track_d2/programme_c/range_union.py) resolves each lane by its independently recorded digest. For a second attempt it checks the prior unfinished selection, implementation, outcome counters, cached coverage and previously matched step sequence. It rejects continuation of a process-hold stop. [Final recount](range_union8.json) keeps the entire 50-module range 114 excluded. Of 8,743 modules, 8,693 have complete diagnostic receipts. 35,472 exact blocks gave 60,524 step occurrences. Deduplicating 104 repeats within groups and 16 across groups leaves 60,404 literal pairs. Reproduced the prior and current totals and rejected altered and repeated group pins. Cost two CPU-s including the recount.
+
+[Character count](range_surface1.json) · [Implementation](../../../track_d2/programme_c/range_surface.py). Independently resolved the exact matched pairs from the pinned ordinary action archive. No fitted vocabulary or student use. The lexical checks retained 60,404 distinct pairs, 60,173 goals and 44,533 tactic strings, with 14,772,680 UTF-8 bytes, 13,200,171 payload characters and 2,292,896 tactic characters including EOS. Only 57 goals exceed 1,200 characters. Charge 12 CPU-s.
+
+| Hypothetical four-pass order | Updates | Nonpadding positions | Padded positions with microbatch 8 | Tactic labels including EOS |
+| --- | ---: | ---: | ---: | ---: |
+| Seed 1 | 3,775 | 53,129,459 | 64,566,088 | 9,170,975 |
+| Seed 2 | 3,775 | 53,130,453 | 64,566,416 | 9,170,857 |
+
+These are before admission, assuming global batch 64 and 16 examples dropped at the end. The simple route reaches at most 17.3% of the original 350,000-pair lower target. Keep the reduced paired A option conditional on rights, family and contest checks, training-only calibration, evaluation readiness and explicit approval. Do not multiply exposures to disguise the coverage gap. Preserve the separate container and inner action holds.
+
+### Parent and source readback
+
+[Parent join](range_parents1.json) · [Independent source audit](range_source1.json). Matched 60,524 occurrences to exact declaration spans across 4,787 contributing modules. These comprise 19,849 single steps, 25,052 nonfinal steps and 15,623 multistep closers. The 35,472 declarations have 262 exact goals and 110 exact pairs shared across declarations. Joining declarations on identical goal text gives 35,218 components, 240 spanning multiple declarations and the largest containing six. Keep these together before broader family grouping. The count cannot establish semantic independence. All 4,787 contributing files contain both Apache and 2.0 markers in the first 4,096 bytes. This is a header probe only. Source-specific obligations, contest exclusion and split checks remain open.
+
+For a reproduction use fresh numeric output labels in the preparation environment. Run range_union with the ordered parents in recount 8, then range_surface with its label, the union number and SHA-256. Run range_parents against the pinned union, then range_source against the pinned private index and receipt. Single CPU throughout, outer timeout and reservation in seconds respectively 25/30, 90/95, 235/245 and 115/120. Preserve the same Lean isolation for the four pilot draws. The private index holds only candidate-side diagnostic references. No export or use grant. Parent and source checks cost 34 and 11 CPU-s.

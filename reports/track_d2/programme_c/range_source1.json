@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "closing": 15623,
+    "declarations": 35472,
+    "goals": 60173,
+    "modules_with_matches": 4787,
+    "nonfinal": 25052,
+    "pairs": 60404,
+    "shared_goals": 262,
+    "shared_pairs": 110,
+    "single": 19849,
+    "steps": 60524
+  },
+  "exact_goal_components": 35218,
+  "grants": 0,
+  "header_probe": {
+    "explicit_apache": 4787
+  },
+  "implementation": "3fcea4dd1c9e212321712e26f63d18f93ad1eee703285b3586e59c7436e579b4",
+  "largest": 6,
+  "multi_declaration_components": 240,
+  "parent": "d14f3ac9d3cfaa0aa78d3318ca568b0d0facc8457655db53881d66889e2ee14d",
+  "release": false,
+  "training": false,
+  "uses": []
+}

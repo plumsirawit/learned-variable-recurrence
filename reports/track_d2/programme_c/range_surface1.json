@@ -1,0 +1,46 @@
+{
+  "archive": "dda4019a9ef8753c4a2f067dc3fe0de89a9b64130612eb170c8339ba5b0707fa",
+  "counts": {
+    "chars": 13200171,
+    "distinct": 60404,
+    "goals": 60173,
+    "labels": 2292896,
+    "literal": 60404,
+    "multiple_goals": 0,
+    "strip_repeats": 0,
+    "tactics": 44533,
+    "truncated": 57,
+    "utf8": 14772680
+  },
+  "grants": 0,
+  "hypothetical": {
+    "numpy": "2.3.5",
+    "order": "PCG64(seed*1000+p), p=1..4, stable length sort within 64",
+    "seeds": {
+      "1": {
+        "dropped": 16,
+        "full64": 171575168,
+        "micro8": 64566088,
+        "nonpad": 53129459,
+        "sha256": "88066705622368fc1e16d195c00e138d6b89628989524e4576c5a442a6e2ccdd",
+        "steps": 3775,
+        "supervised": 9170975
+      },
+      "2": {
+        "dropped": 16,
+        "full64": 171474752,
+        "micro8": 64566416,
+        "nonpad": 53130453,
+        "sha256": "fa185a869ee89c209ca8ddc0493d086f50c1918d31ccf63c5869b4ade6ec95a8",
+        "steps": 3775,
+        "supervised": 9170857
+      }
+    }
+  },
+  "implementation": "b7500aadf4ffbaa181943ad0d086aaf1f8f6d5907c29c5a9ad046d0f0f701b0b",
+  "parent": "a045cdc8788bc62b382ac3cc08d7ca796b4d6e7eebcf7fb2ea4012f9af39545c",
+  "release": false,
+  "sampler": "a5dc5ae5f2ffa53aa832bb5e20b68419ef57bf16272616dc4b67d0f2e28472c1",
+  "training": false,
+  "uses": []
+}

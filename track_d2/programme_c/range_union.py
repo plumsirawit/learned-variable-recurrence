@@ -11,7 +11,65 @@ from .module_range import WORK, check, digest, immutable, private, require, rese
 OUT = draw.m.b.OUT
 
 
-def union(pins):
+def receipt(mode, lane, h, resumed):
+    """Resolve the exact immutable attempt selected by the independent reader."""
+    matches = [
+        p
+        for p in OUT.glob(f"module_{mode}{lane}_*.json")
+        if re.fullmatch(r"[1-9][0-9]*", p.stem.split("_")[-1]) and s.f.sha(p) == h
+    ]
+    require(len(matches) == 1)
+    path = matches[0]
+    doc = json.loads(path.read_bytes())
+    if path.stem.endswith("_1"):
+        return doc
+    require(mode == "range" and path.stem.endswith("_2"))
+    previous = OUT / f"module_range{lane}_1.json"
+    resumed[lane] = s.f.sha(previous)
+    old = json.loads(previous.read_bytes())
+    require(
+        not old["finished"] and old["complete"] < doc["complete"] == doc["scheduled"]
+    )
+    require(
+        all(
+            old[k] == doc[k]
+            for k in (
+                "lane",
+                "engine",
+                "implementation",
+                "prior",
+                "selected",
+                "scheduled",
+                "parent",
+                "uses",
+                "grants",
+                "training",
+                "release",
+            )
+        )
+    )
+    require(old["counts"].get("process_hold", 0) < 3)
+    for key in ("counts", "steps", "modules"):
+        require(Counter(old[key]) <= Counter(doc[key]))
+    require(
+        doc["cached"]
+        >= sum(old["modules"].get(k, 0) for k in ("submitted", "directive_hold"))
+    )
+    folder = private(WORK / f"module-range-{doc['engine']}-{lane}")
+
+    def surfaces(d):
+        rows = json.loads(
+            private(folder / ("surfaces-" + d["commitment"])).read_bytes()
+        )
+        require(digest(rows) == d["surfaces"] and len(rows) == d["steps"]["match"])
+        return rows
+
+    before = surfaces(old)
+    require(surfaces(doc)[: len(before)] == before)
+    return doc
+
+
+def union(pins, *, collect=None):
     require(pins and s.f.sha(OUT / "module_readback1.json") == ext.m.PRIOR)
     require(pins[0] == ext.m.PRIOR)
     pairs = set()
@@ -19,6 +77,7 @@ def union(pins):
     first = 0
     selectors = set()
     held = {}
+    resumed = {}
     for entry in pins:
         check()
         # A partial draw is a gap in the population. Never count its prefix.
@@ -57,9 +116,7 @@ def union(pins):
         steps, blocks, modules = Counter(), Counter(), Counter()
         for lane, h in receipts.items():
             check()
-            file = OUT / f"module_{mode}{lane}_1.json"
-            require(s.f.sha(file) == h)
-            doc = json.loads(file.read_bytes())
+            doc = receipt(mode, lane, h, resumed)
             require(
                 doc["lane"] == int(lane)
                 and doc["finished"]
@@ -106,11 +163,15 @@ def union(pins):
         len(pairs) + counts["cross_group_repeats"] + counts["within_group_repeats"]
         == counts["matched_steps"]
     )
+    if collect is not None:
+        require(not collect)
+        collect.update(pairs)
     return dict(
         counts=counts,
         distinct_literal_pairs=len(pairs),
         parents=pins,
         excluded_ranges=held,
+        resumed_from=resumed,
         implementation=s.f.sha(Path(__file__)),
         uses=[],
         training=False,

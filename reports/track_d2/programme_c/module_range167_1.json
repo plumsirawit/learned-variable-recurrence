@@ -1,0 +1,39 @@
+{
+  "cached": 0,
+  "commitment": "80332fa804d76d6a59ebb3477255eb498e11157f493d0129c6d4b15a0fbb37f0",
+  "complete": 50,
+  "counts": {
+    "expression_differs": 11,
+    "match": 161,
+    "replay_post": 1,
+    "trace": 1
+  },
+  "engine": "613c84a900a9c4c9b2f0c301b1ad55518878846239138ba7ac9f6495b8d4ab10",
+  "finished": true,
+  "grants": 0,
+  "implementation": "e0fa0b83f58a46d147faefe2442baa46ecd5043f6e91c1f6c58901a5fa0b0762",
+  "lane": 167,
+  "lexical_steps": 263,
+  "modules": {
+    "no_binding": 14,
+    "no_simple_block": 8,
+    "submitted": 28
+  },
+  "pairs": "eb8e3d9f4c98804369392acea8d76a41d35f74522854a3acbfde82095620ac2e",
+  "parent": "b4a71f089d790003bfe413072a70b98295e0f63614a658254b665303b3342562",
+  "prior": "e78bd7174b6a2793e246722e7ca3c29d89cddb9adcd0d17dd7b17641e73dba17",
+  "prior_sample_modules": 0,
+  "release": false,
+  "scheduled": 50,
+  "selected": "c2299f530341f154b188f49e71e93f30eda12b7ba5ca387df489bbc4cc7ea248",
+  "steps": {
+    "expression_differs": 12,
+    "match": 263,
+    "replay_post": 3,
+    "trace": 2
+  },
+  "surfaces": "a566043a7b4c48e575cfe5ed4d71ea448e6517e077204ce89bced94e077c30f4",
+  "training": false,
+  "unique": 263,
+  "uses": []
+}
