@@ -1,0 +1,14 @@
+{
+  "admitted": 0,
+  "commitment": "d3b2544f403c3442484a45355d54dfa685f14effc24ef7b34240980eed73eea1",
+  "counts": {
+    "bound": 1071,
+    "selected": 1179
+  },
+  "implementation": "6597c97d59f1db3a6b32daebd16b6db028992f66bda55ea7c7052e2f36d3d8c9",
+  "parent": "4dc85fd488d1fe55457bc6f11d64f80b52e4d270dba41c2e24ddd972961a6da8",
+  "redistribution_cleared": 0,
+  "release": false,
+  "training": false,
+  "uses": []
+}

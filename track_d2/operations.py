@@ -179,7 +179,7 @@ def snapshot():
             )}
         result[name] = unit
     from .programme_c.limits import WORK
-    for name, stem in (("spancensus", "span_census"), ("commandspans", "command_spans"), ("parentspans", "parent_spans")):
+    for name, stem in (("spancensus", "span_census"), ("commandspans", "command_spans"), ("parentspans", "parent_spans"), ("branchspans", "branch_spans")):
         unit = service("pc-" + name)
         unit["planned"] = 8743
         logs = [p for p in WORK.glob(name+"*.log") if p.stem.removeprefix(name).isdigit()]

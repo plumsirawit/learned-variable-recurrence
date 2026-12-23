@@ -1,0 +1,36 @@
+{
+  "admitted": 0,
+  "bytes": 258731,
+  "counts": {
+    "fresh": 50,
+    "historical_only": 168,
+    "rows": 218
+  },
+  "cross_source": {
+    "pair": 0,
+    "proof_body": 0,
+    "recorded_family": 0,
+    "statement": 0,
+    "structural_family": 0
+  },
+  "distinct": {
+    "pair": 218,
+    "proof_body": 218,
+    "recorded_family": 218,
+    "statement": 218,
+    "structural_family": 218
+  },
+  "files": 8,
+  "implementation": "0b16bc7411b9a42abc3b9bd2a60f22b8eaa7dca8891feef3abc8c1586315c006",
+  "manifest": "67fc1554a3bc8640d2f3e52fae480270feceb1c122a9e0a19e4ff860551d49b7",
+  "parents": [
+    "239439a7eb66ca0f1465fb0148c7848293138e969613b6345a76729c8694cdc6",
+    "432cd9df1aae4125c25efa1527c8728973da55d92cbf7e374bac9dfc595072b6"
+  ],
+  "redistribution_cleared": 0,
+  "release": false,
+  "split": "train",
+  "training": false,
+  "transport": "9f90ecf667060142d299958d53923e6b784647cdf671b137b2c89a116199b153",
+  "uses": []
+}

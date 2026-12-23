@@ -1,0 +1,19 @@
+{
+  "commitment": "f2f388b69182e0630386c77de917639b46f133507e23778dd01770e28a0c7fb8",
+  "complete": 8743,
+  "counts": {
+    "actions": 266040,
+    "first": 550,
+    "inside": 1143,
+    "parents_with_nested": 147,
+    "repeat": 260,
+    "try": 354,
+    "whole_control": 284
+  },
+  "engine": "2d8374ee449eed235568092080665cb450da9e923cf508a272dcbebac5e2bc46",
+  "finished": true,
+  "grants": 0,
+  "release": false,
+  "training": false,
+  "uses": []
+}

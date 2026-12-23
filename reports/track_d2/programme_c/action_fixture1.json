@@ -1,0 +1,11 @@
+{
+  "cases": 7,
+  "clean_with_failed_inner": 3,
+  "grants": 0,
+  "implementation": "791b84fd8aeeba8c6872bcff61f3d8399d6ab13bd795a395da459b643f8176f6",
+  "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+  "release": false,
+  "source": "a49cebb2799670b540ee8efac9f1ff33db999090dc592591991caeb89772ad54",
+  "training": false,
+  "uses": []
+}
