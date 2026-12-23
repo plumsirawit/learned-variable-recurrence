@@ -98,3 +98,28 @@ Scripts:
 2. **lr selection:** the plan said "chosen on dev per arm". It is now done on a separate train-split panel (§3),
    so that dev solves are not selection-biased.
 3. **Mix fraction** fixed at 0.25 for every arm-data source. It was unspecified in the plan.
+
+## Amendment 1 (2026-12-23 06:25), before any dev evaluation outcome (selection on the train panel only)
+
+**Why:** the §6 evaluation estimate was wrong. P0 wave 3 ran two 710-theorem evaluations concurrently (64 shards) in
+78 min of ticket time, i.e. **0.65 GPU-h per evaluation**, not 0.35. I had halved a shared figure twice.
+- At that rate 36 evaluations cost about 23.4 GPU-h.
+- Phase I has used 4.45 + 0.07 + 4.16 GPU-h, plus about 1 for selection.
+- So the §6 hard stop (B2 cumulative 32.35) would be hit after roughly 28 evaluations.
+
+**Changes:**
+1. **Concurrency:** 3 evaluations at a time, 27 shards each (81 search processes, about 38 GiB at about 470 MiB
+   each), instead of 2 × 32.
+   - Outcomes do not depend on sharding: the per-theorem sample seed and the non-binding 600 s clock make them
+     shard-independent.
+   - Heavier load can raise tactic timeouts (10 s wall). All Phase I arms, **including A**, run under the same
+     concurrency, so arm-vs-arm comparisons (G1) are unaffected. Comparisons to A0 (run at 64 processes) are
+     reported with timeout counts and flagged.
+2. **Hard stop:** set to the B2 plan's own Phase I cap. P0 (3.90) + Phase I ≤ 32 gives **B2 cumulative
+   35.90 GPU-h**, instead of 32.35.
+3. **Order:** arm by arm, both training seeds × both search seeds, in this order:
+   A, A+x, B-samp, B-set, C, C-nosym, E, D-traj, D-min.
+   - If the stop is reached, the arms not completed are reported as not evaluated.
+   - G1 is applied only to complete arms.
+
+Nothing else changes.
