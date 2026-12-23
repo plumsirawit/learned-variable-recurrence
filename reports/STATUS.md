@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 20:24 CET: **(2026-12-23 20:24) Programme D pilot.**
+- **pd-train-s1 done:** 2.15 GPU-h; ledger reports/science_v2/programme_d/gpu_ledger.tsv; pd cumulative 2.15 of the 14 stop.
+- **Final dev NLL per char at r = 3** (trainer log, not the endpoint): MOM 0.5862, INJ 0.5911, RLN s1 0.5923.
+- The G-D1 depth sweep (r = 1 … 16) runs after seed 2.
+- **GPU now:** Phase I eval ticket 10 (E, D-traj). Then b2r-eval, then pd-train-s2.
+- No new director commits.
 - 2026-12-23 19:24 CET: **(2026-12-23 19:24) Heartbeat.**
 - **Programme D:** pd-train-s1 at step 20,000/30,000, GPU 100%. Dev NLL per char: MOM 0.610, INJ 0.613. ETA about 40 min. The pilot's endpoints come from the depth sweep after training; these logged r = 3 values are not the endpoints.
 - **Queue:** Phase I eval ticket 10 (E, D-traj), then b2r-eval (seed-3 replication), then pd-train-s2.

@@ -1,0 +1,2 @@
+logged	ticket	window	gpu_h	pd_cumulative	note
+2026-12-23 20:24	pd-train-s1	17:57:08-20:06:13	2.15	2.15	MOM s1, INJ s1 (30k steps each, concurrent)
