@@ -178,6 +178,21 @@ def snapshot():
                 "attempt", "completed", "matched", "submitted", "files", "finished", "admitted"
             )}
         result[name] = unit
+    unit = service("pc-spancensus")
+    unit["planned"] = 8743
+    from .programme_c.limits import WORK
+    logs = [p for p in WORK.glob("spancensus*.log") if p.stem[10:].isdigit()]
+    if logs:
+        latest = max(logs, key=lambda p: int(p.stem[10:]))
+        for line in latest.read_bytes().splitlines():
+            if line.startswith(b"verified ") and line[9:].isdigit():
+                unit["processed"] = int(line[9:])
+    reports = list((REPORTS / "programme_c").glob("span_census[0-9]*.json"))
+    if reports:
+        last = max(reports, key=lambda p: int(p.stem.removeprefix("span_census")))
+        doc = json.loads(last.read_bytes())
+        unit["last_slice"] = {k: doc[k] for k in ("complete", "finished", "grants")}
+    result["spancensus"] = unit
     unit = service("eopt-h9compiled")
     cursor = native87.PRIVATE / "h9-compiled-cursor.json"
     if cursor.is_file():

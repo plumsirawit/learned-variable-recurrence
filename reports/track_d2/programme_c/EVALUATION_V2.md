@@ -96,3 +96,20 @@ Reproduce with trace_census and a fresh numeric label in the private preparation
 Read-only inspection of the pinned REPL 7cd717a51e67c03a812db605c9a3478b3c1d6bce, REPL/Main.lean lines 118–131, and [the Science tracer](https://github.com/plumsirawit/learned-variable-recurrence/blob/eef8ec1/scripts/trace_mathlib.py#L59-L67) explains why literal matching loses coverage. Lean serializes tactics with its pretty printer and can emit a failure string. The REPL reports both endpoints. The tracer retains only the start line and column and the formatted action. A match against the start of an unbounded source suffix cannot prove that the final token is complete. This affects the 410,484 preliminary matches as well as the 54,134 disagreements. No change to grants.
 
 Next compare a local pinned Lean parser's exact end offsets and surrounding declaration with the serialized actions. Use a deterministic sample across literal matches, whitespace-only candidates and other mismatches, retaining nested positions and comparing normalized syntax trees. Reject formatter diagnostics, ambiguous boundaries, unresolved quotations and actions whose execution cannot be established. Preserve the Science rendering for accepted targets. Do not globally collapse whitespace or infer missing ends from the next row. No new Swart job requested.
+
+## 23 December 06:44 CET · Exact span pilot
+
+[Lean parser](../../../track_d2/programme_c/ActionSpans.lean) · [Eight-module controls](action_spans1.json) · [256-module results](action_spans2.json) · [Resumable census](../../../track_d2/programme_c/span_census.py)
+
+Ordered paths by SHA-256 of UTF-8 pc-span-v1/ followed by the relative source path. Checked synthetic Unicode offsets, layout differences, incorrect terms and wrong starting offsets in isolation. Ran the parser on the first eight and then 256 modules. No source command execution. The second pass separates previously retained literal matches from lexical holds. Two modules had trace errors and were skipped. Another 110 modules with queries had command parser diagnostics.
+
+| Pilot group | Occurrences | Unique matching subtree | Identical full source span | Unique in file without parser errors |
+|---|---:|---:|---:|---:|
+| Preliminary after lexical filtering | 12,319 | 8,372 | 8,366 | 4,437 |
+| Other literal starts | 2,039 | 769 | 762 | 463 |
+| Whitespace prefix including outer trimming | 1,546 | 926 | 0 | 526 |
+| Remaining disagreements | 113 | 55 | 0 | 26 |
+
+Six preliminary labels extended beyond the matching syntax node. Of the 8,366 identical preliminary spans, 4,435 were in files without parser errors. Many whitespace holds match the syntax structure. Retain them for further validation. Avoid using a single file-wide error veto or treating all unmatched actions as invalid based on this diagnostic. The parser uses global Mathlib syntax without local elaboration, examines theorem and lemma commands only, and checks the original uncleaned action. It cannot certify execution, tactic context, exact parent identity or nested quotations. Next distinguish unsupported declaration kinds and local syntax from genuine boundary conflicts, then bind the rendered action and parent to execution evidence. No grants.
+
+Typecheck and pilots cost 1, 20 and 24 CPU-s. Reproduce the 256-module pilot at 7059ad5 with action_spans 2 256 under the standard preparation environment and a 150 s timeout on two cores. Full span_census uses a fresh numeric label, 395 s timeout, two pinned cores and a 400 s reservation. Private 128-module checkpoints bind the software, source, trace and ordinal to match coordinates. Reproduce the pilot before continuing. Verify content hashes on restart. Stop issuing chunks after 330 s, inspect the receipt before any new slice. No inputs to training or evaluation.

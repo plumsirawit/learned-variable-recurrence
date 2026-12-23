@@ -1,0 +1,40 @@
+{
+  "claims": "82dd5a3480f82538b5ad31ceb90d9304709e839de14881f8a0e987c771f8b9b9",
+  "cohorts": {
+    "axeloverlapsexpansion": {
+      "candidate_types": 661,
+      "selected": 140,
+      "verified": 139
+    },
+    "axeloverlapsvolume": {
+      "candidate_types": 411,
+      "selected": 51,
+      "verified": 51
+    },
+    "axeloverlapswide": {
+      "candidate_types": 68,
+      "selected": 5,
+      "verified": 5
+    }
+  },
+  "exported": false,
+  "fresh_replay": false,
+  "implementation": "e2e4173e3779e99c52b6b773ce1d73efbeb70fa2130132d2f207ec9ddb080943",
+  "new_admissions": 0,
+  "producer_reviewed": "be210f2eed65f68a75c31b5d0552a77eb9ba13f5",
+  "redistribution_cleared": 0,
+  "register": "f8d8e333b9f34e07535627322dab20d3f86c89960333713034f8e0f87b46fab8",
+  "release": false,
+  "snapshot": "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff",
+  "source": "1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f",
+  "totals": {
+    "answer_bpe": 11750,
+    "candidate_types": 1140,
+    "dense_bpe": 22393,
+    "selected": 196,
+    "supervised_with_eos": 11945,
+    "verified": 195
+  },
+  "training": false,
+  "uses": []
+}

@@ -141,3 +141,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T05:15:51+00:00	eo_fmlibrary	3.33	4	0	completed, 1-core ceiling rounded up
 2026-12-23T05:17:09+00:00	eo_fmreplay	66.92	268	0	completed, 4-core ceiling rounded up
 2026-12-23T05:39:00+00:00	eo_confirm23	0.01	1	0	completed, 1-core ceiling rounded up
+2026-12-23T05:43:53+00:00	eo_fmoverlap	21.66	44	0	completed, 2-core ceiling rounded up

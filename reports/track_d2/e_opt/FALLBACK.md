@@ -54,3 +54,16 @@ Reproduction uses the local D2 environment with the authored E package, CPU only
 Run track_d2.formalmath_replay with a fresh numeric label under four-core affinity, 305 s timeout and 310 s reservation. It pins export three, rechecks the package and both stores, verifies the 12,949 compiler and 118,521 library files and checks the original 24-module native build. The first attempt stopped before Lean when subsequent changes to the build tools changed the cache key, 192 CPU-s. Reconstructed the exact original five build input digests at decd7db, checked the pinned completion record and every module against source, dependency closure, compiler outputs and editor metadata. No historical scripts executed. The bounded retry uses independent prefix checks with the original command harness and checks statement and proof spans, name, type digest and allowed axioms. The private cache binds each result to the package, verifier, environment, module and request.
 
 [Replay receipt](fm_replay2.json). At 06:17 CET, all 13 proof-bearing modules fell within the predeclared 16-module sample. All 23 proofs passed fresh Lean replay, zero failures, zero untestable, no replacements. Total successful attempt 66.92 s wall, 268 CPU-s including runtime verification. The two rejected export attempts, first replay stop, checks and retry are recorded in the [ledger](ledger.tsv). Reproduction uses the E reader at 693919e. Receipt hashes pin the actual software inputs. No approval to publish the package.
+
+## 23 December 06:44 CET · Second source membership
+
+[ExactOverlaps frozen join](fm_overlap1.json) · [Independent readback](../../../track_d2/formalmath_overlap.py). Reviewed Ribeiro be210f2 and the three proof and three source entries in its immutable register. The register's offer hashes identify initial screening manifests. Checked these separately from the subsequent positive role manifests. Revalidated the paired historical replays, compiled owner receipts, 318 native modules, MIT source grants and nine package notices. Regenerated the BPE bytes from each granted role and compared them to both d30645f2 stores. All three proof sets were mutually disjoint and exactly matched their source counterparts.
+
+| Cohort | Offered types | Previously selected | Verified in both roles |
+|---|---:|---:|---:|
+| Expansion | 661 | 140 | 139 |
+| Volume | 411 | 51 | 51 |
+| Wide | 68 | 5 | 5 |
+| Total | 1,140 | 196 | 195 |
+
+One lexical hold persists. 22,393 dense content positions, 11,750 answer positions, 11,945 supervised with EOS. Zero new supply and zero affirmative redistribution clearance. No second export or fresh replay yet. Next package the eligible records with role-specific lineage and independently replay the predeclared sample in Lean 4.29. Keep the first source's 4.36 environment separate. Reproduce with formalmath_overlap and a fresh numeric label on two cores under a 150 s timeout and 155 s reservation. 21.66 s wall, 44 CPU-s charged.

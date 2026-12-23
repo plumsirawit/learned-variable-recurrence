@@ -69,13 +69,14 @@ def synthetic(proc):
     )
 
 
-def audit(proc, doc, text, stats):
+def audit(proc, doc, text, stats, bindings=None):
     lines = text.splitlines(keepends=True)
     starts = [0]
     for line in lines:
         starts.append(starts[-1] + len(line))
     queries, groups = [], []
-    for row in doc["tactics"]:
+    indices = []
+    for ordinal, row in enumerate(doc["tactics"]):
         a = row["tactic"]
         if not a.strip() or len(a) > 192 or not row["goals"].strip():
             continue
@@ -92,6 +93,7 @@ def audit(proc, doc, text, stats):
             " ".join(a.split())
         ):
             group = "space"
+        indices.append(ordinal)
         queries.append((off, a))
         clean = f.clean(a)
         if (
@@ -117,6 +119,17 @@ def audit(proc, doc, text, stats):
             count["ambiguous"] += 1
         else:
             end, _, _ = hits[i][0]
+            if bindings is not None:
+                bindings.append(
+                    [
+                        indices[i],
+                        groups[i],
+                        off,
+                        *hits[i][0],
+                        errors,
+                        raw[off:end] == a.encode(),
+                    ]
+                )
             count["unique_match"] += 1
             if end > off + len(a.encode()):
                 count["longer_span"] += 1

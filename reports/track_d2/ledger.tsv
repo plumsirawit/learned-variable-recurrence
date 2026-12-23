@@ -1848,3 +1848,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T05:40:00+00:00	pc_spantype	0.79	1	0	completed, 1-core ceiling rounded up
 2026-12-23T05:40:58+00:00	pc_spanpilot	9.77	20	0	completed, 2-core ceiling rounded up
 2026-12-23T05:41:35+00:00	pc_spanpilot	11.82	24	0	completed, 2-core ceiling rounded up
+2026-12-23T05:43:53+00:00	eo_fmoverlap	21.66	44	0	completed, 2-core ceiling rounded up
