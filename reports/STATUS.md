@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 02:54 CET: **Heartbeat (2026-12-23 02:54)**
+- B2 Phase I fine-tunes: 6 of 36 done, no errors, 4 concurrent at about 18–23 min per run.
+- Projected finish about 05:30, inside the 4 h ticket (cap 06:15).
+- Ticket wall time is about 3.3 GPU-h, against the prereg estimate of 5.0.
+- lr selection and dev evaluation follow as separate tickets.
+- Programme C stays paused, pending the owner and director on zahedi's trace-handoff request. No new director notes.
 - 2026-12-23 02:07 CET: **B2 Phase I (2026-12-23 02:07)**
 - Preregistration FROZEN: reports/science_v2/B2_phaseI_prereg.md (cbd055d).
 - 9 arms: A, A+x, B-samp, B-set, C, C-nosym, D-traj, D-min, E. Each is 2 seeds × lr {1e-4, 3e-4}, 3,000 steps from the C0 D4 checkpoints.
