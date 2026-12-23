@@ -295,3 +295,26 @@ The full sequence worker finished at 11:44:41 CET in 210.56 seconds. The conserv
 [Control worker](../../../track_d2/programme_c/control_sample.py). Use the existing 50 container and 50 inner draws without substitutions. Recheck the original input commitments, exact spans, control containment and full trace identities. For containers, require one unambiguous aligned observation for each direct top-level action. If any is missing, ambiguous or requires cleaning, hold the draw explicitly. Otherwise run ordered continuation checks over the complete block, treating a containing tactic as one label. For inner actions, check only the selected local node at its original endpoints in the enclosing prefix. The single-goal verifier distinguishes unsupported inputs and open outcomes from exact local and outer assignment matches. A local match alone gives no branch commitment. All inner observations remain held. No model use.
 
 The synthetic first-alternative controls each close as a whole. The discarded incorrect inner term fails and the discarded valid inner term matches despite a subsequent forced failure. Cost 5.81 s wall and 12 CPU-seconds. Reproduce with control_sample.controls() under a 100 s external timeout and 105 s reservation. Use control_sample with container or inner and a fresh numeric label per slice. Per worker, allow two pinned cores, 32 GiB, 18 s per Lean invocation, 325 s issue window, 365 s timeout and 375 s reservation. Check private receipts before reuse and stop at three process holds. Keep incomplete draws in the denominator.
+
+## 23 December · All four fixed diagnostic draws complete
+
+[Container receipt](container_sample1.json) · [Inner receipt](inner_sample1.json) · [Joint readback](control_readback1.json) · [Verifier](../../../track_d2/programme_c/control_readback.py)
+
+| Draw of 50 | What the check established | Remaining observations | Charged CPU-seconds |
+|---|---|---|---:|
+| Single simple action | 49 exact replay matches | 1 different expression | 416 |
+| Nonfinal action | 45 complete blocks matched | 4 different expressions, 1 intermediate state discrepancy | 422 |
+| Containing tactic | 21 complete blocks matched | 28 missing aligned surrounding steps, 1 trace comparison hold | 226 |
+| Inner action | 28 local closing matches, no branch commitments established | 20 locally open, 2 ambiguous observations | 422 |
+
+The enclosing-tactic sample finished at 12:12:26 CET in 112.99 s across 49 modules. In 28 of 50 draws, at least one direct step lacked an aligned observation. These are coverage holds before replay. The 21 matches among the 22 blocks that reached execution cannot be extrapolated to the omitted blocks. Preserve 21/50 as the end-to-end diagnostic yield. The trace hold means an empty or mismatched recorded input state. The inner sample finished at 12:14:05 CET in 210.20 s across 47 modules. Local open steps can be valid intermediate actions. None of the inner outcomes establishes commitment. Keep all 50 held. Both workers used zero cached results. Reconstructed all inputs and verified all 100 private receipts and both ordered commitments without repeating proof execution. Run control_readback with a fresh numeric label on two cores, 90 s timeout and 95 s reservation. Cost 15.45 s wall and 32 CPU-seconds.
+
+**Decision for Science and director.** Prefer the simple single and multi-action route for an explicitly reduced paired A if the remaining gates close. Do not count the 118,451 inner occurrences toward readiness. Unresolved execution, incomplete coverage of surrounding steps and missing branch evidence are distinct problems. Recover surrounding steps from original syntax and independently reproduce ordered states before reconsidering any held block. No extrapolated eligible total, pooling of the four rates, training grants or launch recommendation on the current evidence.
+
+### Matched batching test
+
+[Driver](../../../track_d2/programme_c/chain_batch.py) · [Lean entry point](../../../track_d2/programme_c/ChainBatchMain.lean.inc)
+
+Rebuild the 50 original nonfinal receipts before issuing requests. Reuse the longest previously checked prefix for each of 49 modules. One module contains two original draws, so the earlier one is checked under a longer prefix. Reconstruct all earlier fully aligned simple blocks within that boundary. Elaborate once per module, run the pinned chain comparison for each block, and count the original results separately from new observations. Stop at the first module with a changed original outcome or after three process holds. No extrapolation to unseen prefixes. The synthetic batch passed two valid blocks with incomplete, misordered and incorrect-goal controls interleaved. Cost 1.71 s wall and four CPU-seconds.
+
+Use chain_batch.controls(chain_batch.command()) in the preparation environment, then chain_batch with a fresh numeric label. Two cores, 32 GiB, 25 s per module, 320 s issue window, 365 s timeout and 375 s reserved. Checkpoint each module privately. A restart revalidates the input, verifier and result digests. No automatic successor, training or scoring.

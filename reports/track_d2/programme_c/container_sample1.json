@@ -1,0 +1,22 @@
+{
+  "cached": 0,
+  "commitment": "5c27afcebfc008a33537cfa47445046b46c7fcc9f9dbf9cc48ff78e92ead917f",
+  "complete": 50,
+  "counts": {
+    "alignment_hold": 28,
+    "match": 21,
+    "trace": 1
+  },
+  "engine": "493ed2ea643c2dcf05170e623de604605ad3a2351c4ae5f4cfe3dd06f5458f0a",
+  "finished": true,
+  "grants": 0,
+  "implementation": "09ea815e29ddaa76c62086e4dc85b61cd6340775777abd5d55641174c84821d3",
+  "inner_commitments_established": 0,
+  "kind": "container",
+  "modules": 49,
+  "parent": "b4a71f089d790003bfe413072a70b98295e0f63614a658254b665303b3342562",
+  "release": false,
+  "scheduled": 50,
+  "training": false,
+  "uses": []
+}
