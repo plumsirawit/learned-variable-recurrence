@@ -22,3 +22,4 @@ date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
 2026-12-23 13:54	Phase I	eval ticket 6 (B-set s1 x2, s2 sd11)	1.1	-	19.98	15/36 complete
 2026-12-23 14:55	Phase I	eval ticket 7 (B-set s2 sd12, C s1 x2)	1.1	-	21.08	18/36 complete
 2026-12-23 16:19	Phase I	eval ticket 8 14:54:13-16:00:49 (C s2 x2, C-nosym s1 sd11)	1.11	-	22.19	21/36 complete
+2026-12-23 17:24	Replication	b2r-base-s3 16:00:51-16:29:43 (D4 base seed 3, C0 spec)	0.48	-	22.67	dev NLL 0.6126 (s1 0.6188, s2 0.6161)

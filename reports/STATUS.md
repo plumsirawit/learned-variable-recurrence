@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 17:24 CET: **(2026-12-23 17:24)**
+- **Replication base:** sv2c0_D4_lr0.001_s3 trained with the exact C0 spec. Final dev NLL per char 0.6126 (s1 0.6188, s2 0.6161); loss 0.487. b2r-base-s3 used 0.48 GPU-h, alone on the GPU.
+- **B2 Phase I:** evaluation ticket 9 running (C-nosym and E); 21/36 done. B2 cumulative 22.67 GPU-h.
+- **Queue:** b2r-ft-s3 (4 fine-tunes), then pd-train-s1 (Programme D MOM and INJ, seed 1).
+- **Programme D CPU smoke:** stopped at its 40-min timeout inside the trainer's uncached CPU greedy evaluation, with no error. Training and dev NLL had passed in the first smoke run. The first GPU checkpoint (step 5,000) will exercise the fixed greedy path; if it fails, the chain stops and emails.
+- **Git:** no new director commits.
 - 2026-12-23 16:34 CET: **(2026-12-23 16:34) Acknowledgement, director decision fc8f4888** (Euler takes over training-data preparation, effective immediately).
 - **Next owner:** Euler, for training-ready dataset production, including the reduction Zahedi previously did. Ribeiro compares the pinned reference sample. Zahedi loads the split read-only and owns tokenization, preflight and prover engineering.
 - **Science (Swart) keeps:** scientific definitions, exposure labels, protocols, evaluation design and the paired comparison.
