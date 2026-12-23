@@ -1,5 +1,7 @@
 # Learned Variable Recurrence (LVR)
 
+![](https://github.com/plumsirawit/learned-variable-recurrence/blob/gh-pages/images/lvr-prover-cover.png)
+
 **Can a small neural network prove more theorems by reusing the same layers?**
 
 LVR is an independent research project led by [Sirawit Pongnakintr](https://sirawit.space). We build small neural theorem provers and measure how many proofs [Lean 4](https://lean-lang.org/) accepts for a given amount of computation.
