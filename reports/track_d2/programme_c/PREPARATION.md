@@ -1,5 +1,8 @@
 # Programme C engineering preparation · 22–24 December 2026
 
+**23 December 07:16 CET · [Full syntax readback](EVALUATION_V2.md).** 329,274 source-aligned occurrences, 327,590 distinct pairs and 316,803 distinct source spans. All 8,743 modules reconciled. Of 81,210 unresolved occurrences, 69,779 have no unique enclosing command. Keep these held. Investigate repeated locations and require exact parent, execution, F2, rights and contest screening. Zero grants. Two-seed fit-only projection through C is 19.52 GPU-hours, 8.05 hours across three L40S workers. Recalculate with admitted inputs.
+
+
 **23 December 05:45 CET · [Full trace delivery and census](EVALUATION_V2.md).** 8,743 verified modules, 410,484 preliminary occurrences and 408,112 distinct goal–tactic pairs. No action grants yet. Two-seed full Programme C fits projected at 25.87 aggregate GPU-hours before search using existing fixture rates. Earlier estimates below use partial coverage.
 
 **23:45 CET · [Programme C v2 feasibility results](EVALUATION_V2.md).** 8,743 source modules inventoried. 3,760 traces on hand, 179,601 preliminary occurrences and zero grants. The first chronology window yields 520 signature leads for further checks. Keep the denominator open. All inherited split assumptions below are historical.

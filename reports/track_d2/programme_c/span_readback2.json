@@ -1,0 +1,64 @@
+{
+  "commands": "bef82e8172fa1901e8f43b84aa7f21057222a0a6d23e2f80ea879529064d208a",
+  "counts": {
+    "answer_characters": 10646909,
+    "clean_file": 176034,
+    "distinct_actions": 201798,
+    "distinct_goals": 325480,
+    "distinct_pairs": 327590,
+    "distinct_spans": 316803,
+    "eos": 329274,
+    "exact": 329274,
+    "modules": 8743,
+    "parent_commands": 94141,
+    "payload_bytes": 114398398,
+    "render_changed": 1,
+    "represented": 6989,
+    "unique_characters": 101280467
+  },
+  "fit_cost_gpu_h_and_wall_3": {
+    "A": [
+      10.44,
+      3.66
+    ],
+    "B": [
+      15.43,
+      6.01
+    ],
+    "C": [
+      19.52,
+      8.05
+    ]
+  },
+  "grants": 0,
+  "implementation": "3a0d1eda36ebcd831e3336573a0912e58916a8dfabae7efdbd6731b3de15377b",
+  "order": "pc-span-v1 path order, trace ordinal",
+  "previous": "37d34d88fe213c1a2f2b066742e77b7eafe5d8eccd211531b9fd039b3526cdc2",
+  "profile": {
+    "numpy": "2.3.5",
+    "order": "PCG64(seed*1000+p), p=1..4, stable length sort within 64",
+    "seeds": {
+      "1": {
+        "dropped": 40,
+        "full64": 1425855680,
+        "micro8": 496192312,
+        "nonpad": 403664600,
+        "sha256": "5ac769ae23073d744c72e5c6210e12c2331cce8a2fa56bcf1852fe2c4326274e",
+        "steps": 20579,
+        "supervised": 43903289
+      },
+      "2": {
+        "dropped": 40,
+        "full64": 1424291584,
+        "micro8": 495950048,
+        "nonpad": 403663785,
+        "sha256": "16b3179a76261f7c4fc43416f7ed93d8d0612bb7493d6209d96a6eddea536ed7",
+        "steps": 20579,
+        "supervised": 43903399
+      }
+    }
+  },
+  "release": false,
+  "training": false,
+  "uses": []
+}

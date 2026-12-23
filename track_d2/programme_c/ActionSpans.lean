@@ -24,7 +24,7 @@ private partial def visit (cmd node : Syntax) (qs : Queries) (hits : Array Json)
     ans := visit cmd child qs ans
   return ans
 
-private def inspectFile (env : Environment) (src : String) (tests : Array (Nat × String)) : IO Json := do
+private def inspectFile (allCommands : Bool) (env : Environment) (src : String) (tests : Array (Nat × String)) : IO Json := do
   let mut qs : Queries := {}
   let mut parsed : Array Nat := #[]
   for i in [:tests.size] do
@@ -37,21 +37,29 @@ private def inspectFile (env : Environment) (src : String) (tests : Array (Nat �
   let (_, ps, msgs) ← Parser.parseHeader ctx
   let mut s := ps
   let mut hits := #[]
+  let mut commands : Array Json := #[]
   let mut errs := if msgs.hasErrors then 1 else 0
   repeat
     let (cmd,next,log) := Parser.parseCommand ctx {env := env, options := {}} s {}
     if Parser.isTerminalCommand cmd then break
     if next.pos <= s.pos then throw (IO.userError "progress")
     s := next
-    if log.hasErrors || cmd.hasMissing then
+    let bad := log.hasErrors || cmd.hasMissing
+    let decl := cmd.getKind == ``Lean.Parser.Command.declaration
+    let thm := cmd.getKind == `lemma || (decl && cmd[1].getKind == ``Lean.Parser.Command.«theorem»)
+    if allCommands then
+      if let some r := cmd.getRange? then
+        let kind := if bad then 0 else if thm then 1 else if decl then 2 else 3
+        commands := commands.push (toJson #[r.start.byteIdx,r.stop.byteIdx,kind])
+    if bad then
       errs := errs + 1
       continue
-    if cmd.getKind == `lemma || (cmd.getKind == ``Lean.Parser.Command.declaration &&
-        cmd[1].getKind == ``Lean.Parser.Command.«theorem») then
+    if thm || allCommands then
       hits := visit cmd cmd qs hits
+  if allCommands then return .arr #[toJson errs,toJson parsed,.arr hits,.arr commands]
   return .arr #[toJson errs,toJson parsed,.arr hits]
 
-unsafe def main : IO Unit := do
+unsafe def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   enableInitializersExecution
   let env ← importModules #[{module := `Mathlib}] {} (loadExts := true)
@@ -63,5 +71,5 @@ unsafe def main : IO Unit := do
     let .ok j := Json.parse line | throw (IO.userError "frame")
     let .ok (src,tests) := fromJson? (α := String × Array (Nat × String)) j
       | throw (IO.userError "request")
-    output.putStrLn (← inspectFile env src tests).compress
+    output.putStrLn (← inspectFile (args == ["allCommands"]) env src tests).compress
     output.flush

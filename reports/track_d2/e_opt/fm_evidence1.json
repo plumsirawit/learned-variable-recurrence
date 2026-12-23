@@ -1,0 +1,19 @@
+{
+  "admitted": 0,
+  "candidate_slices": 68,
+  "cited_gaps": 2,
+  "direct": 28,
+  "export": "b88bc91f9bdc121cec0f4c1ef7e06aab13fdebf4592378d1aaadeadbf2ba713b",
+  "external_compiled": 2743,
+  "implementation": "67d0e9711add23091f9337e3679cf2643fa67fb207de5aa238c71bd10f8db247",
+  "joined": 23,
+  "locally_compiled_native": 24,
+  "native": 32,
+  "package_metadata": 13,
+  "redistribution_cleared": 0,
+  "release": false,
+  "tool_notices": 2,
+  "training": false,
+  "transport": "b08e4a317ed6563a0adb0e35fa400ed9f29642f9dedc6aa56dbfa050c2f18b3d",
+  "uses": []
+}

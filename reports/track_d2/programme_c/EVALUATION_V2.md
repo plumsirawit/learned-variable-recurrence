@@ -113,3 +113,36 @@ Ordered paths by SHA-256 of UTF-8 pc-span-v1/ followed by the relative source pa
 Six preliminary labels extended beyond the matching syntax node. Of the 8,366 identical preliminary spans, 4,435 were in files without parser errors. Many whitespace holds match the syntax structure. Retain them for further validation. Avoid using a single file-wide error veto or treating all unmatched actions as invalid based on this diagnostic. The parser uses global Mathlib syntax without local elaboration, examines theorem and lemma commands only, and checks the original uncleaned action. It cannot certify execution, tactic context, exact parent identity or nested quotations. Next distinguish unsupported declaration kinds and local syntax from genuine boundary conflicts, then bind the rendered action and parent to execution evidence. No grants.
 
 Typecheck and pilots cost 1, 20 and 24 CPU-s. Reproduce the 256-module pilot at 7059ad5 with action_spans 2 256 under the standard preparation environment and a 150 s timeout on two cores. Full span_census uses a fresh numeric label, 395 s timeout, two pinned cores and a 400 s reservation. Private 128-module checkpoints bind the software, source, trace and ordinal to match coordinates. Reproduce the pilot before continuing. Verify content hashes on restart. Stop issuing chunks after 330 s, inspect the receipt before any new slice. No inputs to training or evaluation.
+
+## 23 December · Full-tree parser results
+
+[Theorem and lemma census](span_census1.json) · [Residual command census](command_spans1.json) · [Residual reader](../../../track_d2/programme_c/command_spans.py). Both reached all 8,743 modules. The first scan reproduced the 256-module pilot, excluded the same 124 errored traces and covered 542,686 length-filtered occurrences. It found 262,948 exact matches in the preliminary pool. Separately, 27,777 of 51,050 whitespace holds and 1,472 other mismatches had unique matching syntax without identical source bytes. These remain outside the preliminary pool.
+
+The second pass reused the first 69 immutable chunks. Only unresolved preliminary actions were queried. It allowed all command kinds, preserved command-level error holds, compared exact node syntax and token boundaries and checked that the parent command contained the action. Negative controls covered an incorrect argument. Positive controls covered both a theorem and a definition. No original commands executed.
+
+| Disjoint outcomes among 410,484 preliminary occurrences | Count |
+|---|---:|
+| Exact subtree and source in theorem or lemma | 262,948 |
+| Exact within another declaration | 37,905 |
+| Exact within another command | 28,421 |
+| Matched structure with conflicting span | 331 |
+| No unique enclosing parsed command | 69,779 |
+| Enclosing command with diagnostics | 6,325 |
+| Label did not parse | 3,738 |
+| Other missing matches in parsed commands | 1,037 |
+
+The combined 329,274 occurrences are an engineering estimate of source-aligned supply. Arbitrary command contexts can include wrappers or quoted syntax. No eligibility is inferred from syntax alone. Next bind exact parent declarations and execution context, require verified success and strict F2 rendering including after cleaning, and perform the isolated contest screening and source-rights review. The largest unresolved bucket needs inspection of parser recovery, scoped syntax, and the tracer's coordinate conventions. No broad recovery from fuzzy matches.
+
+First pass at e2f859d ran 205.67 s, 412 CPU-s. For the second, command_spans with a fresh numeric label, two core affinity, 395 s external timeout and 400 s reservation. It consumed 176.12 s and 354 CPU-s. Keep the original receipt and all private checkpoints. The first independent recount stopped when sorting a mixture of tuple and list records. Normalized the container representation before sorting and charged both attempts.
+
+[Independent readback](span_readback2.json) · [Implementation](../../../track_d2/programme_c/span_readback.py). All 69 pairs of checkpoint hashes and source and trace references matched. Rejoining trace ordinals yielded 327,590 distinct goal–tactic pairs over 316,803 distinct source spans, 94,141 parent command locations and 6,989 modules. The 12,471 excess occurrences over source spans warrant a separate repeated-goal audit before choosing example weights. Retain nested actions for now. One matched label changed in cleaning and needs independent validation. Only 176,034 occurrences came from files entirely free of parser diagnostics. This stricter figure still does not validate execution.
+
+The source-aligned projection contains 114,398,398 UTF-8 bytes, 101,280,467 characters across distinct pairs, 10,646,909 answer characters and 329,274 EOS labels per pass. Simulated four passes, batch 64, two seeds, 20,579 updates per run. Using the slower microbatch-eight order and the existing L40S calibration with contingency gives estimated cumulative fits only.
+
+| Stage | Aggregate GPU-hours | Three-worker hours |
+|---|---:|---:|
+| A | 10.44 | 3.66 |
+| B | 15.43 | 6.01 |
+| C | 19.52 | 8.05 |
+
+Recount with span_readback, fresh numeric label, two cores, 200 s timeout and 205 s reservation. Charged 2 + 94 CPU-s. Re-estimate after final membership. These are projections without search, Lean verification, calibration or restart costs. No authorization to train.

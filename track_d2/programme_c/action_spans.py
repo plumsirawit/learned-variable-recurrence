@@ -18,7 +18,7 @@ from . import chronology as c, trace_delivery as d, full_tree as f
 from .limits import check, room
 
 SOURCE = Path(__file__).with_name("ActionSpans.lean")
-PIN = "5b6ddb915d28ee1e69dd17819319657d3092103516db3fed0267758a9371442b"
+PIN = "337636a385f1b03e098538984fc19bed687f4279d0aa7377b73e4fffd7b7433b"
 
 
 def command():
@@ -37,13 +37,14 @@ def command():
     return cmd[:-1] + [str(LEAN), "-j1", "--run", "/Spans.lean"]
 
 
-def ask(proc, text, queries):
+def ask(proc, text, queries, *, commands=False):
     check()
     proc.stdin.write(json.dumps([text, queries], ensure_ascii=False).encode() + b"\n")
     proc.stdin.flush()
     response = proc.stdout.readline()
     require(response and response.startswith(b"["))
-    errors, parsed, hits = json.loads(response)
+    errors, parsed, hits, *extra = json.loads(response)
+    require(len(extra) == int(commands))
     require(set(parsed) <= set(range(len(queries))))
     by_index = defaultdict(list)
     for i, end, lo, hi in hits:
@@ -51,7 +52,7 @@ def ask(proc, text, queries):
             i in parsed and 0 <= lo <= queries[i][0] < end <= hi <= len(text.encode())
         )
         by_index[i].append((end, lo, hi))
-    return errors, set(parsed), by_index
+    return (errors, set(parsed), by_index, *extra)
 
 
 def synthetic(proc):
@@ -69,7 +70,7 @@ def synthetic(proc):
     )
 
 
-def audit(proc, doc, text, stats, bindings=None):
+def audit(proc, doc, text, stats, bindings=None, *, collect=None):
     lines = text.splitlines(keepends=True)
     starts = [0]
     for line in lines:
@@ -104,6 +105,8 @@ def audit(proc, doc, text, stats, bindings=None):
         ):
             group = "preliminary"
         groups.append(group)
+    if collect is not None:
+        return collect(queries, indices, groups)
     if not queries:
         return 0
     errors, parsed, hits = ask(proc, text, queries)
