@@ -1,3 +1,7 @@
+## 23 December 2026 · Zahedi concurrency and occupancy
+
+Owner permits splitting all 128 logical CPUs across zahedi subtasks. This replaces the historical 32 concurrent CPU and eight concurrent E-Opt limits. Retain individual job bounds, all cumulative ceilings including 32 E-Opt core-hours and its zero GPU allocation, reviews, expiry, STOP and revocation. Use the shared D2 reservation ledger. This change applies only to zahedi. Authorized GPU jobs may use the full allocation after the existing voluntary empty-context handoff for dquell (maximum 60 seconds, release on failure). Never signal another account's processes. Report unexpected GPU users privately to the owner and leave occupied cards alone. Check the read-only occupancy monitor in D2 operations. No new training authority.
+
 ## 22 December 2026 · Ordinary library reuse
 
 Owner amendment. [Screening](reports/track_e/SCREENING.md) permits ordinary library citations on independently sourced mathematics. Preserve full statement and proof references for independent verification and rights checks. Keep protected targets, derivatives, alerts and uncertain families out. No change to frozen decisions, source grants, verification, F2, rights, training or release. Never send item-level feedback to generation.
