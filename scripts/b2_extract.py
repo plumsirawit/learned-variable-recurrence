@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """B2: build training files for every Phase I arm from collection runs (scripts/b2_collect.sh), so arms differ by
-objective and label use, not by acquisition. Usage: b2_extract.py OUT_DIR SYM_DIR COLLECT_DIR [COLLECT_DIR ...]
+objective and label use, not by acquisition. Usage: b2_extract.py OUT_DIR SYM_DIR[,SYM_DIR...] COLLECT_DIR [COLLECT_DIR ...]
 
 Outputs (jsonl.gz) in OUT_DIR:
   ei.jsonl.gz        shortest full-file-verified proof per theorem (over all collection seeds), as (goal, tactic) steps;
@@ -39,8 +39,8 @@ def gz_rows(path):
 
 def main():
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-    sym_dir = Path(sys.argv[2]); cdirs = [Path(p) for p in sys.argv[3:]]
-    sym = {(r["file"], r["decl_line"]) for f in glob.glob(str(sym_dir / "results_*.jsonl")) for r in map(json.loads, open(f))
+    sym_dirs = [Path(p) for p in sys.argv[2].split(",")]; cdirs = [Path(p) for p in sys.argv[3:]]
+    sym = {(r["file"], r["decl_line"]) for d in sym_dirs for f in glob.glob(str(d / "results_*.jsonl")) for r in map(json.loads, open(f))
            if r.get("verified")}
     rng = random.Random(0)
     proofs = defaultdict(list)            # theorem -> [(steps[(goal, tac)], alt_closers, closing_goal)]
@@ -55,6 +55,8 @@ def main():
                 if r is None:
                     continue
                 st["theorems"].add(key)
+                for n in t.get("nodes", []):    # search joins goals with a blank line; training (and the human
+                    n["goal"] = n["goal"].replace("\n\n", "\n")   # corpus) with one newline. Exact: no goal has a blank line.
                 nodes = {n["id"]: n for n in t.get("nodes", [])}
                 # applicability labels
                 pos_l, neg_l = [], []
