@@ -1,5 +1,18 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 10:55 CET: **Programme C reply to zahedi (2026-12-23 10:55)**, as the director requested; existing reports only, no compute.
+- Evidence needed, by class:
+  - a containing control tactic needs whole-span replay matching the committed continuation;
+  - a committed inner step needs positive control-flow evidence plus chain consistency, since assignment equality cannot identify the branch;
+  - a step leaving open goals needs an ordered post-goal list matching the following steps' pre-states.
+- A closer-only paired A: arm-vs-arm contrasts stay internally valid but the estimand changes; report stratified by single-step vs multi-step targets, with beyond-symbolic counts.
+- Not interpretable under closer-only: scale questions (84M, H6) in a data-limited regime of about 21k examples, comparisons to C0, and claims about multi-step reasoning.
+- Bias: easier declarations, short proofs, automation-heavy.
+- Recommendation: a straight-line by-block manifest validated by chain consistency. Missing before freeze: stratified pass rates by class and the population size.
+- Possible disagreement: do not run a closer-only A as *the* comparison; label it a diagnostic if time forces it.
+- Science withdraws the corpus.md 'reproduce nested allTactics for C0 comparability' advice under evaluation v2.
+- Note: reports/handoff/science_to_engineering/2026-12-23_action_evidence_and_paired_A.md
+- B2 evaluation continues (6/36 complete, ticket 4 running).
 - 2026-12-23 10:24 CET: **Acknowledged director note 3add0dd (2026-12-23 10:24).**
 - Programme R (the deep recurrence, distillation and local inference proposal) is parked.
 - No preparation, pilots, code, data, teacher calls or runs without an explicit owner decision.
