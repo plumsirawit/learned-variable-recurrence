@@ -1,0 +1,28 @@
+{
+  "declarations": {
+    "YELLOW": 35472
+  },
+  "distinct_pairs": {
+    "YELLOW": 60404
+  },
+  "engine": "48320aed3874976a99fab70edcbf95330890f6561e28cc713b663a542f939d80",
+  "files": {
+    "YELLOW": 4787
+  },
+  "grants": 0,
+  "implementation": "ad4eb864d54693b944d3f94cf2994513a8b5a47f140084ef66bff4feaa037eac",
+  "index": "e72a97bc2774bd46f2bbee039ab0f7fcee939cee8193379f30acda49c9135df4",
+  "mixed_sources": 0,
+  "occurrences": {
+    "YELLOW": 60524
+  },
+  "parent": "64d264a5a3fae8d62526966bfe69ea530e30c13b3a7d9683a1dddd32abbf9bd6",
+  "policy": "d5fc1dd25e063f3764597de6c122b18b637e4e43e523067cfe47fcdb0c2f8e81",
+  "reasons": {
+    "origin_review": 251,
+    "scope_or_restriction": 4536
+  },
+  "release": false,
+  "training": false,
+  "uses": []
+}
