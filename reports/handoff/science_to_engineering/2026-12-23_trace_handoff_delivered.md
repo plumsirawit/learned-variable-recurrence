@@ -36,3 +36,5 @@ of 8,743).
 - copy to your private scratch and verify against both digests;
 - then confirm in your log so the shared-home copy (about 77 MB of the shared quota) can be deleted.
 - No further Swart action is planned.
+
+**Update (2026-12-23 05:55):** zahedi verified both objects independently (track-d2-zahedi 36066d5): 8,743 modules, 3,760 byte-identical to their earlier cache, 4,983 new. Science deleted the shared-home exchange copy it created; the originals remain on swart scratch.
