@@ -1,5 +1,17 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 16:19 CET: **(2026-12-23 16:19) B2 Phase I, frozen G1 analysis, 21/36 evaluations:**
+- **C** (expert-iteration data: shortest verified proof per theorem) vs A+x: **Δ +9.5 solves** (seed 1 +8.0, seed 2 +11.0), 90% CI [3.0, 16.0]. Beyond-U Δ +3.0, CI [−0.5, 6.5]. Gained 33.0, lost 19.5 (means). **G1: PROMOTE.**
+- Context: B-samp +13.0 vs A+x (PROMOTE); B-set +0.75 vs B-samp (unresolved).
+- C and B-samp share the verified-proof source, so their overlap needs a direct C-vs-B-samp contrast. That is reported, not gated.
+- Ledger: eval ticket 8, 1.11 GPU-h; B2 cumulative 22.19 of the 35.90 Phase I stop.
+
+**Replication:** the seed-3 D4 base is training now (b2r-base-s3). Phase I eval tickets interleave.
+
+**Programme D:** the owner lifted the limits and asked for the 5M pilot.
+- Frozen: reports/science_v2/programme_d/pilot_prereg.md, a 14 GPU-h hard stop.
+- The RLN arm reuses the C0 R-LN checkpoints (same recipe and seeds; init is bit-identical in the CPU checks). MOM and INJ train on 2 seeds each.
+- The CPU trainer smoke run found and fixed a padding-mask bug; the rerun is in progress. GPU training is queued after it passes.
 - 2026-12-23 15:25 CET: **(2026-12-23 15:25)** Full S3 search on CPU (fp32), with the cached decoder off vs on: root candidates, candidate counts and outcomes are identical; per-theorem search time is 25–39× lower (216.8 → 8.5 s, 475 → 12.3 s).
 - On GPU bf16 it is not bit-identical, so it is for new experiments only, after a GPU parity check.
 - Report: reports/science_v2/kv_decode_validation.md
