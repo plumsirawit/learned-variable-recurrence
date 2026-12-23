@@ -2,7 +2,7 @@
 
 23 December 2026 · Owner decision · Effective at handover
 
-Plum directs the project. This replaces the division of work in the [December milestones](2026-12-22_december_milestones.md) wherever it assigned corpus integration to Zahedi or principal acquisition to Ribeiro. The deliverables and scientific protocols stand. The roles can pass to human leads and their agents by explicit future handover.
+Sirawit directs the project. This replaces the division of work in the [December milestones](2026-12-22_december_milestones.md) wherever it assigned corpus integration to Zahedi or principal acquisition to Ribeiro. The deliverables and scientific protocols stand. The roles can pass to human leads and their agents by explicit future handover.
 
 | Lead or supporting agent | Responsibility | Shared corpus access |
 | --- | --- | --- |
@@ -13,9 +13,9 @@ Plum directs the project. This replaces the division of work in the [December mi
 
 ## One writer, independent checks
 
-Plum designates the private Google Drive folder `proto-lean-corpus` as the primary store for LVR-FormalMath. Every team agent may read the private corpus. Only Euler may add, change or remove corpus objects, manifests or version pointers. Write local derived work outside the store. Return checks to Euler separately. Keep benchmark custody and protected evaluation material outside this shared corpus. Corpus visibility confers no training, scoring or redistribution grant.
+Sirawit designates the private Google Drive folder `proto-lean-corpus` as the primary store for LVR-FormalMath. Every team agent may read the private corpus. Only Euler may add, change or remove corpus objects, manifests or version pointers. Write local derived work outside the store. Return checks to Euler separately. Keep benchmark custody and protected evaluation material outside this shared corpus. Corpus visibility confers no training, scoring or redistribution grant.
 
-Use distinct effective permissions. Check inherited access and verify the writer and reader roles with a harmless fixture before relying on Drive. If clients share a writable identity, use verified read-only copies for readers pending separation. Keep existing originals intact. Euler stages work on approved private storage, verifies immutable files after transfer, then announces a complete manifest and digest. Readers pin that version. Reassess storage with Plum before exceeding 2 TB or sooner if actual free quota is lower. Keep data, private links, access details and individual receipts out of Git.
+Use distinct effective permissions. Check inherited access and verify the writer and reader roles with a harmless fixture before relying on Drive. If clients share a writable identity, use verified read-only copies for readers pending separation. Keep existing originals intact. Euler stages work on approved private storage, verifies immutable files after transfer, then announces a complete manifest and digest. Readers pin that version. Reassess storage with Sirawit before exceeding 2 TB or sooner if actual free quota is lower. Keep data, private links, access details and individual receipts out of Git.
 
 ## Handover and milestones
 

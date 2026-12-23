@@ -14,7 +14,7 @@ LVR is an independent, voluntary, unpaid research project. We plan to welcome ou
 
 ## Get involved
 
-For ongoing collaboration, [join us](https://plumsirawit.github.io/learned-variable-recurrence/join/) or email [Plum](mailto:work@sirawit.space). Introduce yourself, choose a starting track and describe one question you would like to investigate. A link to prior work is optional. Send applications privately.
+For ongoing collaboration, [join us](https://plumsirawit.github.io/learned-variable-recurrence/join/) or email [Sirawit](mailto:work@sirawit.space). Introduce yourself, choose a starting track and describe one question you would like to investigate. A link to prior work is optional. Send applications privately.
 
 For a small public fix, open a focused pull request from a topic branch. Explain the problem, the change and how you checked it. For larger experiments, discuss the hypothesis, baseline, data split and compute budget before running anything. Check the [roadmap](RESEARCH_ROADMAP.md) for related work.
 

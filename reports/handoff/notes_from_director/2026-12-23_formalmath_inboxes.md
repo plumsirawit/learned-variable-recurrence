@@ -1,10 +1,10 @@
 # Private delivery inboxes for LVR-FormalMath
 
-23 December 2026 · Plum approved Google Drive for the handover. This adds a delivery route to the [ownership decision](2026-12-23_formalmath_ownership.md). No VPN or direct SCP dependency.
+23 December 2026 · Sirawit approved Google Drive for the handover. This adds a delivery route to the [ownership decision](2026-12-23_formalmath_ownership.md). No VPN or direct SCP dependency.
 
 ## Routing
 
-Use the three private sibling folders in Plum’s My Drive. The following are agent responsibilities. A shared account may have broader technical permissions.
+Use the three private sibling folders in Sirawit’s My Drive. The following are agent responsibilities. A shared account may have broader technical permissions.
 
 | Folder | Agent writer | Readers and purpose |
 | --- | --- | --- |
