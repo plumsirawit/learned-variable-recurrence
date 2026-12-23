@@ -18,10 +18,28 @@ def union(pins):
     counts = Counter()
     first = 0
     selectors = set()
-    for pin in pins:
+    held = {}
+    for entry in pins:
         check()
+        # A partial draw is a gap in the population. Never count its prefix.
+        if entry.startswith("hold-"):
+            path = OUT / f"module_range{first}_1.json"
+            require(first >= ext.m.FIRST and s.f.sha(path) == entry[5:])
+            doc = json.loads(path.read_bytes())
+            require(doc["lane"] == first and doc["implementation"] == ext.PIN)
+            require(not doc["finished"] and 0 <= doc["complete"] < doc["scheduled"])
+            require(not any(doc[k] for k in ("training", "release", "grants", "uses")))
+            held[str(first)] = dict(
+                complete=doc["complete"], scheduled=doc["scheduled"], sha256=entry[5:]
+            )
+            first += 1
+            continue
+        label, sep, pin = entry.rpartition("-")
+        require(not sep or (first and re.fullmatch("[1-9][0-9]*", label)))
+        label = label or "1"
+
         reader, mode = (ext, "range") if first else (draw, "draw")
-        name = f"range_readback{first}_1" if first else "module_readback1"
+        name = f"range_readback{first}_{label}" if first else "module_readback1"
         path = OUT / (name + ".json")
         require(s.f.sha(path) == pin)
         report = json.loads(path.read_bytes())
@@ -92,6 +110,7 @@ def union(pins):
         counts=counts,
         distinct_literal_pairs=len(pairs),
         parents=pins,
+        excluded_ranges=held,
         implementation=s.f.sha(Path(__file__)),
         uses=[],
         training=False,
