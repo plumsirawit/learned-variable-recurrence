@@ -194,6 +194,34 @@ def snapshot():
             doc = json.loads(last.read_bytes())
             unit["last_slice"] = {k: doc[k] for k in ("complete", "finished", "grants")}
         result[name] = unit
+    unit = service("pc-modulereadback")
+    log = WORK / "modulereadback1.log"
+    if log.is_file():
+        for line in log.read_bytes().splitlines():
+            if line.startswith(b"checked ") and line[8:].isdigit():
+                unit["lanes_checked"] = int(line[8:])
+    report = REPORTS / "programme_c/module_readback1.json"
+    if report.is_file():
+        doc = json.loads(report.read_bytes())
+        unit.update(complete=doc["complete"], unique_pairs=doc["unique_pairs"], grants=doc["grants"])
+    result["modulereadback"] = unit
+    for lane in range(4):
+        name = f"moduledraw{lane}"
+        unit = service("pc-" + name)
+        unit["planned"] = 50
+        attempts = [int(p.stem.split("_")[-1]) for p in WORK.glob(name+"_[0-9]*.log")
+                    if p.stem.split("_")[-1].isdigit()]
+        if attempts:
+            attempt = max(attempts)
+            latest = WORK / f"{name}_{attempt}.log"
+            for line in latest.read_bytes().splitlines():
+                if line.startswith(b"verified ") and line[9:].isdigit():
+                    unit["processed"] = int(line[9:])
+            report = REPORTS / "programme_c" / f"module_draw{lane}_{attempt}.json"
+            if report.exists():
+                doc = json.loads(report.read_bytes())
+                unit["last_slice"] = {k: doc[k] for k in ("complete", "finished", "grants", "unique")}
+        result[name] = unit
     for worker, prefix in (("overlapreplay", "fm_overlap_replay"), ("mrreplay", "fm_research_replay")):
         unit = service("eopt-"+worker)
         logs = [p for p in native87.PRIVATE.glob(worker+"*.log")
