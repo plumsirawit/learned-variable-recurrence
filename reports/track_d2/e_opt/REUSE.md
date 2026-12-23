@@ -34,3 +34,24 @@ The three H9 geometry joins ran together serially on one core in 94.66 s. Of 3,4
 * Require matching final per-file outcomes from both orders, independent original module owner and full dependency checks, current role-specific rights, F2 and deduplication before a new private pack. A cached receipt or cursor alone grants nothing. Preserve the original frozen corpus and unmodified InfoGeometry validation cohort. No production ETA from a partial pass.
 
 [Capacity audit](../../../track_d2/h9_capacity.py) across all 3,493 before lexical holds found 1,136 root modules and a 2,138-module static dependency closure. All roots resolved in this inventory estimate. 1,085 paths lie outside the 1,084-module current build. A previous extension has matching source hashes on 297 of them. Verify all outputs, compile flags, source rights, trusted ancestry and recursive imports before reusing any. The remaining 788 paths have no such match in that extension. Recompute after removing lexical holds. Use a new build token and retain the current build for the paired replay. This is planning evidence only, obtained under single-core affinity and a 130 s outer timeout, 16 CPU-s charged.
+
+## 23 December · Role evidence for paired H9 geometry
+
+[Quarantined role check](h9_views1.json) · [Worker](../../../track_d2/h9_views.py) · [Consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/track_e/h9_views.py). Reproduced the [closure audit](fast_closure.json) with matching source bytes, compiled files, notice ancestry and paired identity commitments. Rejoined all 3,493 additional proof rows and detached source roles to their own version 02 grants and re-parsed the compiled evidence against the expected type, project, name, imports and allowed axioms. Required exact proof bytes across source and proof projections. Applied both formal filters to each input, answer and their concatenation without changing the emitted bytes.
+
+Of the 1,439 paired matches, **1,429** passed the final formal checks for both views and ten remain held. The other 2,054 include 60 earlier lexical holds, 1,896 lacking builds and 98 unresolved at replay. No disposition changed from a hold to an overlap exclusion. Private readback verified both role files and manifest. No promotion to the live lineage. Measured 15.25 s to revalidate the closure, 102.94 s to reproduce the views and 0.015 s to read back the private results. Total 118.25 wall s, 118.23 CPU-s, 119 charged, peak 2,160,283,648 bytes.
+
+### Isolated H9 packing sensitivity
+
+[First pack](h9_shadow1.json) · [Packer](../../../track_d2/h9_trial_pack.py) · [Independent reconstruction](../../../track_d2/h9_confirm.py). Verified both current stores, rebuilt the 183-parent prefix to d30645f2 in separate scratch and checked every role and identity before adding the trial parent. No changes to the live registry. Per objective, 1,429 attempts minus two repeated declarations give **1,427 additional records**. The same formal bytes occur in both views. The net trial increase is **399,438 dense positions** counted once, **263,564 answer positions** before EOS and **264,991 supervised labels** including EOS. This would bring the candidate to 4,364,549 dense positions and 29,864 whole proofs. No new transition or problem-bank grant. Keep all results outside the admitted totals pending reproduction and lineage registration.
+
+| Stage | Wall s | CPU s |
+|---|---:|---:|
+| Frozen input verification | 4.956 | 4.951 |
+| Role and record checks | 1.236 | 1.236 |
+| Prefix rebuild | 19.344 | 19.339 |
+| Incremental packing | 2.738 | 2.737 |
+| Full readback | 0.283 | 0.284 |
+| Unchanged retry | 1.812 | 1.812 |
+
+Total 30.38 s, charged 31 CPU-s, peak 581,050,368 bytes. This H9 scope differs from the 49 development declarations. No combined throughput inference. The second reconstruction independently renders both files to a fresh location, requires byte equality with the first and then packs those verified bytes from the first path into a second empty store. Require the same parent, delta, snapshot and readback counts. Use the standard single-core E-Opt environment with no GPUs, 380 s timeout, two-second grace, 384 s service cap and 385 s reservation for each worker. Run views 1, then trial pack 1, then confirmation, checking each receipt before the next job. Never rewrite a prior receipt or restart an expired worker.

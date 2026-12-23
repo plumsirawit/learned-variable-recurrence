@@ -1798,3 +1798,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T01:09:20+00:00	eo_fastjoinpre1	12.88	13	0	completed, 1-core ceiling rounded up
 2026-12-23T01:09:34+00:00	eo_fastjoinpre2	6.02	7	0	completed, 1-core ceiling rounded up
 2026-12-23T01:10:19+00:00	eo_fastjoindev1	13.07	14	0	completed, 1-core ceiling rounded up
+2026-12-23T01:13:41+00:00	eo_fastjointdev1	165.61	166	0	completed, 1-core ceiling rounded up
+2026-12-23T01:42:36+00:00	eo_h9views1	118.25	119	0	completed, 1-core ceiling rounded up
+2026-12-23T01:43:18+00:00	eo_h9shadow1	30.38	31	0	completed, 1-core ceiling rounded up

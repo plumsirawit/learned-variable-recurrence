@@ -60,3 +60,26 @@ Initial existing builds covered 3/4 development modules (47/49 attempts) and 2/4
 [Join](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-e-formal-data/track_e/fast_rows.py) bound all 49 development requests across four modules to the original proof records, target names, offsets, syntax, type hashes, source reviews and environment commitments. Full private join digest caa470a17a56ff713cc8bbbc5dfde42826100e4d0bf1194f19c424f9e7699910. The two metadata checks and join cost 34 charged CPU-s. This establishes the input to replay only. The role fields in the source records confer no grants.
 
 [Trial](../../../track_d2/fast_joint_dev.py) uses one CPU, 16 GiB memory cap, fresh offline Lean invocations, hidden GPUs, 380 s timeout with two-second kill grace, 384 s service limit and 385 s reservation. Invoke with a fresh numeric attempt only after checking the ledger and earlier stops. Verify pinned runtime and exact library files on both sides of the trial. Recheck synthetic controls and independently inspect the compiled owners, types, imports and axioms. Alternate interpreted/native order across two rounds with reversed module order. Require all 49 identities in each execution and exact within-round evidence under the pinned diagnostic rule. Any mismatch stops the comparison. Read the final receipt and ledger before inferring completion. No scoring, screening feedback, training, packaging or validation launch from this job.
+
+## 23 December 02:40 CET · Joint development results
+
+**Hold the 21 validation claims.** [Consumer receipt](fast_joint_dev.json), [producer 2b71ae7](https://github.com/plumsirawit/proto-lean-corpus/blob/2b71ae7/docs/track_e/E_OPT/E_FAST.md). Four development modules. All 49 requests matched in both orders and both implementations, with zero failures, identical identities and identical proof evidence under the frozen warning rule. Compiled module, type, axioms and dependency checks matched all 49. Both runtime inventories and controls passed. No admission or new proof credit.
+
+| Round | Consumer CPU s interpreted / native | Consumer wall s interpreted / native | CPU throughput | Producer observer CPU s separate / combined |
+|---|---:|---:|---:|---:|
+| 0 | 15.639 / 8.623 | 15.661 / 8.642 | 1.814× | 102.39 / 59.17 |
+| 1 | 15.631 / 8.684 | 15.652 / 8.704 | 1.800× | 101.52 / 58.57 |
+
+Replay cost 0.319 CPU-s per declaration interpreted and 0.176–0.177 native. Consumer service 165.425 CPU-s, 165.609 wall s, 166 charged core-s, peak 2,079,432,704 bytes, finished 01:13:41 UTC. No inter-arm queue. The prior schema checks and development preflight cost another 34 charged core-s. Shared costs below were measured once across the service.
+
+| Shared consumer stage | CPU s | Wall s |
+|---|---:|---:|
+| Bind rows | 13.074 | 13.076 |
+| Runtime and build preflight | 41.973 | 41.999 |
+| Controls | 8.072 | 8.091 |
+| Compiled owner | 13.739 | 13.772 |
+| Runtime and library readback | 39.984 | 40.002 |
+
+Ribeiro's revised reader resolved both fallbacks under the same output-file limit. The earlier failed captures and diagnostics remain in the ledgers. Using the corrected four-stratum totals plus 345.85 CPU-s of fresh-name checks and one consumer replay per arm gives 463.88 / 413.64 and 463.00 / 413.10 CPU-s, about 1.12× in each round. Charging the measured shared consumer stages once per arm gives 580.72 / 530.48 and 579.84 / 529.95 CPU-s, about 1.09×. These are sensitivities. The live check still requires both orders. Producer setup, transport, screening, rights, verified packing and final pack readback are outside these sums. No combined elapsed result or transition claim.
+
+Under the one-replay sensitivity the optimized fresh check must fit about 241 CPU-s before other costs, or about 202 CPU-s with shared consumer stages, to reach baseline / 1.5. Equal additional costs tighten this target by one third of their value. Prioritize the independent fresh check and share exact source measurements before consuming the untouched split. The 49 were selected independently of eligibility. No pack of all 49 is authorized by an observer result. The separate H9 verification and packing work will report eligible-only costs separately. Do not infer joint costs from a different cohort.

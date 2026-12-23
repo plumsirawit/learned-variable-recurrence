@@ -113,6 +113,9 @@ def snapshot():
         ("fastvalidation", "fast_validation"),
         ("fastgapb", "fast_gap"),
         ("fastjointdev", "fast_joint_dev"),
+        ("fastviews1", "h9_views1"),
+        ("fastshadow1", "h9_shadow1"),
+        ("fastconfirm", "h9_confirm"),
     ):
         unit = service("eopt-" + job)
         path = REPORTS / "e_opt" / (receipt + ".json")
@@ -122,6 +125,10 @@ def snapshot():
             unit["admitted"] = doc["admitted"]
             if "owners" in doc:
                 unit["compiled_matches"] = doc["owners"]["matches"]
+            if "ready_for_dedup" in doc.get("counts", {}):
+                unit["ready_for_dedup"] = doc["counts"]["ready_for_dedup"]
+            if "shadow" in doc and "delta" in doc:
+                unit["trial_dense_positions"] = doc["delta"]["source"]["content"]
             if "builds" in doc:
                 unit["modules"] = sum(v["modules"] for v in doc["builds"].values())
             if "rounds" in doc or "trials" in doc:
