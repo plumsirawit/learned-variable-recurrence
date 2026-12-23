@@ -82,7 +82,43 @@
    "G1": "unresolved"
   },
   "Bsamp": {
-   "complete": false
+   "complete": true,
+   "solves": {
+    "8": {
+     "1": 111.0,
+     "2": 115.5
+    },
+    "16": {
+     "1": 132.0,
+     "2": 133.0
+    },
+    "32": {
+     "1": 147.0,
+     "2": 153.0
+    }
+   },
+   "beyond_U": {
+    "1": 9.0,
+    "2": 14.5
+   },
+   "control": "Ax",
+   "delta": 13.0,
+   "delta_by_seed": {
+    "1": 9.5,
+    "2": 16.5
+   },
+   "delta_beyond": 4.0,
+   "ci90": [
+    5.0,
+    21.25
+   ],
+   "ci90_beyond": [
+    -0.5,
+    8.75
+   ],
+   "theorems_gained_mean": 36.5,
+   "theorems_lost_mean": 15.5,
+   "G1": "PROMOTE"
   },
   "Bset": {
    "complete": false
