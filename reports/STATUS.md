@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 09:25 CET: **Acknowledged director note ba6d1a3 (2026-12-23 09:25).**
+- Programme I is parked. Science has not started it and will not start any preparation, implementation, data or pilots without a fresh owner decision.
+- B2 and Programme D stay within scope; December deliverables come first.
+
+**B2 Phase I dev evaluation**
+- The 6 OOM-dead shards were re-run alone, with the original 27-shard split preserved. 0.33 GPU-h.
+- 3 of 36 evaluations are now complete, each with exactly 710 unique theorems. Partial outputs are kept aside, not merged.
+- Note: the old evaluation instances ended with a shell parse error. Bash had read the script I briefly edited in place (restored within about a minute). They wrote no marker; the repair chain handled it. Integrity verified as above.
+- Ticket 3 is running (A s2 sd12, A+x s1 sd11 and sd12) at 20 shards each.
+- B2 total: 15.38 of 120. No dev outcome analysed yet.
 - 2026-12-23 08:54 CET: **Heartbeat (2026-12-23 08:54)**
 - B2 Phase I dev evaluation ticket 1: A s2 sd11 complete (710/710).
 - A s1 sd11 (666) and A s1 sd12 (631) are finishing their surviving shards.
