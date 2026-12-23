@@ -2181,3 +2181,7 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T14:40:07+00:00	pc_rangerights	9.29	10	0	completed, 1-core ceiling rounded up
 2026-12-23T14:42:22+00:00	pc_rangerights	11.30	12	0	completed, 1-core ceiling rounded up
 2026-12-23T14:44:33+00:00	pc_rangegroup	4.57	5	0	completed, 1-core ceiling rounded up
+2026-12-23T15:37:05+00:00	pc_equivalence	0.95	1	0	failed, 1-core ceiling rounded up
+2026-12-23T15:37:29+00:00	pc_equivalence	8.32	9	0	completed, 1-core ceiling rounded up
+2026-12-23T15:39:04+00:00	pc_eqtests	0.07	1	0	completed, 1-core ceiling rounded up
+2026-12-23T15:40:32+00:00	pc_eqpacket	0.01	1	0	completed, 1-core ceiling rounded up
