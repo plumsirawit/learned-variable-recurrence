@@ -12,3 +12,7 @@ Serve this directory with `python3 -m http.server 8000` and open http://localhos
 * Update only the website branch. The site never imports run logs or unreviewed experiment outputs automatically.
 
 The trefoil is a procedural illustration drawn in Canvas. Rotation starts automatically unless the visitor prefers reduced motion. It pauses offscreen and can be controlled by mouse, touch or keyboard. The proof walkthrough uses prepared states. No model runs on the page. Code is MIT licensed. The DM Sans and [Fira Sans](https://github.com/google/fonts/tree/main/ofl/firasans) subsets use the SIL Open Font License. See fonts/OFL.txt and fonts/FiraSans-OFL.txt.
+
+## Join Us
+
+The [recruitment page](join/index.html) is served at `/learned-variable-recurrence/join/`. Each track has a direct email link. The optional form prepares a local email draft. Sending happens in the applicant’s mail app. Keep form data out of URLs sent to the site, storage and logs. Test the mobile menu, theme, three recipients and subjects, character encoding, copy fallback and JavaScript-free email links when editing the page.

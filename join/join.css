@@ -1,0 +1,65 @@
+/* The project homepage supplies type, colour, navigation and button styles. */
+[hidden]{display:none!important}
+.welcome{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:clamp(36px,4.2vw,62px) 0}
+.welcome h1{font-size:clamp(72px,8vw,108px);margin:20px 0}
+.welcome h1 span,.terms span,.eyeline{color:var(--red)}
+.welcome .dek{max-width:28ch}
+.intro-text,.application-layout p,.about{margin-top:18px;line-height:1.65;color:var(--sub)}
+.intro-text{max-width:54ch}
+.terms{font-size:14px;font-weight:bold;margin-top:21px}
+.terms span{margin:0 .35em}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:6px}
+figcaption{font-size:12px;color:var(--muted);text-align:right;margin-top:8px}
+.roles{padding:32px 0 50px}
+.roles .label{margin-bottom:35px}
+.roles .diagram{height:46px;width:96px;margin:0 0 18px}
+.eyeline{text-transform:uppercase;font-weight:400}
+.roles h3{font-size:clamp(26px,2.3vw,32px);margin-top:8px}
+.roles p{margin:14px 0}
+.roles .example{margin:0 0 24px;font-size:14px}
+.example strong{display:block;color:var(--ink);margin-bottom:4px}
+.role-actions,.actions,.guides{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.role-actions{margin-top:auto}
+.role-actions a{margin:0}
+.compose span{color:var(--red)}
+.application-layout{display:grid;grid-template-columns:2fr 3fr;gap:8%}
+.textlink{font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+form{display:grid;gap:17px;min-width:0}
+label{display:grid;gap:6px;font-size:14px;font-weight:700;min-width:0}
+input,select,textarea{font:400 16px/1.45 DM,Arial,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--rule);padding:10px 12px;border-radius:4px;width:100%;min-width:0}
+input,select{height:46px}
+textarea{resize:vertical}
+textarea::placeholder{color:var(--muted);opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.application-layout form p{margin:0;font-size:14px}
+#response:empty{display:none}
+.about{max-width:72ch}
+.guides{margin-top:24px}
+.guides a::after{color:var(--red)}
+@media(max-width:960px){
+  .welcome{gap:4%}.application-layout{gap:5%}
+  .welcome .eyebrow{font-size:10px;gap:6px}
+  .role-actions{gap:14px}
+}
+@media(max-width:800px){
+  .welcome,.application-layout{grid-template-columns:1fr;gap:28px}
+  .welcome figure{max-width:520px}
+  .roles h3{font-size:31px}
+  .welcome h1{font-size:clamp(64px,15vw,92px)}
+  .welcome .eyebrow{flex-wrap:wrap}
+  .role-actions{gap:24px}
+  .roles .diagram{margin-bottom:12px}
+}
+@media(max-width:520px){
+  .fields{grid-template-columns:1fr}
+  .terms{font-size:13px}
+  figcaption{text-align:left}
+}
+.primary{transition:none}
+@media(max-width:360px){
+  .welcome .eyebrow{font-size:9px;letter-spacing:.05em}
+  .terms{font-size:12px;letter-spacing:-.02em}
+  .terms span{margin:0 .1em}
+}
