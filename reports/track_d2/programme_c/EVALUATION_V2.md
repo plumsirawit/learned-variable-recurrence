@@ -156,3 +156,23 @@ Across both 69-chunk indexes and 8,743 modules, 7,527 tactic spans in 2,084 modu
 Keeping only one example per location would discard 12,264 distinct local goal contexts along with 207 repeat observations. Removing only the 207 leaves 329,067 occurrences before further review. The earlier 327,590 count instead deduplicates preliminary goal–tactic pairs across locations. Preserve different contexts and group by parent declaration for splitting. Defer weights and collapsing identical renderings until execution and context checks. Equal display strings cannot establish kernel-state identity. No eligibility or protocol change.
 
 Reproduce with track_d2.programme_c.span_repeats and a fresh numeric label, one pinned core, 90 s timeout and 95 s reservation. Wall 3.01 s, charged 4 CPU-s. Next verify exact parent identity and successful action evidence. Keep 69,779 ambiguous or missing command bindings held and enforce independent contest, F2 and rights checks before admission.
+
+## 23 December · Parent declaration and value audit
+
+[Isolated parser](../../../track_d2/programme_c/ParentSpans.lean) · [Index join](../../../track_d2/programme_c/parent_spans.py) · [Completion receipt](parent_spans1.json)
+
+Parsed 8,743 modules with no execution of input commands. Rechecked exact source bytes and both prior private indexes. The [Science tracer](https://github.com/plumsirawit/learned-variable-recurrence/blob/eef8ec1/scripts/trace_mathlib.py#L25-L67) infers a parent from the last matching line. Compare that locator with a unique declId and simple value in the same parsed command. Require the full action inside the value after the assignment token. Use original UTF-8 byte offsets, identifier spelling and one-based identifier line. Reconfirmed fixtures with Unicode, theorem, lemma, definition, anonymous example and malformed command.
+
+| Disjoint result on 329,274 occurrences | Actions |
+|---|---:|
+| Unsupported or ambiguous parent form | 61,079 |
+| Named command but outside the simple value | 674 |
+| Inside the value with different declared name | 1,481 |
+| Name agrees and identifier line differs | 0 |
+| Name, line and value agree | 266,040 |
+
+The last group spans 78,329 command locations, with 254,505 actions in the theorem or lemma bucket and 11,535 in other declarations. Only 143,070 are in files without parser diagnostics. Hold the first four groups for inspection. At this stage the agreement count is below the planning range. It measures source locations and lexical names. It cannot establish fully qualified elaborated identity, success in nested tactic branches or family independence. No grants or change to training. Preserve the original 69 chunks and the matching private parent index. No identifier hashes or screening information go to the model.
+
+Next audit the original REPL tactic extraction semantics, require evidence of successful execution for eligible examples and distinguish unsupported declaration forms from genuine conflicts. Coordinate any needed retracing with Swart. Keep the isolated contest screen, source review and post-cleaning F2 checks mandatory. Do not discard the earlier evidence or assume every action in a successful file succeeded.
+
+Run track_d2.programme_c.parent_spans with a new numeric label under the existing D2 environment. Two pinned cores, 395 s timeout, 400 s reservation, stop issuing chunks at 330 s. Each restart checks both input commitments, implementation and chunk hashes. An initial parser typecheck used monadic binding for a pure parser result. Corrected and rechecked, charged one CPU-s for each attempt. The full join took 103.90 s wall and 208 CPU-s.
