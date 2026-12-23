@@ -121,7 +121,43 @@
    "G1": "PROMOTE"
   },
   "Bset": {
-   "complete": false
+   "complete": true,
+   "solves": {
+    "8": {
+     "1": 111.5,
+     "2": 111.0
+    },
+    "16": {
+     "1": 133.5,
+     "2": 130.5
+    },
+    "32": {
+     "1": 151.0,
+     "2": 150.5
+    }
+   },
+   "beyond_U": {
+    "1": 10.5,
+    "2": 14.0
+   },
+   "control": "Bsamp",
+   "delta": 0.75,
+   "delta_by_seed": {
+    "1": 4.0,
+    "2": -2.5
+   },
+   "delta_beyond": 0.5,
+   "ci90": [
+    -6.5,
+    8.0
+   ],
+   "ci90_beyond": [
+    -3.5,
+    4.0
+   ],
+   "theorems_gained_mean": 26.0,
+   "theorems_lost_mean": 24.0,
+   "G1": "unresolved"
   },
   "C": {
    "complete": false
