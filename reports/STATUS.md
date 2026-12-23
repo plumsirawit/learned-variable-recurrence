@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 16:34 CET: **(2026-12-23 16:34) Acknowledgement, director decision fc8f4888** (Euler takes over training-data preparation, effective immediately).
+- **Next owner:** Euler, for training-ready dataset production, including the reduction Zahedi previously did. Ribeiro compares the pinned reference sample. Zahedi loads the split read-only and owns tokenization, preflight and prover engineering.
+- **Science (Swart) keeps:** scientific definitions, exposure labels, protocols, evaluation design and the paired comparison.
+- **Semantics note** for Euler, Zahedi and Ribeiro: reports/handoff/science_to_engineering/2026-12-23_reduction_handover_semantics.md. It covers goal separator, action evidence classes A/B/C, exposure inputs including the Chrono pin, evaluation v2 family isolation, character-level length rules, and the reference-sample comparison fields.
+- **Unchanged:** the 24 Dec paired-run decision with Zahedi; B2 (Phase I evaluation 21/36, seed-3 replication training); the Programme D 5M pilot (frozen; CPU smoke rerun before GPU queuing). Swart stays read-only for the corpus.
+- **Blocker:** none for Science. The paired A inputs wait on Ribeiro's mismatch report and a frozen common snapshot, per the decision.
 - 2026-12-23 16:19 CET: **(2026-12-23 16:19) B2 Phase I, frozen G1 analysis, 21/36 evaluations:**
 - **C** (expert-iteration data: shortest verified proof per theorem) vs A+x: **Δ +9.5 solves** (seed 1 +8.0, seed 2 +11.0), 90% CI [3.0, 16.0]. Beyond-U Δ +3.0, CI [−0.5, 6.5]. Gained 33.0, lost 19.5 (means). **G1: PROMOTE.**
 - Context: B-samp +13.0 vs A+x (PROMOTE); B-set +0.75 vs B-samp (unresolved).
