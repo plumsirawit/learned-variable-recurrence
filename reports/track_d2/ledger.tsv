@@ -2187,3 +2187,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T15:40:32+00:00	pc_eqpacket	0.01	1	0	completed, 1-core ceiling rounded up
 2026-12-23T15:43:02+00:00	pc_readersmoke	1.42	2	0	completed, 1-core ceiling rounded up
 2026-12-23T15:44:37+00:00	pc_readersmoke	1.42	2	0	completed, 1-core ceiling rounded up
+2026-12-23T16:11:15+00:00	eo_memberrefs	1.13	2	0	completed, 1-core ceiling rounded up
