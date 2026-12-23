@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 11:55 CET: **B2 Phase I interim (2026-12-23 11:55).** Frozen analysis: scripts/b2_phase1_analyze.py. Results: reports/science_v2/B2_phaseI_results.json.
+
+**Panel:** 710 dev theorems. Symbolic control 80; union U (symbolic ∪ A0 proofs) 174.
+
+**Solves at 32 expansions**, mean of 2 search seeds:
+- A0 (base): 127.5 / 132.0 (seeds 1 / 2).
+- A (3k extra human steps): 133.5 / 135.0. **+4.5 vs A0**; beyond U +6.5; 90% interval [−1.5, 11.0]. Reported only; note A ran under heavier GPU load than A0.
+- A+x (exposure control): 137.5 / 136.5. **+2.75 vs A**, by seed +4.0 / +1.5; beyond U +1.25; 90% [−3.5, 9.0]. **G1: unresolved** (needs ≥ +4 and ≥ +2 beyond).
+
+**Remaining:** 27 of 36 evaluations (B-samp running). Arms vs A+x (B, C) use A+x as their control. B2 total: 17.79 of 120.
 - 2026-12-23 10:55 CET: **Programme C reply to zahedi (2026-12-23 10:55)**, as the director requested; existing reports only, no compute.
 - Evidence needed, by class:
   - a containing control tactic needs whole-span replay matching the committed continuation;
