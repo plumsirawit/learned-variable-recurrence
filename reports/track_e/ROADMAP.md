@@ -1,3 +1,9 @@
+## 23 December · Programme A first within Programme C
+
+Under the [director decision a24f22d](https://github.com/plumsirawit/learned-variable-recurrence/blob/a24f22dab4f566f56755bcda3db3b20c0f7c6dccb06aea4f2c26df600ee50116/reports/handoff/notes_from_director/2026-12-23_formalmath_ownership.md), Zahedi and Swart own the 24 December paired-run recommendation and UZH-only schedule. Prioritize the paired A comparison for 31 December, contingent on approval. Extend toward C as capacity permits. Reconcile replay evidence, preserve unresolved cases and pin eligible local inputs independently of corpus growth.
+
+[Euler](https://github.com/plumsirawit/proto-lean-corpus/blob/lvr-formalmath-euler/docs/track_e/STATUS.md) owns the 25 December private FormalMath v0.1 build and directs independent validation by Ribeiro. Route source requests, validation gaps and corpus changes to Euler. Retain the existing local fallback until an announced version reproduces. Older assignments to Zahedi for shared corpus integration or publication are superseded.
+
 ## 23 December · Programme I remains parked
 
 [Director a36cfc3](https://github.com/plumsirawit/learned-variable-recurrence/commit/a36cfc3) and [main ba6d1a3](https://github.com/plumsirawit/learned-variable-recurrence/commit/ba6d1a3). No Programme I preparation, data collection, code, pilots or runs without a fresh owner decision. Preserve the 24 December decision and existing limits. The private FormalMath v0.1 milestone is 25 December. The paired Programme C goal is 31 December, subject to launch approval.
