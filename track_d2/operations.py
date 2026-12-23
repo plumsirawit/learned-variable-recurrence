@@ -116,6 +116,8 @@ def snapshot():
         ("fastviews1", "h9_views1"),
         ("fastshadow1", "h9_shadow1"),
         ("fastconfirm", "h9_confirm"),
+        ("fastvaljoint", "fast_validate"),
+        ("fastend1", "fast_final"),
     ):
         unit = service("eopt-" + job)
         path = REPORTS / "e_opt" / (receipt + ".json")
@@ -133,7 +135,12 @@ def snapshot():
                 unit["modules"] = sum(v["modules"] for v in doc["builds"].values())
             if "rounds" in doc or "trials" in doc:
                 rounds = doc.get("rounds", doc.get("trials"))
-                unit["matches_by_round"] = [[a["matches"] for a in pair] for pair in rounds]
+                unit["matches_by_round"] = [
+                    [([a["matches"] for a in arm] if isinstance(arm, list) else arm["matches"])
+                     for arm in pair] for pair in rounds
+                ]
+            if "equivalent" in doc:
+                unit["equivalent"] = doc["equivalent"]
         result[job] = unit
     from . import owner91
     for key in ("g", "n"):

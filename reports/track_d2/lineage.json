@@ -13466,5 +13466,76 @@
     "registry": "10ec34f418ac7bb3f3d27600b1c9a1e01c2f06fb794873f1fc85345774141738",
     "training_authorization": false,
     "release_approved": false
+  },
+  "h9_candidate_1": {
+    "ancestry": "6701f3d29f75cd8fc54332284ac2d090638e4a14fb0510253583a4463d05e313",
+    "base": "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff",
+    "confirmation": "cf1b01378b8589bbb37ebbc352be636ac241ffe6cd4cfd6d4744902fb82d6d2f",
+    "counts": {
+      "segment": {
+        "answer": 138244,
+        "labels": 140481,
+        "positions": 347796,
+        "records": 2237
+      },
+      "source": {
+        "labels": 0,
+        "positions": 4407071,
+        "records": 42522
+      },
+      "whole": {
+        "answer": 1677598,
+        "labels": 1707462,
+        "positions": 3460455,
+        "records": 29864
+      }
+    },
+    "delta": {
+      "source": {
+        "content": 399438,
+        "duplicates": 2,
+        "labels": 0,
+        "positions": 400865,
+        "records": 1427
+      },
+      "whole": {
+        "content": 399438,
+        "duplicates": 2,
+        "labels": 264991,
+        "positions": 403719,
+        "records": 1427
+      }
+    },
+    "distinct_answers": 25718,
+    "grants": "941a86328b268698580067a5f53665af5099186fcb8fc4fca04753dcec90addc",
+    "implementation": "137f77e9170507f1c2e16ecafbccaebc673e3ecde97e395177cfb201a9b590bc",
+    "license": "Apache-2.0",
+    "loader": "1ab4064c1e51475e52b1de7fedfce0d3f479d8a84ed8c1865eca9a1da9af83e3",
+    "paired": "7ec0f7c8fcd159fe4c6b06e433cfc885d29d7fc1ea697960b40a7b5da909f06d",
+    "parent": "486e2de1d9444e59dabda52bc0be2bdcef7f60f5367d5c7536f2848847f664ce",
+    "proofs": 1427,
+    "register": "51eaa9311b514b123208ab8c326b5ac5d86c87bd0a5ceec0eb0cfc4d797e3ef2",
+    "release": false,
+    "review": "GREEN",
+    "role_files": {
+      "proof_supervision": "99877a867c679e3a19e5e2ed0fd284a1aecbf4a29a75db3591a22c9bbd97c62d",
+      "source_lm": "99ec73ec0ab4afd2c3e5a309c520ffa56dc2a5398a1dc7f8678efda0be65c156"
+    },
+    "roles": "0259aeba02a3106c85766543f42e9830d2260771252fc2e292b7d4627ab485e6",
+    "selected": "1e2f7ddce1d9d20a09ac2224eb86d1a436b0a2db735f422e4662410cb8571544",
+    "snapshot": "336e4716789829ca8059dad03acaaccd6dd0afd6868dc85c66a0707c3d2afd09",
+    "status": "candidate",
+    "teacher": null,
+    "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66",
+    "training": false,
+    "uses": [
+      "source_lm",
+      "proof_supervision"
+    ],
+    "receipt": "c179d96f905618f8f9bb5fd1787417d6d603686c82858e4b6619ae854bfc49e3",
+    "consumer": "54d3d0c",
+    "builder": "be33525",
+    "producer": "0ba078552e916c748c24edd65b9de28110c38f2a",
+    "policy": "Preserve the upstream notices, modifications and credits. Internal candidate only. No training, redistribution, scoring or release."
   }
 }

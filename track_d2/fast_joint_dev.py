@@ -17,7 +17,7 @@ from track_e.digest_offer import pin, encode
 GAP = "724b3372f038aacbd3ae1a8600430a14bf5c1b0f2b418afdfd5397ff9930b9b4"
 ROWS = "caa470a17a56ff713cc8bbbc5dfde42826100e4d0bf1194f19c424f9e7699910"
 TRIAL = "ce5aa2e4350f76165b50286fda22270b9efd60402fd75e75e81c120be0f943d8"
-JOIN = "6f14936781ed7f938b7c59812235cdb65719b29800e51bff363fe2d73ec883d7"
+JOIN = "e945bccb90171b33ef68c0d05833d5dac70506f04e0d213cdf3b0bbb6f04a67e"
 
 
 def verified():
@@ -68,7 +68,7 @@ def verified():
     return roots, indices, ft.inputs()[1]
 
 
-def owners(rows, roots, indices):
+def owners(rows, roots, indices, *, capture=None):
     reports = []
     found = set()
     for row in rows:
@@ -83,6 +83,8 @@ def owners(rows, roots, indices):
         rec = owner.parse(result.stdout, wanted, args[-1], indices[project])
         require(found.isdisjoint(rec["ok"]) and len(rec["ok"]) == len(wanted))
         found.update(rec["ok"])
+        if capture is not None:
+            capture[path] = rec
         reports.append(rec)
     return dict(
         matches=len(found),

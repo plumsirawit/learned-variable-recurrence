@@ -1,5 +1,9 @@
 # Formal data supply and processing capacity
 
+## 23 December 2026 · Current separate H9 candidate
+
+[336e4716](e_opt/h9_candidate.json) adds 399,438 distinct dense positions and 1,427 whole proofs to d30645f2. Both roles share the same content. The candidate contains **4,364,549 dense content positions**, 42,522 source records, 29,864 whole proofs, 25,718 distinct whole-proof answers and 1,677,598 answer positions before EOS. There are 1,707,462 whole-proof labels including EOS. Segment and transition counts unchanged. The remaining gaps to 10M, 50M, 250M and 2B are 5,635,451, 45,635,451, 245,635,451 and 1,995,635,451. No sustained ETA from one admission. [Audit and recovery](e_opt/REUSE.md). The frozen stores and supply.json remain pinned to the previous baseline. No training or release.
+
 22 December 2026 · [Reproducible totals](supply.json) · [E consumer](https://github.com/plumsirawit/learned-variable-recurrence/blob/282eb08/reports/track_e/STATUS.md) · [Screening record](exposure2.json) · [Lineage](lineage.json) · [Progressive study](PROGRESSIVE.md)
 
 ## 22 December 2026 · Screening 33 pending

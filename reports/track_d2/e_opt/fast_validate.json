@@ -1,0 +1,248 @@
+{
+  "admitted": 0,
+  "controls": "d8391d5673d684cc9260a5aa69dd6c9c6b32fd135ae87d3d382fe6fe65bd9d93",
+  "equivalent": true,
+  "gap": "724b3372f038aacbd3ae1a8600430a14bf5c1b0f2b418afdfd5397ff9930b9b4",
+  "implementation": "f53fdb95399b9ac01b9c3ef606e0245f6c57148d6781991a831e7c0c675ff5ba",
+  "join": "e945bccb90171b33ef68c0d05833d5dac70506f04e0d213cdf3b0bbb6f04a67e",
+  "owner_receipt": "11757cfd69ef8ea1e37cf5edf3d61db2cac8f022d1a90e2db3ddedbc6df1ffb5",
+  "owners": {
+    "evidence": "70e17347e355fc80b2edd54b9bb7f3d484043c7fa3bc2c425bf3a8cc770138fc",
+    "identities": "8008bf24ff0c465dbe8bc87e6da963e24fc81d54af8d5298f23cd81b879550a8",
+    "matches": 21
+  },
+  "plan": "08ab35f91be955fc8d05066501550d6c1eb407c51b9e0094c43b9b79b53b247d",
+  "rounds": [
+    [
+      [
+        {
+          "attempts": 21,
+          "child_cpu_s": 0.012134,
+          "child_peak_to_date_KiB": 2208432,
+          "errors": 0,
+          "group_cpu_s": 14.268698,
+          "group_peak_to_date_B": 2079391744,
+          "identities": "9aabc6101a8d1223e73e4ea028a95f596e2cc5f0132bdeda6a6ab0a2e476111d",
+          "matches": 18,
+          "native": false,
+          "outputs": "716945abdae06f7ccee1cd1abe16424ab412afb1cc98f48c5eb3abcbfe3b9c17",
+          "raw_stdout": "00f1ae73836508c7d97ccadc7f60bcbd61bbf77e9688b418f2c782084703175b",
+          "requests": 18,
+          "reverse": false,
+          "unresolved": 3,
+          "unsupported_files": 0,
+          "wall_s": 14.289183,
+          "wrapper_cpu_s": 0.065043
+        },
+        {
+          "attempts": 21,
+          "child_cpu_s": 0.012489,
+          "child_peak_to_date_KiB": 2208432,
+          "errors": 0,
+          "group_cpu_s": 14.265862,
+          "group_peak_to_date_B": 2079391744,
+          "identities": "9aabc6101a8d1223e73e4ea028a95f596e2cc5f0132bdeda6a6ab0a2e476111d",
+          "matches": 18,
+          "native": false,
+          "outputs": "62751c0a34014069f448d83a2894f7f6ab4a30aeaa06c9e9d69229101b8c52bc",
+          "raw_stdout": "32b1a68b4cff63b9bb774243b8c724e1b013078cc007da72c9639cfc13cea467",
+          "requests": 18,
+          "reverse": true,
+          "unresolved": 3,
+          "unsupported_files": 0,
+          "wall_s": 14.284519,
+          "wrapper_cpu_s": 0.065488
+        }
+      ],
+      [
+        {
+          "attempts": 21,
+          "child_cpu_s": 0.012298,
+          "child_peak_to_date_KiB": 2208432,
+          "errors": 0,
+          "group_cpu_s": 7.169337,
+          "group_peak_to_date_B": 2079391744,
+          "identities": "9aabc6101a8d1223e73e4ea028a95f596e2cc5f0132bdeda6a6ab0a2e476111d",
+          "matches": 18,
+          "native": true,
+          "outputs": "716945abdae06f7ccee1cd1abe16424ab412afb1cc98f48c5eb3abcbfe3b9c17",
+          "raw_stdout": "7e3d672c4f69472b94f280f9d4a829389808cdee48321bcc3c1ac24cf3b33b2a",
+          "requests": 18,
+          "reverse": false,
+          "unresolved": 3,
+          "unsupported_files": 0,
+          "wall_s": 7.185183,
+          "wrapper_cpu_s": 0.065146
+        },
+        {
+          "attempts": 21,
+          "child_cpu_s": 0.012578,
+          "child_peak_to_date_KiB": 2208432,
+          "errors": 0,
+          "group_cpu_s": 7.176208,
+          "group_peak_to_date_B": 2079391744,
+          "identities": "9aabc6101a8d1223e73e4ea028a95f596e2cc5f0132bdeda6a6ab0a2e476111d",
+          "matches": 18,
+          "native": true,
+          "outputs": "62751c0a34014069f448d83a2894f7f6ab4a30aeaa06c9e9d69229101b8c52bc",
+          "raw_stdout": "0e744927fd1dbfe9a5b5e4e32609e1d9bff5ac400cf059a42b255bb51e410e7e",
+          "requests": 18,
+          "reverse": true,
+          "unresolved": 3,
+          "unsupported_files": 0,
+          "wall_s": 7.189665,
+          "wrapper_cpu_s": 0.065509
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "attempts": 21,
+          "child_cpu_s": 0.012327,
+          "child_peak_to_date_KiB": 2208432,
+          "errors": 0,
+          "group_cpu_s": 7.172694,
+          "group_peak_to_date_B": 2079391744,
+          "identities": "9aabc6101a8d1223e73e4ea028a95f596e2cc5f0132bdeda6a6ab0a2e476111d",
+          "matches": 18,
+          "native": true,
+          "outputs": "62751c0a34014069f448d83a2894f7f6ab4a30aeaa06c9e9d69229101b8c52bc",
+          "raw_stdout": "0e744927fd1dbfe9a5b5e4e32609e1d9bff5ac400cf059a42b255bb51e410e7e",
+          "requests": 18,
+          "reverse": true,
+          "unresolved": 3,
+          "unsupported_files": 0,
+          "wall_s": 7.189432,
+          "wrapper_cpu_s": 0.065399
+        },
+        {
+          "attempts": 21,
+          "child_cpu_s": 0.012778,
+          "child_peak_to_date_KiB": 2208432,
+          "errors": 0,
+          "group_cpu_s": 7.22825,
+          "group_peak_to_date_B": 2079391744,
+          "identities": "9aabc6101a8d1223e73e4ea028a95f596e2cc5f0132bdeda6a6ab0a2e476111d",
+          "matches": 18,
+          "native": true,
+          "outputs": "716945abdae06f7ccee1cd1abe16424ab412afb1cc98f48c5eb3abcbfe3b9c17",
+          "raw_stdout": "7e3d672c4f69472b94f280f9d4a829389808cdee48321bcc3c1ac24cf3b33b2a",
+          "requests": 18,
+          "reverse": false,
+          "unresolved": 3,
+          "unsupported_files": 0,
+          "wall_s": 7.244149,
+          "wrapper_cpu_s": 0.111711
+        }
+      ],
+      [
+        {
+          "attempts": 21,
+          "child_cpu_s": 0.012703,
+          "child_peak_to_date_KiB": 2208432,
+          "errors": 0,
+          "group_cpu_s": 14.250073,
+          "group_peak_to_date_B": 2079391744,
+          "identities": "9aabc6101a8d1223e73e4ea028a95f596e2cc5f0132bdeda6a6ab0a2e476111d",
+          "matches": 18,
+          "native": false,
+          "outputs": "62751c0a34014069f448d83a2894f7f6ab4a30aeaa06c9e9d69229101b8c52bc",
+          "raw_stdout": "32b1a68b4cff63b9bb774243b8c724e1b013078cc007da72c9639cfc13cea467",
+          "requests": 18,
+          "reverse": true,
+          "unresolved": 3,
+          "unsupported_files": 0,
+          "wall_s": 14.265998,
+          "wrapper_cpu_s": 0.065732
+        },
+        {
+          "attempts": 21,
+          "child_cpu_s": 0.012526,
+          "child_peak_to_date_KiB": 2208432,
+          "errors": 0,
+          "group_cpu_s": 14.23232,
+          "group_peak_to_date_B": 2079391744,
+          "identities": "9aabc6101a8d1223e73e4ea028a95f596e2cc5f0132bdeda6a6ab0a2e476111d",
+          "matches": 18,
+          "native": false,
+          "outputs": "716945abdae06f7ccee1cd1abe16424ab412afb1cc98f48c5eb3abcbfe3b9c17",
+          "raw_stdout": "00f1ae73836508c7d97ccadc7f60bcbd61bbf77e9688b418f2c782084703175b",
+          "requests": 18,
+          "reverse": false,
+          "unresolved": 3,
+          "unsupported_files": 0,
+          "wall_s": 14.248373,
+          "wrapper_cpu_s": 0.06542
+        }
+      ]
+    ]
+  ],
+  "rows": "1927924f71096c526ca2dfd0cbf6451072354383104450484e1e0a4db91c2bbc",
+  "shared": "9301779e59330782445ee2565277a79c85498372f2c606f248bea6d703bc5aaf",
+  "stages": {
+    "bind": {
+      "cpu_s": 12.823844,
+      "disk_write_B": 0,
+      "group_cpu_s": 12.824193,
+      "group_highwater_B": 2079391744,
+      "process_peak_KiB": 2208432,
+      "read_B": 273116178,
+      "wall_s": 12.825095,
+      "write_B": 0
+    },
+    "controls": {
+      "cpu_s": 0.053174,
+      "disk_write_B": 4096,
+      "group_cpu_s": 7.981201,
+      "group_highwater_B": 2079391744,
+      "process_peak_KiB": 2208432,
+      "read_B": 15713893,
+      "wall_s": 8.004107,
+      "write_B": 1274
+    },
+    "owners": {
+      "cpu_s": 0.063095,
+      "disk_write_B": 12542,
+      "group_cpu_s": 13.252315,
+      "group_highwater_B": 2079391744,
+      "process_peak_KiB": 2208432,
+      "read_B": 7954822,
+      "wall_s": 13.275753,
+      "write_B": 14289
+    },
+    "readback": {
+      "cpu_s": 40.015821,
+      "disk_write_B": 459,
+      "group_cpu_s": 40.016326,
+      "group_highwater_B": 2079391744,
+      "process_peak_KiB": 2208432,
+      "read_B": 9067947801,
+      "wall_s": 40.028853,
+      "write_B": 459
+    },
+    "setup": {
+      "cpu_s": 41.968827,
+      "disk_write_B": 459,
+      "group_cpu_s": 41.969516,
+      "group_highwater_B": 2079391744,
+      "process_peak_KiB": 2208432,
+      "read_B": 9067947796,
+      "wall_s": 41.984995,
+      "write_B": 459
+    },
+    "total": {
+      "cpu_s": 95.404333,
+      "disk_write_B": 21796,
+      "group_cpu_s": 201.810555,
+      "group_highwater_B": 2079391744,
+      "process_peak_KiB": 2208432,
+      "read_B": 18491703925,
+      "wall_s": 202.025289,
+      "write_B": 396657
+    }
+  },
+  "training_authorization": false,
+  "trial": "ce5aa2e4350f76165b50286fda22270b9efd60402fd75e75e81c120be0f943d8",
+  "uses": []
+}

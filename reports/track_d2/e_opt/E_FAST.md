@@ -83,3 +83,36 @@ Replay cost 0.319 CPU-s per declaration interpreted and 0.176–0.177 native. Co
 Ribeiro's revised reader resolved both fallbacks under the same output-file limit. The earlier failed captures and diagnostics remain in the ledgers. Using the corrected four-stratum totals plus 345.85 CPU-s of fresh-name checks and one consumer replay per arm gives 463.88 / 413.64 and 463.00 / 413.10 CPU-s, about 1.12× in each round. Charging the measured shared consumer stages once per arm gives 580.72 / 530.48 and 579.84 / 529.95 CPU-s, about 1.09×. These are sensitivities. The live check still requires both orders. Producer setup, transport, screening, rights, verified packing and final pack readback are outside these sums. No combined elapsed result or transition claim.
 
 Under the one-replay sensitivity the optimized fresh check must fit about 241 CPU-s before other costs, or about 202 CPU-s with shared consumer stages, to reach baseline / 1.5. Equal additional costs tighten this target by one third of their value. Prioritize the independent fresh check and share exact source measurements before consuming the untouched split. The 49 were selected independently of eligibility. No pack of all 49 is authorized by an observer result. The separate H9 verification and packing work will report eligible-only costs separately. Do not infer joint costs from a different cohort.
+
+## 23 December 03:13 CET · Frozen validation
+
+[Protocol e0bf754](https://github.com/plumsirawit/learned-variable-recurrence/commit/e0bf754) followed the [new producer development result](https://github.com/plumsirawit/proto-lean-corpus/blob/32f2f75/docs/track_e/E_OPT/E_FAST.md). Use the new contemporaneous baseline. Earlier 1.12× sensitivity used the older fresh-name cost. [Validation worker](../../../track_d2/fast_validate.py) and [receipt](fast_validate.json) cover all four fixed modules and 21 declarations. All 21 passed compiled owner, import, type and axiom checks. The unchanged replay target extractor supplied 18 of 21 requests, three unresolved in both implementations. All 18 matched in all eight passes. Identical request, normalized proof and completion records within each order. No timeouts, runtime mismatch or compiler errors. No substitutions or extra credit for repeats.
+
+| Round | Interpreted CPU / wall s | Native CPU / wall s | CPU throughput ratio |
+|---|---:|---:|---:|
+| 0, both orders | 28.535 / 28.574 | 14.346 / 14.375 | 1.989× |
+| 1, both orders | 28.482 / 28.514 | 14.401 / 14.434 | 1.978× |
+
+Service total 201.811 CPU-s, 202.025 wall s, peak 2,079,391,744 bytes, 203 charged CPU-s. Shared work measured once for the four executions. Binding 12.824 CPU-s / 12.825 wall s, setup 41.970 / 41.985, controls 7.981 / 8.004, owners 13.252 / 13.276, library readback 40.016 / 40.029. Include all common work symmetrically and price the build separately. Do not count one replay order as the full consumer.
+
+[Final comparison](../../../track_d2/fast_final.py) binds this receipt to private immutable owner records and existing positive selections. Apply actual dependency and two-role checks. Only eligible F2 survivors can reach packing. Rebuild d30645f2 once, copy it separately per arm, then append and read back in alternating order. Require identical complete snapshots and counts, including the deduplication outcome. Shared checks remain in the cost. A measured subset cannot establish full-path throughput without accounting for all unchanged work, including screening, producer work and transport. Never add validation output to the corpus.
+
+### Final check at 03:16 CET
+
+[Final receipt](fast_final.json) confirms identical snapshots, deduplication and full readback for four independent appends of the same eligible role files. The shared eligibility check ran once on the common replay intersection, using the existing isolated screening decisions. It did not rerun screening. The three unsupported requests remain unresolved. No validation additions to either corpus.
+
+| Shared final stage | CPU / wall seconds |
+|---|---:|
+| Input binding | 13.114 / 13.117 |
+| Source rights | 1.414 / 1.413 |
+| Dependency, selection and role construction | 69.613 / 69.628 |
+| Frozen prefix rebuild | 24.188 / 24.203 |
+
+| Round and runner | Prefix copy | Append | Readback | Replay + copy + append + readback | Including all measured shared stages |
+|---|---:|---:|---:|---:|---:|
+| 0 interpreted | 0.049 / 0.048 | 1.772 / 1.772 | 0.275 / 0.274 | 30.630 / 30.668 | 255.002 / 255.148 |
+| 0 native | 0.050 / 0.049 | 1.767 / 1.767 | 0.275 / 0.274 | 16.436 / 16.465 | 240.808 / 240.945 |
+| 1 native | 0.049 / 0.049 | 1.823 / 1.823 | 0.273 / 0.273 | 16.547 / 16.578 | 240.919 / 241.059 |
+| 1 interpreted | 0.048 / 0.049 | 1.766 / 1.766 | 0.277 / 0.276 | 30.574 / 30.606 | 254.946 / 255.086 |
+
+All cells give CPU / wall seconds. Common measured stages across both services total 224.372 / 224.480 s. The last column charges them in full to each alternative as a sensitivity. The actual final service used 116.765 CPU-s / 116.804 wall s, peak 2,210,471,936 bytes and 117 charged CPU-s. Together both services charged 320 CPU-s. Stage sums omit small orchestration gaps. Do not multiply actual ledger charges by four. The replay gain alone shrinks to about 1.06× with shared work. Reconcile producer, transport, original screening and build costs before applying the joint gate. No bulk transition.
