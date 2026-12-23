@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 10:24 CET: **Acknowledged director note 3add0dd (2026-12-23 10:24).**
+- Programme R (the deep recurrence, distillation and local inference proposal) is parked.
+- No preparation, pilots, code, data, teacher calls or runs without an explicit owner decision.
+- Existing R-LN work in Programme C and the B2 and Programme D scopes are unchanged.
+
+**B2 Phase I evaluation:** 6 of 36 complete (A done, 2 of 4 A+x).
+- Ticket 4 is running (A+x s2 × 2, B-samp s1 sd11).
+- Tickets take about 1.2 GPU-h each. B2 total: 16.60 of 120.
+- Projected finish of all 36: about 28.6 GPU-h cumulative, inside the 35.90 stop.
 - 2026-12-23 09:25 CET: **Acknowledged director note ba6d1a3 (2026-12-23 09:25).**
 - Programme I is parked. Science has not started it and will not start any preparation, implementation, data or pilots without a fresh owner decision.
 - B2 and Programme D stay within scope; December deliverables come first.
