@@ -1,0 +1,50 @@
+{
+  "counts": {
+    "chars": 227494,
+    "clean_blocks": 746,
+    "distinct": 1172,
+    "goals": 1167,
+    "labels": 47088,
+    "matched_blocks": 746,
+    "matched_steps": 1174,
+    "multiple_goals": 0,
+    "tactics": 989,
+    "truncated": 3,
+    "utf8": 254248
+  },
+  "grants": 0,
+  "hypothetical": {
+    "numpy": "2.3.5",
+    "order": "PCG64(seed*1000+p), p=1..4, stable length sort within 64",
+    "seeds": {
+      "1": {
+        "dropped": 16,
+        "full64": 3006848,
+        "micro8": 1108736,
+        "nonpad": 907831,
+        "sha256": "f33359cc3baf04e3d6d5d5eac9ced1219a246067d0b63774886c1fda2faf36d8",
+        "steps": 73,
+        "supervised": 187549
+      },
+      "2": {
+        "dropped": 16,
+        "full64": 3078976,
+        "micro8": 1119200,
+        "nonpad": 908693,
+        "sha256": "6936c0092450b2b0fbf1d564bf50959f656e6ec65d783d4b9f412f5cc728e991",
+        "steps": 73,
+        "supervised": 187673
+      }
+    }
+  },
+  "implementation": "3d7aa82ca6e47373e60908c79254fbf743e6c5ac7acf5a07975744993861217b",
+  "parent": "e78bd7174b6a2793e246722e7ca3c29d89cddb9adcd0d17dd7b17641e73dba17",
+  "release": false,
+  "role_occurrences": {
+    "closing": 286,
+    "nonfinal": 428,
+    "single": 460
+  },
+  "training": false,
+  "uses": []
+}

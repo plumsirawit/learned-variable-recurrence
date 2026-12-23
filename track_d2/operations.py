@@ -194,6 +194,26 @@ def snapshot():
             doc = json.loads(last.read_bytes())
             unit["last_slice"] = {k: doc[k] for k in ("complete", "finished", "grants")}
         result[name] = unit
+    for stage, stem, progress in [("modulerange","module_range",b"verified"), ("rangereadback","range_readback",b"checked")]:
+        jobs = {}
+        for log in WORK.glob(stage + "*_*.log"):
+            parts = log.stem.removeprefix(stage).split("_")
+            if len(parts) == 2 and all(p.isdigit() for p in parts):
+                lane, attempt = map(int, parts)
+                jobs[lane] = max(attempt, jobs.get(lane, 0))
+        for lane, attempt in jobs.items():
+            name = stage + str(lane)
+            unit = service("pc-" + name)
+            log = WORK / f"{name}_{attempt}.log"
+            for line in log.read_bytes().splitlines():
+                fields = line.split()
+                if len(fields) == 2 and fields[0] == progress and fields[1].isdigit():
+                    unit["processed"] = int(fields[1])
+            report = REPORTS / "programme_c" / f"{stem}{lane}_{attempt}.json"
+            if report.exists():
+                doc = json.loads(report.read_bytes())
+                unit["last_slice"] = {k: doc[k] for k in ("complete", "finished", "grants", "unique", "lexical_pairs") if k in doc}
+            result[name] = unit
     unit = service("pc-modulereadback")
     log = WORK / "modulereadback1.log"
     if log.is_file():
