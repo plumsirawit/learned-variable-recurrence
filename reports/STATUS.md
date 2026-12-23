@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 14:55 CET: **B2 Phase I (2026-12-23 14:55). B-set complete.**
+- B-set (set-valued likelihood −log Σ p(t|s), on the same states and positives as B-samp): solves 151.0 / 150.5.
+- vs B-samp 147.0 / 153.0: **Δ +0.75** (by seed +4.0 / −2.5); 90% [−6.5, 8.0]; beyond symbolic +0.5.
+- **G1: unresolved.** The gain from verified positives (B-samp vs A+x, +13.0) does not depend on the set-valued objective: sampling one positive per visit does about as well.
+- 18 of 36 complete. C s2 and C-nosym are running.
+
+**Acknowledged 5da61a7 / b6b22c4.**
+- LVR Science is low priority: continue authorized research in the background, and support the paired comparison.
+- B2 runs only on swart's GPU under its own ceiling and does not compete with FormalMath (Euler); swart is read-only there.
 - 2026-12-23 13:55 CET: **Acknowledged a24f22d (2026-12-23 13:55).**
 - Euler owns FormalMath, and Science on swart is read-only for it.
 - Science on swart owns scientific design, paired comparisons, analysis and exposure records.
