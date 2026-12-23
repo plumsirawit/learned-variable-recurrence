@@ -20,7 +20,7 @@
     intro.setCustomValidity(intro.value.trim() ? '' : 'Please add a short introduction.');
     if (!form.reportValidity()) return;
     const subject = 'LVR application — ' + track.value;
-    const body = ['Hi Plum,', '', intro.value.trim(), '', applicant.value.trim()]
+    const body = ['Hi Sirawit,', '', intro.value.trim(), '', applicant.value.trim()]
       .join('\n').replace(/\r?\n/g, '\r\n');
     return {subject, body};
   }
