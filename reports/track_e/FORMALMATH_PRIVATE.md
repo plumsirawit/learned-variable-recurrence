@@ -1,4 +1,25 @@
-# FormalMath v0.1 · private two-source review card
+# FormalMath v0.1 · private three-source review card
+
+23 December 2026. [Three-source audit](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-d2-zahedi/reports/track_d2/e_opt/fm_three1.json) · [MathResearch replay](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-d2-zahedi/reports/track_d2/e_opt/fm_research_replay1.json)
+
+This successor draws only from frozen d30645f2. The earlier package and its card below remain intact. Internal review only, no admission, model use or publication. Use the following explicit file list within the matching manifest only. Keep sidecars and notices separate from the two formal fields.
+
+```json
+{"data_files":{"train":["infinitary-train.jsonl","overlaps-train.jsonl","research-train.jsonl"]}}
+```
+
+| Source | Distinct pairs | Fresh replay passed | Prior only | Environment | Source terms under review |
+|---|---:|---:|---:|---|---|
+| InfinitaryCombinatorics | 23 | 23 | 0 | Lean 4.36.0 | Apache-2.0 |
+| ExactOverlaps | 195 | 27 | 168 | Lean 4.29.0 | MIT code only |
+| MathResearch | 1,071 | 21 | 1,050 | Lean 4.29.0 | MIT code only |
+| Total | 1,289 | 71 | 1,218 | Source-specific | Separate review |
+
+The package contains 1,289 statements, 1,280 unique proof texts and 1,289 distinct values for each of the recorded family and structural keys. Nine repeated proof occurrences are internal to MathResearch. No exact cross-source matches on these keys or pairs. This leaves semantic similarity unresolved. The unchanged first two sources retain all credits and review questions below.
+
+**[MathResearch](https://github.com/AxelHu/math-research/blob/9a368c2e113188b54c3838c9bd1d046d67a0ca92/README.md)** retains Axel Hu's copyright, MIT grant and project-level Dot credit. Individual contributions are unspecified. A null teacher field describes direct Track E generation only. Preserve source offsets and digest, UTF-8 declaration split after `:=`, original verification receipt and fresh module checks where available. Confirm coverage of the extracted Lean code, upstream output terms, dependency notices and attribution before any redistribution decision. No manuscript rights inferred. All 699 contributing modules have local compiled evidence. The fresh sample covers 16 modules. Keep ClassFieldTheory separate pending third-party attribution and dependency resolution. All classifications are internal.
+
+## Earlier two-source package · preserved review record
 
 23 December 2026. [Director request](https://github.com/plumsirawit/learned-variable-recurrence/commit/b9de445) · [Combined audit](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-d2-zahedi/reports/track_d2/e_opt/fm_combined1.json) · [Producer attribution](https://github.com/plumsirawit/proto-lean-corpus/blob/50361a7/docs/track_e/FORMALMATH_CARD.md).
 
