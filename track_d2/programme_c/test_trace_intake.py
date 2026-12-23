@@ -76,3 +76,18 @@ class Intake(TestCase):
         ):
             with self.assertRaises(ValueError):
                 self.verify(*packet(changed))
+
+    def test_explicit_transport_directory(self):
+        payload, sums = self.packet(names=["traces/" + self.name])
+        sums = sums.replace(self.name.encode(), ("traces/" + self.name).encode())
+        result = _verify(
+            payload, sums, {self.path: "fixture"}, lambda: None, prefix="traces/"
+        )
+        self.assertEqual(result["modules"], 1)
+        with self.assertRaises(ValueError):
+            self.verify(payload, sums)
+        for prefix in ("../", "traces/../", "other/", "/"):
+            with self.assertRaises(ValueError):
+                _verify(
+                    payload, sums, {self.path: "fixture"}, lambda: None, prefix=prefix
+                )

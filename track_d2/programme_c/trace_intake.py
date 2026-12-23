@@ -48,8 +48,9 @@ def _trace(payload, path):
     return len(doc["tactics"]), int(doc["errors"] > 0)
 
 
-def _verify(archive, checksums, tree, guard):
-    names = {p.replace("/", "__") + ".json.gz": p for p in tree}
+def _verify(archive, checksums, tree, guard, *, prefix=""):
+    require(prefix in ("", "traces/"))
+    names = {prefix + p.replace("/", "__") + ".json.gz": p for p in tree}
     require(len(names) == len(tree) and names)
     pending = {}
     for line in checksums.decode("utf-8").splitlines():
@@ -87,7 +88,7 @@ def _verify(archive, checksums, tree, guard):
     )
 
 
-def verify(archive, checksums, *, archive_pin, checksums_pin):
+def verify(archive, checksums, *, archive_pin, checksums_pin, prefix=""):
     """Requires independently authenticated pins and separate transport authorization."""
     check()
     require(len(archive) <= 128 * MIB and len(checksums) <= 4 * MIB)
@@ -98,7 +99,7 @@ def verify(archive, checksums, *, archive_pin, checksums_pin):
     tree = modules(SOURCE, BASE)
     require(len(tree) == 8743)
     return dict(
-        _verify(archive, checksums, tree, check),
+        _verify(archive, checksums, tree, check, prefix=prefix),
         archive=archive_pin,
         checksums=checksums_pin,
     )
