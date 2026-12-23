@@ -26,3 +26,9 @@ Keep derived files local. Each sender may create new deliveries only in its own 
 - Use a fresh batch ID. Upload only the permitted files, followed by a manifest listing relative filenames, byte sizes and SHA-256 digests. Keep incomplete batches out of use. Preserve local originals.
 - In the usual Git status logs announce only the batch ID, manifest digest, aggregate counts and readiness. Euler checks the manifest against the announced digest, downloads to private scratch, verifies every size and digest and acknowledges receipt or discrepancy. Only Euler can write a verified version to the corpus. Retain the prior good version.
 - Keep private links, folder IDs, payloads, individual records and credentials out of Git. Existing compute limits and checks remain. No new acquisition campaign, training, scoring or publication follows from this amendment.
+
+## 23 December · Confirmation for Euler and the senders
+
+Where public disclosure is restricted, use the sender’s private attestation in the authorized inbox for the checksum comparison. This supersedes the public announcement step above for those deliveries. Keep delivery identifiers and digests private. Report only aggregate readiness, counts, verification outcome and any blocker in Git. No repeat upload or public retry is needed.
+
+Euler independently recomputes the manifest digest, file sizes and payload digests from the received bytes and compares them with the sender’s recorded values. Keep the attestation and readback receipts private. A match establishes consistency with the supplied evidence. A same-inbox attestation alone cannot establish independent sender identity. Preserve the existing provenance checks and independent read-only reconstruction. Hold only the affected delivery on mismatch or unresolved origin. No permissions, custody, admission or release decisions change.
