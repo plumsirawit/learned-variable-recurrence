@@ -1,0 +1,33 @@
+{
+  "chunks": 69,
+  "commitment": "bf96b77d796d71c1e3ee4d9640a512be41ae8f0df12dee95a640d086c450fb0a",
+  "counts": {
+    "actions": 266040,
+    "aligned_multi_parents": 17045,
+    "aligned_multi_steps": 43877,
+    "by_parents": 68458,
+    "closer": 21114,
+    "complex_parents": 24404,
+    "container": 5435,
+    "inner": 118451,
+    "nonfinal": 26832,
+    "parents": 78329,
+    "simple_multi_parents": 22851
+  },
+  "engine": "6854ce271e20a876c50b5dc65f1e8596735ea9fe86a9a0b039a67aaca55eba68",
+  "finished": true,
+  "grants": 0,
+  "implementation": "8fb8615650bdc93a01f4d979ccb3b9f25172231f321133ee07a3557b0309fcd4",
+  "lean": "5307eec8da930eafbd6f9898c07643968ecb78cc495bf90ce88cde7a0cc484d0",
+  "parent": "b91c806e616f241bf2f2b69f8fcd356aec50da1d01697b2d9786def248962f34",
+  "release": false,
+  "selected": {
+    "closer": 50,
+    "container": 50,
+    "inner": 50,
+    "nonfinal": 50
+  },
+  "selection": "ee5066280640a912f1eff6045ab0a6cab6c3d984079d757a19b94e0d7d29a25d",
+  "training": false,
+  "uses": []
+}

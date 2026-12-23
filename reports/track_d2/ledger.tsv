@@ -1923,3 +1923,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T09:11:53+00:00	pc_directreplay	62.83	126	0	completed, 2-core ceiling rounded up
 2026-12-23T09:41:02+00:00	pc_batchreplay	59.72	120	0	completed, 2-core ceiling rounded up
 2026-12-23T09:41:46+00:00	pc_batchdifference	10.00	22	0	completed, 2-core ceiling rounded up
+2026-12-23T10:09:36+00:00	pc_differencekind	9.77	20	0	completed, 2-core ceiling rounded up
+2026-12-23T10:10:00+00:00	pc_sequencetype	0.73	1	0	completed, 1-core ceiling rounded up
+2026-12-23T10:12:34+00:00	pc_sequences	100.49	202	0	completed, 2-core ceiling rounded up

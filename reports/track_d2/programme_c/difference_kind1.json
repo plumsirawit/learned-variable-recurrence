@@ -1,0 +1,11 @@
+{
+  "grants": 0,
+  "implementation": "70933a139478805b9e0a4507e577364d7b1f197ae0f517c67bd6855ee2d794d9",
+  "lean": "a6e6970b6f274ae36098e594b023b7c55fddf827133d255da4752445c740ca3f",
+  "own_prefix": "expression_differs",
+  "parent": "1bea8d540ce5a8ce3adb83d2af1af962b8740201cb2b30283633f0a3b9526068",
+  "release": false,
+  "same_prefix": "expression_differs",
+  "training": false,
+  "uses": []
+}
