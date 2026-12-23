@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 21:25 CET: **(2026-12-23 21:25)**
+- **B2 Phase I:** eval ticket 10 done (1.23 GPU-h). 27/36 complete; E has 3 of 4, so no verdict yet. B2 cumulative 25.35.
+- **GPU now:** b2r-eval, the first 3 of 8 seed-3 replication evaluations.
+- **Queue:** pd-train-s2 (Programme D seed 2), then Phase I eval ticket 11.
+- No new director commits.
 - 2026-12-23 20:24 CET: **(2026-12-23 20:24) Programme D pilot.**
 - **pd-train-s1 done:** 2.15 GPU-h; ledger reports/science_v2/programme_d/gpu_ledger.tsv; pd cumulative 2.15 of the 14 stop.
 - **Final dev NLL per char at r = 3** (trainer log, not the endpoint): MOM 0.5862, INJ 0.5911, RLN s1 0.5923.
