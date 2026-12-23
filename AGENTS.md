@@ -1,3 +1,7 @@
+## 23 December 2026 · Owner halt for Mistral Vibe trial
+
+[Mistral Vibe handover](https://github.com/plumsirawit/learned-variable-recurrence/blob/9f6578eb0fe11af880f374417efa4609c3415ef171b3780174edaf1172e4df30/reports/track_d2/MISTRAL_VIBE_HANDOVER.md). Zahedi Codex operations are halted. Do not restart workers, check-ins or GPU alerts. Keep the consumer read-only and preserve existing controls. No new permissions follow from the handover.
+
 ## 23 December · FM01-H1 private delivery route
 
 [Director b308278](https://github.com/plumsirawit/learned-variable-recurrence/commit/b30827845127ef8d1500ba345ba20ba079ae74049372309b0c4f66ced09bea51) authorizes new immutable deliveries only in Zahedi's designated private inbox. The shared corpus and other inboxes remain read-only for Zahedi. Confirm the private destination before writing. Wait for Euler's independent fixture checksum confirmation before uploading any real data. Deliver the frozen three-source review package first, then stage the broader internal snapshot separately. Exclude protected material and restricted custody evidence. Verify every byte count and SHA-256, upload the delivery manifest last, and announce only batch ID, manifest digest, aggregate counts and readiness. Preserve originals. No overwrites, sharing changes, deletions or sync.
