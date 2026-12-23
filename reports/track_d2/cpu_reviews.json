@@ -10,5 +10,15 @@
   ],
   "approval_prefix": "d7d25d686ca408c507db03c363c2c022d4bb2246511f651992576c719fe2d4a9",
   "approval_utc_date": "2026-12-22",
-  "reviews": []
+  "reviews": [
+    {
+      "hours": 140,
+      "ledger_lines": 2019,
+      "ledger_sha256": "d7c87814df55282bc87a64966198515976564029df9e5bc5a6c1786b2c307edd",
+      "cost": "139.079589 cumulative hours including 31798 E-Opt seconds. Last 1,200 module diagnostics and readbacks cost 3,737 seconds plus 1 second for the union.",
+      "coverage": "2,600 Programme C modules, 9,471 exactly matched blocks. Three-source review batch delivered privately. Original builds retained.",
+      "yield": "16,400 distinct diagnostic pairs, no new grants. 4,918,067 dense positions and 31,633 internal proofs unchanged. 1,289 overlapping private review pairs.",
+      "decision": "Continue bounded replay and separate snapshot preparation to the next 180-hour review or earlier stop. Evaluate remaining coverage and holds before scaling. Preserve the 32-hour E-Opt sublimit, preparation deadline and zero production training."
+    }
+  ]
 }
