@@ -179,9 +179,9 @@ def snapshot():
             )}
         result[name] = unit
     from .programme_c.limits import WORK
-    for name, stem in (("spancensus", "span_census"), ("commandspans", "command_spans"), ("parentspans", "parent_spans"), ("branchspans", "branch_spans"), ("closersample", "closer_sample")):
+    for name, stem in (("spancensus", "span_census"), ("commandspans", "command_spans"), ("parentspans", "parent_spans"), ("branchspans", "branch_spans"), ("closersample", "closer_sample"), ("chainsample", "chain_sample")):
         unit = service("pc-" + name)
-        unit["planned"] = 50 if name == "closersample" else 8743
+        unit["planned"] = 50 if name in ("closersample", "chainsample") else 8743
         logs = [p for p in WORK.glob(name+"*.log") if p.stem.removeprefix(name).isdigit()]
         if logs:
             latest = max(logs, key=lambda p: int(p.stem.removeprefix(name)))

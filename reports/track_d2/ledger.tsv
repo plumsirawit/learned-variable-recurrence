@@ -1926,3 +1926,7 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T10:09:36+00:00	pc_differencekind	9.77	20	0	completed, 2-core ceiling rounded up
 2026-12-23T10:10:00+00:00	pc_sequencetype	0.73	1	0	completed, 1-core ceiling rounded up
 2026-12-23T10:12:34+00:00	pc_sequences	100.49	202	0	completed, 2-core ceiling rounded up
+2026-12-23T10:16:24+00:00	pc_closersample	207.51	416	0	completed, 2-core ceiling rounded up
+2026-12-23T10:39:21+00:00	pc_closerreview	4.62	10	0	completed, 2-core ceiling rounded up
+2026-12-23T10:39:57+00:00	pc_chaintype	0.85	1	0	completed, 1-core ceiling rounded up
+2026-12-23T10:40:25+00:00	pc_chainfixture	6.40	14	0	completed, 2-core ceiling rounded up

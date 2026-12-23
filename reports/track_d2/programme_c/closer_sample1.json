@@ -1,0 +1,19 @@
+{
+  "cached": 0,
+  "commitment": "e2c707317dade7e1f285866377e4898c0b22fbe66dd848ed8eb2f94d0b50c552",
+  "complete": 50,
+  "counts": {
+    "match": 49,
+    "mismatch": 1
+  },
+  "engine": "c0120d625af938163090daeb1e5525e136c12de1020260b85b53068e96d1161e",
+  "finished": true,
+  "grants": 0,
+  "implementation": "d5bcbfeb1126370b9980426f8cd9655970d65257d69c6f7f57cca1897c3920fd",
+  "modules": 49,
+  "parent": "b4a71f089d790003bfe413072a70b98295e0f63614a658254b665303b3342562",
+  "release": false,
+  "scheduled": 50,
+  "training": false,
+  "uses": []
+}
