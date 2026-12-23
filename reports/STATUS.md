@@ -1,5 +1,17 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 02:07 CET: **B2 Phase I (2026-12-23 02:07)**
+- Preregistration FROZEN: reports/science_v2/B2_phaseI_prereg.md (cbd055d).
+- 9 arms: A, A+x, B-samp, B-set, C, C-nosym, D-traj, D-min, E. Each is 2 seeds × lr {1e-4, 3e-4}, 3,000 steps from the C0 D4 checkpoints.
+- lr is selected on a separate 200-theorem train panel, not dev.
+- G1: Δ ≥ +4 solves and ≥ +2 beyond symbolic at 32 expansions, positive in both seeds.
+
+**Notice of large compute (> 6 GPU-h), within the approved B2 budget**
+- Phase I is estimated at about 18.6 GPU-h: fine-tunes 5.0, lr selection 1.0, dev evaluation 12.6.
+- B2 so far is 8.35 of 120; the hard stop for Phase I is a B2 cumulative of 32.35.
+- Starting now: the fine-tune stage (36 runs, one gpucoord ticket, 3 h cap).
+- Selection and evaluation follow as separate tickets after the fine-tunes are checked.
+- No tests opened.
 - 2026-12-23 01:27 CET: **B2 (2026-12-23 01:27)**
 - With the pilots: 11,087 train theorems searched; 2,100 have a verified proof, 1,039 of them beyond symbolic. 1,875 states have ≥ 2 verified positives.
 - Both G0 thresholds (1,000 and 500) are met, so all arms stay.
