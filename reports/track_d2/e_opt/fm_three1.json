@@ -1,0 +1,37 @@
+{
+  "admitted": 0,
+  "bytes": 1410545,
+  "counts": {
+    "answer_bpe": 64830,
+    "dense_bpe": 134260,
+    "fresh": 71,
+    "historical_only": 1218,
+    "rows": 1289
+  },
+  "cross_source": {
+    "pair": 0,
+    "proof_body": 0,
+    "recorded_family": 0,
+    "statement": 0,
+    "structural_family": 0
+  },
+  "distinct": {
+    "pair": 1289,
+    "proof_body": 1280,
+    "recorded_family": 1289,
+    "statement": 1289,
+    "structural_family": 1289
+  },
+  "files": 11,
+  "implementation": "ad9cee9f3941f7f8f88a9d7a88eddf640180bb6cf2884f412f5efa2ae0e94286",
+  "manifest": "c4d45d887bdf430364da28ee537b3659122f68cf1da585061bb70b1a18321958",
+  "parents": [
+    "bf31fc014d9a482705584d156e8e244c6affa52a7c6c0f3128f78cd89a5a967f",
+    "410f7db56f87bcbf5b2199f256f181f1d365eb4ee8eddafc69a3ac8e75381b09"
+  ],
+  "redistribution_cleared": 0,
+  "release": false,
+  "split": "train",
+  "training": false,
+  "uses": []
+}

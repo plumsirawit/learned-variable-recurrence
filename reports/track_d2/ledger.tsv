@@ -1914,3 +1914,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T08:11:18+00:00	pc_actionreplay	8.64	18	0	completed, 2-core ceiling rounded up
 2026-12-23T08:11:38+00:00	eo_mrevidence	88.01	178	0	completed, 2-core ceiling rounded up
 2026-12-23T08:11:43+00:00	pc_actionreplay	8.83	18	0	completed, 2-core ceiling rounded up
+2026-12-23T08:15:37+00:00	eo_mrreplay	182.67	732	0	completed, 4-core ceiling rounded up
+2026-12-23T08:39:53+00:00	eo_fmthree	1.69	4	0	completed, 2-core ceiling rounded up
+2026-12-23T08:42:19+00:00	pc_directactions	21.79	44	0	completed, 2-core ceiling rounded up
