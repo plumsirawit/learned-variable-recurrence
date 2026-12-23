@@ -1,0 +1,70 @@
+{
+  "admitted": 0,
+  "archive": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+  "binaries": {
+    "DifferentialGeometry": {
+      "binary": "f57f1827b4311251346bea60120f711fc04eb6648a56c122591a1b80f3ab6672",
+      "options": [
+        "-Dpp.unicode.fun=true",
+        "-DautoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-Dweak.linter.mathlibStandardSet=true",
+        "-Dweak.linter.style.header=false",
+        "-Dweak.linter.style.longLine=false"
+      ],
+      "source": "4a225dc6ef839b3ea82e5fd375980ba6e82a0b7d3d5e56530590c1897fdcb494"
+    },
+    "Nyll": {
+      "binary": "078bc2422176c714eb67557698dbe9f3f07741dfbe6f2ee0b207d61d4a370164",
+      "options": [
+        "-Dpp.unicode.fun=true",
+        "-DautoImplicit=false",
+        "-Dlinter.unusedVariables=true",
+        "-Dlinter.missingDocs=true",
+        "-Dweak.linter.mathlibStandardSet=true"
+      ],
+      "source": "4a225dc6ef839b3ea82e5fd375980ba6e82a0b7d3d5e56530590c1897fdcb494"
+    }
+  },
+  "builder": "41b2410f2c859f5f4365002213b88a06b1c1bf7fc55b4c3d13eccecc242e9bdd",
+  "cc": "ba2a9fe997751b41a28af4443b92baf29c868fa12b0ee563b3c85b40cf21b205",
+  "compiler": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "harness": "40d2fe693825810759a81436b1166c88707ac2fa11081db8488fa90744e236b9",
+  "headers": "8be3667cd55dbb899c9e16e90c339b57be8bcfeea7d08e105bed5cf44df47f95",
+  "label": "2",
+  "stages": {
+    "DifferentialGeometry": {
+      "cpu_s": 0.003148,
+      "disk_write_B": 580631,
+      "process_peak_KiB": 630392,
+      "read_B": 35088768,
+      "wall_s": 2.089917,
+      "write_B": 576920
+    },
+    "Nyll": {
+      "cpu_s": 0.003541,
+      "disk_write_B": 576487,
+      "process_peak_KiB": 630392,
+      "read_B": 35088624,
+      "wall_s": 2.089416,
+      "write_B": 577021
+    },
+    "headers": {
+      "cpu_s": 1.813505,
+      "disk_write_B": 200409,
+      "process_peak_KiB": 630392,
+      "read_B": 3838995987,
+      "wall_s": 5.772655,
+      "write_B": 3231340313
+    },
+    "pin": {
+      "cpu_s": 41.878777,
+      "disk_write_B": 0,
+      "process_peak_KiB": 630392,
+      "read_B": 9573215329,
+      "wall_s": 41.905143,
+      "write_B": 459
+    }
+  },
+  "uses": []
+}

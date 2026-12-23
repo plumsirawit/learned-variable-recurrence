@@ -1,0 +1,126 @@
+{
+  "admitted": 0,
+  "build": "9cc5abccf4bb102211dde0fc2e88f0efa2e1996f76abcdc769fb4d1770d95d7d",
+  "child_cpu_s": 0.128615,
+  "controls": "d8391d5673d684cc9260a5aa69dd6c9c6b32fd135ae87d3d382fe6fe65bd9d93",
+  "group_cpu_s": 133.078483,
+  "group_peak_B": 1598824448,
+  "implementation": "ce5aa2e4350f76165b50286fda22270b9efd60402fd75e75e81c120be0f943d8",
+  "link": "7e36f1b5359d599fe36e524d39fbdbf2792e34df5d0f07bd25d685486546d8a1",
+  "mode": "validation",
+  "plan": "02a37523e9cf635bfe7c7dd37c0d35a153c64c00ba1141ce3ce6cdd53f184659",
+  "stages": {
+    "controls": {
+      "cpu_s": 0.052385,
+      "disk_write_B": 0,
+      "group_cpu_s": 7.233327,
+      "group_highwater_B": 900014080,
+      "process_peak_KiB": 936104,
+      "read_B": 15713889,
+      "wall_s": 7.254581,
+      "write_B": 1274
+    },
+    "readback": {
+      "cpu_s": 15.723188,
+      "disk_write_B": 0,
+      "group_cpu_s": 15.723892,
+      "group_highwater_B": 1598824448,
+      "process_peak_KiB": 940612,
+      "read_B": 1043527084,
+      "wall_s": 15.741294,
+      "write_B": 0
+    },
+    "setup": {
+      "cpu_s": 14.844686,
+      "disk_write_B": 0,
+      "group_cpu_s": 14.845043,
+      "group_highwater_B": 773980160,
+      "process_peak_KiB": 936104,
+      "read_B": 1043527077,
+      "wall_s": 14.849729,
+      "write_B": 0
+    }
+  },
+  "training_authorization": false,
+  "trials": [
+    [
+      {
+        "attempts": 51,
+        "child_cpu_s": 0.02434,
+        "child_peak_to_date_KiB": 936104,
+        "errors": 0,
+        "group_cpu_s": 30.330344,
+        "group_peak_to_date_B": 1591599104,
+        "identities": "1854e5f420803af39467222a322f20c52674af55e90a9b7626aed5e5368c6aac",
+        "matches": 45,
+        "native": false,
+        "outputs": "722b9f9638853603af6bd8129f892a66a9e789b0be3d708c8ab47c57cced5e17",
+        "raw_stdout": "22e5bea340c8485ab51ac1a721c0e46df348d97e646e1b5f0771f8a0b21d34bb",
+        "requests": 45,
+        "unresolved": 6,
+        "unsupported_files": 0,
+        "wall_s": 30.36968,
+        "wrapper_cpu_s": 0.118951
+      },
+      {
+        "attempts": 51,
+        "child_cpu_s": 0.024136,
+        "child_peak_to_date_KiB": 936104,
+        "errors": 0,
+        "group_cpu_s": 16.862612,
+        "group_peak_to_date_B": 1591599104,
+        "identities": "1854e5f420803af39467222a322f20c52674af55e90a9b7626aed5e5368c6aac",
+        "matches": 45,
+        "native": true,
+        "outputs": "722b9f9638853603af6bd8129f892a66a9e789b0be3d708c8ab47c57cced5e17",
+        "raw_stdout": "324205c6f6249f063e952ab8c4111c3c900f3bae8ebc71d7527add58dc1c3f0a",
+        "requests": 45,
+        "unresolved": 6,
+        "unsupported_files": 0,
+        "wall_s": 16.895893,
+        "wrapper_cpu_s": 0.180492
+      }
+    ],
+    [
+      {
+        "attempts": 51,
+        "child_cpu_s": 0.024592,
+        "child_peak_to_date_KiB": 936104,
+        "errors": 0,
+        "group_cpu_s": 16.805139,
+        "group_peak_to_date_B": 1591599104,
+        "identities": "1854e5f420803af39467222a322f20c52674af55e90a9b7626aed5e5368c6aac",
+        "matches": 45,
+        "native": true,
+        "outputs": "801eb616a56a2431eac756303ae8272595196a19e36e5ae622024bd9d1abf735",
+        "raw_stdout": "0923e2ce03b351d3601b4bc0bdf38b8d8126c764deb0841e5940b5bee6d008c6",
+        "requests": 45,
+        "unresolved": 6,
+        "unsupported_files": 0,
+        "wall_s": 16.839728,
+        "wrapper_cpu_s": 0.115472
+      },
+      {
+        "attempts": 51,
+        "child_cpu_s": 0.025333,
+        "child_peak_to_date_KiB": 936104,
+        "errors": 0,
+        "group_cpu_s": 31.276318,
+        "group_peak_to_date_B": 1598824448,
+        "identities": "1854e5f420803af39467222a322f20c52674af55e90a9b7626aed5e5368c6aac",
+        "matches": 45,
+        "native": false,
+        "outputs": "801eb616a56a2431eac756303ae8272595196a19e36e5ae622024bd9d1abf735",
+        "raw_stdout": "bf5c18cf7cdb0fc11796f909d49d0adc9243e1f1b2396f1079ab4b5277f8a6eb",
+        "requests": 45,
+        "unresolved": 6,
+        "unsupported_files": 0,
+        "wall_s": 31.316759,
+        "wrapper_cpu_s": 0.117227
+      }
+    ]
+  ],
+  "uses": [],
+  "wall_s": 133.273111,
+  "wrapper_cpu_s": 31.188017
+}

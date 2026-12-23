@@ -1,0 +1,28 @@
+{
+  "admitted": 0,
+  "binaries": {
+    "DifferentialGeometry": "677fc543626e8ee2c38ec1068d8b5330de2afdd547e00d3f431ac743a8c323b2",
+    "Nyll": "6615906f5b2bac142b0eda932188435f3190c238377045fb5bc1f68e917bf95e"
+  },
+  "build": "9cc5abccf4bb102211dde0fc2e88f0efa2e1996f76abcdc769fb4d1770d95d7d",
+  "linker": "dd7e982262d3e4b1197b1ae4aa6a2c4d3e2ab9d4ade602600049bebea0f64d21",
+  "stages": {
+    "DifferentialGeometry": {
+      "cpu_s": 0.001434,
+      "disk_write_B": 416940,
+      "process_peak_KiB": 493568,
+      "read_B": 34191449,
+      "wall_s": 1.368475,
+      "write_B": 417260
+    },
+    "Nyll": {
+      "cpu_s": 0.001518,
+      "disk_write_B": 416892,
+      "process_peak_KiB": 493568,
+      "read_B": 34191324,
+      "wall_s": 1.367498,
+      "write_B": 417212
+    }
+  },
+  "uses": []
+}
