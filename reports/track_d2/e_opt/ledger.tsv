@@ -202,3 +202,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T13:17:25+00:00	eo_h1results	0.00	1	0	completed, 1-core ceiling rounded up
 2026-12-23T13:18:24+00:00	eo_h1package	0.84	1	0	completed, 1-core ceiling rounded up
 2026-12-23T13:23:31+00:00	eo_internalstage	45.53	46	0	completed, 1-core ceiling rounded up
+2026-12-23T13:25:03+00:00	eo_internalreadback	10.66	11	0	completed, 1-core ceiling rounded up

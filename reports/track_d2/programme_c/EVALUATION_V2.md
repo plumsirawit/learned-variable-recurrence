@@ -362,3 +362,7 @@ The 12 workers and readback charged 2,003 CPU-s, about 0.54 CPU-s per distinct l
 [Ranges 28–39](range_readback28_1.json) contributed 2,183 exact blocks and 3,865 distinct pairs, with 146 unmatched blocks held. Charged 1,804 CPU-s including readback. [Ranges 40–51](range_readback40_1.json) added 2,331 exact blocks and 4,002 step occurrences giving 3,985 distinct pairs, with 125 unmatched blocks held. Charged 1,933 CPU-s including readback. All 24 underlying receipt hashes and counters checked.
 
 [Second cumulative recount](range_union2.json) cost one CPU-s. The 9,471 exact blocks yielded 16,430 matched occurrences. Removing 30 within-group repeats and zero exact repeats across groups leaves 16,400 distinct literal pairs. No semantic deduplication claim, no grants. Keep family, rights, split and eligibility checks separate from the formal corpus migration. The 140-hour review at 139.080 cumulative CPU-hours supports continuing bounded replay under the existing limits.
+
+### 23 December · 3,200 modules
+
+[Ranges 52–63](range_readback52_1.json) cost 1,835 CPU-s through automatic readback. All 12 checksums and counters match. Of 600 modules, 325 reached replay. 2,248 matching blocks yielded 3,698 matched step occurrences and 3,694 distinct literal pairs. Hold 154 blocks with differences or errors. [Third recount](range_union3.json) cost one CPU-s. Across all 3,200 modules, 11,719 matching blocks gave 20,128 steps and 20,094 distinct literal pairs after 34 within-group repeats. There were no exact cross-group repeats. No grant follows from this count.
