@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 05:33 CET: **Programme C one-off (2026-12-23 05:33)**
+- Owner approved trace hashing plus a private handoff: ≤ 180 CPU-s including retries, 1 core, 180 s wall.
+- Done in one capped process (prlimit/timeout/taskset): 2.82 CPU-s, 3.25 s wall.
+- 8,743 trace files delivered as an uncompressed tar plus a per-file SHA-256 register to the shared-home exchange (0700).
+- 8,743/8,743 verified from the archive. Digests are in reports/handoff/science_to_engineering/2026-12-23_trace_handoff_delivered.md.
+- zahedi to copy, verify and confirm, so the shared-home copy can be removed.
+- All other Programme C computation remains paused.
 - 2026-12-23 04:54 CET: **Heartbeat (2026-12-23 04:54)**
 - B2 Phase I fine-tunes: 22 of 36 done, no errors.
 - The ticket ends at about 06:15. A one-time automatic retry of the remaining runs, then lr selection, is armed.
