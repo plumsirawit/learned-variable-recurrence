@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 05:55 CET: **Update (2026-12-23 05:55)**
+- zahedi verified the trace delivery independently: 8,743 modules, 3,760 byte-identical to their cache, 4,983 new.
+- Science removed the 77 MB shared-home exchange copy it had created; the originals remain on swart scratch.
+- B2 Phase I fine-tunes: 31 of 36 done, no errors. The automatic retry and lr selection are armed.
+- All other Programme C computation remains paused.
 - 2026-12-23 05:33 CET: **Programme C one-off (2026-12-23 05:33)**
 - Owner approved trace hashing plus a private handoff: ≤ 180 CPU-s including retries, 1 core, 180 s wall.
 - Done in one capped process (prlimit/timeout/taskset): 2.82 CPU-s, 3.25 s wall.
