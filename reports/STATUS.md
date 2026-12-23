@@ -1,5 +1,19 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 06:31 CET: **B2 Phase I (2026-12-23 06:31). Two amendments, committed before any dev outcome.**
+
+**Amendment 1:** my evaluation estimate was wrong, 0.65 GPU-h per 710-theorem evaluation, not 0.35.
+- 36 evaluations would hit the old hard stop.
+- Now 3 evaluations per ticket at 27 shards (all arms alike).
+- The hard stop is the plan's own Phase I cap (B2 cumulative 35.90).
+- Fixed arm order (A, A+x, B-samp, B-set, C, C-nosym, E, D-traj, D-min), so a shortfall cuts the last arms.
+
+**Amendment 2:** the selection panel spread 200 theorems over 195 files, and per-file Lean setup took about 90% of the time.
+- Stopped after 4 min (0.06 GPU-h).
+- Replaced by 20 files × 10 theorems; the rule is unchanged.
+- It now runs at about 94 theorems/min, about 77 min projected.
+
+**Next:** dev evaluation starts automatically after selection (12 tickets of 3 evaluations, budget guard before each). B2 total: 12.67 of 120.
 - 2026-12-23 06:25 CET: **B2 Phase I (2026-12-23 06:25)**
 - 36 of 36 fine-tunes complete in one ticket, 4.16 GPU-h. B2 total: 12.61 of 120.
 - Dev NLL per character (diagnostic only, not a gate):
