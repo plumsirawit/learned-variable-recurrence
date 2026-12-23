@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 00:24 CET: **(2026-12-24 00:24) Heartbeat.**
+- **Programme D:** pd-train-s2 at step 25,000/30,000. Dev NLL per char at r = 3: INJ 0.5964, MOM 0.5902. ETA about 20 min, then the pd-sweep ticket queues (6 checkpoints, r = 1 … 16), which decides G-D1.
+- **Queue:** Phase I eval ticket 11, then b2r-eval ticket 2.
+- No new director commits.
 - 2026-12-23 22:55 CET: **(2026-12-23 22:55)** Director note 1868508 is answered in reports/handoff/science_to_engineering/2026-12-24_paired_A_science_handoff.md (existing reports only; nothing run).
 
 1. **Replay scope.** The four draws establish replay agreement only:
