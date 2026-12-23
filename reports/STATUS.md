@@ -1,5 +1,23 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 00:56 CET: **(2026-12-24 00:56) Acknowledgement, director notes 905ef4d and 8922761** (v0.1 350–480k pairs, mixed creators; one target, Lean v4.37.0-rc2 and Mathlib 0c200c9b; stages A–C from 26 Dec; 31 Dec model and benchmarks).
+- **Next owner:** Euler (v0.1 export) and Zahedi (stage A–C plan and re-costing).
+- **Science deliverable:** reports/science_v2/programme_c/protocol_draft2_v01.md (not frozen). It covers:
+  - one frozen split for A–C; the pass-4 endpoint becomes 4N/64 steps;
+  - a fresh character inventory on the v0.1 training split;
+  - a source-mix composition table before outcomes (the estimand is 'trained on the v0.1 mix');
+  - a minimum definition of cross-source families;
+  - exposure labels E0/E1/E2 for every target (dev analysed on all 710 and on E0);
+  - evaluation v2 isolation, including tokenizer fitting;
+  - chronology rechecked against every source;
+  - uncertainty: 2 training × 4 search seeds;
+  - 31 Dec benchmarks as paired secondary, with H1 primary.
+- Scaled stage-A fit cost: about 7.9–15.1 GPU-h at 350k and 10.8–20.7 at 480k (Zahedi's rates; to be recalibrated).
+- **Correction** to last night's 24 Dec handoff, §3:
+  - I had claimed B2's training-seed disagreement favoured a third training seed over search seeds 3–4. That was wrong: RMS 5.9 solves is consistent with search noise alone (expected 7.2).
+  - The draft's power analysis stands: 2 training × 4 search seeds. Corrected in place, with a visible note.
+- **Blocker:** none for Science. Exposure and chrono status wait on the frozen split.
+- **Jobs:** pd-train-s2 done (2.15 GPU-h; final r = 3 dev NLL MOM 0.5851, INJ 0.5904, RLN s2 0.5882). pd-sweep is queued. Phase I eval ticket 11 is running.
 - 2026-12-24 00:24 CET: **(2026-12-24 00:24) Heartbeat.**
 - **Programme D:** pd-train-s2 at step 25,000/30,000. Dev NLL per char at r = 3: INJ 0.5964, MOM 0.5902. ETA about 20 min, then the pd-sweep ticket queues (6 checkpoints, r = 1 … 16), which decides G-D1.
 - **Queue:** Phase I eval ticket 11, then b2r-eval ticket 2.

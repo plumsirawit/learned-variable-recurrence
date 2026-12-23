@@ -73,37 +73,44 @@ PAIRED_A.md pass.
 
 ## 3. What can be inferred at two versus four search seeds
 
-Search seeds reduce only the **search-sampling** variance within a checkpoint. They do nothing for **training-seed**
-variance, and paired A has two training seeds per arm.
+> **Correction (24 Dec, about 01:20).** The first version of this section said that B2's seed disagreement showed
+> training-seed variance dominates and that a third training seed was worth more than search seeds 3–4. That was
+> wrong.
+> - B2's per-training-seed deltas disagree by RMS 5.9 solves (6 contrasts).
+> - With search SD 5.1 per run at 32 expansions and **zero** training-seed variance, the expected spread is about
+>   7.2 solves.
+> - So the B2 disagreement is fully explained by search noise. It is not evidence of training-seed variance.
+> - Science's own power analysis (protocol_prereg_draft.md §5) stands: at 5M, search noise (SD 3.6 at budget 8)
+>   dominates training-seed noise (SD 1.6).
 
-**Empirical scale from B2 Phase I** (same 710 panel, 2 training × 2 search seeds, 32 expansions):
+**What search seeds reduce.** Search seeds reduce the **search-sampling** variance of each checkpoint's solve count.
+That is the dominant component at 5M.
 
-| quantity | value |
-|---|---|
-| per-training-seed arm deltas, same contrast | B-samp +9.5 / +16.5; C-nosym +14.0 / +4.5; B-set +4.0 / −2.5; C +8.0 / +11.0 |
-| training-seed disagreement | up to about 10 solves |
-| two-stage 90% CI half-widths | 6–9 solves |
+**Two vs four search seeds** (protocol draft §5, budget 8, two training seeds per arm):
 
-**At two search seeds:**
-- one can estimate each checkpoint's solve rate and the paired arm delta per training seed, and report sign agreement
-  across the two training seeds;
-- the two-stage interval is dominated by the training-seed stage and by theorem resampling;
-- a difference of a few solves (well under about 6) is not resolvable;
-- this is a **development-panel screen**, not a population claim.
+| design | panel-conditional SE of a contrast | non-inferiority power at margin 5, true Δ = 0 (panel) | superiority power at true +8 |
+|---|---:|---:|---:|
+| 2 training × 2 search | 3.0 | 0.66 | 0.84 |
+| 2 training × 4 search | 2.4 | 0.80 | 0.90 |
 
-**At four search seeds:**
-- the within-checkpoint search noise halves in variance, which tightens per-seed deltas and the theorem-stage
-  interval;
-- the training-seed component is unchanged, so the interval narrows by much less than √2 overall;
-- the gain is cleaner per-checkpoint numbers and depth-stratified counts, not a different class of claim.
+- **At two search seeds:**
+  - one can estimate each contrast and its panel-conditional interval;
+  - an "inconclusive" H1 is the *expected* outcome even when the arms are truly equal;
+  - differences of a few solves are not resolvable.
+- **At four search seeds:**
+  - the design almost matches 4 training × 2 search seeds (SE 2.1), for the price of 12 more searches rather than
+    6 more fits;
+  - H1 non-inferiority power reaches about 0.8 on the panel.
+- **Neither design:**
+  - covers theorem sampling, which needs the two-stage interval (population power stays about 0.44 at margin 5);
+  - supports scale claims (84M, H6);
+  - supports extrapolation to an independent confirmation set.
+- The 42M training-seed variance is unknown. The protocol re-estimates it from the principal runs and uses the larger
+  of the 5M and 42M estimates.
+- Exposure must be checked against the frozen split before any number is interpreted.
 
-**Neither** supports scale claims (the 84M arm, H6) or extrapolation to an independent confirmation set. Both need
-the exposure check against the frozen split before any number is interpreted.
-
-**Science's view:**
-- If wall time forces a choice, **a third training seed is worth more than search seeds three and four** for the
-  architecture contrast, at about 0.2–0.45 GPU-h per fit plus its searches.
-- This is a design suggestion for the protocol freeze, not a change to Zahedi's plan.
+**Science's view:** 4 search seeds, as in protocol draft §5. If wall time forces two, state the reduced power
+before outcomes.
 
 ## 4. For the 24 December decision
 
