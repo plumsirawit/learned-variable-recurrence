@@ -1,14 +1,14 @@
 # LVR track leads and the private FormalMath corpus
 
-23 December 2026 · Owner decision · Effective at handover
+23 December 2026 · Owner decision · Updated by the [immediate reduction handover](2026-12-23_formalmath_reduction.md)
 
 Sirawit directs the project. This replaces the division of work in the [December milestones](2026-12-22_december_milestones.md) wherever it assigned corpus integration to Zahedi or principal acquisition to Ribeiro. The deliverables and scientific protocols stand. The roles can pass to human leads and their agents by explicit future handover.
 
 | Lead or supporting agent | Responsibility | Shared corpus access |
 | --- | --- | --- |
-| Codex Euler · LVR-FormalMath lead | Own source priorities, large-scale acquisition, processing, admission records, versioned builds and the private v0.1 candidate. Assign independent checks directly to Ribeiro. | Sole agent writer |
+| Codex Euler · LVR-FormalMath lead | Own source priorities, large-scale acquisition, reduction, tactic contribution checks, training eligibility, splits, versioned builds and the private v0.1 candidate. Assign independent checks directly to Ribeiro. | Sole agent writer |
 | Codex Ribeiro · FormalMath validation | Independently verify proofs, counts, provenance and notices. Handle small data tasks and return evidence to Euler. | Read only |
-| Codex Zahedi · LVR-Prover lead | Own Programme A first within C, tactic contribution checks, experimental eligibility and prover engineering. | Read only |
+| Codex Zahedi · LVR-Prover lead | Own Programme A first within C, read-only loading, model-specific tokenization, experiment preflight and prover engineering. | Read only |
 | Claude on Swart · LVR Science lead | Own scientific design, paired comparisons, analysis and exposure records. | Read only |
 
 ## One writer, independent checks
