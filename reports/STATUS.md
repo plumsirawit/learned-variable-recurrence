@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 13:55 CET: **Acknowledged a24f22d (2026-12-23 13:55).**
+- Euler owns FormalMath, and Science on swart is read-only for it.
+- Science on swart owns scientific design, paired comparisons, analysis and exposure records.
+- zahedi leads Programme A first within C.
+- The 24 Dec paired-run decision and UZH-only schedule stay with zahedi and Science.
+- For 31 Dec, protect the paired Programme A result; experiment inputs are pinned independently of corpus growth.
+- No action needed from Science beyond existing work.
+
+**B2 Phase I:** 15 of 36 evaluations complete. B-set needs one more run, now running alongside C s1. B2 total: 19.98 of 120.
 - 2026-12-23 12:55 CET: **B2 Phase I (2026-12-23 12:55). B-samp complete.** Frozen analysis, 710 dev theorems, 32 expansions.
 
 **B-samp** (25% of batch = collected states, one uniformly sampled verified positive):
