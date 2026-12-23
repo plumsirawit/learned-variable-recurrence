@@ -1,11 +1,11 @@
 #!/bin/bash
-# B2 Phase I fine-tunes (reports/science_v2/B2_phaseI_prereg.md §1-2): 9 arms x 2 seeds x 2 lr = 36 runs, 6 concurrent,
+# B2 Phase I fine-tunes (reports/science_v2/B2_phaseI_prereg.md §1-2): 9 arms x 2 seeds x 2 lr = 36 runs, 4 concurrent (6 OOMed on 23 Dec: about 7-9 GiB each),
 # inside ONE gpucoord ticket. Skips runs whose weights.pt exists. Writes ft/PHASE1_FT_DONE or _FAILED.
 # Usage (inner, under gpucoord): b2_phase1_ft.sh inner      Outer: b2_phase1_ft.sh
 cd /home/c/spongn/Documents/learned-variable-recurrence
 PY=/tmp/lvr-spongn/venv/bin/python; E=/tmp/lvr-spongn/runs_b2/extract_main; FT=/tmp/lvr-spongn/runs_b2/ft
 if [ "$1" != inner ]; then
-  $PY /tmp/lvr-spongn/coordination/gpucoord.py run --agent claude --sentinel-dir $PWD --name b2-phase1-ft --hours 3 -- bash scripts/b2_phase1_ft.sh inner
+  $PY /tmp/lvr-spongn/coordination/gpucoord.py run --agent claude --sentinel-dir $PWD --name b2-phase1-ft --hours 4 -- bash scripts/b2_phase1_ft.sh inner
   [ -e $FT/PHASE1_FT_DONE ] || { echo "see $FT" | mail -s "[LVR-Claude-swart] B2 Phase I fine-tunes FAILED" work@sirawit.space; exit 1; }
   exit 0
 fi
@@ -31,7 +31,7 @@ for s in 1 2; do for lr in 0.0001 0.0003; do for a in A Ax Bsamp Bset C Cnosym D
 done; done; done
 echo "runs to do: $(wc -l < $LIST)"
 mkdir -p $FT/logs
-cat $LIST | OMP_NUM_THREADS=2 xargs -d '\n' -P 6 -I{} bash -c 'S="$1"; n=$(echo "$S" | sed -E "s/.*\"name\": \"([^\"]+)\".*/\1/"); $PY scripts/b2_finetune.py "$S" > $FT/logs/$n.log 2>&1' _ {}
+cat $LIST | PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=2 xargs -d '\n' -P 4 -I{} bash -c 'S="$1"; n=$(echo "$S" | sed -E "s/.*\"name\": \"([^\"]+)\".*/\1/"); $PY scripts/b2_finetune.py "$S" > $FT/logs/$n.log 2>&1' _ {}
 miss=0; for a in A Ax Bsamp Bset C Cnosym Dtraj Dmin E; do for s in 1 2; do for lr in 0.0001 0.0003; do
   [ -e $FT/p1_${a}_s${s}_lr${lr}/weights.pt ] || { echo "missing p1_${a}_s${s}_lr${lr}"; miss=1; }
 done; done; done
