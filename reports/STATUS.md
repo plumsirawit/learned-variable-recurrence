@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 22:24 CET: **(2026-12-23 22:24) Heartbeat.**
+- **GPU:** b2r-eval ticket 1 (A s3 x2, A+x s3 sd11), started 21:19.
+- **Queue:** pd-train-s2, then Phase I eval ticket 11.
+- **Frozen before any seed-3 outcome:** scripts/b2_rep_analyze.py (commit 73d50e1). It covers G2 for B-samp vs A+x, the B-set promotion rule and A+x vs A (reported), with a two-stage bootstrap over 3 training seeds.
+- No new director commits.
 - 2026-12-23 21:25 CET: **(2026-12-23 21:25)**
 - **B2 Phase I:** eval ticket 10 done (1.23 GPU-h). 27/36 complete; E has 3 of 4, so no verdict yet. B2 cumulative 25.35.
 - **GPU now:** b2r-eval, the first 3 of 8 seed-3 replication evaluations.
