@@ -1,5 +1,7 @@
 # Programme C engineering preparation · 22–24 December 2026
 
+**23 December 05:45 CET · [Full trace delivery and census](EVALUATION_V2.md).** 8,743 verified modules, 410,484 preliminary occurrences and 408,112 distinct goal–tactic pairs. No action grants yet. Two-seed full Programme C fits projected at 25.87 aggregate GPU-hours before search using existing fixture rates. Earlier estimates below use partial coverage.
+
 **23:45 CET · [Programme C v2 feasibility results](EVALUATION_V2.md).** 8,743 source modules inventoried. 3,760 traces on hand, 179,601 preliminary occurrences and zero grants. The first chronology window yields 520 signature leads for further checks. Keep the denominator open. All inherited split assumptions below are historical.
 
 > **2026-12-22 22:33 UTC · Owner decision · [Programme C evaluation v2](https://github.com/plumsirawit/learned-variable-recurrence/blob/445e59c611b8d794d2ad10b0b29789a10712f930bad6efe1144ba613f15ab0b4/reports/handoff/notes_from_director/2026-12-22_programme_c_evaluation.md)** The inherited Mathlib eligibility boundary and fixed 710-panel assumptions below are historical. Recompute supply, comparison design and costs under v2. Existing preparation limits stand.

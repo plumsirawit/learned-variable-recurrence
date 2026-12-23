@@ -1,0 +1,79 @@
+{
+  "actions_in_error_files": 18544,
+  "admitted": 0,
+  "archive": "dda4019a9ef8753c4a2f067dc3fe0de89a9b64130612eb170c8339ba5b0707fa",
+  "checksums": "8385f1bc2a76bbfc5a131ad76537c232eead6cbab649f25cb086395a1930738a",
+  "counts": {
+    "comments_changed": 477,
+    "length_ok": 542686,
+    "lexical_hold": 78068,
+    "position_hold": 54134,
+    "steps": 563330,
+    "trace_errors": 124
+  },
+  "declaration_locators": 113235,
+  "distinct_goals": 405600,
+  "distinct_pairs": 408112,
+  "distinct_tactics": 246685,
+  "eos": 410484,
+  "filter": "6cc4530d811b159b6a00016d888636e30bdb5ad7b6e3909fc2bab28b2d64e23c",
+  "fit_gpu_hours_and_three_worker_wall": {
+    "A": [
+      13.84,
+      4.85
+    ],
+    "B": [
+      20.45,
+      7.96
+    ],
+    "C": [
+      25.87,
+      10.67
+    ]
+  },
+  "goal_characters": 123182123,
+  "handoff": "028e46da4a72303c1a6f09c3c85ea377bbeca258de7552e5444b61f78eb5d855",
+  "implementation": "d0583ddcd097b761736469cb7fb20da89c94a80dbd93fabb7c84ea0403014159",
+  "intake": "d45411030031acefe922b5da3f5c80e4097e32b9b73bf545feeb34e3103d793e",
+  "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "modules": 8743,
+  "over_1200": 4722,
+  "payload_bytes": 154027409,
+  "pilot_order": {
+    "numpy": "2.3.5",
+    "order": "PCG64(seed*1000+p), p=1..4, stable length sort within 64",
+    "seeds": {
+      "1": {
+        "dropped": 16,
+        "full64": 1859016320,
+        "micro8": 657447968,
+        "nonpad": 539974211,
+        "sha256": "038d35da8b6fe83490f409f03f95f2eb2e6b41bd49366d12a5ed45b16dcfd8d5",
+        "steps": 25655,
+        "supervised": 54617106
+      },
+      "2": {
+        "dropped": 16,
+        "full64": 1860608192,
+        "micro8": 657694800,
+        "nonpad": 539973687,
+        "sha256": "fe4fa5fef7e4d11f11a8b9f3164edef8e449c5cb9f40fa3986d6f4989fd8fa30",
+        "steps": 25655,
+        "supervised": 54616927
+      }
+    }
+  },
+  "position_hold_diagnostics": {
+    "other": 3084,
+    "outer_space": 70,
+    "whitespace_prefix": 50980
+  },
+  "preliminary_occurrences": 410484,
+  "previous_count": 179601,
+  "raw_actions": 581874,
+  "release": false,
+  "tactic_characters": 13243929,
+  "training_authorization": false,
+  "unique_pair_characters": 135860093,
+  "uses": []
+}

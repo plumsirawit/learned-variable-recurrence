@@ -178,6 +178,24 @@ def snapshot():
                 "attempt", "completed", "matched", "submitted", "files", "finished", "admitted"
             )}
         result[name] = unit
+    unit = service("eopt-h9compiled")
+    cursor = native87.PRIVATE / "h9-compiled-cursor.json"
+    if cursor.is_file():
+        record = json.loads(cursor.read_bytes())
+        key = record["key"]
+        if len(key) == 64 and set(key) <= set("0123456789abcdef"):
+            folder = native87.PRIVATE / ("h9-compiled-" + key)
+            unit["planned"] = record["tasks"]
+            unit["module_receipts"] = sum(len(f.stem) == 64 for f in folder.glob("*.json"))
+            unit["finished"] = (folder / "finished.json").is_file()
+    reports = list((REPORTS / "e_opt").glob("h9_compiled[0-9]*.json"))
+    if reports:
+        last = max(reports, key=lambda p: int(p.stem.removeprefix("h9_compiled")))
+        doc = json.loads(last.read_bytes())
+        unit["last_slice"] = {k: doc[k] for k in (
+            "attempt", "completed", "matched", "submitted", "files", "finished", "admitted"
+        )}
+    result["h9compiled"] = unit
     from . import owner91
     for key in ("g", "n"):
         first = service("owner91" + key)

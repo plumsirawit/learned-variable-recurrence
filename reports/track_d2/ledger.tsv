@@ -1830,3 +1830,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T04:41:34+00:00	pc_delivery2	6.51	7	0	completed, 1-core ceiling rounded up
 2026-12-23T04:42:02+00:00	pc_intake_format	70	2	0	Late charge, formatter and idle child 0.26 CPU-s before interrupt, conservative rounding incl shutdown, wall approximate
 2026-12-23T04:42:03+00:00	pc_testdelivery	0.00	1	0	completed, 1-core ceiling rounded up
+2026-12-23T04:43:15+00:00	eo_h9prefixb	258.10	1813	0	completed, 7-core ceiling rounded up
+2026-12-23T04:43:26+00:00	eo_prefixauditb2	0.10	1	0	completed, 1-core ceiling rounded up
+2026-12-23T04:44:14+00:00	pc_tracecensus1	71.06	144	0	completed, 2-core ceiling rounded up

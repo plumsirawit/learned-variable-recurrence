@@ -127,3 +127,5 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T04:09:03+00:00	eo_prefixaudita2	0.10	1	0	completed, 1-core ceiling rounded up
 2026-12-23T04:15:39+00:00	eo_h9prefixb	389.39	2730	0	completed, 7-core ceiling rounded up
 2026-12-23T04:38:50+00:00	eo_prefixauditb1	0.06	1	0	completed, 1-core ceiling rounded up
+2026-12-23T04:43:15+00:00	eo_h9prefixb	258.10	1813	0	completed, 7-core ceiling rounded up
+2026-12-23T04:43:26+00:00	eo_prefixauditb2	0.10	1	0	completed, 1-core ceiling rounded up

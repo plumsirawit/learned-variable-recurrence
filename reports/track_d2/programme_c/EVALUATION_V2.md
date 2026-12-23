@@ -65,3 +65,28 @@ Eleven goal-format and recovery tests passed. Two CPU-seconds charged including 
 [Swart handoff 028e46d](https://github.com/plumsirawit/learned-variable-recurrence/commit/028e46d) confirmed. [Intake](../../../track_d2/programme_c/trace_delivery.py) copied the 77,240,320-byte archive and 1,136,443-byte register into private zahedi scratch. Verified both published SHA-256 values before and after copying, all 8,743 member hashes, the exact tree at 0c200c9b and the bounded trace schema. No filesystem extraction. All 3,760 overlapping compressed files match byte for byte. The other 4,983 extend availability. Counted 581,874 raw tactics and 124 modules with errors. Preserve errored files only for audit. No inherited split, vocabulary, training, scoring or role grant.
 
 The initial flat-name check stopped on the delivered traces/ prefix. The verifier now allows exactly that prefix when explicitly selected. No stripping arbitrary paths. [Regression tests](../../../track_d2/programme_c/test_trace_intake.py) include wrong directories and traversal. Six intake and position tests passed. The formatter stalled with one child after formatting. Interrupted the formatter, charged two CPU-s conservatively and used separate file invocations thereafter. No Swart work requested. Local run uses one core, 150-second external timeout and 155-second reservation, with PC_TRACE_SOURCE pointing to the private handoff directory. Only private scratch is needed for subsequent verification.
+
+## 23 December 05:45 CET · Complete preliminary action census
+
+[Full census](trace_census.json) · [implementation](../../../track_d2/programme_c/trace_census.py). All 8,743 ordinary traces verified, in the pinned source order, with **410,484 preliminary goal–tactic occurrences and 408,112 distinct pairs**. The earlier 3,760-file result reproduced all its filters and 179,601 preliminary occurrences. The larger scope adds 230,883 occurrences. This reaches the planning range before admission. **Zero training grants**. Declaration location is still the tracer's heuristic, with 113,235 distinct locators. No verified family total yet.
+
+| Step | Held at step | Remaining occurrences |
+|---|---:|---:|
+| Original trace | | 581,874 |
+| Entire file has elaboration errors, 124 files | 18,544 | 563,330 |
+| Empty goal or action, or raw tactic over 192 characters | 20,644 | 542,686 |
+| Exact source position disagrees | 54,134 | 488,552 |
+| Existing formal text and goal checks | 78,068 | 410,484 |
+
+The source-position diagnostic partitions 54,134 held occurrences. 70 match after trimming the action ends and 50,980 more match a whitespace-normalized source prefix at the recorded offset, leaving 3,084 other mismatches. This can match partial tokens or conceal layout changes. Keep all held. Next compare literal parser spans to the tracer's serialization against pinned source, without admitting a pair on whitespace similarity. Preserve nested invocations and original row order. Confirm declaration boundaries and successful tactic execution at each goal, affirmative source rights, strict F2 rendering and isolated contest exclusion before fitting a vocabulary or making a training manifest.
+
+The preliminary occurrences have 405,600 distinct goals and 246,685 distinct tactics. Payload 154,027,409 UTF-8 bytes, 123,182,123 goal characters, 13,243,929 tactic characters and 410,484 EOS labels per pass. Distinct pairs total 135,860,093 characters excluding controls. 4,722 goals exceed 1,200 characters (1.15%). No fitted alphabet or unknown-character estimate. With the two Science orders, four passes with global batch 64 drop 16 occurrences at the final boundary, yielding 25,655 updates each.
+
+| Order | Forward nonpadding | Padded forward with microbatch 8 | Supervised including EOS |
+|---|---:|---:|---:|
+| 1 | 539,974,211 | 657,447,968 | 54,617,106 |
+| 2 | 539,973,687 | 657,694,800 | 54,616,927 |
+
+Using prior L40S fixture rates and the slower padded count with the 1.5× contingency, two-seed fit-only estimates through A, B and C are 13.84, 20.45 and 25.87 aggregate GPU-hours. Three independent workers with stage barriers would take 4.85, 7.96 and 10.67 hours. Excludes calibration, search, verification and recovery. Recalculate on an admitted manifest. No student run or GPU use.
+
+Reproduce with trace_census and a fresh numeric label in the private preparation environment, two CPU affinity, 300 s external timeout and 305 s reservation. Inputs are the verified local archive and register, pinned source inventory and the pinned Git objects. No split lists or fetched scripts. Elapsed 71.06 seconds, 144 CPU-s charged. Aggregate report only.
