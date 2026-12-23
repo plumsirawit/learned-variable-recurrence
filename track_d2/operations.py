@@ -120,6 +120,7 @@ def snapshot():
         ("fastend1", "fast_final"),
         ("fastex1", "h9_extension"),
         ("h9build1", "h9_build1"),
+        ("fastreq1", "h9_requests"),
     ):
         unit = service("eopt-" + job)
         path = REPORTS / "e_opt" / (receipt + ".json")
@@ -138,6 +139,8 @@ def snapshot():
             unit["admitted"] = doc["admitted"]
             if job.startswith("h9build") or receipt == "h9_extension":
                 unit.update({k: doc[k] for k in ("planned", "matched", "finished", "failures", "covered", "missing") if k in doc})
+            if receipt == "h9_requests":
+                unit.update({k: doc[k] for k in ("modules", "submitted", "requested")})
             if "owners" in doc:
                 unit["compiled_matches"] = doc["owners"]["matches"]
             if "ready_for_dedup" in doc.get("counts", {}):
@@ -155,6 +158,26 @@ def snapshot():
             if "equivalent" in doc:
                 unit["equivalent"] = doc["equivalent"]
         result[job] = unit
+    for order in ("a", "b"):
+        name = "h9prefix" + order
+        unit = service("eopt-" + name)
+        cursor = native87.PRIVATE / ("h9-prefix-cursor-" + order + ".json")
+        if cursor.is_file():
+            record = json.loads(cursor.read_bytes())
+            key = record["key"]
+            if len(key) == 64 and set(key) <= set("0123456789abcdef"):
+                folder = native87.PRIVATE / ("h9-prefix-" + key)
+                unit["planned"] = record["tasks"]
+                unit["module_receipts"] = sum(len(f.stem) == 64 for f in folder.glob("*.json"))
+                unit["finished"] = (folder / "finished.json").is_file()
+        reports = list((REPORTS / "e_opt").glob("h9_prefix_" + order + "[0-9]*.json"))
+        if reports:
+            last = max(reports, key=lambda p: int(p.stem.split("_")[-1][1:]))
+            doc = json.loads(last.read_bytes())
+            unit["last_slice"] = {k: doc[k] for k in (
+                "attempt", "completed", "matched", "submitted", "files", "finished", "admitted"
+            )}
+        result[name] = unit
     from . import owner91
     for key in ("g", "n"):
         first = service("owner91" + key)

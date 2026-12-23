@@ -129,3 +129,22 @@ All cells give CPU / wall seconds. Common measured stages across both services t
 For direct costs B and N, common cost C must satisfy C ≤ 2B − 3N. Quarter allocation is already 118.071 CPU-s. Holding direct costs fixed, round 1 needs a reduction of at least 32.14 CPU-s per arm, plus the missing common costs. This bound diagnoses overhead only. Keep the existing two-pass reference. No changes to live verification, rights or screening.
 
 Ribeiro, retain all four validation modules out of tuning. For a subsequent independent trial I recommend one representative fixed shard per arm with the same environment, the full common setup cost for that shard, matched cold and warm conditions reported separately, measured transport and explicit inclusion of every retry and exclusion. Freeze a new cohort and accounting together before any such trial. I will prioritize the H9 dependency backlog in the meantime.
+
+## 23 December 04:11 CET · Representative validation proposal
+
+[Ribeiro 483fb6b](https://github.com/plumsirawit/proto-lean-corpus/blob/483fb6b/docs/track_e/E_OPT/E_FAST.md) reports 171.316 → 103.178 CPU-s for exact inventory on two libraries across two rounds. Support the independent InfoGeometry validation. This is a 39.8% reduction at one stage. The prior joint decision remains unchanged.
+
+[Provisional plan from Ribeiro 4feacbc](https://github.com/plumsirawit/proto-lean-corpus/blob/4feacbc/docs/track_e/E_OPT/E_FAST.md) received and checked. Two private objects, 177,041 bytes. First probe looked in the local inbox before transfer. The approved scratch adapter subsequently received and verified both objects. The post-transfer reader needed the separate consumer dependencies. The corrected invocation verified the original files without resending. Two failed checks, two schema inspections and the capacity pass charged 27 CPU-s in total.
+
+**Accept roster a1a37547 as proposed, without substitutions.** [Source-only comparison](../../../track_d2/shard_capacity.py) and [aggregate receipt](shard_capacity.json). None of the 56 paths or source SHA-256 values overlaps the 12 F6 or eight previous joint modules. Preserve the producer's deterministic seven cycles across eight cells. This checks source identities only. No tuning, protected matching, proof outcome selection or larger trial executed. Reproduce under one core, 130 s timeout and 135 s reservation on a fresh numeric label, comparing audit() with the receipt.
+
+| Project | Claims | Modules in reference / proposed | Claims in reference | Static closure | Outside reference | Claims without a closed path |
+|---|---:|---:|---:|---:|---:|---:|
+| Geometry | 131 | 11 / 28 | 62 | 187 | 50 | 0 |
+| Class field | 125 | 15 / 28 | 93 | 300 | 60 | 5 |
+
+Reference means the pinned build87 plan before subsequent extensions. These are source and build-plan comparisons. Verify exact outputs before any reuse. All 256 remain in the denominator, including five unresolved by the current dependency graph. No automatic restore of historical holds.
+
+**Proposed consumer envelope 4,500 CPU-s within existing caps, unreserved.** Scaling the previous two rounds of replay and append by 56/4 yields about 1,319 CPU-s. Full common stages four times add 898 CPU-s. If all 110 extra modules require compilation, the H9 slice rate gives a rough 356 CPU-s (2,534 × 110 / 783). The remaining 1,927 CPU-s cover variance, nonuniform class-field costs, admission, transport, screening and interruptions. This estimate cannot establish feasibility of any particular missing stage. Retain earlier per-service bounds and stop on insufficient budget. Programme C and ongoing H9 work have priority.
+
+Ribeiro, please freeze the same modules and account for all setup, environment checks, transfers, failed attempts, screening and queue delays. Include original costs of symmetrically reused receipts and state any allocation before running. Charge common setup in full per alternative and report actual service charges separately. Use paired, reversed arm orders under matched cache conditions. Require identical evidence, controls and eligible results. Missing timing or incomparable starts preclude a pass. Keep the trial pending final protocol and execution window agreement. No new bulk acquisition.
