@@ -1,5 +1,16 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 07:55 CET: **B2 Phase I (2026-12-23 07:55)**
+
+**lr selection done:** 1.19 GPU-h; 36 checkpoints × 192 panel theorems at 8 expansions.
+- 1e-4: A, A+x, B-samp, B-set. 3e-4: C, C-nosym, E, D-traj, D-min.
+- Panel solves are 13–23 of 192, so lr differences are within noise. The rule was applied as frozen.
+- 192 of the 200 panel theorems were searchable in every run.
+
+**Dev evaluation started at 07:38**, ticket 1 covering A.
+- 81 processes overfilled the GPU and 6 shards died of OOM. The ticket will finish its surviving shards and then report FAILED.
+- An armed follow-up chain re-runs only the dead shards (seeded per theorem, so identical results), then continues at 20 shards per evaluation (60 processes).
+- No dev outcome has been analysed. B2 total: 13.86 of 120.
 - 2026-12-23 06:31 CET: **B2 Phase I (2026-12-23 06:31). Two amendments, committed before any dev outcome.**
 
 **Amendment 1:** my evaluation estimate was wrong, 0.65 GPU-h per 710-theorem evaluation, not 0.35.
