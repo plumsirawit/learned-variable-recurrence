@@ -7,3 +7,4 @@ date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
 2026-12-22 22:06	main	ticket b2-collect-main 19:18:22-22:06:34 (62/96 shards; 34 OOM at start-up)	2.80	-	6.70	see rerun
 2026-12-22 22:06	main	ticket b2-collect-rerun acquired 22:06:34 (34 shards, cap 3 h)	-	-	6.70	running
 2026-12-22 23:45	main	ticket b2-collect-rerun 22:06:34-23:45:26 (34 shards)	1.65	-	8.35	collection total 4.45 GPU-h: 10,631 theorems, 1,996 verified
+2026-12-23 01:25	main	symbolic control on main pool (CPU, 24 shards, wall 1.16 h)	0	2.52	8.35	1,178/10,631 sym; model 1,996; union 2,161; model-only 983 (beyond-symbolic training signal)
