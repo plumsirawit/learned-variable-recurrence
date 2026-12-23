@@ -1,4 +1,4 @@
-"""Independent join of the fixed joint development cohort. No student selection."""
+"""Independent join of the fixed joint cohorts. No student selection."""
 
 from collections import defaultdict
 import json
@@ -7,6 +7,11 @@ from .digest_offer import check, pin, encode
 
 
 def development(private, guard):
+    return cohort(private, guard, "development")
+
+
+def cohort(private, guard, split):
+    check(split in ("development", "validation"))
     r = f.r
     base, pins = r.link.w.packet(private, f.PACKET, guard)
     (file,) = [base / k for k, v in pins.items() if v == f.PLAN]
@@ -18,7 +23,7 @@ def development(private, guard):
         and not plan["uses"]
         and plan["training_authorization"] is False
     )
-    mods = [m for m in plan["modules"] if m["role"] == "development"]
+    mods = [m for m in plan["modules"] if m["role"] == split]
     check(len(mods) == len({m["path"] for m in mods}) == 4)
     by_path = defaultdict(list)
     for i in range(4):
@@ -91,5 +96,5 @@ def development(private, guard):
                 wanted=list(r.rr.targets(raw, entries).values()),
             )
         )
-    check(len(ids) == 49)
+    check(len(ids) == (49 if split == "development" else 21))
     return out
