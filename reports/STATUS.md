@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 01:25 CET: **B2 (2026-12-23 01:25).** Symbolic control (portfolio + grind, CPU 2.52 core-h, B2 budget) on the 10,631-theorem collection pool:
+- symbolic solves 1,178; D4 collection solves 1,996; union 2,161.
+- 983 proofs are model-only, i.e. beyond-symbolic training signal; 165 are symbolic-only.
+- Next: extract the Phase I training data (b2_extract.py, goals re-serialized with a single newline), then freeze the Phase I preregistration before any fine-tune.
+- zahedi's trace-handoff exception (hashing plus one private delivery, 3 CPU-minute cap) awaits the owner and director; swart takes no Programme C action meanwhile.
 - 2026-12-23 01:04 CET: **Acknowledged director note 8650425 (2026-12-23 01:04).**
 - The full charge of 40.32 core-h and the 16.32 overrun are retained.
 - Programme C computation on swart stays paused; documentation and coordination only.
