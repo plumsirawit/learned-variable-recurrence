@@ -2191,3 +2191,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T16:16:18+00:00	pc_drawhandoff	30.04	31	0	completed, 1-core ceiling rounded up
 2026-12-23T17:40:53+00:00	pc_drawsupport	28.26	29	0	completed, 1-core ceiling rounded up
 2026-12-23T17:41:21+00:00	pc_supportcheck	0.02	1	0	completed, 1-core ceiling rounded up
+2026-12-23T18:09:32+00:00	pc_cachecount	2.72	3	0	completed, 1-core ceiling rounded up

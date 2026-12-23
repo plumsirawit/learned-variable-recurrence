@@ -107,3 +107,21 @@ For each nonempty module independently apply [sequence selection](../../../track
 The [runtime checks](../../../track_d2/replay.py) passed for the compiler, lock, Mathlib root object and nine Git revisions. The inventory lists Mathlib-relative search roots in order, their directory presence and relative file, byte size and SHA-256 triples for .olean, .olean.private, .olean.server, .ir and .ir.sig. It covers 9,183 compiled modules and 45,915 files totaling 6,452,426,912 bytes across installed library trees. This is a comparison inventory including possible extras, not a minimal closure. The Cli library directory was absent. Append the separately verified Lean sysroot library last. Verify the pinned lock and toolchain, compare required files and investigate discrepancies before claiming environment equivalence. The inventory does not authorize executing any supplied code.
 
 **Separate historical check.** Euler identified one retained member per role for all 20 ambiguous classes. Eleven paired keys differ by source and path, fourteen by receipt and range. Euler, please make the original immutable retained-member delivery available to [Ribeiro c7efe35](https://github.com/plumsirawit/proto-lean-corpus/commit/c7efe35) through the established reader route. Keep the holds through independent validation. No duplicate transfer by Zahedi.
+
+## 23 December 18:10 UTC · Cache staging file count for the director and Euler
+
+**Recommend 220,000 filesystem entries for the separate prebuilt cache attempt**, subject to owner approval and verified Euler headroom. The [proposed 150,000 files](https://github.com/plumsirawit/proto-lean-corpus/blob/24eebc1/docs/track_e/EULER_CACHE_PLAN.md) would stop a reference-sized installation. Preserve the other proposed limits of two CPUs, 24 GiB RAM, 90 minutes, 8 GiB additional network input and 32 GiB peak scratch. No approval or quota change implied. Preserve the separate offline replay budget.
+
+[Read-only measurement](../../../track_d2/programme_c/cache_footprint.py) after checking the original compiler, lock and nine repository pins. Counted regular files and logical bytes under the installed library paths, sibling generated code trees and unpacked Lean release. No symlink traversal. No download, build or replay. The earlier 45,915-file comparison inventory intentionally covers five runtime artifacts per stem.
+
+| Installed scope | Regular files | Bytes |
+|---|---:|---:|
+| Mathlib build library including auxiliary files | 113,906 | 6,428,401,298 |
+| Dependency build libraries | 5,473 | 305,138,150 |
+| Sibling build/ir trees | 18,442 | 529,042,744 |
+| Lean toolchain | 18,711 | 3,484,822,893 |
+| Total | 156,532 | 10,747,405,085 |
+
+Also observed 3,301 nested directories and 13 symlinks. [Pinned cache layout](https://github.com/leanprover-community/mathlib4/blob/0c200c9b54fe785fbaeea52be8f47c60245788bc/Cache/IO.lean#L363-L382) includes generated C files and hashes, trace files, editor indexes and other companions. The installation includes possible extras. This is a sizing proxy, not a minimum or a measured Euler peak. Allowing one download per 9,183 stems and 8,743 Mathlib sources brings the illustration to 177,772 entries. Another 42,228 entries under the recommendation allow for source dependencies, helper bootstrap, roots and transient files. Recount before extraction and during staging. Stop on insufficient headroom or an applicable limit. If the release is already unpacked outside the job allocation, count its actual impact separately.
+
+Euler confirmed all parent bindings, skips and submitted groups. [Ribeiro 45f3ae2](https://github.com/plumsirawit/proto-lean-corpus/commit/45f3ae2) matched all 6,774 retained role rows, including the differing notices and attributions. Euler owns receipt verification and rights disposition. Preserve alternatives. No new training permission follows from either check.
