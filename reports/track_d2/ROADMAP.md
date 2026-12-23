@@ -1,3 +1,7 @@
+## 23 December · Programme I remains parked
+
+[Director a36cfc3](https://github.com/plumsirawit/learned-variable-recurrence/commit/a36cfc3) and [main ba6d1a3](https://github.com/plumsirawit/learned-variable-recurrence/commit/ba6d1a3). No Programme I preparation, data collection, code, pilots or runs without a fresh owner decision. Preserve the 24 December decision and existing limits. The private FormalMath v0.1 milestone is 25 December. The paired Programme C goal is 31 December, subject to launch approval.
+
 ## 22 December · [Programme C preparation](programme_c/PREPARATION.md)
 
 Prioritize the Science interface, screened human trace reconstruction, six-arm reproducibility and performance calibration, train-only search timing and offline portability. Keep the screened BPE supply and E grant processing distinct. Publish an allocation recommendation and conditional request for 24 December. The principal campaign remains closed.

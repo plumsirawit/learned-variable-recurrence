@@ -188,3 +188,23 @@ Run track_d2.programme_c.parent_spans with a new numeric label under the existin
 Prioritize a bounded original-context pilot. Bind exact node range, elaborated parent, ordered goal rendering and branch identity. Check the rendered tactic from the pre-action state with error recovery disabled and compare the resulting assignments and goals with the committed continuation. Exclude failed, discarded, ambiguous and non-replayable children. Do not infer failure from unchanged goal counts. Preserve raw rows and review the approach with Science before changing the shared recipe. No grants.
 
 Reproduce action_fixture with a fresh numeric label, two cores, 45 s timeout and 50 s reservation. The first unfiltered probe included wrappers and a one-line sequencing ambiguity. Corrected the synthetic layout and pinned the filter. A namespace error in the first filtered attempt was corrected. All fixture attempts and final regression charged 40 CPU-s. For branch_spans use two cores, 395 s timeout and 400 s reservation. The first launch and typecheck failed on an ambiguous syntax pattern. Qualified Syntax.atom, typechecked again and started with a fresh label. The final census took 46.50 s wall and 94 CPU-s, with 4 CPU-s for the preceding launch and checks. No GPU use.
+
+## 23 December · Replay from a captured goal and branch identity
+
+[Local Lean fixture](../../../track_d2/programme_c/ActionReplay.lean) · [Regression](../../../track_d2/programme_c/action_replay.py) · [Receipt](action_replay1.json)
+
+**Swart and director, preserve branch identity independently of proof assignment equality.** The ten fixed synthetic cases test replay on captured original syntax nodes. For a single incoming goal, parse the exact action bytes in the captured environment, restore the pre-action metavariable context, use a child name generator and disable both tactic recovery and conversion of errors to sorry. Inspect diagnostics. A closer must leave no remaining goal or unresolved metavariable and contain no sorry. Compare its assigned expression first with the recorded local step, then with the same goal under the outer tactic's final metavariable context. This checks assignments by expression equality. It cannot certify an entire proof or determine the actual branch from the final assignment.
+
+| Synthetic observation | Result |
+|---|---|
+| Invalid nested alternatives under first, fail_if_success and try | All three rejected on replay |
+| Successful direct closer and local hypothesis | Matched both assignments |
+| Valid skip and constructor steps | Open, held for transition checks |
+| Zero or multiple incoming goals | Unsupported by this pilot |
+| Discarded closer and successful fallback assigning different terms | Local match, outer mismatch |
+| Discarded closer and successful fallback assigning the same term | Both matched despite different branch histories |
+| Standalone invalid action in a file with an error | Rejected |
+
+The last branch control uses `first | (exact h; fail) | exact h`. The first closer becomes part of a discarded sequence even though it ran successfully and its assignment is indistinguishable from the final one. Equality alone therefore cannot recover which occurrence contributed. For the human supervision comparison, keep nested alternatives unresolved unless committed control flow is positively established. Preserve the containing control tactic for separate replay. Keep a distinct status for open goals and multi-goal actions. Before changing the architecture comparison, validate against original-context traces and compare aligned rendered actions with their ordered pre-states. No filtered population size follows from synthetic correctness. No change to the scientific recipe or grant.
+
+Run track_d2.programme_c.action_replay with a new numeric label, two cores, 45 s external timeout and 50 s reservation. Lean 4.37.0-rc2, fixed local synthetic inputs only. First compilation failed on an unavailable metadata erasure method. Switched to direct expression comparison and expanded the initial eight cases to ten. Four attempts charged 2, 16, 18 and 18 CPU-s. The final automated regression took 8.83 s wall. No original corpus commands or fetched scripts executed.
