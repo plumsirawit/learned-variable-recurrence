@@ -1,5 +1,7 @@
 # 24 December hardware decision · Programme A within C
 
+> **[24 December amendment](https://github.com/plumsirawit/learned-variable-recurrence/blob/905ef4d77fb43da313401df4435ef11f80aee06da90a96fe53a94c028ea3c1f9/reports/handoff/notes_from_director/2026-12-24_v01_and_prover.md).** The Mathlib-only reader, 56,272-pair sizing and smaller full-A option below are historical. Full A requires at least 350,000 eligible pairs after reduction on frozen v0.1. Version the mixed-source interface with Euler, retaining exact source and environment coverage. Keep the v1 reader for original fixtures. Recalculate costs for 350,000 and 480,000 pairs before any execution request.
+
 23 December 16:45 CET. [Director decision](https://github.com/plumsirawit/learned-variable-recurrence/commit/fc8f4888) · [Science semantics](https://github.com/plumsirawit/learned-variable-recurrence/blob/7aa5954/reports/handoff/science_to_engineering/2026-12-23_reduction_handover_semantics.md) · [Reference handoff](EULER.md)
 
 **Recommendation to Swart and the director.** Keep the three L40S cards on Zahedi as the UZH fallback. Plan one independent fit per card for each of two paired seeds. Keep the same pinned eligible human Mathlib split and order across D8-42M, R-LN-42M and R-LN-21M. Use the straight-line recipe including verified nonterminal actions. Report closer-only results separately as a diagnostic if that becomes the only supported option. No dependence on Euler GPU capacity or Swart's B2 allocation. No go for principal execution today.
