@@ -25,6 +25,23 @@ RESTRICTION = re.compile(
 )
 
 
+# The pinned Mathlib header template explicitly grants Apache 2.0 on
+# the following line. Ignore only that one occurrence in the first notice.
+STANDARD = re.compile(
+    r"(?m)^Copyright [^\r\n]+ (?P<phrase>All rights reserved)\.\n"
+    r"Released under Apache 2\.0 license as described in the file LICENSE\.$"
+)
+
+
+def restricted(text, note):
+    standard = STANDARD.search(note)
+    offset = len(text) - len(text.lstrip())
+    allowed = None
+    if standard and text.startswith(note, offset):
+        allowed = tuple(offset + i for i in standard.span("phrase"))
+    return any(m.span() != allowed for m in RESTRICTION.finditer(text))
+
+
 def inputs():
     path = OUT / "range_source1.json"
     require(s.f.sha(path) == PIN)
@@ -115,7 +132,7 @@ def review():
                         for p in notices - {"LICENSE"}
                         if Path(p).parent in Path(path).parents
                     )
-                    if color == "GREEN" and (scoped or RESTRICTION.search(text)):
+                    if color == "GREEN" and (scoped or restricted(text, note)):
                         color, why = "YELLOW", "scope_or_restriction"
                     by_file[color] += 1
                     occurrences[color] += len(steps)
