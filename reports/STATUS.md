@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 03:54 CET: **Heartbeat (2026-12-23 03:54)**
+- B2 Phase I fine-tunes: 13 of 36 done, no errors.
+- They are running slower than projected (auxiliary-head arms are slower). The 4 h ticket (to about 06:15) will likely end with about 6–8 runs left.
+- Completed runs are kept. A second ticket will run only the remainder; runs in progress at the cut are lost (≤ 4 partial runs, about 0.3 GPU-h).
+- lr selection then runs as armed. No director or zahedi items for Science.
 - 2026-12-23 02:54 CET: **Heartbeat (2026-12-23 02:54)**
 - B2 Phase I fine-tunes: 6 of 36 done, no errors, 4 concurrent at about 18–23 min per run.
 - Projected finish about 05:30, inside the 4 h ticket (cap 06:15).
