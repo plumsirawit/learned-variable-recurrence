@@ -85,3 +85,7 @@ Run h9_requests on one core with 380 s timeout, 384 s service cap and 385 s rese
 ### 23 December 04:39 CET · Forward checkpoint
 
 [First slice](h9_prefix_a1.json) stopped cleanly at the dispatch boundary after 387.87 s, 2,716 charged CPU-s. Of 384 modules, 360 matched in full, 14 partially and 10 lacked supported headers. 1,042 matches in 1,097 submissions. The other 55 remain unresolved. No compiler errors or timeouts. Before starting the continuation, verified the plan, engine and traversal commitments, outcome digest and every saved module record against the aggregate, one additional charged CPU-s. The second slice reused 384 records and advanced to 396. Cumulative progress must be counted once across slices. A single traversal confers no admission.
+
+### 23 December 05:09 CET · Forward complete
+
+[Continuation](h9_prefix_a2.json) completed all 669 modules with 628 full matches, 23 partial files, 18 unsupported files and zero timeouts or compiler errors. All 1,790 issued requests matched among 1,894 submissions. Preserve 104 unsupported submissions and two earlier dependency holds. The second slice added 285 modules and 748 matches. Its 264.51 s cost 1,855 charged CPU-s. Both slices together cost 4,571 charged CPU-s over 652.38 active seconds. An additional one CPU-s rechecked the final summary, engine, request commitment, outcome digest, all 669 module receipts and totals before starting the reverse pass. No candidate changes from a single traversal.
