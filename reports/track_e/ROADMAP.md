@@ -1,3 +1,7 @@
+## 23 December · Programme I remains parked
+
+[Director a36cfc3](https://github.com/plumsirawit/learned-variable-recurrence/commit/a36cfc3) and [main ba6d1a3](https://github.com/plumsirawit/learned-variable-recurrence/commit/ba6d1a3). No Programme I preparation, data collection, code, pilots or runs without a fresh owner decision. Preserve the 24 December decision and existing limits. The private FormalMath v0.1 milestone is 25 December. The paired Programme C goal is 31 December, subject to launch approval.
+
 ## 22 December 2026 · Zahedi CPU allowance
 
 The owner raised the shared zahedi D2, E consumer and F ceiling from 100 to 220 cumulative CPU-hours. Review at 140, 180 and 220 hours against the [D2 ledger](https://github.com/plumsirawit/learned-variable-recurrence/blob/track-d2-zahedi/reports/track_d2/ledger.tsv). Account for parallel jobs together, including unsuccessful attempts. Use the D2 budget guard for new work. No change to the 32-core maximum, other limits, reservation, scheduler, STOPs or closed queues. No change to ribeiro.
