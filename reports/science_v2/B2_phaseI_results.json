@@ -199,7 +199,43 @@
    "G1": "PROMOTE"
   },
   "Cnosym": {
-   "complete": false
+   "complete": true,
+   "solves": {
+    "8": {
+     "1": 109.0,
+     "2": 109.5
+    },
+    "16": {
+     "1": 130.5,
+     "2": 124.5
+    },
+    "32": {
+     "1": 151.5,
+     "2": 141.0
+    }
+   },
+   "beyond_U": {
+    "1": 7.0,
+    "2": 9.5
+   },
+   "control": "Ax",
+   "delta": 9.25,
+   "delta_by_seed": {
+    "1": 14.0,
+    "2": 4.5
+   },
+   "delta_beyond": 0.5,
+   "ci90": [
+    0.5,
+    18.5
+   ],
+   "ci90_beyond": [
+    -3.5,
+    4.5
+   ],
+   "theorems_gained_mean": 36.5,
+   "theorems_lost_mean": 25.0,
+   "G1": "unresolved"
   },
   "E": {
    "complete": false

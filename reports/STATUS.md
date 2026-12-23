@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 17:55 CET: **(2026-12-23 17:55) B2 Phase I, frozen G1, 24/36:**
+- **C-nosym** (EI proofs restricted to theorems the symbolic control does not solve) vs A+x: **Δ +9.25** (seed 1 +14.0, seed 2 +4.5), 90% CI [0.5, 18.5]. Beyond-U Δ **+0.5**, CI [−3.5, 4.5].
+- The rule requires beyond ≥ +2, so **G1 is unresolved**. Its gain is almost entirely inside the symbolic-or-A0 union, like C (+9.5, beyond +3.0).
+- Ledger: eval ticket 9, 1.11 GPU-h; B2 cumulative 23.78.
+- **GPU now:** b2r-ft-s3 (A, A+x, B-samp, B-set fine-tunes on the seed-3 base). Next: pd-train-s1, then Phase I eval ticket 10 (E, D-traj).
 - 2026-12-23 17:24 CET: **(2026-12-23 17:24)**
 - **Replication base:** sv2c0_D4_lr0.001_s3 trained with the exact C0 spec. Final dev NLL per char 0.6126 (s1 0.6188, s2 0.6161); loss 0.487. b2r-base-s3 used 0.48 GPU-h, alone on the GPU.
 - **B2 Phase I:** evaluation ticket 9 running (C-nosym and E); 21/36 done. B2 cumulative 22.67 GPU-h.
