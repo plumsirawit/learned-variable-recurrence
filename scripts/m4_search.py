@@ -367,6 +367,18 @@ class Policy:
             goal = TG.with_premises(goal, names)
         if self.ptr:
             return self._sample_ptr(goal, k, temp, maxt)
+        if getattr(self, "kv", False) and self.m.struct is None:    # 23 Dec: opt-in KV-cached decoding (kv_decode.py)
+            import kv_decode as KV                                    # new runs only: not bit-identical under bf16
+            s, _ = TG.encode(goal, "", self.vocab)
+            rows, lps = KV.sample(self.m, s[:-1], k, temp, maxt, TG.EOS, self.dev)
+            res = {}
+            for row, l in zip(rows, lps):
+                t = "".join(self.inv.get(i, "?") for i in row[:row.index(TG.EOS)]) if TG.EOS in row else None
+                if self.tok is not None and TG.EOS in row:
+                    t = self.tok.decode(row[:row.index(TG.EOS)])
+                if t and t.strip() and (t not in res or res[t] < l):
+                    res[t] = l
+            return sorted(res.items(), key=lambda x: -x[1])
         with torch.no_grad():
             s, _ = TG.encode(goal, "", self.vocab)
             ids = torch.tensor([s[:-1]] * k, device=self.dev)
@@ -579,6 +591,7 @@ def main():
         q3 = (not rspec.get("td")) and bool(rspec.get("ptr")) and any(k.startswith("core.") for k in torch.load(Path(sp["policy"]) / "weights.pt", map_location="cpu"))  # Q3 PtrGen wraps TacGen as .core; R-tok TacGen(ptr) (chars or subword) does not
         if not rspec.get("td"):
             pol = PtrPolicy(sp["policy"], sp.get("device", "cuda")) if q3 else Policy(sp["policy"], sp.get("device", "cuda"), sp.get("r_test"))
+            pol.kv = bool(sp.get("kv", False))     # 23 Dec: opt-in KV-cached decoding; default off (frozen runs unchanged)
         if sp.get("policy2"):                  # S2a portfolio: k1 from policy, k - k1 from policy2
             pol = MixPolicy(pol, Policy(sp["policy2"], sp.get("device", "cuda")), sp.get("k1", sp.get("k", 8) // 2))
         if sp.get("oracle"):                   # diagnostic only: gold premises of the human proof put first
