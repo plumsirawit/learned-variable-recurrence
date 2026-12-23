@@ -103,6 +103,11 @@ def snapshot():
         if (native87.PRIVATE / f"cursorH9-DifferentialGeometry-{key[1]}.json").is_file():
             unit.update(h9_replay.observe(key))
         result["h9replay" + key] = unit
+    from . import h9_owner
+    unit = service("h9ownerg")
+    if (native87.PRIVATE / "cursorH9owner-DifferentialGeometry.json").is_file():
+        unit.update(h9_owner.observe("g"))
+    result["h9ownerg"] = unit
     from . import owner91
     for key in ("g", "n"):
         first = service("owner91" + key)
