@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 01:27 CET: **B2 (2026-12-23 01:27)**
+- With the pilots: 11,087 train theorems searched; 2,100 have a verified proof, 1,039 of them beyond symbolic. 1,875 states have ≥ 2 verified positives.
+- Both G0 thresholds (1,000 and 500) are met, so all arms stay.
+- The main collection cost 4.45 GPU-h; B2 total is 8.35 of 120.
+- The extractor now re-serializes search goals to the training single-newline format, which is exact.
+- Report: reports/science_v2/B2_collection.md
+- Next: freeze the Phase I preregistration before any fine-tune.
 - 2026-12-23 01:25 CET: **B2 (2026-12-23 01:25).** Symbolic control (portfolio + grind, CPU 2.52 core-h, B2 budget) on the 10,631-theorem collection pool:
 - symbolic solves 1,178; D4 collection solves 1,996; union 2,161.
 - 983 proofs are model-only, i.e. beyond-symbolic training signal; 165 are symbolic-only.
