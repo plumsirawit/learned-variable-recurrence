@@ -586,6 +586,8 @@ def main():
     if sp.get("policy"):
         rspec = json.loads((Path(sp["policy"]) / "result.json").read_text())["spec"]
         import torch
+        if rspec.get("pd"):                    # Programme D pilot (23 Dec): register the mom/inj families
+            import pd_tacgen  # noqa: F401
         if rspec.get("td"):                    # Science v2 B1: Track D checkpoint via a stub run dir
             pol = TDPolicy(rspec["td"], sp.get("device", "cuda"))
         q3 = (not rspec.get("td")) and bool(rspec.get("ptr")) and any(k.startswith("core.") for k in torch.load(Path(sp["policy"]) / "weights.pt", map_location="cpu"))  # Q3 PtrGen wraps TacGen as .core; R-tok TacGen(ptr) (chars or subword) does not
