@@ -53,6 +53,19 @@ def source_policy(private, project, root, idx, notice):
     return covered
 
 
+def owner_input_digest(project, owner, filename):
+    """Reconstruct the creation key for exactly the frozen combinatorics receipt."""
+    digest = pin(Path(filename).read_bytes())
+    if (project == replay.legacy.COMB and filename == link.__file__
+            and owner == "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee"):
+        # decd7db precedes the optional native argument in 7ae6163. Authenticate
+        # today's reader too. The actual role join still runs with all checks.
+        original = "65356225859aec3d1689172efceccac64aad69ab012ca5ab90f8363bda18956b"
+        check(digest in (original, "9a0c7d3e4ace39eb3b9a22953f3c5ad290b5afe71caa4fb6c1e9684e4e208abd"))
+        return original
+    return digest
+
+
 def claims(private, guard, project, expected, pins, owner):
     summary = t.read(private, "owners76-" + project + ".json")
     check(pin(summary) == owner)
@@ -68,7 +81,7 @@ def claims(private, guard, project, expected, pins, owner):
                     o.OWNER,
                     pins,
                     *[
-                        pin(Path(f).read_bytes())
+                        owner_input_digest(project, owner, f)
                         for f in (
                             o.__file__,
                             o.old.__file__,

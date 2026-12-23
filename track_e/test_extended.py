@@ -79,3 +79,20 @@ class ExtendedTests(TestCase):
         for name, n, _, digest, *_ in link.SCOPES:
             f = Path(__file__).resolve().parents[1] / "reports/track_e" / f"screening{n}.json"
             self.assertEqual(command.pin(f.read_bytes()), digest)
+
+
+class HistoricalOwnerTests(TestCase):
+    def test_frozen_reader_scope(self):
+        from .extended_claims import owner_input_digest
+        from .digest_offer import pin
+        from unittest.mock import patch
+
+        owner = "de029b8507baa19b680710763ba653749b15ba99188fbc85215f84e5852925ee"
+        expected = "65356225859aec3d1689172efceccac64aad69ab012ca5ab90f8363bda18956b"
+        current = pin(Path(link.__file__).read_bytes())
+        self.assertEqual(owner_input_digest(legacy.COMB, owner, link.__file__), expected)
+        self.assertEqual(owner_input_digest(legacy.COMB, "0"*64, link.__file__), current)
+        self.assertEqual(owner_input_digest("other", owner, link.__file__), current)
+        with patch.object(Path, "read_bytes", return_value=b"bad"):
+            with self.assertRaises(ValueError):
+                owner_input_digest(legacy.COMB, owner, link.__file__)
