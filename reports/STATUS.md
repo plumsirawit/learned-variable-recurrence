@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 06:25 CET: **B2 Phase I (2026-12-23 06:25)**
+- 36 of 36 fine-tunes complete in one ticket, 4.16 GPU-h. B2 total: 12.61 of 120.
+- Dev NLL per character (diagnostic only, not a gate):
+  - human-only A: 0.621–0.628;
+  - arms with 25% collected data (A+x, B, C): 0.629–0.642, slightly higher, as expected from displacing human pairs;
+  - auxiliary-head arms (D, E): equal to A.
+  - lr 1e-4 has lower NLL than 3e-4 in every arm and seed.
+- The lr-selection ticket is running (36 checkpoints × 200 train-panel theorems at 8 expansions), with no errors so far.
+- The dev evaluation follows after the frozen selection rule is applied.
 - 2026-12-23 05:55 CET: **Update (2026-12-23 05:55)**
 - zahedi verified the trace delivery independently: 8,743 modules, 3,760 byte-identical to their cache, 4,983 new.
 - Science removed the 77 MB shared-home exchange copy it had created; the originals remain on swart scratch.
