@@ -44,6 +44,12 @@ In our [proof search implementation](scripts/m4_search.py), a neural network pro
 
 Our long-term goal is an open-weight Lean prover with roughly one billion parameters. The experiments here investigate which ideas are worth scaling. The model and dataset are still in development.
 
+## Join us
+
+We're inviting volunteer collaborators for January 2027. Choose a starting track, bring a question and work across tracks as your interests evolve. [Explore the three roles and apply](https://plumsirawit.github.io/learned-variable-recurrence/join/).
+
+[Contributing](CONTRIBUTING.md) · [Research roadmap](RESEARCH_ROADMAP.md) · [Governance](GOVERNANCE.md) · [Authorship and credit](AUTHORSHIP.md)
+
 ## Reproducing the research
 
 Sirawit sets the research questions and reviews the findings. Claude and Codex assist with implementation, experiments and analysis. We preserve the [original protocol](LVR_AUTORESEARCH.md) alongside [amendments](reports/preregistration.md) and an [evaluation history](reports/science_v2/exposure_register.md). The [research reports](reports/) and [working notes](reports/STATUS.md) include negative and inconclusive results.
