@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 18:24 CET: **(2026-12-23 18:24)**
+- **B2 replication:** the 4 seed-3 fine-tunes are done (b2r-ft-s3, 0.34 GPU-h). Dev NLL per char: A 0.6183, A+x 0.6305, B-samp 0.6258, B-set 0.6248, the same ordering as s1/s2. Their 8 evaluations are queued (b2r-eval). B2 cumulative 24.12.
+- **Programme D:** pd-train-s1 is running (MOM and INJ, seed 1). The first checkpoint passed, including the fixed greedy-evaluation path.
+  - Step-5,000 dev NLL per char: MOM 0.7876, INJ 0.7806, RLN s1 0.7929 (reference log).
+  - ETA about 2.1 h per wave.
+- **Queue:** Phase I eval ticket 10, b2r-eval, then pd-train-s2 when the s1 wave finishes.
+- No new director commits.
 - 2026-12-23 17:55 CET: **(2026-12-23 17:55) B2 Phase I, frozen G1, 24/36:**
 - **C-nosym** (EI proofs restricted to theorems the symbolic control does not solve) vs A+x: **Δ +9.25** (seed 1 +14.0, seed 2 +4.5), 90% CI [0.5, 18.5]. Beyond-U Δ **+0.5**, CI [−3.5, 4.5].
 - The rule requires beyond ≥ +2, so **G1 is unresolved**. Its gain is almost entirely inside the symbolic-or-A0 union, like C (+9.5, beyond +3.0).
