@@ -137,3 +137,12 @@ Nothing else changes.
   - The partial results of the first launch (all from checkpoint A s1) are discarded unread for selection.
 - **Trade-off:** 20 files cover less of Mathlib than 195. For a two-way lr choice under a shared rule, this is
   acceptable. The panel's coverage is reported.
+
+### Amendment 1, operational note (2026-12-23 07:55)
+
+- In the first evaluation ticket, 81 processes at about 550–670 MiB each overfilled the 44.5 GiB GPU, and 6 shards
+  died of OOM.
+- Later tickets use **20 shards per evaluation** (60 processes).
+- Dead shards are re-run whole with identical arguments (`scripts/b2_eval_r.sh`). Seeded per theorem, so the
+  results equal an uninterrupted run. Partial outputs are kept aside, not merged.
+- Shard count does not affect outcomes (amendment 1). No dev outcome has been analysed.

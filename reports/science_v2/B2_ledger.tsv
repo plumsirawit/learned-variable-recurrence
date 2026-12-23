@@ -12,4 +12,6 @@ date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
 2026-12-23 06:24	Phase I	ticket b2-phase1-ft 02:12:52-06:22:29 (36/36 fine-tunes, 4 concurrent)	4.16	-	12.61	dev NLL logged per run; first-try row was 0.10, true 0.07
 2026-12-23 06:24	Phase I	ticket b2-phase1-sel acquired ~06:23 (lr selection, 36 x 200 thms at 8 exp)	-	-	12.61	superseded (stopped, see next rows)
 2026-12-23 06:31	Phase I	ticket b2-phase1-sel try 1 06:23:10-06:27:02 (195-file panel; stopped, amendment 2)	0.06	-	12.67	discarded
-2026-12-23 06:31	Phase I	ticket b2-phase1-sel acquired 06:27:46 (panel 2: 20 files x 10)	-	-	12.67	running, about 77 min projected
+2026-12-23 06:31	Phase I	ticket b2-phase1-sel acquired 06:27:46 (panel 2: 20 files x 10)	-	-	12.67	see next row
+2026-12-23 07:54	Phase I	ticket b2-phase1-sel 06:27:46-07:38:58 (36 x 192 thms, 8 exp)	1.19	-	13.86	lr picks: 1e-4 for A, A+x, B-samp, B-set; 3e-4 for C, C-nosym, E, D-traj, D-min
+2026-12-23 07:54	Phase I	evaluation ticket 1 acquired 07:38:58 (A: 3 of 4 runs)	-	-	13.86	running
