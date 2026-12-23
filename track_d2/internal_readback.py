@@ -29,7 +29,16 @@ def readback(manifest, archive, batch, expected, check):
     summary = m["summary"]
     roles = ("source", "whole", "segment")
     names = {"lineage.json", "tokenizer.json", *(k + ".jsonl" for k in roles)}
-    require(summary["scope"] == "internal-local-staging-only")
+    require(
+        (
+            batch.startswith("FM01-Z-INTERNAL-")
+            and summary["scope"] == "internal-local-staging-only"
+        )
+        or (
+            batch.startswith("FM01-Z-WIDE-")
+            and summary["scope"] == "private-internal-review-only"
+        )
+    )
     data = {}
     with ZipFile(BytesIO(archive)) as z:
         require(z.namelist() == sorted(names) == [v["path"] for v in m["members"]])
@@ -89,3 +98,56 @@ def readback(manifest, archive, batch, expected, check):
     )
     check()
     return counts
+
+
+def overlap(
+    review_manifest,
+    review_zip,
+    expected_review,
+    internal_manifest,
+    internal_zip,
+    expected_internal,
+    check,
+):
+    """Measure exact H1 membership without granting a role or copying any records."""
+    check()
+    require(
+        digest(review_manifest) == expected_review
+        and digest(internal_manifest) == expected_internal
+    )
+    review, internal = map(json.loads, (review_manifest, internal_manifest))
+    for m, z in [(review, review_zip), (internal, internal_zip)]:
+        (obj,) = m["files"]
+        require(obj["bytes"] == len(z) and obj["sha256"] == digest(z))
+        require(m["training"] is False and m["release"] is False and not m["uses"])
+    require(review["summary"]["tokenizer"] == internal["summary"]["tokenizer"])
+    pairs = {}
+    with ZipFile(BytesIO(review_zip)) as arc:
+        frozen = arc.read("review/manifest.json")
+        require(digest(frozen) == review["summary"]["review_manifest"])
+        for path in json.loads(frozen)["data_files"]["train"]:
+            for line in arc.read("review/" + path).splitlines():
+                row = json.loads(line)
+                x, y = row["statement"], row["proof"]
+                key = digest((x + y).encode())
+                require(key not in pairs)
+                pairs[key] = (x, y)
+    require(len(pairs) == 1289)
+    result = {}
+    with ZipFile(BytesIO(internal_zip)) as arc:
+        for role in ("source", "whole"):
+            check()
+            matched = set()
+            for line in arc.open(role + ".jsonl"):
+                _, k, uid, a, b = json.loads(line)
+                require(k == role)
+                if uid in pairs:
+                    x, y = pairs[uid]
+                    require(
+                        uid not in matched
+                        and (a, b) == ((x + y, "") if k == "source" else (x, y))
+                    )
+                    matched.add(uid)
+            result[role] = len(matched)
+    check()
+    return result

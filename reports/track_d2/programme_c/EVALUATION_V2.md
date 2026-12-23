@@ -366,3 +366,13 @@ The 12 workers and readback charged 2,003 CPU-s, about 0.54 CPU-s per distinct l
 ### 23 December · 3,200 modules
 
 [Ranges 52–63](range_readback52_1.json) cost 1,835 CPU-s through automatic readback. All 12 checksums and counters match. Of 600 modules, 325 reached replay. 2,248 matching blocks yielded 3,698 matched step occurrences and 3,694 distinct literal pairs. Hold 154 blocks with differences or errors. [Third recount](range_union3.json) cost one CPU-s. Across all 3,200 modules, 11,719 matching blocks gave 20,128 steps and 20,094 distinct literal pairs after 34 within-group repeats. There were no exact cross-group repeats. No grant follows from this count.
+
+### 23 December · 4,400 modules
+
+[Ranges 64–75](range_readback64_1.json) and [76–87](range_readback76_1.json) ran on disjoint physical cores. All 24 receipts matched the independent counters and hashes. The groups reached replay on 329 and 298 of 600 modules and produced 2,208 and 1,955 exact blocks respectively. Hold 163 and 160 other blocks. The 3,852 and 3,389 matched step occurrences correspond to 3,846 and 3,380 distinct pairs within groups. Charges through readback were 1,891 and 1,759 CPU-s.
+
+[Fourth cumulative recount](range_union4.json) cost one CPU-s. Across 4,400 modules and 15,882 exact blocks there are 27,369 matched step occurrences. Subtract 49 repeated occurrences within groups and the first exact cross-group repeat, leaving 27,319 distinct literal pairs before eligibility. Keep the overlap together for subsequent split assignment. Zero grants.
+
+### 23 December · 5,600 modules
+
+[Ranges 88–99](range_readback88_1.json) yielded 2,648 exact blocks and 4,443 step occurrences for 4,439 distinct literal pairs. Hold 165 blocks. Charge 1,974 CPU-s. [Ranges 100–111](range_readback100_1.json) yielded 2,433 exact blocks and 4,239 step occurrences for 4,224 distinct literal pairs. Hold 175 blocks. Charge 2,037 CPU-s. Both groups completed all 600 modules and receipt reconciliation. [Fifth cumulative recount](range_union5.json) cost one CPU-s. There are 20,963 matched blocks, 36,051 occurrences, 68 repeats within groups and two across groups, leaving 35,981 distinct literal pairs before admission. This measures only the current simple-block route and does not estimate full human supervision availability.

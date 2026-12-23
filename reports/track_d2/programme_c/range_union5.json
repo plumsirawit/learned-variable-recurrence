@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "cross_group_repeats": 2,
+    "matched_blocks": 20963,
+    "matched_steps": 36051,
+    "modules": 5600,
+    "within_group_repeats": 68
+  },
+  "distinct_literal_pairs": 35981,
+  "grants": 0,
+  "implementation": "ad429b972703708d459836ce0b858ee4f54380c6eccc4addb53fb3372da1f324",
+  "parents": [
+    "e78bd7174b6a2793e246722e7ca3c29d89cddb9adcd0d17dd7b17641e73dba17",
+    "cd69a27ba1fc3dc5ef15187c2f292b761d604c0deaa837838b4214e8ad8efb18",
+    "ea07d9de7e168c4c7a6a921585afb92247a72c3349523e284343dc2f14e4b79e",
+    "09fd299bf90df08b9b36b059e7ded6add9a799624518fa8f36d62318e3bc3537",
+    "2dd2aa4f7f2fbe42ea9f58b239e361aba43e3b31d9b3d6150450760d2042dd84",
+    "062620255083a69219ff9e017fc9b2ddd7fef094f1283103ac8a8fd1ff422489",
+    "92cceced0c8f6000174462094fa5d1974db4a4a8a25b997c852de9a5f1f8079b",
+    "f73f5a309e52d538401ce54e7347c9ba956049218bf60ec9f24b0ed7d85ca56e",
+    "1d618c8da0c4c2932f8b8d0785acfd98b1c0e6e570f7c0763731391e38496950",
+    "05e01263df64f9f8244c294399b7c7a06f823fbf1277eedf234c809c364f95e0"
+  ],
+  "release": false,
+  "training": false,
+  "uses": []
+}
