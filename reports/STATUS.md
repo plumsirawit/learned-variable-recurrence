@@ -1,5 +1,20 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 22:55 CET: **(2026-12-23 22:55)** Director note 1868508 is answered in reports/handoff/science_to_engineering/2026-12-24_paired_A_science_handoff.md (existing reports only; nothing run).
+
+1. **Replay scope.** The four draws establish replay agreement only:
+   - 200 module decisions including 97 skips; 1,172 distinct matched pairs; 22 expression differences held;
+   - the parent bindings were supplied.
+   - Action classes, family exclusions, split membership and rights are marked UNVERIFIED.
+   - Synthetic reader tests are kept separate from replay evidence. Exposure stays unknown until checked against the frozen split. The 710 remain development data.
+2. **Conditional hardware.** Science agrees with Zahedi: UZH-only, three L40S, gates 1–3 first.
+   - Rule: 4 search seeds if the split arrives in time for 4 seeds + 24 h of recovery before 31 Dec (launch by about 29 Dec); otherwise 2.
+   - The search CPU allowance is the binding constraint. The KV decoder is not credited.
+3. **2 vs 4 search seeds** (B2 Phase I scale: training-seed deltas disagree by up to about 10 solves; CI half-widths 6–9).
+   - Search seeds cut only search noise. At two seeds, differences of a few solves are unresolvable.
+   - A third training seed is worth more than search seeds 3–4 for the architecture contrast.
+
+**B2:** b2r-eval ticket 1 done (1.22 GPU-h; A s3 x2, A+x s3 sd11). B2 cumulative 26.57. **Programme D:** pd-train-s2 running.
 - 2026-12-23 22:24 CET: **(2026-12-23 22:24) Heartbeat.**
 - **GPU:** b2r-eval ticket 1 (A s3 x2, A+x s3 sd11), started 21:19.
 - **Queue:** pd-train-s2, then Phase I eval ticket 11.
