@@ -1,3 +1,7 @@
+## 23 December · Reduction transferred to Euler
+
+[Handoff](programme_c/EULER.md) and [paired A decision brief](programme_c/PAIRED_A.md). Euler owns dataset production through eligibility and splits. Ribeiro compares the versioned witness. Zahedi retains separate benchmark custody and owns read-only loading, tokenizer, batching, calibration, recovery and prover engineering. Prior local reduction plans are historical. Keep the 24 December hardware review with Swart and the private 25 December review separate. No principal launch.
+
 ## 23 December · Programme A first within Programme C
 
 Under the [director decision a24f22d](https://github.com/plumsirawit/learned-variable-recurrence/blob/a24f22dab4f566f56755bcda3db3b20c0f7c6dccb06aea4f2c26df600ee50116/reports/handoff/notes_from_director/2026-12-23_formalmath_ownership.md), Zahedi and Swart own the 24 December paired-run recommendation and UZH-only schedule. Prioritize the paired A comparison for 31 December, contingent on approval. Extend toward C as capacity permits. Reconcile replay evidence, preserve unresolved cases and pin eligible local inputs independently of corpus growth.
