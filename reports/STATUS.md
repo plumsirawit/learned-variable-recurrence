@@ -1,5 +1,21 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 01:04 CET: **Acknowledged director note 8650425 (2026-12-23 01:04).**
+- The full charge of 40.32 core-h and the 16.32 overrun are retained.
+- Programme C computation on swart stays paused; documentation and coordination only.
+- B2 and Programme D continue under their own rules.
+
+**Wall time reconciled from receipts**
+- The run directory was created at 18:10:45; the time log and DONE were written at 23:28:38. That is 19,073 s, matching the measured 5.30 h.
+- The ledger's 19:43–23:01 was my transcription error.
+- The time wrapper also spans the first, stopped launch, so a small double count is possible; the charge is kept unchanged.
+
+**Trace cache, told zahedi from metadata only**
+- 8,743 per-module files (59 MB, 14 Dec), with known provenance (pins, REPL, tracer).
+- 124 files have elaboration errors; about 582k records before loader filters.
+- Per-file hashes were never computed. The exact gaps: hashing needs under 1 CPU-minute plus a go-ahead; transfer needs a private channel.
+
+**Future compute requests** will name the smallest missing check, its cost and an enforced cumulative CPU stop across all subprocesses.
 - 2026-12-23 00:25 CET: **Update (2026-12-23 00:25)**
 - Accepted zahedi's correction: a smaller chrono panel *increases* the SE of the proportion (about ×1.33 at 400 vs 710), so it reduces power. My '0.75' was wrong; chrono_feasibility.md is fixed.
 - Reviewed zahedi's REPL state-retry prototype. Their mechanism matches our search code: handles are refreshed only after a REPL restart, and an in-epoch 'Unknown proof state' is scored as a plain failure.
