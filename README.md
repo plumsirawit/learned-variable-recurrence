@@ -15,4 +15,8 @@ The trefoil is a procedural illustration drawn in Canvas. Rotation starts automa
 
 ## Join Us
 
-The [recruitment page](join/index.html) is served at `/learned-variable-recurrence/join/`. Each track has a direct email link. The optional form prepares a local email draft. Sending happens in the applicant’s mail app. Keep form data out of URLs sent to the site, storage and logs. Test the mobile menu, theme, three recipients and subjects, character encoding, copy fallback and JavaScript-free email links when editing the page.
+The [recruitment page](join/index.html) posts applications to Web3Forms with JavaScript. Each track link selects the track and moves to the form. The original email links remain available when JavaScript is disabled.
+
+The form access key is a public submission identifier. Keep account credentials, inbox contents and applicant data out of the repository. The verified destination and retention period are managed in the Web3Forms dashboard. Review those settings before changing the form owner.
+
+For local checks, mock the submission endpoint before submitting. Test track selection, required fields, email and link validation, the spam trap, duplicate clicks, successful submission and failures. A failed or unconfirmed request should preserve all answers. Avoid logging application data or sending test applications to the real inbox.

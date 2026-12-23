@@ -1,66 +1,102 @@
 'use strict';
 (() => {
-  const form = document.getElementById('draft');
+  const form = document.getElementById('apply');
+  const answers = document.getElementById('answers');
   const track = document.getElementById('track');
   const applicant = document.getElementById('applicant');
-  const intro = document.getElementById('intro');
+  const send = document.getElementById('send');
   const status = document.getElementById('response');
-  const manual = document.getElementById('manual');
-  const message = document.getElementById('message');
-  const address = 'work@sirawit.space';
+  const fallback = document.getElementById('fallback');
+  const section = document.getElementById('application');
+  const check = form.elements.namedItem('botcheck');
+  const defaultLabel = send.firstChild.textContent;
+  let state = 'ready';
 
-  function resetFeedback() {
-    status.textContent = '';
-    manual.hidden = true;
-    message.value = '';
+  function feedback(next, text) {
+    state = next;
+    status.dataset.state = next;
+    status.textContent = text;
+    fallback.hidden = next !== 'error';
+    if (next === 'error' || next === 'sent') status.focus();
   }
 
-  function draft() {
-    applicant.setCustomValidity(applicant.value.trim() ? '' : 'Please add your name.');
-    intro.setCustomValidity(intro.value.trim() ? '' : 'Please add a short introduction.');
+  function validateText(field) {
+    field.setCustomValidity(field.value.trim() ? '' : 'Please enter a few words.');
+  }
+
+  for (const field of form.querySelectorAll('textarea, #applicant')) {
+    field.addEventListener('input', () => validateText(field));
+  }
+  form.addEventListener('input', () => {
+    if (state === 'error') feedback('ready', '');
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (state === 'sending' || state === 'sent' || check.checked) return;
+    for (const field of form.querySelectorAll('textarea, #applicant')) validateText(field);
     if (!form.reportValidity()) return;
-    const subject = 'LVR application — ' + track.value;
-    const body = ['Hi Sirawit,', '', intro.value.trim(), '', applicant.value.trim()]
-      .join('\n').replace(/\r?\n/g, '\r\n');
-    return {subject, body};
-  }
 
-  form.addEventListener('input', e => {
-    e.target.setCustomValidity('');
-    resetFeedback();
-  });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const data = draft();
-    if (!data) return;
-    resetFeedback();
-    status.textContent = 'Send the draft in your email app. If it didn’t open or the text is incomplete, use Copy draft.';
-    window.location.href = 'mailto:' + address + '?subject=' + encodeURIComponent(data.subject)
-      + '&body=' + encodeURIComponent(data.body);
-  });
-  document.getElementById('copy').addEventListener('click', async () => {
-    const data = draft();
-    if (!data) return;
-    resetFeedback();
-    const text = ['To: ' + address, 'Subject: ' + data.subject, '', data.body].join('\r\n');
+    // Build the payload before disabling the fieldset. Never log applicant data.
+    const data = Object.fromEntries(new FormData(form));
+    for (const key of Object.keys(data)) data[key] = data[key].trim();
+    data.subject = 'LVR application — ' + track.value;
+    data.from_name = 'LVR Research';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    feedback('sending', 'Sending your application…');
+    answers.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    send.firstChild.textContent = 'Sending…';
+
     try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = 'Draft copied. Paste it into your mail app and send it to ' + address + '.';
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        credentials: 'omit',
+        redirect: 'error',
+        body: JSON.stringify(data),
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        feedback('error', response.status === 429
+          ? 'Too many requests. Please wait a few minutes or apply by email. Your answers are still here.'
+          : 'We couldn’t submit your application. Your answers are still here. Please try again or apply by email.');
+        return;
+      }
+      const result = await response.json();
+      if (result.success !== true) {
+        feedback('error', 'We couldn’t confirm submission. Check your answers and try again, or apply by email.');
+        return;
+      }
+
+      form.reset();
+      form.hidden = true;
+      feedback('sent', 'Thank you! Your application has been submitted. Sirawit will review it and can reply to the email address you provided.');
     } catch {
-      manual.hidden = false;
-      message.value = text;
-      message.focus();
-      message.select();
-      status.textContent = 'Copy the selected text and send it to ' + address + '.';
+      feedback('error', 'We couldn’t confirm whether your application arrived. Your answers are still here. Check your connection or contact Sirawit by email.');
+    } finally {
+      clearTimeout(timer);
+      form.removeAttribute('aria-busy');
+      answers.disabled = false;
+      send.firstChild.textContent = defaultLabel;
     }
   });
+
+  // Until the form is ready, the original links open track-specific email drafts.
   form.hidden = false;
   for (const link of document.querySelectorAll('[data-track]')) {
-    link.addEventListener('click', () => {
+    link.href = '#application';
+    link.querySelector('span').textContent = '↓';
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      if (state === 'sending' || state === 'sent') {
+        status.focus();
+        return;
+      }
       track.value = link.dataset.track;
-      resetFeedback();
-      applicant.focus({preventScroll:true});
+      section.scrollIntoView({block: 'start'});
+      (applicant.value ? track : applicant).focus({preventScroll: true});
     });
-    link.hidden = false;
   }
 })();
