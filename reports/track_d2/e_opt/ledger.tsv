@@ -121,3 +121,5 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-23T03:12:58+00:00	eo_shardinspect1	0.06	1	0	completed, 1-core ceiling rounded up
 2026-12-23T03:13:08+00:00	eo_shardinspect2	0.06	1	0	completed, 1-core ceiling rounded up
 2026-12-23T03:13:59+00:00	eo_shardcapacity1	22.71	23	0	completed, 1-core ceiling rounded up
+2026-12-23T03:18:23+00:00	eo_h9prefixa	387.87	2716	0	completed, 7-core ceiling rounded up
+2026-12-23T03:38:56+00:00	eo_prefixaudita1	0.06	1	0	completed, 1-core ceiling rounded up
