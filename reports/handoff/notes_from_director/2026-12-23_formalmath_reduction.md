@@ -1,5 +1,7 @@
 # Euler takes over training data preparation
 
+> **[24 December amendment](2026-12-24_v01_and_prover.md).** The new v0.1 deadline, mixed-source scope and 350,000-pair minimum supersede the earlier targets below. Reduction ownership stays with Euler.
+
 23 December 2026 · Sirawit’s decision · Effective immediately
 
 This changes [who prepares the data](2026-12-23_formalmath_ownership.md), including unfinished preparation for Programme A within C. The reference implementation stays available on Zahedi. Euler owns the work from now on. The comparison below determines when the first new export can be used.

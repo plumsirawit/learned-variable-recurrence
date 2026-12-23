@@ -1,5 +1,7 @@
 # Programme C protocol and preregistration (DRAFT 1, 22 Dec 2026)
 
+> **[24 December amendment](../../handoff/notes_from_director/2026-12-24_v01_and_prover.md).** A through C use the same frozen v0.1 formal Lean split, regardless of creator. Full A requires at least 350,000 distinct eligible pairs after reduction. Recompute the draft’s data, exposure and cost assumptions before protocol freeze.
+
 > **22 December owner amendment · [Programme C evaluation v2](../../handoff/notes_from_director/2026-12-22_programme_c_evaluation.md).** Historical Mathlib reservations and the fixed 710-problem endpoint below are superseded for Programme C. Recount the full eligible snapshot and assess a chronological panel before freeze. Keep miniF2F and PutnamBench quarantined.
 
 **Status: DRAFT, not frozen.**
