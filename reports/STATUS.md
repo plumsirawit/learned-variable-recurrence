@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 15:25 CET: **(2026-12-23 15:25)** Full S3 search on CPU (fp32), with the cached decoder off vs on: root candidates, candidate counts and outcomes are identical; per-theorem search time is 25–39× lower (216.8 → 8.5 s, 475 → 12.3 s).
+- On GPU bf16 it is not bit-identical, so it is for new experiments only, after a GPU parity check.
+- Report: reports/science_v2/kv_decode_validation.md
+- B2: Phase I evaluation 18/36; replication's seed-3 base is next in the GPU queue.
 - 2026-12-23 15:22 CET: **Owner direction (2026-12-23 15:22, in session):** low priority only means the director can focus elsewhere. Swart is fully reserved through 31 Dec, and Science runs should push compute as far as they usefully can.
 
 **Actions**
