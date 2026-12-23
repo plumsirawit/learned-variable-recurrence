@@ -18,3 +18,5 @@ date	item	cpu_core_h	cum
 # - The single time wrapper therefore spans the first, stopped launch (row "first launch", 0.60 core-h) as well.
 #   39.27 may include some of that 0.60 (possible double count). Per the director, the full charge of 40.32 core-h
 #   and the 16.32 overrun are retained unchanged.
+2026-12-23 05:33	trace hashing + private handoff (owner one-off approval: <=180 CPU-s incl. retries, 1 core, 180 s wall; single process, prlimit --cpu=170, timeout 180, taskset 1 core)	0.0008	40.32
+# cumulative stays 40.32 core-h after rounding (2.82 CPU-s); the overrun is unchanged; all other Programme C computation remains paused
