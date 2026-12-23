@@ -1,0 +1,40 @@
+{
+  "cached": 0,
+  "commitment": "b74d650f508fc629836a04a8dab3f92229000486e8285eb3cff34d5be5fff0f1",
+  "complete": 50,
+  "counts": {
+    "directive_hold": 3,
+    "error": 2,
+    "expression_differs": 8,
+    "match": 119
+  },
+  "engine": "613c84a900a9c4c9b2f0c301b1ad55518878846239138ba7ac9f6495b8d4ab10",
+  "finished": true,
+  "grants": 0,
+  "implementation": "e0fa0b83f58a46d147faefe2442baa46ecd5043f6e91c1f6c58901a5fa0b0762",
+  "lane": 147,
+  "lexical_steps": 203,
+  "modules": {
+    "directive_hold": 1,
+    "no_binding": 12,
+    "no_simple_block": 12,
+    "submitted": 25
+  },
+  "pairs": "9386b055134813c35210aa20bf2b803764dc3ba526e73d25ca2f1902448066e1",
+  "parent": "b4a71f089d790003bfe413072a70b98295e0f63614a658254b665303b3342562",
+  "prior": "e78bd7174b6a2793e246722e7ca3c29d89cddb9adcd0d17dd7b17641e73dba17",
+  "prior_sample_modules": 0,
+  "release": false,
+  "scheduled": 50,
+  "selected": "7f3aea2edd2b9dbe6e48e0edcec4393a46403671c0b5399c7428c89380256dec",
+  "steps": {
+    "directive_hold": 5,
+    "error": 2,
+    "expression_differs": 12,
+    "match": 203
+  },
+  "surfaces": "b10d986a3914ead5f3fb1f36ae7090d62ad32c5c62c353c9534070a41e36a841",
+  "training": false,
+  "unique": 201,
+  "uses": []
+}

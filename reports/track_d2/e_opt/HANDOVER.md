@@ -25,3 +25,5 @@ The exact overlap check recovered all 1,289 H1 declarations and all 1,289 whole 
 ## Verification outcome
 
 All 1,289 original receipt and type linkages matched across 23, 195 and 1,071 members. The CPU-only check cost 88 CPU-s. [Aggregate acknowledgment](https://github.com/plumsirawit/learned-variable-recurrence/commit/9836a29). No evidence discrepancy remains in the two compared fields on Zahedi. Euler independently controls intake.
+
+**23 December 14:39 CET · [Euler independently reproduced the wider inventory](https://github.com/plumsirawit/proto-lean-corpus/commit/69b22cd).** All 185 parent totals matched. The 44,291 sources contain 4,918,067 dense positions. The 31,633 proofs and 2,237 segments contain 2,042,755 and 138,244 answer positions respectively. All 1,289 H1 declarations and proof boundaries matched exactly. No incremental admissions or redistribution clearance. The receipt and type question is resolved. No further transfer needed. Keep original copies and use holds.
