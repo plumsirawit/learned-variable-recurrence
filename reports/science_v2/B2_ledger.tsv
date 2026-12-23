@@ -16,3 +16,4 @@ date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
 2026-12-23 07:54	Phase I	ticket b2-phase1-sel 06:27:46-07:38:58 (36 x 192 thms, 8 exp)	1.19	-	13.86	lr picks: 1e-4 for A, A+x, B-samp, B-set; 3e-4 for C, C-nosym, E, D-traj, D-min
 2026-12-23 07:54	Phase I	evaluation ticket 1 acquired 07:38:58 (A: 3 of 4 runs)	-	-	13.86	see next row
 2026-12-23 09:25	Phase I	eval tickets 1-2: 07:38:58-08:50:32 (A x3, 6 OOM shards) + 08:51:32-09:11:09 (repair of 6 shards)	1.52	-	15.38	A s1 sd11, A s1 sd12, A s2 sd11 complete (710 unique each)
+2026-12-23 10:24	Phase I	eval ticket 3 09:11:09-10:24:21 (A s2 sd12, A+x s1 sd11/sd12)	1.22	-	16.60	6/36 evaluations complete
