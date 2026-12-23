@@ -1,0 +1,50 @@
+{
+  "blocks": {
+    "directive_hold": 17,
+    "error": 7,
+    "expression_differs": 75,
+    "incomplete": 1,
+    "match": 2111,
+    "replay_post": 1,
+    "trace": 12
+  },
+  "complete": 600,
+  "engine": "613c84a900a9c4c9b2f0c301b1ad55518878846239138ba7ac9f6495b8d4ab10",
+  "grants": 0,
+  "implementation": "03a345481abe68d25c5613800700d8bb3ec7e224d6f0f993f55090f118032c7e",
+  "lexical_pairs": 3664,
+  "modules": {
+    "directive_hold": 2,
+    "no_binding": 170,
+    "no_simple_block": 84,
+    "submitted": 336,
+    "trace_error": 8
+  },
+  "receipts": {
+    "16": "77ed6344eb779965e35fd513d0da45e5f8f292a9edbdc2e99f68d1ad832ee8dc",
+    "17": "2e8257af95f464ce90378ffbbe4327eb8608664389db98f4fe42cc9ae3b1c172",
+    "18": "55f82178bd4180af6d749b7ad8c9a3f2c6cdce60a0590b854af20e66461abb89",
+    "19": "ec899a7b624e3172d34e8923739cf0939412821879b5a0b601a99dd4ac204d98",
+    "20": "ea56e63d06d20228766167be6c9c4e0be0c955b1689771347256ca612b148d1e",
+    "21": "21e2cc066124c05ce681191d682a3d4ebdddcbb9263262ded32bddd4f32241d0",
+    "22": "fb8c3ca3537784bebe6f7f12eaac8160fcdde501c8519420e93f2c2a7a28f930",
+    "23": "ac32828e09479520d034adb5b70ada9aaa4a6b717115602265e6a1398a5b9b6d",
+    "24": "5a6980e6600a719ec33c896080fa3bd9904fe7b20a66eb0d284e2a91a76cc24c",
+    "25": "6c6f80e2cdb469f86aa38e8e0dbe01e97940c617e32d17b28bece494a0f80296",
+    "26": "5eee72f3fabdf226cb8f5ce88455a60a46850b69e3f5d63e41a1be95240f525c",
+    "27": "f2ab3fd4db25c5e43eccf384a49f0a917b23bd465e5f83bdfe934432fa83b917"
+  },
+  "release": false,
+  "steps": {
+    "directive_hold": 49,
+    "error": 20,
+    "expression_differs": 106,
+    "incomplete": 2,
+    "match": 3666,
+    "replay_post": 1,
+    "trace": 35
+  },
+  "training": false,
+  "unique_pairs": 3664,
+  "uses": []
+}
