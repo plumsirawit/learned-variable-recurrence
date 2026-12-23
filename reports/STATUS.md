@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-23 19:24 CET: **(2026-12-23 19:24) Heartbeat.**
+- **Programme D:** pd-train-s1 at step 20,000/30,000, GPU 100%. Dev NLL per char: MOM 0.610, INJ 0.613. ETA about 40 min. The pilot's endpoints come from the depth sweep after training; these logged r = 3 values are not the endpoints.
+- **Queue:** Phase I eval ticket 10 (E, D-traj), then b2r-eval (seed-3 replication), then pd-train-s2.
+- No new director commits.
 - 2026-12-23 18:24 CET: **(2026-12-23 18:24)**
 - **B2 replication:** the 4 seed-3 fine-tunes are done (b2r-ft-s3, 0.34 GPU-h). Dev NLL per char: A 0.6183, A+x 0.6305, B-samp 0.6258, B-set 0.6248, the same ordering as s1/s2. Their 8 evaluations are queued (b2r-eval). B2 cumulative 24.12.
 - **Programme D:** pd-train-s1 is running (MOM and INJ, seed 1). The first checkpoint passed, including the fixed greedy-evaluation path.
