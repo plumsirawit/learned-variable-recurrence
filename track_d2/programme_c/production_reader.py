@@ -272,14 +272,37 @@ def load_batch(files, receipt_bytes, pinned_digest):
          "exactly zero material findings required (negative counts rejected)")
     audit = receipt["audit"]
     coverage = audit["coverage"]
+    status = audit["status"]
     need(type(coverage) is int and 0 <= coverage <= len(rows),
          "audit coverage within the distinct denominator")
-    if audit["status"] in ("confirmed", "in_progress") or coverage > 0:
-        need(is_hex64(audit.get("receipt")),
-             "independent evidence required for positive audit coverage")
+    need(len(rows) > 0, "empty selection produces no receipt")
+    audit_receipt = audit.get("receipt")
+    # Audit semantics mirrored from Euler 433fea6 / Ribeiro c216fdd (consumer
+    # check): pending = zero coverage with null receipt; in_progress = positive
+    # PARTIAL coverage with independent evidence; confirmed = FULL distinct
+    # coverage with independent evidence; discrepancies block loading (named
+    # owner) — an audit backlog alone never blocks, but findings do.
+    if status == "pending":
+        need(coverage == 0 and audit_receipt is None,
+             "pending audit requires zero coverage and a null receipt")
+    elif status == "in_progress":
+        need(0 < coverage < len(rows) and is_hex64(audit_receipt),
+             "in_progress audit requires positive partial coverage with independent evidence")
+    elif status == "confirmed":
+        need(coverage == len(rows) and is_hex64(audit_receipt),
+             "confirmed audit requires full distinct coverage with independent evidence")
+    elif status == "discrepancies":
+        return {"loaded": False,
+                "awaiting": [{"decision": "audit_discrepancies",
+                              "owner": "Ribeiro (audit) / Euler (quarantine)"}],
+                "families": families, "rows": len(rows), "contract": "v2",
+                "audit_coverage": {"status": status, "coverage": coverage,
+                                   "receipt": audit_receipt,
+                                   "pending_rows": len(rows) - coverage}}
     awaiting += _eligibility_check(receipt, PERMITTED_GRANTERS_V2)
-    audit_coverage = {"status": audit["status"], "coverage": audit["coverage"],
-                      "receipt": audit.get("receipt")}
+    audit_coverage = {"status": status, "coverage": coverage,
+                      "receipt": audit_receipt,
+                      "pending_rows": len(rows) - coverage}
     if awaiting:
         return {"loaded": False, "awaiting": awaiting, "families": families,
                 "rows": len(rows), "contract": "v2", "audit_coverage": audit_coverage}

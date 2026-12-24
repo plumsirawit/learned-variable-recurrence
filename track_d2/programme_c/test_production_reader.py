@@ -374,6 +374,43 @@ class ProductionReaderV2Test(unittest.TestCase):
         self.assertTrue(result["loaded"])
         self.assertIsNone(result["audit_coverage"]["receipt"])
 
+    def test_audit_status_coverage_matrix(self):
+        # Mirror of Euler 433fea6 / Ribeiro c216fdd on the consumer: pending =
+        # zero coverage + null receipt; in_progress = positive PARTIAL coverage
+        # + independent evidence; confirmed = FULL distinct coverage + evidence;
+        # pending rows reported as distinct minus verified coverage.
+        count = 5
+        cases = [
+            ("pending", 0, None, True),
+            ("pending", 1, "c" * 64, False),
+            ("pending", 0, "c" * 64, False),
+            ("in_progress", 2, "c" * 64, True),
+            ("in_progress", 0, "c" * 64, False),
+            ("in_progress", 5, "c" * 64, False),
+            ("confirmed", 5, "c" * 64, True),
+            ("confirmed", 4, "c" * 64, False),
+            ("confirmed", 0, "c" * 64, False),
+        ]
+        for status, cov, receipt, should_load in cases:
+            with self.subTest(status=status, coverage=cov, receipt=bool(receipt)):
+                raw, pin = make_receipt_v2(self.files, audit={
+                    "status": status, "coverage": cov, "receipt": receipt})
+                if should_load:
+                    result = P.load_batch(self.files, raw, pin)
+                    self.assertTrue(result["loaded"])
+                    self.assertEqual(result["audit_coverage"]["pending_rows"],
+                                     count - cov)
+                else:
+                    with self.assertRaises(ValueError):
+                        P.load_batch(self.files, raw, pin)
+
+    def test_audit_discrepancies_block_with_named_owner(self):
+        raw, pin = make_receipt_v2(self.files, audit={
+            "status": "discrepancies", "coverage": 1, "receipt": "c" * 64})
+        result = P.load_batch(self.files, raw, pin)
+        self.assertFalse(result["loaded"])
+        self.assertEqual(result["awaiting"][0]["decision"], "audit_discrepancies")
+
 
 if __name__ == "__main__":
     unittest.main()
