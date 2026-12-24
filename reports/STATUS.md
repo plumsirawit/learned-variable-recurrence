@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 02:25 CET: **(2026-12-24 02:25) B2 Phase I, frozen G1:**
+- **E** (A + applicability head) vs A: Δ **+1.25** (seed 1 +8.5, seed 2 −6.0), 90% CI [−9.5, 12.0]. Beyond-U Δ **−0.5**, so **G1: FUTILITY**.
+- Ledger: eval ticket 11, 1.23 GPU-h; B2 cumulative 27.80 of the 35.90 Phase I stop.
+- **Remaining:** D-traj (2/4 done), D-min (0/4); 2 more Phase I tickets (about 2.4 GPU-h; within the stop).
+- **GPU now:** b2r-eval ticket 2. Queue: pd-sweep, then Phase I ticket 12.
 - 2026-12-24 01:55 CET: **(2026-12-24 01:55) Director note 450965d.** Answered in 2026-12-24_paired_A_science_handoff.md §5; draft 2 §6 clarified.
 - **Four concepts kept apart:** compiler target (verification only); source date (provenance only); family exposure (exclusions and E0/E1/E2); chronological claim (post-3-Dec targets that are E0 against the frozen split, whatever the source dates).
 - **Expected handling:**

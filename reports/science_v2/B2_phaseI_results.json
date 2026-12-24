@@ -238,7 +238,43 @@
    "G1": "unresolved"
   },
   "E": {
-   "complete": false
+   "complete": true,
+   "solves": {
+    "8": {
+     "1": 103.0,
+     "2": 97.5
+    },
+    "16": {
+     "1": 124.5,
+     "2": 112.0
+    },
+    "32": {
+     "1": 142.0,
+     "2": 129.0
+    }
+   },
+   "beyond_U": {
+    "1": 7.5,
+    "2": 4.5
+   },
+   "control": "A",
+   "delta": 1.25,
+   "delta_by_seed": {
+    "1": 8.5,
+    "2": -6.0
+   },
+   "delta_beyond": -0.5,
+   "ci90": [
+    -9.5,
+    12.0
+   ],
+   "ci90_beyond": [
+    -3.0,
+    2.5
+   ],
+   "theorems_gained_mean": 24.5,
+   "theorems_lost_mean": 24.0,
+   "G1": "FUTILITY"
   },
   "Dtraj": {
    "complete": false
