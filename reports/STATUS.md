@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 23:24 CET: **(2026-12-24 23:24) Heartbeat.**
+- **B2 Phase II:** eval ticket 3. The last 10M runs are at 701–703 of 710; 42M A+x s1 sd11 at 545 (now about 150 theorems per 30 min).
+- When all 8 10M runs are DONE, the 10M statistics will be reported from the frozen b2_p2_analyze.py (no gate at 10M). G3 waits for 42M.
+- No new director commits.
 - 2026-12-24 22:24 CET: **(2026-12-24 22:24) Heartbeat.**
 - **B2 Phase II:** eval ticket 3. 10M B-samp s2 sd11/12 at 525–532 of 710 (done about 23:15). 42M A+x s1 sd11 at 275 of 710 (speeds up once the 10M runs free the GPU).
 - Cumulative 12.91 of 40 (closed tickets).
