@@ -2220,3 +2220,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-24T17:00:18+00:00	screen_pairwise	37.68	38	0	completed, 1-core ceiling rounded up
 2026-12-24T17:01:16+00:00	screen_pairwise	37.95	38	0	completed, 1-core ceiling rounded up
 2026-12-24T17:02:15+00:00	screen_pairwise	38.10	39	0	completed, 1-core ceiling rounded up
+2026-12-24T17:07:13+00:00	screen_bench_overlap	0.10	1	0	completed, 1-core ceiling rounded up
