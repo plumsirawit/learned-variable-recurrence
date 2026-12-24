@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 16:25 CET: **(2026-12-24 16:25) B2 Phase II.**
+- **lr selection done** (b2p2-sel, 1.52 GH; Phase II cumulative 8.5 of 40). Frozen rule, sel_panel2 totals summed over both seeds:
+  - 10M A+x: 3e-5 36 / 1e-4 38 → **1e-4**; 10M B-samp: 43 / 41 → **3e-5**;
+  - 42M A+x: 59 / 56 → **3e-5**; 42M B-samp: 65 / 71 → **1e-4**.
+  - Copied to B2_phaseII_lr_choice.json (aggregate counts only).
+- **Evaluations running** (b2p2-eval): 710 dev, 32 expansions, sample seeds 11/12, clock 1,800 s.
+- **Frozen G3 analysis committed before any evaluation outcome was read:** scripts/b2_p2_analyze.py.
+  - Same statistics as the replication; G3 at 42M (Δ > 0 and lower 90% bound > −2); 10M and the 5M trend point reported; clock-cut fraction; the over-trained-42M label; no verdict if 42M is incomplete.
+  - Checked on the 5M point only: it reproduces the replication (+14.0 [7.3, 20.7], beyond +3.17).
+- No new director commits.
 - 2026-12-24 15:54 CET: **(2026-12-24 15:54) Heartbeat.**
 - **B2 Phase II:** lr selection 10/16 done (the 10M set and part of 42M), no failures.
 - Then choice.json (per arm and size, frozen rule), then 16 dev evaluations (10M three per ticket, 42M two per ticket).
