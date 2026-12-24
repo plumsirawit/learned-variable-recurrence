@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 13:55 CET: **(2026-12-24 13:55) Director note 3361dde.** Answered in 2026-12-24_paired_A_science_handoff.md §8; draft 2 corrected.
+- **Endpoint:** keep pass 4 as the common primary. The estimand is the architecture effect at equal four-pass exposure.
+  - B2's 42M curve (dev NLL best at 20k, worse at 30k) shows overfitting is possible, but it cannot set v0.1's optimum (different data, sampling, lr) or predict solves.
+  - Risk: differential over-training (D8-42M has twice the parameters; R-LN's stochastic depth regularises). That is stated as a confound.
+  - Safeguards: tuning-split NLL at passes 1–4 for every arm; a pre-declared over-training flag (pass-4 NLL more than 0.01 above the arm's minimum); pass-2 search diagnostic only.
+  - A reversal table is pre-declared: a reversal never re-selects; the primary stays pass 4.
+- **Vocabulary:** V = characters (≥ 20 occurrences in the v0.1 training split) + **5** controls (PAD, SEP, EOS, UNK, GSEP). Draft 2's '4' is corrected.
+  - Tied embeddings mean +d parameters. Historical 433 + 4 stays separate. Counts and padding are conditional on the split.
+  - Training and search use one encoder, with a fixture parity test before freeze.
+- B2 Phase II: 12/16 fine-tunes done.
 - 2026-12-24 12:54 CET: **(2026-12-24 12:54) Heartbeat.**
 - **B2 Phase II:** the 8 10M fine-tunes are done (no errors).
 - The first batch of 4 42M fine-tunes is running. The whole card uses **25.5 GB**, against about 43 GB for the 10M batch on the original path, so operational note 1's chunking works on the GPU.

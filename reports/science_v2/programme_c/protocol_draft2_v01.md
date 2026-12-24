@@ -19,8 +19,8 @@
   - Only target-verified rows count.
   - Migrated rows (minimal compatibility patches, recorded diffs, statement and proof obligations unchanged) are
     eligible, but each row carries a **migrated** flag.
-- **Character inventory:** fitted on the v0.1 training split alone (characters with ≥ 20 occurrences, plus 4
-  controls), as in Zahedi's reader plan.
+- **Character inventory:** fitted on the v0.1 training split alone (characters with ≥ 20 occurrences, plus **5**
+  controls: PAD, SEP, EOS, UNK and GSEP; corrected 24 Dec, handoff §8b).
   - This replaces draft 1's historical 433-symbol alphabet. Parameter counts are recomputed from the new V.
   - The unknown-character rate is reported overall and per source. Mixed sources may add Unicode the historical
     alphabet lacked.

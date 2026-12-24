@@ -281,3 +281,89 @@ This review can proceed in parallel with checks on unaffected (single-goal) rows
   - **Cost** (director's scaling): four fits ≈ (0.80–1.52) × N / 56,272 GPU-h, plus an uncalibrated 32 GPU-h and
     256 CPU-h for 16 searches.
   - Reprice on actual padding and search rates before proposing anything to Sirawit.
+
+## 8. Common endpoint and vocabulary accounting (added 2026-12-24 13:55, director note 3361dde)
+
+Documentation only, from existing reports. B2's frozen endpoint is preserved. There is no per-arm checkpoint
+selection and no tuning on the 710.
+
+### 8a. Is the pass-4 common endpoint still appropriate?
+
+**What B2 shows and does not show.** B2's two D8-42M bases had a dev NLL per character of:
+
+| seed | at 20k steps | at 30k steps |
+|---|---:|---:|
+| 1 | 0.6009 | 0.6238 |
+| 2 | 0.6053 | 0.6341 |
+
+- Both were trained with the fixed C0 recipe: 504,596 historical pairs, **with-replacement sampling**, lr 6e-4 with
+  no pilot, about 3.8 passes.
+- **What it shows:** a 42M dense model *can* pass its held-out NLL optimum within about 4 passes on a corpus of this
+  size.
+- **What it does not show:**
+  - the optimal pass count for v0.1 (different data, shuffled passes, a tuned lr);
+  - anything about Lean solves. NLL and solves are only moderately rank-correlated (C_design B0: Spearman
+    0.57–0.79).
+
+**Science's position: keep the pass-4 common endpoint as the primary.**
+- **A fixed, pre-declared, common exposure is what makes the comparison paired.** Choosing the endpoint per arm, or
+  after seeing curves, would be selection.
+- **The estimand must be worded accordingly:** "architecture effect at equal training exposure (four passes of
+  v0.1)", not "at each arm's best training length".
+- **The risk is differential over-training.**
+  - D8-42M has twice the unique parameters of R-LN-21M and may overfit earlier.
+  - R-LN's stochastic depth is also a regulariser.
+  - So pass 4 can favour the recurrent arm for a reason other than its recurrence. This is confound 2 of draft 1,
+    sharpened by B2. The report must state it.
+
+**Cheap safeguards** (no new tuning, no 710 use):
+1. Record the **held-out tuning NLL** (training-split tuning data, as for the lr pilots) for every arm at passes 1,
+   2, 3 and 4. The checkpoints at passes 1 and 2 already exist in the protocol; add the NLL at pass 3, without
+   saving that checkpoint.
+2. **Pre-declared over-training flag** for an arm: its tuning NLL at pass 4 exceeds its minimum over passes 1–4 by
+   more than 0.01 nats per character, in either seed. The flag is reported next to every contrast that involves
+   that arm.
+3. **Search at pass 2 stays diagnostic.** If budget allows, it runs with the *same* budget and seeds for every arm,
+   is pre-declared as diagnostic, and never replaces the primary.
+
+**How to read a reversal between a diagnostic checkpoint (pass 1 or 2) and the primary (pass 4):**
+
+| pattern | statement |
+|---|---|
+| same sign at pass 2 and pass 4 | the contrast is robust to endpoint, within these two exposures |
+| sign changes, **and** the arm that loses ground at pass 4 is over-training-flagged | "endpoint-dependent: at equal four-pass exposure X ≥ Y, but Y led at two passes and over-trained by pass 4". This is attributed to differential over-training, **not** to architecture capability at optimal training length |
+| sign changes, no flag | "endpoint-dependent without a training-loss explanation". Reported as unresolved; the primary verdict stands, with that caveat |
+
+- **In every case the primary H1 verdict is the pass-4 one, as pre-registered.** A reversal never triggers
+  re-selection.
+- The remedy, if needed, is a separately proposed run at a different common endpoint for all arms.
+
+### 8b. Vocabulary accounting for the proposed ordered reader
+
+| component | count |
+|---|---|
+| characters | those with ≥ 20 occurrences in the v0.1 **training split** goals and tactics (fitted once, frozen with the manifest) |
+| **controls: 5** | PAD, SEP (goal → tactic), EOS, UNK (as in the historical trainer: PAD, SEP, EOS, UNK = 0..3), **plus GSEP** (goal → goal, §6b) |
+| V | n_chars + **5** |
+
+**Corrections to earlier wording:**
+- Draft 2's "plus 4 controls" is corrected to **5** for the ordered reader.
+- Draft 1's historical 433 + 4 vocabulary stays with the historical models only. It is never merged or reused for
+  v0.1.
+- There is no BOS.
+
+**Parameters and padding:**
+- **Embeddings are tied** (head = embedding), so GSEP adds **d parameters** per arm: +640 (D8-42M, R-LN-21M) or
+  +896.
+- **Padding:** GSEP adds (goal_count − 1) positions per multi-goal row. Actual parameter counts and padding are
+  **conditional on the eligible split**, and are recomputed from it before freeze.
+
+**Training and search serialization must be byte-identical:**
+- one encoder function maps an ordered goal list and a tactic to
+  `[c(g1) … GSEP c(g2) …] SEP [c(tactic)] EOS`;
+- the goal part is left-truncated to the last 1,200 positions, with GSEP counted;
+- unknown characters map to UNK.
+- The search harness passes the REPL's ordered goal list to the **same** function, never a pre-joined string.
+- A single-goal row produces no GSEP.
+- **Parity test before freeze:** for a fixture of synthetic rows (§6c, E1–E5), the training encoder and the search
+  encoder produce identical id sequences.
