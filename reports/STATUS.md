@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 23:55 CET: **(2026-12-24 23:55) B2 Phase II, 10M complete** (frozen script; interim B2_phaseII_report.md).
+- **10M:** Δ(B-samp − A+x) = +4.0 / +7.5 by seed, pooled **+5.75**, 90% CI **[−0.5, 12.0]**. Beyond U **+1.0** [−2.75, 5.0]. Clock cuts 0%.
+- **Trend:** 5M +14.0 [7.3, 20.7] → 10M +5.75. The A+x control rises from 135 to 149 solves.
+  - This is the pre-declared pattern if B-samp's off-policy positives (from the 5M policy) mostly teach what a larger base already nearly finds.
+  - At 10M the gain is still positive in both seeds, but not resolved.
+- **Stop rule** (after the first ticket with a 42M evaluation, 3.09 GPU-h): projected total about 30 ≤ 40, so the 42M evaluations continue to both seeds. Cumulative 16.00.
+- **G3** (42M: Δ > 0 and lower bound > −2, over-trained-base label) is decided when 42M completes, expected tomorrow midday.
 - 2026-12-24 23:24 CET: **(2026-12-24 23:24) Heartbeat.**
 - **B2 Phase II:** eval ticket 3. The last 10M runs are at 701–703 of 710; 42M A+x s1 sd11 at 545 (now about 150 theorems per 30 min).
 - When all 8 10M runs are DONE, the 10M statistics will be reported from the frozen b2_p2_analyze.py (no gate at 10M). G3 waits for 42M.
