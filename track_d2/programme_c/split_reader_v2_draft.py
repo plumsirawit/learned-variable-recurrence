@@ -76,11 +76,18 @@ def _check_target(target):
          and target["lock"] == F.LOCK, "target constants")
 
 
+def _has_surrogate(text):
+    return any(0xD800 <= ord(ch) <= 0xDFFF for ch in text)
+
+
 def _check_pair(row):
     need(set(row) <= PAIR_FIELDS | {"v1_id"} and PAIR_FIELDS <= set(row), "pair fields")
     goals = row["goals"]
     need(isinstance(goals, list) and goals, "empty goals array")
     need(all(isinstance(g, str) and g and "\x00" not in g for g in goals), "goal strings")
+    # Unpaired surrogates are rejected even when the ASCII JSON frame and the
+    # digest agree (Ribeiro f1a60be static review, issue 3).
+    need(all(not _has_surrogate(g) for g in goals), "goal surrogates")
     count = row["goal_count"]
     need(type(count) is int and count == len(goals), "goal_count (booleans rejected)")
     widths = row["goal_utf8_bytes"]
@@ -90,6 +97,7 @@ def _check_pair(row):
     tactic = row["tactic"]
     need(isinstance(tactic, str) and tactic and tactic == tactic.strip()
          and len(tactic) <= F.MAX_TACTIC and "\x00" not in tactic, "tactic surface")
+    need(not _has_surrogate(tactic), "tactic surrogates")
     need(row["id"] == F.pair_id(goals, tactic), "pair identity")
     if len(goals) == 1:
         need(row.get("v1_id") == F.v1_id(goals[0], tactic), "v1_id single-goal")
@@ -114,24 +122,44 @@ def _check_origin(o):
     return o
 
 
-def _disposition(origin):
-    """Draft disposition per origin. Missing/held values never pass as 'none'."""
-    match = origin["target_family_match"]
-    if match == "benchmark":
+def family_disposition(origins):
+    """Euler family_disposition semantics over ALL origins of one closed family.
+
+    (proto-lean-corpus 1787b5e formalmath_chronology.py; owner handoff 7a9b0ae)
+    - "benchmark" anywhere in the family -> "excluded" (dominates everything);
+    - any unresolved date, any "chrono"/"unresolved" match, or mixed matches
+      (more than one distinct match value) -> "pending";
+    - uniform "dev" -> "dev-label" (a development label, NOT a hold);
+    - uniform "none" -> "continue". An after-pin date never gates: it is
+      provenance only, counted separately with zero extra conservative loss.
+    Callers must supply complete families (blind coverage over the reader copy).
+    """
+    matches = [o["target_family_match"] for o in origins]
+    dates = [o["source_date_status"] for o in origins]
+    if "benchmark" in matches:
         return "excluded"
-    if match == "chrono":
-        return "pending-outside-v0.1"
-    if match == "unresolved":
+    distinct = set(matches)
+    if "unresolved" in dates or distinct & {"chrono", "unresolved"} or len(distinct) != 1:
         return "pending"
-    if match == "dev":
+    if distinct == {"dev"}:
         return "dev-label"
-    # match == "none": family exposure clear; date is provenance only. An after-pin
-    # date is a conservative, reported supply loss, never the chronology guarantee.
-    if origin["source_date_status"] == "after-pin":
-        return "date-held-conservative"
-    if origin["source_date_status"] == "unresolved":
-        return "pending"
     return "continue"
+
+
+def _pending_reasons(origins):
+    """Why a family is pending (reported separately; disposition stays "pending")."""
+    reasons = []
+    dates = [o["source_date_status"] for o in origins]
+    matches = {o["target_family_match"] for o in origins}
+    if "unresolved" in dates:
+        reasons.append("unresolved-date")
+    if "chrono" in matches:
+        reasons.append("chrono-match")
+    if "unresolved" in matches:
+        reasons.append("unresolved-match")
+    if len(matches) > 1:
+        reasons.append("mixed-matches")
+    return reasons
 
 
 def read_v2(files, approved_manifest, check=lambda: None):
@@ -170,6 +198,7 @@ def read_v2(files, approved_manifest, check=lambda: None):
     classes = {c: 0 for c in CLASSES}
     occurrences = 0
     rows = []
+    family_origins = {}
     for prow, erow in zip(pairs, evs):
         check()
         goals, tactic = _check_pair(prow)
@@ -185,7 +214,6 @@ def read_v2(files, approved_manifest, check=lambda: None):
              if all(isinstance(o, dict) and "occurrence" in o for o in origins) else False,
              "origins sorted by occurrence")
         checked = [_check_origin(o) for o in origins]
-        dispositions = [_disposition(o) for o in checked]
         # Family consistency: exact goal array and every member declaration, including
         # non-primary origins (v2 is strictly stronger than v1 here).
         gkey = tuple(goals)
@@ -196,18 +224,32 @@ def read_v2(files, approved_manifest, check=lambda: None):
                  "family conflict for member declaration")
         classes[erow["class"]] += 1
         occurrences += len(checked)
+        family_origins.setdefault(erow["family"], []).extend(checked)
         rows.append(dict(id=prow["id"], goals=goals, tactic=tactic,
-                         class_=erow["class"], family=erow["family"],
-                         dispositions=dispositions))
+                         class_=erow["class"], family=erow["family"]))
     need(classes == m["classes"], "class denominator")
     need(occurrences == m["occurrences"], "occurrences denominator")
     check()
-    held = sum(1 for r in rows for d in r["dispositions"] if d != "continue")
+    # Family-level chronology dispositions (Euler family_disposition semantics):
+    # every row of a family carries its family's single disposition.
+    families = {fam: family_disposition(origins)
+                for fam, origins in family_origins.items()}
+    for r in rows:
+        r["family_disposition"] = families[r["family"]]
+    after_pin = sum(1 for origins in family_origins.values() for o in origins
+                    if o["source_date_status"] == "after-pin")
+    held_families = sum(1 for d in families.values() if d in ("excluded", "pending"))
     return dict(schema=m["schema"], count=m["count"], occurrences=occurrences,
-                classes=classes, rows=rows, held_origins=held,
-                dispositions={d: sum(1 for r in rows for x in r["dispositions"] if x == d)
-                              for d in ("continue", "dev-label", "date-held-conservative",
-                                        "pending", "pending-outside-v0.1", "excluded")})
+                classes=classes, rows=rows, families=families,
+                held_families=held_families, after_pin_origins=after_pin,
+                # After-pin dates are provenance only and never gate, so aligning
+                # to Euler's rule loses no additional rows to date conservatism.
+                extra_conservative_date_loss=0,
+                pending_reasons={fam: _pending_reasons(origins)
+                                 for fam, origins in family_origins.items()
+                                 if families[fam] == "pending"},
+                dispositions={d: sum(1 for x in families.values() if x == d)
+                              for d in ("continue", "dev-label", "pending", "excluded")})
 
 
 def encode_model_input(goals, tactic, char_to_id):
@@ -228,11 +270,13 @@ def encode_model_input(goals, tactic, char_to_id):
 def projection_report(rows, limit=F.GOAL_LIMIT):
     """Last-N projection audit over GSEP-joined goal sequences (draft semantics).
 
-    For each row computes the projected token sequence; reports collision groups
-    (distinct full goal arrays with identical projection AND identical tactic),
-    leading goals lost, and main goal cut in part vs lost entirely. This implements
-    the check-in 20/21 reporting requirements (Ribeiro's collision finding, Euler's
-    suffix/leading-goal measurement).
+    For each row computes the projected token sequence; reports goal-and-tactic
+    collision groups (distinct full goal arrays with identical projection AND
+    identical tactic) separately from goal-only collision groups (identical
+    projection with the tactic ignored), leading goals lost, and main goal cut
+    in part vs lost entirely. This implements the check-in 20/21 reporting
+    requirements (Ribeiro's collision finding, Euler's suffix/leading-goal
+    measurement) and the f1a60be static-review separation request.
     """
     def tokens(goals):
         out = []
@@ -243,6 +287,7 @@ def projection_report(rows, limit=F.GOAL_LIMIT):
         return out
 
     groups = {}
+    goal_only_groups = {}
     report = []
     for r in rows:
         toks = tokens(r["goals"])
@@ -262,10 +307,17 @@ def projection_report(rows, limit=F.GOAL_LIMIT):
             pos += span
         key = (proj, r["tactic"])
         groups.setdefault(key, set()).add(tuple(r["goals"]))
+        goal_only_groups.setdefault(proj, set()).add(tuple(r["goals"]))
         report.append(dict(id=r["id"], projected_positions=len(proj),
                            leading_goals_lost=leading_lost,
                            main_goal_cut_in_part=main_cut, main_goal_lost=main_lost))
+    # Ribeiro f1a60be static review, issue 2: goal-only projection collisions
+    # (distinct goal arrays, identical projection, tactic ignored) are counted
+    # separately from goal-and-tactic collisions.
     collisions = [sorted(g) for g in groups.values() if len(g) > 1]
+    goal_only_collisions = [sorted(g) for g in goal_only_groups.values() if len(g) > 1]
     return dict(rows=report, collision_groups=collisions,
+                goal_only_collision_groups=goal_only_collisions,
                 distinct_full_arrays=len({tuple(r["goals"]) for r in rows}),
-                distinct_projections=len(groups))
+                distinct_projections=len(goal_only_groups),
+                distinct_projection_tactic_pairs=len(groups))

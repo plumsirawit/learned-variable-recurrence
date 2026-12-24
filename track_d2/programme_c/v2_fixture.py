@@ -217,8 +217,6 @@ def held_cases():
         target_family_match="chrono")))
     mutated("unresolved_family_match", lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
         target_family_match="unresolved")))
-    mutated("after_pin_date", lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
-        source_date_status="after-pin")))
 
     def _strip_patch(o):
         for o2 in o["origins"]:
@@ -277,8 +275,73 @@ def held_cases():
         f[PAIRS] = b"".join(lines)
     mutated("duplicate_key", _dup_key)
     mutated("invalid_utf8", lambda f: f.update({PAIRS: b"\xff\xfe\n" + f[PAIRS]}))
+
+    def _surrogate_tactic(f):
+        """Unpaired surrogate in the tactic: ASCII frame and digest still agree,
+        so only an explicit surrogate check rejects it (Ribeiro f1a60be issue 3)."""
+        plines = f[PAIRS].splitlines(keepends=True)
+        obj = json.loads(plines[0].decode("ascii"))
+        obj["tactic"] = "trivial\ud800"
+        obj["id"] = pair_id(obj["goals"], obj["tactic"])
+        if len(obj["goals"]) == 1:
+            obj["v1_id"] = v1_id(obj["goals"][0], obj["tactic"])
+        plines[0] = canon(obj)
+        f[PAIRS] = b"".join(plines)
+        evs = f[EVIDENCE].splitlines(keepends=True)
+        e0 = json.loads(evs[0].decode("ascii"))
+        e0["id"] = obj["id"]
+        evs[0] = canon(e0)
+        f[EVIDENCE] = b"".join(evs)
+    mutated("surrogate_in_tactic", _surrogate_tactic)
     mutated("noncanonical_manifest", lambda f: f.update({MANIFEST: b'{"split":"fixture"}\n'}),
             reseal=False)
+    return cases
+
+
+def disposition_cases():
+    """Owner-flagged reconciliation cases (handoff 7a9b0ae) + family aggregation.
+
+    All mutations target family fam-a (evidence rows 0 and 1) and are re-sealed so
+    the semantic defect, not a digest mismatch, is what the reader sees.
+    Returns {name: files}. Expected fam-a dispositions under Euler's rule:
+      after_pin_date                        -> continue (provenance only, no gate)
+      unresolved_date_with_dev_match       -> pending (unresolved date + mixed)
+      mixed_matches                        -> pending (dev vs none in one family)
+      benchmark_dominates_unresolved_date  -> excluded (benchmark dominates)
+      uniform_dev_family                   -> dev-label (a label, not a hold)
+    """
+    base = fixture()
+    cases = {}
+
+    def mutated(name, fn):
+        files = {k: v for k, v in base.items()}
+        fn(files)
+        _reseal(files)
+        cases[name] = files
+
+    def edit_evidence(files, index, fn):
+        lines = files[EVIDENCE].splitlines(keepends=True)
+        obj = json.loads(lines[index].decode("ascii"))
+        fn(obj)
+        lines[index] = canon(obj)
+        files[EVIDENCE] = b"".join(lines)
+
+    mutated("after_pin_date", lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
+        source_date_status="after-pin")))
+    mutated("unresolved_date_with_dev_match",
+            lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
+                source_date_status="unresolved", target_family_match="dev")))
+    mutated("mixed_matches", lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
+        target_family_match="dev")))
+    mutated("benchmark_dominates_unresolved_date",
+            lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
+                source_date_status="unresolved", target_family_match="benchmark")))
+
+    def _uniform_dev(f):
+        for index in (0, 1):  # both fam-a rows
+            edit_evidence(f, index, lambda o: [o2.update(target_family_match="dev")
+                                               for o2 in o["origins"]])
+    mutated("uniform_dev_family", _uniform_dev)
     return cases
 
 

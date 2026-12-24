@@ -24,8 +24,15 @@ class ValidFixtureTest(unittest.TestCase):
         self.assertEqual(result["count"], 5)
         self.assertEqual(result["occurrences"], 7)
         self.assertEqual(result["classes"], {"A": 2, "B": 2, "C": 1})
-        self.assertEqual(result["held_origins"], 0)
-        self.assertEqual(result["dispositions"]["continue"], 7)
+        self.assertEqual(result["held_families"], 0)
+        # dispositions now count families, not origins: 3 families, all continue
+        self.assertEqual(result["dispositions"]["continue"], 3)
+        self.assertEqual(len(result["families"]), 3)
+        self.assertTrue(all(r["family_disposition"] == "continue"
+                            for r in result["rows"]))
+        self.assertEqual(result["after_pin_origins"], 0)
+        self.assertEqual(result["extra_conservative_date_loss"], 0)
+        self.assertEqual(result["pending_reasons"], {})
 
     def test_external_pin_required(self):
         with self.assertRaises(ValueError):
@@ -70,27 +77,102 @@ class HeldCasesTest(unittest.TestCase):
                     continue  # hard rejection is an acceptable disposition
                 # If it parsed, the defect must surface as at least one held origin;
                 # unmutated rows may legitimately continue.
-                self.assertGreater(result["held_origins"], 0, name)
+                self.assertGreater(result["held_families"], 0, name)
 
     def test_specific_dispositions(self):
         cases = F.held_cases()
+        fam_a = F.ref("fam-a")
         bench = R.read_v2(cases["benchmark_family_match"],
                           manifest_pin(cases["benchmark_family_match"]))
-        self.assertEqual(bench["dispositions"]["excluded"], 1)
+        self.assertEqual(bench["families"][fam_a], "excluded")
         chrono = R.read_v2(cases["chrono_family_match"],
                            manifest_pin(cases["chrono_family_match"]))
-        self.assertEqual(chrono["dispositions"]["pending-outside-v0.1"], 1)
+        self.assertEqual(chrono["families"][fam_a], "pending")
+        self.assertIn("chrono-match", chrono["pending_reasons"][fam_a])
         unresolved = R.read_v2(cases["unresolved_family_match"],
                                manifest_pin(cases["unresolved_family_match"]))
-        self.assertEqual(unresolved["dispositions"]["pending"], 1)
-        after = R.read_v2(cases["after_pin_date"], manifest_pin(cases["after_pin_date"]))
-        self.assertEqual(after["dispositions"]["date-held-conservative"], 1)
+        self.assertEqual(unresolved["families"][fam_a], "pending")
+        self.assertIn("unresolved-match", unresolved["pending_reasons"][fam_a])
 
     def test_family_conflicts_rejected(self):
         cases = F.held_cases()
         for name in ("family_conflict_declaration", "family_conflict_same_goal"):
             with self.subTest(case=name), self.assertRaises(ValueError):
                 R.read_v2(cases[name], manifest_pin(cases[name]))
+
+    def test_surrogate_tactic_rejected_explicitly(self):
+        # The ASCII JSON frame and digest agree for this row; only the explicit
+        # unpaired-surrogate check rejects it (Ribeiro f1a60be issue 3).
+        cases = F.held_cases()
+        with self.assertRaises(ValueError) as ctx:
+            R.read_v2(cases["surrogate_in_tactic"],
+                      manifest_pin(cases["surrogate_in_tactic"]))
+        self.assertIn("surrogate", str(ctx.exception))
+
+
+class DispositionCasesTest(unittest.TestCase):
+    """Owner-flagged reconciliation cases (handoff 7a9b0ae) under Euler's rule."""
+
+    def setUp(self):
+        self.cases = F.disposition_cases()
+        self.fam_a = F.ref("fam-a")
+
+    def _read(self, name):
+        files = self.cases[name]
+        return R.read_v2(files, manifest_pin(files))
+
+    def test_unresolved_date_with_dev_match_is_pending(self):
+        result = self._read("unresolved_date_with_dev_match")
+        self.assertEqual(result["families"][self.fam_a], "pending")
+        reasons = result["pending_reasons"][self.fam_a]
+        self.assertIn("unresolved-date", reasons)
+        self.assertIn("mixed-matches", reasons)
+        self.assertGreaterEqual(result["held_families"], 1)
+
+    def test_later_unrelated_origin_continues(self):
+        # after-pin date + none match: provenance only, never gates.
+        result = self._read("after_pin_date")
+        self.assertEqual(result["families"][self.fam_a], "continue")
+        self.assertEqual(result["held_families"], 0)
+        self.assertEqual(result["after_pin_origins"], 1)
+        self.assertEqual(result["extra_conservative_date_loss"], 0)
+
+    def test_dev_label_is_separate_from_a_hold(self):
+        result = self._read("uniform_dev_family")
+        self.assertEqual(result["families"][self.fam_a], "dev-label")
+        self.assertEqual(result["held_families"], 0)
+        for row in result["rows"]:
+            if row["family"] == self.fam_a:
+                self.assertEqual(row["family_disposition"], "dev-label")
+
+    def test_mixed_matches_pending(self):
+        result = self._read("mixed_matches")
+        self.assertEqual(result["families"][self.fam_a], "pending")
+        self.assertEqual(result["pending_reasons"][self.fam_a], ["mixed-matches"])
+
+    def test_benchmark_dominates_unresolved_date(self):
+        result = self._read("benchmark_dominates_unresolved_date")
+        self.assertEqual(result["families"][self.fam_a], "excluded")
+        self.assertNotIn(self.fam_a, result["pending_reasons"])
+
+
+class ReconstructionParityTest(unittest.TestCase):
+    """Independent reconstruction must match Ribeiro's published fixture digest
+    (6,942 bytes, sha256 c7a35b6d…aefe9) before any parity claim."""
+
+    def test_digest_matches_published_target(self):
+        from . import goal_fixture_reconstruction as G
+        raw, summary = G.parity_report()
+        self.assertEqual(summary["valid"], 9)
+        self.assertEqual(summary["rejected"], 12)
+        self.assertEqual(summary["bytes"], 6942, "byte count mismatch")
+        self.assertEqual(
+            summary["sha256"],
+            "c7a35b6d07a15b89620b8093796eecb4d6354398a4fcb9e41937f795693aefe9",
+            "sha256 mismatch",
+        )
+        self.assertTrue(summary["parity"])
+        self.assertEqual(len(raw), 6942)
 
 
 class EncodingTest(unittest.TestCase):
@@ -128,6 +210,7 @@ class ProjectionTest(unittest.TestCase):
         rows = self._rows([["⊢ True"], ["⊢ True", "⊢ True"]])
         rep = R.projection_report(rows, limit=1200)
         self.assertEqual(rep["collision_groups"], [])
+        self.assertEqual(rep["goal_only_collision_groups"], [])
         self.assertTrue(all(not r["leading_goals_lost"] for r in rep["rows"]))
 
     def test_collision_group_detected(self):
@@ -135,8 +218,10 @@ class ProjectionTest(unittest.TestCase):
         rows = self._rows([["prefix-a", shared], ["prefix-b-longer", shared]])
         rep = R.projection_report(rows, limit=1200)
         self.assertEqual(len(rep["collision_groups"]), 1)
+        self.assertEqual(len(rep["goal_only_collision_groups"]), 1)
         self.assertEqual(rep["distinct_full_arrays"], 2)
         self.assertEqual(rep["distinct_projections"], 1)
+        self.assertEqual(rep["distinct_projection_tactic_pairs"], 1)
 
     def test_leading_goal_loss_and_main_goal_classification(self):
         goals = ["g" * 700, "h" * 700, "i" * 700]  # 2102 tokens with GSEPs > 1200
@@ -154,8 +239,13 @@ class ProjectionTest(unittest.TestCase):
         rows = [dict(id=F.pair_id(["a", shared], "t1"), goals=["a", shared], tactic="t1"),
                 dict(id=F.pair_id(["b", shared], "t2"), goals=["b", shared], tactic="t2")]
         rep = R.projection_report(rows, limit=1200)
+        # goal-and-tactic collisions: none (the tactic disambiguates)
         self.assertEqual(rep["collision_groups"], [])
-        self.assertEqual(rep["distinct_projections"], 2)
+        self.assertEqual(rep["distinct_projection_tactic_pairs"], 2)
+        # goal-only collisions: one (same projection, tactic ignored) — reported
+        # separately per the f1a60be static review.
+        self.assertEqual(len(rep["goal_only_collision_groups"]), 1)
+        self.assertEqual(rep["distinct_projections"], 1)
 
     def test_fixture_truncation_probe_helper(self):
         total, lost, cut, main_lost = F.truncation_probe(["g" * 700, "h" * 700, "i" * 700])
