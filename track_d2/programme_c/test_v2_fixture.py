@@ -241,6 +241,32 @@ class KeyContractTest(unittest.TestCase):
         self.assertIn("eligibility", str(ctx.exception))
 
 
+class IntactOrderedAlternativeTest(unittest.TestCase):
+    """Euler 0f69015 recommendation: test the intact ordered alternative in the
+    synthetic reader before any live decision (invented data only)."""
+
+    def test_alternative_demo_metrics(self):
+        demo = F.intact_ordered_alternative_demo()
+        self.assertEqual(demo["batch_size"], 7)
+        proj = demo["projection"]
+        # v1 last-1200 projection view on the invented batch
+        self.assertEqual(proj["main_goal_lost"], 4)
+        self.assertEqual(proj["main_goal_cut_in_part"], 1)
+        self.assertEqual(proj["collision_groups"], 1)
+        self.assertEqual(proj["goal_only_collision_groups"], 1)
+        self.assertEqual(proj["merged_identities"], 1)
+        self.assertEqual(proj["distinct_projections"], 5)
+        self.assertEqual(proj["retained_intact"], 2)
+        # intact ordered view: injective by construction, cost is positions
+        intact = demo["intact_ordered"]
+        self.assertEqual(intact["retained"], 7)
+        self.assertEqual(intact["merges"], 0)
+        self.assertEqual(intact["main_goal_lost"], 0)
+        self.assertEqual(intact["max_positions"], 2107)
+        self.assertEqual(intact["over_limit_rows"], 5)
+        self.assertEqual(demo["retention_difference"], 5)
+
+
 class DiagnosticShapeDemoTest(unittest.TestCase):
     """Check-in 21 request: suffix-collision / leading-goal-loss comparison on an
     invented diagnostic-shaped batch (synthetic; measures the machinery only)."""

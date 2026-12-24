@@ -405,6 +405,77 @@ def diagnostic_shape_demo(limit=GOAL_LIMIT):
     return dict(report=report, probes=probes)
 
 
+def intact_ordered_alternative_demo(limit=GOAL_LIMIT):
+    """Synthetic test of the intact ordered alternative recommended by Euler
+    (proto-lean-corpus 0f69015) vs the v1 last-N projection, on invented data.
+
+    Measures the three phenomena Euler named on the real inventory — main-goal
+    loss at the projection limit, projection identity merges, and retention —
+    plus the position cost of keeping full ordered arrays. Machinery
+    demonstration only: real-inventory counts remain producer-side measurements,
+    and no reader change or use grant follows.
+    """
+    from . import split_reader_v2_draft as R
+
+    shared = "z" * limit
+    batch = [
+        dict(pair_id=pair_id(["⊢ True"], "trivial"), goals=["⊢ True"], tactic="trivial"),
+        dict(pair_id=pair_id(["h : True", "⊢ True"], "intro h; exact h"),
+             goals=["h : True", "⊢ True"], tactic="intro h; exact h"),
+        # long three-goal sequence: main goal lost under the projection
+        dict(pair_id=pair_id(["g" * 700, "h" * 700, "i" * 700], "rfl"),
+             goals=["g" * 700, "h" * 700, "i" * 700], tactic="rfl"),
+        # over-long single goal: main goal cut in part under the projection
+        dict(pair_id=pair_id(["g" * (limit + 100)], "rfl"),
+             goals=["g" * (limit + 100)], tactic="rfl"),
+        # suffix-collision triple: projection merges identities
+        dict(pair_id=pair_id(["prefix-a", shared], "t1"), goals=["prefix-a", shared], tactic="t1"),
+        dict(pair_id=pair_id(["prefix-b-longer", shared], "t1"),
+             goals=["prefix-b-longer", shared], tactic="t1"),
+        dict(pair_id=pair_id(["prefix-b-longer", shared], "t2"),
+             goals=["prefix-b-longer", shared], tactic="t2"),
+    ]
+    report = R.projection_report(batch, limit=limit)
+    rows = report["rows"]
+    collided = {tuple(g) for group in report["collision_groups"] for g in group}
+    goal_only_collided = {tuple(g) for group in report["goal_only_collision_groups"] for g in group}
+    retained_projection = sum(
+        1 for r, row in zip(batch, rows)
+        if not row["main_goal_lost"] and not row["main_goal_cut_in_part"]
+        and tuple(r["goals"]) not in collided
+        and tuple(r["goals"]) not in goal_only_collided
+    )
+    # Intact ordered view: the full GSEP-joined ordered array with no projection
+    # cut. Identity is pair_id over canonical [goals, tactic] JSON — injective by
+    # construction, so zero merges and zero goal loss; the cost is positions.
+    intact_positions = [
+        sum(len(g) for g in r["goals"]) + (len(r["goals"]) - 1) + 1 + len(r["tactic"]) + 1
+        for r in batch
+    ]
+    intact_ids = [r["pair_id"] for r in batch]
+    return dict(
+        batch_size=len(batch),
+        projection=dict(
+            main_goal_lost=sum(1 for r in rows if r["main_goal_lost"]),
+            main_goal_cut_in_part=sum(1 for r in rows if r["main_goal_cut_in_part"]),
+            collision_groups=len(report["collision_groups"]),
+            goal_only_collision_groups=len(report["goal_only_collision_groups"]),
+            merged_identities=sum(len(g) - 1 for g in report["collision_groups"]),
+            distinct_projections=report["distinct_projections"],
+            retained_intact=retained_projection,
+        ),
+        intact_ordered=dict(
+            retained=len(batch),
+            merges=len(intact_ids) - len(set(intact_ids)),
+            main_goal_lost=0,
+            max_positions=max(intact_positions),
+            total_positions=sum(intact_positions),
+            over_limit_rows=sum(1 for p in intact_positions if p > limit),
+        ),
+        retention_difference=len(batch) - retained_projection,
+    )
+
+
 def e3_e4_collision_demo():
     """E3 (one goal containing a blank line) vs E4 (two goals): flat joins collide.
 
