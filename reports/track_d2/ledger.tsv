@@ -2231,3 +2231,5 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-24T17:41:23+00:00	screen_supp_mini_native	11.87	12	0	completed, 1-core ceiling rounded up
 2026-12-24T17:41:27+00:00	screen_supp_mini_common	4.05	5	0	completed, 1-core ceiling rounded up
 2026-12-24T17:42:27+00:00	screen_supp_putnam_common	5.59	6	0	completed, 1-core ceiling rounded up
+2026-12-24T17:43:46+00:00	screen_depbuild_putnam	84.62	680	0	completed, 8-core ceiling rounded up
+2026-12-24T17:44:16+00:00	screen_supp_putnam_native	22.25	23	0	completed, 1-core ceiling rounded up
