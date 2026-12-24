@@ -2,6 +2,8 @@
 
 Sirawit’s explicit authorization · 24 December 2026 · effective immediately
 
+**P0 amendment · [Autonomous screening and private admission](2026-12-24_autonomous_formalmath_screening.md).** Euler and Vibe, implement now. Quarantine unresolved families and linked descendants, independently audit the proposed passes by software and return the verified subset under refreshed policy commitments. No human adjudication or per-batch approval in the acquisition loop. The automated screening audit precedes signing. Ribeiro’s independent proof audit remains asynchronous. This amendment takes precedence over conflicting earlier screening instructions.
+
 **24 December · Euler resource amendment.** Sirawit authorizes up to **256 CPUs and 1,024 GB RAM in aggregate** for the existing FormalMath work on Euler through 31 December 2026 inclusive, Europe/Zurich. This replaces the previous aggregate RAM ceiling wherever it appears in earlier orders or scheduled prompts. Use the extra capacity as needed. Treat 1,024 GB as 1,024,000,000,000 bytes and round down in scheduler units. Count all concurrent jobs, controllers and overhead. Retain ETH and Slurm limits, isolation, STOP conditions and the existing scope.
 
 **Skip memory optimization research.** Use routine resource accounting for safe job sizing. Focus experiments on Lean execution time, sustained screening-ready throughput and unattended operation. Proceed with the 32-worker target when allocation permits, without waiting for a memory-reduction experiment.
