@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 06:54 CET: **(2026-12-24 06:54) Heartbeat.**
+- **GPU:** Phase I ticket 13 (D-min s1 sd12, s2 x2), started 05:47.
+- **Queue:** b2r-ft-c-s3 (C replication), then b2p2-base42 (Phase II 42M bases).
+- No new director commits.
 - 2026-12-24 05:57 CET: **(2026-12-24 05:57) Owner notice: new compute above 6 GPU-h.** B2 Phase II, frozen in reports/science_v2/B2_phaseII_prereg.md and queued (b2p2-* tickets). Estimate about 23–27 GPU-h, **hard stop 40** (within the B2 plan's ≤ 40 and the 120 B2 ceiling).
 - **Question:** does B-samp's +14 over A+x persist at larger sizes?
 - **Design change** (stated before outcomes): the replicated fine-tune recipe is applied at each size, instead of from-scratch training.
