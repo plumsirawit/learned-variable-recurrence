@@ -202,6 +202,46 @@ class EncodingTest(unittest.TestCase):
         self.assertNotIn(F.GSEP, ids[:-3])  # no control token inside the goal text
 
 
+class DiagnosticShapeDemoTest(unittest.TestCase):
+    """Check-in 21 request: suffix-collision / leading-goal-loss comparison on an
+    invented diagnostic-shaped batch (synthetic; measures the machinery only)."""
+
+    def test_demo_metrics(self):
+        demo = F.diagnostic_shape_demo()
+        rep = demo["report"]
+        self.assertEqual(len(rep["rows"]), 7)
+        # suffix-collision triple: one goal-and-tactic group, one goal-only group
+        self.assertEqual(len(rep["collision_groups"]), 1)
+        self.assertEqual(len(rep["goal_only_collision_groups"]), 1)
+        self.assertEqual(rep["distinct_full_arrays"], 6)
+        self.assertEqual(rep["distinct_projections"], 5)
+        self.assertEqual(rep["distinct_projection_tactic_pairs"], 6)
+        # long three-goal sequence: leading goal lost, main goal lost entirely
+        long_row = rep["rows"][2]
+        self.assertEqual(long_row["leading_goals_lost"], 1)
+        self.assertTrue(long_row["main_goal_lost"])
+        self.assertFalse(long_row["main_goal_cut_in_part"])
+        # single over-long goal: main goal cut in part, nothing lost entirely
+        cut_row = rep["rows"][6]
+        self.assertEqual(cut_row["leading_goals_lost"], 0)
+        self.assertTrue(cut_row["main_goal_cut_in_part"])
+        self.assertFalse(cut_row["main_goal_lost"])
+        # short rows unaffected
+        for idx in (0, 1):
+            self.assertEqual(rep["rows"][idx]["leading_goals_lost"], 0)
+            self.assertFalse(rep["rows"][idx]["main_goal_lost"])
+            self.assertFalse(rep["rows"][idx]["main_goal_cut_in_part"])
+        # the suffix-collision triple is itself truncated: the whole prefix
+        # (main) goal falls before the window — precisely the collision mechanism
+        for idx in (3, 4, 5):
+            self.assertEqual(rep["rows"][idx]["leading_goals_lost"], 1)
+            self.assertTrue(rep["rows"][idx]["main_goal_lost"])
+        # truncation_probe cross-checks agree with the reader's classification
+        batch_ids = [r["id"] for r in rep["rows"]]
+        self.assertEqual(demo["probes"][batch_ids[2]], (1200, 1, False, True))
+        self.assertEqual(demo["probes"][batch_ids[6]], (1200, 0, True, False))
+
+
 class ProjectionTest(unittest.TestCase):
     def _rows(self, goal_lists, tactic="rfl"):
         return [dict(id=F.pair_id(g, tactic), goals=g, tactic=tactic) for g in goal_lists]

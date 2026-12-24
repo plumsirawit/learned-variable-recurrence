@@ -345,6 +345,40 @@ def disposition_cases():
     return cases
 
 
+def diagnostic_shape_demo(limit=GOAL_LIMIT):
+    """Invented diagnostic-shaped batch for the check-in 21 suffix-collision /
+    leading-goal-loss comparison, now that the consumer check runs (701ffdf).
+
+    Seven invented sequences with known truncation/collision properties; returns
+    the draft reader's projection_report over them plus truncation_probe
+    cross-checks. Synthetic only; measures the machinery, not real supply.
+    Deferred import avoids the module-level cycle (the reader imports this module).
+    """
+    from . import split_reader_v2_draft as R
+
+    shared = "z" * limit
+    batch = [
+        dict(id=pair_id(["⊢ True"], "trivial"), goals=["⊢ True"], tactic="trivial"),
+        dict(id=pair_id(["h : True", "⊢ True"], "intro h; exact h"),
+             goals=["h : True", "⊢ True"], tactic="intro h; exact h"),
+        # 2,102 positions > limit: first goal entirely before the window.
+        dict(id=pair_id(["g" * 700, "h" * 700, "i" * 700], "rfl"),
+             goals=["g" * 700, "h" * 700, "i" * 700], tactic="rfl"),
+        # suffix-collision triple: same last-N projection, mixed tactics.
+        dict(id=pair_id(["prefix-a", shared], "t1"), goals=["prefix-a", shared], tactic="t1"),
+        dict(id=pair_id(["prefix-b-longer", shared], "t1"),
+             goals=["prefix-b-longer", shared], tactic="t1"),
+        dict(id=pair_id(["prefix-b-longer", shared], "t2"),
+             goals=["prefix-b-longer", shared], tactic="t2"),
+        # single goal longer than the window: main goal cut in part.
+        dict(id=pair_id(["g" * (limit + 100)], "rfl"),
+             goals=["g" * (limit + 100)], tactic="rfl"),
+    ]
+    report = R.projection_report(batch, limit=limit)
+    probes = {r["id"]: truncation_probe(r["goals"], limit=limit) for r in batch}
+    return dict(report=report, probes=probes)
+
+
 def e3_e4_collision_demo():
     """E3 (one goal containing a blank line) vs E4 (two goals): flat joins collide.
 
