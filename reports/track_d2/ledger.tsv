@@ -2245,3 +2245,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-24T18:36:13+00:00	screen_supp_rows	17.38	18	0	completed, 1-core ceiling rounded up
 2026-12-24T18:36:16+00:00	screen_scoped_common_putnam	8.69	9	0	completed, 1-core ceiling rounded up
 2026-12-24T18:37:45+00:00	screen_supp_common6	5.83	6	0	completed, 1-core ceiling rounded up
+2026-12-24T18:40:38+00:00	screen_overflow_list	17.64	18	0	completed, 1-core ceiling rounded up
+2026-12-24T18:40:58+00:00	screen_returngen_test	0.01	1	0	completed, 1-core ceiling rounded up
+2026-12-24T18:40:58+00:00	screen_returngen_live	0.05	1	0	completed, 1-core ceiling rounded up
