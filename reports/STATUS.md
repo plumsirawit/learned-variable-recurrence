@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 05:55 CET: **(2026-12-24 05:55)** b2-kvparity (0.70 GPU-h; frozen criterion).
+- **Parity passes:** kv on vs off solves 24.5 vs 25.0 of 192 (2 seeds); greedy root candidate identical on 94.8% (≥ 90%).
+- **Speed:** none at 5M on the shared GPU: 98.8 vs 97.8 s per theorem, Lean about 4 s. The 5M decoder is launch- and time-slice-bound with 40 processes per card. Caching cuts FLOPs, not launches.
+- **So:** kv is permitted for new all-arm experiments but credited with no saving until measured at larger sizes. For 5M, a cheaper search needs cross-theorem batching or CUDA graphs.
+- B2 cumulative 31.58.
+- **GPU now:** Phase I ticket 13 (D-min). Then C seed-3 replication.
 - 2026-12-24 05:25 CET: **(2026-12-24 05:25) B2 replication** (frozen G2; report: reports/science_v2/B2_replication_report.md).
 - **B-samp − A+x:** seed 3 **+16.0** (s1 +9.5, s2 +16.5). Pooled **+14.0**, 90% CI [7.3, 20.7]. Pooled beyond-U **+3.17**, CI [−0.7, 7.2]. **G2 PASS.**
 - **B-set − B-samp:** −1.33 (s3 −5.5). Not promoted.

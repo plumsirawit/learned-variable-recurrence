@@ -39,3 +39,30 @@ Speed (search time per theorem) is reported.
 
 **If it passes**, `kv` may be used in new experiments whose every arm uses it, for example B2 Phase II.
 **If it fails**, `kv` stays CPU-only.
+
+### Result (2026-12-24 05:55): parity PASSES; no GPU speedup at 5M
+
+**Coverage:** 192 of the 200 panel theorems were searched in each run, the same 192 as in Phase I selection (the
+other 8 are filtered by the harness). There were no tracebacks. Cost: 0.70 GPU-h.
+
+| | sd 51 | sd 52 | mean |
+|---|---:|---:|---:|
+| solves, kv off | 25 | 25 | 25.0 |
+| solves, kv on | 23 | 26 | 24.5 |
+
+**Parity:**
+- Mean Δ = **−0.5**, within ±4.
+- The greedy root candidate is identical on **364 / 384 = 94.8%** of theorem-runs (≥ 90%).
+- **Parity passes.**
+
+**Speed: no gain on the GPU at 5M under the shared-GPU protocol.**
+- Search time per theorem was 97.8 s (off) vs 98.8 s (on); Lean time is about 4 s in both.
+- With 40 processes sharing the card, the 5M decoder is bound by kernel-launch and time-slicing, not by compute.
+  Caching removes FLOPs, not launches.
+- The CPU speedup (25–39×) does not transfer at this size.
+- A gain is plausible only for larger models (42M), where per-token compute dominates; that remains untested.
+
+**Consequences:**
+- `kv` is **permitted** for new experiments in which every arm uses it.
+- It is **not credited** with any saving in cost estimates until it is measured at the relevant model size.
+- Cheaper GPU search at 5M would need batching across theorems or CUDA graphs, not caching.
