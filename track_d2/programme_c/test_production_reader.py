@@ -149,5 +149,172 @@ class ProductionReaderTest(unittest.TestCase):
             R.read_v2(files, P.digest(files[F.MANIFEST]))
 
 
+def make_receipt_v2(files, **overrides):
+    """Canonical v2 receipt (f8df20e/8a8e29f): explicit snapshot-bound Euler
+    production evidence, distinct asynchronous audit, Euler permitted grantor."""
+    manifest = json.loads(files[F.MANIFEST].decode("ascii"))
+    evs = [json.loads(l) for l in files[F.EVIDENCE].splitlines()]
+    family_origins = {}
+    for ev in evs:
+        family_origins.setdefault(ev["family"], []).extend(ev["origins"])
+    families = {fam: R.family_disposition(o) for fam, o in family_origins.items()}
+    receipt = {
+        "schema": P.SCHEMA_V2,
+        "contract_version": P.CONTRACT_VERSION_V2,
+        "split": P.SPLIT,
+        "target": {"lean": F.LEAN, "mathlib": F.MATHLIB, "lock": F.LOCK},
+        "encoder": {"controls": list(F.CONTROLS), "goal_position_limit": F.GOAL_LIMIT},
+        "snapshot": P.digest(files[F.MANIFEST]),
+        "rows": {
+            "count": manifest["count"],
+            "occurrences": manifest["occurrences"],
+            "classes": manifest["classes"],
+            "pairs_digest": P.digest(files[F.PAIRS]),
+            "evidence_digest": P.digest(files[F.EVIDENCE]),
+        },
+        "production_evidence": {
+            "status": "verified",
+            "verifier": "Euler",
+            "evidence_digest": P.digest(b"euler-production-evidence/" + files[F.PAIRS]),
+            "snapshot_bound": P.digest(files[F.MANIFEST]),
+        },
+        "decisions": {
+            "source_rights": {"status": "granted"},
+            "family_screening": {"status": "confirmed",
+                                 "dispositions_digest": P.dispositions_digest(families)},
+            "benchmark_exclusion": {"status": "cleared"},
+            "withdrawal": {"state": "active"},
+            "unresolved_findings": {"material": 0},
+        },
+        "audit": {"status": "pending", "coverage": 0, "receipt": None},
+        "eligibility": {"marker": P.ELIGIBILITY_MARKER, "granted_by": "Euler"},
+    }
+    for key, value in overrides.items():
+        if isinstance(value, dict) and isinstance(receipt.get(key), dict):
+            receipt[key] = {**receipt[key], **value}
+        else:
+            receipt[key] = value
+    raw = F.canon(receipt)
+    return raw, P.digest(raw)
+
+
+class ProductionReaderV2Test(unittest.TestCase):
+    """Versioned contract v2 (owner 8a8e29f first implementation task)."""
+
+    def setUp(self):
+        self.files = F.fixture()
+
+    def test_euler_receipt_loads_with_audit_pending(self):
+        # Owner task: demonstrate a valid Euler receipt loading with audit pending.
+        raw, pin = make_receipt_v2(self.files)
+        result = P.load_batch(self.files, raw, pin)
+        self.assertTrue(result["loaded"])
+        self.assertEqual(result["contract"], "v2")
+        self.assertEqual(result["count"], 5)
+        # audit coverage recorded separately; audit backlog does not block
+        self.assertEqual(result["audit_coverage"]["status"], "pending")
+        self.assertIn("production_evidence", result)
+
+    def test_absent_production_evidence_rejected(self):
+        raw, _ = make_receipt_v2(self.files)
+        obj = json.loads(raw.decode("ascii"))
+        del obj["production_evidence"]
+        raw2 = F.canon(obj)
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw2, P.digest(raw2))
+
+    def test_unverified_production_evidence_rejected(self):
+        raw, pin = make_receipt_v2(self.files, production_evidence={
+            "status": "pending", "verifier": "Euler",
+            "evidence_digest": "a" * 64, "snapshot_bound": P.digest(self.files[F.MANIFEST])})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_non_euler_verifier_rejected(self):
+        raw, pin = make_receipt_v2(self.files, production_evidence={
+            "status": "verified", "verifier": "Ribeiro",
+            "evidence_digest": "a" * 64, "snapshot_bound": P.digest(self.files[F.MANIFEST])})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_unsnapshot_bound_evidence_rejected(self):
+        raw, pin = make_receipt_v2(self.files, production_evidence={
+            "status": "verified", "verifier": "Euler",
+            "evidence_digest": "a" * 64, "snapshot_bound": "0" * 64})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_audit_field_filled_with_production_result_rejected(self):
+        # Never fill an independent-audit field with a production result.
+        raw, _ = make_receipt_v2(self.files)
+        obj = json.loads(raw.decode("ascii"))
+        obj["audit"]["receipt"] = obj["production_evidence"]["evidence_digest"]
+        obj["audit"]["status"] = "confirmed"
+        raw2 = F.canon(obj)
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw2, P.digest(raw2))
+
+    def test_audit_confirmed_with_distinct_receipt_loads(self):
+        raw, pin = make_receipt_v2(self.files, audit={
+            "status": "confirmed", "coverage": 5, "receipt": "b" * 64})
+        result = P.load_batch(self.files, raw, pin)
+        self.assertTrue(result["loaded"])
+        self.assertEqual(result["audit_coverage"]["status"], "confirmed")
+        self.assertEqual(result["audit_coverage"]["coverage"], 5)
+
+    def test_euler_grantor_permitted_under_v2(self):
+        raw, pin = make_receipt_v2(self.files, eligibility={
+            "marker": P.ELIGIBILITY_MARKER, "granted_by": "Euler"})
+        self.assertTrue(P.load_batch(self.files, raw, pin)["loaded"])
+
+    def test_unapproved_grantor_rejected_v2(self):
+        raw, pin = make_receipt_v2(self.files, eligibility={
+            "marker": P.ELIGIBILITY_MARKER, "granted_by": "Ribeiro"})
+        result = P.load_batch(self.files, raw, pin)
+        self.assertFalse(result["loaded"])
+        self.assertEqual(result["awaiting"],
+                         [{"decision": "eligibility", "owner": "director/owner"}])
+
+    def test_invalid_rights_names_euler_v2(self):
+        raw, pin = make_receipt_v2(self.files, decisions={
+            "source_rights": {"status": "pending"}})
+        result = P.load_batch(self.files, raw, pin)
+        self.assertFalse(result["loaded"])
+        self.assertIn({"decision": "source_rights", "owner": "Euler"}, result["awaiting"])
+
+    def test_invalid_screening_v2(self):
+        raw, pin = make_receipt_v2(self.files, decisions={
+            "family_screening": {"status": "pending",
+                                 "dispositions_digest": "0" * 64}})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_withdrawal_refused_v2(self):
+        raw, pin = make_receipt_v2(self.files, decisions={"withdrawal": {"state": "withdrawn"}})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_material_unresolved_findings_refused(self):
+        raw, pin = make_receipt_v2(self.files, decisions={
+            "unresolved_findings": {"material": 3}})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_old_v1_semantics_preserved(self):
+        # Old receipts keep old rules: Ribeiro confirmation required and only
+        # director/owner may grant — Euler is NOT a permitted v1 granter.
+        raw, pin = make_receipt(self.files, eligibility={
+            "marker": P.ELIGIBILITY_MARKER, "granted_by": "Euler"})
+        result = P.load_batch(self.files, raw, pin)
+        self.assertFalse(result["loaded"])
+        self.assertEqual(result["contract"], "v1")
+        raw2, pin2 = make_receipt(self.files, decisions={
+            "independent_verification": {"status": "pending"}})
+        result2 = P.load_batch(self.files, raw2, pin2)
+        self.assertFalse(result2["loaded"])
+        self.assertIn({"decision": "independent_verification", "owner": "Ribeiro"},
+                      result2["awaiting"])
+
+
 if __name__ == "__main__":
     unittest.main()
