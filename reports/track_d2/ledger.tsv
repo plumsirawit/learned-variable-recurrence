@@ -2298,3 +2298,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-24T19:06:44+00:00	screen_returngen_live	0.05	1	0	completed, 1-core ceiling rounded up
 2026-12-24T19:08:13+00:00	screen_pairwise	38.29	39	0	completed, 1-core ceiling rounded up
 2026-12-24T19:08:13+00:00	screen_capacity_probe	38.44	39	0	completed, 1-core ceiling rounded up
+2026-12-24T19:09:29+00:00	screen_trigger_sizes	8.90	9	0	completed, 1-core ceiling rounded up
