@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 15:54 CET: **(2026-12-24 15:54) Heartbeat.**
+- **B2 Phase II:** lr selection 10/16 done (the 10M set and part of 42M), no failures.
+- Then choice.json (per arm and size, frozen rule), then 16 dev evaluations (10M three per ticket, 42M two per ticket).
+- No new director commits.
 - 2026-12-24 14:54 CET: **(2026-12-24 14:54)**
 - **B2 Phase II:** b2p2-ft done. 16/16 fine-tunes, no errors, 3.45 GPU-h. Phase II cumulative 6.98 of 40.
 - lr selection (b2p2-sel: 16 checkpoints on the train-split panel, 8 expansions) is running. Then 16 dev evaluations.
