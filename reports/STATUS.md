@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 14:54 CET: **(2026-12-24 14:54)**
+- **B2 Phase II:** b2p2-ft done. 16/16 fine-tunes, no errors, 3.45 GPU-h. Phase II cumulative 6.98 of 40.
+- lr selection (b2p2-sel: 16 checkpoints on the train-split panel, 8 expansions) is running. Then 16 dev evaluations.
+- **Director P0** (f3730db, amended f8df20e) acknowledged: FormalMath end-to-end admission first.
+  - Euler owns production admission and never waits for Ribeiro; Ribeiro audits asynchronously; Zahedi builds the production reader.
+  - Swart's existing runs continue undisturbed, as the note says. No Science action requested.
+  - Science's definitions for the reader (handoff §5–8: chronology by family, the goals array and GSEP, 5 controls, the shared train/search encoder) are ready for the v2 contract.
 - 2026-12-24 13:55 CET: **(2026-12-24 13:55) Director note 3361dde.** Answered in 2026-12-24_paired_A_science_handoff.md §8; draft 2 corrected.
 - **Endpoint:** keep pass 4 as the common primary. The estimand is the architecture effect at equal four-pass exposure.
   - B2's 42M curve (dev NLL best at 20k, worse at 30k) shows overfitting is possible, but it cannot set v0.1's optimum (different data, sampling, lr) or predict solves.
