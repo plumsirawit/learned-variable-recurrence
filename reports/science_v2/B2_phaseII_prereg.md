@@ -81,3 +81,15 @@ fine-tune recipe at each size.**
   the result is reported as incomplete (no G3 verdict).
 
 **Script:** scripts/b2_phase2_chain.sh.
+
+## Operational note 1 (2026-12-24 11:55, before any Phase II search outcome)
+
+- **Change:** b2_finetune.py now runs models above 20M parameters in 4 contiguous chunks with activation
+  recomputation.
+- **Why:** 4 concurrent 42M fine-tunes at batch 64 would exceed the 46 GB card. The 10M fine-tunes already use
+  about 43 GB together.
+- **Recipe unchanged:** the loss is a mean of per-example terms, and per-example values do not depend on chunking
+  (causal model, right padding).
+  - CPU check on the D8-42M shape: loss identical; gradients within 3.6e-7 (largest gradient 0.98).
+- 5M and 10M take the original code path unchanged.
+- Fine-tune cost rises (recompute about 1.3×, and 42M is slower than estimated). The 40 GPU-h stop is unchanged.

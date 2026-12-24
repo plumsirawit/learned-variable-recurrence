@@ -42,7 +42,23 @@ def rd(path):
 
 
 def seq_nll(m, exs, dev, V):
-    """Per-example summed tactic NLL and tactic length (tokens incl. EOS)."""
+    """Per-example summed tactic NLL and tactic length (tokens incl. EOS).
+    24 Dec (B2 Phase II, 42M): models above 20M parameters run in 4 contiguous chunks with activation recomputation
+    (torch.utils.checkpoint). Per-example values do not depend on the chunking (causal model, right padding), so the
+    loss and gradient equal the full-batch ones; only peak memory changes. Smaller models take the original path."""
+    nmb = 4 if torch.is_grad_enabled() and sum(p.numel() for p in m.parameters()) > 20_000_000 and len(exs) > 4 else 1
+    if nmb > 1:
+        import torch.utils.checkpoint as CK
+        k = -(-len(exs) // nmb); ss, nn_ = [], []
+        for i in range(0, len(exs), k):
+            ids, tgt = TG.batchify(exs[i:i + k], dev)
+            def f(ids, tgt=tgt):
+                with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
+                    lg = m(ids).float()
+                l = F.cross_entropy(lg.view(-1, V), tgt.view(-1), ignore_index=-100, reduction="none").view(tgt.shape)
+                return (l * (tgt != -100).float()).sum(1)
+            ss.append(CK.checkpoint(f, ids, use_reentrant=False)); nn_.append((tgt != -100).float().sum(1))
+        return torch.cat(ss), torch.cat(nn_)
     ids, tgt = TG.batchify(exs, dev)
     with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
         lg = m(ids).float()

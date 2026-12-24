@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 11:55 CET: **(2026-12-24 11:55) B2 Phase II, operational note 1.**
+- The 4 concurrent 10M fine-tunes use about 43 of 46 GB. The queued 42M fine-tunes (same ticket, next) would have run out of memory.
+- **Fix:** b2_finetune.py splits models above 20M parameters into 4 chunks with activation recomputation. The loss and gradient are mathematically identical (CPU check: loss equal, gradients within 3.6e-7). 5M and 10M are untouched.
+- The 10M fine-tunes are still running (about 30+ min per batch of 4). The 16 fine-tunes will take longer than the 2 GPU-h estimate. The stop stays at 40.
+- No new director commits.
 - 2026-12-24 11:25 CET: **(2026-12-24 11:25) B2 replication addendum 1** (frozen G2-C; B2_replication_report.md).
 - **C − A+x:** +8.0 / +11.0 / **+5.5** (s3). Pooled **+8.17** [2.3, 14.0]. Beyond-U +4.5 / +1.5 / −1.5, pooled **+1.5** < +2. **G2-C FAIL**, on the beyond-symbolic clause.
 - **C − B-samp** (reported): −1.5 / −5.5 / −10.5, pooled −5.83. Multiple verified positives per state beat one shortest proof per theorem, from the same search data.
