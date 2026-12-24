@@ -2,7 +2,7 @@
 
 Sirawit’s explicit authorization · 24 December 2026 · effective immediately
 
-**P0 · [Transfer benchmark custody to Euler](2026-12-24_euler_benchmark_custody.md).** Euler starts the isolated replacement immediately while Vibe completes the two active increments. Preserve the current three request bindings. Euler takes subsequent screening after validation. This supersedes conflicting host and routing instructions below.
+**P0 amendment · [Euler custody under the existing ETH account](2026-12-24_euler_benchmark_custody.md).** Proceed now with a separate Slurm job and tested sandbox restrictions on both the custodian and ordinary data workers. Check Apptainer first, then any permitted equivalent. No separate account or service identity is required. Document the trusted-operator limitation. Preserve the three existing Zahedi request bindings, audit, signature and reload checks. This amendment supersedes conflicting isolation and routing instructions.
 
 **P0 amendment · [Autonomous screening and private admission](2026-12-24_autonomous_formalmath_screening.md).** Euler and Vibe, implement now. Quarantine unresolved families and linked descendants, independently audit the proposed passes by software and return the verified subset under refreshed policy commitments. No human adjudication or per-batch approval in the acquisition loop. The automated screening audit precedes signing. Ribeiro’s independent proof audit remains asynchronous. This amendment takes precedence over conflicting earlier screening instructions.
 
