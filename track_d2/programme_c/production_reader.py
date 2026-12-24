@@ -147,8 +147,13 @@ def verify_receipt(receipt_bytes, pinned_digest):
     return obj
 
 
-def _verify_batch(files, receipt):
-    """Shared batch verification: digests, wire contract, denominators, families."""
+def _verify_batch(files, receipt, enforce_manifest_markers=False):
+    """Shared batch verification: digests, wire contract, denominators, families.
+
+    With enforce_manifest_markers (live v2 reload, Euler fd71495 invariant 3)
+    the manifest split, schema and eligibility marker are enforced as well as
+    the receipt's.
+    """
     need(isinstance(files, dict) and set(files) == {F.MANIFEST, *F.FILES}, "inventory")
     need(digest(files[F.MANIFEST]) == receipt["snapshot"], "snapshot digest")
     need(digest(files[F.PAIRS]) == receipt["rows"]["pairs_digest"], "pairs digest")
@@ -157,6 +162,10 @@ def _verify_batch(files, receipt):
     need(len(manifest) == 1, "manifest single line")
     m = manifest[0]
     need(m.get("target") == receipt["target"], "manifest/receipt target consistency")
+    if enforce_manifest_markers:
+        need(m.get("split") == receipt["split"], "manifest split")
+        need(m.get("schema") == F.SCHEMA, "manifest schema")
+        need(m.get("eligibility") == ELIGIBILITY_MARKER, "manifest eligibility marker")
     pairs = R.parse_stream(files[F.PAIRS], F.PAIRS)
     evs = R.parse_stream(files[F.EVIDENCE], F.EVIDENCE)
     need(len(pairs) == len(evs) == m["count"] == receipt["rows"]["count"],
@@ -215,7 +224,9 @@ def load_batch(files, receipt_bytes, pinned_digest):
     are a hard refuse.
     """
     receipt = verify_receipt(receipt_bytes, pinned_digest)
-    rows, occurrences, classes, families = _verify_batch(files, receipt)
+    live_v2 = receipt["schema"] == SCHEMA_V2
+    rows, occurrences, classes, families = _verify_batch(
+        files, receipt, enforce_manifest_markers=live_v2)
     screening = _screening_check(receipt, families)
     d = receipt["decisions"]
     if receipt["schema"] == SCHEMA:
@@ -239,6 +250,14 @@ def load_batch(files, receipt_bytes, pinned_digest):
                 "encoder": "science-handoff-8b shared train/search encoder ready",
                 "contract": "v1"}
     # v2: Euler owns private admission; audit is asynchronous and separate.
+    # Live-reload invariants (Euler fd71495):
+    #  1. reject any family outside "continue" even if the digest matches;
+    #  2. exactly zero material findings, negative counts rejected;
+    #  3. manifest split/schema/eligibility enforced (in _verify_batch above);
+    #  plus audit counts within the distinct denominator and independent
+    #  evidence required for positive audit coverage.
+    bad = sorted(f for f, disp in families.items() if disp != "continue")
+    need(not bad, "family outside continue rejected on live v2 reload")
     awaiting = []
     if d["source_rights"].get("status") != "granted":
         awaiting.append({"decision": "source_rights", "owner": "Euler"})
@@ -249,13 +268,16 @@ def load_batch(files, receipt_bytes, pinned_digest):
     if d["withdrawal"].get("state") != "active":
         raise ValueError("production reader mismatch: withdrawal state not active")
     material = d["unresolved_findings"].get("material")
-    need(isinstance(material, int) and not isinstance(material, bool),
-         "unresolved findings count")
-    if material > 0:
-        raise ValueError("production reader mismatch: %d material unresolved findings"
-                         % material)
-    awaiting += _eligibility_check(receipt, PERMITTED_GRANTERS_V2)
+    need(type(material) is int and material == 0,
+         "exactly zero material findings required (negative counts rejected)")
     audit = receipt["audit"]
+    coverage = audit["coverage"]
+    need(type(coverage) is int and 0 <= coverage <= len(rows),
+         "audit coverage within the distinct denominator")
+    if audit["status"] in ("confirmed", "in_progress") or coverage > 0:
+        need(is_hex64(audit.get("receipt")),
+             "independent evidence required for positive audit coverage")
+    awaiting += _eligibility_check(receipt, PERMITTED_GRANTERS_V2)
     audit_coverage = {"status": audit["status"], "coverage": audit["coverage"],
                       "receipt": audit.get("receipt")}
     if awaiting:

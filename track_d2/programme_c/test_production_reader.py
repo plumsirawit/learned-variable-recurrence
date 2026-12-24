@@ -149,9 +149,23 @@ class ProductionReaderTest(unittest.TestCase):
             R.read_v2(files, P.digest(files[F.MANIFEST]))
 
 
+def live_files(files):
+    """Rewrite a synthetic manifest to live v2 style (split/schema/eligibility
+    marker), per Euler fd71495 invariant 3. Idempotent."""
+    m = json.loads(files[F.MANIFEST].decode("ascii"))
+    m["split"] = P.SPLIT
+    m["schema"] = F.SCHEMA
+    m["eligibility"] = P.ELIGIBILITY_MARKER
+    out = dict(files)
+    out[F.MANIFEST] = F.canon(m)
+    return out
+
+
 def make_receipt_v2(files, **overrides):
     """Canonical v2 receipt (f8df20e/8a8e29f): explicit snapshot-bound Euler
-    production evidence, distinct asynchronous audit, Euler permitted grantor."""
+    production evidence, distinct asynchronous audit, Euler permitted grantor.
+    Callers pass live-style files (see live_files) so the manifest
+    split/schema/eligibility invariant holds for both receipt and batch."""
     manifest = json.loads(files[F.MANIFEST].decode("ascii"))
     evs = [json.loads(l) for l in files[F.EVIDENCE].splitlines()]
     family_origins = {}
@@ -202,7 +216,7 @@ class ProductionReaderV2Test(unittest.TestCase):
     """Versioned contract v2 (owner 8a8e29f first implementation task)."""
 
     def setUp(self):
-        self.files = F.fixture()
+        self.files = live_files(F.fixture())
 
     def test_euler_receipt_loads_with_audit_pending(self):
         # Owner task: demonstrate a valid Euler receipt loading with audit pending.
@@ -314,6 +328,51 @@ class ProductionReaderV2Test(unittest.TestCase):
         self.assertFalse(result2["loaded"])
         self.assertIn({"decision": "independent_verification", "owner": "Ribeiro"},
                       result2["awaiting"])
+
+    def test_non_continue_family_rejected_on_live_reload(self):
+        # Euler fd71495 invariant 1: reject any family outside continue even
+        # when the disposition digest matches.
+        files = live_files(F.held_cases()["benchmark_family_match"])  # fam-a excluded
+        raw, pin = make_receipt_v2(files)
+        with self.assertRaises(ValueError):
+            P.load_batch(files, raw, pin)
+
+    def test_negative_material_findings_rejected(self):
+        # Euler fd71495 invariant 2: exactly zero, negative counts rejected.
+        raw, pin = make_receipt_v2(self.files, decisions={
+            "unresolved_findings": {"material": -1}})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_manifest_markers_enforced_on_live_reload(self):
+        # Euler fd71495 invariant 3: manifest split/schema/eligibility marker
+        # enforced as well as the receipt's (fixture-style manifest refused).
+        files = F.fixture()  # fixture-style manifest (split "fixture")
+        raw, pin = make_receipt_v2(files)
+        with self.assertRaises(ValueError):
+            P.load_batch(files, raw, pin)
+
+    def test_audit_coverage_within_distinct_denominator(self):
+        raw, pin = make_receipt_v2(self.files, audit={
+            "status": "confirmed", "coverage": 99, "receipt": "b" * 64})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_positive_audit_coverage_requires_independent_evidence(self):
+        for audit in ({"status": "confirmed", "coverage": 5, "receipt": None},
+                      {"status": "in_progress", "coverage": 2, "receipt": None}):
+            raw, pin = make_receipt_v2(self.files, audit=audit)
+            with self.assertRaises(ValueError):
+                P.load_batch(self.files, raw, pin)
+
+    def test_audit_pending_null_receipt_loads(self):
+        # Euler fd71495: v0.2-draft accepted with the audit receipt field
+        # explicitly null while pending.
+        raw, pin = make_receipt_v2(self.files, audit={
+            "status": "pending", "coverage": 0, "receipt": None})
+        result = P.load_batch(self.files, raw, pin)
+        self.assertTrue(result["loaded"])
+        self.assertIsNone(result["audit_coverage"]["receipt"])
 
 
 if __name__ == "__main__":
