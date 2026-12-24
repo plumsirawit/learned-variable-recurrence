@@ -23,3 +23,19 @@ frozen run is unchanged).
   use.
 - GPU speedup is untested. The GPU parallelises the recompute, so expect less than the CPU factor, but the work drops
   from O(T²) per step to O(T).
+
+## GPU bf16 parity check (frozen 2026-12-24 03:55, before running)
+
+**Design:** scripts/kv_gpu_parity.sh, gpucoord ticket b2-kvparity (≤ 1.5 h).
+- Model and panel: D4 s1 base on sel_panel2 (200 train-split theorems outside all collection pools; no dev or test
+  data).
+- Search: S3 k 8, 32 expansions, sample seeds 51 and 52, kv off vs on: 4 runs.
+
+**Parity passes if both hold:**
+- |mean solve Δ (on − off) over the 2 seeds| ≤ 4 of 200;
+- the greedy root candidate (row 0) is identical on ≥ 90% of theorems.
+
+Speed (search time per theorem) is reported.
+
+**If it passes**, `kv` may be used in new experiments whose every arm uses it, for example B2 Phase II.
+**If it fails**, `kv` stays CPU-only.

@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 03:55 CET: **(2026-12-24 03:55)**
+- **KV decoding GPU parity check** queued (b2-kvparity, ≤ 1.5 GPU-h). D4 s1 base on 200 train-split theorems; 32 expansions; 2 sample seeds; kv off vs on.
+- **Frozen criterion:** |mean solve Δ| ≤ 4 of 200 and the greedy root candidate identical on ≥ 90% of theorems. If it passes, B2 Phase II (≤ 40 GPU-h, scale relevance for G2-passing arms) can run its larger models much more cheaply, with every arm on the same decoder.
+- **Note for Phase II:** C (PROMOTE at G1, +9.5) is not in the frozen replication, so it would need its own seed-3 replication before entering Phase II. Only B-samp's G2 is pending.
+- **Queue:** b2r-eval ticket 3, b2-kvparity, then Phase I ticket 12 (D-traj, D-min) when the current ticket ends.
 - 2026-12-24 03:26 CET: **(2026-12-24 03:26) Programme D pilot, frozen G-D1** (report: reports/science_v2/programme_d/pilot_report.md).
 - **MOM** (momentum, family A): better at r = 3 (−0.006 / −0.003 nats per char; guard holds). Its depth-degradation summary mean D(8, 12, 16) is **worse** than RLN: 0.271 vs 0.230 and 0.273 vs 0.238. **G-D1 FUTILITY:** family A stops, no search.
   - Learned α ≈ −0.55 (damping, the predicted sign), but the drift is not reduced.
