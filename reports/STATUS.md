@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 17:24 CET: **(2026-12-24 17:24) Heartbeat.**
+- **B2 Phase II:** b2p2-eval, first ticket (3 × 10M A+x runs) at 344–354 of 710 theorems after about 1 h. Expected to finish about 18:30.
+- Remaining: 10M (5 more runs), then 42M (8 runs, two per ticket). Expected to finish tomorrow morning. The projection against the 40 GPU-h stop will be checked after the first 42M ticket, as pre-registered.
+- No new director commits.
 - 2026-12-24 16:25 CET: **(2026-12-24 16:25) B2 Phase II.**
 - **lr selection done** (b2p2-sel, 1.52 GH; Phase II cumulative 8.5 of 40). Frozen rule, sel_panel2 totals summed over both seeds:
   - 10M A+x: 3e-5 36 / 1e-4 38 → **1e-4**; 10M B-samp: 43 / 41 → **3e-5**;
