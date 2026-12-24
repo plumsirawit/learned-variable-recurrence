@@ -2322,3 +2322,5 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-24T20:00:53+00:00	screen_freeze_sample_incr-05	0.11	1	0	completed, 1-core ceiling rounded up
 2026-12-24T20:01:31+00:00	screen_audit_independent_incr-05	33.56	34	0	completed, 1-core ceiling rounded up
 2026-12-24T20:01:35+00:00	screen_audit_supp_incr-05	37.67	38	0	completed, 1-core ceiling rounded up
+2026-12-24T20:12:14+00:00	screen_evidence_matrix_incr-06	184.87	185	0	completed, 1-core ceiling rounded up
+2026-12-24T20:20:59+00:00	screen_audit_targeted_multifam	21.48	22	0	completed, 1-core ceiling rounded up
