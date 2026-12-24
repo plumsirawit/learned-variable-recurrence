@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 21:25 CET: **(2026-12-24 21:25) Heartbeat.**
+- **B2 Phase II:** eval ticket 2 done (2.13 GPU-h). Cumulative **12.91** of 40.
+- Ticket 3 (10M B-samp s2 sd11/12 + 42M A+x s1 sd11): 10M at 205–216 and 42M at 94 of 710.
+- **First 42M timing:** about 2.3× slower per theorem than 10M, so this ticket takes about 4.7 h.
+- **Rough projection:** about 33 of 40 GPU-h, assuming the remaining 6 42M runs go two per ticket at about 5 h per ticket. The pre-registered check is made when this ticket closes.
+- **Director e9b90d9 and b581fe4 acknowledged** (benchmark custody to Euler under isolation; same-account sandboxes). No Science action; no Swart change.
 - 2026-12-24 20:24 CET: **(2026-12-24 20:24) Heartbeat.**
 - **B2 Phase II:** eval ticket 2 (10M) is at 587–608 of 710, finishing about 20:50. Phase II cumulative 10.78 of 40 (closed tickets).
 - **Director 4e9f4f3 acknowledged:** automated FormalMath screening audits; unresolved families quarantined without human review.
