@@ -124,3 +124,57 @@ before outcomes.
    - the paired estimand;
    - the stratum sizes for a closer-only fallback.
 4. No new runs, scoring or authorization follow from this note.
+
+## 5. Chronology for multi-source v0.1: four things to keep apart (added 2026-12-24 01:55, director note 450965d)
+
+| concept | what it is | what it decides |
+|---|---|---|
+| **compiler target** | Lean v4.37.0-rc2 and Mathlib 0c200c9b, the environment every row must verify in | eligibility by verification only. It says nothing about dates or exposure |
+| **source date** | the commit date of the upstream revision a row came from | **provenance only**. It is neither necessary nor sufficient for exposure |
+| **family exposure** | whether a row's family (cross-source definition, draft 2 §3) matches an evaluation target's family: the 710, chrono candidates, miniF2F, PutnamBench | exclusion (miniF2F and PutnamBench) and the E0/E1/E2 target labels |
+| **chronological claim** | "the policy solves theorems that did not exist when its training data was fixed" | allowed only for targets introduced after the 3 Dec boundary **and** E0 against the frozen split, whatever the source dates |
+
+**Why source date is not the test:**
+- A *later* external source with unrelated content does not threaten any chronological claim.
+- An *earlier-dated* source can contain a chrono target's statement, for example a project lemma later upstreamed
+  into Mathlib. A date filter would miss it.
+- Only the family check protects the claim.
+
+**Expected handling:**
+
+| case | Science's expected handling |
+|---|---|
+| (a) later external source, verifies on the target, **no family match** with any evaluation target | **eligible**, if every other check passes. Record `source_after_pin` as provenance. Nothing chronological is at stake |
+| (b) later (or any-dated) **copy of an evaluation target**: miniF2F or PutnamBench family | **excluded** (evaluation v2), whatever the date |
+| (b) copy of a **chrono-candidate** family | **held pending, out of v0.1**: this keeps the chronological panel possible. The supply cost is at most a few thousand pairs against 350k. If Euler and Zahedi prefer to keep such rows, the target leaves the chrono panel instead. Either is valid, but it must be decided before freeze, not afterwards |
+| (b) copy of a **710 dev** family | **kept**. The target is labelled E1 or E2. The 710 are development data and are analysed on all 710 and on E0 (draft 2 §4) |
+| unresolved family or date | **pending**, out of v0.1 (unchanged rule) |
+
+**Zahedi's live rejection of the fixture's post-pin control:**
+- **For the v1 human-Mathlib contract it is correct.** Every v1 row comes from Mathlib at the pin, so
+  `at-or-before-pin` is true by construction, and anything else signals an error. No disagreement.
+- **For the versioned multi-source contract, Science recommends replacing the single `chrono` gate with two
+  fields:**
+  - `source_date_status`: provenance, no gate;
+  - `target_family_match`: none, dev, chrono or benchmark. The gate is benchmark → reject, chrono → pending,
+    dev → keep with a label.
+- **If engineering prefers to keep a date-based rejection for simplicity,** Science accepts it as *conservative for
+  validity*, with two conditions:
+  - it is reported as a supply loss, with its count;
+  - it is **not** described as the chronology guarantee. The family check must still run on earlier-dated rows.
+- **This is the one point to settle** with Euler and Zahedi before live use. Existing exclusions are preserved, and
+  unresolved cases stay pending.
+
+**Chrono feasibility** (before cross-source checks, existing reports only):
+
+| candidate set | count | what it is |
+|---|---:|---|
+| Zahedi's stable-window leads | **520** | parsed signatures, pin to 8 Dec, no toolchain or lock change: the better first source |
+| name additions | 1,634 | pin to 22 Dec master, regex on names; a wider, noisier upper bound |
+
+- Neither is a usable count yet. The usable panel is what remains E0 against the frozen v0.1 split (case (b) above).
+- A non-descriptive chrono analysis needs ≥ 400 targets. From the 520 leads, that tolerates losing about 120 to
+  exposure or verification. If more are lost, the chrono panel is descriptive only, and the 1,634 set needs the same
+  stable-environment parsing first.
+- The 710 stay development-only, with E0/E1/E2 unknown until freeze. miniF2F and PutnamBench stay isolated,
+  including derivatives and unresolved plausible overlaps. No legacy Mathlib reservation is reinstated.

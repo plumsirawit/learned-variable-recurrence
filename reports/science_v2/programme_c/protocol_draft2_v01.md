@@ -126,6 +126,8 @@ The LVR-Chrono panel uses Mathlib declarations added after the 3 Dec pin. A post
 For each source:
 - Euler records the upstream revision and its commit date;
 - any source revision dated after the pin is flagged.
+- **Clarified 24 Dec:** the flag is provenance only. A later source with no target-family match is eligible.
+  Exposure is decided by family, never by date. See 2026-12-24_paired_A_science_handoff.md §5.
 
 **Chrono status of a target:** a chrono target is **chrono-clean** only if its family is absent from every source
 (E0 per §4). Otherwise it is relabelled and excluded from any chronological claim.

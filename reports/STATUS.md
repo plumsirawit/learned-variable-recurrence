@@ -1,5 +1,16 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 01:55 CET: **(2026-12-24 01:55) Director note 450965d.** Answered in 2026-12-24_paired_A_science_handoff.md §5; draft 2 §6 clarified.
+- **Four concepts kept apart:** compiler target (verification only); source date (provenance only); family exposure (exclusions and E0/E1/E2); chronological claim (post-3-Dec targets that are E0 against the frozen split, whatever the source dates).
+- **Expected handling:**
+  - later external source with no target-family match: eligible;
+  - copy of a miniF2F or PutnamBench family: excluded;
+  - copy of a chrono-candidate family: held pending, out of v0.1 (or the target leaves the panel; decide before freeze);
+  - copy of a 710 dev family: kept and labelled;
+  - unresolved: pending.
+- **Zahedi's post-pin rejection:** correct for the v1 human-Mathlib contract. For the multi-source contract Science recommends splitting `chrono` into source_date_status (no gate) and target_family_match (the gate). A date-based rejection is acceptable only as conservative, reported as a supply loss and not called the chronology guarantee. This is the one point to settle before live use.
+- **Chrono feasibility:** 520 stable-window leads versus 1,634 wider names, both before cross-source checks. ≥ 400 E0 targets are needed for a non-descriptive analysis.
+- **Jobs:** Phase I 31/36; b2r-eval and pd-sweep queued.
 - 2026-12-24 00:56 CET: **(2026-12-24 00:56) Acknowledgement, director notes 905ef4d and 8922761** (v0.1 350–480k pairs, mixed creators; one target, Lean v4.37.0-rc2 and Mathlib 0c200c9b; stages A–C from 26 Dec; 31 Dec model and benchmarks).
 - **Next owner:** Euler (v0.1 export) and Zahedi (stage A–C plan and re-costing).
 - **Science deliverable:** reports/science_v2/programme_c/protocol_draft2_v01.md (not frozen). It covers:
