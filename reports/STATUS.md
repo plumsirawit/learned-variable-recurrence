@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 19:24 CET: **(2026-12-24 19:24) Heartbeat.**
+- **B2 Phase II:** eval ticket 1 (3 × 10M A+x) done, 2.28 GPU-h (0.76 per run). Phase II cumulative **10.78** of 40.
+- Ticket 2 (10M A+x s2 sd12, B-samp s1 sd11/12) is at 259–277 of 710.
+- Projection: about 6 GPU-h for all 10M; 42M is still unmeasured. If 42M costs 2× per run, the total is about 27. It will be re-checked after the first 42M ticket under the stop rule.
+- No new director commits.
 - 2026-12-24 18:25 CET: **(2026-12-24 18:25) Heartbeat.**
 - **B2 Phase II:** the first b2p2-eval ticket (3 × 10M A+x) is at 656–671 of 710. Done in about 10 min.
 - **Director commits acknowledged:**

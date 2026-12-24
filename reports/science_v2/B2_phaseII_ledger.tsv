@@ -2,3 +2,4 @@ logged	ticket	window	gpu_h	p2_cumulative	note
 2026-12-24 10:55	b2p2-base42	07:07:04-10:38:36	3.53	3.53	2 x D8-42M bases; final dev NLL .6238/.6341 (best .6009/.6053 at 20k)
 2026-12-24 14:54	b2p2-ft	11:24:12-14:51:28	3.45	6.98	16 fine-tunes (8 x 10M, 8 x 42M chunked), no errors
 2026-12-24 16:25	b2p2-sel	from usage.jsonl	1.52	8.5	lr selection, 16 searches on sel_panel2
+2026-12-24 18:54	b2p2-eval #1	16:22:44-18:39:25	2.28	10.78	3 x 10M A+x evals (0.76 GPU-h/run)
