@@ -32,3 +32,5 @@ date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
 2026-12-24 04:25	Phase I	eval ticket 12 03:07:51-04:21:19 (D-traj s2 x2, D-min s1 sd11)	1.22	-	30.14	33/36 Phase I complete
 2026-12-24 05:25	Replication	b2r-eval ticket 3 04:21:23-05:05:46 (B-set s3 x2)	0.74	-	30.88	replication complete (8/8)
 2026-12-24 05:55	Prereq	b2-kvparity 05:05:51-05:47:51	0.70	-	31.58	KV GPU parity: pass, no 5M speedup
+2026-12-24 07:25	Phase I	eval ticket 13 05:47:54-07:02:08 (D-min s1 sd12, s2 x2)	1.24	-	32.82	Phase I COMPLETE 36/36
+2026-12-24 07:25	Replication	b2r-ft-c-s3 07:02:10-07:07:00	0.08	-	32.90	C s3 fine-tune

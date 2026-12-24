@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 07:25 CET: **(2026-12-24 07:25) B2 Phase I final** (report: reports/science_v2/B2_phaseI_report.md).
+- **D-min** (value head, min target): −2.75 (−1.0 / −4.5). **FUTILITY.**
+- **Summary over 9 arms:**
+  - verified search data helps: B-samp +13.0 [5.0, 21.3], replicated +14.0 over 3 seeds; C +9.5 [3.0, 16.0], replication pending;
+  - most of the gain is inside the symbolic ∪ A0 union (beyond-U +3 to +4, CIs touch 0);
+  - set-valued vs sampled loss: no difference;
+  - auxiliary heads (applicability and both value targets): futile; the value heads are negative in every seed;
+  - exposure alone: about +2.7.
+- **Cost:** B2 cumulative 32.90 GPU-h (Phase I stop 35.90 not reached).
+- **GPU now:** b2p2-base42 (2 × 42M bases). Queue: b2r-eval-c (C seed-3 evaluations).
 - 2026-12-24 06:54 CET: **(2026-12-24 06:54) Heartbeat.**
 - **GPU:** Phase I ticket 13 (D-min s1 sd12, s2 x2), started 05:47.
 - **Queue:** b2r-ft-c-s3 (C replication), then b2p2-base42 (Phase II 42M bases).

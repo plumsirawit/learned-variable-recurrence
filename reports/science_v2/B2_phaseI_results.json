@@ -316,7 +316,43 @@
    "G1": "FUTILITY"
   },
   "Dmin": {
-   "complete": false
+   "complete": true,
+   "solves": {
+    "8": {
+     "1": 98.5,
+     "2": 95.0
+    },
+    "16": {
+     "1": 118.0,
+     "2": 110.5
+    },
+    "32": {
+     "1": 132.5,
+     "2": 130.5
+    }
+   },
+   "beyond_U": {
+    "1": 6.0,
+    "2": 4.5
+   },
+   "control": "A",
+   "delta": -2.75,
+   "delta_by_seed": {
+    "1": -1.0,
+    "2": -4.5
+   },
+   "delta_beyond": -1.25,
+   "ci90": [
+    -8.75,
+    3.5
+   ],
+   "ci90_beyond": [
+    -4.0,
+    1.5
+   ],
+   "theorems_gained_mean": 21.0,
+   "theorems_lost_mean": 26.0,
+   "G1": "FUTILITY"
   },
   "A0": {
    "complete": true,
