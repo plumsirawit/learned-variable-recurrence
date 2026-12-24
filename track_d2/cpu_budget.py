@@ -17,9 +17,12 @@ from .guard import ROOT, CUTOFF, check
 REPORTS = Path(__file__).resolve().parents[1] / "reports/track_d2"
 LEDGER = REPORTS / "ledger.tsv"
 REVIEWS = REPORTS / "cpu_reviews.json"
-BASE_LIMIT = 220
-LIMIT = 280
-MILESTONES = (140, 180, BASE_LIMIT, 260, LIMIT)
+# Owner amendment 24 December 2026 ~18:35 CET (in-session, option (a)): base
+# ceiling raised 220 -> 296 h so ~150 h remains (used 145.09 h at amendment).
+# Milestone review gates preserved; final ceiling 296 h. More on request.
+BASE_LIMIT = 296
+LIMIT = 296
+MILESTONES = (140, 180, 220, 260, 296)
 PREP_END = dt.datetime.fromisoformat("2026-12-24T23:59:00+01:00").timestamp()
 CORES = 128
 EO_LIMIT = 32 * 3600

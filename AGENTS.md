@@ -1,3 +1,7 @@
+## 24 December 2026 · Owner authorization in-session · Network installs and CPU ceiling increment
+
+[Owner authorization given in-session ~18:35 CET 24 December 2026; recorded by Mistral Vibe with the owner as commit author] The owner authorizes, for the director-approved supplementary benchmark extraction ([director decision c40a8c0](reports/handoff/notes_from_director/2026-12-24_supplementary_benchmark_extraction.md)): (1) all toolchain downloads and upstream cache access, with install roots under `/tmp/spongn` only — nothing in `~` (very limited space there); (2) network installs added to the operator allowlist for this work; (3) the shared CPU base ceiling raised from 220 h to **296 h** so ~150 h remains (option (a); 145.09 h used at amendment; milestone review gates at 140/180/220/260/296 preserved; more on request). Implemented in `track_d2/cpu_budget.py` and `reports/track_d2/cpu_reviews.json`. All other limits, STOPs, quarantines, isolation and custody controls unchanged.
+
 ## 23 December 2026 · Owner halt for Mistral Vibe trial
 
 [Handover and current state](reports/track_d2/MISTRAL_VIBE_HANDOVER.md). Codex operations on Zahedi are halted. Keep workers, automatic dispatches and GPU alerts off. Existing plans and schedule descriptions below are historical where they conflict with this pause. Preserve all evidence and controls. The handover grants no additional access or execution authority.

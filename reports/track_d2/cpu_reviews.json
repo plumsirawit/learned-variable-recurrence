@@ -1,12 +1,13 @@
 {
-  "limit_hours": 280,
+  "limit_hours": 296,
   "above_220": "Programme C preparation only through 2026-12-24 22:59 UTC",
+  "amendment": "Owner authorization 24 December 2026 ~18:35 CET in-session (option (a)): base ceiling raised 220 -> 296 h so ~150 h remains (used 145.09 h at amendment); milestone review gates preserved; more on request. Network installs authorized for toolchains and upstream caches, roots under /tmp/spongn only (not ~).",
   "milestones": [
     140,
     180,
     220,
     260,
-    280
+    296
   ],
   "approval_prefix": "d7d25d686ca408c507db03c363c2c022d4bb2246511f651992576c719fe2d4a9",
   "approval_utc_date": "2026-12-22",
