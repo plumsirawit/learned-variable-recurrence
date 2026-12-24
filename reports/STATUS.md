@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 03:26 CET: **(2026-12-24 03:26) Programme D pilot, frozen G-D1** (report: reports/science_v2/programme_d/pilot_report.md).
+- **MOM** (momentum, family A): better at r = 3 (−0.006 / −0.003 nats per char; guard holds). Its depth-degradation summary mean D(8, 12, 16) is **worse** than RLN: 0.271 vs 0.230 and 0.273 vs 0.238. **G-D1 FUTILITY:** family A stops, no search.
+  - Learned α ≈ −0.55 (damping, the predicted sign), but the drift is not reduced.
+- **INJ** (input injection, prior-art control): primary **0.0046 / 0.0044**, about 2% of RLN's. The r = 3 guard holds (+0.001 / +0.002).
+  - The carried state converges to a **fixed point** (relative step 0.000 at pass 16; NLL flat from r = 6 to 16), unlike R and R-LN in Lean stage 1.
+  - No gain from extra depth, though: robustness, not test-time scaling.
+- **Cost:** 4.38 of 14 GPU-h.
+- **Not run:** an INJ search check (about 15–18 GPU-h; low expected information). B2 Phase II has priority.
+- **Queue:** b2r-eval ticket 3, then Phase I ticket 12.
 - 2026-12-24 02:25 CET: **(2026-12-24 02:25) B2 Phase I, frozen G1:**
 - **E** (A + applicability head) vs A: Δ **+1.25** (seed 1 +8.5, seed 2 −6.0), 90% CI [−9.5, 12.0]. Beyond-U Δ **−0.5**, so **G1: FUTILITY**.
 - Ledger: eval ticket 11, 1.23 GPU-h; B2 cumulative 27.80 of the 35.90 Phase I stop.
