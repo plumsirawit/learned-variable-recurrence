@@ -46,3 +46,23 @@ Solves per training seed (mean over 2 search seeds):
   Phase II.
 - The Phase II preregistration will be frozen before any Phase II run. The owner is emailed first, since it is more
   than 6 GPU-h.
+
+## Addendum 1: arm C on seed 3 (2026-12-24 11:25)
+
+**Basis:** frozen addendum 1 (G2-C). The analysis is the frozen b2_rep_analyze.py, with C added to the arm list and
+the addendum's comparisons; results in B2_replication_C_results.json.
+
+**Cost:** 0.08 (fine-tune) + 0.76 (evaluations) = 0.84 GPU-h. All b2r-* tickets together: 4.74 of the 10 stop.
+
+| comparison | Δ by seed (s1 / s2 / s3) | pooled Δ, 90% CI | beyond-U by seed | pooled beyond-U, 90% CI | verdict |
+|---|---|---|---|---|---|
+| **C − A+x** | +8.0 / +11.0 / **+5.5** | **+8.17** [2.3, 14.0] | +4.5 / +1.5 / −1.5 | **+1.5** [−2.3, 5.2] | **FAIL** (beyond-U +1.5 < +2) |
+| C − B-samp (reported) | −1.5 / −5.5 / −10.5 | −5.83 [−11.8, 0.3] | +3.0 / −5.0 / −3.0 | −1.67 | |
+
+**Reading:**
+- C (shortest verified proof per theorem) **replicates in total solves**: positive in all 3 seeds, CI above 0.
+- It **fails G2 on its beyond-symbolic clause**: its gain is almost all inside the symbolic ∪ A0 union.
+- B-samp (all verified alternatives per state, sampled) beats C in every seed, by about 6 solves pooled.
+- So multiple verified positives per state are a better use of the same search data than one shortest proof per
+  theorem.
+- **C does not enter Phase II.**

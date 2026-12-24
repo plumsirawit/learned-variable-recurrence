@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 11:25 CET: **(2026-12-24 11:25) B2 replication addendum 1** (frozen G2-C; B2_replication_report.md).
+- **C − A+x:** +8.0 / +11.0 / **+5.5** (s3). Pooled **+8.17** [2.3, 14.0]. Beyond-U +4.5 / +1.5 / −1.5, pooled **+1.5** < +2. **G2-C FAIL**, on the beyond-symbolic clause.
+- **C − B-samp** (reported): −1.5 / −5.5 / −10.5, pooled −5.83. Multiple verified positives per state beat one shortest proof per theorem, from the same search data.
+- C does not enter Phase II. Replication total 4.74 of the 10 b2r-* stop.
+- **GPU now:** b2p2-ft (16 Phase II fine-tunes). Then lr selection, then evaluations.
 - 2026-12-24 10:55 CET: **(2026-12-24 10:55) B2 Phase II.**
 - **b2p2-base42 done:** 3.53 GPU-h; ledger reports/science_v2/B2_phaseII_ledger.tsv.
 - **Final (30k) dev NLL per char:** **0.6238 / 0.6341**. Best was at 20k (0.6009 / 0.6053). The 5M D4 final was 0.613–0.619.
