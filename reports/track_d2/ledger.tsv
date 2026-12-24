@@ -2216,3 +2216,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-24T16:53:08+00:00	screen_reference_verify	7.50	8	0	completed, 1-core ceiling rounded up
 2026-12-24T16:53:48+00:00	screen_origins_probe	0.28	1	0	completed, 1-core ceiling rounded up
 2026-12-24T16:54:30+00:00	screen_crosstab	6.78	7	0	completed, 1-core ceiling rounded up
+2026-12-24T16:58:23+00:00	screen_commitments	0.03	1	0	completed, 1-core ceiling rounded up
