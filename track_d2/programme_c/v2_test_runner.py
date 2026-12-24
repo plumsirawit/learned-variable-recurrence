@@ -8,7 +8,9 @@ import unittest
 
 from ..cpu_budget import reserve
 
-SUITES = ("track_d2.programme_c.test_v2_fixture", "track_d2.programme_c.test_split_reader")
+SUITES = ("track_d2.programme_c.test_v2_fixture",
+          "track_d2.programme_c.test_production_reader",
+          "track_d2.programme_c.test_split_reader")
 
 
 def main():
@@ -24,10 +26,11 @@ def main():
             result = unittest.TextTestRunner(verbosity=1).run(part)
             results[name] = ("PASS" if result.wasSuccessful() else "FAIL",
                              result.testsRun)
-        # The draft v2 suite gates the result; the v1 suite is reported separately
-        # (its import chain needs the tokenizers package, absent here).
-        v2 = results.get(SUITES[0])
-        ok = isinstance(v2, tuple) and v2[0] == "PASS"
+        # The draft v2 and production-reader suites gate the result; the v1
+        # suite is reported separately (its import chain needs the tokenizers
+        # package, absent here).
+        ok = all(isinstance(results.get(n), tuple) and results[n][0] == "PASS"
+                 for n in SUITES[:2])
         for name, value in results.items():
             print("SUITE", name, value, flush=True)
         print("RESULT", "PASS" if ok else "FAIL", flush=True)

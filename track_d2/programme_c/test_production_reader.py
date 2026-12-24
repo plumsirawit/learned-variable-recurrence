@@ -1,0 +1,153 @@
+"""Tests for the production reader path (P0 f3730db). Synthetic receipts only."""
+import json
+import unittest
+
+from . import v2_fixture as F
+from . import split_reader_v2_draft as R
+from . import production_reader as P
+
+
+def make_receipt(files, **overrides):
+    """Canonical receipt over the given files with all-positive decisions.
+
+    Top-level dict overrides deep-merge one level (e.g. decisions={...} replaces
+    the named sub-decisions); other values replace the key outright.
+    """
+    manifest = json.loads(files[F.MANIFEST].decode("ascii"))
+    evs = [json.loads(l) for l in files[F.EVIDENCE].splitlines()]
+    family_origins = {}
+    for ev in evs:
+        family_origins.setdefault(ev["family"], []).extend(ev["origins"])
+    families = {fam: R.family_disposition(o) for fam, o in family_origins.items()}
+    receipt = {
+        "schema": P.SCHEMA,
+        "split": P.SPLIT,
+        "target": {"lean": F.LEAN, "mathlib": F.MATHLIB, "lock": F.LOCK},
+        "encoder": {"controls": list(F.CONTROLS), "goal_position_limit": F.GOAL_LIMIT},
+        "snapshot": P.digest(files[F.MANIFEST]),
+        "rows": {
+            "count": manifest["count"],
+            "occurrences": manifest["occurrences"],
+            "classes": manifest["classes"],
+            "pairs_digest": P.digest(files[F.PAIRS]),
+            "evidence_digest": P.digest(files[F.EVIDENCE]),
+        },
+        "decisions": {
+            "independent_verification": {"status": "confirmed"},
+            "source_rights": {"status": "granted"},
+            "family_screening": {"status": "confirmed",
+                                 "dispositions_digest": P.dispositions_digest(families)},
+            "benchmark_exclusion": {"status": "cleared"},
+            "withdrawal": {"state": "active"},
+        },
+        "eligibility": {"marker": P.ELIGIBILITY_MARKER, "granted_by": "director"},
+    }
+    for key, value in overrides.items():
+        if isinstance(value, dict) and isinstance(receipt.get(key), dict):
+            receipt[key] = {**receipt[key], **value}
+        else:
+            receipt[key] = value
+    raw = F.canon(receipt)
+    return raw, P.digest(raw)
+
+
+class ProductionReaderTest(unittest.TestCase):
+    def setUp(self):
+        self.files = F.fixture()
+
+    def test_positive_receipt_loads(self):
+        raw, pin = make_receipt(self.files)
+        result = P.load_batch(self.files, raw, pin)
+        self.assertTrue(result["loaded"])
+        self.assertEqual(result["count"], 5)
+        self.assertEqual(result["occurrences"], 7)
+        self.assertEqual(result["classes"], {"A": 2, "B": 2, "C": 1})
+        self.assertEqual(set(result["families"].values()), {"continue"})
+        self.assertIn("encoder", result)
+
+    def test_stale_pin_rejected(self):
+        raw, _ = make_receipt(self.files)
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, "0" * 64)
+
+    def test_missing_receipt_field_rejected(self):
+        raw, _ = make_receipt(self.files)
+        obj = json.loads(raw.decode("ascii"))
+        del obj["snapshot"]
+        raw2 = F.canon(obj)
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw2, P.digest(raw2))
+
+    def test_snapshot_mismatch_rejected(self):
+        raw, pin = make_receipt(self.files)
+        other = F.held_cases()["benchmark_family_match"]
+        with self.assertRaises(ValueError):
+            P.load_batch(other, raw, pin)
+
+    def test_tampered_batch_rejected(self):
+        raw, pin = make_receipt(self.files)
+        tampered = dict(self.files)
+        tampered[F.PAIRS] = self.files[F.PAIRS] + b"\n"
+        with self.assertRaises(ValueError):
+            P.load_batch(tampered, raw, pin)
+
+    def test_pending_decisions_name_owners(self):
+        raw, pin = make_receipt(self.files, decisions={
+            "independent_verification": {"status": "pending"},
+            "source_rights": {"status": "pending"},
+            "benchmark_exclusion": {"status": "pending"},
+        })
+        result = P.load_batch(self.files, raw, pin)
+        self.assertFalse(result["loaded"])
+        owners = {a["owner"] for a in result["awaiting"]}
+        self.assertEqual(owners, {"Ribeiro", "Euler", "screening custodian"})
+
+    def test_family_screening_digest_mismatch_rejected(self):
+        raw, pin = make_receipt(self.files, decisions={
+            "family_screening": {"status": "confirmed", "dispositions_digest": "0" * 64}})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_withdrawn_state_refused(self):
+        raw, pin = make_receipt(self.files, decisions={"withdrawal": {"state": "withdrawn"}})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_wrong_eligibility_marker_names_owner(self):
+        raw, pin = make_receipt(self.files, eligibility={
+            "marker": "something-else", "granted_by": "director"})
+        result = P.load_batch(self.files, raw, pin)
+        self.assertFalse(result["loaded"])
+        self.assertEqual(result["awaiting"],
+                         [{"decision": "eligibility", "owner": "director/owner"}])
+
+    def test_unpermitted_granter_names_owner(self):
+        raw, pin = make_receipt(self.files, eligibility={
+            "marker": P.ELIGIBILITY_MARKER, "granted_by": "stranger"})
+        result = P.load_batch(self.files, raw, pin)
+        self.assertFalse(result["loaded"])
+        self.assertEqual(result["awaiting"],
+                         [{"decision": "eligibility", "owner": "director/owner"}])
+
+    def test_wrong_target_rejected(self):
+        raw, pin = make_receipt(self.files, target={
+            "lean": "v0.0", "mathlib": F.MATHLIB, "lock": F.LOCK})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_wrong_encoder_schema_rejected(self):
+        raw, pin = make_receipt(self.files, encoder={
+            "controls": ["PAD", "SEP", "EOS", "UNK"], "goal_position_limit": 1200})
+        with self.assertRaises(ValueError):
+            P.load_batch(self.files, raw, pin)
+
+    def test_draft_reader_still_refuses_live_inputs(self):
+        # P0: preserve fixture-only rejection of live inputs in the draft reader.
+        cases = F.held_cases()
+        files = cases["live_eligibility_marker"]
+        with self.assertRaises(ValueError):
+            R.read_v2(files, P.digest(files[F.MANIFEST]))
+
+
+if __name__ == "__main__":
+    unittest.main()
