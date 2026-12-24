@@ -260,17 +260,31 @@ def read_v2(files, approved_manifest, check=lambda: None):
                               for d in ("continue", "dev-label", "pending", "excluded")})
 
 
-def encode_model_input(goals, tactic, char_to_id):
-    """Draft GSEP model encoding: goals joined by the reserved GSEP token, then SEP,
-    tactic, EOS. GSEP counts as one position. char_to_id maps characters to IDs;
-    control IDs come from F.CONTROLS. Returns the ID list."""
+def encode_model_input(goals, tactic, char_to_id, limit=F.GOAL_LIMIT):
+    """Draft GSEP model encoding, aligned to Science handoff §8b (main 59ef6db,
+    owner-approved 2026-12-24 13:55 CET): ONE encoder maps an ordered goal list
+    and a tactic to [c(g1) … GSEP c(g2) …] SEP [c(tactic)] EOS. The goal part is
+    left-truncated to the last `limit` positions with GSEP counted as one
+    position; unknown characters map to UNK; a single-goal row produces no
+    GSEP. Training and search use this same function (byte-identical
+    serialization); a pre-joined string is rejected — the search harness passes
+    the REPL's ordered goal list, never a pre-joined string. Control IDs follow
+    the historical trainer convention PAD, SEP, EOS, UNK = 0..3 plus GSEP
+    (F.CONTROLS), pending the freeze-time pin. Draft only; live use refused.
+    """
+    need(isinstance(goals, list) and all(isinstance(g, str) for g in goals),
+         "ordered goal list required (pre-joined strings rejected)")
+    need(isinstance(tactic, str), "tactic must be a string")
+    unk = F.CONTROLS.index("UNK")
     ids = []
     for i, g in enumerate(goals):
         if i:
             ids.append(F.GSEP)
-        ids.extend(char_to_id[c] for c in g)
+        ids.extend(char_to_id.get(c, unk) for c in g)
+    if len(ids) > limit:
+        ids = ids[-limit:]  # left-truncate the goal part; GSEP counted
     ids.append(F.CONTROLS.index("SEP"))
-    ids.extend(char_to_id[c] for c in tactic)
+    ids.extend(char_to_id.get(c, unk) for c in tactic)
     ids.append(F.CONTROLS.index("EOS"))
     return ids
 

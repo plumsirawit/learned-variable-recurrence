@@ -201,6 +201,55 @@ class EncodingTest(unittest.TestCase):
         ids = R.encode_model_input(goals, tactic, vocab)
         self.assertNotIn(F.GSEP, ids[:-3])  # no control token inside the goal text
 
+    def test_control_id_convention_matches_science_handoff_8b(self):
+        # Science handoff §8b (main 59ef6db): historical trainer PAD, SEP, EOS,
+        # UNK = 0..3, plus GSEP; five controls, no BOS.
+        self.assertEqual(F.CONTROLS, ("PAD", "SEP", "EOS", "UNK", "GSEP"))
+        self.assertEqual([F.CONTROLS.index(c) for c in F.CONTROLS], [0, 1, 2, 3, 4])
+
+    def test_goal_part_left_truncated_to_limit_with_gsep_counted(self):
+        # §8b: the goal part is left-truncated to the last `limit` positions,
+        # GSEP counted as one position; SEP/tactic/EOS are appended after.
+        vocab = make_vocab("g" * 1400 + "t")
+        goals = ["g" * 700, "g" * 700]
+        full = R.encode_model_input(goals, "t", vocab, limit=10 ** 9)
+        trunc = R.encode_model_input(goals, "t", vocab, limit=1200)
+        full_goal_part = full[:-3]  # exclude SEP, the tactic id, EOS
+        self.assertEqual(len(full_goal_part), 1401)  # 700 + GSEP + 700
+        self.assertEqual(len(trunc[:-3]), 1200)
+        self.assertEqual(trunc[:-3], full_goal_part[-1200:])
+        self.assertEqual(trunc[-3], F.CONTROLS.index("SEP"))
+        self.assertEqual(trunc[-1], F.CONTROLS.index("EOS"))
+
+    def test_unknown_characters_map_to_unk(self):
+        vocab = make_vocab("ab")  # 'z' is unknown
+        ids = R.encode_model_input(["az"], "b", vocab)
+        unk = F.CONTROLS.index("UNK")
+        self.assertEqual(ids[0], vocab["a"])
+        self.assertEqual(ids[1], unk)
+
+    def test_single_goal_row_produces_no_gsep(self):
+        vocab = make_vocab("⊢ Truetrifl")
+        ids = R.encode_model_input(["⊢ True"], "rfl", vocab)
+        self.assertNotIn(F.GSEP, ids)
+
+    def test_prejoined_string_goal_argument_rejected(self):
+        # §8b: the search harness passes the REPL's ordered goal list to the same
+        # encoder, never a pre-joined string.
+        vocab = make_vocab("ab")
+        with self.assertRaises(ValueError):
+            R.encode_model_input("ab", "a", vocab)
+
+    def test_training_and_search_encoder_parity(self):
+        # §8b parity test before freeze: one encoder function, so training and
+        # search produce identical id sequences for the same ordered rows.
+        vocab = make_vocab("⊢ True⊢ Falsetrivial")
+        for goals, tactic in ((["⊢ True"], "trivial"),
+                              (["⊢ True", "⊢ False"], "trivial")):
+            training_ids = R.encode_model_input(goals, tactic, vocab)
+            search_ids = R.encode_model_input(list(goals), tactic, vocab)
+            self.assertEqual(training_ids, search_ids)
+
 
 class KeyContractTest(unittest.TestCase):
     """Exact wire-key contract on invented inputs (Euler 47446d4 request on

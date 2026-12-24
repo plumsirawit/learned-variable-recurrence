@@ -16,8 +16,11 @@ LOCK = "1248d33d3a6dcea8891d2144373c3b22d608df2f414a1efac9eb9050a8aa5b65"
 MAX_TACTIC = 192
 PAIRS, EVIDENCE, MANIFEST = "pairs.jsonl", "evidence.jsonl", "manifest.json"
 FILES = (PAIRS, EVIDENCE)
-# Draft reserved controls: v1 uses four; GSEP adds one, so five. IDs are draft-local.
-CONTROLS = ("UNK", "SEP", "EOS", "GSEP", "PAD")
+# Reserved controls, aligned to Science handoff §8b (main 59ef6db, owner-approved
+# 2026-12-24 13:55 CET): the historical trainer uses PAD, SEP, EOS, UNK = 0..3;
+# the ordered reader adds GSEP (goal → goal), so five controls and no BOS.
+# Exact IDs remain subject to the freeze-time pin; live use stays refused.
+CONTROLS = ("PAD", "SEP", "EOS", "UNK", "GSEP")
 GSEP = CONTROLS.index("GSEP")
 GOAL_LIMIT = 1200
 
