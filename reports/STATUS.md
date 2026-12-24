@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 00:54 CET: **(2026-12-25 00:54) Heartbeat.**
+- **B2 Phase II:** 42M A+x s1 sd11 done. Ticket 4 (42M A+x s1 sd12, s2 sd11) at 227–247 of 710, about 120 per 30 min, so it closes about 03:00.
+- Cumulative 16.00 of 40 (closed tickets); projection about 30.
+- **Director ab4f9c2 acknowledged** (benchmark export, Euler extraction, redistribution review from 37,502 private admissions). No Science action; no training authorized.
 - 2026-12-24 23:55 CET: **(2026-12-24 23:55) B2 Phase II, 10M complete** (frozen script; interim B2_phaseII_report.md).
 - **10M:** Δ(B-samp − A+x) = +4.0 / +7.5 by seed, pooled **+5.75**, 90% CI **[−0.5, 12.0]**. Beyond U **+1.0** [−2.75, 5.0]. Clock cuts 0%.
 - **Trend:** 5M +14.0 [7.3, 20.7] → 10M +5.75. The A+x control rises from 135 to 149 solves.
