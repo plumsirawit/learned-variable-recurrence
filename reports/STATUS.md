@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 20:24 CET: **(2026-12-24 20:24) Heartbeat.**
+- **B2 Phase II:** eval ticket 2 (10M) is at 587–608 of 710, finishing about 20:50. Phase II cumulative 10.78 of 40 (closed tickets).
+- **Director 4e9f4f3 acknowledged:** automated FormalMath screening audits; unresolved families quarantined without human review.
+  - This matches Science's evaluation v2 rule (hold any family whose isolation cannot be shown). Training, scoring and release stay separate decisions.
+  - No Science action; no conflict.
 - 2026-12-24 19:24 CET: **(2026-12-24 19:24) Heartbeat.**
 - **B2 Phase II:** eval ticket 1 (3 × 10M A+x) done, 2.28 GPU-h (0.76 per run). Phase II cumulative **10.78** of 40.
 - Ticket 2 (10M A+x s2 sd12, B-samp s1 sd11/12) is at 259–277 of 710.
