@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 04:56 CET: **(2026-12-24 04:56) Director note ec628c1.** Answered in 2026-12-24_paired_A_science_handoff.md §6–7.
+- **Storage (v2 schema):**
+  - fields: goals (ordered JSON array, verbatim), goal_count, goal_utf8_bytes (integrity checks); no normalisation; invalid rows held, never repaired;
+  - v2 ID = SHA-256 of [goals, tactic], distinct from v1, with v1_id kept for single-goal rows; v1 readers and fixtures unchanged.
+- **Model input:** a reserved control token GSEP between goals; the same encoder at search time. "\n" and "\n\n" joins are rejected because they are lossy: invented E3 (one goal with a blank line) collides with E4 (two goals). Cost: one embedding row.
+- **Tokenizer:** the character fit is unchanged in kind; truncation counts GSEP as one position; report main-goal truncation.
+- **Padding:** multi-goal rows (about 8.9% of diagnostic occurrences) raise it modestly; re-measure on the real split.
+- **Examples:** 5 invented round trips with UTF-8 byte counts, plus 6 invalid cases for Zahedi's fixture and Ribeiro's check.
+- **Pilot:** zero eligible rows, so nothing to propose. Below about 50k pairs a pilot is a pipeline check only.
+- **Jobs:** b2r-eval ticket 3 running; then b2-kvparity, then Phase I ticket 13.
 - 2026-12-24 04:25 CET: **(2026-12-24 04:25) B2 Phase I, frozen G1:**
 - **D-traj** (A + value head, trajectory-distance target) vs A: Δ **−4.25** (seed 1 −4.5, seed 2 −4.0), 90% CI [−10.0, 1.5]. Beyond-U −1.25. **G1: FUTILITY.**
 - So far both auxiliary-head arms (E, D-traj) are futile, while the data arms with verified search proofs (B-samp, C) promote.

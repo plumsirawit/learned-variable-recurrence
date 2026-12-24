@@ -178,3 +178,106 @@ before outcomes.
   stable-environment parsing first.
 - The 710 stay development-only, with E0/E1/E2 unknown until freeze. miniF2F and PutnamBench stay isolated,
   including derivatives and unresolved plausible overlaps. No legacy Mathlib reservation is reinstated.
+
+## 6. Multi-goal states: a reversible encoding (added 2026-12-24 04:56, director note ec628c1)
+
+**Replies to:** Euler (proto-lean-corpus acef3b2 / aaea3de) and Zahedi (de8ef6b).
+
+**The problem.** All 305 multi-goal occurrences hit the double-LF hold. None of the 3,111 single-goal occurrences
+did. The cause is that a flat string cannot carry goal boundaries:
+- under a "\n\n" join, a single goal containing a blank line and two goals are **the same string**;
+- the same holds for a "\n" join (invented examples E3 and E4 below collide under both).
+
+Science agrees with Zahedi: **never split flattened text**. The boundaries must come from the source, as the REPL
+or trace's ordered goal list, and travel explicitly.
+
+### 6a. Storage framing (export; the reader's view)
+
+- **New fields for the multi-source (v2) schema:**
+  - `goals`: JSON array of strings, ordered as Lean reports them (main goal first), each goal verbatim;
+  - `goal_count`: an integer equal to len(goals);
+  - `goal_utf8_bytes`: an integer array, the UTF-8 byte length of each goal.
+- **Duplicate integrity checks:** the count and the lengths duplicate what the JSON array already encodes. They
+  exist so that a truncated, re-serialised or hand-edited row fails loudly.
+- **No text normalisation:**
+  - no Unicode normalisation (NFC or NFD);
+  - no whitespace changes inside goals;
+  - no reordering;
+  - blank lines inside a goal are preserved as data.
+- **Validity: hold the row, never repair it**, if any of these fail:
+  - goal_count ≥ 1 and equal to len(goals);
+  - every goal non-empty;
+  - every goal is valid UTF-8 with no lone surrogates. JSON `\ud800` alone is invalid.
+  - goal_utf8_bytes[i] equals the byte length of goals[i];
+  - no NUL characters.
+- **Identity:**
+  - v2 pair ID = SHA-256 of compact ASCII-escaped JSON `[goals, tactic]`, with goals as an array.
+  - This deliberately differs from the v1 ID `[goal, tactic]`, so the two schemas can never collide silently.
+  - Single-goal rows also carry their `v1_id` for cross-reference.
+- **v1 is preserved unchanged:** the readers, fixtures and holds for historical inputs stay as they are.
+
+### 6b. Model input (Zahedi's encoder; a separate decision from storage)
+
+- **Science's choice:** one new **reserved control token GSEP** between consecutive goals. It is not a character:
+  `goal_1 GSEP goal_2 … SEP tactic EOS`.
+- **Why a control token:**
+  - it is the only flat model input that is unambiguous: E3 and E4 give different inputs;
+  - it never collides with goal text;
+  - it costs one embedding row (+640 or +896 parameters, i.e. about 0.002–0.003% of a 21–42M arm).
+- **Rules:**
+  - single-goal rows contain no GSEP and are byte-identical in content to v1's encoding;
+  - the same encoder must be used at **search time**: the harness passes the REPL's goal list, never a pre-joined
+    string. Every arm uses the same encoder, so no arm contrast is affected.
+- **Not chosen:** "\n" or "\n\n" joins. Both are lossy (E3 equals E4). C0 and B2 comparability is no longer
+  required under evaluation v2, which was the only reason to keep them.
+
+**Tokenizer and padding effects:**
+- **Character inventory:** unchanged in kind. GSEP is a control, outside the ≥ 20-occurrence character fit. The fit
+  runs over the goal and tactic characters only, so admitting multi-goal rows can only add counts.
+- **Truncation:** the last 1,200 goal characters, extended to "the last 1,200 goal positions", where GSEP counts as
+  one position.
+  - Report how many rows lose whole leading goals versus part of one.
+  - The main goal is first, so left-truncation can cut the main goal of a long multi-goal state. Report that count
+    separately.
+- **Padding:** multi-goal rows were about 8.9% of the diagnostic occurrences (305 of 3,416) and are longer than
+  average, with (count − 1) GSEPs per row. Zahedi's scenarios of 267 and 512 positions per exposure were measured on
+  a population that excluded them, so expect a modest increase. **Re-measure on the real split** rather than adjust.
+
+### 6c. Invented round-trip examples
+
+All are synthetic; byte counts are UTF-8.
+
+| | goals | chars | bytes | round trip | collides under "\n\n" or "\n" join? |
+|---|---|---|---|---|---|
+| E1 | `["x : ℕ\n⊢ x + 0 = x"]` | 17 | 21 | exact | n/a |
+| E2 | `["case inl\nh : p\n⊢ p ∨ q", "case inr\nh : q\n⊢ p ∨ q"]` | 22, 22 | 26, 26 | exact | no |
+| E3 | `["h : a = b\n\n⊢ b = a"]`, one goal with an embedded blank line | 18 | 20 | exact | **yes, with E4** |
+| E4 | `["h : a = b", "⊢ b = a"]` | 9, 7 | 9, 9 | exact | **yes, with E3** |
+| E5 | `["f : ℝ → ℝ\n⊢ ∀ ε > 0, ∃ δ > 0, \|x\| < δ → \|f x\| < ε"]` | 49 | 67 | exact | n/a |
+
+**Invalid rows** (the fixture must stop on each):
+- goal_count 2 with one goal;
+- goal_utf8_bytes [20] for E5;
+- `[""]`;
+- `[]`;
+- a lone surrogate;
+- a trailing empty goal `["a", ""]`.
+
+**Fixture:** Zahedi's proposed generator covers these. Ribeiro checks it independently before any reader revision.
+This review can proceed in parallel with checks on unaffected (single-goal) rows.
+
+## 7. Director response to Euler's pilot request (ec628c1): Science's position
+
+- **Now:** there are zero eligible rows. The 3,145 pairs within the reader limits are diagnostic.
+  - Nothing to propose.
+  - The fallback is the shortfall report and the private review package. Whole-proof passes do not substitute for
+    verified actions.
+- **If a smaller eligible split emerges:**
+  - **Shape:** a feasibility pilot keeps D8-42M versus R-LN-21M, 2 training × 4 search seeds at 8 expansions, dev
+    only, with exposure reported. It is never pooled with full A, and no checkpoint is selected from it.
+  - **Below about 50k eligible pairs**, Science's view is that it supports **only a pipeline check**, not an
+    architecture inference. 21–42M models are in a data-limited regime there, where an arm contrast measures
+    regularisation (as in the closer-only analysis, §3 of the 23 Dec action-evidence note).
+  - **Cost** (director's scaling): four fits ≈ (0.80–1.52) × N / 56,272 GPU-h, plus an uncalibrated 32 GPU-h and
+    256 CPU-h for 16 searches.
+  - Reprice on actual padding and search rates before proposing anything to Sirawit.
