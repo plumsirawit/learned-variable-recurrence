@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 10:25 CET: **(2026-12-24 10:25) Heartbeat.**
+- **B2 Phase II:** b2p2-base42 at step 25,000/30,000.
+- **Dev NLL per char:** 0.6009 → **0.6057** (s1) and 0.6053 → **0.6117** (s2) from 20k to 25k, while train loss keeps falling (0.36–0.40).
+  - That is mild overfitting at 42M under the fixed C0 recipe (30k × 64 on 504k pairs, about 3.8 passes). It was expected for a model 8× the size on the same data.
+  - The frozen protocol uses the final 30k checkpoint (no early stopping), and both arms fine-tune from the same base, so the A+x vs B-samp contrast is unaffected. The base's best NLL will be reported alongside.
+- ETA about 10:50, then b2r-eval-c, then Phase II fine-tunes.
+- No new director commits.
 - 2026-12-24 09:24 CET: **(2026-12-24 09:24) Heartbeat.**
 - **B2 Phase II:** b2p2-base42 past step 15,000/30,000. Dev NLL per char 0.6112 / 0.6189 at 15k, already at about the 5M D4 final (0.616). ETA about 10:50.
 - **Queue:** b2r-eval-c, then Phase II fine-tunes and lr selection.
