@@ -202,6 +202,45 @@ class EncodingTest(unittest.TestCase):
         self.assertNotIn(F.GSEP, ids[:-3])  # no control token inside the goal text
 
 
+class KeyContractTest(unittest.TestCase):
+    """Exact wire-key contract on invented inputs (Euler 47446d4 request on
+    c62e2ec): the key is `pair_id` in BOTH pairs and evidence; `id` aliases and
+    mixed keys are hard rejections; v1 stays untouched."""
+
+    def test_pair_id_wire_passes(self):
+        files = F.fixture()
+        result = R.read_v2(files, manifest_pin(files))
+        self.assertEqual(result["count"], 5)
+        self.assertTrue(all("pair_id" in r and "id" not in r for r in result["rows"]))
+
+    def test_id_alias_in_pair_rejected(self):
+        cases = F.held_cases()
+        with self.assertRaises(ValueError) as ctx:
+            R.read_v2(cases["id_alias_in_pair"], manifest_pin(cases["id_alias_in_pair"]))
+        self.assertIn("pair_id", str(ctx.exception))
+
+    def test_id_alias_in_evidence_rejected(self):
+        cases = F.held_cases()
+        with self.assertRaises(ValueError) as ctx:
+            R.read_v2(cases["id_alias_in_evidence"],
+                      manifest_pin(cases["id_alias_in_evidence"]))
+        self.assertIn("pair_id", str(ctx.exception))
+
+    def test_mixed_keys_rejected(self):
+        cases = F.held_cases()
+        with self.assertRaises(ValueError) as ctx:
+            R.read_v2(cases["mixed_keys_in_pair"],
+                      manifest_pin(cases["mixed_keys_in_pair"]))
+        self.assertIn("pair_id", str(ctx.exception))
+
+    def test_live_eligibility_marker_rejected(self):
+        cases = F.held_cases()
+        with self.assertRaises(ValueError) as ctx:
+            R.read_v2(cases["live_eligibility_marker"],
+                      manifest_pin(cases["live_eligibility_marker"]))
+        self.assertIn("eligibility", str(ctx.exception))
+
+
 class DiagnosticShapeDemoTest(unittest.TestCase):
     """Check-in 21 request: suffix-collision / leading-goal-loss comparison on an
     invented diagnostic-shaped batch (synthetic; measures the machinery only)."""
@@ -237,14 +276,14 @@ class DiagnosticShapeDemoTest(unittest.TestCase):
             self.assertEqual(rep["rows"][idx]["leading_goals_lost"], 1)
             self.assertTrue(rep["rows"][idx]["main_goal_lost"])
         # truncation_probe cross-checks agree with the reader's classification
-        batch_ids = [r["id"] for r in rep["rows"]]
+        batch_ids = [r["pair_id"] for r in rep["rows"]]
         self.assertEqual(demo["probes"][batch_ids[2]], (1200, 1, False, True))
         self.assertEqual(demo["probes"][batch_ids[6]], (1200, 0, True, False))
 
 
 class ProjectionTest(unittest.TestCase):
     def _rows(self, goal_lists, tactic="rfl"):
-        return [dict(id=F.pair_id(g, tactic), goals=g, tactic=tactic) for g in goal_lists]
+        return [dict(pair_id=F.pair_id(g, tactic), goals=g, tactic=tactic) for g in goal_lists]
 
     def test_no_truncation_below_limit(self):
         rows = self._rows([["⊢ True"], ["⊢ True", "⊢ True"]])
@@ -276,8 +315,8 @@ class ProjectionTest(unittest.TestCase):
 
     def test_tactic_disambiguates_suffix_collisions(self):
         shared = "z" * 1200
-        rows = [dict(id=F.pair_id(["a", shared], "t1"), goals=["a", shared], tactic="t1"),
-                dict(id=F.pair_id(["b", shared], "t2"), goals=["b", shared], tactic="t2")]
+        rows = [dict(pair_id=F.pair_id(["a", shared], "t1"), goals=["a", shared], tactic="t1"),
+                dict(pair_id=F.pair_id(["b", shared], "t2"), goals=["b", shared], tactic="t2")]
         rep = R.projection_report(rows, limit=1200)
         # goal-and-tactic collisions: none (the tactic disambiguates)
         self.assertEqual(rep["collision_groups"], [])

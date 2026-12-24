@@ -61,11 +61,13 @@ def origin(source, creator, declaration, step, date="at-or-before-pin", match="n
 
 
 def _row(goals, tactic, label, family, origins):
-    row = dict(id=pair_id(goals, tactic), goals=list(goals), goal_count=len(goals),
+    # Wire key spelling is the producer's `pair_id` (Euler 47446d4 / Ribeiro
+    # 3f72b0e agreement on c62e2ec); `id` aliases and mixed keys are rejected.
+    row = dict(pair_id=pair_id(goals, tactic), goals=list(goals), goal_count=len(goals),
                goal_utf8_bytes=[len(g.encode("utf-8")) for g in goals], tactic=tactic)
     if len(goals) == 1:
         row["v1_id"] = v1_id(goals[0], tactic)
-    ev = dict(id=row["id"], **{"class": label}, family=ref(family),
+    ev = dict(pair_id=row["pair_id"], **{"class": label}, family=ref(family),
               origins=sorted(origins, key=lambda o: o["occurrence"]))
     return canon(row), canon(ev)
 
@@ -198,12 +200,12 @@ def held_cases():
         plines = f[PAIRS].splitlines(keepends=True)
         first = json.loads(plines[0].decode("ascii"))
         second = json.loads(plines[1].decode("ascii"))
-        second["id"] = first["id"]
+        second["pair_id"] = first["pair_id"]
         plines[1] = canon(second)
         f[PAIRS] = b"".join(plines)
         evs = f[EVIDENCE].splitlines(keepends=True)
         ev1 = json.loads(evs[1].decode("ascii"))
-        ev1["id"] = first["id"]
+        ev1["pair_id"] = first["pair_id"]
         evs[1] = canon(ev1)
         f[EVIDENCE] = b"".join(evs)
     mutated("duplicate_pair_id", _dup_id)
@@ -245,7 +247,7 @@ def held_cases():
         plines = f[PAIRS].splitlines(keepends=True)
         p0 = json.loads(plines[0].decode("ascii"))
         tactic = "exact trivial"
-        newp = dict(id=pair_id(p0["goals"], tactic), goals=p0["goals"],
+        newp = dict(pair_id=pair_id(p0["goals"], tactic), goals=p0["goals"],
                     goal_count=p0["goal_count"], goal_utf8_bytes=p0["goal_utf8_bytes"],
                     tactic=tactic)
         if len(p0["goals"]) == 1:
@@ -254,7 +256,7 @@ def held_cases():
         f[PAIRS] = b"".join(plines)
         evs = f[EVIDENCE].splitlines(keepends=True)
         e0 = json.loads(evs[0].decode("ascii"))
-        newe = dict(id=newp["id"], **{"class": "A"}, family=ref("fam-conflict"),
+        newe = dict(pair_id=newp["pair_id"], **{"class": "A"}, family=ref("fam-conflict"),
                     origins=[dict(o) for o in e0["origins"]])
         evs.append(canon(newe))
         f[EVIDENCE] = b"".join(evs)
@@ -282,17 +284,41 @@ def held_cases():
         plines = f[PAIRS].splitlines(keepends=True)
         obj = json.loads(plines[0].decode("ascii"))
         obj["tactic"] = "trivial\ud800"
-        obj["id"] = pair_id(obj["goals"], obj["tactic"])
+        obj["pair_id"] = pair_id(obj["goals"], obj["tactic"])
         if len(obj["goals"]) == 1:
             obj["v1_id"] = v1_id(obj["goals"][0], obj["tactic"])
         plines[0] = canon(obj)
         f[PAIRS] = b"".join(plines)
         evs = f[EVIDENCE].splitlines(keepends=True)
         e0 = json.loads(evs[0].decode("ascii"))
-        e0["id"] = obj["id"]
+        e0["pair_id"] = obj["pair_id"]
         evs[0] = canon(e0)
         f[EVIDENCE] = b"".join(evs)
     mutated("surrogate_in_tactic", _surrogate_tactic)
+
+    def _rename_key(files, stream, index, new_key):
+        lines = files[stream].splitlines(keepends=True)
+        obj = json.loads(lines[index].decode("ascii"))
+        obj[new_key] = obj.pop("pair_id")
+        lines[index] = canon(obj)
+        files[stream] = b"".join(lines)
+
+    # Key-contract cases (Euler 47446d4 / Ribeiro 3f72b0e on c62e2ec): the wire
+    # key is `pair_id`; `id` aliases and mixed keys must be rejected outright.
+    mutated("id_alias_in_pair",
+            lambda f: (_rename_key(f, PAIRS, 0, "id"), _rename_key(f, EVIDENCE, 0, "id")))
+    mutated("id_alias_in_evidence", lambda f: _rename_key(f, EVIDENCE, 0, "id"))
+
+    def _mixed_keys(f):
+        lines = f[PAIRS].splitlines(keepends=True)
+        obj = json.loads(lines[0].decode("ascii"))
+        obj["id"] = obj["pair_id"]  # both keys present
+        lines[0] = canon(obj)
+        f[PAIRS] = b"".join(lines)
+    mutated("mixed_keys_in_pair", _mixed_keys)
+    mutated("live_eligibility_marker",
+            lambda f: edit_manifest(f, lambda o: o.update(eligibility="live-v2")),
+            reseal=False)
     mutated("noncanonical_manifest", lambda f: f.update({MANIFEST: b'{"split":"fixture"}\n'}),
             reseal=False)
     return cases
@@ -358,24 +384,24 @@ def diagnostic_shape_demo(limit=GOAL_LIMIT):
 
     shared = "z" * limit
     batch = [
-        dict(id=pair_id(["⊢ True"], "trivial"), goals=["⊢ True"], tactic="trivial"),
-        dict(id=pair_id(["h : True", "⊢ True"], "intro h; exact h"),
+        dict(pair_id=pair_id(["⊢ True"], "trivial"), goals=["⊢ True"], tactic="trivial"),
+        dict(pair_id=pair_id(["h : True", "⊢ True"], "intro h; exact h"),
              goals=["h : True", "⊢ True"], tactic="intro h; exact h"),
         # 2,102 positions > limit: first goal entirely before the window.
-        dict(id=pair_id(["g" * 700, "h" * 700, "i" * 700], "rfl"),
+        dict(pair_id=pair_id(["g" * 700, "h" * 700, "i" * 700], "rfl"),
              goals=["g" * 700, "h" * 700, "i" * 700], tactic="rfl"),
         # suffix-collision triple: same last-N projection, mixed tactics.
-        dict(id=pair_id(["prefix-a", shared], "t1"), goals=["prefix-a", shared], tactic="t1"),
-        dict(id=pair_id(["prefix-b-longer", shared], "t1"),
+        dict(pair_id=pair_id(["prefix-a", shared], "t1"), goals=["prefix-a", shared], tactic="t1"),
+        dict(pair_id=pair_id(["prefix-b-longer", shared], "t1"),
              goals=["prefix-b-longer", shared], tactic="t1"),
-        dict(id=pair_id(["prefix-b-longer", shared], "t2"),
+        dict(pair_id=pair_id(["prefix-b-longer", shared], "t2"),
              goals=["prefix-b-longer", shared], tactic="t2"),
         # single goal longer than the window: main goal cut in part.
-        dict(id=pair_id(["g" * (limit + 100)], "rfl"),
+        dict(pair_id=pair_id(["g" * (limit + 100)], "rfl"),
              goals=["g" * (limit + 100)], tactic="rfl"),
     ]
     report = R.projection_report(batch, limit=limit)
-    probes = {r["id"]: truncation_probe(r["goals"], limit=limit) for r in batch}
+    probes = {r["pair_id"]: truncation_probe(r["goals"], limit=limit) for r in batch}
     return dict(report=report, probes=probes)
 
 

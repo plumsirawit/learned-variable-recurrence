@@ -11,8 +11,14 @@ import json
 
 from . import v2_fixture as F
 
-PAIR_FIELDS = {"id", "goals", "goal_count", "goal_utf8_bytes", "tactic"}
-EVIDENCE_FIELDS = {"id", "class", "family", "origins"}
+# Wire key spelling is the producer's `pair_id` in BOTH pairs and evidence
+# (Euler 47446d4 and Ribeiro 3f72b0e agreement on c62e2ec). `id` aliases and
+# mixed keys are hard rejections; v1 is preserved untouched. Ribeiro additionally
+# proposed a one-way pair_id->id mapping at the reader boundary; the divergent
+# boundary-naming question is flagged in STATUS.md for tri-party convergence —
+# this draft implements the stricter common reading (pair_id end to end).
+PAIR_FIELDS = {"pair_id", "goals", "goal_count", "goal_utf8_bytes", "tactic"}
+EVIDENCE_FIELDS = {"pair_id", "class", "family", "origins"}
 ORIGIN_FIELDS = {"source", "revision", "environment", "creator", "source_date_status",
                  "target_family_match", "file", "declaration", "occurrence", "evidence",
                  "compatibility", "patch"}
@@ -81,6 +87,7 @@ def _has_surrogate(text):
 
 
 def _check_pair(row):
+    need("id" not in row, "id alias rejected; the v2 wire key is pair_id")
     need(set(row) <= PAIR_FIELDS | {"v1_id"} and PAIR_FIELDS <= set(row), "pair fields")
     goals = row["goals"]
     need(isinstance(goals, list) and goals, "empty goals array")
@@ -98,7 +105,7 @@ def _check_pair(row):
     need(isinstance(tactic, str) and tactic and tactic == tactic.strip()
          and len(tactic) <= F.MAX_TACTIC and "\x00" not in tactic, "tactic surface")
     need(not _has_surrogate(tactic), "tactic surrogates")
-    need(row["id"] == F.pair_id(goals, tactic), "pair identity")
+    need(row["pair_id"] == F.pair_id(goals, tactic), "pair identity")
     if len(goals) == 1:
         need(row.get("v1_id") == F.v1_id(goals[0], tactic), "v1_id single-goal")
     else:
@@ -202,10 +209,11 @@ def read_v2(files, approved_manifest, check=lambda: None):
     for prow, erow in zip(pairs, evs):
         check()
         goals, tactic = _check_pair(prow)
+        need("id" not in erow, "id alias rejected; the v2 wire key is pair_id")
         need(set(erow) == EVIDENCE_FIELDS, "evidence fields")
-        need(erow["id"] == prow["id"], "aligned evidence id")
-        need(prow["id"] not in seen_ids, "duplicate pair id")
-        seen_ids.add(prow["id"])
+        need(erow["pair_id"] == prow["pair_id"], "aligned evidence pair_id")
+        need(prow["pair_id"] not in seen_ids, "duplicate pair id")
+        seen_ids.add(prow["pair_id"])
         need(erow["class"] in CLASSES, "class")
         need(is_hex(erow["family"]), "family reference")
         origins = erow["origins"]
@@ -225,7 +233,7 @@ def read_v2(files, approved_manifest, check=lambda: None):
         classes[erow["class"]] += 1
         occurrences += len(checked)
         family_origins.setdefault(erow["family"], []).extend(checked)
-        rows.append(dict(id=prow["id"], goals=goals, tactic=tactic,
+        rows.append(dict(pair_id=prow["pair_id"], goals=goals, tactic=tactic,
                          class_=erow["class"], family=erow["family"]))
     need(classes == m["classes"], "class denominator")
     need(occurrences == m["occurrences"], "occurrences denominator")
@@ -308,7 +316,7 @@ def projection_report(rows, limit=F.GOAL_LIMIT):
         key = (proj, r["tactic"])
         groups.setdefault(key, set()).add(tuple(r["goals"]))
         goal_only_groups.setdefault(proj, set()).add(tuple(r["goals"]))
-        report.append(dict(id=r["id"], projected_positions=len(proj),
+        report.append(dict(pair_id=r["pair_id"], projected_positions=len(proj),
                            leading_goals_lost=leading_lost,
                            main_goal_cut_in_part=main_cut, main_goal_lost=main_lost))
     # Ribeiro f1a60be static review, issue 2: goal-only projection collisions
