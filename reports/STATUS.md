@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 05:25 CET: **(2026-12-24 05:25) B2 replication** (frozen G2; report: reports/science_v2/B2_replication_report.md).
+- **B-samp − A+x:** seed 3 **+16.0** (s1 +9.5, s2 +16.5). Pooled **+14.0**, 90% CI [7.3, 20.7]. Pooled beyond-U **+3.17**, CI [−0.7, 7.2]. **G2 PASS.**
+- **B-set − B-samp:** −1.33 (s3 −5.5). Not promoted.
+- **A+x − A** (exposure only, reported): +2.67.
+- **Reading:** the gain is robust, but mostly inside the symbolic-or-A0 union, about +3 beyond it.
+- **Cost:** replication 3.90 GPU-h (estimate 5.4, stop 10). B2 cumulative 30.88.
+- **Next:**
+  - Phase II (scale relevance, ≤ 40 GPU-h) for B-samp: preregistration to be frozen, and the owner emailed before it starts, since it is more than 6 GPU-h;
+  - C needs its own seed-3 replication.
+- **GPU now:** b2-kvparity; then Phase I ticket 13 (D-min).
 - 2026-12-24 04:56 CET: **(2026-12-24 04:56) Director note ec628c1.** Answered in 2026-12-24_paired_A_science_handoff.md §6–7.
 - **Storage (v2 schema):**
   - fields: goals (ordered JSON array, verbatim), goal_count, goal_utf8_bytes (integrity checks); no normalisation; invalid rows held, never repaired;

@@ -30,3 +30,4 @@ date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
 2026-12-24 02:25	Phase I	eval ticket 11 00:42:37-01:56:16 (E s2 sd12, D-traj s1 x2)	1.23	-	27.80	30/36 Phase I complete (+3 rep evals)
 2026-12-24 03:26	Replication	b2r-eval ticket 2 01:56:21-03:03:32 (A+x s3 sd12, B-samp s3 x2)	1.12	-	28.92	6/8 replication evals
 2026-12-24 04:25	Phase I	eval ticket 12 03:07:51-04:21:19 (D-traj s2 x2, D-min s1 sd11)	1.22	-	30.14	33/36 Phase I complete
+2026-12-24 05:25	Replication	b2r-eval ticket 3 04:21:23-05:05:46 (B-set s3 x2)	0.74	-	30.88	replication complete (8/8)
