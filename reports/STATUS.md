@@ -1,5 +1,16 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 05:57 CET: **(2026-12-24 05:57) Owner notice: new compute above 6 GPU-h.** B2 Phase II, frozen in reports/science_v2/B2_phaseII_prereg.md and queued (b2p2-* tickets). Estimate about 23–27 GPU-h, **hard stop 40** (within the B2 plan's ≤ 40 and the 120 B2 ceiling).
+- **Question:** does B-samp's +14 over A+x persist at larger sizes?
+- **Design change** (stated before outcomes): the replicated fine-tune recipe is applied at each size, instead of from-scratch training.
+  - From scratch at 25% would replay the 1,875 positive states about 256 times, against about 26 in Phase I: a memorisation regime.
+  - So the from-scratch question is deferred.
+- **Sizes:** 5M (reused), 10M (C0 D8 bases at lr 3e-3), 42M (new D8-42M bases, 2 seeds, lr 6e-4, shared by both arms).
+- **lr:** symmetric {3e-5, 1e-4} per size, selected on the train-split panel.
+- **Evaluation:** 710 dev, 32 expansions, sample seeds 11/12, clock 1,800 s at 10M and 42M.
+- **G3:** at 42M, Δ > 0 and lower 90% bound > −2 → scale-robust.
+- **Pre-declared:** the positives are off-policy for larger models, so a shrinking Δ is expected if B-samp mostly teaches what the base almost finds.
+- **Queue:** Phase I ticket 13 (D-min) is running, then the C replication, then b2p2-base42.
 - 2026-12-24 05:55 CET: **(2026-12-24 05:55)** b2-kvparity (0.70 GPU-h; frozen criterion).
 - **Parity passes:** kv on vs off solves 24.5 vs 25.0 of 192 (2 seeds); greedy root candidate identical on 94.8% (≥ 90%).
 - **Speed:** none at 5M on the shared GPU: 98.8 vs 97.8 s per theorem, Lean about 4 s. The 5M decoder is launch- and time-slice-bound with 40 processes per card. Caching cuts FLOPs, not launches.
