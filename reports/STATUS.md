@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 09:24 CET: **(2026-12-24 09:24) Heartbeat.**
+- **B2 Phase II:** b2p2-base42 past step 15,000/30,000. Dev NLL per char 0.6112 / 0.6189 at 15k, already at about the 5M D4 final (0.616). ETA about 10:50.
+- **Queue:** b2r-eval-c, then Phase II fine-tunes and lr selection.
+- No new director commits.
 - 2026-12-24 08:24 CET: **(2026-12-24 08:24) Heartbeat.**
 - **B2 Phase II:** b2p2-base42 at step 10,000/30,000. Dev NLL per char 0.6509 / 0.6540 (the 5M D4 final was about 0.616). About 4,200 s per 10k steps, so ETA about 10:50.
 - **Queue:** b2r-eval-c (C seed-3 evaluations) next.
