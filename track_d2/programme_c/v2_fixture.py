@@ -1,0 +1,321 @@
+"""DRAFT synthetic v2 fixture generator. Invented data only; cannot approve any split.
+
+Implements Science 3d2d534 section 6a storage framing, the Euler f5d2431 pin spec
+and the Zahedi design spec (STATUS.md check-ins 17/20/21). The v1 reader
+(split_reader.py, sha256 3ee4278c…f57) and all historical fixtures stay unchanged.
+"""
+from hashlib import sha256
+import json
+
+SCHEMA = "programme-a/projection-v2-draft"
+SPLIT = "fixture"
+ELIGIBILITY = "synthetic-only"  # no v2 training marker is agreed; draft refuses live use
+LEAN = "leanprover/lean4:v4.37.0-rc2"
+MATHLIB = "0c200c9b54fe785fbaeea52be8f47c60245788bc"
+LOCK = "1248d33d3a6dcea8891d2144373c3b22d608df2f414a1efac9eb9050a8aa5b65"
+MAX_TACTIC = 192
+PAIRS, EVIDENCE, MANIFEST = "pairs.jsonl", "evidence.jsonl", "manifest.json"
+FILES = (PAIRS, EVIDENCE)
+# Draft reserved controls: v1 uses four; GSEP adds one, so five. IDs are draft-local.
+CONTROLS = ("UNK", "SEP", "EOS", "GSEP", "PAD")
+GSEP = CONTROLS.index("GSEP")
+GOAL_LIMIT = 1200
+
+
+def canon(obj):
+    """Canonical JSON line: ASCII, sorted keys, compact separators, no NaN, final LF."""
+    return (json.dumps(obj, ensure_ascii=True, sort_keys=True, allow_nan=False,
+                       separators=(",", ":")) + "\n").encode("ascii")
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def ref(label):
+    return digest(("vibe-fixture-only/" + label).encode("ascii"))
+
+
+def pair_id(goals, tactic):
+    """v2 identity: SHA-256 over compact ASCII-escaped JSON [goals, tactic]."""
+    return digest(canon([goals, tactic])[:-1])
+
+
+def v1_id(goal, tactic):
+    """Exact v1 split_reader.identity algorithm, kept for single-goal legacy rows."""
+    return sha256(json.dumps([goal, tactic], separators=(",", ":"),
+                             ensure_ascii=True).encode()).hexdigest()
+
+
+def origin(source, creator, declaration, step, date="at-or-before-pin", match="none",
+           migrated=False):
+    key = source + "/" + declaration
+    occ = ref(key + "/occurrence/" + step)
+    return dict(source=ref(source), revision=ref(source + "/revision"),
+                environment=ref(source + "/env"), creator=creator,
+                source_date_status=date, target_family_match=match,
+                file=ref(source + "/file"), declaration=ref(key), occurrence=occ,
+                evidence=ref(occ + "/evidence"),
+                compatibility="migrated" if migrated else "unchanged",
+                patch=ref(key + "/patch") if migrated else None)
+
+
+def _row(goals, tactic, label, family, origins):
+    row = dict(id=pair_id(goals, tactic), goals=list(goals), goal_count=len(goals),
+               goal_utf8_bytes=[len(g.encode("utf-8")) for g in goals], tactic=tactic)
+    if len(goals) == 1:
+        row["v1_id"] = v1_id(goals[0], tactic)
+    ev = dict(id=row["id"], **{"class": label}, family=ref(family),
+              origins=sorted(origins, key=lambda o: o["occurrence"]))
+    return canon(row), canon(ev)
+
+
+def _manifest(pair_bytes, ev_bytes, count, occurrences, classes):
+    return canon(dict(schema=SCHEMA, split=SPLIT, eligibility=ELIGIBILITY,
+                      target=dict(lean=LEAN, mathlib=MATHLIB, lock=LOCK),
+                      max_tactic_chars=MAX_TACTIC, recipe=ref("recipe"),
+                      files={PAIRS: digest(pair_bytes), EVIDENCE: digest(ev_bytes)},
+                      count=count, occurrences=occurrences, classes=classes))
+
+
+def _build(rows):
+    pairs = b"".join(r[0] for r in rows)
+    evs = b"".join(r[1] for r in rows)
+    classes = {"A": 0, "B": 0, "C": 0}
+    occurrences = 0
+    for _, ev in rows:
+        obj = json.loads(ev.decode("ascii"))
+        classes[obj["class"]] += 1
+        occurrences += len(obj["origins"])
+    files = {PAIRS: pairs, EVIDENCE: evs}
+    files[MANIFEST] = _manifest(pairs, evs, len(rows), occurrences, classes)
+    return files
+
+
+def fixture():
+    """Valid invented fixture: 5 pairs, 7 origins, 2 sources, 3 families, classes 2/2/1.
+
+    Covers: single-goal row (v1_id present), multi-goal row, intra-goal blank line,
+    Unicode goal, cross-source duplicate pair (two origins, one row), migrated origin.
+    All origins at-or-before-pin with target_family_match none, so the draft reader
+    returns zero held rows.
+    """
+    rows = [
+        _row(["⊢ True"], "trivial", "A", "fam-a",
+             [origin("left", "human", "t1", "1")]),
+        _row(["h : True", "⊢ True"], "intro h; exact h", "B", "fam-a",
+             [origin("left", "human", "t2", "1"),
+              origin("right", "ai", "p2", "1", migrated=True)]),
+        _row(["⊢ True → True\n\n⊢ True"], "intro h", "C", "fam-b",
+             [origin("left", "mixed", "t3", "1")]),
+        _row(["⊢ 0 = (0 : Nat)", "⊢ 1 = 1"], "rfl", "A", "fam-c",
+             [origin("right", "other", "p4", "1")]),
+        _row(["⊢ ∀ x, x = x"], "intro x; rfl", "B", "fam-c",
+             [origin("right", "ai", "p5", "1"), origin("left", "human", "t5", "2")]),
+    ]
+    return _build(rows)
+
+
+def flat_join(goals, sep):
+    """Lossy flat join used only to demonstrate why flat separators are rejected."""
+    return sep.join(goals)
+
+
+def _reseal(files):
+    """Recompute stream digests and denominators so semantic defects stay reachable."""
+    pairs, evs = files[PAIRS], files[EVIDENCE]
+    classes = {"A": 0, "B": 0, "C": 0}
+    occurrences = 0
+    for line in evs.splitlines(keepends=True):
+        try:
+            obj = json.loads(line.decode("ascii"))
+        except Exception:
+            continue
+        if obj.get("class") in classes:
+            classes[obj["class"]] += 1
+        occurrences += len(obj.get("origins", []))
+    m = json.loads(files[MANIFEST].decode("ascii"))
+    m["files"] = {PAIRS: digest(pairs), EVIDENCE: digest(evs)}
+    m["count"] = len(pairs.splitlines(keepends=True))
+    m["occurrences"] = occurrences
+    m["classes"] = classes
+    files[MANIFEST] = canon(m)
+
+
+def held_cases():
+    """Invented held/rejected variants; each must be refused or held by the draft reader.
+
+    Stream-mutating cases are re-sealed (digests/denominators recomputed) so the
+    semantic defect, not a digest mismatch, is what the reader sees. Manifest-only
+    defects are left unsealed. Returns {name: files}.
+    """
+    base = fixture()
+    cases = {}
+
+    def mutated(name, fn, reseal=True):
+        files = {k: v for k, v in base.items()}
+        fn(files)
+        if reseal:
+            _reseal(files)
+        cases[name] = files
+
+    def edit_manifest(files, fn):
+        obj = json.loads(files[MANIFEST].decode("ascii"))
+        fn(obj)
+        files[MANIFEST] = canon(obj)
+
+    def edit_pair(files, index, fn):
+        lines = files[PAIRS].splitlines(keepends=True)
+        obj = json.loads(lines[index].decode("ascii"))
+        fn(obj)
+        lines[index] = canon(obj)
+        files[PAIRS] = b"".join(lines)
+
+    def edit_evidence(files, index, fn):
+        lines = files[EVIDENCE].splitlines(keepends=True)
+        obj = json.loads(lines[index].decode("ascii"))
+        fn(obj)
+        lines[index] = canon(obj)
+        files[EVIDENCE] = b"".join(lines)
+
+    mutated("bad_goal_utf8_bytes", lambda f: edit_pair(f, 0, lambda o: o.update(
+        goal_utf8_bytes=[o["goal_utf8_bytes"][0] + 1])))
+    mutated("boolean_goal_count", lambda f: edit_pair(f, 0, lambda o: o.update(goal_count=True)))
+    mutated("empty_goals_array", lambda f: edit_pair(f, 0, lambda o: o.update(
+        goals=[], goal_count=0, goal_utf8_bytes=[])))
+    mutated("empty_goal_string", lambda f: edit_pair(f, 0, lambda o: o.update(
+        goals=[""], goal_utf8_bytes=[0])))
+    mutated("nul_in_goal", lambda f: edit_pair(f, 0, lambda o: o.update(
+        goals=["⊢ True\x00"], goal_utf8_bytes=[9])))
+    mutated("count_mismatch", lambda f: edit_manifest(f, lambda o: o.update(count=o["count"] + 1)),
+            reseal=False)
+    mutated("occurrences_mismatch", lambda f: edit_manifest(f, lambda o: o.update(
+        occurrences=o["occurrences"] + 1)), reseal=False)
+    mutated("class_mismatch", lambda f: edit_manifest(f, lambda o: o["classes"].update(A=99)),
+            reseal=False)
+
+    def _dup_id(f):
+        plines = f[PAIRS].splitlines(keepends=True)
+        first = json.loads(plines[0].decode("ascii"))
+        second = json.loads(plines[1].decode("ascii"))
+        second["id"] = first["id"]
+        plines[1] = canon(second)
+        f[PAIRS] = b"".join(plines)
+        evs = f[EVIDENCE].splitlines(keepends=True)
+        ev1 = json.loads(evs[1].decode("ascii"))
+        ev1["id"] = first["id"]
+        evs[1] = canon(ev1)
+        f[EVIDENCE] = b"".join(evs)
+    mutated("duplicate_pair_id", _dup_id)
+
+    def _drop_match(o):
+        o["origins"][0].pop("target_family_match")
+    mutated("missing_target_family_match", lambda f: edit_evidence(f, 0, _drop_match))
+    mutated("benchmark_family_match", lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
+        target_family_match="benchmark")))
+    mutated("chrono_family_match", lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
+        target_family_match="chrono")))
+    mutated("unresolved_family_match", lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
+        target_family_match="unresolved")))
+    mutated("after_pin_date", lambda f: edit_evidence(f, 0, lambda o: o["origins"][0].update(
+        source_date_status="after-pin")))
+
+    def _strip_patch(o):
+        for o2 in o["origins"]:
+            if o2["compatibility"] == "migrated":
+                o2["patch"] = None
+    mutated("migrated_without_patch", lambda f: edit_evidence(f, 1, _strip_patch))
+
+    def _add_patch(o):
+        for o2 in o["origins"]:
+            if o2["compatibility"] == "unchanged":
+                o2["patch"] = ref("unexpected")
+                break
+    mutated("unchanged_with_patch", lambda f: edit_evidence(f, 0, _add_patch))
+
+    def _conflict_declaration(f):
+        evs = f[EVIDENCE].splitlines(keepends=True)
+        row0 = json.loads(evs[0].decode("ascii"))
+        row1 = json.loads(evs[1].decode("ascii"))
+        row1["origins"][0]["declaration"] = row0["origins"][0]["declaration"]
+        row1["family"] = ref("fam-conflict")
+        evs[1] = canon(row1)
+        f[EVIDENCE] = b"".join(evs)
+    mutated("family_conflict_declaration", _conflict_declaration)
+
+    def _conflict_same_goal(f):
+        plines = f[PAIRS].splitlines(keepends=True)
+        p0 = json.loads(plines[0].decode("ascii"))
+        tactic = "exact trivial"
+        newp = dict(id=pair_id(p0["goals"], tactic), goals=p0["goals"],
+                    goal_count=p0["goal_count"], goal_utf8_bytes=p0["goal_utf8_bytes"],
+                    tactic=tactic)
+        if len(p0["goals"]) == 1:
+            newp["v1_id"] = v1_id(p0["goals"][0], tactic)
+        plines.append(canon(newp))
+        f[PAIRS] = b"".join(plines)
+        evs = f[EVIDENCE].splitlines(keepends=True)
+        e0 = json.loads(evs[0].decode("ascii"))
+        newe = dict(id=newp["id"], **{"class": "A"}, family=ref("fam-conflict"),
+                    origins=[dict(o) for o in e0["origins"]])
+        evs.append(canon(newe))
+        f[EVIDENCE] = b"".join(evs)
+    mutated("family_conflict_same_goal", _conflict_same_goal)
+
+    mutated("unknown_manifest_field", lambda f: edit_manifest(f, lambda o: o.update(extra=1)),
+            reseal=False)
+    mutated("wrong_target_lean", lambda f: edit_manifest(f, lambda o: o["target"].update(lean="v0.0")),
+            reseal=False)
+    mutated("crlf_framing", lambda f: f.update({PAIRS: f[PAIRS].replace(b"\n", b"\r\n")}))
+    mutated("blank_line", lambda f: f.update({PAIRS: f[PAIRS] + b"\n"}))
+    mutated("trailing_data", lambda f: f.update({PAIRS: f[PAIRS] + b"{}"}))
+    mutated("extra_file", lambda f: f.update({"extra.jsonl": b"{}\n"}), reseal=False)
+
+    def _dup_key(f):
+        lines = f[PAIRS].splitlines(keepends=True)
+        lines[0] = lines[0].replace(b'{"goal_count"', b'{"goal_count":1,"goal_count"', 1)
+        f[PAIRS] = b"".join(lines)
+    mutated("duplicate_key", _dup_key)
+    mutated("invalid_utf8", lambda f: f.update({PAIRS: b"\xff\xfe\n" + f[PAIRS]}))
+    mutated("noncanonical_manifest", lambda f: f.update({MANIFEST: b'{"split":"fixture"}\n'}),
+            reseal=False)
+    return cases
+
+
+def e3_e4_collision_demo():
+    """E3 (one goal containing a blank line) vs E4 (two goals): flat joins collide.
+
+    Returns (e3_goals, e4_goals, collide_double_lf, collide_single_lf, distinct_under_v2).
+    """
+    e3 = ["⊢ a\n\n⊢ b"]          # one goal containing a blank line
+    e4 = ["⊢ a", "⊢ b"]           # two goals
+    return (e3, e4,
+            flat_join(e3, "\n\n") == flat_join(e4, "\n\n"),
+            flat_join(e3, "\n") == flat_join(e4, "\n"),
+            pair_id(e3, "t") != pair_id(e4, "t"))
+
+
+def truncation_probe(goals_list, limit=GOAL_LIMIT):
+    """Last-N projection over the GSEP-joined goal sequence (draft semantics).
+
+    Returns (projected_positions, leading_goals_lost, main_goal_cut_in_part,
+    main_goal_lost). Each Unicode scalar is one position; GSEP is one position per
+    boundary, matching Science 3d2d534 section 6.
+    """
+    total = sum(len(g) for g in goals_list) + max(0, len(goals_list) - 1)
+    if total <= limit:
+        return total, 0, False, False
+    cut = total - limit
+    pos = 0
+    leading_lost = 0
+    main_cut = main_lost = False
+    for i, g in enumerate(goals_list):
+        span = len(g) + (1 if i else 0)
+        if pos + span <= cut:
+            leading_lost += 1
+            if i == 0:
+                main_lost = True
+        elif pos < cut < pos + span and i == 0:
+            main_cut = True
+        pos += span
+    return limit, leading_lost, main_cut, main_lost
