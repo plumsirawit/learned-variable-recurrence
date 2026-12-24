@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 10:55 CET: **(2026-12-24 10:55) B2 Phase II.**
+- **b2p2-base42 done:** 3.53 GPU-h; ledger reports/science_v2/B2_phaseII_ledger.tsv.
+- **Final (30k) dev NLL per char:** **0.6238 / 0.6341**. Best was at 20k (0.6009 / 0.6053). The 5M D4 final was 0.613–0.619.
+  - So the 42M bases overfit under the fixed C0 recipe (about 3.8 passes on 504k pairs); train loss is 0.29. At the endpoint the 42M base is *worse* on dev NLL than 5M.
+  - The frozen protocol uses the final checkpoint, and the trainer keeps only final weights, so there is no 20k alternative.
+- **Pre-declared consequence**, stated before any Phase II search outcome: the 42M result tests 'B-samp vs A+x on an over-trained 42M base'. That is not a clean scale point.
+  - Any G3 verdict will carry that label, and the base NLLs are reported alongside.
+  - A clean 42M point would need a data-scaled recipe (fewer passes, or more data), which is a separate proposal.
+- **GPU now:** b2r-eval-c (C seed-3). Queue: b2p2-ft (16 fine-tunes).
 - 2026-12-24 10:25 CET: **(2026-12-24 10:25) Heartbeat.**
 - **B2 Phase II:** b2p2-base42 at step 25,000/30,000.
 - **Dev NLL per char:** 0.6009 → **0.6057** (s1) and 0.6053 → **0.6117** (s2) from 20k to 25k, while train loss keeps falling (0.36–0.40).
