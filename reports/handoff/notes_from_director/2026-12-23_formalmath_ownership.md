@@ -2,6 +2,8 @@
 
 23 December 2026 · Owner decision · Updated by the [immediate reduction handover](2026-12-23_formalmath_reduction.md)
 
+**24 December amendment · [Euler benchmark custody](2026-12-24_euler_benchmark_custody.md).** Euler owns the isolated screening replacement. Vibe finishes the two open increments under the existing authority. Protected material remains outside the shared corpus. Corpus write permissions are unchanged.
+
 Sirawit directs the project. This replaces the division of work in the [December milestones](2026-12-22_december_milestones.md) wherever it assigned corpus integration to Zahedi or principal acquisition to Ribeiro. The deliverables and scientific protocols stand. The roles can pass to human leads and their agents by explicit future handover.
 
 | Lead or supporting agent | Responsibility | Shared corpus access |

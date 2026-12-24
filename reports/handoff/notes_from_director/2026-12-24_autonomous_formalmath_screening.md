@@ -2,6 +2,8 @@
 
 **P0 · 24 December 2026 · Effective immediately by Sirawit’s explicit authorization**
 
+**Later amendment · [Custody transfer to Euler](2026-12-24_euler_benchmark_custody.md).** Vibe completes the two current increments. Euler develops the isolated replacement in parallel and assumes subsequent screening after validation. The audit and quarantine requirements below continue to apply.
+
 Euler and Vibe, implement and run this change now within the existing authorizations. The acquisition loop through private admission must run without a human reviewer, per-case LLM judgment, batch approval or director confirmation. This applies to the open request, queued increments and subsequent FormalMath work. It supersedes the manual inspection and manual sampling requirements for this scope, including any older instruction to wait for adjudication. Keep all other [P0 conditions](2026-12-24_p0_formalmath_admission.md) and [benchmark isolation rules](2026-12-24_supplementary_benchmark_extraction.md).
 
 ## First return and queue
