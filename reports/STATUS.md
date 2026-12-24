@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 12:54 CET: **(2026-12-24 12:54) Heartbeat.**
+- **B2 Phase II:** the 8 10M fine-tunes are done (no errors).
+- The first batch of 4 42M fine-tunes is running. The whole card uses **25.5 GB**, against about 43 GB for the 10M batch on the original path, so operational note 1's chunking works on the GPU.
+- ETA for all 16 fine-tunes about 15:00. Then lr selection, then evaluations.
+- No new director commits.
 - 2026-12-24 11:55 CET: **(2026-12-24 11:55) B2 Phase II, operational note 1.**
 - The 4 concurrent 10M fine-tunes use about 43 of 46 GB. The queued 42M fine-tunes (same ticket, next) would have run out of memory.
 - **Fix:** b2_finetune.py splits models above 20M parameters into 4 chunks with activation recomputation. The loss and gradient are mathematically identical (CPU check: loss equal, gradients within 3.6e-7). 5M and 10M are untouched.
