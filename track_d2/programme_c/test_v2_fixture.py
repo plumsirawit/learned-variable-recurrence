@@ -242,14 +242,15 @@ class KeyContractTest(unittest.TestCase):
 
 
 class IntactOrderedAlternativeTest(unittest.TestCase):
-    """Euler 0f69015 recommendation: test the intact ordered alternative in the
-    synthetic reader before any live decision (invented data only)."""
+    """Owner handoff 15dff95 + Euler b5298c7: distinguish suffix projection,
+    intact rows fitting the cap, and uncapped inputs; count linked groups
+    separately (invented data only; Science projection unchanged)."""
 
     def test_alternative_demo_metrics(self):
         demo = F.intact_ordered_alternative_demo()
         self.assertEqual(demo["batch_size"], 7)
-        proj = demo["projection"]
-        # v1 last-1200 projection view on the invented batch
+        # 1. suffix projection view (agreed v1 last-1200, lossy)
+        proj = demo["suffix_projection"]
         self.assertEqual(proj["main_goal_lost"], 4)
         self.assertEqual(proj["main_goal_cut_in_part"], 1)
         self.assertEqual(proj["collision_groups"], 1)
@@ -257,14 +258,30 @@ class IntactOrderedAlternativeTest(unittest.TestCase):
         self.assertEqual(proj["merged_identities"], 1)
         self.assertEqual(proj["distinct_projections"], 5)
         self.assertEqual(proj["retained_intact"], 2)
-        # intact ordered view: injective by construction, cost is positions
-        intact = demo["intact_ordered"]
-        self.assertEqual(intact["retained"], 7)
-        self.assertEqual(intact["merges"], 0)
-        self.assertEqual(intact["main_goal_lost"], 0)
-        self.assertEqual(intact["max_positions"], 2107)
-        self.assertEqual(intact["over_limit_rows"], 5)
-        self.assertEqual(demo["retention_difference"], 5)
+        # 2. intact rows fitting the cap (goal positions incl GSEP <= 1200):
+        #    two of seven on this invented example, per the owner handoff
+        cap = demo["intact_within_cap"]
+        self.assertEqual(cap["retained"], 2)
+        self.assertEqual(cap["merges"], 0)
+        self.assertEqual(cap["main_goal_lost"], 0)
+        self.assertEqual(cap["over_cap_rows"], 5)
+        # 3. uncapped inputs: all retained, zero merges/losses, position cost
+        unc = demo["uncapped"]
+        self.assertEqual(unc["retained"], 7)
+        self.assertEqual(unc["merges"], 0)
+        self.assertEqual(unc["main_goal_lost"], 0)
+        self.assertEqual(unc["max_goal_context"], 2102)
+        self.assertEqual(unc["over_limit_rows"], 5)
+        # linked groups counted separately (whole group qualifies only if
+        # every member passes the condition)
+        lg = demo["linked_groups"]
+        self.assertEqual(lg["total"], 6)
+        self.assertEqual(lg["suffix_projection_whole_groups"], 2)
+        self.assertEqual(lg["suffix_projection_pairs"], 2)
+        self.assertEqual(lg["intact_within_cap_whole_groups"], 2)
+        self.assertEqual(lg["intact_within_cap_pairs"], 2)
+        self.assertEqual(lg["uncapped_whole_groups"], 6)
+        self.assertEqual(lg["uncapped_pairs"], 7)
 
 
 class DiagnosticShapeDemoTest(unittest.TestCase):

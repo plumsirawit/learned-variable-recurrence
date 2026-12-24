@@ -406,14 +406,21 @@ def diagnostic_shape_demo(limit=GOAL_LIMIT):
 
 
 def intact_ordered_alternative_demo(limit=GOAL_LIMIT):
-    """Synthetic test of the intact ordered alternative recommended by Euler
-    (proto-lean-corpus 0f69015) vs the v1 last-N projection, on invented data.
+    """Synthetic sensitivity demo distinguishing the three views named in the
+    owner handoff 15dff95 (director: "distinguish intact input from unlimited
+    context") and Euler's refined table b5298c7, on invented data only:
 
-    Measures the three phenomena Euler named on the real inventory — main-goal
-    loss at the projection limit, projection identity merges, and retention —
-    plus the position cost of keeping full ordered arrays. Machinery
+    1. suffix_projection — the agreed v1 last-N projection (lossy);
+    2. intact_within_cap — full ordered arrays whose goal positions including
+       GSEP fit within the limit (the cap Euler's 152,537/162,444 rows use);
+    3. uncapped — full ordered arrays regardless of length (position cost).
+
+    Linked groups (transitive by exact ordered pre-state on this invented
+    batch) are counted separately; a whole group qualifies only if every
+    member passes the condition (Euler b5298c7 definition). Machinery
     demonstration only: real-inventory counts remain producer-side measurements,
-    and no reader change or use grant follows.
+    the agreed Science projection is unchanged, and no reader change or use
+    grant follows.
     """
     from . import split_reader_v2_draft as R
 
@@ -439,40 +446,71 @@ def intact_ordered_alternative_demo(limit=GOAL_LIMIT):
     rows = report["rows"]
     collided = {tuple(g) for group in report["collision_groups"] for g in group}
     goal_only_collided = {tuple(g) for group in report["goal_only_collision_groups"] for g in group}
-    retained_projection = sum(
-        1 for r, row in zip(batch, rows)
-        if not row["main_goal_lost"] and not row["main_goal_cut_in_part"]
-        and tuple(r["goals"]) not in collided
-        and tuple(r["goals"]) not in goal_only_collided
-    )
-    # Intact ordered view: the full GSEP-joined ordered array with no projection
-    # cut. Identity is pair_id over canonical [goals, tactic] JSON — injective by
-    # construction, so zero merges and zero goal loss; the cost is positions.
-    intact_positions = [
-        sum(len(g) for g in r["goals"]) + (len(r["goals"]) - 1) + 1 + len(r["tactic"]) + 1
-        for r in batch
-    ]
+
+    def projection_retained(r, row):
+        return (not row["main_goal_lost"] and not row["main_goal_cut_in_part"]
+                and tuple(r["goals"]) not in collided
+                and tuple(r["goals"]) not in goal_only_collided)
+
+    # Goal positions including GSEP boundaries (the cap definition in the
+    # owner handoff and Euler's table); the full model sequence additionally
+    # carries SEP + tactic + EOS.
+    goal_ctx = [sum(len(g) for g in r["goals"]) + (len(r["goals"]) - 1) for r in batch]
+    within_cap = [p <= limit for p in goal_ctx]
+
+    # Linked groups: transitive by exact ordered pre-state (invented
+    # illustration of Euler's whole-group counting).
+    groups = {}
+    for r in batch:
+        groups.setdefault(tuple(r["goals"]), []).append(r)
+
+    def whole_groups(passes):
+        qualifying = [members for members in groups.values()
+                      if all(passes(r) for r in members)]
+        return len(qualifying), sum(len(m) for m in qualifying)
+
+    row_pass = {id(r): projection_retained(r, row) for r, row in zip(batch, rows)}
+    cap_pass = {id(r): within_cap[i] for i, r in enumerate(batch)}
+    proj_groups, proj_pairs = whole_groups(lambda r: row_pass[id(r)])
+    cap_groups, cap_pairs = whole_groups(lambda r: cap_pass[id(r)])
+    uncapped_groups, uncapped_pairs = whole_groups(lambda r: True)
+
     intact_ids = [r["pair_id"] for r in batch]
     return dict(
         batch_size=len(batch),
-        projection=dict(
+        suffix_projection=dict(
             main_goal_lost=sum(1 for r in rows if r["main_goal_lost"]),
             main_goal_cut_in_part=sum(1 for r in rows if r["main_goal_cut_in_part"]),
             collision_groups=len(report["collision_groups"]),
             goal_only_collision_groups=len(report["goal_only_collision_groups"]),
             merged_identities=sum(len(g) - 1 for g in report["collision_groups"]),
             distinct_projections=report["distinct_projections"],
-            retained_intact=retained_projection,
+            retained_intact=sum(1 for r in batch if row_pass[id(r)]),
         ),
-        intact_ordered=dict(
+        intact_within_cap=dict(
+            retained=sum(within_cap),
+            merges=0,
+            main_goal_lost=0,
+            over_cap_rows=len(batch) - sum(within_cap),
+            cap_definition="goal positions including GSEP <= limit",
+        ),
+        uncapped=dict(
             retained=len(batch),
             merges=len(intact_ids) - len(set(intact_ids)),
             main_goal_lost=0,
-            max_positions=max(intact_positions),
-            total_positions=sum(intact_positions),
-            over_limit_rows=sum(1 for p in intact_positions if p > limit),
+            max_goal_context=max(goal_ctx),
+            total_goal_positions=sum(goal_ctx),
+            over_limit_rows=sum(1 for p in goal_ctx if p > limit),
         ),
-        retention_difference=len(batch) - retained_projection,
+        linked_groups=dict(
+            total=len(groups),
+            suffix_projection_whole_groups=proj_groups,
+            suffix_projection_pairs=proj_pairs,
+            intact_within_cap_whole_groups=cap_groups,
+            intact_within_cap_pairs=cap_pairs,
+            uncapped_whole_groups=uncapped_groups,
+            uncapped_pairs=uncapped_pairs,
+        ),
     )
 
 
