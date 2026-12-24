@@ -1,0 +1,210 @@
+{
+ "350000_267.23": {
+  "per_fit_gpu_h": {
+   "D4-42M": 0.883,
+   "D8-42M": 1.093,
+   "D8-84M": 1.542,
+   "G4-42M": 0.995,
+   "R-LN-21M": 1.381,
+   "R-LN-42M": 1.463
+  },
+  "A_2seeds_8exp": [
+   {
+    "stage": "A",
+    "fits": 6,
+    "searches": 12,
+    "expansions": 8,
+    "fit_gpu_h": 7.87,
+    "search_gpu_h": 24.0,
+    "with_prep_gpu_h": 37.87,
+    "search_cpu_h": 192.0,
+    "fit_wall_h": {
+     "1": 7.87,
+     "3": 2.76,
+     "6": 1.46
+    },
+    "search_wall_h": {
+     "1": 24.0,
+     "3": 8.0,
+     "4": 6.0
+    }
+   },
+   {
+    "stage": "A",
+    "fits": 9,
+    "searches": 18,
+    "expansions": 8,
+    "fit_gpu_h": 11.81,
+    "search_gpu_h": 36.0,
+    "with_prep_gpu_h": 53.81,
+    "search_cpu_h": 288.0,
+    "fit_wall_h": {
+     "1": 11.81,
+     "3": 3.94,
+     "6": 2.47
+    },
+    "search_wall_h": {
+     "1": 36.0,
+     "3": 12.0,
+     "4": 10.0
+    }
+   }
+  ]
+ },
+ "350000_512": {
+  "per_fit_gpu_h": {
+   "D4-42M": 1.693,
+   "D8-42M": 2.095,
+   "D8-84M": 2.954,
+   "G4-42M": 1.907,
+   "R-LN-21M": 2.645,
+   "R-LN-42M": 2.804
+  },
+  "A_2seeds_8exp": [
+   {
+    "stage": "A",
+    "fits": 6,
+    "searches": 12,
+    "expansions": 8,
+    "fit_gpu_h": 15.09,
+    "search_gpu_h": 24.0,
+    "with_prep_gpu_h": 45.09,
+    "search_cpu_h": 192.0,
+    "fit_wall_h": {
+     "1": 15.09,
+     "3": 5.29,
+     "6": 2.8
+    },
+    "search_wall_h": {
+     "1": 24.0,
+     "3": 8.0,
+     "4": 6.0
+    }
+   },
+   {
+    "stage": "A",
+    "fits": 9,
+    "searches": 18,
+    "expansions": 8,
+    "fit_gpu_h": 22.63,
+    "search_gpu_h": 36.0,
+    "with_prep_gpu_h": 64.63,
+    "search_cpu_h": 288.0,
+    "fit_wall_h": {
+     "1": 22.63,
+     "3": 7.54,
+     "6": 4.74
+    },
+    "search_wall_h": {
+     "1": 36.0,
+     "3": 12.0,
+     "4": 10.0
+    }
+   }
+  ]
+ },
+ "480000_267.23": {
+  "per_fit_gpu_h": {
+   "D4-42M": 1.212,
+   "D8-42M": 1.499,
+   "D8-84M": 2.114,
+   "G4-42M": 1.365,
+   "R-LN-21M": 1.894,
+   "R-LN-42M": 2.007
+  },
+  "A_2seeds_8exp": [
+   {
+    "stage": "A",
+    "fits": 6,
+    "searches": 12,
+    "expansions": 8,
+    "fit_gpu_h": 10.8,
+    "search_gpu_h": 24.0,
+    "with_prep_gpu_h": 40.8,
+    "search_cpu_h": 192.0,
+    "fit_wall_h": {
+     "1": 10.8,
+     "3": 3.79,
+     "6": 2.01
+    },
+    "search_wall_h": {
+     "1": 24.0,
+     "3": 8.0,
+     "4": 6.0
+    }
+   },
+   {
+    "stage": "A",
+    "fits": 9,
+    "searches": 18,
+    "expansions": 8,
+    "fit_gpu_h": 16.2,
+    "search_gpu_h": 36.0,
+    "with_prep_gpu_h": 58.2,
+    "search_cpu_h": 288.0,
+    "fit_wall_h": {
+     "1": 16.2,
+     "3": 5.4,
+     "6": 3.39
+    },
+    "search_wall_h": {
+     "1": 36.0,
+     "3": 12.0,
+     "4": 10.0
+    }
+   }
+  ]
+ },
+ "480000_512": {
+  "per_fit_gpu_h": {
+   "D4-42M": 2.321,
+   "D8-42M": 2.873,
+   "D8-84M": 4.051,
+   "G4-42M": 2.615,
+   "R-LN-21M": 3.628,
+   "R-LN-42M": 3.845
+  },
+  "A_2seeds_8exp": [
+   {
+    "stage": "A",
+    "fits": 6,
+    "searches": 12,
+    "expansions": 8,
+    "fit_gpu_h": 20.69,
+    "search_gpu_h": 24.0,
+    "with_prep_gpu_h": 50.69,
+    "search_cpu_h": 192.0,
+    "fit_wall_h": {
+     "1": 20.69,
+     "3": 7.26,
+     "6": 3.85
+    },
+    "search_wall_h": {
+     "1": 24.0,
+     "3": 8.0,
+     "4": 6.0
+    }
+   },
+   {
+    "stage": "A",
+    "fits": 9,
+    "searches": 18,
+    "expansions": 8,
+    "fit_gpu_h": 31.04,
+    "search_gpu_h": 36.0,
+    "with_prep_gpu_h": 73.04,
+    "search_cpu_h": 288.0,
+    "fit_wall_h": {
+     "1": 31.04,
+     "3": 10.35,
+     "6": 6.5
+    },
+    "search_wall_h": {
+     "1": 36.0,
+     "3": 12.0,
+     "4": 10.0
+    }
+   }
+  ]
+ }
+}
