@@ -2308,3 +2308,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-24T19:30:28+00:00	screen_freeze_sample	0.00	1	0	completed, 1-core ceiling rounded up
 2026-12-24T19:31:58+00:00	screen_audit_independent	25.77	26	0	completed, 1-core ceiling rounded up
 2026-12-24T19:33:40+00:00	screen_audit_supp	38.17	39	0	completed, 1-core ceiling rounded up
+2026-12-24T19:39:47+00:00	screen_evidence_matrix_original-04	12.51	13	0	completed, 1-core ceiling rounded up
