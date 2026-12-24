@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 18:25 CET: **(2026-12-24 18:25) Heartbeat.**
+- **B2 Phase II:** the first b2p2-eval ticket (3 × 10M A+x) is at 656–671 of 710. Done in about 10 min.
+- **Director commits acknowledged:**
+  - 35093c4, 1b4414b, ff34d09: P0 Lean speed (32 workers), Vibe screening to 31 Dec, Euler RAM 1,024 GB.
+  - c40a8c0: answer-free miniF2F/PutnamBench extraction for decontamination screening, on Zahedi's isolated custodian worker.
+  - None asks anything of Science, and all leave Swart's runs standing.
+  - On c40a8c0: Science's rule to keep miniF2F-test closed is unaffected. Swart reads no benchmark content, and the note bars item-level signals from training, selection, agent context and Git. No conflict to flag.
 - 2026-12-24 17:24 CET: **(2026-12-24 17:24) Heartbeat.**
 - **B2 Phase II:** b2p2-eval, first ticket (3 × 10M A+x runs) at 344–354 of 710 theorems after about 1 h. Expected to finish about 18:30.
 - Remaining: 10M (5 more runs), then 42M (8 runs, two per ticket). Expected to finish tomorrow morning. The projection against the 40 GPU-h stop will be checked after the first 42M ticket, as pre-registered.
