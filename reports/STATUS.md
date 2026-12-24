@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-24 04:25 CET: **(2026-12-24 04:25) B2 Phase I, frozen G1:**
+- **D-traj** (A + value head, trajectory-distance target) vs A: Δ **−4.25** (seed 1 −4.5, seed 2 −4.0), 90% CI [−10.0, 1.5]. Beyond-U −1.25. **G1: FUTILITY.**
+- So far both auxiliary-head arms (E, D-traj) are futile, while the data arms with verified search proofs (B-samp, C) promote.
+- Ledger: eval ticket 12, 1.22 GPU-h; B2 cumulative 30.14 of 35.90.
+- **Remaining:** D-min, 3 evaluations in the final Phase I ticket.
+- **GPU now:** b2r-eval ticket 3 (last 2 replication evaluations). Then b2-kvparity, then Phase I ticket 13.
 - 2026-12-24 03:55 CET: **(2026-12-24 03:55)**
 - **KV decoding GPU parity check** queued (b2-kvparity, ≤ 1.5 GPU-h). D4 s1 base on 200 train-split theorems; 32 expansions; 2 sample seeds; kv off vs on.
 - **Frozen criterion:** |mean solve Δ| ≤ 4 of 200 and the greedy root candidate identical on ≥ 90% of theorems. If it passes, B2 Phase II (≤ 40 GPU-h, scale relevance for G2-passing arms) can run its larger models much more cheaply, with every arm on the same decoder.

@@ -277,7 +277,43 @@
    "G1": "FUTILITY"
   },
   "Dtraj": {
-   "complete": false
+   "complete": true,
+   "solves": {
+    "8": {
+     "1": 98.0,
+     "2": 99.5
+    },
+    "16": {
+     "1": 115.0,
+     "2": 114.0
+    },
+    "32": {
+     "1": 129.0,
+     "2": 131.0
+    }
+   },
+   "beyond_U": {
+    "1": 5.0,
+    "2": 5.5
+   },
+   "control": "A",
+   "delta": -4.25,
+   "delta_by_seed": {
+    "1": -4.5,
+    "2": -4.0
+   },
+   "delta_beyond": -1.25,
+   "ci90": [
+    -10.0,
+    1.5
+   ],
+   "ci90_beyond": [
+    -4.5,
+    2.0
+   ],
+   "theorems_gained_mean": 22.5,
+   "theorems_lost_mean": 28.5,
+   "G1": "FUTILITY"
   },
   "Dmin": {
    "complete": false
