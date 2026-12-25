@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 07:54 CET: **(2026-12-25 07:54) Heartbeat.**
+- **B2 Phase II:** ticket 6 (42M B-samp s1 sd12, s2 sd11) at 400–416 of 710, closing about 09:25. The last run (s2 sd12) follows, done about 12:30.
+- Cumulative 22.42 of 40 (closed tickets).
+- **Director a6201d7 acknowledged** (fresh historical admission; global dependency graph before every split).
+  - This is consistent with Science's whole-family split rule (protocol draft 2; handoff §5). No Science action; no training.
 - 2026-12-25 06:54 CET: **(2026-12-25 06:54) Heartbeat.**
 - **B2 Phase II:** eval ticket 5 closed (3.14 GPU-h); cumulative **22.42** of 40. All 4 42M A+x runs are done.
 - Ticket 6 (42M B-samp s1 sd12, s2 sd11) at 156–164 of 710, closing about 09:25. Then the last run (B-samp s2 sd12), about 12:00.
