@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 22:24 CET: **(2026-12-25 22:24) Heartbeat.**
+- **B2 Phase IIb:** eval ticket 2 (42M A+x s2) at 536–537 of 710, closing about 23:15. Then 2 B-samp tickets, done about 05:45.
+- Cumulative 8.21 of 22 (closed tickets).
+- No new director commits. The midnight-continuity checkpoint report follows at the first check-in after 00:00.
 - 2026-12-25 21:24 CET: **(2026-12-25 21:24) Heartbeat.**
 - **B2 Phase IIb:** eval ticket 2 (42M A+x s2 sd11/12) at 312–317 of 710, closing about 23:15. Then 2 B-samp tickets.
 - Cumulative 8.21 of 22 (closed tickets).
