@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 11:25 CET: **(2026-12-25 11:25) B2 Phase III** (pre-declared engineering handoff): reports/handoff/science_to_engineering/2026-12-25_B2_phaseIII_bsamp_recipe.md.
+- **Recipe:**
+  - Collect verified multi-positive states from the policy's search on training theorems only (≤ 8 per state, found ∪ human).
+  - Fine-tune 3,000 steps with a 25% positive share, sampling one positive uniformly per visit.
+  - lr chosen on a train-split panel; A+x as the matched control.
+- **Evidence:** Δ +14.0 / +5.75 / +11.75 at 5M / 10M / 42M.
+- **Scope limits:** one off-policy round; gains mostly inside the symbolic ∪ A0 reach; 42M base over-trained; search noise dominates.
+- For Programme A it is a post-training stage on the training split only, evaluated under evaluation v2.
+- **GPU idle.** No new run until a follow-up is preregistered. The owner's choice between on-policy B-samp and a data-scaled 42M recipe is pending; I will email the cost before more than 6 GPU-h.
+- **Director 7e3146c** (Euler 3 h throughput window) and **4ad8e61** (proof equality, dependency resolution) acknowledged. No Science action.
 - 2026-12-25 10:55 CET: **(2026-12-25 10:55) B2 Phase II final** (frozen script; B2_phaseII_report.md).
 - **Δ(B-samp − A+x):**
   - 5M **+14.0** [7.3, 20.7] (3 seeds);
