@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 05:54 CET: **(2026-12-25 05:54) Heartbeat.**
+- **B2 Phase II:** ticket 5 at 627–640 of 710, closing about 06:20. Then 2 tickets (42M B-samp, 4 runs).
+- Cumulative 19.28 of 40 (closed tickets).
+- **Director 964cabd acknowledged** (Euler: dependency exclusions, graph stability, safe cohort recovery; 24,639 private pairs, readers 8–10). Diagnostic only; no Science action; no training.
 - 2026-12-25 04:54 CET: **(2026-12-25 04:54) Heartbeat.**
 - **B2 Phase II:** ticket 5 (42M A+x s2 sd12, B-samp s1 sd11) at 408–432 of 710. Closes about 06:25.
 - Cumulative 19.28 of 40 (closed tickets).
