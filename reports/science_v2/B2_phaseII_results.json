@@ -1,0 +1,135 @@
+{
+ "n_theorems": 710,
+ "union_U": 174,
+ "sizes": {
+  "5M": {
+   "complete": true,
+   "seeds_done": [
+    1,
+    2,
+    3
+   ],
+   "solves": {
+    "Bsamp": {
+     "1": 147.0,
+     "2": 153.0,
+     "3": 148.0
+    },
+    "Ax": {
+     "1": 137.5,
+     "2": 136.5,
+     "3": 132.0
+    }
+   },
+   "delta_by_seed": {
+    "1": 9.5,
+    "2": 16.5,
+    "3": 16.0
+   },
+   "delta_pooled": 14.0,
+   "ci90": [
+    7.333333333333333,
+    20.666666666666668
+   ],
+   "beyond_by_seed": {
+    "1": 1.5,
+    "2": 6.5,
+    "3": 1.5
+   },
+   "beyond_pooled": 3.1666666666666665,
+   "ci90_beyond": [
+    -0.6666666666666666,
+    7.5
+   ],
+   "clock_cut_frac": {
+    "Ax": 0.0,
+    "Bsamp": 0.0
+   }
+  },
+  "10M": {
+   "complete": true,
+   "seeds_done": [
+    1,
+    2
+   ],
+   "solves": {
+    "Bsamp": {
+     "1": 154.5,
+     "2": 154.5
+    },
+    "Ax": {
+     "1": 150.5,
+     "2": 147.0
+    }
+   },
+   "delta_by_seed": {
+    "1": 4.0,
+    "2": 7.5
+   },
+   "delta_pooled": 5.75,
+   "ci90": [
+    -0.5,
+    12.0
+   ],
+   "beyond_by_seed": {
+    "1": 0.5,
+    "2": 1.5
+   },
+   "beyond_pooled": 1.0,
+   "ci90_beyond": [
+    -2.75,
+    5.0
+   ],
+   "clock_cut_frac": {
+    "Ax": 0.0,
+    "Bsamp": 0.0
+   }
+  },
+  "42M": {
+   "complete": true,
+   "seeds_done": [
+    1,
+    2
+   ],
+   "solves": {
+    "Bsamp": {
+     "1": 154.0,
+     "2": 157.5
+    },
+    "Ax": {
+     "1": 136.0,
+     "2": 152.0
+    }
+   },
+   "delta_by_seed": {
+    "1": 18.0,
+    "2": 5.5
+   },
+   "delta_pooled": 11.75,
+   "ci90": [
+    1.5,
+    22.0
+   ],
+   "beyond_by_seed": {
+    "1": 6.5,
+    "2": 0.0
+   },
+   "beyond_pooled": 3.25,
+   "ci90_beyond": [
+    -2.5,
+    9.0
+   ],
+   "clock_cut_frac": {
+    "Ax": 0.0,
+    "Bsamp": 0.0
+   },
+   "G3": "scale-robust",
+   "label": "over-trained 42M base (final dev NLL .6238/.6341 vs .6009/.6053 at 20k)"
+  }
+ },
+ "trend_delta": {
+  "5M": 14.0,
+  "10M": 5.75,
+  "42M": 11.75
+ }
+}

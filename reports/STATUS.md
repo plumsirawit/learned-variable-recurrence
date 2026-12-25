@@ -1,5 +1,20 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 10:55 CET: **(2026-12-25 10:55) B2 Phase II final** (frozen script; B2_phaseII_report.md).
+- **Δ(B-samp − A+x):**
+  - 5M **+14.0** [7.3, 20.7] (3 seeds);
+  - 10M **+5.75** [−0.5, 12.0];
+  - **42M +11.75 [1.5, 22.0]** (+18.0 / +5.5 by seed).
+  - Beyond U +3.2 / +1.0 / +3.25. Clock cuts 0% everywhere.
+- **G3** (42M: Δ > 0 and lower bound > −2): **PASS, scale-robust.** The label is pre-declared: the 42M bases were over-trained (final dev NLL above their 20k value).
+- **Readings:**
+  - B-samp is positive in all 7 size × seed cells.
+  - The pre-declared 'shrinking Δ' hypothesis is **not supported**; the 10M dip is within search noise.
+  - The 42M A+x seed spread is large (136 vs 152). Seed 2 alone still gives +5.5.
+  - Gains remain mostly inside U at every size.
+- **Cost:** Phase II 26.93 of 40 GPU-h.
+- **Next:** Phase III engineering handoff (B-samp is the recipe carried forward).
+  - Candidate follow-ups for the owner: on-policy B-samp, and a data-scaled 42M recipe. Each needs its own preregistration; owner email before more than 6 GPU-h.
 - 2026-12-25 09:54 CET: **(2026-12-25 09:54) Heartbeat.**
 - **B2 Phase II:** eval ticket 6 closed (2.98 GPU-h); cumulative **25.40** of 40.
 - The last run (42M B-samp s2 sd12, alone on the GPU) is at 324 of 710 after about 40 min, done about 11:20. The frozen G3 analysis runs then.
