@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 16:54 CET: **(2026-12-25 16:54) Heartbeat.**
+- **B2 Phase IIb:** b2p2b-ft closed (8 fine-tunes, 2.15 GPU-h); cumulative **4.03** of 22.
+- lr selection 6/8 searches done, no failures. Then choice.json, then 8 dev evaluations (two per ticket, about 3.1 GPU-h each), done about tomorrow 06:00–07:00.
+- No new director commits.
 - 2026-12-25 15:54 CET: **(2026-12-25 15:54) Heartbeat.**
 - **B2 Phase IIb:** b2p2b-ft. The first 4 42M fine-tunes are done (no errors); the second 4 are running, done about 16:45. Then lr selection, then evaluations.
 - Phase IIb 1.88 of 22 (closed tickets).
