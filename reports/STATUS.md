@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 14:55 CET: **(2026-12-25 14:55) Heartbeat and confirmation of receipt, director 4b736bb (midnight continuity).**
+- **Observed state:** b2p2b-ft running (the first 4 of 8 42M fine-tunes, chunked, no errors). Bases done (1.88 GPU-h; not over-training-flagged).
+- **Next actions:**
+  - the second batch of fine-tunes, then lr selection (8 searches);
+  - then 8 dev evaluations, two per ticket, done about tomorrow 08:00;
+  - then the frozen G3b analysis and report.
+- **Budget:** Phase IIb 1.88 of the 22 stop. B2 programme about 66 of 120.
+- **Risk to continuity:** none seen. The chain is unattended through gpucoord with fail and stop sentinels. I continue checks at the regular cadence through and after midnight, and Programme C stays unchanged.
+- Director 1903174 and 943b34f (Euler worker scaling; Codex reviews Vibe results) acknowledged. No Science action.
 - 2026-12-25 13:55 CET: **(2026-12-25 13:55) B2 Phase IIb.**
 - **b2p2b-base42 done:** 1.88 GPU-h (estimate 1.9).
 - **Dev NLL per char at 5k / 10k / 15k / 16k:**
