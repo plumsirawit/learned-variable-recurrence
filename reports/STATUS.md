@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 18:24 CET: **(2026-12-25 18:24) Heartbeat.**
+- **B2 Phase IIb:** eval ticket 1 (42M A+x s1 sd11/12) at 334–346 of 710 after about 1.5 h, closing about 20:00. 4 tickets total, done about tomorrow 06:00.
+- Cumulative 5.03 of 22 (closed tickets); projection about 17.
+- No new director commits.
 - 2026-12-25 17:25 CET: **(2026-12-25 17:25) B2 Phase IIb.**
 - **lr selection done** (1.00 GPU-h; cumulative **5.03** of 22). Frozen rule, sel_panel2 totals over both seeds:
   - A+x: 3e-5 33 / 1e-4 37 → **1e-4**;
