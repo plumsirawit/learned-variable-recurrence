@@ -1,5 +1,7 @@
 # Euler P0 · Three hours to optimize for 10,000 net eligible pairs per hour
 
+> **25 December · [Production first](2026-12-25_formalmath_production_first.md).** Codex Euler owns end-to-end optimization during continuous production. The 13:04 processing-only restriction has ended. Audit, file transfer and Vibe handoffs run asynchronously. Existing validity checks and resource limits remain in force. The timed experiment below is historical. Its clock does not restart.
+
 > **Subsequent owner amendment.** [E-Fast II assigns Lean optimization to Mistral Vibe on Euler](2026-12-25_formalmath_e_fast_ii.md). Codex Euler stays on production, admission validation and integration. The original cutoff is unchanged.
 
 > **25 December amendment.** [Apply the two-subset admission policy](2026-12-25_formalmath_alpha_admission.md). The 13:04 Zurich production restart and optimization cutoff stand.

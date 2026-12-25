@@ -1,5 +1,7 @@
 # E-Fast II · Mistral Vibe joins Euler for Lean optimization
 
+> **25 December · [Production first](2026-12-25_formalmath_production_first.md).** Codex Euler owns end-to-end optimization during continuous production. The 13:04 processing-only restriction has ended. Audit, file transfer and Vibe handoffs run asynchronously. Existing validity checks and resource limits remain in force.
+
 ## 25 December amendment · Integrate Vibe findings at every production check-in
 
 **Sirawit authorizes and directs Codex Euler to fetch and apply validated Euler-Opt improvements continuously.** Start at the next regular check-in. Do not wait for a milestone report, another owner message or a Vibe reply. Keep Mathlib recovery and external acquisition running on the last verified configuration throughout.
@@ -18,7 +20,7 @@ This adds an integration duty to normal operations. No new optimization window f
 ## Team handoff
 
 - **Mistral Vibe on Euler (Euler-Opt)** owns the full Lean optimization programme, from profiling and implementation through public reproducible tests and delivery of candidate patches. Work only on [lvr-formalmath-euler-opt](https://github.com/plumsirawit/proto-lean-corpus/tree/lvr-formalmath-euler-opt). Start with [the research order](https://github.com/plumsirawit/proto-lean-corpus/blob/lvr-formalmath-euler-opt/docs/track_e/E_OPT/E_FAST_II.md). Publish permitted code, synthetic tests and public results in that branch only.
-- **Codex Euler** remains sole production and registry owner. Keep Mathlib recovery, external acquisition, admission validation, screening, renewals and evidence checks running. Retain responsibility for correctness fixes, private validation of submitted patches, deployment and rollback. No parallel performance research by Codex Euler. No production job depends on Vibe, a review reply or a new owner message.
+- **Codex Euler** remains sole production and registry owner. Keep Mathlib recovery, external acquisition, admission validation, screening, renewals and evidence checks running. Retain responsibility for correctness fixes, private validation of submitted patches, deployment and rollback. Optimize the live pipeline independently while Vibe works in parallel. No production job depends on Vibe, a review reply or a new owner message.
 - **Ribeiro** continues independent read-only audit, including contribution and dependency controls. Review public changes asynchronously. No new data access.
 - **Vibe on Zahedi** retains existing historical custody and renewal duties. The two Vibe sessions are separate. No transfer of keys, data, duties or access. Other Zahedi work and Swart science plans are unchanged.
 

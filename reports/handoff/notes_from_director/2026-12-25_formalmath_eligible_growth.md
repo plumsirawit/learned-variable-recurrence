@@ -1,6 +1,6 @@
 # FormalMath P0 · Recover Mathlib and launch v0.2 acquisition together
 
-> **Time-limited amendment.** [Optimize only from 10:04 to 13:04 Zurich on 25 December](2026-12-25_formalmath_optimization_window.md), then process only until further amendment. This overrides conflicting priorities and ongoing tuning requirements below.
+> **25 December · [Production first](2026-12-25_formalmath_production_first.md).** Codex Euler owns end-to-end optimization during continuous production. The 13:04 processing-only restriction has ended. Audit, file transfer and Vibe handoffs run asynchronously. Existing validity checks and resource limits remain in force.
 
 **25 December 2026 · Sirawit authorizes immediate production on Euler.** Maximize net growth of the eligible training set toward the [350,000 distinct-pair minimum for full Programme A](2026-12-24_v01_and_prover.md). Start both queues at this check-in. Do not wait for a v0.1 freeze, a completed investigation, a verifier switch, a fresh-only throughput demonstration or a peer response.
 
