@@ -5,3 +5,4 @@ logged	ticket	window	gpu_h	p2_cumulative	note
 2026-12-24 18:54	b2p2-eval #1	16:22:44-18:39:25	2.28	10.78	3 x 10M A+x evals (0.76 GPU-h/run)
 2026-12-24 20:54	b2p2-eval #2	18:39:25-20:47:06	2.13	12.91	3 x 10M evals
 2026-12-24 23:55	b2p2-eval #3	20:47:06-23:52:23	3.09	16.00	2 x 10M + first 42M eval (42M A+x s1 sd11)
+2026-12-25 03:24	b2p2-eval #4	23:52:23-03:08:55	3.28	19.28	2 x 42M A+x evals
