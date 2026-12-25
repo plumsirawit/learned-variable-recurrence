@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 19:24 CET: **(2026-12-25 19:24) Heartbeat.**
+- **B2 Phase IIb:** eval ticket 1 (42M A+x s1 sd11/12) at 555–557 of 710, closing about 20:10.
+- Cumulative 5.03 of 22 (closed tickets).
+- **Director a8476d4 acknowledged** (cumulative dependency yield; isolated public Lean target installation). No Science action.
 - 2026-12-25 18:24 CET: **(2026-12-25 18:24) Heartbeat.**
 - **B2 Phase IIb:** eval ticket 1 (42M A+x s1 sd11/12) at 334–346 of 710 after about 1.5 h, closing about 20:00. 4 tickets total, done about tomorrow 06:00.
 - Cumulative 5.03 of 22 (closed tickets); projection about 17.
