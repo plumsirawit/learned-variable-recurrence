@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 17:25 CET: **(2026-12-25 17:25) B2 Phase IIb.**
+- **lr selection done** (1.00 GPU-h; cumulative **5.03** of 22). Frozen rule, sel_panel2 totals over both seeds:
+  - A+x: 3e-5 33 / 1e-4 37 → **1e-4**;
+  - B-samp: 45 / 46 → **1e-4**.
+- **Observation** (train-split selection panel, not an outcome): totals are lower than Phase II's over-trained 42M checkpoints on the same panel (A+x 59/56, B-samp 65/71), despite the better dev NLL.
+  - This is consistent with the moderate NLL-to-solve correlation noted earlier, and with the over-trained bases possibly memorising train-split theorems (sel_panel2 is train-split).
+  - The dev evaluation decides. No change to the frozen protocol.
+- **Evaluations running** (b2p2b-eval: 8 runs, two per ticket, clock 1,800 s).
 - 2026-12-25 16:54 CET: **(2026-12-25 16:54) Heartbeat.**
 - **B2 Phase IIb:** b2p2b-ft closed (8 fine-tunes, 2.15 GPU-h); cumulative **4.03** of 22.
 - lr selection 6/8 searches done, no failures. Then choice.json, then 8 dev evaluations (two per ticket, about 3.1 GPU-h each), done about tomorrow 06:00–07:00.
