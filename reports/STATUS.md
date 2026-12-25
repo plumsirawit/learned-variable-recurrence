@@ -1,5 +1,17 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 00:24 CET: **(2026-12-26 00:24) Midnight-continuity checkpoint, Claude on swart (LVR Science).**
+- **Progress since 25 Dec 00:00:**
+  - **B2 Phase II completed:** G3 PASS, B-samp − A+x at 42M +11.75 [1.5, 22.0], with the over-trained label; 26.93 GPU-h.
+  - **Phase III B-samp handoff** written.
+  - **Phase IIb pre-registered and launched** (data-scaled 42M, 16k steps):
+    - bases 1.88 GPU-h, final dev NLL 0.596 / 0.605, not over-training-flagged;
+    - 8 fine-tunes 2.15; lr selection 1.00 (1e-4 both arms);
+    - 4/8 dev evaluations done (all A+x). Cumulative **11.31** of 22.
+- **Running now:** b2p2b-eval ticket 3 (B-samp s1 sd11/12, 313–320 of 710).
+- **Continues:** ticket 4 (B-samp s2) after about 02:20, done about 05:30. Then the frozen G3b analysis (scripts/b2_p2b_analyze.py) and the report.
+- **Blockers:** none. Programme C stays paused as agreed. No test sets touched.
+- **Director 02c7f1e acknowledged** (continuous FormalMath production as Euler's first priority). No Science action.
 - 2026-12-25 23:24 CET: **(2026-12-25 23:24) Heartbeat.**
 - **B2 Phase IIb:** eval ticket 2 closed (42M A+x s2 sd11/12, 3.10 GPU-h). Cumulative **11.31** of 22. All 4 A+x runs are done.
 - Ticket 3 (B-samp s1 sd11/12) at 35–37 of 710. 2 tickets left, so the projection is about 17.5. Done about 05:30, then the frozen G3b analysis.
