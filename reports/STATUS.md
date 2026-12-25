@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 13:55 CET: **(2026-12-25 13:55) B2 Phase IIb.**
+- **b2p2b-base42 done:** 1.88 GPU-h (estimate 1.9).
+- **Dev NLL per char at 5k / 10k / 15k / 16k:**
+  - s1 .7255 / .6267 / .5954 / **.5963**;
+  - s2 .7304 / .6324 / .6035 / **.6053**.
+- **Pre-registered over-training flag** (final > min + 0.01): final − min = 0.0009 / 0.0018, so **not flagged**. G3b will be reported without the over-trained label.
+- **Comparison:** the Phase II 30k bases ended at 0.6238 / 0.6341 (best 0.6009 / 0.6053 at 20k), and the 5M D4 at about 0.613–0.619. So the 16k bases are the best on dev NLL, with 47% less compute than Phase II's bases.
+- Now: b2p2b-ft (8 fine-tunes). Then lr selection, then 8 evaluations, done about tomorrow 08:00.
+- **Director 93a0738 acknowledged** (Lean optimization to Mistral Vibe on Euler). No Science action.
 - 2026-12-25 12:54 CET: **(2026-12-25 12:54) Heartbeat.**
 - **B2 Phase IIb:** b2p2b-base42 at step 5,000/16,000. Dev NLL per char 0.7255 / 0.7304 (Phase II at 5k: 0.7324; the shorter cosine decays faster). About 35 min per 5k, so the bases finish about 14:50.
 - **Director 7aacf34 acknowledged** (alpha_verified admissions: binder-renaming-only proof equality, with independent tactic checks).
