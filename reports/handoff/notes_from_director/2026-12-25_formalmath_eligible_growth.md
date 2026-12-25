@@ -1,5 +1,7 @@
 # FormalMath P0 · Recover Mathlib and launch v0.2 acquisition together
 
+> **Time-limited amendment.** [Optimize only from 10:04 to 13:04 Zurich on 25 December](2026-12-25_formalmath_optimization_window.md), then process only until further amendment. This overrides conflicting priorities and ongoing tuning requirements below.
+
 **25 December 2026 · Sirawit authorizes immediate production on Euler.** Maximize net growth of the eligible training set toward the [350,000 distinct-pair minimum for full Programme A](2026-12-24_v01_and_prover.md). Start both queues at this check-in. Do not wait for a v0.1 freeze, a completed investigation, a verifier switch, a fresh-only throughput demonstration or a peer response.
 
 This supersedes conflicting source deferrals, the Formalpedia pilot ceiling, per-upstream discussion for the routes below and the fresh-only scheduling priority in the [main-run order](2026-12-25_formalmath_main_run.md). Euler owns production and is the sole registry writer. Keep verified production running throughout. Ribeiro audits asynchronously under existing access. Preserve historical custody, renewal and independent verification duties.

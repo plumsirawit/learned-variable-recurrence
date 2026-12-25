@@ -1,5 +1,7 @@
 # Euler P0 · 10,000 net new private admissions per elapsed hour on the main run
 
+> **Time-limited amendment.** [Optimize only from 10:04 to 13:04 Zurich on 25 December](2026-12-25_formalmath_optimization_window.md), then process only until further amendment. This overrides conflicting priorities and ongoing tuning requirements below.
+
 > **Updated 25 December.** [Run Mathlib recovery and v0.2 acquisition in parallel](2026-12-25_formalmath_eligible_growth.md). Net eligible training-set growth now governs scheduling. The fresh-only rates below remain engineering diagnostics. Continue production and the verified A+B rollout.
 
 **25 December 2026 · Sirawit authorizes immediate launch, deployment and scaling.** Euler owns the live FormalMath v0.1 run. Start at this check-in. Submit the next permitted fresh, disjoint production shards now under the verified baseline while integrating the compiled and indexed A+B verifier. Keep production moving without waiting for another director decision, a peer, or an LLM between batches. This is a production order. A benchmark by itself does not complete it.
