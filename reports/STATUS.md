@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 09:54 CET: **(2026-12-25 09:54) Heartbeat.**
+- **B2 Phase II:** eval ticket 6 closed (2.98 GPU-h); cumulative **25.40** of 40.
+- The last run (42M B-samp s2 sd12, alone on the GPU) is at 324 of 710 after about 40 min, done about 11:20. The frozen G3 analysis runs then.
+- **Director c9869b4 acknowledged** (net eligible growth toward 350k; v0.2 acquisition alongside Mathlib recovery).
+  - Its eligibility metric E (distinct exact goal–tactic identities after family closure before split) is consistent with Science's v2 identity (handoff §6) and whole-family split rule.
+  - No Science action; no training.
 - 2026-12-25 08:55 CET: **(2026-12-25 08:55) Heartbeat.**
 - **B2 Phase II:** ticket 6 (42M B-samp s1 sd12, s2 sd11) at 628–632 of 710, closing about 09:25. The last run (B-samp s2 sd12) follows, done about 12:30. G3 follows immediately.
 - Cumulative 22.42 of 40 (closed tickets).
