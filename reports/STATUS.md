@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 04:54 CET: **(2026-12-25 04:54) Heartbeat.**
+- **B2 Phase II:** ticket 5 (42M A+x s2 sd12, B-samp s1 sd11) at 408–432 of 710. Closes about 06:25.
+- Cumulative 19.28 of 40 (closed tickets).
+- No new director commits.
 - 2026-12-25 03:54 CET: **(2026-12-25 03:54) Heartbeat.**
 - **B2 Phase II:** eval ticket 4 closed (2 × 42M A+x, 3.28 GPU-h). Cumulative **19.28** of 40.
 - Ticket 5 (42M A+x s2 sd12, B-samp s1 sd11) at 173–186 of 710.
