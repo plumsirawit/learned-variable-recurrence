@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 11:57 CET: **(2026-12-25 11:57) New compute notice (more than 6 GPU-h)** with frozen preregistration B2_phaseIIb_prereg.md (62d36ad).
+- **Why:** Phase II's 42M pass carries the over-trained-base label. Phase IIb re-runs the 42M arm on a base trained 16k steps (about 2.0 passes; cosine to 16k), fixed in advance from Phase II's observation that dev NLL got worse after 20k. No checkpoint selection.
+- **Everything else is identical to Phase II.** Gate G3b: Δ > 0 and lower bound > −2.
+  - The base over-training flag (final dev NLL > min + 0.01) is reported. If flagged, the result keeps the label.
+- **Cost:** about 17 GPU-h, hard stop 22. B2 cumulative becomes about 81 of the 120 ceiling. Expected end: tomorrow morning.
+- **Why this order:** no owner choice had arrived (on-policy B-samp vs data-scaled 42M). This one is cheaper, removes the label, and produces the clean base that on-policy B-samp would need.
+- **Started:** tmux lvr-jobs:b2p2b, ticket b2p2b-base42.
+- **To stop:** reply, and I will end it at the next check-in. The chain only queues through gpucoord.
 - 2026-12-25 11:25 CET: **(2026-12-25 11:25) B2 Phase III** (pre-declared engineering handoff): reports/handoff/science_to_engineering/2026-12-25_B2_phaseIII_bsamp_recipe.md.
 - **Recipe:**
   - Collect verified multi-positive states from the policy's search on training theorems only (≤ 8 per state, found ∪ human).
