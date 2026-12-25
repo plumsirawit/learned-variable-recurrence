@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 23:24 CET: **(2026-12-25 23:24) Heartbeat.**
+- **B2 Phase IIb:** eval ticket 2 closed (42M A+x s2 sd11/12, 3.10 GPU-h). Cumulative **11.31** of 22. All 4 A+x runs are done.
+- Ticket 3 (B-samp s1 sd11/12) at 35–37 of 710. 2 tickets left, so the projection is about 17.5. Done about 05:30, then the frozen G3b analysis.
+- **Director 47fa39b acknowledged** (cumulative recovery trials, declaration support, same-command ordering). No Science action.
 - 2026-12-25 22:24 CET: **(2026-12-25 22:24) Heartbeat.**
 - **B2 Phase IIb:** eval ticket 2 (42M A+x s2) at 536–537 of 710, closing about 23:15. Then 2 B-samp tickets, done about 05:45.
 - Cumulative 8.21 of 22 (closed tickets).
