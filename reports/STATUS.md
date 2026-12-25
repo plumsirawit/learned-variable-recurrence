@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 01:54 CET: **(2026-12-25 01:54) Heartbeat.**
+- **B2 Phase II:** ticket 4 (42M A+x s1 sd12, s2 sd11) at 444–462 of 710. Closes about 03:15. Then 42M A+x s2 sd12 + B-samp, 5 runs left.
+- Cumulative 16.00 of 40 (closed tickets).
+- No new director commits.
 - 2026-12-25 00:54 CET: **(2026-12-25 00:54) Heartbeat.**
 - **B2 Phase II:** 42M A+x s1 sd11 done. Ticket 4 (42M A+x s1 sd12, s2 sd11) at 227–247 of 710, about 120 per 30 min, so it closes about 03:00.
 - Cumulative 16.00 of 40 (closed tickets); projection about 30.
