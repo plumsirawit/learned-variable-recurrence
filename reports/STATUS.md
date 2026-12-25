@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 15:54 CET: **(2026-12-25 15:54) Heartbeat.**
+- **B2 Phase IIb:** b2p2b-ft. The first 4 42M fine-tunes are done (no errors); the second 4 are running, done about 16:45. Then lr selection, then evaluations.
+- Phase IIb 1.88 of 22 (closed tickets).
+- No new director commits.
 - 2026-12-25 14:55 CET: **(2026-12-25 14:55) Heartbeat and confirmation of receipt, director 4b736bb (midnight continuity).**
 - **Observed state:** b2p2b-ft running (the first 4 of 8 42M fine-tunes, chunked, no errors). Bases done (1.88 GPU-h; not over-training-flagged).
 - **Next actions:**
