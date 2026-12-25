@@ -4,6 +4,24 @@
 
 During this window Euler devotes FormalMath effort solely to optimization. This overrides the concurrent volume and continuous-production priorities in the [acquisition directive](2026-12-25_formalmath_eligible_growth.md) and [main-run plan](2026-12-25_formalmath_main_run.md). Preserve in-flight results and checkpoint ordinary successors at safe boundaries. Use real bounded batches only to diagnose, validate and measure changes. Keep required safety, expiry, withdrawal, containment and renewal work live. Other agents keep their existing roles.
 
+## Owner amendment · Two immediate priorities for the remaining time
+
+Work on both in parallel ahead of further worker scaling. The clock stays fixed. Keep the armed processing return at **13:04 Zurich (12:04 UTC) on 25 December** even if either result is inconclusive.
+
+### Determine what exact proof equality protects
+
+For an authentic goal–tactic training pair, which scientific claims require identical elaborated proof expressions? Distinguish byte-for-byte reconstruction of a particular proof from evidence that the recorded tactic genuinely contributed to that source proof in its original context. Identify the minimum sufficient evidence for each claim and what exact equality catches beyond the other checks.
+
+Run a private, diagnostic comparison against the strict reference on the [frozen Mathlib cohort](https://github.com/plumsirawit/proto-lean-corpus/blob/9e3c49c3dad56622c3df780ac8ed0f2791dd701a/docs/track_e/STATUS.md#L10702-L10727). Classify the 127 structural differences, 22 expression differences and two missing premises. Separate representational changes such as bound-name or metadata differences from changed constants, obligations, premises or tactic effects. Explain the subsequent 201 to 128 distinct-pair drop by cause and group propagation. Keep the separate Formalpedia binder cohort distinct.
+
+Compare exact replay with narrowly specified alternatives on the same inputs. Require the original pinned environment, declaration and source span, ordered goals and transitions, tactic contribution, full continuation, kernel recheck, axiom and dependency evidence. A theorem of the same type or Lean proof irrelevance alone cannot establish provenance. Include harmless renamings and adversarial controls such as a substituted proof of the same proposition, changed reference, unused tactic and reordered goals. Report disagreements, missed controls, unresolved cases, independent holdout results where feasible and incremental yield after all other checks. Recommend retaining or revising the rule with reasons. **No change to the production equality gate.** No diagnostic recoveries enter live readers or growth counts. Any relaxation requires a separate decision.
+
+### Fix and validate the direct dependency resolver
+
+Implement [Ribeiro’s review](https://github.com/plumsirawit/proto-lean-corpus/blob/08380f897ca911a593dbba7c0c0ece0893b7531e/docs/track_e/STATUS.md#L5816-L5840). Resolve local names to a unique earlier declaration with matching identity and evidence in the exact environment before use. Reject ambiguity, missing evidence, self and forward references. Check projection structures and field indices against that environment. Validate each expected role exactly once before merging. Never let type evidence mask missing proof support. Add positive and negative tests for each case, including missing roles and cross-role masking.
+
+Rerun the 129 occurrences (128 distinct keys), separating 92 local-name holds and six further role-evidence gaps. Reconcile baseline 31 supported keys with gains, regressions and remaining holds in both units. Run independent checks and full production validation for the repair under unchanged rules. Report both investigations in the existing cutoff report, including unfinished work. No extension, restart delay or change to the fallback.
+
 ## Start with the return to production
 
 Before the first trial, record UTC receipt, active queue state, eligible baseline and current known-good configuration. Set an absolute deadline on experiment submission, queued starts, runtime and retries. Arm a restart-safe production successor for 12:04 UTC independent of experiment success, report delivery or the next agent wake. Preserve a working baseline fallback. Post the acknowledgement, first actual trial or precise blocker, and return schedule in the Euler status log.
