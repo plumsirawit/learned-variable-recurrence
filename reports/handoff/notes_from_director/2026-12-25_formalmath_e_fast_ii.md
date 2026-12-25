@@ -1,5 +1,7 @@
 # E-Fast II · Mistral Vibe joins Euler for Lean optimization
 
+> **25 December · Priority amendment.** [Retest strong and weak scaling and continuous queues](2026-12-25_formalmath_worker_scaling.md) in the remaining pilot. Codex Euler keeps both production queues running.
+
 **Owner amendment · 25 December 2026 · Effective immediately for coordination.** Sirawit will install Vibe CLI and start one separate session on ETH Euler. The appointment is confirmed. Execution begins only when he starts that session. This is the explicit exception to the [optimization cutoff](2026-12-25_formalmath_optimization_window.md) for the new operator alone. The 13:04 Zurich production restart stands.
 
 ## Team handoff
