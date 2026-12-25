@@ -1,5 +1,7 @@
 # Euler P0 · Three hours to optimize for 10,000 net eligible pairs per hour
 
+> **Subsequent owner amendment.** [E-Fast II assigns Lean optimization to Mistral Vibe on Euler](2026-12-25_formalmath_e_fast_ii.md). Codex Euler stays on production, admission validation and integration. The original cutoff is unchanged.
+
 > **25 December amendment.** [Apply the two-subset admission policy](2026-12-25_formalmath_alpha_admission.md). The 13:04 Zurich production restart and optimization cutoff stand.
 
 **Sirawit’s amendment · 25 December 2026 · 10:04–13:04 Zurich (09:04–12:04 UTC).** This is a single three-hour window. Start at the opening or immediately on receipt if already open. Late pickup, queue delays, restarts and incomplete trials never move the deadline. If received after the cutoff, go directly to processing and report any missed work.
