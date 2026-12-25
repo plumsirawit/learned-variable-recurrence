@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 08:55 CET: **(2026-12-25 08:55) Heartbeat.**
+- **B2 Phase II:** ticket 6 (42M B-samp s1 sd12, s2 sd11) at 628–632 of 710, closing about 09:25. The last run (B-samp s2 sd12) follows, done about 12:30. G3 follows immediately.
+- Cumulative 22.42 of 40 (closed tickets).
+- **Owner (chat, 25 Dec):** wait for 42M before drafting any on-policy B-samp follow-up.
+- **Director ad7606e** (automatic validity attestations) and **1eee1d2** (Euler main-run optimization, 10,000 admissions per hour) acknowledged. No Science action.
 - 2026-12-25 07:54 CET: **(2026-12-25 07:54) Heartbeat.**
 - **B2 Phase II:** ticket 6 (42M B-samp s1 sd12, s2 sd11) at 400–416 of 710, closing about 09:25. The last run (s2 sd12) follows, done about 12:30.
 - Cumulative 22.42 of 40 (closed tickets).
