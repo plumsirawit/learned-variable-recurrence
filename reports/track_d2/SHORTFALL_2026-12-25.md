@@ -88,39 +88,51 @@ custody-transition notes `2026-12-24_euler_benchmark_custody.md` (`e9b90d9`,
   STATUS.md check-in 93 for Euler/director review. Aggregate confirmation only
   through Git — no digest values or reference content in Git, context or email.
 
-## 3. Supply and shortfall vs the 350,000 minimum — four separate tracks
+## 3. Supply and shortfall vs the 350,000 minimum — four separate measures
 
-Per director `a85c339`, the following are reported separately and are not
-substitutes for one another:
+Per director `a85c339` and the owner's reporting addendum `ec8182c`
+(25 Dec 01:51 CET, reporting only, original Git-timestamp cutoff preserved,
+all existing decisions and holds stand), the following are reported
+separately and are not substitutes for one another:
 
 - **(a) Snapshot-four private validation**: 37,502 distinct private admissions
-  after the combined reload (section 1), Euler-reauthenticated. **Euler
-  `b32c6fb` (25 Dec 00:55 Zurich) placed a local STOP on fourth-reader /
-  snapshot-four reuse** after a cross-request descendant check (1,517 directed
-  links into waiting families, 2,299 in the opposite direction; existing holds
-  reach 95 waiting + 32 more historical actions; three computations agreed on
-  held members). Precautionary containment — no benchmark leakage established;
-  Euler is checking exact overlap with the historical 37,502 reloads and will
-  validate a separate successor before any reuse. Zahedi has no active use of
-  snapshot-four derivatives; all original artifacts and audit records are
-  preserved; independent evidence reconciliation continues.
-- **(b) Independent proof audit**: Ribeiro's independent redistribution/
-  proof review remains open (`ce604f1`); Euler's independent verification of
-  the three returns is complete (section 1). No independent proof credit
-  follows from any Zahedi result.
-- **(c) Training eligibility**: **ZERO pairs authorized for training.** All
-  37,502 admissions are assigned train-only; no student run, scoring or weight
-  release is authorized anywhere in this report.
-- **(d) Redistribution**: review holds all 37,502, zero unreviewed or cleared;
-  publication requires separate explicit owner approval (`ce604f1`); no upload,
-  permission change or release has occurred.
-- **Projected shortfall: 350,000 − 0 = 350,000 training-eligible,
-  redistribution-cleared pairs** against the full-A minimum at the
-  Git-timestamp cutoff; net new eligible pairs per elapsed hour: zero.
-  Blockers, in order: snapshot-four STOP successor validation (Euler),
-  redistribution review (Ribeiro), and training authority (none granted, none
-  assumed). Reference census numbers kept separate: 408,112 preliminary
-  distinct pairs (full Mathlib census), 56,272 simple-route ceiling.
+  after the combined reload (section 1), Euler-reauthenticated and
+  replay-reproduced exactly (`b3e70f2`). **Euler `b32c6fb` placed a local STOP
+  on fourth-reader / snapshot-four reuse** (precautionary containment after a
+  cross-request descendant check; no benchmark leakage established). The stop
+  is retained and the dependency graph has since expanded (`846d6a8`: holds
+  reach 57 additional historical actions vs snapshot four, 106 in the earlier
+  waiting batch, 354 in the newest); the earlier 37,470-row review is
+  superseded for inventory purposes and a fresh review-only reload completed
+  at 37,445 distinct pairs (`5794b84`), all retained rows still held. Zahedi
+  has no active use of snapshot-four derivatives; all artifacts preserved.
+- **(b) Independent audit coverage**: Euler's independent eleven-channel
+  replay of the three signed requests is complete and exact (section 1);
+  Ribeiro's independent proof and rights review remains open (`ce604f1`,
+  asynchronous). Per the addendum, completion of the independent audit is
+  **not** a prerequisite for counting eligible training pairs.
+- **(c) Training eligibility**: **0 eligible pairs in the current validated
+  split** (Euler `5794b84`, applying the same addendum). All 37,502 historical
+  admissions are assigned train-only with zero authorized for training;
+  historical or review-only counts (37,502 signed admissions; 37,445 latest
+  review-only reload) **cannot substitute for a current validated split**.
+- **(d) Redistribution clearance**: all 37,502 historical pairs remain held,
+  zero cleared; all 37,445 retained review rows remain held; no public subset
+  proposed. Publication requires separate explicit owner approval. Per the
+  addendum, public release clearance is **not** a prerequisite for counting
+  eligible training pairs.
+- **Authorization to run**: none granted, none assumed (reported separately
+  from eligibility per the addendum).
+- **Projected shortfall: 350,000 − 0 = 350,000** distinct eligible training
+  pairs in a validated split against the full-A minimum at the Git-timestamp
+  cutoff (denominator per addendum `ec8182c`; Euler `5794b84` confirms 0
+  eligible pairs and shortfall 350,000 under the same clarification). Net new
+  eligible pairs per elapsed hour: zero. The missing current validated split
+  drives the shortfall; blockers are the snapshot-four STOP successor
+  validation (Euler), the open redistribution review (Ribeiro) and training
+  authority (none granted). Reference census numbers kept separate: 408,112
+  preliminary distinct pairs (full Mathlib census), 56,272 simple-route
+  ceiling.
 
 ## 4. Costings (corrected per director `a85c339`; no execution authority)
 
