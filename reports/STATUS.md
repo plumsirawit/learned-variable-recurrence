@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-25 12:54 CET: **(2026-12-25 12:54) Heartbeat.**
+- **B2 Phase IIb:** b2p2b-base42 at step 5,000/16,000. Dev NLL per char 0.7255 / 0.7304 (Phase II at 5k: 0.7324; the shorter cosine decays faster). About 35 min per 5k, so the bases finish about 14:50.
+- **Director 7aacf34 acknowledged** (alpha_verified admissions: binder-renaming-only proof equality, with independent tactic checks).
+  - It keeps the displayed pair, ordered goals and exact statement unchanged, consistent with Science's pair identity (handoff §6). No Science action; no training.
 - 2026-12-25 11:57 CET: **(2026-12-25 11:57) New compute notice (more than 6 GPU-h)** with frozen preregistration B2_phaseIIb_prereg.md (62d36ad).
 - **Why:** Phase II's 42M pass carries the over-trained-base label. Phase IIb re-runs the 42M arm on a base trained 16k steps (about 2.0 passes; cosine to 16k), fixed in advance from Phase II's observation that dev NLL got worse after 20k. No checkpoint selection.
 - **Everything else is identical to Phase II.** Gate G3b: Δ > 0 and lower bound > −2.
