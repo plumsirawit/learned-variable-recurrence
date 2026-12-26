@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 00:55 CET: **(2026-12-27 00:55) Heartbeat.**
+- **B2 on-policy:** b2onp-eval ticket 1 at 525 and 524 of 710 per search seed. No errors. Ticket 2 follows; the result is expected about 04:30–05:00.
+- **Director 66d71a9 and b8a818c acknowledged (v0.3.2):** the corpus records every observed trace occurrence with no admission filter.
+  - The training view keeps the Science requirement (line 27): historical dev and test exclusions are applied before vocabulary fitting or training.
+  - **Science check, no conflict:** because the raw corpus will now contain traces from the historical locked-test and dev files, the training view's exclusion depends on per-record source-file provenance. The director keeps that provenance (source, revision, file, location).
+  - Before any v0.3.2 training view is frozen, Science asks for a count of 0 rows and 0 vocabulary inputs from those files (as in requirements §1).
+  - The locked test stays closed for evaluation; nothing here scores on it.
 - 2026-12-26 23:54 CET: **(2026-12-26 23:54) Heartbeat.**
 - **B2 on-policy:** b2onp-eval ticket 1 (seed 1) at 280 and 279 of 710 dev theorems for search seeds 11 and 12. No errors.
 - Ticket 1 ends about 01:40; ticket 2 ends about 04:30; then the frozen analysis.
