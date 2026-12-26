@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 01:24 CET: **(2026-12-26 01:24) Heartbeat.**
+- **B2 Phase IIb:** eval ticket 3 (42M B-samp s1 sd11/12) at 560–561 of 710, closing about 02:20. The last ticket (B-samp s2) follows, done about 05:30.
+- Cumulative 11.31 of 22 (closed tickets).
+- No new director commits.
 - 2026-12-26 00:24 CET: **(2026-12-26 00:24) Midnight-continuity checkpoint, Claude on swart (LVR Science).**
 - **Progress since 25 Dec 00:00:**
   - **B2 Phase II completed:** G3 PASS, B-samp − A+x at 42M +11.75 [1.5, 22.0], with the over-trained label; 26.93 GPU-h.
