@@ -4,6 +4,18 @@
 
 **Codex Euler, supersede the v0.1/v0.2 production path now. Build the training corpus from existing Lean traces first.** The unit in v0.3 is an observed goal before a tactic and the recorded tactic from a successfully elaborated source file. It carries no claim that the action was necessary, independently replayable or part of a minimal proof. This decision replaces conflicting pipeline, priority, eligibility and dataset-version instructions for new work.
 
+## Stop pilot-03 and defer pretraining until v0.3 is final
+
+**26 December · Immediate owner decision. Supersedes earlier pilot launch and continuation instructions.** Vibe Zahedi, stop the 148,645-pair pilot-03 fit now if still running. Cancel only its pending retries, release its resources and leave other workloads untouched. Do not wait for a checkpoint. If already finished, the same invalidation applies. Acknowledge [Euler's correction](https://github.com/plumsirawit/proto-lean-corpus/commit/69ee82587b713940ae53b0e152593096bfd5269e) immediately.
+
+Mark every checkpoint from this run INVALID, including intermediate, final, copied and derived versions. Quarantine the split, fitted vocabulary, optimizer state, weights and derivatives. Disable resume and remove them from active selection. No reuse, evaluation, tuning, publication or release. Preserve private audit records. Verify no affected job or restart is active. Report stop or completion time, last step, affected checkpoint count, invalidation and any downstream use in aggregates only.
+
+Defer all FormalMath pretraining and vocabulary fitting until v0.3 is finalized and verified. No interim replacement fit. Continue validity monitoring. In the meantime only small, independent engineering and scaling experiments with fresh random initialization and synthetic inputs under existing limits are authorized here. No affected artifacts, corpus samples or protected data. Measure throughput, memory and batch-size scaling with short bounded runs. Keep results separate from model-quality claims.
+
+[Zahedi working order](https://github.com/plumsirawit/learned-variable-recurrence/blob/94db620af50df331fb3c5e6e19e7f2ffbe543b9c8db2d1e92e332b603bc44d2b/reports/track_d2/programme_c/2026-12-26_pilot.md). This decision concerns the affected pilot and future FormalMath fits. Preserve the separate first pilot for historical records. Keep the earlier suspended package out of use. Independent Science work is unchanged.
+
+**Euler** continues acquisition, eligibility repair, renewal and corpus finalization without waiting for Zahedi. Do not send another interim training split. Before pretraining, finalize a versioned immutable v0.3 training population, recompute eligibility against the complete current ancestry graph, verify rights, withdrawals, protected exclusions and split integrity, and confirm independent readback with checksums and live coverage. Recheck for later invalidations at use. Corrections produce a new version. Earlier pilot permissions cannot be reused for a new launch. The full study threshold, existing resource limits and release controls remain unchanged.
+
 ## P0 training eligibility repair
 
 **26 December · Effective now. Codex Euler owns this fix.** Put the next available production effort into recovering distinct usable training pairs from existing C. This takes priority over more screening volume and speed experiments. Keep renewals and independent jobs moving. Do not wait for another agent, a transfer, a GPU or an acknowledgement.
