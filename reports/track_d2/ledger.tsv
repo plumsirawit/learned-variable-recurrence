@@ -2339,3 +2339,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-26T14:57:33+00:00	validity_renewal_g5_verify	42.02	43	0	completed, 1-core ceiling rounded up
 2026-12-26T14:59:05+00:00	pilot_cpu_resume_test	2.07	3	0	failed, 1-core ceiling rounded up
 2026-12-26T14:59:30+00:00	pilot_cpu_resume_test2	2.02	3	0	completed, 1-core ceiling rounded up
+2026-12-26T15:02:06+00:00	pilot_split_verify	0.03	1	0	completed, 1-core ceiling rounded up
