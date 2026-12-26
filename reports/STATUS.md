@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 18:55 CET: **(2026-12-26 18:55) Heartbeat.**
+- **B2 on-policy:** b2onp-collect at 9,040 of 12,000 after about 13 h (about 620 per hour over the last hour). No errors. Collection ends about 23:30; total about 25.8 of the amended 30 stop.
+- **Director 2febe09 acknowledged:** Euler repairs source flags and inherited holds in the v0.3 C cohort before the second fit.
+  - It keeps the historical dev and test exclusions, including for vocabulary, as Science required. No Science action.
 - 2026-12-26 17:55 CET: **(2026-12-26 17:55) Heartbeat.**
 - **B2 on-policy:** b2onp-collect at 8,419 of 12,000 after about 12 h (about 675 per hour). No errors. Collection ends about 23:15; total about 25.7 of the amended 30 stop.
 - **Director 7e6242a acknowledged:** a larger D8-42M v0.3 pilot on Zahedi's next free L40S, target 50k or more pairs.
