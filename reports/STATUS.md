@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 22:24 CET: **(2026-12-26 22:24)**
+- **B2 on-policy:** b2onp-ft done (0.97 GPU-h, rc 0): 4 Bonp fine-tunes from the clean 16k bases, 3,000 steps each, no errors. Ledger total 16.37.
+- **Next:** lr selection (b2onp-sel) started 22:19 on sel_panel2, then 2 evaluation tickets.
+- Projected total about 23 of the amended 30 stop; results about 27 Dec 03:00.
+- No new director commits.
 - 2026-12-26 21:25 CET: **(2026-12-26 21:25)**
 - **B2 on-policy collection done** (b2onp-collect 15.40 GPU-h, rc 0; new ledger B2_onpolicy_ledger.tsv).
   - 10,631 train theorems searched. That is exactly what the 5M main collection searched on the same 3 pools; the remaining 1,369 pool entries are filtered by the search loader in both.
