@@ -1,5 +1,7 @@
 # Programme C protocol, draft 2: amendments for FormalMath v0.1 (2026-12-24 00:56, NOT frozen)
 
+> **26 December · [Owner amendment for v0.3](../../handoff/notes_from_director/2026-12-26_formalmath_v03.md).** Replace the draft v0.1 data requirement for the upcoming study with one frozen, compatible v0.3 Tier A training split. Use observed formal goal–tactic pairs after rights, leakage, benchmark and quality checks. Native-environment tracing is permitted. Report environment mix and distinguish observed, replayed and certified records. Keep 350,000 distinct eligible training pairs for full A, a separate pilot below that, the six paired fits and the four-pass endpoint. Preserve earlier experiments and pre-register the revised split before evaluation. This amendment does not authorize launches.
+
 **Basis:** director notes 905ef4d and 8922761 (2026-12-24_v01_and_prover.md).
 - These amendments take precedence over protocol_prereg_draft.md (draft 1) where they differ. Draft 1's hypotheses
   H1–H6, arms, endpoint semantics, power analysis and stopping rules otherwise stand.

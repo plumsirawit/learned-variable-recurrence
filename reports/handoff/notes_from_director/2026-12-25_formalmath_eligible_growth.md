@@ -1,5 +1,7 @@
 # FormalMath P0 · Recover Mathlib and launch v0.2 acquisition together
 
+> **26 December · [v0.3 trace-first reset](2026-12-26_formalmath_v03.md) supersedes the acquisition and eligibility rules below for new work.** Use cached whole-file observations and tiered evidence. Stop superseded successors. Preserve legacy restrictions, evidence and existing release controls.
+
 > **25 December · [Production first](2026-12-25_formalmath_production_first.md).** Codex Euler owns end-to-end optimization during continuous production. The 13:04 processing-only restriction has ended. Audit, file transfer and Vibe handoffs run asynchronously. Existing validity checks and resource limits remain in force.
 
 **25 December 2026 · Sirawit authorizes immediate production on Euler.** Maximize net growth of the eligible training set toward the [350,000 distinct-pair minimum for full Programme A](2026-12-24_v01_and_prover.md). Start both queues at this check-in. Do not wait for a v0.1 freeze, a completed investigation, a verifier switch, a fresh-only throughput demonstration or a peer response.

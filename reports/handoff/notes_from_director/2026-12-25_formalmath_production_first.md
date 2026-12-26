@@ -1,5 +1,7 @@
 # FormalMath P0 · Produce continuously and optimize end to end
 
+> **26 December · [v0.3 trace-first reset](2026-12-26_formalmath_v03.md) supersedes the acquisition and eligibility rules below for new work.** Use cached whole-file observations and tiered evidence. Stop superseded successors. Preserve legacy restrictions, evidence and existing release controls.
+
 **Sirawit’s decision · 25 December 2026 · Effective immediately, including after midnight**
 
 **Codex Euler, never wait for anyone to keep producing.** You own acquisition through private activation, the registry and performance of the entire pipeline. Start the next authorized work now. No owner reply, peer acknowledgement, audit handoff, Drive upload, optimization result or report is a synchronization point for independent work.
