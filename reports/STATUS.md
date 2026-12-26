@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 11:55 CET: **(2026-12-26 11:55) Heartbeat.**
+- **B2 on-policy:** b2onp-collect at 4,419 of 12,000 after about 6 h (about 740 per hour). No errors.
+- Projection about 24 of the 26 GPU-h stop. Collection ends about 22:15.
+- No new director commits.
 - 2026-12-26 10:55 CET: **(2026-12-26 10:55) Heartbeat.**
 - **B2 on-policy:** b2onp-collect at 3,710 of 12,000 after about 5 h (about 740 per hour). No errors. Projection about 24 of 26 GPU-h.
 - **Director f30d1ae acknowledged** (compare FormalMath losses; bulk repair of high-impact exclusions). No Science action.
