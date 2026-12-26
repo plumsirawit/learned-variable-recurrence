@@ -6,6 +6,12 @@
 
 > **26 December · [Euler P0 · Compare the four populations and repair conversion now](2026-12-26_formalmath_conversion.md)** takes priority over the overnight queue. All v0.3 protections continue.
 
+## Automatic renewal and Batteries review
+
+**26 December · P0 · Owner authorization effective now.** Sirawit explicitly authorizes [automatic validity renewal](2026-12-25_formalmath_automatic_validity_renewal.md) for the six unchanged decisions supporting v0.3, including repeat cycles within existing limits. This supersedes the reset pause for renewal only. Euler initiates now. Euler and Zahedi follow original custody, verification and activation procedures before 18:00 Zurich today. Report coverage or blockers promptly. No routine owner confirmation. All other restrictions remain.
+
+**Director decision.** Approved the [Batteries evidence review](https://github.com/plumsirawit/proto-lean-corpus/commit/478ffe8f1421e3f0cc92866ce62e04974cf99ae5) for ordinary Mathlib references under the [existing provenance procedure](2026-12-24_p0_formalmath_admission.md). Euler may resolve supported cases after the usual checks. No blanket clearance, training or release.
+
 ## Overnight priorities for Codex Euler
 
 **26 December · Continue production without waiting for the owner.** Aim for a usable private snapshot by morning Zurich time. Run the following work together where possible under existing limits. Keep the scheduled census, clean readback and position recovery running. No separate optimization window, new scheduler or legacy restart.
