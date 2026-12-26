@@ -4,3 +4,4 @@ logged	ticket	window	gpu_h	p2b_cumulative	note
 2026-12-25 17:25	b2p2b-sel	15:58:12-16:58:07	1.00	5.03	lr selection, 8 searches on sel_panel2
 2026-12-25 20:24	b2p2b-eval #1	16:58:07-20:08:48	3.18	8.21	2 x 42M A+x s1 evals
 2026-12-25 23:24	b2p2b-eval #2	20:08:48-23:14:33	3.10	11.31	2 x 42M A+x s2 evals
+2026-12-26 02:25	b2p2b-eval #3	23:14:33-02:02:24	2.80	14.11	2 x 42M B-samp s1 evals
