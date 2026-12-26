@@ -1,27 +1,26 @@
-# LVR-FormalMath v0.3.2 · Automatic trace admission
-
-**Owner decision · 26 December 2026 · Effective immediately**
-
-**Codex Euler, supersede the v0.1/v0.2 production path now. Build the training corpus from existing Lean traces first.** The unit in v0.3 is an observed goal before a tactic and the recorded tactic from a successfully elaborated source file. It carries no claim that the action was necessary, independently replayable or part of a minimal proof. This decision replaces conflicting pipeline, priority, eligibility and dataset-version instructions for new work.
+# LVR-FormalMath v0.3.2 · Unfiltered Lean traces
 
 ## v0.3.2 corpus admission
 
-**Owner amendment · 27 December 2026 · Effective immediately · P0 for Codex Euler**
+**Owner clarification · 27 December 2026 · Effective immediately · P0 for Codex Euler**
 
-LVR-FormalMath records **observed goal states and tactics from successfully elaborated Lean developments**, with provenance. Admit these observations automatically to the private corpus. A trace says what happened in its original environment. It makes no claim of independent replay, necessity, optimality, novelty or benchmark independence.
+**Zero filtering. Include every upstream. Preserve every observed goal–tactic occurrence.** Our contribution is to elaborate upstream Lean code in its original environment and extract the ordered goals immediately before each tactic together with the tactic as written. Preserve the upstream proof. No rewriting, proof selection, scoring or new autoformalization.
 
-This replaces the v0.3.1 instruction to make population C the corpus and supersedes conflicting acquisition and reporting priorities below. Direct screening (C), the controlled training split and redistribution clearance are separate views. None defines the size of the trace corpus. Keep their evidence and restrictions intact.
+This is the controlling v0.3.2 definition. It replaces the earlier “well-formed nonempty” admission rule, the staged-only starting point and every conflicting acquisition instruction below. The corpus is a record of observations. It carries no claim that a tactic is necessary, independently replayable, benchmark-independent or suitable for training.
 
-### What Euler runs now
+### Rebuild from the upstreams
 
-1. **Trace once.** Reuse valid whole-file traces at their pinned source revision and environment. For missing traces, run the original Lean environment and capture the ordered goals immediately before each observed tactic and its source text, including nested steps. Preserve origin, revision, environment, source location and trace identity. Do not invoke Lean again merely to reprove each action.
-2. **Admit mechanically.** For sources authorized for private collection, check successful elaboration, trace binding and well-formed nonempty goal and tactic data. Exclude failed, malformed, empty or placeholder records automatically. Enforce applicable rights, confidentiality, withdrawals, live evidence, explicit adverse decisions and protected-material restrictions. Isolate affected or uncertain material. Keep unrelated inputs moving. No routine human or LLM inspection of proofs.
-3. **Write and verify.** Append versioned shards and verify counts and checksums on readback. Use the existing exact goal–tactic identity. Retain natural repetition, multiplicity and all origins without counting repeated ingestion as growth. Keep original observations separate from truncation, tokenization and model limits.
-4. **Reprocess the staged Mathlib inventory first.** Start from the full 353,589 staged pairs, including records never reaching C and records held solely by study filters. Reconcile actual unique identities against existing inventories. Do not count staged rows as admitted in advance. Continue disjoint Formalpedia and compatible external acquisition in parallel. Use the existing controller and workers. No new research phase or acknowledgement gate.
+1. **Start a fresh v0.3.2 corpus manifest now.** Enumerate original upstream revisions and source files before any earlier filter. Rebuild membership from those inputs. Keep existing snapshots, decisions, suspensions and audit records intact. The 353,589 staged Mathlib pairs, C, D and prior training splits are comparison points only. None is a roster, ceiling or prerequisite.
+2. **Include every upstream in the acquisition inventory.** Cover the whole pinned Mathlib tree, earlier proto-lean-corpus sources, Formalpedia, CFSG, Stacks, Tau Ceti, Palomar projects and other upstream Lean developments as discovered. Include all solutions and variants regardless of overlap, author, human or machine origin, prior split, model fit or toolchain. No overlap study before intake. Pin and label each original environment separately. Work across sources in parallel as available.
+3. **Recover the original stream.** Reuse a cached trace when it faithfully covers the source at its pinned revision and environment before filtering. If earlier processing selected, deduplicated, truncated or dropped observations, return to the earliest complete trace or re-elaborate affected files. If the loss cannot be localized, rebuild the entire affected upstream. Do not waste time replaying complete traces.
+4. **Write one record per occurrence.** Keep order, nesting, multiple goals, repeated identical pairs, repeated proofs across sources, full text, comments, long tactics, empty goal lists, placeholder-bearing observations and partial traces as observed. Keep source, revision, environment, file, location and event order. Distinguish a repeated occurrence from a retry of the same extraction. Exact pair identity is for statistics only. Never collapse the raw stream by content.
+5. **Account for failures without discarding observations.** If elaboration fails partway, preserve emitted observations and record the failure and available diagnostics separately. Preserve incomplete or unreadable events with their status where possible. If a file yields no pair, keep it in the inventory with the reason. Never invent goals, infer missing tactics or count an absent pair as observed. Retry technical failures independently. Checksums and readback verify faithful capture and do not judge mathematical content.
 
-### What leaves the acquisition path
+### No admission filter
 
-Do not require a C pass, D review, recursive dependency certification, ancestry recomputation after each batch, family closure, semantic derivation review, tactic replay, necessity tests or proof-expression equality for ordinary trace admission. A reference to a lemma, a shared premise, a generic keyword or a historical study label alone does not disqualify the consuming proof. No proof-by-proof exceptions for ordinary library use. Retain known direct exclusions, protected material and restricted derivatives in quarantine. Do not import protected evaluation material into the general corpus. Keep any checks necessary for an actual collection restriction scoped to that restriction.
+No C or D pass, semantic review, proof inspection, dependency or ancestry traversal, family closure, duplicate removal, model limits, historical split exclusion, benchmark comparison, replay, proof-expression equality or manual approval per proof. Do not drop an occurrence because it cites a flagged lemma or because its enclosing proof fails a study rule. Do not invoke a training-view validator to write the corpus.
+
+Source access and custody remain separate obligations. List every upstream even if it cannot currently be collected. Where access, withdrawal, confidentiality or protected-material rules prevent collection or require isolation, record that scope and keep the material in its authorized custody only. Do not import protected evaluation payloads into general storage. Do not turn a training or redistribution restriction into a collection ban. Keep all unrelated work moving.
 
 ### Downstream decisions
 
@@ -31,7 +30,9 @@ Do not require a C pass, D review, recursive dependency certification, ancestry 
 
 ### Next production report
 
-Report the first committed v0.3.2 shard and a reconciliation of staged, admitted, duplicate and excluded identities by reason. Separate raw observations, distinct private pairs, C passes, training-eligible pairs and redistribution-cleared pairs. Never add overlapping views. Report fresh acquisition separately from cached recovery and rule changes. Measure additions minus removals per elapsed wall hour for the corpus and training view separately, including queues, failures and idle gaps. Keep the 10,000/hour target visible and never substitute a trace rate for a training rate. Public aggregates only.
+Show the first newly committed raw shard and per-upstream coverage in public aggregates. Reconcile source files attempted, completed, failed, pending or inaccessible. Compare emitted occurrences with independently read-back occurrences, including repeats. Report any missing events as extraction defects. **Target zero intentional drops.** Verify a repeated pair survives twice, a partial file keeps earlier events, and a retry does not inflate the count. Run these checks alongside production.
+
+Report raw occurrences, complete pairs, distinct pair identities, screened C, training eligibility and redistribution clearance separately. Break out reused traces, re-extraction and fresh upstream acquisition. Keep the 10,000 net distinct eligible training pairs/hour target visible as a downstream metric. Never count a rebuild or duplicate occurrences as fresh eligible growth. No new research phase or acknowledgement gate.
 
 ---
 
