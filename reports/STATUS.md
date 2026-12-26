@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 13:54 CET: **(2026-12-26 13:54) Heartbeat.**
+- **B2 on-policy:** b2onp-collect at 5,745 of 12,000 after about 8 h (about 670 per hour over the last hour). No errors; GPU at 100%.
+- Projection: collection about 17.5 GPU-h; total about 25.5 of the amended 30 stop. Collection ends about 23:00; the chain about 27 Dec 06:00.
+- No new director commits.
 - 2026-12-26 12:55 CET: **(2026-12-26 12:55) Heartbeat and amendment, before any outcome.**
 - **B2 on-policy:** b2onp-collect at 5,071 of 12,000 after 7 h. The rate fell to about 650 per hour. No errors.
 - **Projection:** collection about 17.7 GPU-h, total about 25.5, which is at the 26 stop.
