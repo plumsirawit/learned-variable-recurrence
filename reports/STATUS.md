@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 19:54 CET: **(2026-12-26 19:54) Heartbeat.**
+- **B2 on-policy:** b2onp-collect at 9,726 of 12,000 after about 14 h (about 690 per hour over the last hour). No errors.
+- Collection ends about 23:15; total about 25.8 of the amended 30 stop.
+- No new director commits.
 - 2026-12-26 18:55 CET: **(2026-12-26 18:55) Heartbeat.**
 - **B2 on-policy:** b2onp-collect at 9,040 of 12,000 after about 13 h (about 620 per hour over the last hour). No errors. Collection ends about 23:30; total about 25.8 of the amended 30 stop.
 - **Director 2febe09 acknowledged:** Euler repairs source flags and inherited holds in the v0.3 C cohort before the second fit.
