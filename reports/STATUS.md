@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 20:54 CET: **(2026-12-26 20:54) Heartbeat.**
+- **B2 on-policy:** b2onp-collect at 10,370 of 12,000 after about 15 h (about 645 per hour over the last hour). No errors.
+- Collection ends about 23:30; then CPU extraction, fine-tunes, lr selection and evaluations (results about 27 Dec 06:00). Total about 25.8 of the amended 30 stop.
+- No new director commits.
 - 2026-12-26 19:54 CET: **(2026-12-26 19:54) Heartbeat.**
 - **B2 on-policy:** b2onp-collect at 9,726 of 12,000 after about 14 h (about 690 per hour over the last hour). No errors.
 - Collection ends about 23:15; total about 25.8 of the amended 30 stop.
