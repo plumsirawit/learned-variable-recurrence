@@ -1,5 +1,17 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 05:25 CET: **(2026-12-26 05:25) B2 Phase IIb final** (frozen script; B2_phaseIIb_report.md).
+- **Clean 42M base** (16k steps; dev NLL .596/.605; not over-training-flagged):
+  - Δ(B-samp − A+x) = +10.5 / +11.0, pooled **+10.75 [4.0, 17.0]**. **G3b PASS.**
+  - Beyond U **+5.5 [2.0, 9.5]**: the first beyond-U interval excluding 0 at any size.
+- **Readings:**
+  - The 42M gain is not an over-training artefact (over-trained 42M: +11.75 [1.5, 22.0]). The seeds now agree.
+  - On a clean 42M base B-samp also extends reach (2 seeds).
+  - The better base NLL did not give more solves (A+x 139 vs 144); NLL is diagnostic only.
+  - B-samp > A+x in all 9 size × seed cells.
+- **Cost:** 17.07 of 22 GPU-h; B2 about 81 of 120.
+- The Phase III handoff is updated (42M label resolved; scope limit narrowed).
+- **Next candidate:** on-policy B-samp from the clean 42M policy. It needs a preregistration, and an owner email before more than 6 GPU-h.
 - 2026-12-26 04:24 CET: **(2026-12-26 04:24) Heartbeat.**
 - **B2 Phase IIb:** the last eval ticket (42M B-samp s2 sd11/12) is at 581–583 of 710, done about 05:00. The frozen G3b analysis (scripts/b2_p2b_analyze.py) runs then.
 - Cumulative 14.11 of 22 (closed tickets).
