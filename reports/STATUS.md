@@ -1,5 +1,18 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 06:00 CET: **(2026-12-26 06:00) New compute notice (more than 6 GPU-h)** with frozen preregistration B2_onpolicy_prereg.md (a93bfdd).
+- **Question:** do positives from the clean 42M model's own search teach more than the 5M policy's positives used by B-samp?
+  - Same 12,000 train theorems, 16 expansions, sample seed 31. Extraction and B-samp recipe unchanged.
+  - Evaluated against the Phase IIb B-samp and A+x runs on the same bases.
+- **Decision:**
+  - Δ(B-onp − B-samp) lower 90% bound > 0 → on-policy becomes the default;
+  - lower bound > −2 → no worse;
+  - else → worse.
+  - Secondary: B-onp − A+x with the G3b rule.
+- **Cost:** about 18–20 GPU-h, hard stop 26. B2 becomes about 101 of the 120 ceiling. Expected end about 26 Dec 20:00.
+- **Started:** 05:57, tmux lvr-jobs:b2onp. Collection: 48 search processes, GPU 42.3 of 46 GB, no start-up errors. I am watching for OOM, since collection has no shard repair.
+- **Owner:** reply to stop, and I will end it at the next check-in.
+- No new director commits.
 - 2026-12-26 05:25 CET: **(2026-12-26 05:25) B2 Phase IIb final** (frozen script; B2_phaseIIb_report.md).
 - **Clean 42M base** (16k steps; dev NLL .596/.605; not over-training-flagged):
   - Δ(B-samp − A+x) = +10.5 / +11.0, pooled **+10.75 [4.0, 17.0]**. **G3b PASS.**
