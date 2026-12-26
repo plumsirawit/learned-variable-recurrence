@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 04:24 CET: **(2026-12-26 04:24) Heartbeat.**
+- **B2 Phase IIb:** the last eval ticket (42M B-samp s2 sd11/12) is at 581–583 of 710, done about 05:00. The frozen G3b analysis (scripts/b2_p2b_analyze.py) runs then.
+- Cumulative 14.11 of 22 (closed tickets).
+- No new director commits.
 - 2026-12-26 03:24 CET: **(2026-12-26 03:24) Heartbeat.**
 - **B2 Phase IIb:** the last eval ticket (42M B-samp s2 sd11/12) is at 353–359 of 710, done about 05:00. The frozen G3b analysis follows.
 - Cumulative 14.11 of 22 (closed tickets).
