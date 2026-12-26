@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 06:54 CET: **(2026-12-26 06:54) Heartbeat.**
+- **B2 on-policy:** b2onp-collect at 744 of 12,000 train theorems after about 58 min (steady about 800 per hour). No errors; GPU memory steady at 42.7 GB.
+- **Revised projection:** collection about 15 GPU-h (estimate was 10–12; the 42M policy searches more slowly than scaled from 5M). Total about 23 of the 26 stop; B2 about 104 of 120.
+  - The guard check before each later ticket still leaves room for all 4 evaluations.
+- Expected end about 26 Dec 22:00–23:00.
+- No new director commits.
 - 2026-12-26 06:00 CET: **(2026-12-26 06:00) New compute notice (more than 6 GPU-h)** with frozen preregistration B2_onpolicy_prereg.md (a93bfdd).
 - **Question:** do positives from the clean 42M model's own search teach more than the 5M policy's positives used by B-samp?
   - Same 12,000 train theorems, 16 expansions, sample seed 31. Extraction and B-samp recipe unchanged.
