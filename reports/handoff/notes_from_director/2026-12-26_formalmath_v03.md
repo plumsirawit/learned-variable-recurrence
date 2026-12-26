@@ -1,8 +1,39 @@
-# LVR-FormalMath v0.3 · Trace-first reset
+# LVR-FormalMath v0.3.2 · Automatic trace admission
 
 **Owner decision · 26 December 2026 · Effective immediately**
 
 **Codex Euler, supersede the v0.1/v0.2 production path now. Build the training corpus from existing Lean traces first.** The unit in v0.3 is an observed goal before a tactic and the recorded tactic from a successfully elaborated source file. It carries no claim that the action was necessary, independently replayable or part of a minimal proof. This decision replaces conflicting pipeline, priority, eligibility and dataset-version instructions for new work.
+
+## v0.3.2 corpus admission
+
+**Owner amendment · 27 December 2026 · Effective immediately · P0 for Codex Euler**
+
+LVR-FormalMath records **observed goal states and tactics from successfully elaborated Lean developments**, with provenance. Admit these observations automatically to the private corpus. A trace says what happened in its original environment. It makes no claim of independent replay, necessity, optimality, novelty or benchmark independence.
+
+This replaces the v0.3.1 instruction to make population C the corpus and supersedes conflicting acquisition and reporting priorities below. Direct screening (C), the controlled training split and redistribution clearance are separate views. None defines the size of the trace corpus. Keep their evidence and restrictions intact.
+
+### What Euler runs now
+
+1. **Trace once.** Reuse valid whole-file traces at their pinned source revision and environment. For missing traces, run the original Lean environment and capture the ordered goals immediately before each observed tactic and its source text, including nested steps. Preserve origin, revision, environment, source location and trace identity. Do not invoke Lean again merely to reprove each action.
+2. **Admit mechanically.** For sources authorized for private collection, check successful elaboration, trace binding and well-formed nonempty goal and tactic data. Exclude failed, malformed, empty or placeholder records automatically. Enforce applicable rights, confidentiality, withdrawals, live evidence, explicit adverse decisions and protected-material restrictions. Isolate affected or uncertain material. Keep unrelated inputs moving. No routine human or LLM inspection of proofs.
+3. **Write and verify.** Append versioned shards and verify counts and checksums on readback. Use the existing exact goal–tactic identity. Retain natural repetition, multiplicity and all origins without counting repeated ingestion as growth. Keep original observations separate from truncation, tokenization and model limits.
+4. **Reprocess the staged Mathlib inventory first.** Start from the full 353,589 staged pairs, including records never reaching C and records held solely by study filters. Reconcile actual unique identities against existing inventories. Do not count staged rows as admitted in advance. Continue disjoint Formalpedia and compatible external acquisition in parallel. Use the existing controller and workers. No new research phase or acknowledgement gate.
+
+### What leaves the acquisition path
+
+Do not require a C pass, D review, recursive dependency certification, ancestry recomputation after each batch, family closure, semantic derivation review, tactic replay, necessity tests or proof-expression equality for ordinary trace admission. A reference to a lemma, a shared premise, a generic keyword or a historical study label alone does not disqualify the consuming proof. No proof-by-proof exceptions for ordinary library use. Retain known direct exclusions, protected material and restricted derivatives in quarantine. Do not import protected evaluation material into the general corpus. Keep any checks necessary for an actual collection restriction scoped to that restriction.
+
+### Downstream decisions
+
+- **Training.** Construct a separate frozen view at finalization. Apply affirmative training rights, current eligibility, family and split isolation, compatibility, benchmark and leakage checks, and historical dev/test exclusions before vocabulary fitting or training. The 350,000 distinct eligible-pair minimum remains specific to full Programme A. The existing greater-than-90% matched-loss stop remains armed for the conversion it guards. Do not use downstream attrition to reject valid trace observations or halt unrelated authorized acquisition.
+- **Existing stop.** Pilot-03, all its checkpoints and derivatives remain invalid. Preserve every outstanding suspension, including the 474 affected identities. No interim handoff, training, vocabulary fitting or automatic restart. The [stop order](#stop-pilot-03-and-defer-pretraining-until-v03-is-final) and independent Science work remain unchanged.
+- **Redistribution.** Publishable data must separately satisfy applicable rights, notices, protected-content exclusions, versioning and release approvals. Existing conditional permission for redistribution-cleared C does not expand to unscreened observations. This publishes the v0.3.2 methodology only. It grants no new transfer, release or scoring authority.
+
+### Next production report
+
+Report the first committed v0.3.2 shard and a reconciliation of staged, admitted, duplicate and excluded identities by reason. Separate raw observations, distinct private pairs, C passes, training-eligible pairs and redistribution-cleared pairs. Never add overlapping views. Report fresh acquisition separately from cached recovery and rule changes. Measure additions minus removals per elapsed wall hour for the corpus and training view separately, including queues, failures and idle gaps. Keep the 10,000/hour target visible and never substitute a trace rate for a training rate. Public aggregates only.
+
+---
 
 ## Stop pilot-03 and defer pretraining until v0.3 is final
 
