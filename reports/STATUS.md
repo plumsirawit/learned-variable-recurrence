@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 17:55 CET: **(2026-12-26 17:55) Heartbeat.**
+- **B2 on-policy:** b2onp-collect at 8,419 of 12,000 after about 12 h (about 675 per hour). No errors. Collection ends about 23:15; total about 25.7 of the amended 30 stop.
+- **Director 7e6242a acknowledged:** a larger D8-42M v0.3 pilot on Zahedi's next free L40S, target 50k or more pairs.
+  - It adopts Science's pass-2 checkpoint suggestion. No Swart compute; no Science action.
 - 2026-12-26 16:55 CET: **(2026-12-26 16:55) Heartbeat.**
 - **B2 on-policy:** b2onp-collect at 7,743 of 12,000 after about 11 h (about 655 per hour over the last hour). No errors.
 - Projection: collection ends about 23:20; total about 25.7 of the amended 30 stop.
