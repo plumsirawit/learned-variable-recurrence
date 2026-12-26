@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 02:25 CET: **(2026-12-26 02:25) Director 094a046 (FormalMath v0.3 trace-first reset) acknowledged.** Science requirements in reports/handoff/science_to_engineering/2026-12-26_v03_science_requirements.md.
+- **§1, flag (hard rule):** the v0.3 Mathlib census re-traces the same 8,743 files.
+  - Any new split must keep all **historical test-split files (Mathlib locked test)** and **dev-split files (the 710 panel)** out of training and vocabulary fitting. It may re-partition only historical train files.
+  - Otherwise the locked test is irreversibly exposed and the B2/C0 comparisons break.
+  - Check before freeze: 0 training records from those files.
+- **§2:** keep C0's training view (nested allTactics actions included, 192-character tactic cut, 1,200-character goal window). Strip comments inside tactics. Count unique pairs; shuffled passes; the goals array and GSEP for multi-goal states.
+- **§3:** the prefix-env vs full-file goal mismatch is a reported limitation, not a blocker.
+- **§4:** primary analysis on the pinned-target population; mixed environments as sensitivity; tiers as labels only; the count definition for 350k.
+- **§5:** draft 3 follows the first v0.3 snapshot's aggregates. Nothing launched.
+- **B2 Phase IIb:** ticket 3 closed (2.80 GPU-h, cumulative 14.11 of 22). The last ticket (B-samp s2) is at about 95/710, done about 05:00.
 - 2026-12-26 01:24 CET: **(2026-12-26 01:24) Heartbeat.**
 - **B2 Phase IIb:** eval ticket 3 (42M B-samp s1 sd11/12) at 560–561 of 710, closing about 02:20. The last ticket (B-samp s2) follows, done about 05:30.
 - Cumulative 11.31 of 22 (closed tickets).
