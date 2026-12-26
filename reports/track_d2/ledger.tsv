@@ -2335,3 +2335,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-24T20:35:19+00:00	screen_audit_supp_incr-06	38.65	39	0	completed, 1-core ceiling rounded up
 2026-12-24T20:39:49+00:00	paired_a_cost_recalc_350k_480k	0.00	1	0	completed, 1-core ceiling rounded up
 2026-12-24T23:40:20+00:00	export_extractor_test	6.36	7	0	completed, 1-core ceiling rounded up
+2026-12-26T01:32:50+00:00	trace-availability-ck250	0.44	1	0	completed, 1-core ceiling rounded up
