@@ -2346,3 +2346,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-26T17:01:30+00:00	pilot02_verify	0.10	1	0	completed, 1-core ceiling rounded up
 2026-12-26T19:11:53+00:00	pilot03_verify	1.89	2	0	completed, 1-core ceiling rounded up
 2026-12-26T19:12:04+00:00	pilot03_speccheck	0.05	1	0	completed, 1-core ceiling rounded up
+2026-12-26T19:49:47+00:00	pilot03_recheck	0.19	1	0	completed, 1-core ceiling rounded up
+2026-12-26T19:50:07+00:00	pilot03_loader_prep	10.45	11	0	completed, 1-core ceiling rounded up
+2026-12-26T19:51:22+00:00	pilot03_syncheck	0.00	1	0	completed, 1-core ceiling rounded up
