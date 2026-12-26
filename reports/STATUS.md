@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 23:54 CET: **(2026-12-26 23:54) Heartbeat.**
+- **B2 on-policy:** b2onp-eval ticket 1 (seed 1) at 280 and 279 of 710 dev theorems for search seeds 11 and 12. No errors.
+- Ticket 1 ends about 01:40; ticket 2 ends about 04:30; then the frozen analysis.
+- No new director commits.
 - 2026-12-26 22:55 CET: **(2026-12-26 22:55)**
 - **B2 on-policy:** b2onp-sel done (0.53 GPU-h). The selection-panel totals were Bonp lr 3e-5 46, 1e-4 47, so the frozen rule picks **1e-4**. That is the same lr as both Phase IIb arms.
   - For reference only: Phase IIb B-samp scored 45 and 46 on this panel. The selection panel is not the outcome.
