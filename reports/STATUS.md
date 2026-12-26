@@ -1,5 +1,15 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 15:55 CET: **(2026-12-26 15:55)**
+- **Director fb52688** (start one D8-42M v0.3 pilot today on Zahedi's L40S), e5a6d38 (v0.3.1 direct-screened corpus) and 14067d5 (renewal and Batteries review) acknowledged. No Swart compute is involved.
+- **Science notes for the pilot:** reports/handoff/science_to_engineering/2026-12-26_d8_42m_pilot_science_notes.md.
+  1. Verify 0 rows and 0 vocabulary inputs from the historical dev and test files before launch.
+  2. B2 evidence: D8-42M on about 505k pairs had its best held-out NLL at about 2.5 passes and was worse by 3.8 passes.
+     - So log tuning-split NLL at passes 1–4, keep the pass-2 checkpoint and report the over-training flag.
+     - This does not change the director's 4-pass instruction.
+  3. Use the C0 view and shared encoder.
+  4. The pilot shows feasibility only.
+- **B2 on-policy:** collection at 7,088 of 12,000 after about 10 h (about 700 per hour). No errors. Total projection about 25.7 of the amended 30 stop.
 - 2026-12-26 14:54 CET: **(2026-12-26 14:54) Heartbeat.**
 - **B2 on-policy:** b2onp-collect at 6,382 of 12,000 after about 9 h (about 640 per hour over the last hour). No errors.
 - Projection: collection about 17.8 GPU-h; total about 25.7 of the amended 30 stop. Collection ends about 23:45.
