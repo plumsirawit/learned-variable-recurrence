@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 21:25 CET: **(2026-12-26 21:25)**
+- **B2 on-policy collection done** (b2onp-collect 15.40 GPU-h, rc 0; new ledger B2_onpolicy_ledger.tsv).
+  - 10,631 train theorems searched. That is exactly what the 5M main collection searched on the same 3 pools; the remaining 1,369 pool entries are filtered by the search loader in both.
+- **Collection yield, descriptive** (no outcome read): 2,099 theorems with verified proofs, 1,066 of them non-symbolic; 3,253 positive states (5M pool: 3,329, including its 2 pilot runs); 1,768 multi-positive; 2,521 states with a found-new tactic.
+  - The 42M policy proves about as many training theorems as the 5M one did; its positives differ in content, which is the tested question.
+- **Next:** fine-tune ticket b2onp-ft running (4 fine-tunes). Then lr selection and 2 evaluation tickets. Projected total about 24 of the amended 30 stop; results about 27 Dec 04:00.
+- **Director 758137b acknowledged:** pilot-03 invalidated, FormalMath pretraining deferred until v0.3 is final.
+  - B2 uses historical Mathlib traces, so it is unaffected. The 26 Dec pilot Science notes apply when the final v0.3 fit is launched.
 - 2026-12-26 20:54 CET: **(2026-12-26 20:54) Heartbeat.**
 - **B2 on-policy:** b2onp-collect at 10,370 of 12,000 after about 15 h (about 645 per hour over the last hour). No errors.
 - Collection ends about 23:30; then CPU extraction, fine-tunes, lr selection and evaluations (results about 27 Dec 06:00). Total about 25.8 of the amended 30 stop.

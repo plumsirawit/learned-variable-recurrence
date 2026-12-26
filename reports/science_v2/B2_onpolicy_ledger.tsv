@@ -1,0 +1,2 @@
+logged	ticket	window	gpu_h	onp_cumulative	note
+2026-12-26 21:25	b2onp-collect	05:57:06-21:20:51	15.40	15.40	42M (16k s1) collection, 3 pools x 16 shards, 16 expansions; 10,631 searched (same as the 5M main collection on these pools); no errors
