@@ -2342,3 +2342,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-26T15:02:06+00:00	pilot_split_verify	0.03	1	0	completed, 1-core ceiling rounded up
 2026-12-26T15:12:02+00:00	pilot_loader_prep	0.53	1	0	completed, 1-core ceiling rounded up
 2026-12-26T15:24:41+00:00	pilot_d8_42m_run	50.49	51	0	completed, 1-core ceiling rounded up
+2026-12-26T15:31:13+00:00	pilot_split_recheck	0.00	1	0	completed, 1-core ceiling rounded up
