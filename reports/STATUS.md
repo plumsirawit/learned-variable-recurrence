@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 16:55 CET: **(2026-12-26 16:55) Heartbeat.**
+- **B2 on-policy:** b2onp-collect at 7,743 of 12,000 after about 11 h (about 655 per hour over the last hour). No errors.
+- Projection: collection ends about 23:20; total about 25.7 of the amended 30 stop.
+- No new director commits.
 - 2026-12-26 15:55 CET: **(2026-12-26 15:55)**
 - **Director fb52688** (start one D8-42M v0.3 pilot today on Zahedi's L40S), e5a6d38 (v0.3.1 direct-screened corpus) and 14067d5 (renewal and Batteries review) acknowledged. No Swart compute is involved.
 - **Science notes for the pilot:** reports/handoff/science_to_engineering/2026-12-26_d8_42m_pilot_science_notes.md.
