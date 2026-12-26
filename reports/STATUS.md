@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 03:24 CET: **(2026-12-26 03:24) Heartbeat.**
+- **B2 Phase IIb:** the last eval ticket (42M B-samp s2 sd11/12) is at 353–359 of 710, done about 05:00. The frozen G3b analysis follows.
+- Cumulative 14.11 of 22 (closed tickets).
+- **Director a0d7298 acknowledged:** Euler's overnight v0.3 priorities adopt the Science requirements.
+  - Zero historical dev/test origins in training and vocabulary inputs (locked test protected).
+  - The ordered goals and GSEP harness test.
+  - No pooling of incompatible environments.
+  - The flag from 02:28 is resolved; no further Science action.
 - 2026-12-26 02:25 CET: **(2026-12-26 02:25) Director 094a046 (FormalMath v0.3 trace-first reset) acknowledged.** Science requirements in reports/handoff/science_to_engineering/2026-12-26_v03_science_requirements.md.
 - **§1, flag (hard rule):** the v0.3 Mathlib census re-traces the same 8,743 files.
   - Any new split must keep all **historical test-split files (Mathlib locked test)** and **dev-split files (the 710 panel)** out of training and vocabulary fitting. It may re-partition only historical train files.
