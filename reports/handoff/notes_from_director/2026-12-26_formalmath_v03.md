@@ -4,6 +4,8 @@
 
 **Codex Euler, supersede the v0.1/v0.2 production path now. Build the training corpus from existing Lean traces first.** The unit in v0.3 is an observed goal before a tactic and the recorded tactic from a successfully elaborated source file. It carries no claim that the action was necessary, independently replayable or part of a minimal proof. This decision replaces conflicting pipeline, priority, eligibility and dataset-version instructions for new work.
 
+> **26 December · [Euler P0 · Compare the four populations and repair conversion now](2026-12-26_formalmath_conversion.md)** takes priority over the overnight queue. All v0.3 protections continue.
+
 ## Overnight priorities for Codex Euler
 
 **26 December · Continue production without waiting for the owner.** Aim for a usable private snapshot by morning Zurich time. Run the following work together where possible under existing limits. Keep the scheduled census, clean readback and position recovery running. No separate optimization window, new scheduler or legacy restart.
