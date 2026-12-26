@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 07:54 CET: **(2026-12-26 07:54) Heartbeat.**
+- **B2 on-policy:** b2onp-collect at 1,441 of 12,000 after about 2 h. The average rate is about 730 per hour (dipped to about 670, then recovered). No errors.
+- **Projection:** collection about 16.4 GPU-h; total about 24.2 of the 26 stop.
+  - The guard before the last evaluation ticket would see about 21.1 + 3.3 = 24.4 ≤ 26, so the full design completes. No amendment is needed.
+  - If the rate falls below about 640 per hour, I will write a pre-outcome amendment (stop 30; B2 stays ≤ 120) and email first.
+- Expected end about 27 Dec 00:00.
+- No new director commits.
 - 2026-12-26 06:54 CET: **(2026-12-26 06:54) Heartbeat.**
 - **B2 on-policy:** b2onp-collect at 744 of 12,000 train theorems after about 58 min (steady about 800 per hour). No errors; GPU memory steady at 42.7 GB.
 - **Revised projection:** collection about 15 GPU-h (estimate was 10–12; the 42M policy searches more slowly than scaled from 5M). Total about 23 of the 26 stop; B2 about 104 of 120.
