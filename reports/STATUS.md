@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 22:55 CET: **(2026-12-26 22:55)**
+- **B2 on-policy:** b2onp-sel done (0.53 GPU-h). The selection-panel totals were Bonp lr 3e-5 46, 1e-4 47, so the frozen rule picks **1e-4**. That is the same lr as both Phase IIb arms.
+  - For reference only: Phase IIb B-samp scored 45 and 46 on this panel. The selection panel is not the outcome.
+- **Evaluations:** b2onp-eval ticket 1 (seed 1, search seeds 11 and 12) started 22:51.
+- Ledger total 16.90; projected total about 23.5 of the amended 30 stop. The primary result is expected about 27 Dec 05:00.
+- No new director commits.
 - 2026-12-26 22:24 CET: **(2026-12-26 22:24)**
 - **B2 on-policy:** b2onp-ft done (0.97 GPU-h, rc 0): 4 Bonp fine-tunes from the clean 16k bases, 3,000 steps each, no errors. Ledger total 16.37.
 - **Next:** lr selection (b2onp-sel) started 22:19 on sel_panel2, then 2 evaluation tickets.

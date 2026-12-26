@@ -1,3 +1,4 @@
 logged	ticket	window	gpu_h	onp_cumulative	note
 2026-12-26 21:25	b2onp-collect	05:57:06-21:20:51	15.40	15.40	42M (16k s1) collection, 3 pools x 16 shards, 16 expansions; 10,631 searched (same as the 5M main collection on these pools); no errors
 2026-12-26 22:24	b2onp-ft	21:21:03-22:19:15	0.97	16.37	4 x 42M Bonp fine-tunes (2 seeds x lr 3e-5/1e-4), 3,000 steps, no errors
+2026-12-26 22:55	b2onp-sel	22:19:16-22:51:08	0.53	16.90	lr selection on sel_panel2: Bonp 3e-5 46, 1e-4 47 -> 1e-4
