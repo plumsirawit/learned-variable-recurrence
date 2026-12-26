@@ -68,3 +68,15 @@ found ∪ human at the same exact state; cap 8.
   - a guard against 26 before each ticket.
 
 **Script:** scripts/b2_onp_chain.sh. Sentinels: ONP_DONE / FAILED / STOPPED.
+
+## Amendment 1 (2026-12-26 12:55, before any outcome; no collected data inspected)
+
+- **Why:** the collection rate fell to about 650 theorems per hour (5,071 of 12,000 after 7 h). That projects
+  collection at about 17.7 GPU-h and a total of about 25.5, against the 26 stop. The guard before the last evaluation
+  ticket could then stop the design one ticket short.
+- **Change:** the hard stop rises **26 → 30 GPU-h**. B2 cumulative stays ≤ about 111 of the 120 ceiling. Nothing
+  else changes.
+- **Mechanics:**
+  - The running chain is not edited (rule: never edit a running script).
+  - If it writes ONP_STOPPED, a copy (scripts/b2_onp_chain_s30.sh, identical except stop 30) is started. It is
+    idempotent: it skips every step whose outputs exist.

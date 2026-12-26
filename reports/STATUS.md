@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-26 12:55 CET: **(2026-12-26 12:55) Heartbeat and amendment, before any outcome.**
+- **B2 on-policy:** b2onp-collect at 5,071 of 12,000 after 7 h. The rate fell to about 650 per hour. No errors.
+- **Projection:** collection about 17.7 GPU-h, total about 25.5, which is at the 26 stop.
+- **Amendment 1** (B2_onpolicy_prereg.md): the stop rises to **30 GPU-h**, keeping B2 within about 111 of the 120 ceiling. Nothing else changes.
+  - The running chain is untouched.
+  - If it hits the old guard, an identical copy with stop 30 resumes it idempotently.
+- **This raises new compute by up to 4 GPU-h over the notice of 05:58.** Reply to object.
+- No new director commits.
 - 2026-12-26 11:55 CET: **(2026-12-26 11:55) Heartbeat.**
 - **B2 on-policy:** b2onp-collect at 4,419 of 12,000 after about 6 h (about 740 per hour). No errors.
 - Projection about 24 of the 26 GPU-h stop. Collection ends about 22:15.
