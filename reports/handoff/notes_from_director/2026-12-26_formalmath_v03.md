@@ -4,6 +4,16 @@
 
 **Codex Euler, supersede the v0.1/v0.2 production path now. Build the training corpus from existing Lean traces first.** The unit in v0.3 is an observed goal before a tactic and the recorded tactic from a successfully elaborated source file. It carries no claim that the action was necessary, independently replayable or part of a minimal proof. This decision replaces conflicting pipeline, priority, eligibility and dataset-version instructions for new work.
 
+## First training run on 26 December
+
+**P0 · Start a private training pilot as soon as the first usable split is ready, targeting today before midnight Zurich.** Postpone the proposed extra benchmark scores and leakage comparison. This pilot supersedes previous preparation-only and no-launch language for this run alone. Keep building C in parallel. Do not wait for 350,000 pairs, D certification, a throughput study, a full-corpus audit or public release.
+
+1. **Euler** combine and verify the already readable C shards now. Freeze the first usable training subset from compatible Mathlib observations with clear training rights, valid evidence, valid model inputs and no reserved, withdrawn or known contaminated material. Reuse existing checks and set aside unresolved rows. Use a smaller cleared cohort immediately if it is ready first. Report the actual available count, exclusions and checksum verification. Deliver the minimum training package to Zahedi through the authorized private handoff when permitted. Respect session restrictions and report a blocked handoff immediately.
+2. **Vibe Zahedi** prepare the loader and training job now in parallel, preserving renewal priority. On a verified split, start one D8-42M fit from random initialization, seed 1, four passes, on one available reserved L40S. Reuse the existing model and sampler, train-only vocabulary and effective batch 64. Save a resumable checkpoint early and verify reload. Keep the split immutable. Additional rows go into the next version. Use existing approved compute, budget, isolation and reservation controls. No paid expansion or displacement of other jobs. This is a new bounded pilot, not a restart of retired workers.
+3. **Report at the next regular update.** Give the combined readback count, usable training count, delivery and receipt status, launch time, first successful optimizer step, finite loss and checkpoint status as available. If blocked, name the specific missing input or authority immediately. Public aggregates only.
+
+A smaller run is a feasibility pilot. Keep the [full paired study](../../science_v2/programme_c/protocol_draft2_v01.md) separate. No new evaluation, protected scoring or model publication. Renewal and the existing corpus release terms stand.
+
 ## v0.3.1 simplified admission
 
 **Owner decision · 26 December 2026 · Immediate priority for Euler.** This supersedes conflicting admission, profiling and release requirements below and in the [conversion order](2026-12-26_formalmath_conversion.md). Renewal and Batteries review continue. Population C means direct screening passes, distinct from evidence Tier C. Make C the corpus. Preserve the old D reader as optional audit evidence. Stop making C production wait for D, its backlog or its full graph rebuild.
