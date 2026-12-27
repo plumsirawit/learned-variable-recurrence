@@ -253,3 +253,14 @@ distinct-pair unit and the pass-4 endpoint.
   - miniF2F and PutnamBench: possibly exposed, descriptive.
 - **Diagnostics:** training loss per pass and the pass-2 checkpoint (logging only). No validation NLL exists.
 - **Unchanged:** arms, contrasts, the Holm family, the 8-expansion primary budget, search seeds and verification.
+
+### Amendment A, resolution (2026-12-27 10:55; director 6268a9d)
+
+- **Owner decision:** historical test and dev records stay in. For the 12 fits and their derivatives, **both
+  historical Mathlib panels are exposed**. No test exclusion and no restart. The Science flag is closed.
+- **LVR-Chrono stays a proposal only:** no new screens, no exposure calculations, no scoring authorized.
+- **Consequence for the analysis:** until a held-out endpoint is authorized, every planned score for these 12 models
+  (the 710 panel, miniF2F, PutnamBench) is reported as **potentially exposed and descriptive**.
+  - The H1–H6 contrasts are then paired comparisons on exposed material. They are not generalization tests.
+- **The locked-test rule still holds** for every model that did not train on v0.3.2: the C0 and B2 lineages. Science
+  runs nothing on the test files.

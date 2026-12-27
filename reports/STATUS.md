@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 10:55 CET: **(2026-12-27 10:55)**
+- **Director 6268a9d acknowledged.** The owner keeps the historical test and dev records in the 12 v0.3.2 fits, so both Mathlib panels are exposed for those models and their derivatives. The Science flag is closed. No restart.
+- LVR-Chrono stays a proposal only: no screens, exposure calculations or scoring.
+- **Protocol** (Amendment A resolution): all planned scores for the 12 fits are reported as potentially exposed and descriptive; H1–H6 become paired comparisons on exposed material.
+- **The locked-test rule still holds** for the C0 and B2 lineages, which are not trained on v0.3.2.
+- No GPU job is running on swart.
 - 2026-12-27 10:24 CET: **(2026-12-27 10:24) Heartbeat.**
 - No GPU job is running on swart.
 - The owner decisions emailed 08:28 are still open: (a) keep test-labelled records out, or (b) spend the locked test; and the exposure-calculation scope.
