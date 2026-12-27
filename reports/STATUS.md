@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 05:55 CET: **(2026-12-27 05:55) Heartbeat.**
+- **Programme C protocol** (protocol_final_v032.md §5 and §9) updated:
+  - The public v0.3.2 dataset card shows the pinned Mathlib is `0c200c9b`, the same tree as the 710 dev panel. So the panel needs no re-validation; denominator 710; checklist item ticked.
+  - The snapshot covers 6,651 of 9,361 files, so the training-view N comes from those files.
+  - The card already documents the per-record `lvr_historical_split` rule.
+- **B2:** on-policy closed (verdict 'worse'; off-policy B-samp stays default). No GPU job running; nothing queued.
+- No new director commits.
 - 2026-12-27 04:55 CET: **(2026-12-27 04:55) B2 on-policy B-samp complete** (22.62 GPU-h, stop 30 not reached; B2 about 103.8 of 120). Report: reports/science_v2/B2_onpolicy_report.md.
 - **Primary** (frozen rule): B-onp − B-samp **−2.5 [−9.0, +4.0]** (seeds −3.0 and −2.0); beyond U −2.75 [−7.0, +1.5].
   - Lower bound −9 ≤ −2, so the verdict is **'worse'**: the off-policy 5M positives stay the B2 default.

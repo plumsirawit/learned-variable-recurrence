@@ -129,6 +129,10 @@ unchanged:
 - Clock: 1,800 s per theorem. The clock-cut fraction must be < 5%; B2 at 42M had 0%.
 
 **Environment:**
+- **Confirmed 2026-12-27 05:55 from the public dataset card:** the release's pinned Mathlib is `0c200c9b`, the same tree the
+  710 panel was built in. So no re-validation is needed, and the denominator stays 710.
+- The release snapshot holds 6,651 of the tree's 9,361 files; the rest are under review or failed. The training
+  view's N is counted from those 6,651 files only.
 - The panel's states are built in the release's pinned Mathlib.
 - If that pin differs from `0c200c9b`, the panel is re-validated there first.
 - Theorems that no longer elaborate are dropped for **all** arms, never replaced. The reduced denominator is reported.
@@ -220,7 +224,7 @@ distinct-pair unit and the pass-4 endpoint.
 - [ ] Vocabulary V fixed; shared encoder parity test passed; parameter counts recomputed (§2).
 - [ ] Tuning slice fixed; lr pilots done and selected per arm by the rule (§3).
 - [ ] Parity and resume tests passed (draft 1 §7).
-- [ ] Dev panel validated in the release environment; denominator fixed (§5).
+- [x] Dev panel validated in the release environment; denominator fixed (§5): same pin `0c200c9b`, 710.
 - [ ] Exposure labels for the 710 computed; E0 count reported (§5).
 - [ ] Number of search seeds and the clock fixed from the cost check (§5).
 - [ ] This document marked FROZEN, with the commit hash recorded in STATUS.md.
