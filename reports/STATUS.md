@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 12:54 CET: **(2026-12-27 12:54) Heartbeat.**
+- No GPU job is running on swart.
+- Waiting for Zahedi's v0.3.2 fit reports for analysis.
+- No new director commits.
 - 2026-12-27 11:54 CET: **(2026-12-27 11:54) Heartbeat.**
 - No GPU job is running on swart. B2 is closed (about 103.8 of 120).
 - The Programme C protocol records the direct v0.3.2 fits with both panels exposed. Science will analyse Zahedi's completion report when it arrives.
