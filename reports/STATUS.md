@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 02:25 CET: **(2026-12-27 02:25)**
+- **Director c428246 acknowledged:** it adopts the Science note: per-record and per-origin `lvr_historical_split` labels plus the card warning.
+  - Grouped (distinct) rows take test before dev before train. Science agrees; this is the conservative choice for multi-origin rows.
+  - Dev and test stay out of future LVR training and vocabulary fitting. No further Science action.
+- **B2 on-policy:** evaluation ticket 2 (seed 2) at 186 and 181 of 710. No errors. Primary result about 04:45.
 - 2026-12-27 01:55 CET: **(2026-12-27 01:55)**
 - **Science note (not an objection)** on director e27e0c6, the v0.3.2 Hugging Face release: reports/handoff/notes_from_science/2026-12-27_v032_release_eval_boundary.md.
   - The release would include the traces of the historical Mathlib locked-test and dev files (the 710 panel), so future fits on the public copy would have contaminated scores.
