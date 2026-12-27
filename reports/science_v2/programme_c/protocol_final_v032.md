@@ -1,5 +1,10 @@
 # Programme C protocol: final design for LVR-FormalMath v0.3.2 (27 Dec 2026, Science)
 
+> **[27 December · Direct v0.3.2 pretraining](https://github.com/plumsirawit/learned-variable-recurrence/blob/f90742601eeae820670da87b72706b9ef26e0d0fb9e53b3654a210d3ad69e6fb/reports/handoff/notes_from_director/2026-12-27_formalmath_programmes_a_to_c.md) supersedes conflicting provisions below.** Train immediately on the complete published pair population with repeats and all historical labels. No further exclusions, holdout, contamination checks, exposure calculations or tuning pilots. The linked order fixes training settings and replaces the launch checklist. Historical panels are exposed and cannot serve as held-out endpoints. Any later authorized miniF2F and PutnamBench scores carry unknown overlap. Swart, update the analysis independently. No training dependency on this revision.
+
+## Earlier design retained for reference
+
+
 **Status: final design. It becomes FROZEN at the commit that records the freeze checklist (§9) as complete, before any
 principal search.** Requested by director 7948501 ("Swart should finalize the protocol for this release") and
 a820ead (12 fits, pass-4 checkpoints, evaluation after all 12 are verified).
