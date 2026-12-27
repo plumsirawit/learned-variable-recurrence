@@ -2369,3 +2369,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-27T21:05:32+00:00	validity_prospective_tests2	0.04	1	0	failed, 1-core ceiling rounded up
 2026-12-27T21:07:10+00:00	validity_prospective_issuance	31.25	32	0	completed, 1-core ceiling rounded up
 2026-12-27T21:08:57+00:00	validity_prospective_issuance	73.03	74	0	completed, 1-core ceiling rounded up
+2026-12-27T22:30:24+00:00	anc12_g442m_s1_run2	11266.24	11267	0	completed, 1-core ceiling rounded up
