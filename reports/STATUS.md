@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 23:55 CET: **(2026-12-27 23:55)**
+- **G4-42M s1 complete** (Zahedi check-in 511): 72,502 updates, reconciled; pass-4 final verified with goal_join stored.
+  - Pass-4 training loss **0.149**, against the matched D4-42M at 0.147 and 0.153. So the structure mask makes no visible difference to in-sample fit (training diagnostic only; H4 is about solving).
+- **9 of 12.** Zahedi reports G4-42M s2 and D8-84M s1 and s2 running; all 12 dispatched.
+  - D8-84M launch parameters 83,981,184, consistent with the shared encoder.
+- No GPU job on swart; no new director commits.
 - 2026-12-27 23:25 CET: **(2026-12-27 23:25) Heartbeat.**
 - Training table unchanged at 8 of 12.
 - Zahedi reports (check-in 510): G4-42M s1 at step 69,500 of 72,502, completion about 23:32. Three fits are running on the three Zahedi GPUs.

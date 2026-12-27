@@ -6,7 +6,7 @@
 - **These are training diagnostics, not prover performance.** The losses are in-sample on repeated data, because
   there is no validation slice by the owner's order.
 
-## Completed fits (8 of 12; stage A and the D4 half of stage B complete)
+## Completed fits (9 of 12)
 
 | arm | seed | check-in | updates | pass steps | mean training loss, passes 1 / 2 / 3 / 4 | wall s | peak GiB | params | pass-4 final reload |
 |---|---:|---:|---:|---|---|---:|---:|---:|---|
@@ -18,13 +18,18 @@
 | R-LN-21M | 2 | 478 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7952 / 0.5006 / 0.3792 / **0.2935** | 9,938 | 4.76 | 21,286,784 | verified, optimizer present |
 | D4-42M | 1 | 484 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7333 / 0.4134 / 0.2497 / **0.1473** | 10,509 | 2.59 | 42,186,368 | verified, optimizer present; goal_join via the sidecar (pre-patch fit.py) |
 | D4-42M | 2 | 485 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7342 / 0.4190 / 0.2566 / **0.1532** | 7,950 | 2.60 | 42,186,368 | verified, optimizer present; goal_join via the sidecar |
+| G4-42M | 1 (run2) | 511 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7358 / 0.4161 / 0.2524 / **0.1489** | 11,266 | 2.63 | not restated (same shapes as D4-42M) | verified, optimizer present; goal_join newline in settings |
 
 - **Interrupted first R-LN-21M s1 attempt:** stopped cleanly and charged 534 CPU-s. It is a cost entry only and is not
   used for analysis.
 - **G4-42M s1 attempt (check-in 486):** stopped cleanly after 101 s with no checkpoint. Cost entry only.
 - **Concurrency:** wall times are under 3-way GPU concurrency, so they are not clean throughput figures.
 
-**Running:** none at check-in 488.
+**Running at check-in 513** (all 12 fits now dispatched):
+- G4-42M s2: pass means 0.7344 / 0.4170 so far.
+- D8-84M s1.
+- D8-84M s2: launch parameters 83,981,184, which is arms.json minus 2 × 896, consistent with the shared 435-row
+  encoder.
 
 **Pending:** G4-42M (2 fits) and D8-84M (2 fits), subject to Zahedi's 180 h CPU gate. Zahedi has flagged that
 continuation decision to the owner.
@@ -77,4 +82,4 @@ continuation decision to the owner.
   - This strengthens the case, already recorded, for an unexposed endpoint (LVR-Chrono, a proposal only) before any
     H1 claim.
 
-*Updated 2026-12-27 19:55 with fit 8. Earlier: 2026-12-27 19:25 with fit 7. Earlier update: 2026-12-27 17:25 with fits 5 and 6. The table is extended as fits 7–12 report.*
+*Updated 2026-12-27 23:55 with fit 9 (G4-42M s1). Earlier: 2026-12-27 19:55 with fit 8. Earlier: 2026-12-27 19:25 with fit 7. Earlier update: 2026-12-27 17:25 with fits 5 and 6. The table is extended as fits 7–12 report.*
