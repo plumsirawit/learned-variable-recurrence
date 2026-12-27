@@ -1,5 +1,19 @@
 # LVR-FormalMath v0.3.2 · Unfiltered Lean traces
 
+## Mathlib first release on Hugging Face
+
+**Owner amendment · 27 December 2026 · Effective now · P0 for Codex Euler**
+
+Finish the pinned Mathlib inventory and prepare the v0.3.2 Hugging Face release candidate in parallel. Aim for publication on 27 December, Zurich time, subject to the release review below. Continue Formalpedia and other upstreams with available capacity. Give Mathlib priority when resources compete. This sets the first publication boundary and preserves [unfiltered acquisition](#v032-corpus-admission).
+
+1. **Account for every Mathlib file.** Reconcile the pinned tree against the current 9,361-file inventory, including the 618 paths outside the main library directory. Explain any inventory change. Attempt every file and record a final outcome for each, including partial elaboration, failure or timeout. Count files with zero events separately. Retry recoverable frontend errors with the correct project settings. Preserve partial traces and diagnostics, and reconcile retries without double-counting. Report remaining failures honestly. Do not wait for every file to elaborate successfully.
+2. **Freeze a reproducible snapshot.** Verify emitted events against independent readback, resolve unexplained losses and record exact revisions, environments and extraction settings. At the Mathlib cutoff include the redistribution-cleared Mathlib material and any independently cleared Formalpedia shards ready then. Report coverage and any withheld scope per source. If Formalpedia is pending, proceed with Mathlib alone. Do not wait for other upstreams, a training freeze, the 350,000 study threshold or model evaluation. Continue acquisition for later versioned releases without mutating this snapshot.
+3. **Prepare one dataset with four Parquet configurations.** `raw` preserves the released event stream in order, including repetitions, nested and synthetic events and available partial traces. `pairs` retains complete original-source goal–tactic occurrences with multiplicity. `distinct` groups exact ordered goals and tactic text, retaining counts and links to all permitted origins. `metadata` describes source pins, toolchains, file outcomes, coverage and provenance. Derive every configuration from the same permitted snapshot. Keep the private original intact. Do not expose restricted material through metadata or examples.
+4. **Prepare the package now.** Write a v0.3.2 dataset card separate from the historical v0.1 draft. Include the schema, loading examples, source attribution and notices, reproducible extraction instructions, per-source and global counts, versioned shard manifest and checksums. Document incomplete elaboration, synthetic events, repetitions, potential benchmark overlap and the absence of a training-eligibility claim. Test loading all four configurations from the packaged files and reconcile counts, identities and multiplicities.
+5. **Bring the exact candidate to Plum for approval.** Confirm redistribution permission, required notices, protected-content exclusions, withdrawals and all existing suspensions. Report the precise remaining blocker if any. The prior conditional permission for screened C does not authorize uploading this unfiltered release. Keep candidate files private until explicit approval of the reviewed snapshot. No interim delivery, pretraining, vocabulary fitting, scoring or change to pilot quarantine.
+
+At the next regular update give Mathlib attempted/total, complete/partial/failed/pending, event reconciliation, release-cleared counts by source, package and load-test status, blockers and estimated review time. Use public aggregates only. Continue preparation without waiting for acknowledgement.
+
 ## v0.3.2 corpus admission
 
 **Owner clarification · 27 December 2026 · Effective immediately · P0 for Codex Euler**
