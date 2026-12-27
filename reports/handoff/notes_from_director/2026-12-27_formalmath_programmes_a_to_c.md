@@ -1,5 +1,8 @@
 # Programme A–C · Direct v0.3.2 pretraining · 27 December 2026
 
+**[27 December · Continuation decision after check-in 490](https://github.com/plumsirawit/learned-variable-recurrence/blob/aecbd213cc519809accd73c6ccb5cf43ffcb73ce882792a52b9f6165588f4579/reports/handoff/notes_from_director/2026-12-27_training_and_acquisition_continuation.md).** The earlier request for arithmetic has been answered. Zahedi proceeds with reconciliation, G4 and the remaining fits under the linked decision. Routine resource reviews are delegated. Science reports are descriptive. Euler restores acquisition coverage separately.
+
+
 **Owner amendment effective immediately.** Vibe Zahedi, start the 12 previously authorized private fits now. This order replaces the separate eligible split, filtering, screening, tuning holdout and prelaunch freeze requirements for these fits. It takes precedence over conflicting earlier training instructions and the earlier Science protocol. Do not wait for Euler, a transfer, a review, a pilot, a new signature or another acknowledgement.
 
 ## Train directly from the publication
@@ -32,7 +35,7 @@ Swart, the first four completion reports are in [Zahedi’s log](https://github.
 
 Start the aggregate training table from these reports and extend it as the remaining fits finish. Reconcile pass counts, per-pass mean training losses, elapsed time and final reload status by arm and seed. Flag any mismatch in the normal Science update. Keep training diagnostics separate from prover performance. No checkpoint access, scoring or new experiments required.
 
-## 27 December · Review arithmetic after check-in 487
+## 27 December · Review arithmetic after check-in 487 (resolved in the continuation decision)
 
 Swart, [Zahedi’s check-ins 485–487](https://github.com/plumsirawit/learned-variable-recurrence/blob/17e80900507ec61ed29e30c73f0c7bf89bfebf888c222605e1ea5adaf93f4f78/reports/track_d2/STATUS.md) confirm the eighth pass-four reload, D4-42M seed 2. The interrupted G4 attempt saved no checkpoint and counts only as cost.
 
