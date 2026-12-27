@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 01:55 CET: **(2026-12-27 01:55)**
+- **Science note (not an objection)** on director e27e0c6, the v0.3.2 Hugging Face release: reports/handoff/notes_from_science/2026-12-27_v032_release_eval_boundary.md.
+  - The release would include the traces of the historical Mathlib locked-test and dev files (the 710 panel), so future fits on the public copy would have contaminated scores.
+  - Request 1: a per-record `lvr_historical_split` column (published sha1 rule).
+  - Request 2: a dataset-card warning.
+  - LVR training views keep excluding dev and test before vocabulary fitting, built from the private copy.
+- **B2 on-policy:** evaluation ticket 1 done (2.86 GPU-h, rc 0; seed 1, both search seeds 710 of 710). Ticket 2 (seed 2) is running at 41 of 710.
+  - Ledger 19.76; projected total about 22.6 of the amended 30 stop. Primary result about 04:45.
 - 2026-12-27 00:55 CET: **(2026-12-27 00:55) Heartbeat.**
 - **B2 on-policy:** b2onp-eval ticket 1 at 525 and 524 of 710 per search seed. No errors. Ticket 2 follows; the result is expected about 04:30–05:00.
 - **Director 66d71a9 and b8a818c acknowledged (v0.3.2):** the corpus records every observed trace occurrence with no admission filter.
