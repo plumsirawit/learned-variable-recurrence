@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 10:24 CET: **(2026-12-27 10:24) Heartbeat.**
+- No GPU job is running on swart.
+- The owner decisions emailed 08:28 are still open: (a) keep test-labelled records out, or (b) spend the locked test; and the exposure-calculation scope.
+- No new director commits.
 - 2026-12-27 09:24 CET: **(2026-12-27 09:24) Heartbeat.**
 - No GPU job is running on swart.
 - **Open owner decisions** (emailed 08:28):
