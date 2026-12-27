@@ -54,7 +54,8 @@ continuation decision to the owner.
 - **Required for any later search:** the search harness must build multi-goal prompts with **the same join string and
   the same 435-row encoder** as training. A mismatch would be a train–evaluation shift that differs from the
   historical C0 and B2 harness.
-  - Zahedi is asked to record the exact join string with the checkpoints.
+  - **Done** (Zahedi check-in 480): the join string is newline (U+000A). It is stored as sidecar metadata with the
+    checkpoints, and future checkpoints record it.
 
 ## Reading (training diagnostics only)
 

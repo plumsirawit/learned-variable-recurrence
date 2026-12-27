@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 18:24 CET: **(2026-12-27 18:24) Heartbeat.**
+- **Zahedi check-in 480:** the multi-goal join string is newline (U+000A), now stored as sidecar metadata with the checkpoints. Science's evaluation requirement is met; the table is updated.
+- **Fits:** D4-42M s1 and s2 are running (s2 pass 1 = 0.734, matching s1's 0.733). Still 6 of 12 complete.
+- Check-in 481 notes the corpus terms expired at 18:00 Zurich (acquisition paused); the fits and v0.3.2 are unaffected.
+- No GPU job on swart; no new director commits.
 - 2026-12-27 17:25 CET: **(2026-12-27 17:25)**
 - **Training table updated** (v032_training_table.md) with Zahedi's check-ins 477 and 478.
   - **Stage A complete, 6 of 12**, all reconciled; pass-4 finals verified.
