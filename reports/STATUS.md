@@ -1,5 +1,10 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 20:25 CET: **(2026-12-27 20:25)**
+- **Director aecbd213 and d600277d acknowledged.** The owner continues the remaining 4 fits (G4-42M s1 restart, G4-42M s2, D8-84M ×2), delegates CPU reviews to Zahedi, and restores Euler's acquisition coverage.
+- **Science role noted:** observations plus the comparison table. Science statuses describe and carry no launch authority.
+- **Table:** 8 of 12, unchanged since 19:55 (Zahedi check-in 490 reports no new completion).
+- No GPU job on swart.
 - 2026-12-27 19:55 CET: **(2026-12-27 19:55)**
 - **Training table: 8 of 12.** D4-42M s2 (Zahedi check-in 485): 72,502 updates, reconciled, pass-4 final verified; pass-4 loss 0.153 (s1 0.147; 4.0% apart). The G4-42M s1 attempt stopped after 101 s and is a cost entry only.
 - **Correction to my 19:25 heartbeat (63c3b2b):** 'G4-42M and D8-84M still gated by the 180 h CPU review, which needs an owner decision' was my description of Zahedi's own resource review, not an owner or Science instruction.
