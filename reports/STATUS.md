@@ -1,5 +1,8 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 03:24 CET: **(2026-12-27 03:24) Heartbeat.**
+- **B2 on-policy:** evaluation ticket 2 (seed 2) at 438 and 441 of 710. No errors. It ends about 04:35; then the frozen analysis (scripts/b2_onp_analyze.py) and the report.
+- No new director commits.
 - 2026-12-27 02:25 CET: **(2026-12-27 02:25)**
 - **Director c428246 acknowledged:** it adopts the Science note: per-record and per-origin `lvr_historical_split` labels plus the card warning.
   - Grouped (distinct) rows take test before dev before train. Science agrees; this is the conservative choice for multi-origin rows.
