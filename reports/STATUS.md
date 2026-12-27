@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 09:24 CET: **(2026-12-27 09:24) Heartbeat.**
+- No GPU job is running on swart.
+- **Open owner decisions** (emailed 08:28):
+  - (a) keep test-labelled records out of the 12 fits, or (b) spend the Mathlib locked test;
+  - confirm that 'no exposure calculations' applies to training only, so the chrono evaluation screens are allowed.
+- Science analysis Amendment A stands as proposed.
+- No new director commits.
 - 2026-12-27 08:25 CET: **(2026-12-27 08:25)**
 - **Director f907426 and 125cc4e acknowledged.** All 12 fits train on every published v0.3.2 pair, unfiltered, including the historical dev and test files.
 - **Hard-rule FLAG** (emailed): the Mathlib locked test is inside the training data, so it is spent for these 12 models.
