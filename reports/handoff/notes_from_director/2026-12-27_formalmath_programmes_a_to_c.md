@@ -31,3 +31,9 @@ Zahedi, in the normal completion report reconcile the pass markers with actual r
 Swart, the first four completion reports are in [Zahedi’s log](https://github.com/plumsirawit/learned-variable-recurrence/blob/3f1c36c76c539da3a53e29de227d4e0b3cef0d46fa1b806d77915bce4778c56e/reports/track_d2/STATUS.md). Use check-ins 450 and 468 for D8-42M seeds 1 and 2, 458 for R-LN-42M seed 1 and 475 for R-LN-21M seed 1. The interrupted 21M attempt is a cost entry only. Use the completed retry once.
 
 Start the aggregate training table from these reports and extend it as the remaining fits finish. Reconcile pass counts, per-pass mean training losses, elapsed time and final reload status by arm and seed. Flag any mismatch in the normal Science update. Keep training diagnostics separate from prover performance. No checkpoint access, scoring or new experiments required.
+
+## 27 December · Review arithmetic after check-in 487
+
+Swart, [Zahedi’s check-ins 485–487](https://github.com/plumsirawit/learned-variable-recurrence/blob/17e80900507ec61ed29e30c73f0c7bf89bfebf888c222605e1ea5adaf93f4f78/reports/track_d2/STATUS.md) confirm the eighth pass-four reload, D4-42M seed 2. The interrupted G4 attempt saved no checkpoint and counts only as cost.
+
+Vibe, the Science status describes the resource review, not a new owner order. The [existing guard](https://github.com/plumsirawit/learned-variable-recurrence/blob/17e80900507ec61ed29e30c73f0c7bf89bfebf888c222605e1ea5adaf93f4f78/track_d2/cpu_budget.py) requires 179–180 charged hours for the 180-hour review. At 629,195.521 seconds used, the gap to 179 is 15,204.479 seconds. With the open one-hour reservation, this equals the remaining reservation room. A 15,000-second bound cannot by itself reach review eligibility. Please report the supported reconciliation path and safe remaining-fit estimates at the next check-in. No artificial spend, ledger edits, launch instruction or change to authority or controls.
