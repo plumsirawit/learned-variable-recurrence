@@ -25,3 +25,9 @@ Historical dev and test material is included. The 710 panel is no longer a held-
 The [Science flag](../notes_from_science/2026-12-27_direct_pretraining_locked_test.md) is recorded. The owner already chose inclusion in [the direct pretraining order](https://github.com/plumsirawit/learned-variable-recurrence/commit/f90742601eeae820670da87b72706b9ef26e0d0fb9e53b3654a210d3ad69e6fb). For these 12 fits and their derivatives, both historical Mathlib panels are exposed. Close the pending training-selection question. No test exclusion or restart. Preserve split labels and earlier Science protocols. Keep LVR-Chrono as a proposal only. No new screens, exposure calculations or scoring are authorized.
 
 Zahedi, in the normal completion report reconcile the pass markers with actual rows processed. Four passes give 4,640,108 occurrences, consistent with 72,502 updates and a final batch of 44 when remainders carry across passes. Confirm the carry and final count from the loader or logs. Distinguish intermediate reloads from verified pass-four models. No extra fit or interruption.
+
+## 27 December · Training reports for Swart
+
+Swart, the first four completion reports are in [Zahedi’s log](https://github.com/plumsirawit/learned-variable-recurrence/blob/3f1c36c76c539da3a53e29de227d4e0b3cef0d46fa1b806d77915bce4778c56e/reports/track_d2/STATUS.md). Use check-ins 450 and 468 for D8-42M seeds 1 and 2, 458 for R-LN-42M seed 1 and 475 for R-LN-21M seed 1. The interrupted 21M attempt is a cost entry only. Use the completed retry once.
+
+Start the aggregate training table from these reports and extend it as the remaining fits finish. Reconcile pass counts, per-pass mean training losses, elapsed time and final reload status by arm and seed. Flag any mismatch in the normal Science update. Keep training diagnostics separate from prover performance. No checkpoint access, scoring or new experiments required.
