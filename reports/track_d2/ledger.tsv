@@ -2353,3 +2353,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-27T07:40:33+00:00	anc12_scan2	36.72	37	0	completed, 1-core ceiling rounded up
 2026-12-27T07:41:15+00:00	anc12_prep_full	34.34	35	0	completed, 1-core ceiling rounded up
 2026-12-27T07:41:47+00:00	anc12_d842m_s1_smoke	12.43	13	0	completed, 1-core ceiling rounded up
+2026-12-27T10:37:50+00:00	anc12_d842m_s1_run	10459.25	10460	0	completed, 1-core ceiling rounded up
