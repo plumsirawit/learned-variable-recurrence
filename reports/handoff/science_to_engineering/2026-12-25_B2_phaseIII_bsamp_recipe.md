@@ -47,7 +47,7 @@ The gain is positive in all 7 size × seed cells.
 - **One round, off-policy.**
   - The positives were collected once, by the 5M D4 policy, from historical Mathlib training theorems (about 19% of
     10,631 got a verified proof).
-  - Iterated or on-policy collection is untested.
+  - On-policy collection (positives from the 42M model's own search, same pool and budget) was tested 27 Dec: B-onp − B-samp −2.5 [−9.0, +4.0], frozen verdict "worse" (B2_onpolicy_report.md). Keep the off-policy 5M positives. Iterated collection or larger collection budgets remain untested.
 - **(Narrowed 26 Dec by Phase IIb:** on a clean 42M base the beyond-U gain is +5.5 [2.0, 9.5], so B-samp also extends reach there. That rests on 2 seeds. The text below describes 5M, 10M and the over-trained 42M.)
 - **Gains are mostly inside the reach of the symbolic tool and the A0 model** (beyond-U +1 to +3 solves of 710).
   - The recipe **sharpens what search nearly finds**; there is no evidence that it extends reach.

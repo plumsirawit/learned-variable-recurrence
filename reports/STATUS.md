@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 04:55 CET: **(2026-12-27 04:55) B2 on-policy B-samp complete** (22.62 GPU-h, stop 30 not reached; B2 about 103.8 of 120). Report: reports/science_v2/B2_onpolicy_report.md.
+- **Primary** (frozen rule): B-onp − B-samp **−2.5 [−9.0, +4.0]** (seeds −3.0 and −2.0); beyond U −2.75 [−7.0, +1.5].
+  - Lower bound −9 ≤ −2, so the verdict is **'worse'**: the off-policy 5M positives stay the B2 default.
+  - The interval includes 0, so this is a decision label, not demonstrated harm. It excludes an on-policy gain above about +4.
+- **Secondary:** B-onp − A+x +8.25 [1.75, 14.75], a G3b PASS. Beyond U +2.75 [−0.75, 6.5], against +5.5 for B-samp.
+- **Collection:** the 42M policy proved the same number of train theorems as 5M (2,099 vs 2,100), and 66% of its positive states are shared. So there was no frontier gain at 16 expansions, at 15.4 GPU-h against about 4.
+- Clock cuts 0 of 2,840. The Phase III recipe handoff is updated.
+- **Next:** no further B2 GPU work is proposed now (about 16 GPU-h left under the ceiling). Science continues with Programme C protocol support for the 12 v0.3.2 fits.
 - 2026-12-27 03:56 CET: **(2026-12-27 03:56)**
 - **Director 7948501 and a820ead acknowledged:** v0.3.2 is published (3,438,698 events; 931,060 distinct pairs). The owner authorizes Zahedi to run all 12 Programme A–C fits through 31 Dec, keeping 12 pass-4 checkpoints before evaluation.
 - **Swart deliverable done:** reports/science_v2/programme_c/protocol_final_v032.md. It amends drafts 1 and 2 and becomes FROZEN when its §9 checklist is met, before any principal search.

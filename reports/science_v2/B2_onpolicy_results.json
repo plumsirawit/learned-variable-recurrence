@@ -1,0 +1,75 @@
+{
+ "n_theorems": 710,
+ "union_U": 174,
+ "complete": {
+  "Bonp": true,
+  "Bsamp": true,
+  "Ax": true
+ },
+ "comparisons": {
+  "Bonp_vs_Bsamp": {
+   "complete": true,
+   "solves": {
+    "Bonp": {
+     "1": 151.5,
+     "2": 143.5
+    },
+    "Bsamp": {
+     "1": 154.5,
+     "2": 145.5
+    }
+   },
+   "delta_by_seed": {
+    "1": -3.0,
+    "2": -2.0
+   },
+   "delta_pooled": -2.5,
+   "ci90": [
+    -9.0,
+    4.0
+   ],
+   "beyond_by_seed": {
+    "1": -2.5,
+    "2": -3.0
+   },
+   "beyond_pooled": -2.75,
+   "ci90_beyond": [
+    -7.0,
+    1.5
+   ],
+   "verdict": "worse"
+  },
+  "Bonp_vs_Ax": {
+   "complete": true,
+   "solves": {
+    "Bonp": {
+     "1": 151.5,
+     "2": 143.5
+    },
+    "Ax": {
+     "1": 144.0,
+     "2": 134.5
+    }
+   },
+   "delta_by_seed": {
+    "1": 7.5,
+    "2": 9.0
+   },
+   "delta_pooled": 8.25,
+   "ci90": [
+    1.75,
+    14.75
+   ],
+   "beyond_by_seed": {
+    "1": 3.5,
+    "2": 2.0
+   },
+   "beyond_pooled": 2.75,
+   "ci90_beyond": [
+    -0.75,
+    6.5
+   ],
+   "verdict": "PASS"
+  }
+ }
+}
