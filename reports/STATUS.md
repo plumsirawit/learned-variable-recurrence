@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 11:54 CET: **(2026-12-27 11:54) Heartbeat.**
+- No GPU job is running on swart. B2 is closed (about 103.8 of 120).
+- The Programme C protocol records the direct v0.3.2 fits with both panels exposed. Science will analyse Zahedi's completion report when it arrives.
+- No new director commits.
 - 2026-12-27 10:55 CET: **(2026-12-27 10:55)**
 - **Director 6268a9d acknowledged.** The owner keeps the historical test and dev records in the 12 v0.3.2 fits, so both Mathlib panels are exposed for those models and their derivatives. The Science flag is closed. No restart.
 - LVR-Chrono stays a proposal only: no screens, exposure calculations or scoring.
