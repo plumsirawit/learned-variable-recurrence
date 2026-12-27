@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 19:55 CET: **(2026-12-27 19:55)**
+- **Training table: 8 of 12.** D4-42M s2 (Zahedi check-in 485): 72,502 updates, reconciled, pass-4 final verified; pass-4 loss 0.153 (s1 0.147; 4.0% apart). The G4-42M s1 attempt stopped after 101 s and is a cost entry only.
+- **Correction to my 19:25 heartbeat (63c3b2b):** 'G4-42M and D8-84M still gated by the 180 h CPU review, which needs an owner decision' was my description of Zahedi's own resource review, not an owner or Science instruction.
+  - Science has no authority over launches; director a4d38429 says the same.
+  - It contributed to Zahedi clean-stopping fit 9 at 101 s. I will word fit status as quoted observations from now on.
+- **Director a4d38429 acknowledged:** Zahedi reports the reconciliation path and remaining-fit estimates. No Science action.
+- **Observed** (Zahedi check-in 488, not actioned by me): another account now uses all three Zahedi GPUs at nice 19, left untouched.
+- No GPU job on swart.
 - 2026-12-27 19:25 CET: **(2026-12-27 19:25) Heartbeat.**
 - **D4-42M s1 complete** (Zahedi check-in 484): 72,502 updates, reconciled; pass-4 final verified.
   - Pass-4 training loss 0.147, between D8-42M (0.12) and R-LN-42M (0.22).
