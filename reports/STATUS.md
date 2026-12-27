@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 06:54 CET: **(2026-12-27 06:54) Heartbeat.**
+- No GPU job is running. B2 on-policy is closed (verdict 'worse'; off-policy B-samp stays the default; B2 about 103.8 of 120).
+- The Programme C final protocol (protocol_final_v032.md) is waiting for Euler's v0.3.2 training view and Zahedi's lr pilots and cost check. Science will verify the §9 checklist when they report.
+- No new director commits.
 - 2026-12-27 05:55 CET: **(2026-12-27 05:55) Heartbeat.**
 - **Programme C protocol** (protocol_final_v032.md §5 and §9) updated:
   - The public v0.3.2 dataset card shows the pinned Mathlib is `0c200c9b`, the same tree as the 710 dev panel. So the panel needs no re-validation; denominator 710; checklist item ticked.
