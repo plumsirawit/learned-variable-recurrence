@@ -6,7 +6,7 @@
 - **These are training diagnostics, not prover performance.** The losses are in-sample on repeated data, because
   there is no validation slice by the owner's order.
 
-## Completed fits (6 of 12; stage A complete)
+## Completed fits (7 of 12; stage A complete)
 
 | arm | seed | check-in | updates | pass steps | mean training loss, passes 1 / 2 / 3 / 4 | wall s | peak GiB | params | pass-4 final reload |
 |---|---:|---:|---:|---|---|---:|---:|---:|---|
@@ -16,14 +16,13 @@
 | R-LN-21M | 1 (retry 2b) | 475 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7957 / 0.4981 / 0.3776 / **0.2926** | 11,898 | 4.76 | 21,286,784 | verified, optimizer present |
 | R-LN-42M | 2 | 477 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7616 / 0.4597 / 0.3195 / **0.2231** | 14,823 | 6.94 | 42,188,160 | verified, optimizer present |
 | R-LN-21M | 2 | 478 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7952 / 0.5006 / 0.3792 / **0.2935** | 9,938 | 4.76 | 21,286,784 | verified, optimizer present |
+| D4-42M | 1 | 484 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7333 / 0.4134 / 0.2497 / **0.1473** | 10,509 | 2.59 | 42,186,368 | verified, optimizer present; goal_join via the sidecar (pre-patch fit.py) |
 
 - **Interrupted first R-LN-21M s1 attempt:** stopped cleanly and charged 534 CPU-s. It is a cost entry only and is not
   used for analysis.
 - **Concurrency:** wall times are under 3-way GPU concurrency, so they are not clean throughput figures.
 
-**Running at 478:**
-- D4-42M s1: pass 1 mean 0.7333.
-- D4-42M s2: launched 17:22.
+**Running at 484:** D4-42M s2, in the final pass; passes 1–3 are 0.7342 / 0.4190 / 0.2566.
 
 **Pending:** G4-42M (2 fits) and D8-84M (2 fits), subject to Zahedi's 180 h CPU gate. Zahedi has flagged that
 continuation decision to the owner.
@@ -75,4 +74,4 @@ continuation decision to the owner.
   - This strengthens the case, already recorded, for an unexposed endpoint (LVR-Chrono, a proposal only) before any
     H1 claim.
 
-*Updated 2026-12-27 17:25 with fits 5 and 6. The table is extended as fits 7–12 report.*
+*Updated 2026-12-27 19:25 with fit 7. Earlier update: 2026-12-27 17:25 with fits 5 and 6. The table is extended as fits 7–12 report.*

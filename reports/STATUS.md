@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 19:25 CET: **(2026-12-27 19:25) Heartbeat.**
+- **D4-42M s1 complete** (Zahedi check-in 484): 72,502 updates, reconciled; pass-4 final verified.
+  - Pass-4 training loss 0.147, between D8-42M (0.12) and R-LN-42M (0.22).
+  - Its checkpoint predates the fit.py patch, so goal_join is covered by the encoder sidecar.
+- **7 of 12.** D4-42M s2 is in its final pass. G4-42M and D8-84M are still gated by Zahedi's 180 h CPU review, which needs an owner decision.
+- No GPU job on swart; no new director commits.
 - 2026-12-27 18:24 CET: **(2026-12-27 18:24) Heartbeat.**
 - **Zahedi check-in 480:** the multi-goal join string is newline (U+000A), now stored as sidecar metadata with the checkpoints. Science's evaluation requirement is met; the table is updated.
 - **Fits:** D4-42M s1 and s2 are running (s2 pass 1 = 0.734, matching s1's 0.733). Still 6 of 12 complete.
