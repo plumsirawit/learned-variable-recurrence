@@ -1,4 +1,4 @@
-"""Cumulative zahedi ledger and review gate for new D2, E and F CPU work."""
+"""Cumulative Zahedi CPU cap and non-blocking reports for new D2, E and F CPU work."""
 
 from contextlib import contextmanager
 import csv
@@ -17,12 +17,11 @@ from .guard import ROOT, CUTOFF, check
 REPORTS = Path(__file__).resolve().parents[1] / "reports/track_d2"
 LEDGER = REPORTS / "ledger.tsv"
 REVIEWS = REPORTS / "cpu_reviews.json"
-# Owner amendment 24 December 2026 ~18:35 CET (in-session, option (a)): base
-# ceiling raised 220 -> 296 h so ~150 h remains (used 145.09 h at amendment).
-# Milestone review gates preserved; final ceiling 296 h. More on request.
-BASE_LIMIT = 296
-LIMIT = 296
-MILESTONES = (140, 180, 220, 260, 296)
+# 27 Dec 2026, director 0203ad6: only the cumulative cap limits CPU hours.
+# Older milestones remain in the accounting history as reporting reminders.
+LIMIT = 320
+BASE_LIMIT = LIMIT
+MILESTONES = (140, 180, 220, 260, 296, LIMIT)
 PREP_END = dt.datetime.fromisoformat("2026-12-24T23:59:00+01:00").timestamp()
 CORES = 128
 EO_LIMIT = 32 * 3600
@@ -31,7 +30,7 @@ EO_CORES = CORES
 
 def require(ok):
     if not ok:
-        raise ValueError("CPU budget or review gate")
+        raise ValueError("CPU budget or accounting integrity")
 
 
 def total(lines):
@@ -46,7 +45,7 @@ def total(lines):
     return used
 
 
-def state(ledger=LEDGER, reviews=REVIEWS):
+def accounting(ledger=LEDGER, reviews=REVIEWS):
     raw = ledger.read_bytes().splitlines(keepends=True)
     require(len(raw) >= 638 and raw[-1].endswith(b"\n"))
     policy = json.loads(reviews.read_bytes())
@@ -60,9 +59,17 @@ def state(ledger=LEDGER, reviews=REVIEWS):
         require(decision["hours"] == mark and 638 <= n <= len(raw))
         require(sha256(b"".join(raw[:n])).hexdigest() == decision["ledger_sha256"])
         at = total(line.decode() for line in raw[:n])
-        require(at / 3600 >= mark - 1 and at <= mark * 3600)
+        # The historical 140 h review was filed just before crossing.
+        # Later reports may be filed after a job crosses a milestone.
+        require(at >= (mark - 1 if mark == 140 else mark) * 3600)
         require(all(decision[k].strip() for k in ("cost", "coverage", "yield", "decision")))
-    return used, MILESTONES[min(len(done), len(MILESTONES) - 1)]
+    return used, MILESTONES[len(done):]
+
+
+def state(ledger=LEDGER, reviews=REVIEWS):
+    """Return charged seconds and the hard reservation ceiling in hours."""
+    used, _ = accounting(ledger, reviews)
+    return used, LIMIT
 
 
 def check_room(used, mark, seconds, cores, active=()):
@@ -70,7 +77,7 @@ def check_room(used, mark, seconds, cores, active=()):
     require(type(seconds) is int and seconds > 0 and type(cores) is int and 0 < cores <= CORES)
     require(all(0 < n <= CORES and s > 0 for n, s in active))
     require(sum(n for n, _ in active) + cores <= CORES)
-    require(used + sum(n * s for n, s in active) + seconds * cores <= mark * 3600)
+    require(used + sum(n * s for n, s in active) + seconds * cores <= LIMIT * 3600)
 
 
 def eo_rows():
@@ -153,13 +160,15 @@ def reserve(name, seconds, cores):
 
 
 if __name__ == "__main__":
-    used, mark = state()
+    used, pending = accounting()
     print(
         json.dumps(
             dict(
                 used_hours=float(used / 3600),
                 limit=LIMIT,
-                next_review=mark,
+                next_review=pending[0] if pending else None,
+                reports_due=[m for m in pending if used >= m * 3600],
+                reviews_block_launch=False,
                 remaining_hours=float(LIMIT - used / 3600),
             )
         )

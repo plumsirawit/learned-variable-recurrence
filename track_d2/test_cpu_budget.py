@@ -5,15 +5,60 @@ from . import cpu_budget as budget
 
 class BudgetTest(unittest.TestCase):
     def test_cap_and_boundaries(self):
-        self.assertEqual(budget.MILESTONES, (140, 180, 220, 260, 280))
-        for mark in budget.MILESTONES:
-            budget.check_room(mark * 3600 - 4, mark, 1, 4)
-            with self.assertRaises(ValueError):
-                budget.check_room(mark * 3600 - 3, mark, 1, 4)
+        self.assertEqual(budget.LIMIT, 320)
+        self.assertEqual(budget.MILESTONES, (140, 180, 220, 260, 296, 320))
+        for mark in budget.MILESTONES[:-1]:
+            budget.check_room(mark * 3600 - 3, mark, 1, 4)
+        budget.check_room(320 * 3600 - 4, 320, 1, 4)
+        with self.assertRaises(ValueError):
+            budget.check_room(320 * 3600 - 3, 320, 1, 4)
         with self.assertRaises(ValueError):
             budget.check_room(0, 270, 1, 1)
 
-    def test_ringfence(self):
+    def test_parallel_fits_and_validity(self):
+        # Existing fit holds all but a fraction of a second up to 180 h.
+        used = Decimal("632795.521")
+        active = [(1, 15204), (1, 15204), (1, 26000)]
+        budget.check_room(used, 320, 600, 1, active)
+        with self.assertRaises(ValueError):
+            budget.check_room(320 * 3600 - 600, 320, 600, 1, active)
+
+    def test_delayed_review(self):
+        import hashlib
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as tmp:
+            ledger = Path(tmp) / "ledger"
+            reviews = Path(tmp) / "reviews"
+            policy = json.loads(budget.REVIEWS.read_text())
+            # Keep the original 140 h prefix. Test reporting after crossing 180.
+            policy["reviews"] = policy["reviews"][:1]
+            rows = budget.LEDGER.read_bytes().splitlines(keepends=True)
+            rows = rows[:policy["reviews"][0]["ledger_lines"]]
+            rows.append(b"day\ttest\t151200\t151200\t0\tdone\n")
+            ledger.write_bytes(b"".join(rows))
+            reviews.write_text(json.dumps(policy))
+            used, limit = budget.state(ledger, reviews)
+            self.assertGreater(used, 180 * 3600)
+            self.assertEqual(limit, 320)
+            self.assertEqual(budget.accounting(ledger, reviews)[1][0], 180)
+            policy["reviews"].append(dict(
+                hours=180, ledger_lines=len(rows),
+                ledger_sha256=hashlib.sha256(ledger.read_bytes()).hexdigest(),
+                cost="test", coverage="test", decision="continue"
+            ))
+            report = policy["reviews"][-1]
+            report["yield"] = "test"
+            reviews.write_text(json.dumps(policy))
+            self.assertEqual(budget.accounting(ledger, reviews)[1][0], 220)
+            self.assertEqual(budget.state(ledger, reviews), (used, 320))
+            ledger.write_bytes(ledger.read_bytes().replace(b"day\ttest", b"day\tedit"))
+            with self.assertRaises(ValueError):
+                budget.state(ledger, reviews)
+
+    def test_preparation_deadline(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
         from unittest.mock import patch
@@ -21,12 +66,13 @@ class BudgetTest(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             with patch.multiple(budget, ROOT=root, LEDGER=root / "ledger", CUTOFF=10**11), \
-                    patch.object(budget, "check"), patch.object(budget, "state", return_value=(220 * 3600, 260)), \
+                    patch.object(budget, "check"), patch.object(budget, "state", return_value=(296 * 3600, 320)), \
                     patch.object(budget.os, "sched_getaffinity", return_value={1}), \
                     patch.object(budget.time, "time", return_value=budget.PREP_END - 10):
-                for task, seconds in [("other", 1), ("pc_late", 10)]:
-                    with self.assertRaises(ValueError), budget.reserve(task, seconds, 1):
-                        self.fail()
+                with self.assertRaises(ValueError), budget.reserve("pc_late", 10, 1):
+                    self.fail()
+                with budget.reserve("other", 1, 1):
+                    pass
                 with budget.reserve("pc_test", 9, 1):
                     pass
 
@@ -36,7 +82,7 @@ class BudgetTest(unittest.TestCase):
         budget.check_room(0, 140, 120, 8, [(120, 1)])
         with self.assertRaises(ValueError):
             budget.check_room(0, 140, 1, 129)
-        for used, active in [(0, [(121, 1)]), (140 * 3600 - 960, [(1, 1)])]:
+        for used, active in [(0, [(121, 1)]), (320 * 3600 - 960, [(1, 1)])]:
             with self.assertRaises(ValueError):
                 budget.check_room(used, 140, 120, 8, active)
 
