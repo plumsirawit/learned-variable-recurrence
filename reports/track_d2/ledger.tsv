@@ -2356,3 +2356,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-27T10:37:50+00:00	anc12_d842m_s1_run	10459.25	10460	0	completed, 1-core ceiling rounded up
 2026-12-27T11:50:47+00:00	anc12_rln42m_s1_run	14834.39	14835	0	completed, 1-core ceiling rounded up
 2026-12-27T11:59:44+00:00	anc12_rln21m_s1_run	533.45	534	0	failed, 1-core ceiling rounded up
+2026-12-27T13:33:00+00:00	anc12_d842m_s2_run	10457.76	10458	0	completed, 1-core ceiling rounded up
