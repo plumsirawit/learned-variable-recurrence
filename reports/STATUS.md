@@ -1,5 +1,17 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 16:55 CET: **(2026-12-27 16:55)**
+- **Director 3838e0cd acknowledged.** New table: reports/science_v2/programme_c/v032_training_table.md, from Zahedi's check-ins 450, 458, 468 and 475. Aggregates only.
+- **4 of 12 complete:** D8-42M s1 and s2, R-LN-42M s1, R-LN-21M s1 (retry 2b; the interrupted attempt is a cost entry only).
+  - All have 72,502 updates; carry 27→54→17→44 recomputed and matching; pass markers identical.
+  - Pass-4 finals reload-verified with optimizer state.
+  - All arms are consistently 2 embedding rows below arms.json, so one shared encoder.
+  - **No mismatches.**
+- **Pass-4 mean training loss:** D8-42M 0.126 and 0.123 (seeds agree within 2.5%); R-LN-42M 0.221; R-LN-21M 0.293.
+  - These are in-sample on repeated data (no validation slice). They measure fit, not solving.
+  - D8 falls by a factor of 5.8 over the passes; R-LN-21M by 2.7.
+- **Clarification asked of Zahedi:** does 'vocab 431' include GSEP? (435 rows equals 431 + 4.) No effect on the contrasts.
+- **Science reading:** the arms differ strongly in fit, so H1 on the exposed 710 panel would mix memorization with generalization. This supports an unexposed endpoint before any H1 claim; Chrono stays a proposal.
 - 2026-12-27 15:54 CET: **(2026-12-27 15:54) Heartbeat.**
 - No GPU job is running on swart.
 - Waiting for Zahedi's v0.3.2 fit reports.
