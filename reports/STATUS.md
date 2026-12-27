@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 00:55 CET: **(2026-12-28 00:55) Heartbeat.**
+- **G4-42M s2 complete** (Zahedi check-in 518): 72,502 updates, reconciled; pass-4 final verified with goal_join.
+  - Pass-4 training loss 0.151 (s1 0.149; 1.3% apart). **Stages A and B are complete: 10 of 12.**
+- **Pass-4 training loss by arm** (mean of 2 seeds; in-sample, a diagnostic): D8-42M 0.125, D4-42M 0.150, G4-42M 0.150, R-LN-42M 0.222, R-LN-21M 0.293.
+- Zahedi reports D8-84M s1 (about 02:26) and s2 (about 05:25) running. Zahedi also filed its delegated 180 h CPU review.
+- No GPU job on swart; no new director commits.
 - 2026-12-27 23:55 CET: **(2026-12-27 23:55)**
 - **G4-42M s1 complete** (Zahedi check-in 511): 72,502 updates, reconciled; pass-4 final verified with goal_join stored.
   - Pass-4 training loss **0.149**, against the matched D4-42M at 0.147 and 0.153. So the structure mask makes no visible difference to in-sample fit (training diagnostic only; H4 is about solving).
