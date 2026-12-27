@@ -2363,3 +2363,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-27T18:14:15+00:00	anc12_d442m_s1_run	10508.66	10509	0	completed, 1-core ceiling rounded up
 2026-12-27T18:33:55+00:00	anc12_d442m_s2_run	7949.57	7950	0	completed, 1-core ceiling rounded up
 2026-12-27T18:36:50+00:00	anc12_g442m_s1_run	100.03	101	0	failed, 1-core ceiling rounded up
+2026-12-27T19:22:26+00:00	pilot03_d8_42m_run	0.00	3600	0	reconciled at full 3600 s bound per owner decision 2026-12-27 20:19 CET (conservative estimate; bound not measured time - job interrupted without closing receipt); verified inactive, no prior closing charge; append-only; pilot remains invalid
