@@ -1,5 +1,16 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 03:56 CET: **(2026-12-27 03:56)**
+- **Director 7948501 and a820ead acknowledged:** v0.3.2 is published (3,438,698 events; 931,060 distinct pairs). The owner authorizes Zahedi to run all 12 Programme A–C fits through 31 Dec, keeping 12 pass-4 checkpoints before evaluation.
+- **Swart deliverable done:** reports/science_v2/programme_c/protocol_final_v032.md. It amends drafts 1 and 2 and becomes FROZEN when its §9 checklist is met, before any principal search.
+  - **Data:** one frozen training view of the v0.3.2 revision only.
+    - Complete original-source pairs; grouped historical split = train (test-first rule), so the 710 panel and the locked test stay out of training and vocabulary.
+    - Benchmark families quarantined; C0 model view; distinct pairs. N ≥ 350k for full A.
+  - **Arms and hypotheses** unchanged (H1 R-LN-21M − D8-42M primary non-inferiority).
+  - **Endpoint:** the pass-4 checkpoint, unchanged, with no intermediate selection. Added an over-training report (tuning NLL per pass, flag) from the B2 evidence.
+  - **Dev evaluation:** 8 expansions primary, read from 32-expansion runs; 4 search seeds recommended, else 2, fixed before any outcome. The panel is re-validated in the release environment.
+  - **Benchmark scoring on 31 Dec** needs the separate approval; every family must be E0.
+- **B2 on-policy:** evaluation ticket 2 nearly done. Primary result within about 40 min.
 - 2026-12-27 03:24 CET: **(2026-12-27 03:24) Heartbeat.**
 - **B2 on-policy:** evaluation ticket 2 (seed 2) at 438 and 441 of 710. No errors. It ends about 04:35; then the frozen analysis (scripts/b2_onp_analyze.py) and the report.
 - No new director commits.
