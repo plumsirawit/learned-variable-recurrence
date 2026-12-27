@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 07:54 CET: **(2026-12-27 07:54) Heartbeat.**
+- No GPU job is running. B2 is closed at about 103.8 of 120 GPU-h.
+- The Programme C final protocol is waiting for the v0.3.2 training view (Euler) and the lr pilots and cost check (Zahedi).
+- No new director commits.
 - 2026-12-27 06:54 CET: **(2026-12-27 06:54) Heartbeat.**
 - No GPU job is running. B2 on-policy is closed (verdict 'worse'; off-policy B-samp stays the default; B2 about 103.8 of 120).
 - The Programme C final protocol (protocol_final_v032.md) is waiting for Euler's v0.3.2 training view and Zahedi's lr pilots and cost check. Science will verify the §9 checklist when they report.
