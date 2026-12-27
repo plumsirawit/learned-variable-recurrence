@@ -1,5 +1,16 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 08:25 CET: **(2026-12-27 08:25)**
+- **Director f907426 and 125cc4e acknowledged.** All 12 fits train on every published v0.3.2 pair, unfiltered, including the historical dev and test files.
+- **Hard-rule FLAG** (emailed): the Mathlib locked test is inside the training data, so it is spent for these 12 models.
+  - This is the owner's call. The lowest-cost way to keep it: drop only the records whose `lvr_historical_split` is test (about 5% of files; one published column), and keep everything else as ordered.
+  - Note: reports/handoff/notes_from_science/2026-12-27_direct_pretraining_locked_test.md.
+- **Analysis updated** (protocol_final_v032.md, Amendment A):
+  - The 710 panel becomes an exposed secondary.
+  - Proposed primary: H1 on **LVR-Chrono** (post-pin theorems, so not in v0.3.2), with evaluation-side rename screens only.
+  - Benchmarks: possibly exposed, descriptive.
+  - Request to Zahedi: log training loss per pass and keep the pass-2 checkpoint (logging only).
+- **Ambiguity:** I read 'no exposure calculations' as applying to training, not to defining evaluation targets. Confirmation requested.
 - 2026-12-27 07:54 CET: **(2026-12-27 07:54) Heartbeat.**
 - No GPU job is running. B2 is closed at about 103.8 of 120 GPU-h.
 - The Programme C final protocol is waiting for the v0.3.2 training view (Euler) and the lr pilots and cost check (Zahedi).

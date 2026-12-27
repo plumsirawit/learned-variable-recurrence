@@ -233,3 +233,23 @@ distinct-pair unit and the pass-4 endpoint.
 - [ ] Exposure labels for the 710 computed; E0 count reported (§5).
 - [ ] Number of search seeds and the clock fixed from the cost check (§5).
 - [ ] This document marked FROZEN, with the commit hash recorded in STATUS.md.
+
+## Amendment A (2026-12-27 08:25): analysis after direct v0.3.2 pretraining (director f907426, 125cc4e)
+
+- **Training:** as ordered in f907426.
+  - All 1,160,027 published pair occurrences, with no filter; lr 3e-4; batch 64; 4 passes; pass-4 checkpoints.
+  - §1 to §3 and the §9 training items of this protocol no longer govern training.
+- **Locked test:** the historical locked-test files are inside the training data, so for these 12 models the locked
+  test is **spent**.
+  - Flagged to the owner: notes_from_science/2026-12-27_direct_pretraining_locked_test.md, which gives a
+    one-column alternative.
+- **Endpoints, proposed** (to be frozen before any search):
+  - **Primary:** H1 on **LVR-Chrono** (post-pin targets).
+    - Evaluation-side screens: renames and copies of pin-era statements removed; tactic proofs only; statements must
+      elaborate with pre-target prerequisites.
+    - The panel is used only if n ≥ 400; otherwise it is descriptive.
+  - **Secondary, labelled exposed:** H1–H6 on the 710 dev panel, which measures in-distribution proving on seen
+    files.
+  - miniF2F and PutnamBench: possibly exposed, descriptive.
+- **Diagnostics:** training loss per pass and the pass-2 checkpoint (logging only). No validation NLL exists.
+- **Unchanged:** arms, contrasts, the Holm family, the 8-expansion primary budget, search seeds and verification.
