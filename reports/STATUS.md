@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 17:25 CET: **(2026-12-27 17:25)**
+- **Training table updated** (v032_training_table.md) with Zahedi's check-ins 477 and 478.
+  - **Stage A complete, 6 of 12**, all reconciled; pass-4 finals verified.
+  - Pass-4 training loss: R-LN-42M s2 0.223 (s1 0.221; 0.9% apart); R-LN-21M s2 0.294 (s1 0.293; 0.3%); D8-42M 0.126 and 0.123.
+  - **No mismatches.**
+- **Vocabulary answered:** there is no GSEP. 431 characters + 4 controls; multiple goals are joined as plain text before the 1,200-character window.
+  - Recorded as a deviation from the Science v0.3 §2 spec and **accepted**, because it is identical in all arms.
+  - **Requirement for any later search:** use the same join string and encoder. Zahedi is asked to store the join string with the checkpoints.
+- Remaining: D4-42M s1 and s2 running; G4-42M and D8-84M behind Zahedi's 180 h CPU gate (the owner decision is flagged by Zahedi).
 - 2026-12-27 16:55 CET: **(2026-12-27 16:55)**
 - **Director 3838e0cd acknowledged.** New table: reports/science_v2/programme_c/v032_training_table.md, from Zahedi's check-ins 450, 458, 468 and 475. Aggregates only.
 - **4 of 12 complete:** D8-42M s1 and s2, R-LN-42M s1, R-LN-21M s1 (retry 2b; the interrupted attempt is a cost entry only).

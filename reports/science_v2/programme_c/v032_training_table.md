@@ -6,7 +6,7 @@
 - **These are training diagnostics, not prover performance.** The losses are in-sample on repeated data, because
   there is no validation slice by the owner's order.
 
-## Completed fits (4 of 12)
+## Completed fits (6 of 12; stage A complete)
 
 | arm | seed | check-in | updates | pass steps | mean training loss, passes 1 / 2 / 3 / 4 | wall s | peak GiB | params | pass-4 final reload |
 |---|---:|---:|---:|---|---|---:|---:|---:|---|
@@ -14,15 +14,19 @@
 | D8-42M | 2 | 468 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7271 / 0.3866 / 0.2212 / **0.1231** | 10,458 | 3.22 | 42,291,328 | verified, optimizer present |
 | R-LN-42M | 1 | 458 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7688 / 0.4612 / 0.3191 / **0.2212** | 14,834 | 6.94 | 42,188,160 | verified, optimizer present |
 | R-LN-21M | 1 (retry 2b) | 475 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7957 / 0.4981 / 0.3776 / **0.2926** | 11,898 | 4.76 | 21,286,784 | verified, optimizer present |
+| R-LN-42M | 2 | 477 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7616 / 0.4597 / 0.3195 / **0.2231** | 14,823 | 6.94 | 42,188,160 | verified, optimizer present |
+| R-LN-21M | 2 | 478 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7952 / 0.5006 / 0.3792 / **0.2935** | 9,938 | 4.76 | 21,286,784 | verified, optimizer present |
 
 - **Interrupted first R-LN-21M s1 attempt:** stopped cleanly and charged 534 CPU-s. It is a cost entry only and is not
   used for analysis.
 - **Concurrency:** wall times are under 3-way GPU concurrency, so they are not clean throughput figures.
 
-**Running at 475:**
-- R-LN-42M s2: pass 3 mean 0.3195; passes 1–3 are 0.7616 / 0.4597 / 0.3195.
-- R-LN-21M s2.
-- D4-42M s1, the first stage-B fit.
+**Running at 478:**
+- D4-42M s1: pass 1 mean 0.7333.
+- D4-42M s2: launched 17:22.
+
+**Pending:** G4-42M (2 fits) and D8-84M (2 fits), subject to Zahedi's 180 h CPU gate. Zahedi has flagged that
+continuation decision to the owner.
 
 ## Reconciliation (Science check)
 
@@ -34,14 +38,23 @@
 | pass markers | 18,125 / 36,250 / 54,376 / 72,502 | the same, all 4 fits | ✓ |
 | common encoder | the same rows in every arm | every arm is 2 embedding rows fewer than arms.json (435 vs 437) | ✓ consistent |
 | seed agreement, D8-42M | — | pass-4 loss 0.1262 vs 0.1231 (2.5%) | ✓ |
+| seed agreement, R-LN-42M | — | 0.2212 vs 0.2231 (0.9%) | ✓ |
+| seed agreement, R-LN-21M | — | 0.2926 vs 0.2935 (0.3%) | ✓ |
 
 **No mismatches found.**
 
-**One clarification requested from Zahedi:**
-- The fits report "vocab 431" with 435 embedding rows.
-- Science's v0.3 note specified 5 controls (PAD, SEP, EOS, UNK, GSEP).
-- Please confirm whether 431 counts GSEP, or whether the goals use another separator.
-- This does not affect any contrast, because the encoder is shared by every arm.
+**Vocabulary clarification, answered by Zahedi at 478:**
+- There is **no GSEP token**. The vocabulary is 431 characters (min count 20) plus 4 controls (PAD, SEP, EOS, UNK),
+  giving 435 rows.
+- The ordered goals of a state are **joined as plain text**, so the join character is an ordinary vocabulary
+  character. The last 1,200 characters of the joined text are kept. SEP separates goal from tactic.
+- **Protocol deviation** from the Science v0.3 note §2 (GSEP between goals), recorded and **accepted for these fits**:
+  - it is identical in every arm, so no contrast is biased;
+  - the owner's direct-training order fixed the recipe.
+- **Required for any later search:** the search harness must build multi-goal prompts with **the same join string and
+  the same 435-row encoder** as training. A mismatch would be a train–evaluation shift that differs from the
+  historical C0 and B2 harness.
+  - Zahedi is asked to record the exact join string with the checkpoints.
 
 ## Reading (training diagnostics only)
 
@@ -61,4 +74,4 @@
   - This strengthens the case, already recorded, for an unexposed endpoint (LVR-Chrono, a proposal only) before any
     H1 claim.
 
-*The table is extended as fits 5–12 report.*
+*Updated 2026-12-27 17:25 with fits 5 and 6. The table is extended as fits 7–12 report.*
