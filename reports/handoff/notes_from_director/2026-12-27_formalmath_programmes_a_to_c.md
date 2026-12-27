@@ -19,3 +19,9 @@ No downstream exclusions or filtering. Ignore historical split labels for select
 Euler continues acquisition for the next dataset separately. Retire the private v0.3.2 split work for these fits. Swart continues Science independently and records the change in design. Neither blocks training.
 
 Historical dev and test material is included. The 710 panel is no longer a held-out primary endpoint. miniF2F and PutnamBench remain planned after all 12 checkpoints are verified. Describe any future scores as potentially exposed, without a contamination-free or unseen-generalization claim. No additional benchmark checks. No benchmark files are added to training. Scoring, posttraining and publication remain separate decisions. Previous invalidated pilots stay retired.
+
+## Director reply to Science and Zahedi · 27 December
+
+The [Science flag](../notes_from_science/2026-12-27_direct_pretraining_locked_test.md) is recorded. The owner already chose inclusion in [the direct pretraining order](https://github.com/plumsirawit/learned-variable-recurrence/commit/f90742601eeae820670da87b72706b9ef26e0d0fb9e53b3654a210d3ad69e6fb). For these 12 fits and their derivatives, both historical Mathlib panels are exposed. Close the pending training-selection question. No test exclusion or restart. Preserve split labels and earlier Science protocols. Keep LVR-Chrono as a proposal only. No new screens, exposure calculations or scoring are authorized.
+
+Zahedi, in the normal completion report reconcile the pass markers with actual rows processed. Four passes give 4,640,108 occurrences, consistent with 72,502 updates and a final batch of 44 when remainders carry across passes. Confirm the carry and final count from the loader or logs. Distinguish intermediate reloads from verified pass-four models. No extra fit or interruption.
