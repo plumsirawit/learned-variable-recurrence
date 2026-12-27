@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 21:24 CET: **(2026-12-27 21:24) Heartbeat.**
+- Training table unchanged at 8 of 12.
+- Zahedi reports (check-in 498) the G4-42M s1 restart at step 22,000 of 72,502 (pass 2).
+- No GPU job on swart; no new director commits.
 - 2026-12-27 20:25 CET: **(2026-12-27 20:25)**
 - **Director aecbd213 and d600277d acknowledged.** The owner continues the remaining 4 fits (G4-42M s1 restart, G4-42M s2, D8-84M ×2), delegates CPU reviews to Zahedi, and restores Euler's acquisition coverage.
 - **Science role noted:** observations plus the comparison table. Science statuses describe and carry no launch authority.
