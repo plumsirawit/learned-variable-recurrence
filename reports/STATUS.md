@@ -1,5 +1,9 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-27 23:25 CET: **(2026-12-27 23:25) Heartbeat.**
+- Training table unchanged at 8 of 12.
+- Zahedi reports (check-in 510): G4-42M s1 at step 69,500 of 72,502, completion about 23:32. Three fits are running on the three Zahedi GPUs.
+- No GPU job on swart; no new director commits.
 - 2026-12-27 22:25 CET: **(2026-12-27 22:25) Heartbeat.**
 - **Director 0203ad6a acknowledged:** all three Zahedi GPUs go to the remaining Programme C fits. No Science action.
 - **Zahedi reports** (check-in 504): 3 fits running, including D8-84M s1 (calibrated at 0.2145 s per step, about 15.5k s projected).
