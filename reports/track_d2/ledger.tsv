@@ -2405,3 +2405,5 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-28T13:17:49+00:00	eval_drv_t18	34.28	35	0	completed, 1-core ceiling rounded up
 2026-12-28T13:18:28+00:00	eval_drv_t19	38.61	39	0	completed, 1-core ceiling rounded up
 2026-12-28T13:22:34+00:00	eval_handoff_c	5.81	6	0	completed, 1-core ceiling rounded up
+2026-12-28T13:25:29+00:00	eval_handoff_c	4.80	5	0	completed, 1-core ceiling rounded up
+2026-12-28T13:25:31+00:00	eval_handoff_c	2.72	3	0	completed, 1-core ceiling rounded up
