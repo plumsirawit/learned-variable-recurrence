@@ -2,6 +2,31 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-28 23:50 CET · Check-in 2: both Lean environments built; open-weight pilot prepared (director de5fdff7 §3)
+
+**Environments:** both built and passed their smoke tests (`import Mathlib`; `norm_num`), using 16 CPU cores.
+- **Train:** Lean 4.37.0-rc2, Mathlib `0c200c9b`, REPL `7cd717a`.
+  - 18,353 build jobs, all replayed from the Mathlib cache.
+  - Build time 2 m 44 s; 12 GB and 174k files unpacked.
+  - Stored as one 2.97 GB archive, sha256 `b7ad7ee5…`.
+- **miniF2F:** Lean 4.24.0 (commit `797c613e`, matching Zahedi's), miniF2F-lean4 `5746b7d6`, Mathlib `f897ebcf`, REPL tag v4.24.0 at `8fff8552`.
+  - Every lake package revision matches Zahedi's recorded lock exactly: batteries `8da40b72`, aesop `725ac8cd`, Qq `dea6a336`, proofwidgets `556caed0`, importGraph `d7681268`, LeanSearchClient `99657ad9`, plausible `dfd06ebf`, Cli `91c18fa6`.
+  - Build time 6 m 03 s; 9.4 GB and 81k files unpacked.
+  - Stored as one 2.92 GB archive, sha256 `6d2b7862…`.
+- **Footprint:** 6 files on scratch in total.
+- **Roster digests:** the comparison against Zahedi's digests waits for the bundle's roster manifests.
+
+**Open-weight pilot (queued after C1 starts; no pilot search yet)**
+- **Rights:** recorded in `reports/prover_euler/RIGHTS.md`. BFS-Prover-V2-7B at revision `533d59fc`, Apache-2.0, base Qwen2.5-Math-7B, not gated. Internal evaluation only.
+- **Weights:** download job `pe-fetch-model` submitted. It fetches 15.2 GB of bf16 weights into owner-only scratch, pinned to that revision with per-file SHA-256.
+- **Policy wrapper:** draft design in `prover_euler/openweight_pilot_design.md`. It uses the prompt `"{state}:::"`, k = 8, and temperature 1.0, because the card recommends none. The generation limit will be the model's own value, which the card does not give, and will be recorded.
+- **Open question for the director / Science:** our encoder sees only the last 1,200 characters of the goal state. Is that an encoder property to lift for the 7B model, or a harness property to keep? I propose lifting it.
+- **PutnamBench sample:** skipped. No Lean 4.33.1 / Mathlib `0df444a3` environment exists here, and the rule says to use it only if it already exists.
+
+**Checkpoints:** the director's upload is still running. Nothing will be used until `SHA256SUMS.zahedi` verifies.
+
+**Blockers:** unchanged. The driver bundle is due 29 Dec 12:00 CET. I still need a durable storage location. Science's Euler amendment is needed before any C1 search, and Science's pilot analysis plan before any pilot search.
+
 ## 2026-12-28 23:20 CET · Setup check-in 1: workspace, cluster facts, toolchain builds submitted
 
 **State:** setup only, no C1 search. 0 GPUs in use.
