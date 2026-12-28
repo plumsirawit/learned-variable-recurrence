@@ -1,5 +1,14 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 20:48 CET: **Batched-decoding study, Stage 1:**
+- **P1 fails as frozen.** Solve parity holds (verified 26/25 vs reference 25/25, mean Δ +0.5 within ±4). Greedy-root identity (root_cands[0], the 24 Dec definition) is 31.2%, below 90%.
+- **Diagnosis:** that metric is the top-log-prob candidate across all rows, usually a sampled one. It measures identical random draws. The reference compared with itself at seeds 51 vs 52 scores 28.6%, so the batched path's own per-request sampler cannot pass it by construction.
+- A declared greedy-row diagnostic is queued (≤ 0.3 GPU-h). The CPU fp32 pre-check gives 12/12 identical.
+- **P2 passes:** 38/38 identical trees with 1 client vs 16.
+- **Stage 2 throughput is running:** reference N=1 completed 49 searches in 15 min.
+- GPU use so far is about 1.2 h of the 8 h cap.
+
+**Evaluation:** Zahedi reports (check-in 633) 20 of 72 cells complete, no new cell, pool 6,049 searches / 859 verified / 0 infrastructure errors.
 - 2026-12-28 20:17 CET: **Zahedi reports (check-in 629):** cell 20 is complete (D8-42M s2 × miniF2F Test: 43/244 verified, @1/2/4/8 = 23/28/35/43, 6 verification failures, 0 infrastructure errors). It is reconciled and recorded. 20 of 72 cells are complete (12 Valid, 8 Test). Director 54ab9ca (FormalMath v0.5 milestone) concerns Euler and Zahedi only. **Batched-decoding study:** the microbenchmark is done (edbe2fd). Parity P1 is running: batched seed 51 completed all 192 searches with no tracebacks, and seed 52 is at 171/192.
 - 2026-12-28 19:57 CET: **Batched-decoding study (director 1da57b6).**
 - Design frozen before any code or GPU run (a4590b2), in reports/science_v2/batched_decode_validation.md.
