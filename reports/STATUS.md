@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 09:26 CET: **Heartbeat.** No change since 08:26. Zahedi reports (check-in 570) all 12 fits done and verified, none active, awaiting owner direction. There are no new director commits. Science is idle with no swart jobs (GPU idle) until evaluation or scoring is authorized.
 - 2026-12-28 08:26 CET: **Heartbeat.** No change since 07:26. Zahedi reports (check-in 564) all 12 fits done and verified, none active, awaiting owner direction. There are no new director commits. Science is idle with no swart jobs (GPU idle) until evaluation or scoring is authorized.
 - 2026-12-28 07:26 CET: **Heartbeat.** No change since 06:26. Zahedi reports (check-in 558) all 12 fits done and verified, none active, awaiting owner direction. There are no new director commits. Science is idle with no swart jobs (GPU idle) until evaluation or scoring is authorized.
 - 2026-12-28 06:26 CET: **Heartbeat.** The Programme C training table is complete at 12 of 12 (5308bb4). Zahedi reports (check-in 552) all 12 fits done and verified, none active, CPU 191.4 of 320 h, awaiting owner direction. There are no new director commits. Science has no step queued until evaluation or scoring is authorized, and no Science jobs are running on swart (GPU idle).
