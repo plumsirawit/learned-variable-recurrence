@@ -51,7 +51,10 @@ with open(A.out, "a") as rf:
                            max_exp=8, k=8, clock_s=min(1800.0, remaining - 120.0),
                            tac_timeout=10.0)
         res = ts.run(t["text"], sample_seed=A.seed, rel=t["rel"], decl=t["decl"])
-        res.update(rel=t["rel"], checkpoint=A.label or os.path.basename(os.path.dirname(A.ckpt)),
+        fp = os.path.join(A.workdir, f"found_s{i}_{j}.json")       # written by TheoremSearch on a close
+        if os.path.exists(fp):
+            res["found"] = json.load(open(fp))                         # private: tactics + verified flag
+        res.update(rel=t["rel"], decl=t["decl"], checkpoint=A.label or os.path.basename(os.path.dirname(A.ckpt)),
                    search_seed=A.seed, shard=A.shard, host=os.uname().nodename)
         rf.write(json.dumps(res) + "\n"); rf.flush()
         done += 1; sol += res.get("solved_at") is not None; ver += bool(res.get("verified"))

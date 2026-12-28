@@ -2,6 +2,29 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 01:05 CET · Check-in 7: director c2b30a39 applied; replay prep reproduced exactly; fine-tune script and parity job
+
+*(Timestamp correction: the headers of check-ins 5 and 6 ran ahead of the clock. Both were written before 00:45 CET.)*
+
+- **Director c2b30a39:** the C1 target normalization is approved as proposed, and the harness files stay unchanged. Before any C1 search, the eligibility list, the reserve replacements and the pool size are recorded here. Science records the construction-only amendment.
+- **Replay stream reproduced exactly:**
+  - The bundle's `scan.py` and `prep.py` were run on the pinned pairs view. They executed unmodified, through `pe_run_anc12.py`: three path literals substituted and Zahedi's host CPU-ledger `reserve` replaced by a no-op.
+  - Both `stats.json` and `prep_stats_full.json` equal the bundle metadata on **every field except `wall_s`**: 1,160,027 rows, vocab 431 (435 embedding rows), 1,362,766 windows, 85,020,702 target tokens and 526,226,649 buffer ints.
+- **`prover_euler/pe_c1_finetune.py`** (new, per c2b30a39 §2):
+  - It reuses `fit.py`'s step semantics: row → window gather, sorts, micro-batches of 8, bf16 autocast, summed CE / labels, clip 1.0, AdamW resumed from the parent's pass-4 optimizer state, and the R-LN Poisson depth.
+  - The schedule is constant 3e-5 after a 100-step warmup, with U = 2,000.
+  - **Replay stream:** `order(n_rows, 9000 + 10·seed + round, 0)`. The student batch is 16 self + `S[64t : 64t+48]`; the control batch is `S[64t : 64t+64]`. Student and control share the depth RNG.
+  - Self pairs cycle through a seeded order, and the repetition count is reported.
+  - Divergence stop: the 100-step mean exceeds 2× the parent's pass-4 loss, or a loss is non-finite.
+- **Parity check:** GPU job `pe-c1-parity` is queued. Parents D8-42M s1 and R-LN-21M s1 (an R-LN parent exercises the depth path). On `fit.py`'s first pretraining batch, it compares a verbatim copy of `fit.py`'s step code with the fine-tune step: loss difference, max and relative update difference, at lr 3e-5 and 3e-7.
+- **`prover_euler/pe_c1_pairs.py`** (new):
+  - Applies the adaptive 1–3-of-4 filter.
+  - Re-renders the goals by replaying each verified proof in the unchanged driver, so the rendering matches the search.
+  - Records the pairs (goals before step i, tactic i), de-duplicated; round 2 takes the union with round 1.
+  - Reports the stated-proposition share (`have`/`suffices`/`obtain`) and replay mismatches.
+  - The launcher now keeps each closed proof's tactics in the private results; they used to sit only in the node-local workdir.
+- **Queue:** `pe-hwcmp` is still pending, now estimated for about **03:37 CET**, slipping from 03:20 and 04:05. `pe-c1-elig` (512 rows, CPU) is running.
+
 ## 2026-12-29 01:30 CET · Check-in 6: hardware-comparison reference received; C1 target construction needs a decision; fine-tune code to write
 
 - **Hardware comparison:**
