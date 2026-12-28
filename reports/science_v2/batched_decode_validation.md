@@ -95,3 +95,30 @@
 - Without graphs, one decoding step costs about 3.6 ms whatever the batch size up to 16 rows × requests (launch-bound). Batching 16 searches gives **13.4×** the tactic rate of one.
 - CUDA graphs remove most launch overhead: **4.8×** at N = 1, 1.7× at N = 16.
 - At N = 64 both converge near 600 tactics/s. Compute and attention over T_max now dominate, so the gain from graphs shrinks with N.
+
+## Stage 1 result (2026-12-28 20:48 CET): P1 FAILS as frozen; P2 passes
+
+**P1 (frozen b2-kvparity criterion), batched with 16 clients vs the 24 Dec kv-off reference, 192 theorems × seeds 51 and 52:**
+
+| | sd 51 | sd 52 | mean |
+|---|---:|---:|---:|
+| verified solves, reference (kv off) | 25 | 25 | 25.0 |
+| verified solves, batched | 26 | 25 | 25.5 |
+
+- **Solve parity holds:** mean Δ = **+0.5**, within ±4.
+- **Greedy-root identity fails:** `root_cands[0]` is identical on **120 / 384 = 31.2%** of theorem-runs, below the 90% threshold.
+- **Verdict under the frozen rule: P1 FAILS.** The criterion is not changed and the path is not recommended on the basis of this stage.
+
+**Diagnosis:**
+- **What the metric actually measures.** The 24 Dec analysis defines the greedy root as `root_cands[0]`, the top-log-prob candidate after de-duplication across all 8 rows. It is usually a sampled row, not the greedy row 0. The metric therefore measures whether two runs drew the *same random samples*. kv on vs off passed (94.8%) because both consumed the same global RNG stream.
+- **Reference against itself.** The batched path deliberately uses per-request Gumbel sampling, a different random stream, so that a search's samples do not depend on its batch-mates. The reference compared with **itself** at seeds 51 vs 52 gives **55 / 192 = 28.6%** on the same metric. The batched path (31.2%) is at the level of a change of sampling seed.
+- **Shared candidates.** 152 / 192 theorems share at least one root candidate between the reference and batched runs.
+- **Conclusion.** With a sampler that does not reproduce the reference RNG stream, the frozen operationalisation cannot pass. The failure reflects the sampler change, not a decoding error. Logit agreement (C1) and solve parity both hold.
+
+**Declared diagnostic** (not a re-test of P1): does the batched path reproduce the reference **greedy row** exactly? For all 200 panel root goals, k = 1 greedy decode via the reference `Policy.sample` vs the batched Engine (128 rows, 16 concurrent), on GPU bf16 (`scripts/bdec_greedy_diag.py`, gpucoord ticket bdec-greedydiag, ≤ 0.3 h). A CPU fp32 pre-check on 12 goals: **12 / 12 identical**. Plum decides whether a greedy-row criterion replaces root_cands[0] for any later adoption.
+
+**P2 (identical trees under per-search seeding), batched with 1 client vs 16 clients, seed 51:** **38 / 38 theorems identical** in solved flag, proof, expansions, root candidates and verification. **PASS.**
+
+**Search time per theorem** (only indicative; Stage 2 measures throughput properly):
+- batched with 16 clients: 20.7 s;
+- reference: 97.8 s, but with 40 processes sharing the card on 24 Dec, so the two are not comparable.
