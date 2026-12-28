@@ -2374,3 +2374,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-27T23:44:44+00:00	guard_test_after180	0.01	1	0	failed, 1-core ceiling rounded up
 2026-12-27T23:45:34+00:00	guard_test_after180b	0.12	1	0	completed, 1-core ceiling rounded up
 2026-12-28T01:31:43+00:00	anc12_d884m_s1_run1	15659.50	15660	0	completed, 1-core ceiling rounded up
+2026-12-28T04:08:18+00:00	anc12_d884m_s2_run1	20015.12	20016	0	completed, 1-core ceiling rounded up
