@@ -1,5 +1,18 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 01:23 CET: **(2026-12-28 01:23) Session paused at the owner's request.** The check-in timer is cancelled. No swart GPU or CPU jobs are running; the lvr-jobs tmux is idle and the gpucoord queue is empty.
+
+**State for the next session:**
+- **B2: closed** (about 103.8 of 120 GPU-h).
+  - On-policy verdict 'worse'; off-policy B-samp stays the default.
+  - Reports: B2_onpolicy_report.md, B2_phaseIIb_report.md.
+- **Programme C v0.3.2 fits:** 10 of 12 complete and reconciled in reports/science_v2/programme_c/v032_training_table.md.
+  - Zahedi reports D8-84M s1 due about 02:26 and s2 about 05:25 on 28 Dec. Their rows come from Zahedi's track-d2-zahedi STATUS.md.
+- **Protocol:** protocol_final_v032.md with Amendment A and its resolution.
+  - The 12 fits trained on all pairs, including the historical dev and test files, so every planned score is potentially exposed and descriptive. LVR-Chrono is a proposal only.
+  - Evaluation must use the 435-row encoder with newline goal join.
+- **Science statuses are descriptive only** (director aecbd213).
+- **Next Science steps:** finish the table at 12 of 12; then support the evaluation design if scoring is authorized.
 - 2026-12-28 00:55 CET: **(2026-12-28 00:55) Heartbeat.**
 - **G4-42M s2 complete** (Zahedi check-in 518): 72,502 updates, reconciled; pass-4 final verified with goal_join.
   - Pass-4 training loss 0.151 (s1 0.149; 1.3% apart). **Stages A and B are complete: 10 of 12.**
