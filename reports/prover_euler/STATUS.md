@@ -2,6 +2,36 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 00:35 CET · Check-in 5: driver bundle installed; roster digests all match; durable copies made; hardware comparison queued
+
+- **Driver bundle** (Zahedi check-in 651):
+  - The outer SHA-256 `7aa290c5…2b6bb` verifies.
+  - **36 / 36** inner files match `CONTENTS.md`.
+  - Unpacked in owner-only scratch, code only.
+- **Roster digests:** **all match** for miniF2F Valid and Test, reproduced in the Euler-built Lean 4.24.0 environment. The bundle's own `build_targets.build()` was run unmodified, with only its path globals overridden. Each of these matches the run manifest:
+  - repo head `5746b7d6`;
+  - 244 files per panel;
+  - the file-roster SHA-256;
+  - the lake-manifest SHA-256 `299e9b28…`;
+  - 244 target rows, all in tactic position;
+  - the target-list SHA-256 (`85aa9c56…` and `7dc2e155…`), which equals the bundled manifests.
+- **Durable storage** (director: project storage, owner-only `lvr-prover/`; about 380 GB was free under the math project quota):
+  - the 12 checkpoints, logs and encoder metadata as **one tarball**, re-extracted and verified 25 / 25 against `SHA256SUMS.zahedi`;
+  - the driver bundle, re-verified.
+  - That is 4 files in total. Result archives will follow as single tarballs.
+- **Python environment:** Python 3.12.12, torch **2.16.0+cu132** (matching Zahedi's 2.16.0+cu132), numpy 2.6.0, transformers 4.57.6 for the pilot only. Stored as one archive.
+- **Model code:** `track_d2/programme_c/model.py` and its imports (`scripts/train_tacgen.py`, `sampler.py`) are not in the bundle. They are exported read-only from `origin/track-d2-zahedi` at `b64fbd7a` with `git archive`; no checkout. The model's built-in parameter-count check binds this code to the checkpoints on load.
+- **Euler launcher** (`prover_euler/pe_search.py`, `jobs/minif2f_cell.sbatch`):
+  - It replaces only Zahedi's host-specific worker shell: the `/tmp` paths, the host CPU ledger and the `nvidia-smi` foreign-PID probe. Slurm gives an exclusive card, and the probe would signal-0 other users' processes.
+  - `search.py`, `driver_py.py`, `mktemp.py` and `eval_policy.py` are imported byte-for-byte and called with `multi_worker.py`'s arguments.
+  - Each job runs parallel searches on one RTX 4090.
+- **Discrepancy for Zahedi / the director (no harness change made):** the bundle's `search.py` has SHA-256 `2b00c34b…`, but `run_manifest.json` (written 28 Dec 13:19 UTC, "before first scored attempt") records `ffc11f9e…`. Please confirm that the bundled `search.py` is the version used for the 72 cells. The 50-target comparison below will show any behavioural difference.
+- **Hardware comparison:** queued as Slurm job `pe-hwcmp`, 1 GPU.
+  - Checkpoint D8-42M s1, miniF2F Valid, search seed 41.
+  - Fixed 50-target sample: the lowest `sha256("pe-hwcmp-v1|" + rel)`. The list digest is private.
+  - Aggregate agreement needs Zahedi's per-item outcomes for these 50. The full-panel check comes with parent re-scoring, where Zahedi's recorded D8-42M s1 score is 44 / 244.
+- **Pilot:** the director confirmed lifting the 1,200-character truncation. The pilot gets the full goal up to the model's 4,096-token context, and the limit used will be recorded. C1 is unchanged.
+
 ## 2026-12-29 00:20 CET · Check-in 4: checkpoints re-verified on Euler; replay data and pilot weights verified
 
 - **Checkpoints:** `sha256sum -c SHA256SUMS.zahedi`, run in a Slurm CPU job, gives **25 / 25 OK** (exit 0). That covers the 12 pass-4 `.pt` files, their run logs and `ENCODER_METADATA.json`. The directory is mode 700. This agrees with the director's 23:44 CET check on the receiving side.

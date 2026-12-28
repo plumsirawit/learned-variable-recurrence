@@ -17,7 +17,7 @@ Frozen protocol: director note de5fdff7 §3. This file covers only the policy wr
 - **Serving:** HF transformers in bf16 on one RTX 4090 (15.2 GB of weights) with batched `num_return_sequences=8`. A single GPU-resident policy serves many CPU-side search workers through the harness's existing policy interface.
 
 ## Open question for the director / Science (does not block preparation)
-- **State truncation.** Our encoder sees the last 1,200 characters of the rendered goal. The question is whether that truncation belongs to the harness (and so stays) or to our encoder (and so is lifted for the 7B model, like the 192 cap). Proposal: lift it, use the full rendered state up to the model's context length, and record the count of truncated states either way.
+- **State truncation.** Our encoder sees the last 1,200 characters of the rendered goal. The question is whether that truncation belongs to the harness (and so stays) or to our encoder (and so is lifted for the 7B model, like the 192 cap). Proposal: lift it, use the full rendered state up to the model's context length, and record the count of truncated states either way. **Director decision (29 Dec): lifted.** Give the full goal up to the model's own context limit (4,096 tokens minus the generation budget) and record the limit used.
 
 ## Budget plan
 - **Panel:** miniF2F Valid, 244 problems, seed 41.
