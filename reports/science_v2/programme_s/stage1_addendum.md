@@ -1,0 +1,81 @@
+# Programme S · Stage-1 addendum (checkpoints, Lean-call budget L, CPU projection)
+
+Frozen 2026-12-29 00:23 CET, before any stage-1 search. This completes prereg §2 and §5. No AND/OR (AO), AO-split or restart outcome exists. The only searches run so far are the CPU calibration below, which replicated an already-recorded B2 condition.
+
+## 1. Checkpoints (pinned)
+
+Three B2 Phase I B-samp checkpoints at 5M (D4, lr 1e-4, 3,000 fine-tune steps from `sv2c0_D4_lr0.001_s{1,2,3}`). Training seeds 1 and 2 are Phase I; seed 3 is the replication. All live under `/tmp/lvr-spongn/runs_b2/ft/`.
+
+| checkpoint | weights.pt sha256 |
+| --- | --- |
+| `p1_Bsamp_s1_lr0.0001` | `1f94aaa74c0eea61bbbbe9d928639f66fdb42341dd4cc2e1b1fee22ee0c115dc` |
+| `p1_Bsamp_s2_lr0.0001` | `c06508247b937f9d50c494d0781c1383d12c3c3629b748063250a8792dcb2ddd` |
+| `p1_Bsamp_s3_lr0.0001` | `a8b7e1972ffc1fb8de11c8795c3d9cbe6cb8a88a1110fa1b1f9c2b568e76592c` |
+
+All three share:
+- `heads.pt`: `7117027042aab4a971ae165a402520616fa63f0b13871a71421895358409db1b`;
+- `vocab.json`: `53456dbb1405f35f5e8a4e1cbe7be3fb27eb2cc7da9da72aa031db7f649fe957`.
+
+Every stage-1 job checks these hashes before it starts.
+
+## 2. Lean-call budget L
+
+**Definition.** A Lean call is one tactic execution in the REPL, counted as `stats.run + stats.replay_calls` in `m4_search.py`. Two things are not counted:
+- the final independent full-file verification, which is identical across arms;
+- cache hits in AO.
+
+**Source.** The six recorded B2 32-expansion runs of these checkpoints (seeds 11 and 12, 710 theorems each). Mean Lean calls per theorem were 163.3, 162.6, 157.7, 159.2, 157.0 and 157.4, a pooled mean of 159.5.
+
+**L = 160 Lean calls per theorem-search, as a hard cap.** It is checked before each call, with no expansion cap. The clock and tactic limits are unchanged from B2: 600 s and 10 s.
+
+**Arms at L, as in prereg §2:**
+- **S3:** the B2 search with only the cap changed.
+- **AO** and **AO-split:** the opt-in mode, with the cap counted over all nodes.
+- **Restarts:** 2 independent S3 runs of 80 calls each. The second uses sample seed + 1000. The theorem counts as solved if either run verifies.
+
+**Paired seeds:** sample seeds 11 and 12.
+
+## 3. CPU calibration (measured)
+
+**Method:**
+- B-samp s1, sample seed 11, at B2 settings (S3, 32 expansions).
+- Shards 0–3 and 4–7 of 32, run 4 in parallel.
+- Shards 4–7 ran in a `systemd-run --user --wait -p CPUAccounting=yes -p MemoryMax=96G` unit, which measures the REPL processes. `/usr/bin/time` under-counts them by about 3×.
+
+**Results:**
+- **Reproduction:** 200 of 200 theorems reproduce the recorded B2 outcome exactly: 41 solved, the same set.
+- **CPU:** shards 4–7 took 2,932.8 core-s for 124 theorem-searches, i.e. **23.6 core-s per theorem-search** at 180.7 mean calls (≈ 0.13 core-s per call).
+- **Memory:** peak 26.9 GB for 4 shards.
+
+**Cost of the calibration:** about 1.3 core-h, with shards 0–3 charged at the measured rate. GPU time was about 0.35 h of lock time.
+
+## 4. CPU projection, against the prereg budget
+
+**Remaining Programme S CPU:** 40 − 3.5 (stage 0) − 1.3 (calibration) ≈ **35 core-h**.
+
+At L = 160, a theorem-search costs ≈ 23.6 × 160 / 180.7 ≈ **21 core-s**. Solved theorems stop earlier, so this is an upper estimate.
+
+| scope | runs × 710 | core-h |
+| --- | ---: | ---: |
+| full design: 4 arms × 3 checkpoints × 2 seeds | 24 | ≈ 99 |
+| seed 11 only (prereg §2 fallback) | 12 | ≈ 50 |
+| seed 11, 3 checkpoints, S3 + AO + AO-split (no Restarts) | 9 | ≈ 37 |
+| seed 11, checkpoint s1 then s2, all 4 arms | 8 | ≈ 33 |
+
+**Projected GPU:** ≈ 0.37 GPU-h per 710-theorem run, from B2 tickets, so ≈ 8.9 GPU-h for the full design. This is within the 10 GPU-h cap.
+
+## 5. Rule applied
+
+The projection exceeds the remaining CPU even after the prereg §2 fallback to seed 11 only, so this is recorded as a deviation before any outcome. The decision is the director's:
+
+1. **Requested:** raise the Programme S CPU cap by 65 core-h, to 105 core-h in total, so the full design runs as preregistered. swart has the cores; this is a budget question only.
+2. **If not granted:**
+   - run seed 11 only, with all 4 arms;
+   - go checkpoint by checkpoint in the order s1, s2, s3, with the 4 arms interleaved per theorem so every completed checkpoint is fully paired;
+   - stop when the remaining CPU is reached, at a checkpoint boundary.
+
+   About 2 checkpoints would fit. Analysis then uses completed checkpoints only, and the two-stage bootstrap runs over the checkpoints available. A verdict on S1 with fewer than 3 checkpoints is labelled "reduced".
+
+**Before either branch:** the 50-theorem smoke run of AO (prereg §2 stop rule: at least 1% of expansions propose a stated lemma) costs about 0.3 core-h and runs within the current budget.
+
+**Prior information, not the stop rule.** In the recorded B2 runs at seed 11, 2.0–2.9% of root candidates are a stated `have` or `suffices`, and 5.2–5.9% are any of `have`, `suffices`, `obtain` or `show`.
