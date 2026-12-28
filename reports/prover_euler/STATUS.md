@@ -2,6 +2,32 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 01:30 CET · Check-in 6: hardware-comparison reference received; C1 target construction needs a decision; fine-tune code to write
+
+- **Hardware comparison:**
+  - Zahedi's per-item outcomes for the 50 targets were relayed privately; SHA-256 verified, and **50 / 50 rel names** match this sample. Zahedi's aggregate is solved 8 / 50, verified 7 / 50.
+  - Zahedi confirms that the bundled `search.py` (`2b00c34b…`) ran every scored cell; the manifest hash was one pre-launch edit out of date. **Closed.**
+  - The GPU job `pe-hwcmp` is still pending. Slurm estimates a start around 04:05 CET, because the cluster's capacity is reduced.
+- **C1 target construction (decision needed before any C1 search; proposal below):**
+  - **Problem:** the frozen `mktemp.py` expects a file that starts with plain `import` lines and ends with the target `theorem … := by sorry`. At the pin, **511 / 512** pool files use the module system (copyright block, `module`, `public import`, `@[expose] public section`). 176 targets use `lemma` and 33 carry modifiers or attributes on the declaration line. Unchanged, `mktemp` rejects essentially every target.
+  - **Proposal** (`prover_euler/pe_c1_targets.py`; harness files unchanged):
+    1. Keep the source verbatim up to the target.
+    2. Keep the target header through its own top-level `:= by` and replace the proof with `sorry`. Term proofs, `where` and pattern-matching proofs are shape-ineligible, as in the B2 harness v2 rule.
+    3. Drop everything after the target.
+    4. Normalise only the header and the target keyword:
+       - drop the leading comment block and the `module` line;
+       - map `public`/`meta` imports, and `import all`, to `import`, hoisted into one leading block;
+       - map `public section` to `section`;
+       - map `lemma` to `theorem`;
+       - drop modifiers on the target's own line.
+  - **Probe:** 459 / 512 rows pass the shape check (53 are not single top-level `by`). Of the first 40 shape-ok rows, **40 / 40** reach an initial goal state in the unchanged driver, with a median start-up of 2.6 s.
+  - **Eligibility pass:** the full pass over all 512 rows is running as a CPU job (no search). Primary ranks that fail are to be replaced by reserves in rank order, as the preregistration says. The replacement list is recorded before any search.
+- **Missing from the bundle:** a C1 fine-tune mode. `fit.py` is the pretraining launcher only (random init, warmup-cosine at 3e-4, four passes). C1 needs resume-from-checkpoint with optimizer state, constant lr 3e-5 with a 100-step warmup, U = 2,000 and 16 self + 48 replay pairs per batch, plus the replay-only control.
+  - Plan: a new `pe_c1_finetune.py` that reuses `fit.py`'s step code verbatim (window gather, bf16 autocast, summed CE / labels, clip 1.0, R-LN Poisson(2) depth) and changes only the batch composition and the schedule.
+  - Replay windows come from the bundle's `prep.py` run on the pinned pairs view, checked against `metadata/prep_stats_full.json`.
+  - Self-training pairs go through the same `prep.py` encoding, with goals re-rendered by replaying verified proofs in the driver.
+  - **Zahedi / director:** if a C1 fine-tune script already exists, please relay it instead.
+
 ## 2026-12-29 00:35 CET · Check-in 5: driver bundle installed; roster digests all match; durable copies made; hardware comparison queued
 
 - **Driver bundle** (Zahedi check-in 651):
