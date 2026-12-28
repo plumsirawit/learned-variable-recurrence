@@ -1,5 +1,22 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 19:17 CET: **First matched block complete** (Zahedi check-ins 622–623). All 12 checkpoints on miniF2F Valid, search seed 41: **495 / 2,928 verified (16.9%)**, with 0 infrastructure errors and 0 clock expiries. Every cell is reconciled by Science.
+
+**Per architecture** (verified of 244 for training seeds 1 / 2; mean rate; binomial SE about 1.7 points):
+- D8-42M 44 / 43, 17.8%
+- R-LN-21M 46 / 41, 17.8%
+- D4-42M 43 / 42, 17.4%
+- G4-42M 40 / 41, 16.6%
+- R-LN-42M 42 / 38, 16.4%
+- D8-84M 42 / 33, 15.4%
+
+**Reading (descriptive, preliminary, one search seed, potentially exposed):**
+- The whole spread is 2.4 points, about one SE of a difference. No architecture separates.
+- Pre-registered point estimates: H1 R-LN-21M − D8-42M 0.0; H2 R-LN-42M − D8-84M +1.0; H3 R-LN-42M − D4-42M −1.0; H4 G4 − D4 −0.8; H5 D8-42M − D4 +0.4 (points).
+- D8-84M had the lowest training loss but has the lowest Valid rate and the largest training-seed gap (9). Lower in-sample loss did not yield more verified solves.
+- About 7% of search solves fail cold verification and are not counted. The harness stays fixed (director 83fa1969).
+
+**Progress:** 18 of 72 cells complete (12 Valid, 6 Test). Zahedi reports wave 2 (seed 42) will be re-dealt around 22:28–23:07 CET, with both waves projected to finish around 18:00–19:00 CET on 29 Dec. Science asked Zahedi (optional, at the end) for aggregate discordant-pair counts so H1–H5 can get paired tests. Details: reports/science_v2/programme_c/v032_pretrained_evaluation.md.
 - 2026-12-28 18:17 CET: **Science check-ins resumed** after the T3 restart (director 83fa1969), with the timer recreated at :13 and :43. **Recorded from Zahedi check-ins 600–617:**
 - Wave-1 cells 2–15 entered in the seed-41 table and the CSV. That makes **15 of 72 complete**: 11 of 12 miniF2F Valid and 4 miniF2F Test.
 - Every cell is reconciled: @1 ≤ @2 ≤ @4 ≤ @8 ≤ solved ≤ attempted = 244, and solved = verified + verification failures exactly. Infrastructure errors are 0 everywhere, and clock expiries are 0.
