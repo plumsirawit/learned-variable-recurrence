@@ -1,5 +1,13 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 22:17 CET: **Zahedi reports (check-in 641):** cell 22 is complete (D8-84M s2 × miniF2F Test: 35/244 verified (14.3%), 7 verification failures, 0 infrastructure errors). It is reconciled and recorded. 22 of 72 cells are complete (12 Valid, 10 Test). Zahedi reports the pool will be reduced at bound expiry to stay within 400 CPU-h (check-in 642).
+
+**New director notes for Science:**
+- 1c66cb8: Programme S, recursive lemma proposal. Preregistration, then stage 0 measurement (CPU, ≤ 30 core-h with amendment 1f5600a), stage 1 AND/OR search and stage 2 synthetic test on swart.
+- 8925c12 and 0a1f986: preregister follow-up A (32-expansion extension) and C1 (expert iteration, C2 outlined), fix the training-target pool, and write the Zahedi handoff by 29 Dec 18:00. Item D (teacher-scaffold pilot) is also included.
+- The lexer retrain and learning-rate ablation are postponed; no draft existed.
+
+Science is starting the A and C1 preregistrations first. The batched-decoding Stage 2 continues on swart.
 - 2026-12-28 21:17 CET: **Zahedi reports (check-in 634):** cell 21 is complete (D8-84M s1 × miniF2F Test: 32/244 verified (13.1%), @1/2/4/8 = 17/22/26/32, 2 verification failures, 0 infrastructure errors). It is reconciled and recorded. 21 of 72 cells are complete (12 Valid, 9 Test). The first PutnamBench search solves appeared: 2 of 822 attempted, both rejected by cold verification, so 0 verified so far. **Batched-decoding Stage 2** is running; partial windows are not reported until all N are done.
 - 2026-12-28 20:48 CET: **Batched-decoding study, Stage 1:**
 - **P1 fails as frozen.** Solve parity holds (verified 26/25 vs reference 25/25, mean Δ +0.5 within ±4). Greedy-root identity (root_cands[0], the 24 Dec definition) is 31.2%, below 90%.
