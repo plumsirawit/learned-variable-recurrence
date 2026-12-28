@@ -6,7 +6,7 @@ cd /home/c/spongn/Documents/learned-variable-recurrence
 PY=/tmp/lvr-spongn/venv/bin/python; O=/tmp/lvr-spongn/bdec; mkdir -p $O
 P=/tmp/lvr-spongn/runs_m4/sv2c0_D4_lr0.001_s1; PANEL=/tmp/lvr-spongn/runs_b2/extract_main/sel_panel2.jsonl
 STAGE=$1
-declare -A HOURS=([bench]=0.5 [parity]=3.0 [thru]=2.0)
+declare -A HOURS=([bench]=0.5 [parity]=3.0 [thru]=2.6)
 if [ "$2" != inner ]; then
   exec $PY /tmp/lvr-spongn/coordination/gpucoord.py run --agent claude --sentinel-dir $PWD --name bdec-$STAGE --hours ${HOURS[$STAGE]} -- bash scripts/bdec_gpu.sh $STAGE inner
 fi
@@ -47,9 +47,10 @@ if [ $STAGE = thru ]; then
   # Throughput: fixed 15-min windows; N processes each own files[i::N]; count completed searches in the window.
   W=900
   for N in 1 4 16; do
-    for arm in ref bat; do
+    for arm in ref bat batg; do   # batg: batched + CUDA graphs (amendment 28 Dec 20:01, before any throughput result)
       D=$O/thru_${arm}_N$N; rm -rf $D; mkdir -p $D
       [ $arm = bat ] && start_server $((8 * N)) $O/thru.sock $D/server.log
+      [ $arm = batg ] && start_server $((8 * N)) $O/thru.sock $D/server.log --graphs
       PIDS=""
       for S in $(seq 0 $((N - 1))); do
         if [ $arm = ref ]; then
@@ -63,7 +64,7 @@ if [ $STAGE = thru ]; then
       cat $D/results_*.jsonl 2>/dev/null | wc -l > $D/n_done
       nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader > $D/gpu_at_stop
       for p in $PIDS; do kill -- -$p 2>/dev/null; done; sleep 3; for p in $PIDS; do kill -9 -- -$p 2>/dev/null; done   # setsid: own process group incl. Lean REPLs
-      [ $arm = bat ] && stop_server
+      [ $arm != ref ] && stop_server
       sleep 5
     done
   done

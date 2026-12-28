@@ -69,3 +69,29 @@
 - **Report:** this file, by 30 Dec. The headline number is the batched / reference searches-per-card-hour ratio at 16 concurrent searches, together with the parity results.
   - The result says nothing about the 42M Programme C models without a separate measurement.
   - Adoption is Plum's decision.
+
+## Amendment (2026-12-28 20:01 CET, after the microbenchmark, before any parity or throughput result)
+
+**Stage 2 gains a third arm, `batg`:** the batched server with CUDA graphs. It covers N = 1, 4 and 16 with the same 15-minute window protocol. The microbenchmark (below) shows graphs matter even at N = 1.
+- **Graphs parity:** `batg` must reproduce `bat`'s search trees (solved, proof, expansions, root candidates) on every theorem both arms complete. The theorems, order and seeds are the same, so trees should match exactly.
+- **Budget:** the Stage 2 ticket grows from 2.0 to 2.6 GPU-h. Expected total use stays ≤ 6 GPU-h, inside the 8 GPU-h cap.
+- **Nothing else changes.**
+
+## Stage 0 result (CPU, fp32): PASS
+- **C1:** max abs logit diff **2.1e-5** over 603 decoded positions (3 concurrent requests; prompt lengths 271/290/290). Limit 1e-4.
+- **C2:** the request alone vs among 2 others gives **identical** rows and log-probs (max diff 0.0).
+- **End-to-end CPU smoke:** server plus one m4_search client, 10 panel searches at 3 expansions, no errors.
+
+## Microbenchmark (GPU bf16, pure decoding, no Lean; 45 s per point; k = 8 rows per request, up to 160 tokens)
+
+| concurrent requests N | tactics/s, no graphs | tactics/s, CUDA graphs | decode steps/s, no graphs / graphs |
+|---:|---:|---:|---:|
+| 1 | 22.9 | 109.7 | 279 / 1,403 |
+| 4 | 85.0 | 312.4 | 274 / 994 |
+| 16 | 307.0 | 510.0 | 245 / 408 |
+| 64 | 574.5 | 619.9 | 115 / 124 |
+
+**Reading:**
+- Without graphs, one decoding step costs about 3.6 ms whatever the batch size up to 16 rows × requests (launch-bound). Batching 16 searches gives **13.4×** the tactic rate of one.
+- CUDA graphs remove most launch overhead: **4.8×** at N = 1, 1.7× at N = 16.
+- At N = 64 both converge near 600 tactics/s. Compute and attention over T_max now dominate, so the gain from graphs shrinks with N.

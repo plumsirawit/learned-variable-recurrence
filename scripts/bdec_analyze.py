@@ -49,8 +49,17 @@ for D in sorted(glob.glob(f"{O}/thru_*_N*")):
     th.setdefault(N, {})[arm] = {"searches": n, "wall_s": t, "per_card_hour": round(n * 3600 / t, 1),
                                  "gpu_at_stop": open(f"{D}/gpu_at_stop").read().strip()}
 for N, v in th.items():
-    if "ref" in v and "bat" in v and v["ref"]["searches"]:
-        v["ratio_bat_over_ref"] = round(v["bat"]["per_card_hour"] / v["ref"]["per_card_hour"], 2)
+    for a in ("bat", "batg"):
+        if "ref" in v and a in v and v["ref"]["searches"]:
+            v[f"ratio_{a}_over_ref"] = round(v[a]["per_card_hour"] / v["ref"]["per_card_hour"], 2)
+# graphs parity: batg vs bat, same theorems and seeds, identical trees expected
+gp = {}
+for N in (1, 4, 16):
+    A, B = load(f"{O}/thru_bat_N{N}"), load(f"{O}/thru_batg_N{N}")
+    ks = set(A) & set(B)
+    if ks:
+        gp[N] = {"common": len(ks), "identical": sum(all(A[t].get(f) == B[t].get(f) for f in ("solved", "proof", "exp", "root_cands")) for t in ks)}
+out["graphs_parity"] = gp
 out["throughput"] = th
 out["bench"] = {g: [json.loads(l) for l in open(f"{O}/bench_{g}.jsonl")] for g in ("nographs", "graphs")
                 if os.path.exists(f"{O}/bench_{g}.jsonl")}
