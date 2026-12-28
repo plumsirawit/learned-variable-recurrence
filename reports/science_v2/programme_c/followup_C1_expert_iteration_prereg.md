@@ -95,3 +95,32 @@ Does fine-tuning on the model's **own verified proofs** of training-split Mathli
 - **Update:** a GRPO-style group-relative update over k sampled tactic sequences per state, at tactic level along search trajectories, with a KL penalty to the C1 student. Same pool rules.
 - **Control:** C1 continued for matched updates. The primary endpoint is the same as C1.
 - **To fix in its preregistration:** the group size, KL coefficient, learning rate, update count, pool refresh and compute cap.
+
+## Amendment 1 (2026-12-28 23:12 CET): C1 runs on Euler (director 4b19657)
+
+Frozen before any C1 search. **The design, endpoints and tests in §§1–4 and the C2 outline are unchanged.**
+
+- **Executor:** the Prover-Euler agent on the ETH Euler cluster, through Slurm (`-A ls_math`), with at most 8 GPUs at a time.
+  - It uses the 12 frozen pass-4 checkpoints copied read-only by the director (SHA-256 verified on both ends) and Zahedi's code-only driver bundle.
+  - Zahedi no longer runs C1.
+- **Environments** (must match Zahedi's roster digests before any search):
+  - the pinned training Mathlib `0c200c9` / Lean v4.37.0-rc2 / REPL `7cd717a` for the pool searches;
+  - the miniF2F Lean 4.24.0 environment for scoring.
+
+  The harness, goal rendering (Meta.ppGoal width 120, newline join, last 1,200 characters), generation cap 192, decoder and cold verifier come from the bundle unchanged.
+- **Replay stream:** the v0.3.2 pair occurrences (1,160,027; LVR-FormalMath v0.4 `pairs` view at `462fc86c`, byte-identical to v0.3.2), with the same encoder and filters as the v0.3.2 fit (`protocol_final_v032.md`), via the bundle's fit code.
+- **Caps** (replace §5's): **≤ 80 GPU-h and ≤ 600 CPU core-h.**
+- **Cost-only pool-size rule** (replaces the thresholds in §5; the procedure is unchanged):
+  - after the first 32 ranks × 4 attempts per parent, project the full design's GPU-h and CPU core-h from the **measured Euler rates**, including all scoring below;
+  - cut to the largest of {192, 128, 96, 64} only if a projection exceeds 95% of its cap (76 GPU-h or 570 CPU core-h).
+  - At the evaluation's per-search rates the full design is about 11,100 searches, about 200 CPU core-h and about 30 GPU-h. **The full 256-target pool is expected to fit.**
+- **Scoring** (replaces §4 "Primary scoring" and the order in §5):
+  1. **Parents re-scored on Euler:** the 4 pretrained parents on miniF2F Valid at search seed 41 under the frozen protocol (976 searches). These Euler parent scores are the reference for every secondary student-versus-parent comparison (§4 secondary 2), so those comparisons run on one machine. Zahedi's recorded parent cells stay the Programme C record. The Euler-minus-Zahedi difference per parent is reported descriptively, as a hardware agreement check alongside the 50-target comparison in the Prover-Euler brief.
+  2. **Primary:** student r2 and control r2 for each parent (8 cells), on Euler.
+  3. **Optional:** round-1 students and controls, last.
+- **Order:** environments and digests → hardware comparison (brief step 3) → parent re-scoring → round 1 → round 2 → primary scoring → optional round-1 scoring. Report before C2 is considered.
+- **Stop rules:** as §5 (insufficient signal, divergence), plus the caps above. The 31 Dec 23:55 CET stop was Zahedi's window; the Euler window is set by director notes.
+- **Reporting:**
+  - aggregates in `reports/prover_euler/STATUS.md` (branch `prover-euler`) and to Science;
+  - per-item paired outcomes for the McNemar test stay private to Euler, with only b, c and the counts public;
+  - Science analyses and reports the C1 result in `reports/science_v2/programme_c/`.

@@ -66,3 +66,28 @@ For each (checkpoint, panel, search seed) cell, the targets fall into three clas
 - **Caps:** ≤ 40 card-h and ≤ 75 CPU-h for Valid seed 41 (0a1f986: about 10 h estimated). Seed 42 needs its own projection reported before it starts, within the 8925c12 §A cap of ≤ 40 card-h and ≤ 150 CPU-h in total.
 - **Hard stop:** 31 Dec 23:55 CET, at a recorded boundary (completed cells only; a partial cell is reported as partial with attempted counts).
 - **Stop and report** if F2 shows any decoder divergence, or if the prefix-fault rate F1 exceeds 2% of re-runs in any cell.
+
+## Amendment 1 (2026-12-28 23:12 CET): Test extension and the revised order (director 4b19657)
+
+Frozen before any 16- or 32-expansion outcome exists for any panel, and before any Test re-run.
+
+- **Order** (replaces §1):
+  1. Valid, seed 41;
+  2. Valid, seed 42;
+  3. **Test, seed 41**;
+  4. **Test, seed 42**.
+
+  Each step runs only after the previous one is reported. Steps 3 and 4 are added by 4b19657.
+- **Test rules:** identical to Valid in §§2–4.
+  - Re-run only the targets with no search solve within 8; verified solves and false closes keep their recorded results.
+  - No batched decoding.
+  - F1 on every re-run.
+  - **F2 on Test:** the first 50 re-run targets of the D8-42M s1 Test cell, in common target order. It is checked event by event as for Valid, and any decoder divergence stops the step.
+  - Endpoints, contrasts H1–H5, C3 (Test 16-expansion run seed 41 vs the union of the Test 8-expansion runs at seeds 41 and 42) and discordant counts as in §4, reported per panel.
+  - **Valid and Test are never pooled.**
+- **PutnamBench:** dropped by owner decision (4b19657). It is not part of A.
+- **Budget** (replaces §5's caps):
+  - **≤ 150 CPU-h in total across the four steps**, with card-hours within the same window (8925c12 §A: ≤ 40 card-h);
+  - stop wherever the budget or the 31 Dec 23:55 CET window runs out, at a recorded boundary;
+  - before each step, Zahedi reports the projected CPU-h from the previous step's measured rate. If a step's projection exceeds the remaining budget, it runs checkpoint by checkpoint in roster order until the budget is reached. Completed cells are reported, and the rest are reported as not run.
+- Everything else in this preregistration is unchanged.
