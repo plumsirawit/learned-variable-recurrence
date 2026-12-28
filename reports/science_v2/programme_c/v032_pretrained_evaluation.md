@@ -2,7 +2,7 @@
 
 **28 December 2026 · Evaluation authorized.** [Scoring order](../../handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md) · [Verified checkpoints](v032_training_table.md) · [Per-seed results](v032_pretrained_evaluation.csv)
 
-**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-28 18:17: 15 of 72 cells complete (11 of 12 miniF2F Valid, 4 miniF2F Test).** A dash means pending. A measured zero requires a completed attempt.
+**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-28 19:17: 18 of 72 cells complete (all 12 miniF2F Valid, 6 miniF2F Test).** A dash means pending. A measured zero requires a completed attempt.
 
 ## Protocol record (Science)
 
@@ -33,6 +33,7 @@ Fixed before any outcome was reported. These apply identically to all 72 cells.
 | 2026-12-28 14:50 | Zahedi check-in 597 (7421fd9) | Pool totals for seed 41: 445 searches, 52 solved, all 52 independently verified, 0 infrastructure errors. Every combo in progress is on miniF2F Valid. The lead combo D4-42M s1 Valid is at 142 / 244 with 15 verified. Pool totals mix checkpoints, so they are progress only, not a rate. |
 | 2026-12-28 15:09 | Zahedi check-in 599 (5bf8ab9) | **First complete cell:** D4-42M s1 × miniF2F Valid × seed 41. 244 / 244 attempted, 44 solved in search, **43 independently verified (17.6%)**, 1 verification failure (an unknown identifier on cold re-elaboration; check-in 598), 0 infrastructure errors, worker charge 0.73 CPU-h. Verified counts at 1, 2 and 4 expansions and timeouts are not yet reported, so they are blank and requested. All 36 wave-1 combos are now covered by 8 workers. Pool totals: 765 searches, 97 verified. |
 | 2026-12-28 15:18–18:07 | Zahedi check-ins 600–617 (7096918 … efefc04) | Cells 2–15 complete, with full field sets. The fields for cell 1 were completed at check-in 600. At 617 the pool stood at 4,127 searches, 642 verified, 51 verification failures (7.4% of solves) and 0 infrastructure errors. Of the miniF2F Valid cells, only R-LN-42M s1 is outstanding. |
+| 2026-12-28 18:48–18:58 | Zahedi check-ins 622–623 (c7005e3, 67b788a) | Cells 16–18 complete: R-LN-21M s1 Test, **R-LN-42M s1 Valid (the last Valid cell)** and G4-42M s2 Test. "G-44-2M" in check-in 623 reads as G4-42M (run g442m_s2_run1). **The miniF2F Valid block is complete at 12 / 12.** Zahedi plans to re-deal the remaining combos and wave 2 to a 3-worker pool when the worker bounds expire, about 22:28–23:07 CET. |
 
 ## Preliminary results · Search seed 41
 
@@ -42,14 +43,14 @@ Each cell gives independently verified solves out of the column denominator at e
 | --- | ---: | ---: | ---: | ---: |
 | D8-42M | 1 | 44 (18.0%) [cc69936] | 36 (14.8%) [be7dbde] | — |
 | D8-42M | 2 | 43 (17.6%) [01d83da] | — | — |
-| R-LN-21M | 1 | 46 (18.9%) [efefc04] | — | — |
+| R-LN-21M | 1 | 46 (18.9%) [efefc04] | 44 (18.0%) [c7005e3] | — |
 | R-LN-21M | 2 | 41 (16.8%) [bee58b5] | 50 (20.5%) [5f04b0f] | — |
-| R-LN-42M | 1 | — | — | — |
+| R-LN-42M | 1 | 42 (17.2%) [67b788a] | — | — |
 | R-LN-42M | 2 | 38 (15.6%) [efefc04] | — | — |
 | D4-42M | 1 | 43 (17.6%) [7096918] | 30 (12.3%) [5f04b0f] | — |
 | D4-42M | 2 | 42 (17.2%) [01d83da] | 43 (17.6%) [9d65345] | — |
 | G4-42M | 1 | 40 (16.4%) [cc69936] | — | — |
-| G4-42M | 2 | 41 (16.8%) [18186a4] | — | — |
+| G4-42M | 2 | 41 (16.8%) [18186a4] | 38 (15.6%) [67b788a] | — |
 | D8-84M | 1 | 42 (17.2%) [cc69936] | — | — |
 | D8-84M | 2 | 33 (13.5%) [01d83da] | — | — |
 
@@ -61,6 +62,7 @@ Each cell gives independently verified solves out of the column denominator at e
 | D8-42M | 2 | miniF2F Valid | 15 / 22 / 31 / 43 | 48 | 5 | 8 | 0 | 5477 |
 | R-LN-21M | 1 | miniF2F Valid | 22 / 31 / 37 / 46 | 48 | 2 | 6 | 0 | 7356 |
 | R-LN-21M | 2 | miniF2F Valid | 20 / 25 / 29 / 41 | 45 | 4 | 6 | 0 | 6434 |
+| R-LN-42M | 1 | miniF2F Valid | 24 / 28 / 38 / 42 | 45 | 3 | 3 | 0 | 10446 |
 | R-LN-42M | 2 | miniF2F Valid | 17 / 19 / 30 / 38 | 43 | 5 | 10 | 0 | 6959 |
 | D4-42M | 1 | miniF2F Valid | 24 / 28 / 38 / 43 | 44 | 1 | 8 | 0 | 2617 |
 | D4-42M | 2 | miniF2F Valid | 20 / 23 / 28 / 42 | 46 | 4 | 5 | 0 | 5751 |
@@ -69,14 +71,43 @@ Each cell gives independently verified solves out of the column denominator at e
 | D8-84M | 1 | miniF2F Valid | 22 / 24 / 28 / 42 | 43 | 1 | 8 | 0 | 6079 |
 | D8-84M | 2 | miniF2F Valid | 20 / 26 / 28 / 33 | 40 | 7 | 4 | 0 | 5740 |
 | D8-42M | 1 | miniF2F Test | 17 / 22 / 30 / 36 | 42 | 6 | 5 | 0 | 2695 |
+| R-LN-21M | 1 | miniF2F Test | 27 / 33 / 39 / 44 | 45 | 1 | 17 | 0 | 4339 |
 | R-LN-21M | 2 | miniF2F Test | 20 / 29 / 36 / 50 | 53 | 3 | 8 | 0 | 2707 |
 | D4-42M | 1 | miniF2F Test | 19 / 24 / 28 / 30 | 32 | 2 | 4 | 0 | 4611 |
 | D4-42M | 2 | miniF2F Test | 20 / 27 / 34 / 43 | 46 | 3 | 12 | 0 | 4744 |
+| G4-42M | 2 | miniF2F Test | 16 / 22 / 30 / 38 | 41 | 3 | 7 | 0 | 5349 |
 
 - **Reconciled (Science):** in every complete cell, @1 ≤ @2 ≤ @4 ≤ @8 ≤ solved ≤ attempted = 244, and solved in search = verified + verification failures exactly.
 - **Timeouts:** the CSV `timeouts` column counts per-tactic 10 s timeouts plus per-theorem 1,800 s clock expiries. Clock expiries are 0 in every cell so far.
 - **CPU-h and GPU-h:** Zahedi reports these at worker exit, apportioned across a worker's combos by wall share. So far only the first cell has them (0.73 / 0.73).
 - **Verification failures** come from false closes that cold re-elaboration rejects (Zahedi check-in 603). The harness stays fixed through both waves (director 83fa1969), and verified counts are the authority.
+
+## First matched block · miniF2F Valid, search seed 41 (complete 2026-12-28 19:17)
+
+All 12 checkpoints are complete: **495 / 2,928 verified (16.9%)**, matching Zahedi's check-in 623 total. There are 0 infrastructure errors and 0 clock expiries. **This is preliminary.** It is one search seed, and the scores are descriptive and potentially exposed.
+
+| architecture | params | verified s1 / s2 (of 244) | mean rate | ± binomial SE | training-seed gap | mean @1 | verification failures |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| D8-42M | 42.3M | 44 / 43 | 17.8% | 1.7 | 1 | 21.5 | 7 |
+| R-LN-21M | 21.3M | 46 / 41 | 17.8% | 1.7 | 5 | 21.0 | 6 |
+| D4-42M | 42.2M | 43 / 42 | 17.4% | 1.7 | 1 | 22.0 | 5 |
+| G4-42M | 42.2M | 40 / 41 | 16.6% | 1.7 | 1 | 19.5 | 5 |
+| R-LN-42M | 42.2M | 42 / 38 | 16.4% | 1.7 | 4 | 20.5 | 8 |
+| D8-84M | 84.0M | 42 / 33 | 15.4% | 1.6 | 9 | 21.0 | 8 |
+
+**Reading (descriptive):**
+- Every architecture lies within 15.4–17.8%, a spread of 2.4 points. That is about one standard error of a difference between two architecture means: unpaired, about 2.4 points from binomial sampling alone. Training-seed gaps reach 9 problems (D8-84M).
+- **No architecture separates from the others at seed 41.**
+- **Pre-registered contrasts, seed-41 point estimates (left minus right):**
+  - H1 R-LN-21M − D8-42M: 0.0 points;
+  - H2 R-LN-42M − D8-84M: +1.0;
+  - H3 R-LN-42M − D4-42M: −1.0;
+  - H4 G4-42M − D4-42M: −0.8;
+  - H5 D8-42M − D4-42M: +0.4.
+  - All are well inside the noise.
+- **Contrast with training loss:** D8-84M had the lowest pass-4 training loss (0.091) but has the lowest Valid rate here, with the largest seed gap. Lower in-sample loss did not turn into more verified solves at this budget.
+- **Paired differences need per-item outcomes,** which stay private. A paired (McNemar-type) test therefore needs Zahedi to report discordant-pair counts per contrast. The SEs above are unpaired and conservative.
+- **The final per-architecture summary waits for seed 42.** It will average both search seeds and both training seeds, and report Valid and Test separately.
 
 ## Reporting instructions for Swart
 
