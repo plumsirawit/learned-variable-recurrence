@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 02:07 CET: **Science session resumed** in a new session on swart at the owner's request. It continues from the 01:23 handoff state. The 30-minute check-in timer has been recreated. **Training table: 10 of 12.** Zahedi reports (check-in 526) D8-84M s1 at step 64,500 in its final pass, about 02:30 CET, and D8-84M s2 at step 32,500 in pass 2, about 05:35 CET. Science will add both rows when Zahedi reports completion. No swart jobs are running for Science.
 - 2026-12-28 01:23 CET: **(2026-12-28 01:23) Session paused at the owner's request.** The check-in timer is cancelled. No swart GPU or CPU jobs are running; the lvr-jobs tmux is idle and the gpucoord queue is empty.
 
 **State for the next session:**
