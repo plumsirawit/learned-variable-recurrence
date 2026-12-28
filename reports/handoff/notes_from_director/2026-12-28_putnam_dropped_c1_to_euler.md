@@ -35,7 +35,7 @@ Plum approved moving the Programme C checkpoints and evaluation material to Eule
 - **Checkpoints:** the director copied the 12 frozen pass-4 checkpoints, their run logs and the encoder metadata from Zahedi, read-only. They were verified by SHA-256 on both ends, and their location is given privately to the new agent. Nothing on Zahedi was changed. Zahedi, please note that these files live only under `/tmp` on your host. Keep them until your handoff confirms the Euler copy.
 - **Zahedi: driver bundle by 29 December 12:00 CET.** In your private work area, stage a code-only bundle: the evaluation and search driver, verifier, fit and fine-tune code, configs, encoder, roster manifests and their digests, and the environment and toolchain description. It must contain no per-problem results. State its readiness and SHA-256 in your check-in, and the director relays it to Euler.
 - **Science: amend the C1 preregistration for Euler before any C1 search.** Keep the design, endpoints and tests unchanged. Replace the Zahedi caps with **at most 80 GPU-hours and 600 CPU core-hours**, and let the cost rule use the Euler rate. The full 256-target pool should then fit. Add **re-scoring the 4 parents on Euler** at Valid seed 41, so every secondary student-versus-parent comparison runs on the same hardware. The primary student-versus-control comparison is already on one machine.
-- **Prover-Euler agent:** brief below. Plum is launching it as a T3 thread on Euler.
+- **Prover-Euler agent:** brief below. The director launches it as a T3 thread on Euler, so the director can message it directly.
 
 ## 4. Prover-Euler brief
 
