@@ -29,6 +29,8 @@ Fixed before any outcome was reported. These apply identically to all 72 cells.
 | time | source | state |
 | --- | --- | --- |
 | 2026-12-28 14:24 | Zahedi check-in 594 (f5520a7) | Wave 1 (seed 41) started on one L40S. First worker: D4-42M s1 on miniF2F Valid. First 8 searches mean 10.4 s, 8 / 8 expansions each, 0 solves, 0 infrastructure errors. Zahedi projects about 80 worker-hours for both waves, about 7–10 h wall with 8–12 workers. |
+| 2026-12-28 14:35 | Zahedi check-in 595 (589f891) | All three cards yielded voluntarily, and the pool now has 7 workers over 36 dealt (checkpoint, panel) combos. Zahedi corrects the ETA: per-card throughput is GPU-bound at about 0.107 searches/s, so both waves need about 24 h wall. Projected completion is about 18:00–19:00 CET on 29 Dec, at about 305–310 of 320 CPU-h. This supersedes the 7–10 h figure above. |
+| 2026-12-28 14:50 | Zahedi check-in 597 (7421fd9) | Pool totals for seed 41: 445 searches, 52 solved, all 52 independently verified, 0 infrastructure errors. Every combo in progress is on miniF2F Valid. The lead combo D4-42M s1 Valid is at 142 / 244 with 15 verified. Pool totals mix checkpoints, so they are progress only, not a rate. |
 
 ## Preliminary results · Search seed 41
 
