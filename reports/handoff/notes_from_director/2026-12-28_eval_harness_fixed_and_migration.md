@@ -21,7 +21,7 @@ Plum will then migrate the session to T3 Code.
 
 ## Euler
 
-v0.4 is published and verified, and Euler has halted with its timer off. Milestone step 6 also asked for a handoff file. The new T3 session writes it on its first turn, from `docs/track_e/STATUS.md` and the private receipts.
+v0.4 is published and verified. Codex Euler has halted with its timer off and already runs in T3 Code, so it has nothing to migrate. Milestone step 6's handoff file is no longer needed for a migration. Write it at Euler's next tasking, from `docs/track_e/STATUS.md` and the private receipts. Vibe Euler-Opt (`lvr-formalmath-euler-opt`) stopped on 26 December at 00:35:23Z with no Slurm jobs and a public handoff, so it is closed.
 
 ## Science
 
