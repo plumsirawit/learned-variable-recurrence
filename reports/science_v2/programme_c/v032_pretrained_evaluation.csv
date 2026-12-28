@@ -41,8 +41,8 @@ R-LN-21M,1,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 R-LN-21M,2,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 R-LN-42M,1,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 R-LN-42M,2,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
-D4-42M,1,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
-D4-42M,2,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
+D4-42M,1,42,miniF2F_Valid,244,complete,244,25,31,34,39,16.0,4,0,2,,,2547,b64fbd7a
+D4-42M,2,42,miniF2F_Valid,244,complete,244,23,30,32,42,17.2,6,0,2,,,2612,9e1f356f
 G4-42M,1,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 G4-42M,2,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 D8-84M,1,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,

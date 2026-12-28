@@ -2,7 +2,7 @@
 
 **28 December 2026 · Evaluation authorized.** [Scoring order](../../handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md) · [Verified checkpoints](v032_training_table.md) · [Per-seed results](v032_pretrained_evaluation.csv)
 
-**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-28 23:49 wave 1 is complete: 24 of 48 miniF2F cells (all 12 Valid and all 12 Test at seed 41). Wave 2 (seed 42) is in progress.** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
+**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-29 00:08 wave 1 is complete: 24 of 48 miniF2F cells (all 12 Valid and all 12 Test at seed 41). Wave 2 (seed 42) is in progress: 26 of 48 cells complete.** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
 
 ## Protocol record (Science)
 
@@ -42,6 +42,9 @@ Fixed before any outcome was reported. These apply identically to all 72 cells.
 | 2026-12-28 23:30 | director 4b19657 (owner decision) | **PutnamBench dropped from Programme C.** Zahedi stops at the current combo boundary and starts no further PutnamBench combo. Programme C panels are now miniF2F Valid and Test, with both search seeds. See "PutnamBench: dropped" below. |
 | 2026-12-28 23:28 | Zahedi check-in 650 (d7ddc3c) | Cell 23 complete: R-LN-42M s1 Test, 45/244 verified (18.4%), @1/2/4/8 = 21/27/33/45, 49 solved, 4 verification failures, 3 tactic timeouts, 0 infrastructure errors, wall 9,996 s. Recorded by the Science successor. |
 | 2026-12-28 23:49 | Zahedi check-in 652 (d697d16) | **Cell 24 complete, so wave 1 is complete (24/24 miniF2F cells, seed 41):** R-LN-42M s2 Test, 42/244 verified (17.2%), @1/2/4/8 = 17/27/32/42, 50 solved, 8 verification failures, 9 tactic timeouts, 0 infrastructure errors, wall 8,220 s. Zahedi CPU 248 of 400 h. Wave-2 Valid is in progress. |
+| 2026-12-28 23:58 | Zahedi check-in 653 (b64fbd7) | Cell 25 complete: D4-42M s1 Valid seed 42, 39/244 verified (16.0%), @1/2/4/8 = 25/31/34/39, 41 solved, 2 verification failures, 4 tactic timeouts, 0 infrastructure errors, wall 2547 s. First wave-2 cell. |
+| 2026-12-29 00:08 | Zahedi check-in 654 (9e1f356) | Cell 26 complete: D4-42M s2 Valid seed 42, 42/244 verified (17.2%), @1/2/4/8 = 23/30/32/42, 44 solved, 2 verification failures, 6 tactic timeouts, 0 infrastructure errors, wall 2612 s. |
+| 2026-12-29 00:24 | director bbb9534 | Follow-up A's ≤ 150 CPU-h is additional to the evaluation's 400 h. Zahedi's guard stays at 400 h for the 48 miniF2F cells, then rises to 550 h for A only after wave 2, with unused evaluation hours carrying over and a hard stop at 550 h. |
 
 ## Preliminary results · Search seed 41
 
@@ -148,6 +151,33 @@ All 12 Test checkpoints are complete: **480 / 2,928 verified (16.4%)**, with 47 
 - **Noise scale:** the unpaired SE of a difference between two architecture means is about 2.4 points, so the largest Test estimate (H2) is about 1.7 SE. Three of the five contrasts change sign between Valid and Test. **No contrast is established at seed 41.**
 - **D8-84M** has the lowest rate on both panels, although it had the lowest training loss.
 - **Final per-architecture summaries** wait for seed 42 and Zahedi's discordant-pair counts. The paired tests are preregistered on those.
+
+## Preliminary results · Search seed 42
+
+Completed cells only, out of 244 at eight expansions. Valid and Test are never pooled.
+
+| Pretrained model | Training seed | miniF2F Valid /244 | miniF2F Test /244 |
+| --- | ---: | ---: | ---: |
+| D8-42M | 1 | — | — |
+| D8-42M | 2 | — | — |
+| R-LN-21M | 1 | — | — |
+| R-LN-21M | 2 | — | — |
+| R-LN-42M | 1 | — | — |
+| R-LN-42M | 2 | — | — |
+| D4-42M | 1 | 39 (16.0%) [b64fbd7] | — |
+| D4-42M | 2 | 42 (17.2%) [9e1f356] | — |
+| G4-42M | 1 | — | — |
+| G4-42M | 2 | — | — |
+| D8-84M | 1 | — | — |
+| D8-84M | 2 | — | — |
+
+**Cumulative verified solves at 1 / 2 / 4 / 8 expansions, and failure categories (complete cells, seed 42):**
+
+| model | seed | panel | @1 / @2 / @4 / @8 | solved in search | verification failures | tactic timeouts | infrastructure errors | wall s |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| D4-42M | 1 | miniF2F Valid | 25 / 31 / 34 / 39 | 41 | 2 | 4 | 0 | 2547 |
+| D4-42M | 2 | miniF2F Valid | 23 / 30 / 32 / 42 | 44 | 2 | 6 | 0 | 2612 |
+<!-- seed42-k -->
 
 ## PutnamBench: dropped by owner decision (28 December, director 4b19657)
 
