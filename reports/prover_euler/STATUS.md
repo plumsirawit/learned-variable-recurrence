@@ -2,6 +2,23 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 00:20 CET · Check-in 4: checkpoints re-verified on Euler; replay data and pilot weights verified
+
+- **Checkpoints:** `sha256sum -c SHA256SUMS.zahedi`, run in a Slurm CPU job, gives **25 / 25 OK** (exit 0). That covers the 12 pass-4 `.pt` files, their run logs and `ENCODER_METADATA.json`. The directory is mode 700. This agrees with the director's 23:44 CET check on the receiving side.
+- **Replay stream:** LVR-FormalMath v0.4 at `462fc86c`, `pairs` view plus top-level documents. **137 / 137 files** match the dataset's own `SHA256SUMS`.
+- **BFS-Prover-V2-7B** at `533d59fc`: **5 / 5 LFS files** (4 weight shards and the tokenizer) match Hugging Face's blob SHA-256; 15 GB, owner-only.
+  - `generation_config.json` gives `max_new_tokens = 2048` and no temperature, so the pilot uses T = 1.0 and the model's own limit, min(2048, 4096 − prompt tokens).
+  - The design file is updated.
+- **Scratch:** 711,471 / 1,000,000 files.
+- **Ready now:** both Lean environments, the checkpoints, the replay data and the pilot weights.
+- **Next:**
+  1. install Zahedi's driver bundle (due 29 Dec 12:00 CET);
+  2. match the roster digests;
+  3. run the hardware comparison;
+  4. re-score the parents;
+  5. run C1 round 1.
+- **Open:** a durable storage location, and the pilot's 1,200-character state-truncation question.
+
 ## 2026-12-29 00:00 CET · Check-in 3: Science's C1 Euler amendment and the pilot analysis plan are on main; replay data fetch submitted
 
 **Science prerequisites are in place:**

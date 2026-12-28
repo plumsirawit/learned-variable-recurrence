@@ -10,7 +10,7 @@ Frozen protocol: director note de5fdff7 §3. This file covers only the policy wr
   - **Seed:** derived from the harness's per-theorem seed.
 - **Output:** the text after the first `:::`, stripped at EOS. The card states that the model echoes the state; with `generate` we decode only the new tokens.
 - **Score:** the sum of token log-probabilities of each tactic. Its use for best-first priority follows the harness unchanged, whatever score type it consumes.
-- **Generation limit:** the model's own maximum tactic length, recorded.
+- **Generation limit:** the model's own maximum, recorded. `generation_config.json` at `533d59fc` sets `max_new_tokens = 2048` (tokens, not characters) with `eos_token_id` 151643 and no temperature; the context window is 4,096 tokens. Plan: `max_new_tokens = min(2048, 4096 − prompt tokens)`.
   - The card gives no value.
   - Candidates: `generation_config.json` once downloaded, otherwise the authors' code (github.com/ByteDance-Seed/BFS-Prover-V2), otherwise the context remaining after the prompt.
   - Our 192-character cap does **not** apply (de5fdff7).
