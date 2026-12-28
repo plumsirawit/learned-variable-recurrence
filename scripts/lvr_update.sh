@@ -15,5 +15,8 @@ git commit -qm "Status: $1
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 git push -q origin main
-printf '%s\n\n%s\n' "$NOW" "$2" | mail -s "[LVR-Claude-swart] $1" work@sirawit.space
+# NO_EMAIL=1: git-only update (director 51133e0: notify Plum only at the first matched block, each complete wave or a blocker)
+if [ -z "$NO_EMAIL" ]; then
+  printf '%s\n\n%s\n' "$NOW" "$2" | mail -s "[LVR-Claude-swart] $1" work@sirawit.space
+fi
 git log --oneline -1

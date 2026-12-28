@@ -2,7 +2,33 @@
 
 **28 December 2026 · Evaluation authorized.** [Scoring order](../../handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md) · [Verified checkpoints](v032_training_table.md) · [Per-seed results](v032_pretrained_evaluation.csv)
 
-**Status at registration** — 12 final checkpoints verified. No benchmark outcomes reported yet. A dash means pending. A measured zero requires a completed attempt.
+**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec; no cell complete yet.** A dash means pending. A measured zero requires a completed attempt.
+
+## Protocol record (Science)
+
+Fixed before any outcome was reported. These apply identically to all 72 cells.
+
+- **Generation cap 192 code points per tactic.** This is a fixed protocol deviation from the 160 figure in
+  [evaluation.md §3](evaluation.md), which described the measured B2 harness rather than a rule.
+  - **Origin** (Zahedi check-in 594, f5520a7): the v0.3.2 training recipe chunks every tactic at 192 code points,
+    with EOS only on the final chunk, so generation beyond 192 is untrained.
+  - It was kept unchanged in every cell, per director 51133e0.
+- **Goal rendering** (Zahedi check-in 593, 61a3037):
+  - Meta.ppGoal with toString at width 120, with newline multi-goal join, as in training.
+  - Byte-identical across Lean v4.24.0, v4.33.1 and v4.37.0-rc2 on non-benchmark fixtures.
+- **Roster** (check-in 593): 244 / 244 / 672 validated against this record's denominators, with no discrepancy.
+- **PutnamBench ceiling note:** 245 of the 672 targets depend on a sorried answer definition and cannot be closed by
+  tactic search. Zahedi reports they are unclosable, verified empirically.
+  - They stay in the denominator and are attempted and recorded as unsolved (director 51133e0).
+  - The attainable maximum is therefore **427 / 672 (63.5%)** for every arm. Read PutnamBench rates against this.
+- **Infrastructure errors** (driver crash, restart, or a timeout before the first expansion) are counted apart from
+  searches that were attempted but not solved.
+
+## Progress
+
+| time | source | state |
+| --- | --- | --- |
+| 2026-12-28 14:24 | Zahedi check-in 594 (f5520a7) | Wave 1 (seed 41) started on one L40S. First worker: D4-42M s1 on miniF2F Valid. First 8 searches mean 10.4 s, 8 / 8 expansions each, 0 solves, 0 infrastructure errors. Zahedi projects about 80 worker-hours for both waves, about 7–10 h wall with 8–12 workers. |
 
 ## Preliminary results · Search seed 41
 
