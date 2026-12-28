@@ -2427,3 +2427,5 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-28T21:23:06+00:00	eval_w1_w1d	28520.26	28521	0	completed, 1-core ceiling rounded up
 2026-12-28T21:23:14+00:00	eval_w1_w1g	28528.13	28529	0	completed, 1-core ceiling rounded up
 2026-12-28T21:23:21+00:00	eval_w1_w1f	28535.23	28536	0	completed, 1-core ceiling rounded up
+2026-12-28T22:02:51+00:00	eval_w1_w1h	28506.89	28507	0	completed, 1-core ceiling rounded up
+2026-12-28T22:09:17+00:00	eval_redeal_rd1a	361.34	362	0	failed, 1-core ceiling rounded up
