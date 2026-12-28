@@ -21,7 +21,7 @@ D4-42M,1,41,miniF2F_Test,244,complete,244,19,24,28,30,12.3,4,0,2,,,4611,5f04b0f6
 D4-42M,2,41,miniF2F_Test,244,complete,244,20,27,34,43,17.6,12,0,3,,,4744,9d653458
 G4-42M,1,41,miniF2F_Test,244,complete,244,22,33,36,42,17.2,11,0,2,,,5389,9ee3346f
 G4-42M,2,41,miniF2F_Test,244,complete,244,16,22,30,38,15.6,7,0,3,,,5349,67b788a1
-D8-84M,1,41,miniF2F_Test,244,pending,,,,,,,,,,,,,
+D8-84M,1,41,miniF2F_Test,244,complete,244,17,22,26,32,13.1,6,0,2,,,10207,1ba59914
 D8-84M,2,41,miniF2F_Test,244,pending,,,,,,,,,,,,,
 D8-42M,1,41,PutnamBench_Lean,672,pending,,,,,,,,,,,,,
 D8-42M,2,41,PutnamBench_Lean,672,pending,,,,,,,,,,,,,

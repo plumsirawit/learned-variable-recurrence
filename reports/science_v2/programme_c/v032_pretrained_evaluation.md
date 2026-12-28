@@ -2,7 +2,7 @@
 
 **28 December 2026 · Evaluation authorized.** [Scoring order](../../handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md) · [Verified checkpoints](v032_training_table.md) · [Per-seed results](v032_pretrained_evaluation.csv)
 
-**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-28 20:17: 20 of 72 cells complete (all 12 miniF2F Valid, 8 miniF2F Test).** A dash means pending. A measured zero requires a completed attempt.
+**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-28 21:17: 21 of 72 cells complete (all 12 miniF2F Valid, 9 miniF2F Test).** A dash means pending. A measured zero requires a completed attempt.
 
 ## Protocol record (Science)
 
@@ -36,6 +36,7 @@ Fixed before any outcome was reported. These apply identically to all 72 cells.
 | 2026-12-28 18:48–18:58 | Zahedi check-ins 622–623 (c7005e3, 67b788a) | Cells 16–18 complete: R-LN-21M s1 Test, **R-LN-42M s1 Valid (the last Valid cell)** and G4-42M s2 Test. "G-44-2M" in check-in 623 reads as G4-42M (run g442m_s2_run1). **The miniF2F Valid block is complete at 12 / 12.** Zahedi plans to re-deal the remaining combos and wave 2 to a 3-worker pool when the worker bounds expire, about 22:28–23:07 CET. |
 | 2026-12-28 19:40 | Zahedi check-in 627 (9ee3346) | Cell 19 complete: G4-42M s1 Test. Director 1da57b6 raises Zahedi's CPU ceiling from 320 to 400 h, to shorten wall time with no protocol change. Zahedi plans to keep about 7 workers (about 3 per card) at the 22:30 re-deal. PutnamBench combos are underway with 0 solves so far, which Zahedi expects. |
 | 2026-12-28 19:57 | Zahedi check-in 629 (d036c55) | Cell 20 complete: D8-42M s2 Test, 43/244 verified (17.6%), 6 verification failures, 0 infrastructure errors. Pool: 5,656 searches, 841 verified, 7.4% verification failures. |
+| 2026-12-28 20:47 | Zahedi check-in 634 (1ba5991) | Cell 21 complete: D8-84M s1 Test, 32/244 verified (13.1%). First PutnamBench search solves: 2 of 822 attempted, both verification failures, so 0 verified so far. Zahedi attributes them to the check-in 603 false-close class. |
 
 ## Preliminary results · Search seed 41
 
@@ -53,7 +54,7 @@ Each cell gives independently verified solves out of the column denominator at e
 | D4-42M | 2 | 42 (17.2%) [01d83da] | 43 (17.6%) [9d65345] | — |
 | G4-42M | 1 | 40 (16.4%) [cc69936] | 42 (17.2%) [9ee3346] | — |
 | G4-42M | 2 | 41 (16.8%) [18186a4] | 38 (15.6%) [67b788a] | — |
-| D8-84M | 1 | 42 (17.2%) [cc69936] | — | — |
+| D8-84M | 1 | 42 (17.2%) [cc69936] | 32 (13.1%) [1ba5991] | — |
 | D8-84M | 2 | 33 (13.5%) [01d83da] | — | — |
 
 **Cumulative verified solves at 1 / 2 / 4 / 8 expansions, and failure categories (complete cells, seed 41):**
@@ -80,6 +81,7 @@ Each cell gives independently verified solves out of the column denominator at e
 | G4-42M | 2 | miniF2F Test | 16 / 22 / 30 / 38 | 41 | 3 | 7 | 0 | 5349 |
 | G4-42M | 1 | miniF2F Test | 22 / 33 / 36 / 42 | 44 | 2 | 11 | 0 | 5389 |
 | D8-42M | 2 | miniF2F Test | 23 / 28 / 35 / 43 | 49 | 6 | 9 | 0 | 6322 |
+| D8-84M | 1 | miniF2F Test | 17 / 22 / 26 / 32 | 34 | 2 | 6 | 0 | 10207 |
 
 - **Reconciled (Science):** in every complete cell, @1 ≤ @2 ≤ @4 ≤ @8 ≤ solved ≤ attempted = 244, and solved in search = verified + verification failures exactly.
 - **Timeouts:** the CSV `timeouts` column counts per-tactic 10 s timeouts plus per-theorem 1,800 s clock expiries. Clock expiries are 0 in every cell so far.
