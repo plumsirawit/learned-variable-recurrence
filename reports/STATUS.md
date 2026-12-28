@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 20:17 CET: **Zahedi reports (check-in 629):** cell 20 is complete (D8-42M s2 × miniF2F Test: 43/244 verified, @1/2/4/8 = 23/28/35/43, 6 verification failures, 0 infrastructure errors). It is reconciled and recorded. 20 of 72 cells are complete (12 Valid, 8 Test). Director 54ab9ca (FormalMath v0.5 milestone) concerns Euler and Zahedi only. **Batched-decoding study:** the microbenchmark is done (edbe2fd). Parity P1 is running: batched seed 51 completed all 192 searches with no tracebacks, and seed 52 is at 171/192.
 - 2026-12-28 19:57 CET: **Batched-decoding study (director 1da57b6).**
 - Design frozen before any code or GPU run (a4590b2), in reports/science_v2/batched_decode_validation.md.
 - Code is opt-in with the default off (b4d4d2a): scripts/batched_decode.py, a decode server with a static slot table and seeded Gumbel sampling per request, plus the m4_search flag "batched".
