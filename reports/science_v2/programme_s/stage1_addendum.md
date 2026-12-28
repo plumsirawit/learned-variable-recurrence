@@ -79,3 +79,31 @@ The projection exceeds the remaining CPU even after the prereg §2 fallback to s
 **Before either branch:** the 50-theorem smoke run of AO (prereg §2 stop rule: at least 1% of expansions propose a stated lemma) costs about 0.3 core-h and runs within the current budget.
 
 **Prior information, not the stop rule.** In the recorded B2 runs at seed 11, 2.0–2.9% of root candidates are a stated `have` or `suffices`, and 5.2–5.9% are any of `have`, `suffices`, `obtain` or `show`.
+
+## 6. Implementation details (frozen 2026-12-29 00:33 CET, before the smoke run)
+
+These are pre-outcome design choices. They were checked only on fake-REPL unit cases and on 15 training-split theorems, never on dev-panel theorems.
+
+**Code.** `search_ao`, `search_restarts` and `lemma_stub` in `scripts/m4_search.py`. Each is opt-in:
+- `"ao": "full"` or `"split"`;
+- `"restarts": 2`;
+- `"max_calls"` also caps S3.
+
+Without these keys every frozen run is unchanged.
+
+**Policy input.** The policy always sees the full REPL goal state, as in S3 and in training.
+
+**Goal-search objects.** These are keyed by goal text (context + target):
+- the local goals of a tactic are the new goals minus the unchanged sibling goals;
+- several local goals create an AND node;
+- AND children after the first are brought forward with `pick_goal i`, a counted Lean call.
+
+**Non-local results.** When a tactic changes a sibling goal, e.g. through a shared metavariable, the result continues as a root-level node whose prefix is the actual REPL path. No branch that S3 keeps is dropped.
+
+**Lemma proposals (AO only).** A typed `have/suffices h : T := p` candidate adds the extra candidate `have h : T` (or `suffices h : T`). A candidate counts as a stated lemma if it is a bare `have` or `suffices` with a type, or such a stub. Lemma proposals per expansion, for the 1% smoke stop, are `lemma_props` plus bare stated `have/suffices` candidates, over all expansions.
+
+**Assembly.** The assembled flat proof is replayed once from the root; these calls count toward L. It then goes to the unchanged full-file verifier. An assembly failure un-marks the composed solutions and the search continues.
+
+**Restarts arm.** 2 S3 runs of 80 calls each. The second is seeded with sample seed + 1000.
+
+**Tests.** The fake-REPL tests cover AND composition order, `pick_goal` children, lemma stubs, AO-split having no lemma child, cross-branch cache reuse, the non-local fallback and the call cap.

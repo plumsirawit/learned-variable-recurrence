@@ -508,6 +508,8 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
                 if ps is None:
                     STATS["replay_fail"] += 1; break
                 ep[nid] = R.n_restarts
+            if sp.get("max_calls") and STATS["run"] + STATS["replay_calls"] >= sp["max_calls"]:
+                STATS["call_cap"] = 1; pq = []; break     # Programme S (29 Dec): opt-in Lean-call budget L
             e0 = R.n_restarts
             tl = time.time(); r = R.tactic(ps, tac); tl = round(time.time() - tl, 3); STATS["run"] += 1
             if R.n_restarts != e0:
@@ -557,6 +559,220 @@ def search(R, ps0, goal0, pol, sp, tree=None, rebuild=None):
         tree.update(nodes=nodes, closer=None, fails=fails, others=others)
     STATS["frontier"] = len(pq)                # >0: stopped by budget with states left (ordering headroom)
     return None, exp, time.time() - t0
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Programme S stage 1 (29 Dec 2026, prereg reports/science_v2/programme_s/prereg.md §2, addendum stage1_addendum.md).
+# Opt-in only ("ao": "full" | "split"; "restarts": n). Nothing below runs unless the spec asks for it.
+
+HAVE_RE = re.compile(r"^\s*(have|suffices)\s+([^:=\s][^:=]*?\s*)?:\s*(.+?)\s*:=\s*(.+)$", re.S)
+
+
+def lemma_stub(tac):
+    """`have h : T := proof` / `suffices h : T := proof` -> `have h : T` (the stated lemma becomes its own goal).
+    Returns None if the candidate does not state a typed proposition with an inline proof."""
+    m = HAVE_RE.match(tac)
+    if not m or "\n" in m.group(3):
+        return None
+    name = (m.group(2) or "").strip()
+    return f"{m.group(1)} {name + ' ' if name else ''}: {m.group(3).strip()}"
+
+
+def search_restarts(R, ps0, goal0, pol, sp, tree, rebuild, rel, decl):
+    """Claim C3 arm: n independent S3 runs, each with max_calls // n Lean calls; run j > 0 reseeds with
+    sample_seed + 1000 * j. Solved if any run returns a proof (the first such proof is returned)."""
+    import torch, zlib
+    n = int(sp["restarts"]); sub = dict(sp, max_calls=sp["max_calls"] // n); tot = {}; t0 = time.time(); expt = 0
+    for j in range(n):
+        if j > 0 and sp.get("sample_seed") is not None:
+            _sd = zlib.crc32(f"{sp['sample_seed'] + 1000 * j}|{rel}|{decl}".encode())
+            torch.manual_seed(_sd); torch.cuda.manual_seed_all(_sd)
+        ps = ps0 if (rebuild is None or j == 0) else (rebuild() or ps0)
+        proof, exp, _ = search(R, ps, goal0, pol, sub, tree, rebuild); expt += exp
+        for k, v in STATS.items():
+            tot[k] = tot.get(k, 0) + v if isinstance(v, (int, float)) else v
+        if proof is not None:
+            break
+    STATS.clear(); STATS.update(tot); STATS["restart_runs"] = j + 1
+    return proof, expt, time.time() - t0
+
+
+def search_ao(R, ps0, goal0, pol, sp, rebuild=None):
+    """AND/OR goal-decomposition search (opt-in). Each open goal is a goal-search object (GS) keyed by its goal
+    text (context + target); a tactic that leaves several local goals creates an AND node whose children are GS
+    objects, solved independently and cached across branches. A solved GS stores a flat local tactic list; the
+    owner's solution is prefix + tac + sol(child 1) + ... + sol(child m), which is valid in Lean's main-goal order.
+    "ao": "full" also turns each typed `have/suffices h : T := p` candidate into the extra candidate `have h : T`
+    (a stated-lemma proposal: lemma child T plus continuation). "ao": "split" omits that (AO-split control).
+    Budget: sp["max_calls"] Lean calls (run + replay_calls); a cache hit costs no call. The assembled proof is
+    replayed once from the root (counted) and then goes to the unchanged full-file verifier."""
+    import heapq
+    t0 = time.time(); full = sp["ao"] == "full"; rho = sp.get("reexpand", 2.0); k = sp.get("k", 8)
+    STATS.clear(); STATS.update(cand=0, run=0, err=0, dup=0, restarts=0, replay_calls=0, replay_fail=0,
+                                and_nodes=0, gs=0, cache_hits=0, nonlocal_flat=0, lemma_props=0, lemma_true=0,
+                                assembly_fail=0, pick_calls=0)
+    EXTRA_LOG.clear()
+    cap = sp.get("max_calls") or 10 ** 9
+    calls = lambda: STATS["run"] + STATS["replay_calls"]   # noqa: E731
+    GS, by_goal, ANDS = [], {}, []
+    def new_gs(goal, base, ctx, lemma=False):
+        if goal in by_goal:
+            STATS["cache_hits"] += 1; return by_goal[goal], False
+        g = {"goal": goal, "sol": None, "parents": [], "base": base, "ctx": ctx, "lemma": lemma, "open": True}
+        GS.append(g); by_goal[goal] = len(GS) - 1; STATS["gs"] += 1
+        return len(GS) - 1, True
+    def needed(gi, depth=0):
+        g = GS[gi]
+        if g["sol"] is not None or depth > 200:
+            return False
+        if gi == 0:
+            return True
+        return any(GS[ANDS[a]["owner"]]["sol"] is None and needed(ANDS[a]["owner"], depth + 1) for a, _ in g["parents"])
+    def solve(gi, sol, chain):
+        GS[gi]["sol"] = sol; chain.append(gi)
+        for a, _ in GS[gi]["parents"]:
+            A = ANDS[a]
+            if GS[A["owner"]]["sol"] is None and all(GS[c]["sol"] is not None for c in A["kids"]):
+                solve(A["owner"], A["prefix"] + [x for c in A["kids"] for x in GS[c]["sol"]], chain)
+    def run(ps, tac):
+        e0 = R.n_restarts; tl = time.time(); r = R.tactic(ps, tac); STATS["run"] += 1
+        STATS["lean_s"] = round(STATS.get("lean_s", 0.0) + time.time() - tl, 3)
+        if R.n_restarts != e0:
+            STATS["restarts"] += 1
+        return r
+    def state(nd):                                  # proof state of a node, replayed after a REPL restart
+        if rebuild is None or nd["ep"] == R.n_restarts:
+            return nd["ps"]
+        ps = replay(R, rebuild, nd["rtr"], nd["full"])
+        if ps is None:
+            STATS["replay_fail"] += 1; return None
+        nd["ps"], nd["ep"] = ps, R.n_restarts
+        return ps
+    # node: {gs, ps, ep, rtr (REPL path from root), full (joined goals), others (goal list after the main goal), lp}
+    new_gs(goal0, 0.0, None)
+    root = {"gs": 0, "ps": ps0, "ep": R.n_restarts, "rtr": [], "full": goal0, "others": [], "lp": []}
+    pq, ctr, exp = [(0.0, 0, root)], 0, 0
+    lemma_gs = set()
+    while pq and exp < sp.get("max_exp", 10 ** 6) and time.time() - t0 < sp.get("max_s", 600) and calls() < cap:
+        negl, _, nd = heapq.heappop(pq)
+        gi = nd["gs"]
+        if not needed(gi):
+            continue
+        if nd.get("pick") is not None:              # lazily bring a later AND child to the front (pick_goal)
+            ps = state(nd)
+            if ps is None:
+                continue
+            r = run(ps, f"pick_goal {nd['pick'] + 1}"); STATS["pick_calls"] += 1
+            if "error" in r or not r.get("goals"):
+                continue
+            nd = dict(nd, ps=r["proofState"], ep=R.n_restarts, rtr=nd["rtr"] + [f"pick_goal {nd['pick'] + 1}"],
+                      full=GOAL_SEP.join(r["goals"]), others=r["goals"][1:], pick=None)
+        exp += 1
+        ps = state(nd)
+        if ps is None:
+            continue
+        heapq.heappush(pq, (negl + rho, ctr := ctr + 1, nd))          # S3 re-expansion
+        cands = _sample_retry(pol, nd["full"], k, sp.get("temp", 1.0))   # full REPL goal state, as in S3/training
+        if exp == 1:
+            EXTRA_LOG["root_cands"] = [t_ for t_, _ in cands]
+        if full:
+            ext = []
+            for tac, l in cands:
+                st = lemma_stub(tac)
+                if st is not None and st not in dict(cands):
+                    ext.append((st, l)); STATS["lemma_props"] += 1
+            cands = cands + ext
+        for tac, l in cands:
+            STATS["cand"] += 1
+            if any(w in tac for w in ("sorry", "admit", "native_decide")):
+                continue
+            if calls() >= cap or not needed(gi):
+                break
+            ps = state(nd)
+            if ps is None:
+                break
+            r = run(ps, tac)
+            if "error" in r:
+                STATS["err"] += 1; continue
+            G = list(r.get("goals") or [])
+            if (r.get("proofStatus") == "Completed" or not G) and not r.get("proofStatus", "Completed").startswith("Completed"):
+                continue
+            O, own, lp = nd["others"], gi, nd["lp"] + [tac]
+            if O and (len(G) < len(O) or G[len(G) - len(O):] != O):
+                # the tactic touched goals outside this goal-search (e.g. a shared metavariable): fall back to a
+                # root-level node whose prefix is the actual REPL path, so AO keeps every branch S3 would keep
+                STATS["nonlocal_flat"] += 1; O, own, lp = [], 0, nd["rtr"] + [tac]
+            Lg = G[:len(G) - len(O)] if O else G
+            chain = []
+            if not Lg:                                     # this goal-search is solved along this path
+                solve(own, lp, chain)
+            elif len(Lg) == 1:
+                if Lg[0] in by_goal and GS[by_goal[Lg[0]]]["sol"] is not None:   # cached solution
+                    STATS["cache_hits"] += 1; solve(own, lp + GS[by_goal[Lg[0]]]["sol"], chain)
+                else:
+                    full_g = GOAL_SEP.join(G)
+                    ctr += 1
+                    heapq.heappush(pq, (negl - l, ctr, {"gs": own, "ps": r["proofState"], "ep": R.n_restarts,
+                                                        "rtr": nd["rtr"] + [tac], "full": full_g, "others": O,
+                                                        "lp": lp, "main": Lg[0]}))
+            else:                                          # AND node over the local goals
+                STATS["and_nodes"] += 1
+                ai = len(ANDS); ANDS.append({"owner": own, "prefix": lp, "kids": []})
+                is_lemma = full and tac.lstrip().startswith(("have", "suffices")) and ":=" not in tac
+                for j, g in enumerate(Lg):
+                    ci, fresh = new_gs(g, negl - l, None, lemma=is_lemma and j == 0)
+                    ANDS[ai]["kids"].append(ci); GS[ci]["parents"].append((ai, j))
+                    if is_lemma and j == 0:
+                        lemma_gs.add(ci)
+                    if fresh:
+                        ctr += 1
+                        heapq.heappush(pq, (negl - l, ctr, {"gs": ci, "ps": r["proofState"], "ep": R.n_restarts,
+                                                            "rtr": nd["rtr"] + [tac], "full": GOAL_SEP.join(G),
+                                                            "others": G[1:] if j == 0 else None, "lp": [],
+                                                            "pick": None if j == 0 else j}))
+                if all(GS[c]["sol"] is not None for c in ANDS[ai]["kids"]):
+                    solve(own, lp + [x for c in ANDS[ai]["kids"] for x in GS[c]["sol"]], chain)
+            if GS[0]["sol"] is not None:                   # assemble + replay once from the root (counted)
+                proof = GS[0]["sol"]
+                ps_r = rebuild() if rebuild is not None and root["ep"] != R.n_restarts else ps0
+                ok = ps_r is not None; left = None
+                for x in proof:
+                    if not ok or calls() >= cap + len(proof):
+                        ok = False; break
+                    rr = R.tactic(ps_r, x); STATS["replay_calls"] += 1
+                    if "error" in rr:
+                        ok = False; break
+                    ps_r = rr.get("proofState"); left = rr.get("goals")
+                ok = ok and not left
+                if ok:
+                    used = [g for g in lemma_gs if GS[g]["sol"] is not None and g in _used(GS, ANDS)]
+                    STATS["lemma_true"] = sum(GS[g]["sol"] is not None for g in lemma_gs)
+                    STATS["lemma_used"] = len(used); STATS["frontier"] = len(pq)
+                    return proof, exp, time.time() - t0
+                STATS["assembly_fail"] += 1
+                for c in chain[1:]:                        # composed (AND) solutions in this chain are invalid;
+                    GS[c]["sol"] = None                    # the directly found leaf solution chain[0] is kept
+                GS[0]["sol"] = None
+            if not needed(gi):
+                break
+    STATS["lemma_true"] = sum(GS[g]["sol"] is not None for g in lemma_gs)
+    STATS["frontier"] = len(pq)
+    return None, exp, time.time() - t0
+
+
+def _used(GS, ANDS):
+    """GS ids that contribute to the root's solution (walk solved AND nodes whose owner is used)."""
+    used, stack = {0}, [0]
+    while stack:
+        o = stack.pop()
+        for A in ANDS:
+            if A["owner"] == o and all(GS[c]["sol"] is not None for c in A["kids"]):
+                sol = A["prefix"] + [x for c in A["kids"] for x in GS[c]["sol"]]
+                if sol == GS[o]["sol"]:
+                    for c in A["kids"]:
+                        if c not in used:
+                            used.add(c); stack.append(c)
+    return used
 
 
 def verify(rel, lines, pos, end, tactics):
@@ -672,7 +888,12 @@ def main():
                 _sd = zlib.crc32(f"{sp['sample_seed']}|{rel}|{t['decl']}".encode())
                 torch.manual_seed(_sd); torch.cuda.manual_seed_all(_sd)
                 pol.bseed, pol.bcall = _sd, 0      # batched decoding: per-search request seeds (ignored otherwise)
-            proof, exp, secs = search(R, ps, t["goal"], pol, sp, tree, rebuild)
+            if sp.get("ao"):                    # Programme S stage 1 (29 Dec): opt-in AND/OR search, default off
+                proof, exp, secs = search_ao(R, ps, t["goal"], pol, sp, rebuild)
+            elif sp.get("restarts"):            # Programme S: independent S3 restarts sharing the Lean-call budget
+                proof, exp, secs = search_restarts(R, ps, t["goal"], pol, sp, tree, rebuild, rel, t["decl"])
+            else:
+                proof, exp, secs = search(R, ps, t["goal"], pol, sp, tree, rebuild)
             if tree is not None:
                 tree_f.write(json.dumps({"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], **tree}) + "\n")
                 tree_f.flush()
