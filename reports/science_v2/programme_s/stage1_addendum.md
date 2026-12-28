@@ -109,3 +109,11 @@ Without these keys every frozen run is unchanged.
 **Tests.** The fake-REPL tests cover AND composition order, `pick_goal` children, lemma stubs, AO-split having no lemma child, cross-branch cache reuse, the non-local fallback and the call cap.
 
 **Smoke sample.** The 50 theorems are `sorted(random.Random(20261229).sample(sorted(K), 50))`, where K is the 710 (file, decl_line) keys of the B2 dev panel. The list is `/tmp/lvr-spongn/programme_s/smoke/smoke50.jsonl`, sha256 prefix `a410b89a18bcda11`. The run uses AO full, B-samp s1, sample seed 11 and L = 160. The smoke outcome is used only for the stop rule. These theorem-seed results are identical to the corresponding full stage-1 runs, which are deterministic, and they are not counted twice.
+
+## 7. Smoke result (stop rule only; 2026-12-29 00:42 CET)
+
+- **Stop statistic:** 60 of 1,187 expansions (**5.05%**) include at least one stated lemma, above the 1% stop line, so **stage 1 proceeds.** The stub mechanism added 67 stated-lemma candidates.
+- **Mechanics:** 404 AND nodes, 283 non-local fallbacks, 0 assembly failures, 0 replay failures, 0 REPL restarts. The maximum was 160 Lean calls per search.
+- **Solves:** not inspected. They belong to the stage-1 analysis.
+- **Cost:** 0.49 core-h (35 core-s per theorem), with a memory peak of 49.7 GB for 8 shards. This is above the §4 rate of 21 core-s, in part because of per-file setup: 39 files for 50 theorems, against about 1.3 theorems per file on the full panel. The full-run projection is re-checked against the systemd-measured CPU of the first full AO run, before the second.
+- **Programme S CPU used so far:** 5.8 of 40 core-h.
