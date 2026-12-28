@@ -2,6 +2,26 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 00:00 CET · Check-in 3: Science's C1 Euler amendment and the pilot analysis plan are on main; replay data fetch submitted
+
+**Science prerequisites are in place:**
+- C1 amendment 1 (`c5923f03`): 80 GPU-h and 600 CPU core-h, the Euler-rate cost rule, and parent re-scoring.
+- The open-weight pilot analysis plan (`bbe2ae9c`).
+- Order, from amendment 1: environments and digests → hardware comparison → parent re-scoring (976 searches) → round 1 → round 2 → primary scoring → optional round-1 scoring.
+
+**Replay stream:** the fetch job `pe-fetch-pairs` is submitted. It pulls the LVR-FormalMath v0.4 `pairs` view (130 parquet parts plus the top-level documents) at the pinned HF revision `462fc86c` into owner-only scratch. It will be checked against the dataset's own `SHA256SUMS`.
+
+**Pilot weights:** `pe-fetch-model` is still running.
+
+**Checkpoints:** the director's upload is in progress, with 8 of 12 `.pt` files complete and the 9th streaming. They are not yet verified or used.
+
+**Scratch use:** 892,751 / 1,000,000 files.
+
+**Blockers:**
+- the driver bundle, due 29 Dec 12:00 CET;
+- a durable storage location;
+- the decision on lifting the 1,200-character state truncation for the pilot.
+
 ## 2026-12-28 23:50 CET · Check-in 2: both Lean environments built; open-weight pilot prepared (director de5fdff7 §3)
 
 **Environments:** both built and passed their smoke tests (`import Mathlib`; `norm_num`), using 16 CPU cores.
