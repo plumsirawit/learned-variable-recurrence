@@ -122,3 +122,44 @@
 **Search time per theorem** (only indicative; Stage 2 measures throughput properly):
 - batched with 16 clients: 20.7 s;
 - reference: 97.8 s, but with 40 processes sharing the card on 24 Dec, so the two are not comparable.
+
+## Greedy-row diagnostic (declared after P1; not a re-test of P1)
+
+- **Setup:** k = 1 greedy decode of all 200 `sel_panel2` root goals on GPU bf16, through the reference `Policy.sample` and through the batched Engine (128 rows, 16 concurrent).
+- **Result:** **179 / 200 identical (89.5%)**.
+  - Of the 21 mismatches, 4 involve an invalid (empty) output on one side (reference 22 empty in all, batched 24).
+  - The other 17 share a prefix (median 23 characters) and then diverge.
+- **fp32 arbiter:** the reference path re-decoded on CPU in fp32 for the 21 mismatched goals sides with the reference 7 times, with the batched path 9 times, and with neither 5 times.
+- **Reading:** the mismatches are bf16 near-ties. Different kernels, i.e. a batched masked attention over a static KV table against a per-request forward, flip the argmax where two tokens are almost tied. Neither path is closer to fp32 than the other. This agrees with C1 (fp32 logits within 2.1e-5) and the 12/12 CPU fp32 pre-check.
+- **Decision input for Plum:** a greedy-row criterion for adoption would need a tolerance for bf16 ties, or an fp32 tie-break. As frozen, P1 stays failed.
+
+## Stage 2 result (2026-12-28 23:10 CET): throughput
+
+**Protocol as run, and its deviation from the frozen text:**
+- The frozen text says: "a fixed 48-theorem subset … completed searches / wall time from first start to last finish".
+- `scripts/bdec_gpu.sh` (written before any throughput result, and referred to as "the same 15-minute window protocol" in the 20:01 amendment) instead ran **fixed 900 s windows on the full 192-theorem panel**, with N processes owning files[i::N] and counting completed searches.
+- Where an arm finished the whole panel inside the window, the count is censored at 192. For those cells the frozen definition is used: **192 / (time from start to last finish)**. Cells marked † are censored.
+
+| N concurrent | reference (kv off) | batched `bat` | batched + CUDA graphs `batg` | `bat` / ref | `batg` / ref |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 196 / card-h (49 in 900 s) | 144 (36) | 308 (77) | 0.73 | **1.57** |
+| 4 | 656 (164) | 624 (156) | 823† (192 in 840 s) | 0.95 | **1.25** |
+| 16 | 789† (192 in 876 s) | 1,070† (192 in 646 s) | 1,261† (192 in 548 s) | 1.36 | **1.60** |
+
+- **Headline (frozen: the ratio at 16 concurrent searches):** batched / reference = **1.36×**, and **1.60×** with CUDA graphs.
+- **Graphs parity (amendment):** `batg` reproduces `bat`'s trees on every common theorem: N = 1: 36 / 36; N = 4: 156 / 156; N = 16: 191 / 191 (re-run and original alike). Solves are 32 = 32 at N = 16.
+- **Re-run of `batg` N = 16:**
+  - The original window (22:32–22:47) overlapped a memory-heavy CPU job of mine and the 22:40 machine OOM. Its last result landed after the OOM began.
+  - It was re-run alone at 22:51 (`rethru`, 0.25 GPU-h) into a separate directory; the original is kept.
+  - Original span 573 s, re-run 548 s. The re-run is the reported value.
+- **Reading:**
+  - **Lean, not decoding, bounds search throughput here.** The decoder alone speeds up 13–20× from batching and graphs (microbenchmark), but whole searches gain only 1.3–1.6×.
+  - Without graphs, batching *loses* at N ≤ 4: one request waits for a decode step of the shared table.
+  - With graphs, batching wins at every N.
+  - At N = 16 the spans are set by the slowest shard. The shard assignment is identical across arms, so the ratio compares like with like, but it is tail-sensitive.
+- **Scope:**
+  - one 5M checkpoint, the B2 panel, swart's single card;
+  - nothing here measures the 42M Programme C models;
+  - with P1 failed as frozen, the path is **not recommended** under this design; adoption, and any revised parity criterion, are Plum's decision.
+
+**Compute:** 3.18 GPU-h in total (bench 0.10, parity 0.53, throughput 2.27, re-run 0.25, greedy diagnostics 0.03), against the ≤ 8 GPU-h cap. Ledger rows are in `B2_ledger.tsv`, tagged `bdec`.

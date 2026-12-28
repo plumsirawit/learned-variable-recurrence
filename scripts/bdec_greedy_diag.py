@@ -23,5 +23,7 @@ while nxt < len(goals) or eng.active():
     for rid, rows, lps, _ in eng.step():
         r = rows[0]; bat[rid] = "".join(inv.get(i, "?") for i in r[:r.index(TG.EOS)]) if TG.EOS in r else None
 same = sum(a == b for a, b in zip(ref, bat))
+if len(sys.argv) > 1:   # 28 Dec 23:00: optional private per-goal dump for the mismatch breakdown
+    json.dump([{"i": i, "ref": a, "bat": b} for i, (a, b) in enumerate(zip(ref, bat))], open(sys.argv[1], "w"))
 print(json.dumps({"goals": len(goals), "greedy_identical": same, "rate": round(same / len(goals), 3),
                   "ref_none": sum(a is None for a in ref), "bat_none": sum(b is None for b in bat)}))
