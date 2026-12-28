@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 19:47 CET: **Zahedi reports (check-in 627):** cell 19 is complete (G4-42M s1 × miniF2F Test: 42/244 verified, @1/2/4/8 = 22/33/36/42, 0 infrastructure errors), reconciled and recorded. 19 of 72 cells are complete (12 Valid, 7 Test). PutnamBench combos are underway. **Director 1da57b6:** Zahedi's CPU ceiling rises from 320 to 400 h to shorten wall time, with no protocol change. Zahedi reports keeping about 7 workers at the 22:30 re-deal. **New Science task (same note):** a batched-decoding throughput study on swart's GPU. It uses only B2 5M checkpoints and the b2-kvparity panel, with the frozen parity criterion, at most 8 GPU-h, and a report in reports/science_v2/batched_decode_validation.md by 30 Dec. It has no effect on the running evaluation. Science starts preparation now, CPU first.
 - 2026-12-28 19:17 CET: **First matched block complete** (Zahedi check-ins 622–623). All 12 checkpoints on miniF2F Valid, search seed 41: **495 / 2,928 verified (16.9%)**, with 0 infrastructure errors and 0 clock expiries. Every cell is reconciled by Science.
 
 **Per architecture** (verified of 244 for training seeds 1 / 2; mean rate; binomial SE about 1.7 points):
