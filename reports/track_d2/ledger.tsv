@@ -2418,3 +2418,6 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-28T15:58:18+00:00	validity_prospective_issuance	31.10	32	0	completed, 1-core ceiling rounded up
 2026-12-28T16:00:26+00:00	validity_prospective_issuance	28.30	29	0	completed, 1-core ceiling rounded up
 2026-12-28T16:02:22+00:00	validity_prospective_issuance	78.60	79	0	completed, 1-core ceiling rounded up
+2026-12-28T19:19:12+00:00	validity_prospective_issuance	31.58	32	0	completed, 1-core ceiling rounded up
+2026-12-28T19:19:54+00:00	validity_prospective_issuance	27.13	28	0	completed, 1-core ceiling rounded up
+2026-12-28T19:21:19+00:00	validity_prospective_issuance	81.58	82	0	completed, 1-core ceiling rounded up
