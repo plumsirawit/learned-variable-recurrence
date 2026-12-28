@@ -124,3 +124,33 @@ Frozen before any C1 search. **The design, endpoints and tests in §§1–4 and 
   - aggregates in `reports/prover_euler/STATUS.md` (branch `prover-euler`) and to Science;
   - per-item paired outcomes for the McNemar test stay private to Euler, with only b, c and the counts public;
   - Science analyses and reports the C1 result in `reports/science_v2/programme_c/`.
+
+## Amendment 2 (2026-12-29 00:53 CET): target-file construction (director c2b30a39 §2)
+
+Frozen before any C1 search. **This amendment covers construction only. The design, endpoints, tests, caps and order in §§1–5 and in Amendment 1 are unchanged.**
+
+**Cause.** Prover-Euler check-in 6 found that 511 of the 512 pool files at pin `0c200c9` use the Lean module system, which the frozen `mktemp.py` rejects.
+
+**Construction.** `prover_euler/pe_c1_targets.py` on branch `prover-euler` builds each target file as follows:
+1. Keep the source verbatim up to the target.
+2. Keep the target's header through its own top-level `:= by`, and replace the proof with `sorry`.
+3. Drop everything after the target.
+4. Normalize only the header and the target keyword:
+   - drop the comment block and the `module` line;
+   - map `public`/`meta` imports and `import all` to `import`;
+   - map `public section` to `section`;
+   - map `lemma` to `theorem`;
+   - drop modifiers on the target's own line.
+
+**Harness.** The search harness, decoder, goal rendering and cold verifier are unchanged. Verified proofs are checked by the unchanged cold full-file verifier on the normalized file.
+
+**Eligibility.** This extends §2. A primary target is also ineligible if its proof shape is not a single top-level `by`, or if the normalized file does not reach an initial goal state. Ineligible targets are replaced by reserves in rank order, as §2 already specifies.
+
+**Recorded before any C1 search,** in `reports/prover_euler/STATUS.md`, with aggregates only:
+- the replacement list (primary ranks replaced, and the reserve ranks used);
+- the eligible pool size;
+- the count of each ineligibility reason.
+
+If fewer than 256 eligible targets remain after all 256 reserves, the pool is the eligible set, and the cost-only size rule of Amendment 1 applies to it.
+
+**Interpretation.** Normalization changes only file headers, never the target statement or its context declarations, so the targets stay the same theorems. A target that fails to elaborate after normalization is replaced, never repaired by hand.

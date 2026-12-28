@@ -2,7 +2,7 @@
 
 **28 December 2026 · Evaluation authorized.** [Scoring order](../../handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md) · [Verified checkpoints](v032_training_table.md) · [Per-seed results](v032_pretrained_evaluation.csv)
 
-**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-29 00:08 wave 1 is complete: 24 of 48 miniF2F cells (all 12 Valid and all 12 Test at seed 41). Wave 2 (seed 42) is in progress: 26 of 48 cells complete.** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
+**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-29 00:38 wave 1 is complete: 24 of 48 miniF2F cells (all 12 Valid and all 12 Test at seed 41). Wave 2 (seed 42) is in progress: 28 of 48 cells complete.** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
 
 ## Protocol record (Science)
 
@@ -45,6 +45,8 @@ Fixed before any outcome was reported. These apply identically to all 72 cells.
 | 2026-12-28 23:58 | Zahedi check-in 653 (b64fbd7) | Cell 25 complete: D4-42M s1 Valid seed 42, 39/244 verified (16.0%), @1/2/4/8 = 25/31/34/39, 41 solved, 2 verification failures, 4 tactic timeouts, 0 infrastructure errors, wall 2547 s. First wave-2 cell. |
 | 2026-12-29 00:08 | Zahedi check-in 654 (9e1f356) | Cell 26 complete: D4-42M s2 Valid seed 42, 42/244 verified (17.2%), @1/2/4/8 = 23/30/32/42, 44 solved, 2 verification failures, 6 tactic timeouts, 0 infrastructure errors, wall 2612 s. |
 | 2026-12-29 00:24 | director bbb9534 | Follow-up A's ≤ 150 CPU-h is additional to the evaluation's 400 h. Zahedi's guard stays at 400 h for the 48 miniF2F cells, then rises to 550 h for A only after wave 2, with unused evaluation hours carrying over and a hard stop at 550 h. |
+| 2026-12-29 00:38 | Zahedi check-in 657 (b973bd4) | Cell 27 complete: D8-42M s1 Valid seed 42, 42/244 verified (17.2%), @1/2/4/8 = 21/29/36/42, 43 solved, 1 verification failures, 9 tactic timeouts, 0 infrastructure errors, wall 2789 s. |
+| 2026-12-29 00:38 | Zahedi check-in 657 (b973bd4) | Cell 28 complete: D8-42M s2 Valid seed 42, 44/244 verified (18.0%), @1/2/4/8 = 14/22/29/44, 49 solved, 5 verification failures, 6 tactic timeouts, 0 infrastructure errors, wall 2532 s. |
 
 ## Preliminary results · Search seed 41
 
@@ -158,8 +160,8 @@ Completed cells only, out of 244 at eight expansions. Valid and Test are never p
 
 | Pretrained model | Training seed | miniF2F Valid /244 | miniF2F Test /244 |
 | --- | ---: | ---: | ---: |
-| D8-42M | 1 | — | — |
-| D8-42M | 2 | — | — |
+| D8-42M | 1 | 42 (17.2%) [b973bd4] | — |
+| D8-42M | 2 | 44 (18.0%) [b973bd4] | — |
 | R-LN-21M | 1 | — | — |
 | R-LN-21M | 2 | — | — |
 | R-LN-42M | 1 | — | — |
@@ -177,6 +179,8 @@ Completed cells only, out of 244 at eight expansions. Valid and Test are never p
 | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | D4-42M | 1 | miniF2F Valid | 25 / 31 / 34 / 39 | 41 | 2 | 4 | 0 | 2547 |
 | D4-42M | 2 | miniF2F Valid | 23 / 30 / 32 / 42 | 44 | 2 | 6 | 0 | 2612 |
+| D8-42M | 1 | miniF2F Valid | 21 / 29 / 36 / 42 | 43 | 1 | 9 | 0 | 2789 |
+| D8-42M | 2 | miniF2F Valid | 14 / 22 / 29 / 44 | 49 | 5 | 6 | 0 | 2532 |
 <!-- seed42-k -->
 
 ## PutnamBench: dropped by owner decision (28 December, director 4b19657)
