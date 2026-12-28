@@ -6,7 +6,7 @@
 - **These are training diagnostics, not prover performance.** The losses are in-sample on repeated data, because
   there is no validation slice by the owner's order.
 
-## Completed fits (10 of 12; stages A and B complete)
+## Completed fits (11 of 12; stages A and B complete)
 
 | arm | seed | check-in | updates | pass steps | mean training loss, passes 1 / 2 / 3 / 4 | wall s | peak GiB | params | pass-4 final reload |
 |---|---:|---:|---:|---|---|---:|---:|---:|---|
@@ -20,18 +20,17 @@
 | D4-42M | 2 | 485 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7342 / 0.4190 / 0.2566 / **0.1532** | 7,950 | 2.60 | 42,186,368 | verified, optimizer present; goal_join via the sidecar |
 | G4-42M | 1 (run2) | 511 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7358 / 0.4161 / 0.2524 / **0.1489** | 11,266 | 2.63 | not restated (same shapes as D4-42M) | verified, optimizer present; goal_join newline in settings |
 | G4-42M | 2 | 518 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.7344 / 0.4170 / 0.2540 / **0.1508** | 9,150 | 2.64 | not restated | verified, optimizer present; goal_join newline in settings |
+| D8-84M | 1 | 529 | 72,502 | 18,125 / 18,125 / 18,126 / 18,126 | 0.6960 / 0.3455 / 0.1781 / **0.0920** | 15,660 | 4.94 | 83,981,184 | verified, optimizer present (99 entries); goal_join newline in settings; foreign_seen false |
 
 - **Interrupted first R-LN-21M s1 attempt:** stopped cleanly and charged 534 CPU-s. It is a cost entry only and is not
   used for analysis.
 - **G4-42M s1 attempt (check-in 486):** stopped cleanly after 101 s with no checkpoint. Cost entry only.
 - **Concurrency:** wall times are under 3-way GPU concurrency, so they are not clean throughput figures.
 
-**Running at check-in 519:**
-- D8-84M s1: passes 1–2 are 0.6960 / 0.3455.
-- D8-84M s2: pass 1.
+**Running at check-in 531 (Zahedi reports):**
+- D8-84M s2: step 43,500 in pass 3; pass-2 mean 0.3406 (s1: 0.3455). Projected completion about 05:37 CET.
 
-**Pending:** G4-42M (2 fits) and D8-84M (2 fits), subject to Zahedi's 180 h CPU gate. Zahedi has flagged that
-continuation decision to the owner.
+**Pending:** D8-84M s2 only. All 12 fits are dispatched.
 
 ## Reconciliation (Science check)
 
@@ -47,6 +46,9 @@ continuation decision to the owner.
 | seed agreement, R-LN-21M | — | 0.2926 vs 0.2935 (0.3%) | ✓ |
 | seed agreement, D4-42M | — | 0.1473 vs 0.1532 (4.0%) | ✓ |
 | seed agreement, G4-42M | — | 0.1489 vs 0.1508 (1.3%) | ✓ |
+| D8-84M s1 occurrences / updates / markers | 4,640,108 / 72,502 / 18,125·36,250·54,376·72,502 | the same (check-in 529) | ✓ |
+| D8-84M s1 params | D4-42M (42,186,368) + 4 blocks at d896/ffn4032 = 4 × 10,448,704 (4d² + 2·d·ffn + biases and LN 12,096) = 83,981,184 | 83,981,184 | ✓ (recomputed) |
+| seed agreement, D8-84M | — | pending s2 | — |
 
 **No mismatches found.**
 
@@ -70,7 +72,7 @@ continuation decision to the owner.
   - D8-42M: by a factor of 5.8 from pass 1 to pass 4;
   - R-LN-42M: 3.5;
   - R-LN-21M: 2.7.
-- **Pass-4 order:** D8-42M (0.12) < R-LN-42M (0.22) < R-LN-21M (0.29). This is the order of memorization
+- **Pass-4 order:** D8-84M s1 (0.092) < D8-42M (0.12) < R-LN-42M (0.22) < R-LN-21M (0.29). This is the order of memorization
   capacity, so it says nothing about verified solving.
   - **Caveat:** with repeated data and no validation slice, a lower pass-4 training loss can mean more
     over-fitting.
@@ -82,4 +84,4 @@ continuation decision to the owner.
   - This strengthens the case, already recorded, for an unexposed endpoint (LVR-Chrono, a proposal only) before any
     H1 claim.
 
-*Updated 2026-12-28 00:55 with fit 10 (G4-42M s2). Earlier: 2026-12-27 23:55 with fit 9 (G4-42M s1). Earlier: 2026-12-27 19:55 with fit 8. Earlier: 2026-12-27 19:25 with fit 7. Earlier update: 2026-12-27 17:25 with fits 5 and 6. The table is extended as fits 7–12 report.*
+*Updated 2026-12-28 02:56 with fit 11 (D8-84M s1). Earlier: 2026-12-28 00:55 with fit 10 (G4-42M s2). Earlier: 2026-12-27 23:55 with fit 9 (G4-42M s1). Earlier: 2026-12-27 19:55 with fit 8. Earlier: 2026-12-27 19:25 with fit 7. Earlier update: 2026-12-27 17:25 with fits 5 and 6. The table is extended as fits 7–12 report.*
