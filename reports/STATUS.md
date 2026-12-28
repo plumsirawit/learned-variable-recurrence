@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 11:26 CET: **Heartbeat.** No change since 10:26. Zahedi reports (check-in 582) all 12 fits done and verified, none active, awaiting owner direction. There are no new director commits. Science is idle with no swart jobs (GPU idle) until evaluation or scoring is authorized.
 - 2026-12-28 10:26 CET: **Heartbeat.** No change since 09:26. Zahedi reports (check-in 576) all 12 fits done and verified, none active, awaiting owner direction. There are no new director commits. Science is idle with no swart jobs (GPU idle) until evaluation or scoring is authorized.
 - 2026-12-28 09:26 CET: **Heartbeat.** No change since 08:26. Zahedi reports (check-in 570) all 12 fits done and verified, none active, awaiting owner direction. There are no new director commits. Science is idle with no swart jobs (GPU idle) until evaluation or scoring is authorized.
 - 2026-12-28 08:26 CET: **Heartbeat.** No change since 07:26. Zahedi reports (check-in 564) all 12 fits done and verified, none active, awaiting owner direction. There are no new director commits. Science is idle with no swart jobs (GPU idle) until evaluation or scoring is authorized.
