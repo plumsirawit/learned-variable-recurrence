@@ -107,3 +107,5 @@ Without these keys every frozen run is unchanged.
 **Restarts arm.** 2 S3 runs of 80 calls each. The second is seeded with sample seed + 1000.
 
 **Tests.** The fake-REPL tests cover AND composition order, `pick_goal` children, lemma stubs, AO-split having no lemma child, cross-branch cache reuse, the non-local fallback and the call cap.
+
+**Smoke sample.** The 50 theorems are `sorted(random.Random(20261229).sample(sorted(K), 50))`, where K is the 710 (file, decl_line) keys of the B2 dev panel. The list is `/tmp/lvr-spongn/programme_s/smoke/smoke50.jsonl`, sha256 prefix `a410b89a18bcda11`. The run uses AO full, B-samp s1, sample seed 11 and L = 160. The smoke outcome is used only for the stop rule. These theorem-seed results are identical to the corresponding full stage-1 runs, which are deterministic, and they are not counted twice.
