@@ -2,7 +2,7 @@
 
 **28 December 2026 · Evaluation authorized.** [Scoring order](../../handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md) · [Verified checkpoints](v032_training_table.md) · [Per-seed results](v032_pretrained_evaluation.csv)
 
-**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec; no cell complete yet.** A dash means pending. A measured zero requires a completed attempt.
+**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-28 18:17: 15 of 72 cells complete (11 of 12 miniF2F Valid, 4 miniF2F Test).** A dash means pending. A measured zero requires a completed attempt.
 
 ## Protocol record (Science)
 
@@ -32,6 +32,7 @@ Fixed before any outcome was reported. These apply identically to all 72 cells.
 | 2026-12-28 14:35 | Zahedi check-in 595 (589f891) | All three cards yielded voluntarily, and the pool now has 7 workers over 36 dealt (checkpoint, panel) combos. Zahedi corrects the ETA: per-card throughput is GPU-bound at about 0.107 searches/s, so both waves need about 24 h wall. Projected completion is about 18:00–19:00 CET on 29 Dec, at about 305–310 of 320 CPU-h. This supersedes the 7–10 h figure above. |
 | 2026-12-28 14:50 | Zahedi check-in 597 (7421fd9) | Pool totals for seed 41: 445 searches, 52 solved, all 52 independently verified, 0 infrastructure errors. Every combo in progress is on miniF2F Valid. The lead combo D4-42M s1 Valid is at 142 / 244 with 15 verified. Pool totals mix checkpoints, so they are progress only, not a rate. |
 | 2026-12-28 15:09 | Zahedi check-in 599 (5bf8ab9) | **First complete cell:** D4-42M s1 × miniF2F Valid × seed 41. 244 / 244 attempted, 44 solved in search, **43 independently verified (17.6%)**, 1 verification failure (an unknown identifier on cold re-elaboration; check-in 598), 0 infrastructure errors, worker charge 0.73 CPU-h. Verified counts at 1, 2 and 4 expansions and timeouts are not yet reported, so they are blank and requested. All 36 wave-1 combos are now covered by 8 workers. Pool totals: 765 searches, 97 verified. |
+| 2026-12-28 15:18–18:07 | Zahedi check-ins 600–617 (7096918 … efefc04) | Cells 2–15 complete, with full field sets. The fields for cell 1 were completed at check-in 600. At 617 the pool stood at 4,127 searches, 642 verified, 51 verification failures (7.4% of solves) and 0 infrastructure errors. Of the miniF2F Valid cells, only R-LN-42M s1 is outstanding. |
 
 ## Preliminary results · Search seed 41
 
@@ -39,18 +40,43 @@ Each cell gives independently verified solves out of the column denominator at e
 
 | Pretrained model | Training seed | miniF2F Valid /244 | miniF2F Test /244 | PutnamBench Lean /672 |
 | --- | ---: | ---: | ---: | ---: |
-| D8-42M | 1 | — | — | — |
-| D8-42M | 2 | — | — | — |
-| R-LN-21M | 1 | — | — | — |
-| R-LN-21M | 2 | — | — | — |
+| D8-42M | 1 | 44 (18.0%) [cc69936] | 36 (14.8%) [be7dbde] | — |
+| D8-42M | 2 | 43 (17.6%) [01d83da] | — | — |
+| R-LN-21M | 1 | 46 (18.9%) [efefc04] | — | — |
+| R-LN-21M | 2 | 41 (16.8%) [bee58b5] | 50 (20.5%) [5f04b0f] | — |
 | R-LN-42M | 1 | — | — | — |
-| R-LN-42M | 2 | — | — | — |
-| D4-42M | 1 | 43 (17.6%) [5bf8ab9] | — | — |
-| D4-42M | 2 | — | — | — |
-| G4-42M | 1 | — | — | — |
-| G4-42M | 2 | — | — | — |
-| D8-84M | 1 | — | — | — |
-| D8-84M | 2 | — | — | — |
+| R-LN-42M | 2 | 38 (15.6%) [efefc04] | — | — |
+| D4-42M | 1 | 43 (17.6%) [7096918] | 30 (12.3%) [5f04b0f] | — |
+| D4-42M | 2 | 42 (17.2%) [01d83da] | 43 (17.6%) [9d65345] | — |
+| G4-42M | 1 | 40 (16.4%) [cc69936] | — | — |
+| G4-42M | 2 | 41 (16.8%) [18186a4] | — | — |
+| D8-84M | 1 | 42 (17.2%) [cc69936] | — | — |
+| D8-84M | 2 | 33 (13.5%) [01d83da] | — | — |
+
+**Cumulative verified solves at 1 / 2 / 4 / 8 expansions, and failure categories (complete cells, seed 41):**
+
+| model | seed | panel | @1 / @2 / @4 / @8 | solved in search | verification failures | tactic timeouts | infrastructure errors | wall s |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| D8-42M | 1 | miniF2F Valid | 28 / 31 / 37 / 44 | 46 | 2 | 15 | 0 | 5990 |
+| D8-42M | 2 | miniF2F Valid | 15 / 22 / 31 / 43 | 48 | 5 | 8 | 0 | 5477 |
+| R-LN-21M | 1 | miniF2F Valid | 22 / 31 / 37 / 46 | 48 | 2 | 6 | 0 | 7356 |
+| R-LN-21M | 2 | miniF2F Valid | 20 / 25 / 29 / 41 | 45 | 4 | 6 | 0 | 6434 |
+| R-LN-42M | 2 | miniF2F Valid | 17 / 19 / 30 / 38 | 43 | 5 | 10 | 0 | 6959 |
+| D4-42M | 1 | miniF2F Valid | 24 / 28 / 38 / 43 | 44 | 1 | 8 | 0 | 2617 |
+| D4-42M | 2 | miniF2F Valid | 20 / 23 / 28 / 42 | 46 | 4 | 5 | 0 | 5751 |
+| G4-42M | 1 | miniF2F Valid | 18 / 23 / 25 / 40 | 42 | 2 | 10 | 0 | 6246 |
+| G4-42M | 2 | miniF2F Valid | 21 / 29 / 35 / 41 | 44 | 3 | 3 | 0 | 2664 |
+| D8-84M | 1 | miniF2F Valid | 22 / 24 / 28 / 42 | 43 | 1 | 8 | 0 | 6079 |
+| D8-84M | 2 | miniF2F Valid | 20 / 26 / 28 / 33 | 40 | 7 | 4 | 0 | 5740 |
+| D8-42M | 1 | miniF2F Test | 17 / 22 / 30 / 36 | 42 | 6 | 5 | 0 | 2695 |
+| R-LN-21M | 2 | miniF2F Test | 20 / 29 / 36 / 50 | 53 | 3 | 8 | 0 | 2707 |
+| D4-42M | 1 | miniF2F Test | 19 / 24 / 28 / 30 | 32 | 2 | 4 | 0 | 4611 |
+| D4-42M | 2 | miniF2F Test | 20 / 27 / 34 / 43 | 46 | 3 | 12 | 0 | 4744 |
+
+- **Reconciled (Science):** in every complete cell, @1 ≤ @2 ≤ @4 ≤ @8 ≤ solved ≤ attempted = 244, and solved in search = verified + verification failures exactly.
+- **Timeouts:** the CSV `timeouts` column counts per-tactic 10 s timeouts plus per-theorem 1,800 s clock expiries. Clock expiries are 0 in every cell so far.
+- **CPU-h and GPU-h:** Zahedi reports these at worker exit, apportioned across a worker's combos by wall share. So far only the first cell has them (0.73 / 0.73).
+- **Verification failures** come from false closes that cold re-elaboration rejects (Zahedi check-in 603). The harness stays fixed through both waves (director 83fa1969), and verified counts are the authority.
 
 ## Reporting instructions for Swart
 
