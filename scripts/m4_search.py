@@ -675,6 +675,10 @@ def search_ao(R, ps0, goal0, pol, sp, rebuild=None):
         cands = _sample_retry(pol, nd["full"], k, sp.get("temp", 1.0))   # full REPL goal state, as in S3/training
         if exp == 1:
             EXTRA_LOG["root_cands"] = [t_ for t_, _ in cands]
+        STATS["exp"] = exp                          # smoke stop statistic: expansions with >= 1 stated lemma
+        if any(lemma_stub(t_) is not None or re.match(r"^\s*(have|suffices)\b[^:=]*:[^=]", t_) and ":=" not in t_
+               for t_, _ in cands):
+            STATS["exp_with_lemma"] = STATS.get("exp_with_lemma", 0) + 1
         if full:
             ext = []
             for tac, l in cands:

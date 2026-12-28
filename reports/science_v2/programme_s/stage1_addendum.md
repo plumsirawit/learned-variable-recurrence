@@ -100,7 +100,7 @@ Without these keys every frozen run is unchanged.
 
 **Non-local results.** When a tactic changes a sibling goal, e.g. through a shared metavariable, the result continues as a root-level node whose prefix is the actual REPL path. No branch that S3 keeps is dropped.
 
-**Lemma proposals (AO only).** A typed `have/suffices h : T := p` candidate adds the extra candidate `have h : T` (or `suffices h : T`). A candidate counts as a stated lemma if it is a bare `have` or `suffices` with a type, or such a stub. Lemma proposals per expansion, for the 1% smoke stop, are `lemma_props` plus bare stated `have/suffices` candidates, over all expansions.
+**Lemma proposals (AO only).** A typed `have/suffices h : T := p` candidate adds the extra candidate `have h : T` (or `suffices h : T`). A candidate counts as a stated lemma if it is a bare `have` or `suffices` with a type, or such a stub. **Smoke stop statistic:** the share of expansions whose sampled candidates include at least one stated lemma, either a stub-eligible typed `have/suffices` or a bare typed `have/suffices` (`exp_with_lemma` / `exp`, pooled over the 50 smoke theorems). The smoke run stops stage 1 if it is below 1%.
 
 **Assembly.** The assembled flat proof is replayed once from the root; these calls count toward L. It then goes to the unchanged full-file verifier. An assembly failure un-marks the composed solutions and the search continues.
 
