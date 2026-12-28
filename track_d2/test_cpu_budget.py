@@ -5,13 +5,13 @@ from . import cpu_budget as budget
 
 class BudgetTest(unittest.TestCase):
     def test_cap_and_boundaries(self):
-        self.assertEqual(budget.LIMIT, 320)
-        self.assertEqual(budget.MILESTONES, (140, 180, 220, 260, 296, 320))
+        self.assertEqual(budget.LIMIT, 400)
+        self.assertEqual(budget.MILESTONES, (140, 180, 220, 260, 296, 320, 400))
         for mark in budget.MILESTONES[:-1]:
             budget.check_room(mark * 3600 - 3, mark, 1, 4)
-        budget.check_room(320 * 3600 - 4, 320, 1, 4)
+        budget.check_room(400 * 3600 - 4, 400, 1, 4)
         with self.assertRaises(ValueError):
-            budget.check_room(320 * 3600 - 3, 320, 1, 4)
+            budget.check_room(400 * 3600 - 3, 400, 1, 4)
         with self.assertRaises(ValueError):
             budget.check_room(0, 270, 1, 1)
 
@@ -19,9 +19,9 @@ class BudgetTest(unittest.TestCase):
         # Existing fit holds all but a fraction of a second up to 180 h.
         used = Decimal("632795.521")
         active = [(1, 15204), (1, 15204), (1, 26000)]
-        budget.check_room(used, 320, 600, 1, active)
+        budget.check_room(used, 400, 600, 1, active)
         with self.assertRaises(ValueError):
-            budget.check_room(320 * 3600 - 600, 320, 600, 1, active)
+            budget.check_room(400 * 3600 - 600, 400, 600, 1, active)
 
     def test_delayed_review(self):
         import hashlib
@@ -42,7 +42,7 @@ class BudgetTest(unittest.TestCase):
             reviews.write_text(json.dumps(policy))
             used, limit = budget.state(ledger, reviews)
             self.assertGreater(used, 180 * 3600)
-            self.assertEqual(limit, 320)
+            self.assertEqual(limit, 400)
             self.assertEqual(budget.accounting(ledger, reviews)[1][0], 180)
             policy["reviews"].append(dict(
                 hours=180, ledger_lines=len(rows),
@@ -53,7 +53,7 @@ class BudgetTest(unittest.TestCase):
             report["yield"] = "test"
             reviews.write_text(json.dumps(policy))
             self.assertEqual(budget.accounting(ledger, reviews)[1][0], 220)
-            self.assertEqual(budget.state(ledger, reviews), (used, 320))
+            self.assertEqual(budget.state(ledger, reviews), (used, 400))
             ledger.write_bytes(ledger.read_bytes().replace(b"day\ttest", b"day\tedit"))
             with self.assertRaises(ValueError):
                 budget.state(ledger, reviews)
@@ -66,7 +66,7 @@ class BudgetTest(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             with patch.multiple(budget, ROOT=root, LEDGER=root / "ledger", CUTOFF=10**11), \
-                    patch.object(budget, "check"), patch.object(budget, "state", return_value=(296 * 3600, 320)), \
+                    patch.object(budget, "check"), patch.object(budget, "state", return_value=(296 * 3600, 400)), \
                     patch.object(budget.os, "sched_getaffinity", return_value={1}), \
                     patch.object(budget.time, "time", return_value=budget.PREP_END - 10):
                 with self.assertRaises(ValueError), budget.reserve("pc_late", 10, 1):
@@ -82,7 +82,7 @@ class BudgetTest(unittest.TestCase):
         budget.check_room(0, 140, 120, 8, [(120, 1)])
         with self.assertRaises(ValueError):
             budget.check_room(0, 140, 1, 129)
-        for used, active in [(0, [(121, 1)]), (320 * 3600 - 960, [(1, 1)])]:
+        for used, active in [(0, [(121, 1)]), (400 * 3600 - 960, [(1, 1)])]:
             with self.assertRaises(ValueError):
                 budget.check_room(used, 140, 120, 8, active)
 

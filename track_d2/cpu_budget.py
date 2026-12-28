@@ -18,10 +18,12 @@ REPORTS = Path(__file__).resolve().parents[1] / "reports/track_d2"
 LEDGER = REPORTS / "ledger.tsv"
 REVIEWS = REPORTS / "cpu_reviews.json"
 # 27 Dec 2026, director 0203ad6: only the cumulative cap limits CPU hours.
-# Older milestones remain in the accounting history as reporting reminders.
-LIMIT = 320
+# 28 Dec 2026, director 1da57b6 (Programme C evaluation, on Plum's authorization):
+# cap raised 320 -> 400 CPU-hours, used only to finish the 72-cell evaluation
+# sooner. Older milestones remain in the accounting history as reporting reminders.
+LIMIT = 400
 BASE_LIMIT = LIMIT
-MILESTONES = (140, 180, 220, 260, 296, LIMIT)
+MILESTONES = (140, 180, 220, 260, 296, 320, LIMIT)
 PREP_END = dt.datetime.fromisoformat("2026-12-24T23:59:00+01:00").timestamp()
 CORES = 128
 EO_LIMIT = 32 * 3600

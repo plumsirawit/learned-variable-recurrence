@@ -1,13 +1,14 @@
 {
-  "limit_hours": 320,
-  "amendment": "27 December 2026, director 0203ad6. The shared cumulative cap is 320 CPU-hours. Intermediate reports never block authorized work. Existing job, time, concurrency and safety limits remain.",
+  "limit_hours": 400,
+  "amendment": "28 December 2026, director 1da57b6 (Programme C evaluation, on Plum's authorization in the director session). The shared cumulative cap is raised 320 -> 400 CPU-hours, to be used only to finish the 72-cell evaluation sooner. Intermediate reports never block authorized work. Existing job, time, concurrency and safety limits remain.",
   "milestones": [
     140,
     180,
     220,
     260,
     296,
-    320
+    320,
+    400
   ],
   "approval_prefix": "d7d25d686ca408c507db03c363c2c022d4bb2246511f651992576c719fe2d4a9",
   "approval_utc_date": "2026-12-22",
