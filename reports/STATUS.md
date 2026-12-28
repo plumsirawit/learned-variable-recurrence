@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 21:17 CET: **Zahedi reports (check-in 634):** cell 21 is complete (D8-84M s1 × miniF2F Test: 32/244 verified (13.1%), @1/2/4/8 = 17/22/26/32, 2 verification failures, 0 infrastructure errors). It is reconciled and recorded. 21 of 72 cells are complete (12 Valid, 9 Test). The first PutnamBench search solves appeared: 2 of 822 attempted, both rejected by cold verification, so 0 verified so far. **Batched-decoding Stage 2** is running; partial windows are not reported until all N are done.
 - 2026-12-28 20:48 CET: **Batched-decoding study, Stage 1:**
 - **P1 fails as frozen.** Solve parity holds (verified 26/25 vs reference 25/25, mean Δ +0.5 within ±4). Greedy-root identity (root_cands[0], the 24 Dec definition) is 31.2%, below 90%.
 - **Diagnosis:** that metric is the top-log-prob candidate across all rows, usually a sampled one. It measures identical random draws. The reference compared with itself at seeds 51 vs 52 scores 28.6%, so the batched path's own per-request sampler cannot pass it by construction.
