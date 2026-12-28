@@ -5,7 +5,7 @@ R-LN-21M,1,41,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 R-LN-21M,2,41,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 R-LN-42M,1,41,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 R-LN-42M,2,41,miniF2F_Valid,244,pending,,,,,,,,,,,,,
-D4-42M,1,41,miniF2F_Valid,244,partial,142,,,,15,,,0,,,,,7421fd9a
+D4-42M,1,41,miniF2F_Valid,244,complete,244,,,,43,17.6,,0,1,0.73,,,5bf8ab98
 D4-42M,2,41,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 G4-42M,1,41,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 G4-42M,2,41,miniF2F_Valid,244,pending,,,,,,,,,,,,,
