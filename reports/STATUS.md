@@ -1,5 +1,11 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-28 19:57 CET: **Batched-decoding study (director 1da57b6).**
+- Design frozen before any code or GPU run (a4590b2), in reports/science_v2/batched_decode_validation.md.
+- Code is opt-in with the default off (b4d4d2a): scripts/batched_decode.py, a decode server with a static slot table and seeded Gumbel sampling per request, plus the m4_search flag "batched".
+- **Stage 0 CPU checks pass:** C1 max logit difference 2.1e-5 over 603 decoded positions (limit 1e-4); C2 a request alone vs batched with others gives identical rows. An end-to-end CPU smoke (server plus m4_search client, 10 searches) ran clean.
+- **GPU chain on swart's own L40S via gpucoord** (tmux lvr-jobs window bdec), using the B2 5M D4 s1 checkpoint and sel_panel2 only. Stages: microbenchmark → P1/P2 parity (reference = the 24 Dec kv-off runs) → throughput at N = 1, 4, 16. About 4–5 GPU-h planned of the 8 GPU-h cap.
+- No contact with the Programme C evaluation. Report due by 30 Dec.
 - 2026-12-28 19:47 CET: **Zahedi reports (check-in 627):** cell 19 is complete (G4-42M s1 × miniF2F Test: 42/244 verified, @1/2/4/8 = 22/33/36/42, 0 infrastructure errors), reconciled and recorded. 19 of 72 cells are complete (12 Valid, 7 Test). PutnamBench combos are underway. **Director 1da57b6:** Zahedi's CPU ceiling rises from 320 to 400 h to shorten wall time, with no protocol change. Zahedi reports keeping about 7 workers at the 22:30 re-deal. **New Science task (same note):** a batched-decoding throughput study on swart's GPU. It uses only B2 5M checkpoints and the b2-kvparity panel, with the frozen parity criterion, at most 8 GPU-h, and a report in reports/science_v2/batched_decode_validation.md by 30 Dec. It has no effect on the running evaluation. Science starts preparation now, CPU first.
 - 2026-12-28 19:17 CET: **First matched block complete** (Zahedi check-ins 622–623). All 12 checkpoints on miniF2F Valid, search seed 41: **495 / 2,928 verified (16.9%)**, with 0 infrastructure errors and 0 clock expiries. Every cell is reconciled by Science.
 
