@@ -367,6 +367,20 @@ class Policy:
             goal = TG.with_premises(goal, names)
         if self.ptr:
             return self._sample_ptr(goal, k, temp, maxt)
+        if getattr(self, "batched", None) and self.m.struct is None:   # 28 Dec: opt-in batched decode server (batched_decode.py)
+            import batched_decode as BD, zlib
+            if getattr(self, "_bd", None) is None:
+                self._bd = BD.Client(self.batched)
+            s, _ = TG.encode(goal, "", self.vocab)
+            seed = zlib.crc32(f"{getattr(self, 'bseed', 0)}|{getattr(self, 'bcall', 0)}".encode())
+            self.bcall = getattr(self, "bcall", 0) + 1
+            rows, lps = self._bd.sample(s[:-1], k, temp, maxt, seed)
+            res = {}
+            for row, l in zip(rows, lps):
+                t = "".join(self.inv.get(i, "?") for i in row[:row.index(TG.EOS)]) if TG.EOS in row else None
+                if t and t.strip() and (t not in res or res[t] < l):
+                    res[t] = l
+            return sorted(res.items(), key=lambda x: -x[1])
         if getattr(self, "kv", False) and self.m.struct is None:    # 23 Dec: opt-in KV-cached decoding (kv_decode.py)
             import kv_decode as KV                                    # new runs only: not bit-identical under bf16
             s, _ = TG.encode(goal, "", self.vocab)
@@ -594,6 +608,7 @@ def main():
         if not rspec.get("td"):
             pol = PtrPolicy(sp["policy"], sp.get("device", "cuda")) if q3 else Policy(sp["policy"], sp.get("device", "cuda"), sp.get("r_test"))
             pol.kv = bool(sp.get("kv", False))     # 23 Dec: opt-in KV-cached decoding; default off (frozen runs unchanged)
+            pol.batched = sp.get("batched")        # 28 Dec: opt-in batched decode server socket; default off
         if sp.get("policy2"):                  # S2a portfolio: k1 from policy, k - k1 from policy2
             pol = MixPolicy(pol, Policy(sp["policy2"], sp.get("device", "cuda")), sp.get("k1", sp.get("k", 8) // 2))
         if sp.get("oracle"):                   # diagnostic only: gold premises of the human proof put first
@@ -656,6 +671,7 @@ def main():
                 import torch, zlib
                 _sd = zlib.crc32(f"{sp['sample_seed']}|{rel}|{t['decl']}".encode())
                 torch.manual_seed(_sd); torch.cuda.manual_seed_all(_sd)
+                pol.bseed, pol.bcall = _sd, 0      # batched decoding: per-search request seeds (ignored otherwise)
             proof, exp, secs = search(R, ps, t["goal"], pol, sp, tree, rebuild)
             if tree is not None:
                 tree_f.write(json.dumps({"file": rel, "decl": t["decl"], "decl_line": t["decl_line"], **tree}) + "\n")
