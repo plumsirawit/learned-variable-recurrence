@@ -2,7 +2,7 @@
 
 **28 December 2026 · Evaluation authorized.** [Scoring order](../../handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md) · [Verified checkpoints](v032_training_table.md) · [Per-seed results](v032_pretrained_evaluation.csv)
 
-**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-28 22:17: 22 of 72 cells complete (all 12 miniF2F Valid, 10 miniF2F Test).** A dash means pending. A measured zero requires a completed attempt.
+**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-28 22:17: 22 of 72 cells complete (all 12 miniF2F Valid, 10 miniF2F Test).** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
 
 ## Protocol record (Science)
 
@@ -38,12 +38,14 @@ Fixed before any outcome was reported. These apply identically to all 72 cells.
 | 2026-12-28 19:57 | Zahedi check-in 629 (d036c55) | Cell 20 complete: D8-42M s2 Test, 43/244 verified (17.6%), 6 verification failures, 0 infrastructure errors. Pool: 5,656 searches, 841 verified, 7.4% verification failures. |
 | 2026-12-28 20:47 | Zahedi check-in 634 (1ba5991) | Cell 21 complete: D8-84M s1 Test, 32/244 verified (13.1%). First PutnamBench search solves: 2 of 822 attempted, both verification failures, so 0 verified so far. Zahedi attributes them to the check-in 603 false-close class. |
 | 2026-12-28 21:58 | Zahedi check-in 641 (6758f18) | Cell 22 complete: D8-84M s2 Test, 35/244 verified (14.3%), 7 verification failures. Zahedi reports that the re-deal projection exceeds 400 CPU-h at 7 workers, so the pool will be reduced at bound expiry (check-in 642). |
+| 2026-12-28 22:18–22:59 | Zahedi check-ins 643–647 (47c1c2a … e076212) | No new cells (22 of 72). Six wave-1 workers exited at their bounds (CPU 240.073 of 400 h). Zahedi reports another account took cards 0 and 1 at about 22:53, and they were left alone. The re-deal follows director 0f6ca47: the miniF2F remainder first. The two paused wave-1 Test cells (R-LN-42M s1 and s2) stand at 172 and 98 of 244. Pool at 22:57: 7,098 rows, 997 solved, 919 cold-verified, 78 verification failures, 0 infrastructure errors, 0 clock expiries. PutnamBench aggregate: 1,460 attempted, 2 solved, 0 verified, 2 verification failures. |
+| 2026-12-28 23:30 | director 4b19657 (owner decision) | **PutnamBench dropped from Programme C.** Zahedi stops at the current combo boundary and starts no further PutnamBench combo. Programme C panels are now miniF2F Valid and Test, with both search seeds. See "PutnamBench: dropped" below. |
 
 ## Preliminary results · Search seed 41
 
 Each cell gives independently verified solves out of the column denominator at eight expansions. Report completed cells only here. Show partial progress separately with attempted counts.
 
-| Pretrained model | Training seed | miniF2F Valid /244 | miniF2F Test /244 | PutnamBench Lean /672 |
+| Pretrained model | Training seed | miniF2F Valid /244 | miniF2F Test /244 | PutnamBench Lean /672 (dropped) |
 | --- | ---: | ---: | ---: | ---: |
 | D8-42M | 1 | 44 (18.0%) [cc69936] | 36 (14.8%) [be7dbde] | — |
 | D8-42M | 2 | 43 (17.6%) [01d83da] | 43 (17.6%) [d036c55] | — |
@@ -116,6 +118,19 @@ All 12 checkpoints are complete: **495 / 2,928 verified (16.9%)**, matching Zahe
 - **Contrast with training loss:** D8-84M had the lowest pass-4 training loss (0.091) but has the lowest Valid rate here, with the largest seed gap. Lower in-sample loss did not turn into more verified solves at this budget.
 - **Paired differences need per-item outcomes,** which stay private. A paired (McNemar-type) test therefore needs Zahedi to report discordant-pair counts per contrast. The SEs above are unpaired and conservative.
 - **The final per-architecture summary waits for seed 42.** It will average both search seeds and both training seeds, and report Valid and Test separately.
+
+## PutnamBench: dropped by owner decision (28 December, director 4b19657)
+
+- **Reason** (Plum, via the director): 0 verified solves in more than 1,400 attempts, at about four times miniF2F's cost per search. "We can keep ourselves to miniF2F for now."
+- **Partial wave-1 aggregate** (descriptive only; it enters no contrast), Zahedi check-in 647 at 22:57:
+  - attempted: **1,460** of the 12 × 672 = 8,064 wave-1 targets;
+  - solved in search: 2;
+  - **verified: 0**;
+  - verification failures: 2, attributed by Zahedi to the check-in 603 false-close class.
+  - The attainable ceiling is 427 of 672 per cell: 245 targets depend on a sorried answer definition.
+  - No PutnamBench cell is complete, so no percentage is reported.
+- **Final partial counts** (per combo where Zahedi reports them) will be recorded here from the stop-boundary report.
+- **CSV:** the 24 PutnamBench rows carry status `dropped`.
 
 ## Reporting instructions for Swart
 

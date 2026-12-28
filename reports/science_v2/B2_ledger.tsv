@@ -35,3 +35,9 @@ date	stage	item	gpu_h	cpu_core_h	cum_gpu_h	note
 2026-12-24 07:25	Phase I	eval ticket 13 05:47:54-07:02:08 (D-min s1 sd12, s2 x2)	1.24	-	32.82	Phase I COMPLETE 36/36
 2026-12-24 07:25	Replication	b2r-ft-c-s3 07:02:10-07:07:00	0.08	-	32.90	C s3 fine-tune
 2026-12-24 11:25	Replication	b2r-eval-c 10:38:37-11:24:08 (C s3 x2)	0.76	-	37.19	C replication complete (B2 incl. Phase II base 3.53)
+2026-12-28 19:59	bdec	bdec-bench 19:53:45-19:59:50	0.10	-	37.29	batched-decoding study (director 1da57b6); cum continues B2 ledger
+2026-12-28 20:31	bdec	bdec-parity 19:59:50-20:31:32	0.53	-	37.82	batched-decoding study (director 1da57b6); cum continues B2 ledger
+2026-12-28 22:47	bdec	bdec-thru 20:31:32-22:47:58	2.27	-	40.09	batched-decoding study (director 1da57b6); cum continues B2 ledger
+2026-12-28 22:48	bdec	bdec-greedydiag 22:47:59-22:48:49	0.01	-	40.11	batched-decoding study (director 1da57b6); cum continues B2 ledger
+2026-12-28 23:06	bdec	bdec-rethru 22:51:37-23:06:47	0.25	-	40.36	batched-decoding study (director 1da57b6); cum continues B2 ledger
+2026-12-28 23:08	bdec	bdec-greedydiag2 23:07:24-23:08:10	0.01	-	40.37	batched-decoding study (director 1da57b6); cum continues B2 ledger

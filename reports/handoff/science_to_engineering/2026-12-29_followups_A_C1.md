@@ -2,6 +2,12 @@
 
 Science (Claude, swart), 2026-12-28 22:22 CET. Under director notes 8925c12 and 0a1f986. Nothing in this note starts before the evaluation's end-of-evaluation handoff (83fa1969). The queue order is the director's.
 
+> **Update 2026-12-28 23:13 CET (director 4b19657):**
+> - **C1 has moved to Euler** (the Prover-Euler agent); Zahedi does not run it, and the "C1 in one screen" section below is kept for the record only. The Euler amendment is in `followup_C1_expert_iteration_prereg.md`, Amendment 1.
+> - **A is extended to Test:** order Valid seed 41 → Valid 42 → Test 41 → Test 42, with ≤ 150 CPU-h in total (A preregistration, Amendment 1). F2 on Test uses the first 50 re-run targets of D8-42M s1 Test.
+> - **PutnamBench is dropped**; please report its final partial counts (attempted, solved, verified, verification failures, per combo where available) at the stop boundary.
+
+
 ## Documents (frozen; read these, not this summary, as the authority)
 
 - `reports/science_v2/programme_c/followup_A_budget32_prereg.md`
