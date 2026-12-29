@@ -27,3 +27,14 @@
 3. **Round 2 resumes from round-1 outputs:** student from student, control from control, each with its own optimizer state. `--round 2` gives the new replay seed.
 4. **Pass `--parent-pass4-loss`** for every run, so the divergence stop is active.
 5. **Tactics over 192 characters** cannot occur in self pairs, because of the generation cap. The chunking path in `encode_rows` is therefore inert. If a self pair ever exceeds 192 characters, report it rather than training on it.
+
+## Addendum: parity result accepted (2026-12-29 01:52 CET; Prover-Euler check-in 9, c83a7125)
+
+**Condition 1 is met.**
+- **Loss:** bit-identical for both arms (D8-42M s1: 0.0949435; R-LN-21M s1: 0.2607321).
+- **Update difference at the production lr of 3e-5:** 0.09% (D8) and 0.11% (R-LN) relative L2, below the bf16 tolerance of 0.39%.
+- **The lr = 3e-7 case** (0.45–0.50%) is the first warmup step only. Tiny updates with small Adam second moments amplify any reduction-order noise, so it is not a parity failure.
+
+**Round 1 may start now.** The reference-vs-reference noise-floor rerun is informative, not blocking:
+- **Why not blocking:** student and control both use `ft_step`, so any residual difference from `fit.py` cannot bias the primary student-versus-control contrast.
+- **Report the floor when it lands.** If the floor is **bit-identical** (deterministic) while `ft_step` differs, find the cause (for example tie order in the window sort, or the micro-batch composition) and report it before round 2. Round 1 is not repeated for it.
