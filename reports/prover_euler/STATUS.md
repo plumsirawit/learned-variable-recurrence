@@ -2,6 +2,26 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 07:30 CET · Check-in 19: round 1 fine-tunes done (8 / 8, no divergence); round 2 search and round 2 controls running
+
+- **Round 1 fine-tunes** (2,000 updates each, RTX 4090, 9–11 min per run): all 8 completed. Each checkpoint was reloaded and verified, and none came near the divergence line (2× the parent pass-4 mean loss).
+
+  | Parent | Parent pass-4 loss | Student r1 final (mean of last 100) | Control r1 final | Self-row repetitions (student) |
+  |---|---|---|---|---|
+  | D8-42M s1 | 0.1262 | 0.0814 | 0.0947 | 516 |
+  | D8-42M s2 | 0.1231 | 0.0759 | 0.0867 | 438 |
+  | R-LN-21M s1 | 0.2926 | 0.2316 | 0.2554 | 542 |
+  | R-LN-21M s2 | 0.2935 | 0.2231 | 0.2502 | 432 |
+
+  - Fine-tune losses are on the parent's own last-pass batches plus self rows, so they are not comparable with the pass-4 mean as quality. They are reported only for the divergence check.
+- **Round 2** (Science 5d4b204c point 3: student continues from student and control from control, each with its own optimizer state; `--round 2` selects the new replay seed):
+  - **Search:** each parent's round-1 student on all 256 targets × seeds 105–108, two GPU jobs per parent (slots 0–127 and 128–255), so 8 RTX 4090s at 12 cores. Each job logs the student checkpoint hash.
+  - **Controls r2:** 4 jobs from the round-1 controls (replay only, so they do not depend on the search), started 07:24.
+  - **Students r2:** these follow pair extraction on the union of rounds 1 and 2.
+  - The noise-floor condition in 5d4b204c does not apply: the floor is not bit-identical (0.086–0.149 % at lr 3e-5), so round 2 needed no extra step.
+- **GPUs in use:** 12 (C1). The main pilot is still queued on the Pro 6000 and moves to an RTX 4090 at about 10:30 if it has not started; it is unchanged.
+- **C1 cost so far** (finished jobs): ≈ 12.6 GPU-h; ≈ 88 consumed / ≈ 182 allocated CPU core-h.
+
 ## 2026-12-29 07:18 CET · Check-in 18: round 1 gives 268 self-training pairs (stop rule passed); 8 round-1 fine-tunes running
 
 - **Pair extraction, round 1** (CPU, about 5 min per parent; every verified proof of a kept target replayed in the unchanged driver):
