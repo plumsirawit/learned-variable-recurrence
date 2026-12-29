@@ -2,6 +2,46 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 05:05 CET · Check-in 14: parents re-scored on Euler; C1 first phase done (4 × 128 searches); Amendment 1 cost projection recorded; slots 32–191 submitted
+
+- **Parent re-scoring** (Amendment 1 scoring step 1; miniF2F Valid 244, seed 41, RTX 4090, 976 searches):
+
+  | Parent | Solved | Verified |
+  |---|---|---|
+  | D8-42M s1 | 46 | 44 |
+  | D8-42M s2 | 48 | 43 |
+  | R-LN-21M s1 | 48 | 46 |
+  | R-LN-21M s2 | 45 | 41 |
+
+  - On the 50-target hardware sample the D8-42M s1 cell agrees with Zahedi 50 / 50 (solved, expansion at which the proof was found, verified), the same as the hardware comparison.
+  - These are the reference scores for C1's student-vs-parent comparisons. The Euler-minus-Zahedi difference per parent is left to Science against Zahedi's recorded cells.
+- **C1 round 1, first phase complete:** slots 0–31 × seeds 101–104, 128 searches per parent, every target with all 4 attempts.
+
+  | Parent | Verified searches | Targets verified in 0 / 1 / 2 / 3 / 4 of 4 | Kept (1–3 of 4) |
+  |---|---|---|---|
+  | D8-42M s1 | 40 / 128 | 20 / 2 / 0 / 2 / 8 | 4 |
+  | D8-42M s2 | 39 / 128 | 21 / 1 / 0 / 2 / 8 | 3 |
+  | R-LN-21M s1 | 25 / 128 | 24 / 2 / 0 / 1 / 5 | 3 |
+  | R-LN-21M s2 | 24 / 128 | 25 / 0 / 2 / 0 / 5 | 2 |
+
+  - 12 kept targets across the 4 parents from the first 32 slots, so roughly 96 at 256 slots before pair extraction. The stop rule needs ≥ 100 pairs over all 4 parents. Each kept target gives 1–3 verified proofs of one or more steps each, so the pool is on course to clear it, not by a wide margin.
+- **Amendment 1 cost projection** (recorded before any search past slot 31). Measured Euler rates on RTX 4090s, 16 cores and 8 parallel searches per GPU:
+  - **pool search** (training env; 512 searches): 9.67 GPU-s and 66.5 consumed CPU-s per search, 155 allocated core-s;
+  - **scoring** (miniF2F env; 976 searches): 4.63 GPU-s and 35.1 consumed CPU-s per search, 74 allocated core-s.
+  - The full design: round 1 + round 2 pools at 256 slots, so 8,192 pool searches including the 512 done. Scoring is 976 parent searches (done), 1,952 primary and 1,952 optional round-1. 16 fine-tune runs are budgeted conservatively at ≤ 1 GPU-h each, and pair extraction at ≤ 32 CPU core-h. Hardware comparison and smoke tests are included.
+
+  | Basis | GPU-h | CPU core-h | 95 % caps |
+  |---|---|---|---|
+  | Measured (consumed CPU time) | ≈ 44 | ≈ 247 | 76 GPU-h / 570 core-h |
+  | Allocated cores × wall clock | ≈ 44 | ≈ 581 | 76 GPU-h / 570 core-h |
+
+  - **Basis applied: consumed CPU time.** The prereg's own estimate (≈ 11,100 searches → ≈ 200 CPU core-h) uses the evaluation's consumed CPU per search (≈ 64 s), and Euler measures 66.5 s.
+  - On that basis both projections are under 95 % of the caps, so **the pool stays at 256.**
+  - On an allocation basis the CPU projection would be just over (≈ 581 > 570), which would cut it to 192.
+  - **To keep this reversible until the director confirms the basis:** slots 32–191 (common to both outcomes) are submitted now for all 4 parents. **Slots 192–255 are held** until confirmation.
+  - Spent so far for C1: ≈ 2.6 GPU-h and ≈ 19 consumed CPU core-h (≈ 42 allocated).
+- **Main pilot** (RTX Pro 6000): the live queue estimate has slipped to 30 Dec. If it has not started by about 10:30, it moves to an RTX 4090 as planned.
+
 ## 2026-12-29 04:40 CET · Check-in 13: C1 first phase seed slip fixed and rerun; pilot smoke passed on RTX 4090; main pilot submitted on Pro 6000
 
 - **C1 round 1 first phase, submission error (mine), now fixed:**
