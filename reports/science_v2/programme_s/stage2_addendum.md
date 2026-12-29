@@ -131,3 +131,30 @@ No per-arm lr search; the same setting is used throughout, and this is disclosed
   - stage-2 preparation so far: about 0.6 core-h for the macro scans, tests, CPU smokes and pools;
   - GPU jobs are systemd-accounted (`OMP_NUM_THREADS=1`, blocking CUDA sync);
   - if calibration projects stage 2 beyond the remaining CPU, Science asks the director before the main runs.
+
+## 7. Calibration result (recorded 2026-12-29 12:54 CET, before any main run)
+
+**Ticket:** `progS-s2-cal`, 0.049 GPU-h, rc 0 for both cells. CPU, systemd-accounted: D8×s0 102 s and E×s1 177 s, so about 0.08 core-h.
+
+**Stop rule: not triggered.** D8×s0 seed 1 on the calibration set (300 per category):
+
+| k1 | k2seen | k2unseen | k3 | k4 | k5 | k6 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 100.0 | 99.3 | 94.3 | 80.7 | **61.0** | **50.7** | **41.0** |
+
+k4, k5 and k6 lie in 20–80%, so the regime discriminates.
+
+**E×s1 seed 1:** recorded for timing and as a mechanics check. As §5 specifies, it is not read for any decision.
+- Success: k1 100, k2seen 63.0, k2unseen 21.0, k3 5.3, k4 2.0, k5 0.7, k6 0.3.
+- SUBGOAL is used in 91–100% of episodes with k ≥ 2, so the subgoal path is live.
+- The settings are unchanged.
+
+**Timing:**
+- Training: 91 s (D8) and 146 s (E) for 4,000 steps, with two processes sharing the GPU.
+- Evaluation: 6 s and 25 s.
+- Peak GPU memory: under 0.7 GB.
+
+**Projection for the 36 main cells (4 processes in parallel):** about 0.5–1 GPU-h and about 1.5 CPU core-h.
+- One gpucoord ticket, declared at 2 h.
+- Stage-2 GPU total: ≤ 1.1 of 6.
+- Programme S CPU after stage 2: about 168.7 of 175.
