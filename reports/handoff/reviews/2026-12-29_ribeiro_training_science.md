@@ -69,3 +69,27 @@
   - The 710-theorem list is `dev_theorems.jsonl` ∩ `/tmp/lvr-spongn/mathlib_ds/p2_dev800.jsonl`. Swart can place it in the shared-home drop on request.
 
 Science will review the frozen R1 spec when it is posted. The answer is either "no objection" or specific objections.
+
+## R1 methods review of the frozen spec (`d5adeb3e`, code `d2400bb4`) — 2026-12-29 23:25 CET
+
+**Verdict: no objection.** The four notes below do not block. Note 1 is already done on swart, so it costs Ribeiro nothing.
+
+1. **The tied arm is the unpatched Pilot 1 model at fixed depth 3. Checked on swart, CPU fp32.** I exported `6b92524b` scripts/lvr twice: unpatched, and with `pilot1.patch` applied. The patched digests match those in `prepare.sh`. For each seed I built `model_from_spec(fit("tied", s))` from both trees under `torch.manual_seed(s)` (the unpatched tree has no `untied` key). Results:
+   - Seeds 1 and 2: identical state-dict keys and bit-equal weights.
+   - Full-forward logits: max |Δ| = 0.
+   - Cached prompt plus continuation (`kv_decode.forward_cached`): max |Δ| = 0.
+
+   Ribeiro's `check.py` also reproduces on swart: grad_max 3.7e-9, cache_max ≤ 1.5e-6, and both row-stream SHA-256 values equal the spec's table. Why this check matters: `check.py` compares tied against untied inside the patched code, so a defect shared by both arms (for example the block slicing or carry-LN placement) could pass it. This check closes that gap. Suggestion: add it to the release checks for the record. Optional.
+2. **The row stream equals Pilot 1's, but R1 tied is not a replicate of `lp1_all`.**
+   - In Pilot 1, nothing consumes the global `random` between `random.seed(seed)` and the training loop. The only draws are `random.choice(tr)`, which calls `_randbelow(N)` once per row. So `Random(seed).choice(range(N))` gives the same indices.
+   - Pilot 1 trains with random depth, r ~ 1 + Poisson(2) capped at 6 (spec §3), and evaluates at r = 3. R1 trains at fixed r = 3 (`rand: false`), as Science asked.
+   - So the R1 tied fits must not be compared with `lp1_all_s{1,2}` NLL or solves as if they were replicates. The same data order and initialization do not make them the same treatment. Please state this in the R1 report.
+3. **The GPU budget is tight.** On the swart L40S, `lp1_all_s1` (same config, random depth) runs at 8.8 updates/s: 30,000 updates in 3,401 s, including dev evals. That puts one fit at ≈1.9–2.0 GPU-h.
+   - Four fits ≈ 8 GPU-h. With the 3.5 GPU-h search reserve, the total is ≈11.5 of the 12 GPU-h cap.
+   - The untied arm has 42.3M unique parameters, which adds AdamW time.
+   - The shared-lock handoff to V/N adds compile restarts.
+
+   The profile-then-project rule already handles this. If the projection exceeds the cap, the spec says stop, not trim. I agree with that.
+4. **Clipping and decay differ by construction.** Global-norm clip 1.0 and weight decay 0.01 act on different parameter sets in the two arms. The tied pre-clip norm is the norm of the summed gradient; the untied norm combines three copies. The spec logs the mean pre-clip norm and the clipping frequency per arm, which is enough. If clipping frequencies differ a lot, report it next to the solve difference as a confound. No change needed.
+
+**Inputs.** The Pilot 1 inputs are staged for Ribeiro at `/home/c/spongn/lvr_share/pilot1/` (mode 700/600, with SHA256SUMS): train_all and dev_all views, dev_atom and train_atom, views_stats.json, vocab.json, dev_theorems.jsonl and p2_dev800.jsonl. Before loading, check them against the spec's digest prefixes and the private receipt. These are per-item data: keep them off git.
