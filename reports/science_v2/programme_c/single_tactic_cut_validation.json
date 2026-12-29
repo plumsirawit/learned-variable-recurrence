@@ -1,0 +1,60 @@
+{
+ "source": "LVR-FormalMath v0.4 pairs/raw views (v0.3.2 fit data, 1,160,027 pairs); ground truth = Lean allTactics spans",
+ "rule": "scripts/st_cut.py",
+ "keywords": "scripts/st_cut_keywords.json",
+ "validation": {
+  "seq_single_n": 71585,
+  "seq_single_ok": 71392,
+  "step_n": 360854,
+  "step_ok": 359883,
+  "seq_multi_n": 72548,
+  "seq_multi_ok": 71576,
+  "step_classical_n": 1953,
+  "step_classical_ok": 1953,
+  "seq_multi_agree": 0.9866019738655787,
+  "seq_single_agree": 0.9973039044492561,
+  "step_agree": 0.9973091610457415,
+  "step_classical_agree": 1.0
+ },
+ "validation_by_construct": {
+  "calc": {
+   "n": 1690,
+   "ok": 1661
+  },
+  "conv": {
+   "n": 2043,
+   "ok": 2042
+  },
+  "match": {
+   "n": 89,
+   "ok": 89
+  }
+ },
+ "cut_share_on_pairs": {
+  "wrapper": {
+   "n": 394265,
+   "cut_share": 0.36555108873473424
+  },
+  "all": {
+   "n": 1160027,
+   "cut_share": 0.1366726808944964
+  },
+  "fragment": {
+   "n": 400468,
+   "cut_share": 0.03252694347613293
+  },
+  "step_atomic": {
+   "n": 301439,
+   "cut_share": 0.0010284004392265103
+  },
+  "step_container": {
+   "n": 63855,
+   "cut_share": 0.016975961162007672
+  }
+ },
+ "stage1_root_candidates_B2_5M": {
+  "n": 26808,
+  "cut": 11,
+  "multiline": 410
+ }
+}
