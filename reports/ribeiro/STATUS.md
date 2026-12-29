@@ -143,3 +143,41 @@ Conservatively allow up to 0.19 core-hours for those checks at the
 16-logical-CPU affinity limit. These setup measurements exclude editing
 and coordination. Zero GPU-hours, zero handoff attempts, zero pilot
 searches and no pilot training. Reproject both pilots before launch.
+
+## 29 December 2026, 21:59 UTC · Amendment 1 stage A passed
+
+[Science's Amendment 1](https://github.com/plumsirawit/learned-variable-recurrence/commit/9b20a0ef)
+arrived during setup. Used the exact [9c298ac9 runbook](https://github.com/plumsirawit/learned-variable-recurrence/blob/9c298ac9/ribeiro_pilots/RUNBOOK.md)
+and Science's hooks. This supersedes the proposed patch and the request
+for a four-target join probe above. All five bundle file digests match
+the published prefixes. The three checks passed on CPU in isolation,
+with no benchmark inputs mounted. Stage A took 48.47 s wall and 48.39
+CPU-s (0.0135 core-hours rounded up). No GPU use or handoff attempts.
+These are synthetic fixtures only. Hardware parity remains unmeasured.
+
+Unit, mock and real-driver checks in runbook order
+
+```jsonl
+{"ok":true,"canon_rename_ws":true,"canon_dagger":true,"canon_distinct":true,"canon_no_partial_rename":true,"canon_dotted_names_kept":true,"state_order":true,"cyc_a_same_state":true,"cyc_a_back_to_root":true,"cyc_b_old_goal_new":true,"cyc_untouched_sibling_ok":true,"cyc_progress_ok":true,"gumbel_row0_and_cap":true,"gumbel_top1_is_softmax_chi2_df4_lt_13.3":true,"chi2":2.5,"labels_toy":true,"auc_perfect":true,"head_gradcheck":true,"head_learns_auc_gt_0.9":true,"mcnemar_exact":true}
+{"ok":true,"counting_equals_K":true,"div_contract":true,"div_stats":true,"div_differs_from_K":true,"value_forward_identity_max_abs":0.0,"value_forward_identity":true,"pooled_shape":true,"cyc_discard":true,"trace_edges":true}
+{"ok":true,"base_solved_verified":true,"base_expansions_calls":[3,3],"cyc_discarded_1":true,"cyc_solved_verified":true,"cyc_no_renamed_root_expansion":true,"base_expanded_renamed_root":true,"v_lam0_identical":true,"v_lam1_prefers_valued_child":true,"trace_identical":true,"trace_labels_root_and_step_positive":true,"trace_n_states_edges":[4,4]}
+```
+
+### Projection before hardware parity
+
+Using the frozen planning rates (0.00262 GPU-hours and 0.0147 core-hours
+per search), charge the 100-search gate to N once. It projects to 0.262
+GPU-hours and 1.47 core-hours. Use the cached reference for the cached
+decoder, retain frozen evidence separately and require the full 100 keys.
+
+- **N** includes the gate, 64 smoke searches (both parents), 1,464 treatment
+  searches and up to 488 local baseline searches. The 2,116-search scenario
+  projects to 5.55 GPU-hours and 31.11 core-hours rounded up.
+- **V** includes 824 trace, 800 tuning, up to 488 Valid and 32 smoke
+  searches plus the head allowance. The projection is 5.92 GPU-hours
+  and 32.52 core-hours rounded up.
+
+Both estimates precede host measurements. Allow another 0.5 core-hours
+per pilot for preparation in planning. Keep the 10 GPU-hour and 60
+core-hour caps per pilot. Recalculate from actual resource use at the
+gate and the first 100 treatment or trace searches, with retries included.
