@@ -60,8 +60,9 @@ function study(data){
   chart.setAttribute('aria-live','polite');chart.setAttribute('aria-atomic','true');
   const groups=data.series.map(title=>{
     const group=add(chart,'div','','series');add(group,'strong',title);
-    return data.names.map(name=>{
-      const row=add(group,'div','','chartrow');
+    return data.names.map((name,j)=>{
+      const hot=data.accent?data.accent.includes(name):j%2===0;
+      const row=add(group,'div','',hot?'chartrow hot':'chartrow');
       add(row,'span',name);
       const bar=add(add(row,'div','','track'),'div','','barline');
       const out=add(row,'output','');return {bar,out};
@@ -71,7 +72,7 @@ function study(data){
     groups.forEach((group,i)=>group.forEach(({bar,out},j)=>{
       const value=variant.values[i][j];
       bar.style.width=(100*value/data.max)+'%';
-      out.value=String(value)+(data.unit||'');
+      out.value=(data.decimals==null?String(value):value.toFixed(data.decimals))+(data.unit||'');
     }));
   });
   add(right,'p',data.notes,'small');

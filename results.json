@@ -1,5 +1,100 @@
 [
  {
+  "label": "miniF2F",
+  "tag": "miniF2F · Pretrained provers · Programme C",
+  "title": "The smallest recurrent model proved as many as any",
+  "body": "We pretrained six architectures, each with two seeds, on the same Mathlib proofs. Each model searched all 488 miniF2F problems twice. R-LN-21M applies two shared blocks three times. With half the parameters of any other model, it verified 18.4% of Valid and 18.8% of Test, the highest rate on both panels. On Test, each recurrent model beat the dense model of equal compute, by 2.7 and 3.9 points.",
+  "caution": "The result is not conclusive. On Valid, every gap between architectures stayed under one point, so the Test pattern may be noise. The paired test on individual problems is still pending. The training data was not screened against miniF2F, so the scores are descriptive. The 84M dense model had the lowest training loss and the fewest Test proofs.",
+  "url": "https://github.com/plumsirawit/learned-variable-recurrence/blob/413c248a95bb7b407880db377dece318d579dba131cfa271b9094bc2e2b6ad33/reports/science_v2/programme_c/minif2f_pretrained_report.md",
+  "control": "Search seed",
+  "metric": "Verified proofs (%) of 244 problems, eight expansions",
+  "notes": "Orange bars are the recurrent models. Each bar averages two training seeds, and Both also averages the two search seeds: 976 searches per bar. Lean checked every proof afresh in the full file. R-LN models run one block, two shared blocks three times, then one block: eight block passes, as in D8. D4 has four wider blocks, and G4 adds a structure mask to D4. M is the parameter count.",
+  "series": [
+   "miniF2F Valid",
+   "miniF2F Test"
+  ],
+  "names": [
+   "R-LN-21M",
+   "D8-42M",
+   "R-LN-42M",
+   "D8-84M",
+   "D4-42M",
+   "G4-42M"
+  ],
+  "max": 25,
+  "unit": "%",
+  "variants": [
+   {
+    "name": "Both",
+    "values": [
+     [
+      18.4,
+      17.7,
+      16.8,
+      16.2,
+      17.0,
+      16.8
+     ],
+     [
+      18.8,
+      16.1,
+      17.4,
+      13.5,
+      15.6,
+      15.7
+     ]
+    ]
+   },
+   {
+    "name": "41",
+    "values": [
+     [
+      17.8,
+      17.8,
+      16.4,
+      15.4,
+      17.4,
+      16.6
+     ],
+     [
+      19.3,
+      16.2,
+      17.8,
+      13.7,
+      15.0,
+      16.4
+     ]
+    ]
+   },
+   {
+    "name": "42",
+    "values": [
+     [
+      19.1,
+      17.6,
+      17.2,
+      17.0,
+      16.6,
+      17.0
+     ],
+     [
+      18.2,
+      16.0,
+      17.0,
+      13.3,
+      16.2,
+      15.0
+     ]
+    ]
+   }
+  ],
+  "accent": [
+   "R-LN-21M",
+   "R-LN-42M"
+  ],
+  "decimals": 1
+ },
+ {
   "label": "Reusing layers",
   "tag": "Synthetic · Braid rewriting · D2a",
   "title": "A loop matched a network 3.5 times larger",

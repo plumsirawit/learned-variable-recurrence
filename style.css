@@ -67,7 +67,7 @@ h3{font-size:34px;letter-spacing:-.032em}
 .chartrow .barline{height:15px;background:var(--ink);border-radius:0 2px 2px 0;transition:width .3s}
 .track{border-left:1px solid var(--muted);background:linear-gradient(to right,transparent calc(100% - 1px),var(--rule) 0) 0 0/25% 100%}
 .chartrow span{font-size:14px}.chartrow output{font:14px var(--mono);text-align:right}
-.chartrow:nth-child(even) .barline{background:var(--hot)}
+.chartrow.hot .barline{background:var(--hot)}
 .series{margin-top:17px}.series>strong{display:block;margin-bottom:8px;font-size:14px}
 .result .small,.proofgrid .small{font-size:14px;color:var(--muted)}#plot .small{margin:23px 0 0;font-size:13px}
 .proofgrid,.repro{grid-template-columns:.81fr 1.2fr;gap:7%;margin-top:30px}.proofgrid>div,.repro>div{min-width:0}.proofgrid p:first-child,.repro p:first-child{margin-top:0}
