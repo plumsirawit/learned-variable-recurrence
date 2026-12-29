@@ -2,6 +2,15 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 20:40 CET · Check-in 35: Zahedi's GPU validation of the cached decoder cited (Amendment 1c limitation record)
+
+- **Zahedi GPU validation** (track-d2-zahedi check-in 783, `d59985fb`; NVIDIA L40S):
+  - `hwcmp50` per-item outcomes match on 100 / 100 searches (D8-42M s1 and R-LN-21M s1; solved, expansion and verified);
+  - verified counts differ by 0, inside the ±3 threshold;
+  - one paired search ran 1.38× faster with the cached decoder.
+- **The C1-comparability limitation is satisfied.**
+- Nothing else changes. C1b stays queued as submitted: 12 round-1 L4 pool jobs on the cached decoder, and 2 fine-tune test jobs, none started yet.
+
 ## 2026-12-29 20:35 CET · Check-in 34: cached-decoder guard passed for R-LN-21M; C1b stays on the cached decoder
 
 - **CPU smoke test, R-LN-21M at r = 3** (1 training-split state, 192 steps):
