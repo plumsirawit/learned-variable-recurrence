@@ -30,6 +30,9 @@ ap.add_argument("--bound-s", dest="bound_s", type=float, default=1e12)
 ap.add_argument("--label", default="")
 ap.add_argument("--device", default="cuda")
 ap.add_argument("--max-exp", dest="max_exp", type=int, default=8, help="expansion budget B (C1b ladder: 16 or 8)")
+ap.add_argument("--decoder", choices=["frozen", "cached"], default="frozen",
+                help="frozen = the bundle's EvalPolicy.sample (default); cached = pe_kvpolicy KV-cached loop (director 29 Dec)")
+ap.add_argument("--timers", action="store_true", help="record wall time in sampling / REPL calls / cold verification")
 ap.add_argument("--trace", action="store_true",
                 help="C1b: record every REPL transition (state, tactic, status, next state) of the search; stored "
                      "only for searches that reach a close. Pure observation: driver calls are wrapped, never altered")
@@ -57,7 +60,40 @@ if A.resume and os.path.exists(A.out):
     have = {(r["rel"], r["decl"], r["search_seed"]) for r in map(json.loads, open(A.out))}
 os.makedirs(A.workdir, exist_ok=True)
 t_start = time.time()
-pol = EvalPolicy(A.ckpt, device=A.device)
+if A.decoder == "cached":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pe_kvpolicy import CachedPolicy  # noqa: E402
+    pol = CachedPolicy(A.ckpt, device=A.device, cached=True)
+else:
+    pol = EvalPolicy(A.ckpt, device=A.device)
+print(json.dumps({"decoder": A.decoder, "policy": type(pol).__name__}), flush=True)
+
+
+def attach_timers(ts):
+    """Wrap (never alter) the policy's sample, the driver's REPL calls and the cold verifier with wall timers."""
+    T = {"sample_s": 0.0, "sample_calls": 0, "repl_s": 0.0, "repl_calls": 0, "verify_s": 0.0, "start_s": 0.0}
+
+    def timed(fn, key, cnt=None):
+        def w(*a, **k):
+            t0 = time.perf_counter()
+            try:
+                return fn(*a, **k)
+            finally:
+                if pol.dev.type == "cuda" and key == "sample_s":
+                    torch.cuda.synchronize()
+                T[key] += time.perf_counter() - t0
+                if cnt:
+                    T[cnt] += 1
+        return w
+    import torch
+    ts.pol = type("P", (), {})()
+    ts.pol.sample = timed(pol.sample, "sample_s", "sample_calls"); ts.pol.dev = pol.dev
+    for n in ("tactic", "undo", "reset"):
+        setattr(ts.d, n, timed(getattr(ts.d, n), "repl_s", "repl_calls"))
+    for n in ("start", "initial", "restart"):
+        setattr(ts.d, n, timed(getattr(ts.d, n), "start_s"))
+    ts._verify = timed(ts._verify, "verify_s")
+    return T
 
 
 def attach_trace(d):
@@ -113,11 +149,15 @@ with open(A.out, "a") as rf:
                            max_exp=A.max_exp, k=8, clock_s=min(1800.0, remaining - 120.0),
                            tac_timeout=10.0)
         tr = attach_trace(ts.d) if A.trace else None
+        tm = attach_timers(ts) if A.timers else None
         res = ts.run(t["text"], sample_seed=seed, rel=t["rel"], decl=t["decl"])
         if tr is not None and res.get("solved_at") is not None:          # private: transitions of a closed search
             res["trace"] = {"states": [k.split("\x00") for k, _ in sorted(tr["states"].items(), key=lambda kv: kv[1])],
                             "edges": sorted(tr["edges"], key=lambda e: (e[0], e[1], e[3]))}
         res["max_exp"] = A.max_exp
+        res["decoder"] = A.decoder
+        if tm is not None:
+            res["timers"] = {k: round(v, 3) for k, v in tm.items()}
         fp = os.path.join(A.workdir, f"found_s{i}_{j}.json")       # written by TheoremSearch on a close
         if os.path.exists(fp):
             res["found"] = json.load(open(fp))                         # private: tactics + verified flag

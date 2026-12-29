@@ -2,6 +2,26 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 18:50 CET · Check-in 31: KV-cached decoder built; validation (a)–(d) queued
+
+Director note `2026-12-29_kv_cache_decoder.md`. Its cost comes from the January allowance (≤ 4 GPU-h), not C1b's ledger. The queued C1b jobs are not held.
+
+- **Code:**
+  - `pe_kvpolicy.CachedPolicy` subclasses the bundle's `EvalPolicy`, which is unchanged and still loaded byte for byte. It overrides only `sample()`, and `cached=False` falls back to the bundle's own `sample()`.
+    - The loop is the bundle's, line for line: the same seeding call, k, T, row-0 greedy, and one `torch.multinomial` call on the same (k, V) fp32 tensor per step, so the RNG stream is consumed identically. EOS handling, the 192-token cap, rejection and dedup are also the same.
+    - Only the forward pass changes. The prompt is run once at batch 1 in fp32 with the model's own masks: causal, plus G4's structural goal mask. Each new token is then run at its absolute position against cached keys and values.
+    - There is one cache per block application, so R-LN at r = 3 has a separate cache for each iteration of blocks 1 and 2.
+    - The G4 prompt cache is exact: the structural mask makes SEP and tactic queries plain causal, and goal rows depend only on goal tokens.
+  - `pe_search.py --decoder frozen|cached` (default `frozen`) and `--timers` (wall time in sampling, REPL calls, start-up and cold verification, by wrapping calls without changing them).
+  - `pe_kv_validate.py` and `jobs/kv_validate.sbatch`.
+- **Validation job** (one RTX 4090, queued), cheapest steps first:
+  - (a) Logits for all six architectures: 24 training-split states each, compared along the bundle loop's own sampled trajectory. Records the max |Δ logit| and |Δ log-softmax|.
+  - (b) Tokens: bundle vs cached `sample()` on 32 states × seeds 41 and 42. Records the share of calls with different candidate lists, the candidates not in both, the max |Δ logprob| and the sampling-time ratio.
+  - (c) Exact `hwcmp50` parity with the cached decoder, W = 8. D8-42M s1 is compared with Zahedi's 50 outcomes, and R-LN-21M s1 with the C1 parent re-score on the same 50 targets. Every item must match in solved, expansion and verified.
+  - (d) One timed search (first `hwcmp50` target, D8-42M s1, W = 1), frozen against cached, with phase timers.
+  - A 4-core CPU smoke test of (a) on three architectures is also queued, to catch code faults early. CPU and CUDA RNG streams differ, so it does not count for (b) or (c).
+- **C1b:** the cached decoder is adopted only if (c) passes exactly before any C1b round-1 job starts, and only after Science records the amendment. Otherwise C1b stays on the frozen decoder throughout. Decoders are never mixed. Lower precision is not used.
+
 ## 2026-12-29 18:20 CET · Check-in 30: search-speed questions (director / Plum), from existing logs only
 
 No protocol change and no new search or GPU work. The 12 queued L4 round-1 jobs and the 2 fine-tune test jobs are kept. The figures below come from the existing result records and Slurm accounting. Two short CPU jobs read them: a regression over the result records, and listing the lakefiles in the environment archives.
