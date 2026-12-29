@@ -11,12 +11,16 @@
 source "$PE_CODE/jobs/pe_common.sh"
 : "${CKPT:?}" "${PANEL:?}" "${SEED:?}" "${TAG:?}"; W=${W:-8}
 pe_py; pe_mini
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # 8 searches per 24 GB card; allocator only, results unchanged
+# C1 primary scoring: CKPT_PATH=<work/c1/ckpt/r2_<kind>_<parent>.pt>; CKPT stays the parent name (label).
+CKPT_PATH=${CKPT_PATH:-$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt}
+echo "CELL ckpt_path=$(basename "$CKPT_PATH") sha256=$(sha256sum "$CKPT_PATH" | cut -c1-16)"
 OUT="$PE_ROOT/work/results/$TAG"; mkdir -p "$OUT"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
 T0=$(date +%s)
 for i in $(seq 0 $((W-1))); do
   "$PE_PY" -I "$PE_CODE/pe_search.py" --bundle "$PE_ROOT/driver_bundle/unpacked" --repo "$PE_ROOT/work/repo" \
-    --ckpt "$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt" --targets "$PE_ROOT/work/targets/$PANEL.jsonl" \
+    --ckpt "$CKPT_PATH" --targets "$PE_ROOT/work/targets/$PANEL.jsonl" \
     --env-repo "$PE_MINI_REPO" --toolchain-bin "$PE_MINI_TC" --workdir "$TMPDIR/work/w$i" \
     --out "$OUT/shard$i.jsonl" --seed "$SEED" --shard "$i/$W" --label "$CKPT" ${SELECT:+--select "$SELECT"} \
     > "$OUT/shard$i.log" 2>&1 &
