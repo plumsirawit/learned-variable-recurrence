@@ -152,4 +152,27 @@ It is written by Science from the host's aggregates.
 
 ## 9. Amendments
 
-None.
+### Amendment 1 — 29 December 2026 · host (director `a71bdf80`)
+
+Recorded by Science. The design, endpoints, cut code and cap are unchanged.
+
+**Host and ledger.**
+- **Host: zahedi**, run by LVR-Prover Zahedi (the T3 successor), on the L40S cards and the harness that produced the baseline cells. This replaces Euler in §6.
+- So the hook-disabled smoke test in §7 checks the baseline directly, and no 50-target parity step is needed.
+- **Ledger:** CPU on zahedi's guard under its own reserve prefix `stp_`. It is outside follow-up A's 150 CPU-h, and the guard total stays ≤ 550 h. GPU time is charged to the January Programme C allowance.
+- **Cap:** 2.0 GPU-h and 20 consumed core-h, as frozen. The run finishes before 31 December 23:55.
+
+**The order on zahedi follows the director's note,** with §4's G0 kept as frozen:
+1. Implement the hook.
+2. Run the smoke test, hook disabled, then enabled.
+3. Run G0: the truncation share from the baseline's logged candidates, or from root sampling with no Lean.
+4. Push the projection.
+5. Run the 488 searches.
+
+If G0's pooled share is below 0.5%, report and wait for the director, as §4 says.
+
+**Load caveat.** The baseline ran with zahedi's wave-1 worker layout. The pilot may share card 0 with follow-up A (at most 4 workers), and search uses wall-clock limits. So report, per model:
+- how many hook-disabled smoke items match the baseline;
+- the tactic-timeout count against the baseline (6 for R-LN-21M s1, 15 for D8-42M s1).
+
+A pilot-versus-baseline discordant item that involves a timeout or a wall-time stop is flagged in the report.
