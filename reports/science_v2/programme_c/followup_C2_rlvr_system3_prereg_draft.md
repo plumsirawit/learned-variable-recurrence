@@ -27,6 +27,7 @@
 **Pool:**
 - **Source:** a fresh seeded sample (seed 20270101) from the 76,827 C1 candidates (training split at pin `0c200c9`, with C1 §2's exclusions).
 - **Excluded:** the 512 C1 pool names (primaries and reserves).
+- **Also excluded (added 2026-12-29):** the 2,000 item-D teacher-rewrite theorems (`reports/science_v2/programme_s/itemD_sample_record.md`, keys sha256 `a36623af…`). The C2 pool did not exist when item D was sampled, so item D could not exclude it. C2 excludes item D instead.
 - **Size:** 512 primary targets plus 512 reserves, names only.
 - **Construction:** C1 Amendment 2 (module-header normalization, reserves in rank order).
 - **Use:** a rank prefix of size P, set by the cost-only rule in §7.

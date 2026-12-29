@@ -5,3 +5,4 @@ date	item	cpu_core_h	note
 2026-12-29 00:42	stage-1 AO smoke (50 dev thms, AO full, s1, seed 11)	0.49	1751.9 core-s systemd; 39 files for 50 thms (setup-heavy)
 2026-12-29 03:23	stage-1 checkpoint 1 (B-samp s1; 4 arms x 2 seeds x 710; 40 shards)	84.7	systemd-accounted; GPU lock 2.37 h; about 53 core-s/search (calibration 23.6 at 4 shards)
 2026-12-29 03:20	CPU-fix test (training-split thms, S3, 2 configs x 9 min, 40 shards)	7.6	estimate: measured window rate x 540 s (A 40.2 cores, B 10.3 cores); units stopped, not dev
+2026-12-29 03:48	item D sample construction (CPU only)	0.003	systemd 12.4 core-s; counts toward item D 30 core-h cap, not Programme S
