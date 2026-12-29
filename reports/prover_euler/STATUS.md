@@ -2,6 +2,39 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 18:00 CET · Check-in 29: C1b cost rule applied; rung L4 chosen (B = 8, A = 4, all 452 eligible); round 1 relaunched at L4
+
+Recorded before any further pool search (prereg §5). The new owner note `a38deab9` says C1b runs as frozen, so nothing changes here.
+
+- **L1 measurement:** B = 16, A = 6, the first 32 eligible targets, 4 parents, 768 searches on RTX 4090s.
+  - Jobs took 2,586–3,321 s, 3.39 GPU-h and 25.7 consumed core-h in total.
+  - So **0.00441 GPU-h and 0.0335 core-h per search at B = 16.**
+- **Budget-8 rates, from C1's measured jobs as the prereg says:**
+  - pool search: 19.34 GPU-h and 151.1 core-h over 8,192 searches, so **0.00236 GPU-h and 0.0184 core-h per search**;
+  - Valid scoring: 2.55 GPU-h and 19.1 core-h over 1,952 searches, so **0.00131 GPU-h and 0.0098 core-h per search**.
+- **What the projection includes:**
+  - C1b's spend so far: 3.43 GPU-h and 25.8 core-h, the measurement and the code tests;
+  - both rounds of pool search (4 parents × eligible × A × 2);
+  - the scoring reserve of 8 primary cells (1,952 searches);
+  - fine-tunes, budgeted conservatively at 0.3 GPU-h per student job (2 lrs) and 0.15 per control, 3.6 GPU-h in total;
+  - C1b-val / report NLL scoring, 0.5 GPU-h.
+- **Limits** (95% of the remainder 50.2 GPU-h / 390.5 core-h): 47.7 GPU-h and 371.0 consumed core-h.
+
+  | Rung | B / A / pool | Pool searches | Projected GPU-h | Projected core-h | Fits |
+  |---|---|---|---|---|---|
+  | L1 | 16 / 6 / 452 | 21,696 | 105.8 | 778 | no |
+  | L2 | 16 / 4 / 452 | 14,464 | 73.9 | 536 | no |
+  | L3 | 8 / 6 / 452 | 21,696 | 61.3 | 451 | no |
+  | **L4** | **8 / 4 / 452** | **14,464** | **44.2** | **318** | **yes (first)** |
+  | L5 | 8 / 4 / 341 | 10,912 | 35.8 | 252 | yes |
+  | L6 | 8 / 4 / 226 | 7,232 | 27.2 | 184 | yes |
+
+- **Chosen rung: L4.** B changes from 16 to 8, so round 1 restarts at L4 and the L1 measurement searches are reported but not used.
+  - Round 1 uses seeds 101–104 over all 452 eligible targets, 1,808 searches per parent, with the trace on and the adaptive filter keeping 1–3 of 4.
+  - It runs on 3 jobs per parent (rank order split in thirds), 12 RTX 4090s × 12 cores.
+  - The 95% stop rule is checked at each boundary.
+- **Fine-tune code test:** the rerun of the student and control test is still queued.
+
 ## 2026-12-29 17:05 CET · Check-in 28: C1b round-1 measurement running (4 × RTX 4090); device gate added
 
 - **Rung L1 measurement:** the 4 parent jobs started at about 16:55 on RTX 4090s. After about 15 minutes, 32–39 of 192 searches per parent were done. That projects to about 80 minutes per job.
