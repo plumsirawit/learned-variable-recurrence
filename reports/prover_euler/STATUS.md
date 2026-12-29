@@ -2,6 +2,36 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 09:40 CET · Check-in 22: **C1 primary result: C1 does not beat its matched control** (pooled Δ = +5, b = 31, c = 26, one-sided exact McNemar p = 0.30, Δ > 0 in 2 / 4)
+
+All 8 primary cells are complete: student r2 and control r2 for each parent, miniF2F Valid 244, search seed 41, frozen protocol on RTX 4090s, 1,952 searches. Each cell logs its checkpoint hash. Paired by item and by (arm, training seed). Per-item outcomes stay private; Science analyses and reports. The figures below are the executor's aggregates under prereg §4.
+
+| Parent | Pretrained parent (Euler) | Control r2 | **Student r2** | Δ (student − control) | b: student only | c: control only |
+|---|---|---|---|---|---|---|
+| D8-42M s1 | 44 | 40 | **38** | −2 | 5 | 7 |
+| D8-42M s2 | 43 | 30 | **36** | +6 | 7 | 1 |
+| R-LN-21M s1 | 46 | 38 | **43** | +5 | 11 | 6 |
+| R-LN-21M s2 | 41 | 44 | **40** | −4 | 8 | 12 |
+| **Pooled (4 × 244)** | 174 | 152 | **157** | **+5** | **31** | **26** |
+
+- **Primary test** (prereg §4): exact one-sided McNemar on the pooled discordant counts, b = 31 and c = 26, gives **p = 0.298**.
+  - The "C1 beats its control" criteria: pooled Δ > 0 **holds** (+5); p < 0.05 **fails**; Δ > 0 in ≥ 3 / 4 pairs **fails** (2 / 4).
+  - **So C1 does not beat its control.**
+- **Secondary (descriptive):**
+  1. **In-pool verified searches** (each parent and its students on the 256-target pool, 4 attempts each): round 1 (parents) 1,034 / 4,096; round 2 (round-1 students) 1,288 / 4,096. This is in-sample; per-parent figures are in check-in 21.
+  2. **Student r2 vs pretrained parent:** every student r2 is below its parent on Valid. Pooled, students are at 157 vs 174 for parents; student-only vs parent-only discordants are 33 vs 50.
+     - **The controls also fall below the parents** (152 vs 174). So most of the loss comes with the fine-tune itself: 2,000 updates at lr 3e-5 on the replay stream from the pass-4 state. The self-training rows do not cause it.
+     - These parent figures are the Euler re-scores (check-in 14); Zahedi's recorded cells stay the Programme C record.
+  3. **H1 after self-training** (student r2): R-LN-21M 43 + 40 = 83 vs D8-42M 38 + 36 = 74, so R-LN − D8 = +9 pooled over the two seeds. Student − control gain by arm: D8-42M +4 (−2, +6); R-LN-21M +1 (+5, −4).
+  4. **Self-training data:** kept targets were 29 / 32 / 30 / 34 in round 1 and 17 / 5 / 18 / 17 in round 2. Pairs after the round-2 union were 98 / 80 / 90 / 106, in the parent order above. Proofs with a stated-proposition step (`have` / `suffices` / `obtain`): 5 of 254 in round 1 and 4 of 108 in round 2, so few.
+  5. **Verification failures in pool searches** (closed in search but failed the cold check): 270 / 1,304 closes (20.7 %) in round 1 and 210 / 1,498 (14.0 %) in round 2.
+     - One mechanism has been seen directly in the pilot smoke test: a tactic that names the target theorem itself through its auto-opened namespace. The search-time REPL accepts it; the cold check rejects it as non-terminating.
+     - The share of each cause has not been measured. Only verified proofs were used for pairs.
+- **Stop rules:** none triggered. Round 1 gave 268 pairs (≥ 100), and no fine-tune diverged.
+- **C1 cost** (all C1 jobs since the hardware comparison, the optional cells' partial time included): **≈ 30.5 GPU-h, ≈ 192 consumed / ≈ 372 allocated CPU core-h**, against caps of 76 GPU-h and 570 consumed core-h.
+- **Optional round-1 scoring** (8 cells, after the primary): running, and will be reported when done.
+- **Per-item paired outcomes** for Science's analysis are kept privately on Euler, as Amendment 1 specifies.
+
 ## 2026-12-29 08:58 CET · Check-in 21: round 2 search complete (4 × 1,024); round 2 students and their scoring chained
 
 - **Round 2 search complete**, run by each parent's round-1 student: 256 targets × seeds 105–108. Integrity checked: one result per (target, seed), all 4 parents, no errors.
