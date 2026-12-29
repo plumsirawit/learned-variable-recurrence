@@ -2,6 +2,26 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 06:58 CET · Check-in 17: C1 round 1 pool search complete (4 × 1,024); 125 kept targets; pair extraction running
+
+- **Round 1 pool search complete**, all 4 parents: 256 targets × seeds 101–104, so **1,024 searches per parent**.
+  - Integrity checked: exactly one result per (target, seed), covering all 256 slots and 4 seeds.
+  - The 6 searches lost to the CUDA OOM were rerun exactly with `--resume`.
+
+  | Parent | Verified searches | Targets verified in 0 / 1 / 2 / 3 / 4 of 4 | Kept (1–3 of 4) |
+  |---|---|---|---|
+  | D8-42M s1 | 317 / 1,024 | 163 / 9 / 8 / 12 / 64 | 29 |
+  | D8-42M s2 | 324 / 1,024 | 160 / 9 / 10 / 13 / 64 | 32 |
+  | R-LN-21M s1 | 195 / 1,024 | 192 / 12 / 7 / 11 / 34 | 30 |
+  | R-LN-21M s2 | 198 / 1,024 | 189 / 11 / 14 / 9 / 33 | 34 |
+
+  - **125 kept targets across the 4 parents.** The stop-rule pair count (≥ 100 over all 4 parents) comes from pair extraction.
+- **Cores per GPU:** 12 cores gave 8.37 GPU-s per search, against 8.74 at 16 cores (same 8 parallel searches). Consumed CPU per search is unchanged (≈ 65 s).
+  - Round 2 runs at 12 cores. Going lower is not attempted: peak job memory is ≈ 26 GB, and 8 cores × 2.9 GB would not fit it.
+- **Pair extraction** (4 CPU jobs, one per parent; unchanged driver; replay of each verified proof of a kept target) is running.
+- **Fine-tune job** `jobs/c1_ft.sbatch` is ready: one RTX 4090 per (parent, arm, round). Student and control run in parallel, so 8 GPUs per round. The divergence reference is the parent's pass-4 `mean_loss` from its run log.
+- **C1 cost so far:** ≈ 11.3 GPU-h; **≈ 87 consumed / ≈ 172 allocated CPU core-h** (caps 76 GPU-h and 570 consumed core-h). Round 1 search came in about at the projection.
+
 ## 2026-12-29 06:40 CET · Check-in 16: one CUDA OOM in a C1 pool shard (6 searches lost, rerun exactly); round 1 nearly done
 
 - **CUDA out of memory** in D8-42M s2, slots 32–191, shard 1 of 8. The process died after 74 of its 80 searches. The 8 search processes on the 24 GB card had grown to 1.3–5.7 GB each.
