@@ -2,6 +2,14 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 07:55 CET · Check-in 20: round 2 controls done; their primary scoring started; round 2 search at about 40 %
+
+- **Round 2 controls** (from the round-1 controls, replay only, 2,000 updates): 4 / 4 completed and reloaded. Final losses (mean of last 100): D8-42M s1 0.0892, D8-42M s2 0.0886, R-LN-21M s1 0.2596, R-LN-21M s2 0.2615. No divergence.
+- **Primary scoring, controls:** control r2 for each parent on miniF2F Valid at seed 41, 4 RTX 4090 cells started at 07:52, each logging its checkpoint hash.
+  - Scoring the controls before the round 2 search finishes changes nothing in the design: control r2 is final and nothing else depends on its score. The student r2 cells follow once the students are trained.
+- **Round 2 search** (round-1 students, seeds 105–108): 8 jobs at 163–211 of 512 each, no errors.
+- **GPUs in use:** 12 (C1).
+
 ## 2026-12-29 07:30 CET · Check-in 19: round 1 fine-tunes done (8 / 8, no divergence); round 2 search and round 2 controls running
 
 - **Round 1 fine-tunes** (2,000 updates each, RTX 4090, 9–11 min per run): all 8 completed. Each checkpoint was reloaded and verified, and none came near the divergence line (2× the parent pass-4 mean loss).
