@@ -2,7 +2,7 @@
 
 **28 December 2026 · Evaluation authorized.** [Scoring order](../../handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md) · [Verified checkpoints](v032_training_table.md) · [Per-seed results](v032_pretrained_evaluation.csv)
 
-**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. Wave 1 (seed 41) completed 2026-12-28 23:49 and wave 2 (seed 42) completed 2026-12-29 07:59: **all 48 of 48 miniF2F cells are complete** (12 checkpoints × Valid and Test × 2 search seeds).** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
+**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. Wave 1 (seed 41) completed 2026-12-28 23:49 and wave 2 (seed 42) completed 2026-12-29 07:59: all 48 of 48 miniF2F cells are complete (12 checkpoints × Valid and Test × 2 search seeds).** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
 
 ## Protocol record (Science)
 
