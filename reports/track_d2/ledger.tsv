@@ -2447,3 +2447,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-29T17:55:46+00:00	stp_roots	154.09	1240	0	completed, 8-core ceiling rounded up
 2026-12-29T17:56:35+00:00	stp_positive	16.88	68	0	completed, 4-core ceiling rounded up
 2026-12-29T18:02:28+00:00	stp_g0	346.01	2776	0	failed, 8-core ceiling rounded up
+2026-12-29T18:06:08+00:00	stp_g0finish	44.34	360	0	completed, 8-core ceiling rounded up
