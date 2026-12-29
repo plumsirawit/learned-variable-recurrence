@@ -1,6 +1,6 @@
 # Pretrained miniF2F comparison: paired exact McNemar tests
 
-**29 December 2026, 19:05 CET · Science (swart).** This completes the paired tests that [minif2f_pretrained_report.md](minif2f_pretrained_report.md) §7 left pending. The protocol is `protocol_final_v032.md` §6: miniF2F is a paired **secondary** evaluation, tested with an exact McNemar per search seed.
+**29 December 2026, 18:53 CET · Science (swart).** This completes the paired tests that [minif2f_pretrained_report.md](minif2f_pretrained_report.md) §7 left pending. The protocol is `protocol_final_v032.md` §6: miniF2F is a paired **secondary** evaluation, tested with an exact McNemar per search seed.
 
 **Source.** Zahedi's aggregate discordant counts, from the T3 successor's check-in 769 (`a74d0016`) on `track-d2-zahedi`.
 - Each contrast pairs 488 searches per panel and search seed: 2 training seeds × 244 targets, matched by training seed and target.
