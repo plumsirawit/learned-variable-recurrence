@@ -21,7 +21,10 @@ REVIEWS = REPORTS / "cpu_reviews.json"
 # 28 Dec 2026, director 1da57b6 (Programme C evaluation, on Plum's authorization):
 # cap raised 320 -> 400 CPU-hours, used only to finish the 72-cell evaluation
 # sooner. Older milestones remain in the accounting history as reporting reminders.
-LIMIT = 400
+# 29 Dec 2026, director bbb9534 (follow-up A CPU guard): once wave 2 is complete,
+# cap raised 400 -> 550 CPU-hours for follow-up A only (400 evaluation + <=150 A),
+# frozen order Valid s41, Valid s42, Test s41, Test s42; stop A at 550 h total.
+LIMIT = 550
 BASE_LIMIT = LIMIT
 MILESTONES = (140, 180, 220, 260, 296, 320, LIMIT)
 PREP_END = dt.datetime.fromisoformat("2026-12-24T23:59:00+01:00").timestamp()
