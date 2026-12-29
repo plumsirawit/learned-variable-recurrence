@@ -20,3 +20,21 @@ AMD EPYC 7763, 64 cores / 128 threads, load averages 2.32 / 1.70 / 1.44. RAM ava
 **Private staging needed.** Swart and Zahedi rejected batch SSH authentication. No trusted Euler route was confirmed locally. No Euler login attempted. [Prover-Euler check-ins 2–5](https://github.com/plumsirawit/learned-variable-recurrence/blob/bc1824e9/reports/prover_euler/STATUS.md) document the matching environment, verified driver, roster and checkpoints. Director coordination is needed for private delivery to Ribeiro scratch, including Valid-only parity evidence.
 
 Science supplies frozen specs, commit and commands. Before launch, post a projection for each pilot and stop if it exceeds 10 GPU-hours or 60 CPU core-hours. Before scoring, check `hwcmp50` parity at seed 41 and budget 8. A mismatch requires a matched local baseline.
+
+## 29 December 2026, 20:43 UTC · Valid environment built
+
+Lean 4.24.0 (`797c613e`) passed the release SHA-256 check. REPL v4.24.0
+(`8fff8552`) built successfully. All nine dependency revisions matched
+miniF2F `5746b7d6`, including Mathlib `f897ebcf`. The cache supplied
+7,335/7,335 files. A separate Mathlib build populated the ProofWidgets
+hash cache after the first read-only build stopped.
+
+The default target imports Test, so the sparse checkout and isolated build
+covered Valid only. All 244 Valid modules and their aggregate compiled.
+A synthetic Mathlib smoke test passed. Private staging and roster digest
+verification remain pending.
+
+Setup used a 16-logical-CPU affinity limit and no GPU. Under the
+[owner addendum](https://github.com/plumsirawit/learned-variable-recurrence/commit/ee5e3b17),
+voluntary handoff applies only at GPU launch. No handoff attempted, no
+signals sent, no searches, scoring or training.
