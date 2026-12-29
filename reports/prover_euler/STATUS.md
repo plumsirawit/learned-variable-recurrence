@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-29 22:55 CET · Check-in 37: C1b search moves to RTX 2080 Ti pieces (Amendment 1d); shape, projection and claim mechanism, posted before submitting
+## 2026-12-29 22:30 CET · Check-in 37: C1b search moves to RTX 2080 Ti pieces (Amendment 1d); shape, projection and claim mechanism, posted before submitting
 
 Director note `2026-12-29_c1b_rtx2080ti_offload.md` (`9d5a4c2c`). It supersedes the L40S hedge of check-in 36, which is dropped.
 
