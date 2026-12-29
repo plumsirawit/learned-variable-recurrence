@@ -4,12 +4,12 @@
 #SBATCH -A ls_math
 #SBATCH --job-name=pe-cell
 #SBATCH --gpus=rtx_4090:1
-#SBATCH --cpus-per-task=32
-#SBATCH --mem-per-cpu=4g
-#SBATCH --tmp=80g
+#SBATCH --cpus-per-task=16
+#SBATCH --mem-per-cpu=2900m
+#SBATCH --tmp=40g
 #SBATCH --time=08:00:00
 source "$PE_CODE/jobs/pe_common.sh"
-: "${CKPT:?}" "${PANEL:?}" "${SEED:?}" "${TAG:?}"; W=${W:-16}
+: "${CKPT:?}" "${PANEL:?}" "${SEED:?}" "${TAG:?}"; W=${W:-8}
 pe_py; pe_mini
 OUT="$PE_ROOT/work/results/$TAG"; mkdir -p "$OUT"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader

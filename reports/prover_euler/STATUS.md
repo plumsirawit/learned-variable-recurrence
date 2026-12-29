@@ -2,6 +2,29 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 01:15 CET · Check-in 8: owner caps note 0e984c7b applied; GPU jobs resized; pilot wrapper ready, smoke test queued
+
+- **Note 0e984c7b (owner):**
+  - The 8-GPU cap is superseded. Shared across all our Euler jobs, at any one time: ≤ 16 GPUs, ≤ 256 cores and ≤ 1,024 GB.
+  - C1 runs its 4 parents in parallel, and each round's student and control in parallel.
+  - The pilot may run alongside C1 on its own GPUs.
+  - C2 code and unit tests may be prepared now; no C2 training or search.
+- **Resized:** the RTX 4090 nodes carry 16 cores and 48 GB per GPU (8 GPUs, 128 cores and 384 GB per node).
+  - The cell job asked for 32 cores and 128 GB on one GPU. It now asks for **16 cores, 46 GB and 8 parallel searches per GPU**. Zahedi's rate, ≈ 64 CPU-s per search at ≈ 0.107 searches/s per card, needs about 7 busy cores.
+  - The hardware comparison and the parity job were resubmitted at that size. Slurm estimates moved earlier: parity about **01:24**, `pe-hwcmp` about **02:42 CET**, from 02:25 and 03:37.
+  - Fair-share for `ls_math` is 0.97; the waits come from the cluster's reduced capacity.
+- **Open-weight pilot code** (`prover_euler/pe_pilot_policy.py`, `pe_pilot_run.py`, `jobs/pilot.sbatch`):
+  - BFS-Prover-V2-7B runs as a drop-in `.sample()` policy in the unchanged harness.
+  - Prompt `"{state}:::"` with the full state, no 1,200-character cut, left-truncated only above 3,840 tokens (counted).
+  - k = 8, pure sampling at T = 1.0 (top-k 0, top-p 1); `max_new_tokens = min(2048, 4096 − prompt)`.
+  - The score is the summed token log-probability, de-duplicated keeping the maximum.
+  - Several searches run as threads and share one GPU-resident model. Generation is serialized under a lock and seeded per call by `crc32(seed|goal|n)`, so it is deterministic per goal state. This is a recorded wrapper deviation: the harness's global per-theorem seed cannot isolate concurrent streams.
+- **Pilot runs:**
+  - **Smoke test:** queued on one RTX Pro 6000 (`pe-pilot-smoke`). It runs **3 non-benchmark C1-pool targets** in the training environment, an integration test only that counts toward nothing.
+  - **Then:** miniF2F Valid 244 at seed 41, 20 threads, one job bounded to the 4-hour window. The window starts with the first panel search.
+  - The Pro 6000 queue estimate is far out (30 Dec ≈ 05:35). If it stays there, I ask before moving the pilot to a 4090, which C1 needs.
+- **Eligibility pass** (CPU): still running.
+
 ## 2026-12-29 01:05 CET · Check-in 7: director c2b30a39 applied; replay prep reproduced exactly; fine-tune script and parity job
 
 *(Timestamp correction: the headers of check-ins 5 and 6 ran ahead of the clock. Both were written before 00:45 CET.)*

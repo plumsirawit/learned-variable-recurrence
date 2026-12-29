@@ -3,7 +3,7 @@
 #SBATCH --job-name=pe-c1-parity
 #SBATCH --gpus=rtx_4090:1
 #SBATCH --cpus-per-task=4
-#SBATCH --mem-per-cpu=8g
+#SBATCH --mem-per-cpu=4g
 #SBATCH --tmp=30g
 #SBATCH --time=00:45:00
 source "$PE_CODE/jobs/pe_common.sh"; pe_py
