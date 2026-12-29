@@ -26,6 +26,17 @@ class Analysis(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cell([dict(self.rows[0], **changes), *self.rows[1:]], self.panel)
 
+    def test_exact_fallback(self):
+        expected = {("A", 1)}
+        with self.assertRaises(ValueError):
+            cell(self.rows, self.panel, expected)
+        self.rows[0]["prefix"] = False
+        scores, _ = cell(self.rows, self.panel, expected)
+        self.assertEqual(len(scores), 3)
+        self.rows[1]["prefix"] = False
+        with self.assertRaises(ValueError):
+            cell(self.rows, self.panel, expected)
+
     def test_pairing(self):
         self.assertEqual(exact(0,0), 1)
         self.assertEqual(exact(6,0), 1/32)

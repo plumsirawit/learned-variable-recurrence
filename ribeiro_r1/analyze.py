@@ -19,13 +19,13 @@ def key(r):
     return k
 
 
-def cell(rows, panel):
+def cell(rows, panel, fallback=frozenset()):
     scores = {}
     calls = clocks = solved = 0
     for r in rows:
         k = key(r)
-        if k in scores or k not in panel or r.get("prefix") is not True:
-            raise ValueError("duplicate, off-panel or missing target-safe prefix")
+        if k in scores or k not in panel or r.get("prefix") is not (k[:2] not in fallback):
+            raise ValueError("duplicate, off-panel or unexpected start state")
         if type(r["solved"]) is not bool or (r["solved"] and type(r.get("verified")) is not bool):
             raise ValueError("invalid verification status")
         if not r["solved"] and r.get("verified") is not None and r.get("verified") is not False:
