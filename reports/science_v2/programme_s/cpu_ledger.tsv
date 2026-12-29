@@ -10,3 +10,5 @@ date	item	cpu_core_h	note
 2026-12-29 08:55	stage-1 checkpoint 3 (B-samp s3; 4 arms x 2 seeds x 710; env fix)	33.82	systemd-accounted; GPU lock 2.38 h
 2026-12-29 10:20	stage-2 preparation (macro scans, env/model tests, CPU smokes, pools and eval sets; CPU only)	0.6	estimate from /usr/bin/time user times (scans ~0.3 h single core; pools 3 x 131 s + eval 95 s; tests and smokes ~0.1)
 2026-12-29 12:54	stage-2 calibration (D8xs0 + Exs1, seed 1; GPU ticket 0.049 h)	0.08	systemd-accounted 102 s + 177 s
+2026-12-29 16:17	stage-2 main (36 cells; GPU ticket 0.407 h)	1.38	systemd-accounted, sum of 36 units
+2026-12-29 16:30	stage-2 post-hoc subgoal diagnostic (CPU)	0.004	13 s user
