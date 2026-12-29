@@ -2,6 +2,92 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 15:35 CET · Check-in 26: D2 reads as a memorization signature, D3 is not sharper, open-weight pilot 126 / 244
+
+Science spec 89d713a7 (frozen). All D2 / D3 jobs and the pilot have finished. No `pe-*` jobs are running and no allocations are held.
+
+### D2: teacher-forced NLL per token (fp32; cluster bootstrap, 2,000 resamples, seed 20261229, 90% percentile CI)
+
+- Sets:
+  - post-pin slice: 9,047 pairs in 644 declaration clusters;
+  - D2-ref: 20,000 seeded train pairs in 4,103 file clusters.
+- The cached-decoder check against the full forward pass agrees within 5e-5 for every checkpoint.
+
+| Contrast (Δ NLL, positive = worse) | Slice: pooled [90% CI] | Slice: per parent (D8 s1 / D8 s2 / R-LN s1 / R-LN s2) | D2-ref: pooled [90% CI] |
+|---|---|---|---|
+| r2 control − parent | **+0.0742 [+0.0690, +0.0789]**, 4 / 4 > 0 | +0.111 / +0.120 / +0.031 / +0.034 | **−0.0051 [−0.0056, −0.0047]**, 0 / 4 > 0 |
+| r1 control − parent | +0.0508 [+0.0470, +0.0544], 4 / 4 | +0.075 / +0.087 / +0.025 / +0.016 | −0.0032 [−0.0035, −0.0029] |
+| r1 student − parent | +0.0486 [+0.0451, +0.0519], 4 / 4 | +0.070 / +0.081 / +0.025 / +0.019 | −0.0012 [−0.0016, −0.0009] |
+| r2 student − parent | +0.0652 [+0.0607, +0.0694], 4 / 4 | +0.095 / +0.106 / +0.029 / +0.031 | −0.0023 [−0.0027, −0.0019] |
+| r2 student − r2 control | −0.0089 [−0.0099, −0.0079], 0 / 4 > 0 | −0.016 / −0.015 / −0.002 / −0.003 | +0.0028 [+0.0026, +0.0030] |
+
+- **Spec reading: memorization signature.** Unseen-data NLL rises, monotonically in round, for every parent, while in-sample NLL falls. Every CI excludes 0.
+- The student is slightly less damaged than its control on unseen data. It also fits the replay data slightly less closely.
+- D8 parents degrade about 3.5× more than R-LN parents on the slice.
+  - Parent slice NLL: D8 1.31 / 1.33, R-LN 0.84 / 0.85.
+  - Parent D2-ref NLL: D8 0.092 / 0.090, R-LN 0.234 / 0.234.
+  - So D8 fits training far more tightly and generalizes worse to post-pin Mathlib.
+
+### D3: sampling sharpness (8 samples per state, T = 1, row 0 greedy, seed `crc32("41|set|index")`; per-parent bootstrap over states)
+
+- Sets: D3-train has 2,000 states (one per seeded train file). D3-post has 644 states (one per slice declaration).
+- Parse share is measured with `runParserCategory tactic` at the pin, over 423,040 texts in total.
+
+**r2 control − parent:**
+
+| Metric | D3-train (D8 s1 / D8 s2 / R-LN s1 / R-LN s2) | D3-post (same order) |
+|---|---|---|
+| First-token entropy h0 | −0.150 / −0.096 / −0.020 / **+0.010** | −0.123 / −0.118 / +0.006 (CI spans 0) / −0.022 |
+| Entropy rate | −0.035 / −0.018 / −0.020 / −0.005 | −0.030 / −0.025 / −0.024 / −0.007 |
+| Distinct share | −0.041 / −0.032 / **+0.006 / +0.005** | −0.018 / −0.024 / +0.015 / −0.001 (CI spans 0) |
+| Parse share | +0.024 / −0.001 (CI spans 0) / +0.020 / −0.008 | +0.021 / −0.018 / +0.029 / −0.011 |
+
+- **Spec reading:**
+  - **"sharper": not met.** Two of four parents (both D8) are sharper on every metric. The R-LN parents are not sharper on distinct share, and R-LN s2 is not sharper on h0.
+  - **"parse drop": 0 / 4 parents.** Parse-share changes are within ±0.03 and mixed in sign.
+- Students and round 1 show the same pattern. The D8 parents collapse diversity (distinct −0.02 to −0.04), and the R-LN parents do not.
+
+### D0 / D1 additions
+
+- **D1, two-sided exact McNemar as the spec asks** (pooled, vs parent):
+
+  | Arm | b / c | Two-sided p |
+  |---|---|---|
+  | r2 control | 29 / 51 | 0.018 |
+  | r1 control | 39 / 50 | 0.29 |
+  | r2 student | 33 / 50 | 0.078 |
+  | r1 student | 37 / 45 | 0.44 |
+
+  The earlier one-sided values were 0.009 / 0.14 / 0.039 / 0.22.
+- D0 is unchanged from check-in 24. One caveat stands: the parent logs are sparse single-batch losses, so the late-pass comparison of 200-update means against the last 2,000 updates is approximate.
+
+### Cost of D0–D3 (cumulative)
+
+- Tracing and selection: ≈0.5 core-h of the 30 core-h cap. Dumps and environment builds add ≈6 core-h.
+- Scoring: ≈1.5 GPU-h of 3, including ≈0.35 GPU-h in aborted, slow scorer runs before the cached decoder.
+
+### Open-weight pilot (owner-approved; settings unchanged)
+
+- Setup: BFS-Prover-V2-7B, bf16, miniF2F Valid 244, seed 41, frozen Zahedi harness. It ran on an **RTX 4090** after the Pro 6000 did not start. It ran alongside D2 / D3 and did not delay them.
+- **Result: 126 / 244 verified** (cold `lake env lean`).
+  - Solved during search: 129.
+  - Cold-verification failures: 3. These are self-reference proofs that the cold check correctly rejects.
+  - Timeouts: 53. Errors: 0.
+- Cumulative verified count by expansion budget:
+
+  | Expansions | 1 | 2 | 4 | 8 |
+  |---|---|---|---|---|
+  | Verified | 97 | 102 | 112 | 126 |
+
+- Policy:
+  - 1,128 calls;
+  - 0 prompts truncated (goal truncation lifted, `max_new_tokens = min(2048, 4096 − prompt)`);
+  - max prompt 458 tokens, max generation 127 tokens, 0 hits of the token limit.
+- Throughput: ≈182 tokens/s. Wall time 661 s, ≈0.19 GPU-h of the 30 GPU-h approval.
+- For reference, the best C1 parent solves 46 / 244 on the same split and seed.
+
+Per-pair, per-state and per-problem data stay private. The slice is evaluation-only. Holding for Science's C1b prereg. No C1b or C2 work has started.
+
 ## 2026-12-29 14:05 CET · Check-in 25: D2 rendering parity passed; post-pin slice built (9,047 pairs, 644 declarations); D2 / D3 scoring running
 
 Science spec 89d713a7 (frozen). Director: the parity check goes first, then proceed.
