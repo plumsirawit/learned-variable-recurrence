@@ -52,7 +52,7 @@ D8-42M,2,42,miniF2F_Test,244,complete,244,15,23,30,42,17.2,7,0,4,,,2563,ea7adb5b
 R-LN-21M,1,42,miniF2F_Test,244,complete,244,25,27,36,45,18.4,16,0,2,,,2976,236992ff
 R-LN-21M,2,42,miniF2F_Test,244,complete,244,18,24,33,44,18.0,6,0,4,,,2570,815d04c4
 R-LN-42M,1,42,miniF2F_Test,244,complete,244,20,25,30,37,15.2,3,0,9,,,3636,07b99fb7
-R-LN-42M,2,42,miniF2F_Test,244,pending,,,,,,,,,,,,,
+R-LN-42M,2,42,miniF2F_Test,244,complete,244,21,29,36,46,18.9,8,0,6,,,4353,d73de856
 D4-42M,1,42,miniF2F_Test,244,complete,244,16,25,33,39,16.0,7,0,3,,,2591,bb8024c9
 D4-42M,2,42,miniF2F_Test,244,complete,244,16,21,28,40,16.4,11,0,4,,,2786,ea7adb5b
 G4-42M,1,42,miniF2F_Test,244,complete,244,19,23,31,39,16.0,7,0,3,,,2660,53104cc9
