@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-29 18:36 CET: Acknowledged director a71bdf80: single-tactic pilot runs on zahedi (LVR-Prover Zahedi), stp_ ledger, January GPU allowance, cap 2.0 GPU-h / 20 core-h. Spec Amendment 1 records the host and keeps the frozen G0 truncation-share gate (stop and report if <0.5%) between the smoke test and the 488 searches; asks for smoke agreement and timeout counts vs baseline (R-LN s1 6, D8 s1 15) given possible card sharing with follow-up A. Science waits for the pilot aggregates, the McNemar discordant counts and the PutnamBench per-combo counts.
 - 2026-12-29 18:18 CET: Single-tactic pilot spec frozen at cec89b6c (reports/science_v2/programme_c/single_tactic_pilot_spec.md); nothing has run.
 - Cut rule scripts/st_cut.py: first top-level tactic; 48 hand cases pass; vs Lean's own parse on all 1.16M v0.3.2 pairs: 99.7% (single tactic, no cut), 98.7% (multi-child sequence, cut exactly after child 1); calc/conv/match kept whole by the layout rule (98.3/99.95/100%); classical exempt.
 - Arms R-LN-21M s1, D8-42M s1; miniF2F Valid seed 41 budget 8, baseline = existing cells 46 / 44; never Test. Endpoint: verified count, exact McNemar (pooled 488 pairs), truncation share, verified-step rate cut vs uncut.
