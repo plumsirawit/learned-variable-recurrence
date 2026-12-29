@@ -2,6 +2,43 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 12:10 CET · Check-in 24: C1 diagnosis D0 (audit) and D1 (control vs parent) done; D2 / D3 wait for Science's frozen spec
+
+Director 093d7b06 (owner-approved D0–D3; D4 not authorized). C1b (director 592309be) waits for its prereg, so no C1b search or training. The C1 parents, code and archive are kept ready.
+
+**D0 · audit** (no compute; parent fit logs, `fit.py`, `pe_c1_finetune.py`, fine-tune run logs):
+- **End-of-pass-4 lr = 3e-5 for all 4 parents.** This is the cosine floor: peak 3e-4, 1,000 warmup steps, 72,502 steps, reaching 3.45e-5 at step 66,500 and 3e-5 at step 72,502.
+  - C1's constant 3e-5 after a 100-step warmup therefore **continues the floor; it is not a re-heat.**
+- **Optimizer:** the AdamW state (moments and step count) is resumed from each parent's pass-4 checkpoint. Betas (0.9, 0.95), weight decay 0.01 and gradient-norm clipping at 1.0 are identical to `fit.py`. Parity review accepted at 5d4b204c.
+- **Replay stream:** the control's rows are the **same 1,160,027 v0.3.2 occurrences each parent already saw in all 4 passes**, in a new seeded order.
+  - 2,000 updates × 64 rows is 128,000 rows, ≈ 11 % of a pass per round, so ≈ 22 % of a 5th pass across both rounds.
+- **Control replay loss vs parent** (per-row-normalized loss over the same windows; parent single-batch losses logged every 500 steps over the second half of pass 4, against the control's mean over all logged 100-step means):
+
+  | Parent | Pass-4 mean | Parent, 2nd half of pass 4 | Control r1 | Control r2 | Student r1 | Student r2 |
+  |---|---|---|---|---|---|---|
+  | D8-42M s1 | 0.1262 | 0.113 | 0.091 | 0.089 | 0.081 | 0.079 |
+  | D8-42M s2 | 0.1231 | 0.123 | 0.088 | 0.087 | 0.078 | 0.076 |
+  | R-LN-21M s1 | 0.2926 | 0.264 | 0.258 | 0.257 | 0.234 | 0.228 |
+  | R-LN-21M s2 | 0.2935 | 0.304 | 0.260 | 0.257 | 0.236 | 0.231 |
+
+  - **Reading (report §D0):** the control's loss on re-seen training rows **keeps falling below the parent's late pass-4 level**. That is continued memorization of the training stream, not a recipe re-heat.
+  - The student figures include its self rows, each repeated ≈ 300–540 times.
+  - Caveats: parent values are single-batch losses at sparse log points. R-LN losses depend on the sampled recurrence depth, drawn the same way for control and student.
+- **D1 · control vs parent on Valid seed 41** (existing private Euler records, nothing new scored). b = solved by the arm only, c = solved by the parent only:
+
+  | Arm | D8-42M s1 | D8-42M s2 | R-LN-21M s1 | R-LN-21M s2 | Pooled b / c | One-sided exact sign test, arm < parent |
+  |---|---|---|---|---|---|---|
+  | Control r1 | 8 / 12 | 8 / 13 | 9 / 13 | 14 / 12 | **39 / 50** | 0.14 |
+  | Control r2 | 8 / 12 | 4 / 17 | 5 / 13 | 12 / 9 | **29 / 51** | 0.009 |
+  | Student r1 | 8 / 10 | 5 / 10 | 8 / 14 | 16 / 11 | 37 / 45 | 0.22 |
+  | Student r2 | 5 / 11 | 7 / 14 | 11 / 14 | 10 / 11 | 33 / 50 | 0.039 |
+
+  - Descriptive, not preregistered. The control falls from its parent on the same paired footing as the student, and more strongly by round 2. R-LN-21M s2 is the exception: its control is at or above the parent.
+- **D2 / D3 status:** Science's spec (post-pin Mathlib revision, selection rule, sample, seeds, D3 state set, readings) is not on main yet. Nothing has been traced or scored.
+  - **For the spec:** the existing tracer `scripts/trace_mathlib.py` takes goals from the REPL's `allTactics` pretty-printing. Training rows were rendered by `Meta.ppGoal` at width 120 (the driver's rendering).
+  - I propose a **rendering-parity check before any D2 score**: trace one or two pre-pin files at `0c200c9` and compare goal strings with the v0.3.2 rows for the same declarations, then fix or record any mismatch. It needs a few CPU core-h inside the 30 core-h cap.
+- **Cost of D0 / D1:** none (reads of existing logs and records).
+
 ## 2026-12-29 09:42 CET · Check-in 23: optional round-1 scoring done (same picture); C2 does not start; GPUs released
 
 - **Director (after check-in 22):** under the preregistered gate **C2 does not start**. No C2 freeze, search or training. Finish the optional round-1 cells, keep per-item outcomes private for Science, then go idle on GPUs.
