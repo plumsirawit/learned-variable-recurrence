@@ -204,8 +204,11 @@ if A.parity:
         torch.manual_seed(0); m2, o2 = load_model_opt()
         l1 = fit_ref_step(m1, o1, list(first), lr, r_now)
         l2 = ft_step(m2, o2, [(int(row_maxlen[r]), replay_windows(r)) for r in first], lr, r_now)
+        torch.manual_seed(0); m3, o3 = load_model_opt()
+        l3 = fit_ref_step(m3, o3, list(first), lr, r_now)            # noise floor: reference run twice
         p1 = torch.cat([p.detach().float().flatten() for p in m1.parameters()])
         p2 = torch.cat([p.detach().float().flatten() for p in m2.parameters()])
+        p3 = torch.cat([p.detach().float().flatten() for p in m3.parameters()]); del m3, o3
         m0, _ = load_model_opt()
         p0 = torch.cat([p.detach().float().flatten() for p in m0.parameters()]); del m0
         u1, u2 = p1 - p0, p2 - p0                                    # the two updates
@@ -213,7 +216,10 @@ if A.parity:
                              "update_max_abs_ref": float(u1.abs().max()),
                              "update_max_abs_diff": float((u1 - u2).abs().max()),
                              "update_rel_l2_diff": float((u1 - u2).norm() / u1.norm().clamp_min(1e-30)),
-                             "params_identical": bool(torch.equal(p1, p2))}
+                             "params_identical": bool(torch.equal(p1, p2)),
+                             "noise_floor_loss_abs_diff": abs(l1 - l3),
+                             "noise_floor_update_max_abs_diff": float(((p1 - p0) - (p3 - p0)).abs().max()),
+                             "noise_floor_update_rel_l2_diff": float(((p1 - p3)).norm() / u1.norm().clamp_min(1e-30))}
         del m1, m2, o1, o2
         torch.cuda.empty_cache()
     log(out)

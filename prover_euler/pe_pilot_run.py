@@ -38,6 +38,9 @@ def worker(w):
         ts = TheoremSearch(pol, env_repo, tc, wd, tag=f"p{j}", max_exp=8, k=8,
                            clock_s=min(1800.0, remaining - 120.0), tac_timeout=10.0)
         res = ts.run(t["text"], sample_seed=41, rel=t["rel"], decl=t["decl"])
+        fp = os.path.join(wd, f"found_p{j}.json")
+        if os.path.exists(fp):
+            res["found"] = json.load(open(fp))                 # private: tactics + verified flag
         res.update(rel=t["rel"], decl=t["decl"], model="BFS-Prover-V2-7B@533d59fc", search_seed=41)
         with lock:
             rf.write(json.dumps(res) + "\n"); rf.flush()

@@ -2,6 +2,33 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 01:25 CET · Check-in 9: C1 eligibility and replacement list recorded (pre-search); parity loss exact; C2 code 8/8 tests; pilot smoke
+
+- **C1 eligibility** (CPU, no search; director c2b30a39, C1 amendment 2):
+
+  | Pool rows | Eligible | Shape-ineligible | No initial state |
+  |---|---|---|---|
+  | Primary, ranks 0–255 | 226 | 26 | 4 |
+  | Reserve, ranks 256–511 | 226 | 27 | 3 |
+
+  - 7 rows never reach an initial driver state; 1 of them hit the 900 s start-up limit.
+  - Start-up median is 2.5 s.
+  - **30 primary slots are filled by the next eligible reserves in rank order.** The last reserve used is rank 288.
+  - **Final pool: 256 targets**, the full preregistered size, before the cost-only rule runs after the first 32 ranks × 4 attempts per parent.
+  - Replacement list (rank pairs and reasons): `reports/prover_euler/c1_replacements.json`. The private final-pool file has SHA-256 `f2132737…`. **Recorded before any C1 search.**
+- **Fine-tune parity** (c2b30a39 §2), on an RTX 4090: one replay-only step on `fit.py`'s first pretraining batch, from the parent's pass-4 model and optimizer state, comparing a verbatim copy of `fit.py`'s step with `pe_c1_finetune.ft_step`.
+  - **Loss is bit-identical** for both arms: D8-42M s1 gives 0.0949435 and R-LN-21M s1 gives 0.2607321, at both learning rates.
+  - The relative L2 difference of the parameter updates is 0.09 % (D8) and 0.11 % (R-LN) at lr 3e-5, and 0.45 % and 0.50 % at lr 3e-7. The tiny-lr case sits just above bf16 epsilon (0.39 %), and some single elements differ by up to the update's own size.
+  - Because the losses are identical, I attribute this to non-deterministic CUDA backward reductions amplified by AdamW where the second moments are small. To test that, a rerun with a **reference-vs-reference noise floor** (the same `fit.py` step twice) is queued; a GPU-queue estimate of about 03:37 CET. **Round 1 waits for that result.**
+- **C2 code** (`prover_euler/pe_c2/`, code and tests only, note 0e984c7b): **8 / 8 unit tests pass** on CPU.
+  - Modules: GRPO (group advantages, clipped token surrogate, k3 KL to the reference), train-on-disagreement weights (rank-based, distinct from the advantage), hindsight-lemma extraction (Programme S stage-0 rules, 192 cap, child-local names rejected, Lean-check hook), depth distillation, the value head (proper scoring, Brier, ECE, reliability, priority hook), and prep encoding.
+  - **For Science's C2 draft:** the frozen model code evaluates R-LN at r = 3 in eval mode and requires 1 ≤ r ≤ 6. The draft's example of r = 12 is not reachable without changing model code; r = 6 is the maximum.
+- **Pilot smoke test** (RTX Pro 6000, 3 non-benchmark C1-pool targets, training environment):
+  - The integration works: model load 16 s, 20 policy calls, 3 / 3 searches completed, longest prompt 117 tokens, longest generation 123 tokens, 0 truncations.
+  - 1 target closed in search but **failed cold verification**. A diagnostic rerun with a persistent workdir is queued.
+  - The Pro 6000 queue estimate is now 30 Dec 14:50.
+- **Queue** (Slurm estimates): `pe-hwcmp` about 03:44, parity rerun about 03:37, `pe-pilot-smoke` 30 Dec 14:50.
+
 ## 2026-12-29 01:15 CET · Check-in 8: owner caps note 0e984c7b applied; GPU jobs resized; pilot wrapper ready, smoke test queued
 
 - **Note 0e984c7b (owner):**

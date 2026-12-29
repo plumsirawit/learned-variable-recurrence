@@ -18,7 +18,9 @@ if [ "${SMOKE:-0}" = 1 ]; then
 rows=[r for r in map(json.loads,open(sys.argv[1])) if r["eligible"]][:3]
 open(sys.argv[2],"w").write("".join(json.dumps(r)+"\n" for r in rows))' "$PE_ROOT/work/c1/c1_targets_proposal.jsonl" "$TMPDIR/smoke.jsonl"
   "$PE_PY" -I "$PE_CODE/pe_pilot_run.py" "$PE_ROOT/driver_bundle/unpacked" "$M" "$TMPDIR/smoke.jsonl" \
-     "$PE_TRAIN_REPO" "$PE_TRAIN_TC" "$TMPDIR/work" "$OUT/smoke.jsonl" 3 1500
+     "$PE_TRAIN_REPO" "$PE_TRAIN_TC" "$PE_ROOT/work/pilot_smoke_wd" "$OUT/smoke.jsonl" 3 1500
+  for v in "$PE_ROOT"/work/pilot_smoke_wd/w*/verify_*.lean; do [ -f "$v" ] || continue
+    echo "== verify diag $(basename $v)"; (cd "$PE_TRAIN_REPO" && PATH="$PE_TRAIN_TC:$PATH" lake env lean "$v" 2>&1 | grep -A6 ": error" | head -20 | cut -c1-300) || true; done
 else
   pe_mini
   "$PE_PY" -I "$PE_CODE/pe_pilot_run.py" "$PE_ROOT/driver_bundle/unpacked" "$M" "$PE_ROOT/work/targets/miniF2F_Valid.jsonl" \

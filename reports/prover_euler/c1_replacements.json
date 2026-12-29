@@ -1,0 +1,158 @@
+{
+ "rule": "primary ranks 0-255 not harness-eligible are replaced by the next eligible reserve (ranks 256-511) in rank order; eligibility = shape check (pe_c1_targets.py, director c2b30a39 / C1 amendment 2) and an initial goal state in the unchanged driver (pinned Mathlib 0c200c9b, Lean v4.37.0-rc2)",
+ "pool_sha256": "c50d5ed28d62ccb91e88095b8e993ca0bd33ed03fd21983eea56ee5c4e28926a",
+ "replacements": [
+  {
+   "primary_rank": 7,
+   "reason": "shape_ineligible",
+   "reserve_rank": 256
+  },
+  {
+   "primary_rank": 8,
+   "reason": "shape_ineligible",
+   "reserve_rank": 257
+  },
+  {
+   "primary_rank": 12,
+   "reason": "shape_ineligible",
+   "reserve_rank": 258
+  },
+  {
+   "primary_rank": 26,
+   "reason": "shape_ineligible",
+   "reserve_rank": 259
+  },
+  {
+   "primary_rank": 30,
+   "reason": "shape_ineligible",
+   "reserve_rank": 261
+  },
+  {
+   "primary_rank": 42,
+   "reason": "shape_ineligible",
+   "reserve_rank": 262
+  },
+  {
+   "primary_rank": 54,
+   "reason": "shape_ineligible",
+   "reserve_rank": 263
+  },
+  {
+   "primary_rank": 56,
+   "reason": "no_initial_state",
+   "reserve_rank": 264
+  },
+  {
+   "primary_rank": 57,
+   "reason": "shape_ineligible",
+   "reserve_rank": 265
+  },
+  {
+   "primary_rank": 64,
+   "reason": "shape_ineligible",
+   "reserve_rank": 266
+  },
+  {
+   "primary_rank": 100,
+   "reason": "shape_ineligible",
+   "reserve_rank": 267
+  },
+  {
+   "primary_rank": 102,
+   "reason": "shape_ineligible",
+   "reserve_rank": 268
+  },
+  {
+   "primary_rank": 114,
+   "reason": "shape_ineligible",
+   "reserve_rank": 269
+  },
+  {
+   "primary_rank": 116,
+   "reason": "no_initial_state",
+   "reserve_rank": 270
+  },
+  {
+   "primary_rank": 133,
+   "reason": "shape_ineligible",
+   "reserve_rank": 271
+  },
+  {
+   "primary_rank": 144,
+   "reason": "shape_ineligible",
+   "reserve_rank": 272
+  },
+  {
+   "primary_rank": 153,
+   "reason": "shape_ineligible",
+   "reserve_rank": 273
+  },
+  {
+   "primary_rank": 155,
+   "reason": "shape_ineligible",
+   "reserve_rank": 274
+  },
+  {
+   "primary_rank": 166,
+   "reason": "shape_ineligible",
+   "reserve_rank": 275
+  },
+  {
+   "primary_rank": 169,
+   "reason": "shape_ineligible",
+   "reserve_rank": 276
+  },
+  {
+   "primary_rank": 170,
+   "reason": "shape_ineligible",
+   "reserve_rank": 277
+  },
+  {
+   "primary_rank": 172,
+   "reason": "no_initial_state",
+   "reserve_rank": 278
+  },
+  {
+   "primary_rank": 183,
+   "reason": "shape_ineligible",
+   "reserve_rank": 279
+  },
+  {
+   "primary_rank": 201,
+   "reason": "shape_ineligible",
+   "reserve_rank": 280
+  },
+  {
+   "primary_rank": 204,
+   "reason": "shape_ineligible",
+   "reserve_rank": 281
+  },
+  {
+   "primary_rank": 211,
+   "reason": "no_initial_state",
+   "reserve_rank": 282
+  },
+  {
+   "primary_rank": 217,
+   "reason": "shape_ineligible",
+   "reserve_rank": 285
+  },
+  {
+   "primary_rank": 218,
+   "reason": "shape_ineligible",
+   "reserve_rank": 286
+  },
+  {
+   "primary_rank": 224,
+   "reason": "shape_ineligible",
+   "reserve_rank": 287
+  },
+  {
+   "primary_rank": 234,
+   "reason": "shape_ineligible",
+   "reserve_rank": 288
+  }
+ ],
+ "final_pool_size": 256,
+ "recorded": "2026-12-29 01:24 CET, before any C1 search"
+}
