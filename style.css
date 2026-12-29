@@ -101,7 +101,7 @@ code,pre{font:14px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .chip.pending{border-style:dashed;animation:pending 1.2s ease-in-out infinite}@keyframes pending{50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.chip.pending{animation:none}}
 .cands pre.goals{grid-column:1/-1;font:12px/1.5 var(--mono);color:var(--sub);margin:2px 0 0;padding:6px 8px;background:var(--soft);border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:10em;overflow:auto}
-a.plainbtn{text-decoration:none}a.plainbtn:hover{color:var(--red)}
+a.plainbtn{text-decoration:none}a.plainbtn:hover{color:var(--red)}.steptoggle{flex-basis:100%;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}.steptoggle input{width:15px;height:15px;margin:0;accent-color:var(--red);cursor:pointer}
 #custom label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
 #custom-goal{display:block;width:100%;font:15px/1.6 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:9px 11px;resize:vertical}
 #custom-goal:focus-visible{outline:2px solid var(--hot);outline-offset:2px}

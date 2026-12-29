@@ -24,9 +24,9 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <link rel="preload" as="font" href="fonts/FiraSans-Medium.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>try{const t=localStorage.getItem('lvr-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<script defer src="knot.js"></script><script defer src="navigation.js"></script><script defer src="site.js?v=demo"></script><script type="module" src="model/demo.js?v=8"></script>
+<script defer src="knot.js"></script><script defer src="navigation.js"></script><script defer src="site.js?v=demo"></script><script type="module" src="model/demo.js?v=9"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -93,7 +93,7 @@
 <div class="proofgrid">
 <div><p>A policy reads a Lean proof state and proposes tactics. Lean checks each proposal. Search can follow a promising branch, return to a previous state, or try another tactic. Only a complete, checked proof counts.</p>
 <p>Here the policy is one of our own models, R-LN-21M. It has 21 million parameters and reuses two of its blocks three times. Your browser downloads its weights (43 MB) and runs it on your device. Pick a theorem, or write a goal of your own, and run the search.</p>
-<p>The search is the one we use in our evaluations: best-first by the model’s cumulative log-probability, eight tactics per step and eight steps. Lean on our server checks every tactic. It runs in a sandbox, with the same Lean and Mathlib versions the model was trained on. A proof counts only when Lean accepts the whole theorem. Open any state of the search tree, or take it into our <a href="https://sirawit.vsos.ethz.ch/playground/">Lean playground</a>: an editor with live goals and the same backslash input as VS Code.</p>
+<p>The search is the one we use in our evaluations: best-first by the model’s cumulative log-probability, eight tactics per step and eight steps. Lean on our server checks every tactic. It runs in a sandbox, with the same Lean and Mathlib versions the model was trained on. A proof counts only when Lean accepts the whole theorem. To follow it step by step, switch on “Pause after each expansion”: the search then waits for you after Lean answers. Open any state of the search tree, or take it into our <a href="https://sirawit.vsos.ethz.ch/playground/">Lean playground</a>: an editor with live goals and the same backslash input as VS Code.</p>
 <p class="small">The theorems are handwritten, not benchmark problems, and one run does not measure accuracy. Each run samples afresh, so a theorem proved once may fail the next time, and the reverse. To check tactics, the page sends the goal and the tactics to our servers in Switzerland, and nothing else. We keep no copy beyond standard web-server logs. The weights are an early export under the <a href="model/LICENSE">Apache-2.0 licence</a>, ahead of the official model release.</p>
 <a class="ext" href="https://github.com/plumsirawit/learned-variable-recurrence/blob/2154a4f1ca5c1583552f7b5edf54a652c67ef741ea3ff643a1079c2a594f80e2/scripts/m4_search.py">Search implementation</a>
 <a class="ext" href="model/lvr-model.js">Model code for the browser</a></div>
@@ -104,7 +104,8 @@
 <div class="goal"><pre id="state" tabindex="-1" aria-live="polite"></pre>
 <div id="custom" hidden><label for="custom-goal" class="smallcap">Proof state</label><textarea id="custom-goal" rows="5" maxlength="1200" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea><div id="symbols" class="symbols" role="group" aria-label="Insert a symbol"></div><p id="unknown" class="unknown" aria-live="polite"></p></div>
 <p id="hint" aria-live="polite">Loading the examples…</p></div>
-<div class="ask"><button id="ask" class="askbtn">Load the model and search · 43 MB</button><button id="back" class="plainbtn" hidden>↑ Previous state</button><a id="playground" class="plainbtn" href="https://sirawit.vsos.ethz.ch/playground/" target="_blank" rel="noopener">Open in the Lean playground ↗</a><span id="status" class="status" aria-live="polite"></span>
+<div class="ask"><button id="ask" class="askbtn">Load the model and search · 43 MB</button><button id="stop" class="plainbtn" hidden>Stop here</button><button id="back" class="plainbtn" hidden>↑ Previous state</button><a id="playground" class="plainbtn" href="https://sirawit.vsos.ethz.ch/playground/" target="_blank" rel="noopener">Open in the Lean playground ↗</a><span id="status" class="status" aria-live="polite"></span>
+<label class="steptoggle" title="Wait for you after each expansion, so you can read what Lean said"><input type="checkbox" id="stepmode"> Pause after each expansion</label>
 <div id="progress" class="progress" hidden><div></div></div></div>
 <p id="took" class="took" aria-live="polite"></p>
 <div class="recorded" id="tree"><p id="cands-head" class="smallcap"></p><ol id="cands" class="cands" aria-label="Tactics the search tried at this state"></ol></div>

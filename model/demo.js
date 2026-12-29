@@ -41,7 +41,8 @@ const indent = t => t.split('\n').map(l => '\n  ' + l).join('');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 let examples, ex, node, worker, status = 'idle', alphabet, flushInput = () => {};
-let run = 0, follow = true, streaming = null, pendingSample = null, request = 0;
+let run = 0, follow = true, streaming = null, pendingSample = null, request = 0, resume = null;
+let stepMode = (() => { try { return localStorage.getItem('lvr-demo-step') === '1'; } catch { return false; } })();
 
 // ---------------------------------------------------------------- the search tree and its view
 function fresh(e, goal) {
@@ -290,8 +291,7 @@ async function search() {
       }
       s.phase = `Expansion ${s.exp} of ${MAX_EXP}: Lean is checking ${plural(send.length, 'tactic')}…`;
       renderCands();
-      if (!send.length) continue;
-      const j = await check(statement, tacticsTo(n.id), send.map(c => c.t), mine);
+      const j = send.length ? await check(statement, tacticsTo(n.id), send.map(c => c.t), mine) : { results: [], ms: 0 };
       if (!j) return;
       s.leanMs += j.ms || 0; s.checked += send.length;
       if (j.statement_error && n.id === 0) {
@@ -321,6 +321,18 @@ async function search() {
         break;
       }
       if (node.id === n.id) renderCands(); else summary();
+      // Step-by-step mode: wait for the visitor before the next expansion.
+      if (stepMode && pq.length && s.exp < MAX_EXP) {
+        pq.sort((a, b) => a.cost - b.cost || a.ctr - b.ctr);
+        const nx = ex.nodes[pq[0].id], d = pathTo(nx.id).length - 1;
+        const where = nx.id === n.id ? 'this state again' : d === 0 ? 'the starting state' : `a state ${plural(d, 'step')} from the start`;
+        s.phase = `Expansion ${s.exp} of ${MAX_EXP} done. Read Lean’s answers, then continue: next the search expands ${where}.`;
+        status = 'paused'; setButton(); summary();
+        await new Promise(r => { resume = r; });
+        resume = null;
+        if (mine !== run) return;
+        status = 'busy'; setButton();
+      }
     }
   } catch (e) {
     if (mine !== run) return;
@@ -334,6 +346,7 @@ async function search() {
 
 function stop() {
   run++; streaming = null;
+  if (resume) { const r = resume; resume = null; r(); }
   if (pendingSample) { worker.postMessage({ type: 'cancel' }); pendingSample = null; }
   if (ex.search?.running) {
     ex.search.running = false; ex.search.stopped = 'You stopped the search.';
@@ -346,11 +359,14 @@ function setButton() {
   const b = $('ask');
   b.disabled = status === 'loading';
   b.textContent = status === 'idle' || status === 'failed' ? 'Load the model and search · 43 MB'
-    : status === 'loading' ? 'Loading…' : status === 'busy' ? 'Stop' : ex?.search ? 'Search again' : 'Run the search';
+    : status === 'loading' ? 'Loading…' : status === 'busy' ? 'Stop' : status === 'paused' ? 'Next expansion →'
+    : ex?.search ? 'Search again' : 'Run the search';
+  const st = $('stop'); if (st) st.hidden = status !== 'paused';
 }
 
 async function onAsk() {
   if (status === 'busy') return stop();
+  if (status === 'paused') { if (resume) resume(); return; }
   if (status === 'loading') return;
   if (status === 'idle' || status === 'failed') { try { await startWorker(); } catch { return; } }
   search();
@@ -358,7 +374,7 @@ async function onAsk() {
 
 // ---------------------------------------------------------------- setup
 function choose(i, focus) {
-  if (status === 'busy') stop();
+  if (status === 'busy' || status === 'paused') stop();
   ex = examples[i];
   for (const b of $('examples').querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.i === i));
   $('stmt').textContent = statementOf();
@@ -404,9 +420,19 @@ function init(d) {
     });
   }
   $('ask').onclick = onAsk;
+  const step = $('stepmode');
+  if (step) {
+    step.checked = stepMode;
+    step.onchange = () => {
+      stepMode = step.checked;
+      try { localStorage.setItem('lvr-demo-step', stepMode ? '1' : '0'); } catch {}
+      if (!stepMode && status === 'paused' && resume) resume(); // switching off continues automatically
+    };
+  }
+  if ($('stop')) $('stop').onclick = () => stop();
   $('back').onclick = () => { follow = false; show(node.parent ?? 0, true); };
   $('reset').onclick = () => {
-    if (status === 'busy') stop();
+    if (status === 'busy' || status === 'paused') stop();
     if (ex.custom) { $('custom-goal').value = TEMPLATE; checkAlphabet(); fresh(ex, ''); $('stmt').textContent = statementOf(); }
     else fresh(ex, ex.goal);
     setButton(); show(0, true);
