@@ -2,6 +2,53 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 18:45 CET · Check-in 30: search-speed questions (director / Plum), from existing logs only
+
+No protocol change and no new search or GPU work. The 12 queued L4 round-1 jobs and the 2 fine-tune test jobs are kept. The figures below come from the existing result records and Slurm accounting. Two short CPU jobs read them: a regression over the result records, and listing the lakefiles in the environment archives.
+
+**(1) Wall-time split per search.**
+- **The harness does not log a per-phase split.** Each record holds total wall time, expansions, candidates tried, timeouts and restarts, and whether a close ran cold verification.
+- **What the records do show:**
+
+  | | L1 measurement (B = 16) | C1 pools (B = 8) |
+  |---|---|---|
+  | Searches | 768 | 8,192 |
+  | Wall per search, mean / median / p90 | 119.5 / 117.9 / 255 s | 65.1 / 60.4 / 133 s |
+  | Expansions, mean | 11.2 | 6.0 |
+  | Candidate tactics tried, mean | 59.9 | 31.3 |
+  | Searches that close (and run cold verification) | 37.6% | 34.2% |
+  | Tactic timeouts per search | 0.044 (3.9% of searches) | 0.030 (2.2%) |
+  | **Time inside 10 s timeouts** | **0.4% of wall** | **0.5% of wall** |
+  | Driver restarts per search | 0.05 | 0.03 |
+
+- A least-squares fit of wall time on (expansions, candidates, timeouts, close) gives about **14–19 s per expansion**. It explains only half the variance (R² 0.49–0.61). Expansions and candidates are nearly collinear, which gives the candidate term a negative coefficient, so the fit cannot separate generation from REPL work. I report it only as "≈15–19 s per expansion, everything included".
+- The intercept (6–35 s) bounds driver start-up (the REPL loading the target's Mathlib imports) plus per-search fixed cost. Cold verification cannot be isolated: closing searches also stop early.
+- **Rough reasoning about generation.** The decoder (`EvalPolicy.sample`, frozen) has no KV cache. Each new token reruns the full forward pass over 8 rows × (goal ≤ 1,200 chars + tactic so far) in fp32, until all 8 rows emit EOS (cap 192).
+  - For the 42M-parameter arms that is roughly 10¹³–10¹⁴ FLOP per expansion. On a 4090 that is about 1 s per expansion alone, and several seconds with 8 searches sharing the card.
+  - So generation plausibly makes up a large share of the 15–19 s per expansion. **This is an estimate, not a measurement.** A profiled single search with timers around `pol.sample`, `d.tactic` and `_verify` would settle it in minutes; I have not run one.
+- **Timeouts are negligible (about 0.5%).**
+
+**(2) GPU utilisation and memory per job (W = 8), from Slurm's per-job GPU accounting:**
+- Peak GPU memory:
+  - 7.2–9.2 GB for every job since expandable segments were turned on (the 12 later C1 jobs and the 4 L1 jobs);
+  - 10.7–24.0 GB earlier, including one OOM at 24 GB.
+- The GPU-utilisation field reads 103–105 for every job. That is a peak sample, so it shows the card was saturated at times. **An average is not recorded.**
+- CPU: the L1 jobs consumed 5.5–7.1 core-hours over 0.72–0.92 h on 12 cores, so about 7.5 of 12 cores were busy on average.
+
+**(3) Can `pe_search` run the model on CPU?**
+- **Mechanically yes.** `--device cpu` is passed to the bundle's `EvalPolicy(device=...)`, which supports CPU; the bundle's own self-test runs on CPU.
+- **Not result-identical, though.** The sampling seed is the same, but `torch.multinomial` draws a different random stream on CPU than on CUDA. A CPU run would almost certainly fail the 50-target hardware parity, so it would be a different device class for the frozen protocol.
+- **Rough cost, from the generation estimate above:** about 10¹³–10¹⁴ FLOP per expansion at an effective 0.3–1 TFLOP/s on 12 cores.
+  - That gives roughly 0.5–5 minutes of generation per expansion, so about **3–30 min per B = 8 search on 12 cores** (≈ 0.6–6 consumed core-h per search).
+  - The GPU path costs ≈ 0.018 core-h + 0.0024 GPU-h per search.
+  - At the low end, round 1 at L4 (7,232 searches) would need about 4,000 core-h, ten times the C1b remainder of 390.5 core-h.
+- **So CPU-only search does not fit C1b's caps,** even before the parity problem. A KV-cached decoder (as written for D3, logits checked to ≤ 5e-5) would cut generation cost a lot. But it changes the frozen decoder's code path, so it would need its own approval and parity.
+
+**Toolchain:** yes, Mathlib is oleans only.
+- The build script fetches Mathlib's prebuilt `.olean` files (`lake exe cache get`), then runs `lake build`, which only checks the oleans.
+- Neither Mathlib's lakefile (train environment, `0c200c9`) nor miniF2F's sets `precompileModules`. miniF2F's lakefile only adds LeanCopilot link flags.
+- So tactics defined in Mathlib and its dependencies (Batteries, Aesop and others) run in Lean's interpreter. Tactics compiled into the Lean binary (core and `Lean.Elab`, including `simp`, `omega` and `decide`) run natively.
+
 ## 2026-12-29 18:00 CET · Check-in 29: C1b cost rule applied; rung L4 chosen (B = 8, A = 4, all 452 eligible); round 1 relaunched at L4
 
 Recorded before any further pool search (prereg §5). The new owner note `a38deab9` says C1b runs as frozen, so nothing changes here.
