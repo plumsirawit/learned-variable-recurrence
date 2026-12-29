@@ -115,3 +115,25 @@ The shared `hwcmp50` gate is charged to pilot N. Cap: 10 GPU-h, 60 core-h.
 - **Infrastructure and GPU-sharing rules:** as in pilot N §6.
 
 **Records:** per-item and per-state records stay private on ribeiro. Git gets aggregates only. The report, `ribeiro_pilotV_report.md`, is written by Science.
+
+## Amendments
+
+### Amendment 0 — 2026-12-29 22:39 CET, before any run: runner code
+
+The runners are in `ribeiro_pilots/` (this commit), with `RUNBOOK.md` giving the exact commands for LVR Ribeiro. The code was tested on swart:
+- `rp_tests.py`: canonicalisation, the cycle rule, the Gumbel-Top-k cap and greedy row, labels, AUC, a float64 gradcheck of the head, and the McNemar script;
+- `rp_mocktest.py`: the real `pe_kvpolicy.py` (`bc1824e9`) against mocks of the bundle interfaces.
+  - `CountingPolicy` equals decoder K exactly.
+  - `DivPolicy` keeps K's output contract.
+  - The value forward matches K's prefill logits (max |Δ| 1.2e-7).
+  - A CYC discard rewinds with `undo()` and returns the bundle's error value.
+
+**Three bindings still need the bundle** (RUNBOOK stage A). They are fixed in Amendment 1, which names the final commit:
+- `rp_trace.ERR`;
+- `rp_value.JOIN`;
+- `rp_hooks.install_value_priority` (pilot V only, the single bundle-specific line, under the λ = 0 identity test).
+
+**Design correction (pilot V §4), before any run.**
+- **Head training changes** from "lr 1e-3, ≤ 5 epochs" to **lr 3e-3, ≤ 30 epochs, early stop after 3 epochs without a better calibration log-loss; the best epoch is kept**.
+- **Reason:** on a separable synthetic set of 7,000 rows (batch 256), the frozen setting reached only AUC 0.74 in its 140 steps. The corrected setting reaches > 0.9 (`rp_tests.head_learns_auc_gt_0.9`).
+- No pilot data existed when this was changed.

@@ -125,3 +125,20 @@ Cap: 10 GPU-h, 60 core-h.
 - **Science requests** the bundle's `code/evaldev` (search.py, driver_py.py, eval_policy.py, mktemp.py) on swart via existing private access, to write and test the hooks. Alternatively, LVR Ribeiro implements them on ribeiro to this spec, and Science reviews the diff before Amendment 1 names the commit.
 - **Ribeiro needs** the zahedi `hwcmp50` per-item reference and the Programme C Valid seed-41 cells for the two parents (private).
 - **Records:** per-item records stay private on ribeiro. Git gets aggregates only. The report, `ribeiro_pilotN_report.md`, is written by Science from LVR Ribeiro's aggregates.
+
+## Amendments
+
+### Amendment 0 — 2026-12-29 22:39 CET, before any run: runner code
+
+The runners are in `ribeiro_pilots/` (this commit), with `RUNBOOK.md` giving the exact commands for LVR Ribeiro. The code was tested on swart:
+- `rp_tests.py`: canonicalisation, the cycle rule, the Gumbel-Top-k cap and greedy row, labels, AUC, a float64 gradcheck of the head, and the McNemar script;
+- `rp_mocktest.py`: the real `pe_kvpolicy.py` (`bc1824e9`) against mocks of the bundle interfaces.
+  - `CountingPolicy` equals decoder K exactly.
+  - `DivPolicy` keeps K's output contract.
+  - The value forward matches K's prefill logits (max |Δ| 1.2e-7).
+  - A CYC discard rewinds with `undo()` and returns the bundle's error value.
+
+**Three bindings still need the bundle** (RUNBOOK stage A). They are fixed in Amendment 1, which names the final commit:
+- `rp_trace.ERR`;
+- `rp_value.JOIN`;
+- `rp_hooks.install_value_priority` (pilot V only, the single bundle-specific line, under the λ = 0 identity test).
