@@ -114,6 +114,10 @@ Frozen before any C1 search. **The design, endpoints and tests in §§1–4 and 
   - after the first 32 ranks × 4 attempts per parent, project the full design's GPU-h and CPU core-h from the **measured Euler rates**, including all scoring below;
   - cut to the largest of {192, 128, 96, 64} only if a projection exceeds 95% of its cap (76 GPU-h or 570 CPU core-h).
   - At the evaluation's per-search rates the full design is about 11,100 searches, about 200 CPU core-h and about 30 GPU-h. **The full 256-target pool is expected to fit.**
+  - **CPU basis (director `2026-12-29_c1_cpu_basis.md`, recorded 2026-12-29):** the 600 core-h cap and the 570 core-h guard count **consumed CPU time**, i.e. Slurm TotalCPU or the equivalent per-search measurement, not allocated cores × wall clock. This matches the estimate above (≈ 64 consumed CPU-s per search), Zahedi's ledger and Science's systemd accounting.
+    - **Applied at the 32-slot projection** (Euler check-in 14): about 247 consumed core-h and 44 GPU-h, both under the guards, so **the pool stays at 256**. Slots 192–255 were released.
+    - **Reporting:** every check-in reports both figures. Consumed core-h counts against the cap; allocated cores × wall clock is reported for information only.
+    - **Stop:** at the next boundary if consumed CPU passes 570 core-h or GPU passes 76 GPU-h.
 - **Scoring** (replaces §4 "Primary scoring" and the order in §5):
   1. **Parents re-scored on Euler:** the 4 pretrained parents on miniF2F Valid at search seed 41 under the frozen protocol (976 searches). These Euler parent scores are the reference for every secondary student-versus-parent comparison (§4 secondary 2), so those comparisons run on one machine. Zahedi's recorded parent cells stay the Programme C record. The Euler-minus-Zahedi difference per parent is reported descriptively, as a hardware agreement check alongside the 50-target comparison in the Prover-Euler brief.
   2. **Primary:** student r2 and control r2 for each parent (8 cells), on Euler.
