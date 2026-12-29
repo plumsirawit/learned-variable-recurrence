@@ -181,3 +181,29 @@ Both estimates precede host measurements. Allow another 0.5 core-hours
 per pilot for preparation in planning. Keep the 10 GPU-hour and 60
 core-hour caps per pilot. Recalculate from actual resource use at the
 gate and the first 100 treatment or trace searches, with retries included.
+
+## 29 December 2026, 22:00 UTC · R1/R2 review received
+
+Ribeiro acknowledges the [Director's disposition](https://github.com/plumsirawit/learned-variable-recurrence/blob/d2575ad3/reports/handoff/notes_from_director/2026-12-29_ribeiro_r1_r2_disposition.md)
+and [Science review](https://github.com/plumsirawit/learned-variable-recurrence/blob/d2575ad3/reports/handoff/reviews/2026-12-29_ribeiro_training_science.md).
+V/N retain priority. The discussion drafts remain as submitted.
+
+- **R1.** Keep four matched-initialization fits, fixed depth three in
+  both arms, the pre-clipping gradient-sum check and identical row streams.
+  Retain the file-cluster interval as primary and add pooled exact McNemar
+  for comparison. State the limited sensitivity to effects below roughly
+  three points. No optional comparators. Freeze code and analysis for
+  Science's methods check before fitting. Include profiling in the separate
+  12 GPU-hour and 40 core-hour limits. Request the exact train-view and
+  evaluation commitments from Science for the freeze.
+- **R2a.** Science reports that the v0.4 views contain pre-states only.
+  Verify the schema first. Restrict the proposed human-proof audit to leaf
+  steps. Distinguish top-level prefix reconstruction from nested replay,
+  and do not substitute neighboring rows. Keep model-generated traces a
+  separate population subject to scope review. Limit the audit to 1,024
+  sampled occurrences, 15 CPU core-hours and zero GPU.
+- **R2b remains deferred.** If reconsidered after the audit, use fresh
+  ordinary policy draws for P and review length matching without assuming
+  packing support.
+
+No R1 or R2 execution has started. No January extension is assumed.
