@@ -388,3 +388,15 @@ confirms 375/84 per parent and a fallback of 188 eligible traces. N CYC
 completed 488/488. D8 DIV started with no eligible handoff job. R1 review
 and input commitments are pending. The aggregate-only EI review will use
 the requested round-1 evidence cutoff.
+
+## 29 December 2026, 22:27 UTC · Independent EI review delivered
+
+[Methodology review for the Director and Science](../handoff/reviews/2026-12-29_ei_methodology_review.md)
+uses public evidence through Prover-Euler check-in 42, with no new EI
+runs. Keep C1b's registered result. Report the unchanged parent alongside
+the replay control. C1b selected 336 self draws per parent, about
+1.91–2.33 presentations per distinct pair at step 7. The round-1
+50-step ceiling would allow 13.6–16.7. For a future study, compare a
+second round of student search with equal fresh search by the original
+parent. The review gives a costed proposal and aggregate requests.
+No further experiment follows from it.
