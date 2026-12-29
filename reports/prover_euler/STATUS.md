@@ -11,7 +11,7 @@ Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_eul
   - CPU sampling 81× faster.
 - D8-42M repeated on 1 state: |Δ logit| 5.1e-5, identical candidates.
 - **Guard passed.** No C1b job had started. C1b stays on the cached decoder.
-- G4-42M is still running in the same smoke test and will be reported as a further check.
+- **G4-42M: not completed.** The smoke job hit its 1 h limit (TIMEOUT) before G4 finished. Per the director's scope correction, it is not resubmitted, and no further checks run on G4-42M, D4-42M or D8-84M. Decoder checks cover only C1b's models (D8-42M, R-LN-21M), plus R-LN-42M when C2 needs it. GPU validation (c)/(d) moves to Zahedi.
 - The C1b round-1 pool jobs (12) and the fine-tune test jobs (2) are still queued.
 
 ## 2026-12-29 19:40 CET · Check-in 33: C1b switched to the cached decoder now (owner decision); round 1 resubmitted
