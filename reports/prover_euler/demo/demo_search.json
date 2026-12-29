@@ -1,0 +1,4769 @@
+{
+ "model": "R-LN-21M, training seed 1, pass-4 (Programme C frozen checkpoint)",
+ "checkpoint_sha256": "6b80b7945d0075fb11a5338162d91884c1260a79e89b9c698caa6221b824ce8a",
+ "encoder_metadata_sha256": "898c8b6dd51005943a56f4a5d0c60f57c1479c0d7d0f209bb73f13de685129d9",
+ "encoder": {
+  "embedding_rows": 435,
+  "goal_window_chars": 1200,
+  "tactic_cap_chars": 192,
+  "goal_join": "\\n"
+ },
+ "environment": {
+  "lean": "v4.37.0-rc2",
+  "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "repl": "7cd717a51e67c03a812db605c9a3478b3c1d6bce",
+  "header": "import Mathlib",
+  "harness": "Zahedi driver bundle 7aa290c5 (search.py 2b00c34b), unchanged"
+ },
+ "settings": {
+  "search": "S3 best-first, priority = cumulative log-prob, re-expansion penalty 2.0",
+  "expansions": 8,
+  "k": 8,
+  "temperature": 1.0,
+  "row0": "greedy",
+  "generation_cap_chars": 192,
+  "tactic_timeout_s": 10,
+  "theorem_clock_s": 1800,
+  "search_seed": 41,
+  "seeding": "crc32(f'41|demo/<name>.lean|<name>') per theorem",
+  "verification": "independent cold full-file lake env lean; error or sorry warning = fail",
+  "device": "cpu",
+  "torch": "2.16.0+cu132"
+ },
+ "goal_rendering": "Lean Meta.ppGoal at width 120, goals joined with a single newline, model sees the last 1,200 characters",
+ "logprob": "sum of per-character log-probabilities of the sampled tactic, including the end-of-tactic token",
+ "outcomes": {
+  "closed": "tactic closed all goals",
+  "new_goals": "goals remain, unseen state (child node)",
+  "duplicate": "goals remain, state already in the tree",
+  "error": "Lean rejected the tactic",
+  "timeout": "no reply within 10 s",
+  "rejected": "harness filter (sorry/admit/native_decide)",
+  "not_tried": "the expansion stopped first (e.g. after a close)"
+ },
+ "solved": "7/16",
+ "wall_s": 4721.7,
+ "theorems": [
+  {
+   "name": "demo_add_zero",
+   "statement": "theorem demo_add_zero (n : ℕ) : n + 0 = n",
+   "verified": true,
+   "solved_in_search": true,
+   "solved_at_expansion": 1,
+   "proof": "by\n  rw [add_zero]",
+   "greedy_root": {
+    "tactic": "rw [← map_zero n, add_zero]",
+    "logprob": -3.752196
+   },
+   "expansions": 1,
+   "wall_s": 14.4,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "n : ℕ\n⊢ n + 0 = n",
+     "expanded": true,
+     "expansions": 1,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "add_zero",
+       "logprob": -1.737634,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [add_zero]",
+       "logprob": -2.583959,
+       "outcome": "closed",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [← map_zero n, add_zero]",
+       "logprob": -3.752196,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [← map_zero n, ker_zero, add_zero]",
+       "logprob": -10.27848,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [← toDyadic_n_one, Nat.add_toDyadic]",
+       "logprob": -15.385943,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "simp only [removeNat_zero, Nat.div_zero]",
+       "logprob": -15.980217,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demo_and_swap",
+   "statement": "theorem demo_and_swap (p q : Prop) (h : p ∧ q) : q ∧ p",
+   "verified": false,
+   "solved_in_search": false,
+   "solved_at_expansion": null,
+   "proof": null,
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -1.47577
+   },
+   "expansions": 8,
+   "wall_s": 116.2,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "p q : Prop\nh : p ∧ q\n⊢ q ∧ p",
+     "expanded": true,
+     "expansions": 5,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -1.47577,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by_cases h' : q",
+       "logprob": -5.87809,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 1
+      },
+      {
+       "expansion": 1,
+       "tactic": "by grind",
+       "logprob": -6.399189,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rcases h with ⟨⟨_ | _⟩, _⟩",
+       "logprob": -10.349614,
+       "outcome": "error",
+       "error_head": "Tactic `rcases` failed: `left✝ : p` is not an inductive datatype",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "exact Or.inr ⟨h, h.2⟩",
+       "logprob": -15.097501,
+       "outcome": "error",
+       "error_head": "Invalid `⟨...⟩` notation: The expected type of this term could not be determined",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "]; apply Or.inl; assumption\n      · exact Or.inl ⟨_, h, e⟩\n    exact fun _ => Iff.rfl",
+       "logprob": -31.628759,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -1.47577,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by aesop",
+       "logprob": -3.538122,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by cases h <;> assumption",
+       "logprob": -4.37681,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "cases h; exact ⟨h.1, h.1⟩",
+       "logprob": -8.982976,
+       "outcome": "error",
+       "error_head": "parse error (driver status P)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n  rcases h with ⟨_, _, _⟩\n  exacts [@exists₂_lower_of_mem _ _ h, @exists_lower_of_mem _ _ _ _ _ id]",
+       "logprob": -43.059818,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -1.47577,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "]",
+       "logprob": -2.936064,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by cases h <;> assumption",
+       "logprob": -4.37681,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "cat_def.1 h)\n      _ ↔ 0 := of_pos",
+       "logprob": -25.755602,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "cases (exists_annihilator (range ((fun x ↦ x + 1) - x) x).Nonempty).1 h.2",
+       "logprob": -39.126789,
+       "outcome": "error",
+       "error_head": "Tactic `cases` failed: major premise type is not an inductive type ?m.2 Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "cases Category.char (truncateCompτ (CategoryTheory.ι_def h.rztassoc 0 1)) with\n      ⟨_, _, _⟩\n    congr",
+       "logprob": -65.440216,
+       "outcome": "error",
+       "error_head": "Tactic `cases` failed: major premise type is not an inductive type ?m.2 Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by",
+       "logprob": -1.47577,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "simpa",
+       "logprob": -5.368253,
+       "outcome": "error",
+       "error_head": "Tactic `assumption` failed p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by cases h; exact ⟨h.1, h.2 (by assumption)⟩",
+       "logprob": -13.515037,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "cases CategoryTheory.CofilteredColimits.presentation h",
+       "logprob": -16.783739,
+       "outcome": "error",
+       "error_head": "Tactic `cases` failed: major premise type is not an inductive type ?m.2 Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by cases hdelta deltaOfNonzero p",
+       "logprob": -17.27877,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "grob_cov.2 h",
+       "logprob": -18.690357,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "rcases h with ⟨_ | rfl, h⟩\n  · exact ⟨rfl, ⟨h.1.choose_spec⟩⟩\n  · exact ⟨rfl, h⟩",
+       "logprob": -22.134642,
+       "outcome": "error",
+       "error_head": "Tactic `rcases` failed: `left✝ : p` is not an inductive datatype",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -1.47577,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "cases h",
+       "logprob": -2.503831,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 3
+      },
+      {
+       "expansion": 5,
+       "tactic": "]",
+       "logprob": -2.936064,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∧ q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "obtain ⟨_, _⟩ := h",
+       "logprob": -5.409783,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 4
+      },
+      {
+       "expansion": 5,
+       "tactic": "cases h with [[_]; assumption",
+       "logprob": -19.025972,
+       "outcome": "error",
+       "error_head": "Alternative `intro` has not been provided",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "tactic_from_parent": "by_cases h' : q",
+     "model_input_goal": "case pos\np q : Prop\nh : p ∧ q\nh' : q\n⊢ q ∧ p\ncase neg\np q : Prop\nh : p ∧ q\nh' : ¬q\n⊢ q ∧ p",
+     "expanded": true,
+     "expansions": 3,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "<;>",
+       "logprob": -0.73187,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected '['",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "·",
+       "logprob": -1.376627,
+       "outcome": "error",
+       "error_head": "unsolved goals case pos p q : Prop h : p ∧ q h' : q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "· exact Or.inl h'",
+       "logprob": -3.85712,
+       "outcome": "error",
+       "error_head": "Type mismatch Or.inl h' has type q ∨ ?m.12 but is expected to have type q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "· rcases h with (⟨_ | _, _⟩ | ⟨_, _⟩) <;> apply_assumption",
+       "logprob": -15.524802,
+       "outcome": "error",
+       "error_head": "Tactic `rcases` failed: `left✝ : p` is not an inductive datatype",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "<;>",
+       "logprob": -0.73187,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected '['",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "·",
+       "logprob": -1.376627,
+       "outcome": "error",
+       "error_head": "unsolved goals case pos p q : Prop h : p ∧ q h' : q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": ";",
+       "logprob": -3.140686,
+       "outcome": "error",
+       "error_head": "unsolved goals case pos p q : Prop h : p ∧ q h' : q ⊢ q ∧ p case neg p q : Prop h : p ∧ q h' : ¬q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "tauto",
+       "logprob": -4.904651,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 2
+      },
+      {
+       "expansion": 2,
+       "tactic": "· exact ⟨h', ⟨h.1, by rwa [Prop.ext_iff, f] at h'⟩⟩",
+       "logprob": -20.460678,
+       "outcome": "error",
+       "error_head": "Invalid `⟨...⟩` notation: The expected type `p` is not an inductive type Note: This notation can only be used when the expected type is an inductive type with a single constructor",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "<;>",
+       "logprob": -0.73187,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected '['",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "·",
+       "logprob": -1.376627,
+       "outcome": "error",
+       "error_head": "unsolved goals case pos p q : Prop h : p ∧ q h' : q ⊢ q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "· exact Or.inl h'",
+       "logprob": -3.85712,
+       "outcome": "error",
+       "error_head": "Type mismatch Or.inl h' has type q ∨ ?m.12 but is expected to have type q ∧ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "parent": 1,
+     "tactic_from_parent": "tauto",
+     "model_input_goal": "case neg\np q : Prop\nh : p ∧ q\nh' : ¬q\n⊢ q ∧ p",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    },
+    {
+     "id": 3,
+     "parent": 0,
+     "tactic_from_parent": "cases h",
+     "model_input_goal": "case intro\np q : Prop\nleft✝ : p\nright✝ : q\n⊢ q ∧ p",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    },
+    {
+     "id": 4,
+     "parent": 0,
+     "tactic_from_parent": "obtain ⟨_, _⟩ := h",
+     "model_input_goal": "p q : Prop\nleft✝ : p\nright✝ : q\n⊢ q ∧ p",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    }
+   ]
+  },
+  {
+   "name": "demo_le_add",
+   "statement": "theorem demo_le_add (a b : ℕ) : a ≤ a + b",
+   "verified": true,
+   "solved_in_search": true,
+   "solved_at_expansion": 1,
+   "proof": "by\n  lia",
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -2.025438
+   },
+   "expansions": 1,
+   "wall_s": 59.2,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "a b : ℕ\n⊢ a ≤ a + b",
+     "expanded": true,
+     "expansions": 1,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -2.025438,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a ≤ a + b",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "]",
+       "logprob": -2.410355,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a ≤ a + b",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "lia",
+       "logprob": -2.963356,
+       "outcome": "closed",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "simp",
+       "logprob": -3.471764,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [Nat.add_comm]; exact le_add_self",
+       "logprob": -8.995523,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demo_mul_comm",
+   "statement": "theorem demo_mul_comm (a b : ℕ) : a * b = b * a",
+   "verified": true,
+   "solved_in_search": true,
+   "solved_at_expansion": 8,
+   "proof": "by\n  grind",
+   "greedy_root": {
+    "tactic": "]",
+    "logprob": -1.008697
+   },
+   "expansions": 8,
+   "wall_s": 190.7,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "a b : ℕ\n⊢ a * b = b * a",
+     "expanded": true,
+     "expansions": 8,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "]",
+       "logprob": -1.008697,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -2.171197,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "induction a * b with",
+       "logprob": -5.392786,
+       "outcome": "error",
+       "error_head": "Alternative `zero` has not been provided",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "induction b <;> rfl",
+       "logprob": -5.908077,
+       "outcome": "error",
+       "error_head": "Tactic `rfl` failed: The left-hand side a * 0 is not definitionally equal to the right-hand side 0 * a case zero a : ℕ ⊢ a * 0 = 0 * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "f_mul_floor_nonneg zero_lt_two zero_le_two\n    rcases eq_or_ne a 1 with (rfl | ha)\n    · simp\n    simp_rw [mul_eq_mul_left, mul_comm]\n    rwa [mul_comm, mul_eq_zero] at this",
+       "logprob": -55.570087,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "]",
+       "logprob": -1.008697,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -2.171197,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "ext",
+       "logprob": -3.702595,
+       "outcome": "error",
+       "error_head": "No applicable extensionality theorem found for type ℕ Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n  simp only [← mul_one b, mk_mul_mk]",
+       "logprob": -13.745715,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": " [mul_invOf_cancel_right]",
+       "logprob": -16.247725,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "]",
+       "logprob": -1.008697,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "induction b <;> simp",
+       "logprob": -5.777064,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "induction b * a using Nat.decreasingInduction' with",
+       "logprob": -13.5184,
+       "outcome": "error",
+       "error_head": "Too many targets for `@Nat.decreasingInduction'`",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "ext1\n  rw [cast_eq_map, cast_eq_map, map_map]; rfl",
+       "logprob": -21.161905,
+       "outcome": "error",
+       "error_head": "No applicable extensionality theorem found for type ℕ Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "  iterate 2 rw [one_def]",
+       "logprob": -22.7187,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "]",
+       "logprob": -1.008697,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "ext; simp",
+       "logprob": -5.303,
+       "outcome": "error",
+       "error_head": "No applicable extensionality theorem found for type ℕ Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "ext\n  rfl",
+       "logprob": -9.618128,
+       "outcome": "error",
+       "error_head": "No applicable extensionality theorem found for type ℕ Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "ext1 ⟨a, b⟩; simp only [← mul_singleton a, ← mul_singleton]; rfl",
+       "logprob": -20.039803,
+       "outcome": "error",
+       "error_head": "No applicable extensionality theorem found for type ℕ Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "ext <;> [lia; simp only [Int.mul_emul_empty]]",
+       "logprob": -25.018965,
+       "outcome": "error",
+       "error_head": "No applicable extensionality theorem found for type ℕ Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "]",
+       "logprob": -1.008697,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -2.171197,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": ";",
+       "logprob": -4.562056,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "simp",
+       "logprob": -5.132583,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "]",
+       "logprob": -1.008697,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "by",
+       "logprob": -2.171197,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "← mul_one a,",
+       "logprob": -6.144053,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "ext; simp [mul_add, add_mul, mul_add]",
+       "logprob": -10.817355,
+       "outcome": "error",
+       "error_head": "No applicable extensionality theorem found for type ℕ Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le (Nat.add_pos_of_nonneg (Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero n.cast_ne_zero) _))",
+       "logprob": -34.084084,
+       "outcome": "error",
+       "error_head": "Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x) ?m.12 = ?m.11 + n a b n : ℕ h✝ : ?m.12 = ?m.11 + n ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "]",
+       "logprob": -1.008697,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "by",
+       "logprob": -2.171197,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "]",
+       "logprob": -1.008697,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℕ ⊢ a * b = b * a",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "grind",
+       "logprob": -3.889576,
+       "outcome": "closed",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 8,
+       "tactic": ";",
+       "logprob": -4.562056,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 8,
+       "tactic": "cases a <;> cases b <;> aesop",
+       "logprob": -8.313957,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 8,
+       "tactic": "ext ()",
+       "logprob": -14.914638,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 8,
+       "tactic": "eq_comm\n    rw [← mul_one a, ← mul_assoc, ← Nat.cast_mul, Nat.cast_add, mul_add, mul_comm b, mul_comm a]",
+       "logprob": -30.033546,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demo_sq_nonneg",
+   "statement": "theorem demo_sq_nonneg (x : ℝ) : 0 ≤ x ^ 2",
+   "verified": true,
+   "solved_in_search": true,
+   "solved_at_expansion": 2,
+   "proof": "by\n  positivity",
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -1.50817
+   },
+   "expansions": 2,
+   "wall_s": 83.0,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "x : ℝ\n⊢ 0 ≤ x ^ 2",
+     "expanded": true,
+     "expansions": 2,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -1.50817,
+       "outcome": "error",
+       "error_head": "unsolved goals x : ℝ ⊢ 0 ≤ x ^ 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by simp",
+       "logprob": -2.986599,
+       "outcome": "error",
+       "error_head": "unsolved goals x : ℝ ⊢ 0 ≤ x ^ 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "intro n",
+       "logprob": -5.124786,
+       "outcome": "error",
+       "error_head": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce x : ℝ ⊢ 0 ≤ x ^ 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by\n  rw [two_pow]\n  simp",
+       "logprob": -12.31857,
+       "outcome": "error",
+       "error_head": "unsolved goals x : ℝ ⊢ 0 ≤ x ^ 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "refine Convex.rpow (sq_nonneg _) ?_ ?_",
+       "logprob": -19.200132,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 1,
+       "tactic": "have v := zero_lt_two (α := ℂ)\n  rw [Real.zero_rpow (pos_iff_ne_zero.2 (inv_ne_zero hx))]\n  exact v.m_rpow (show (2 : ℝ) ≠ 0 from zero_ne_two) (Eventually.of_forall fun _ => by positivity)",
+       "logprob": -49.326458,
+       "outcome": "error",
+       "error_head": "Function expected at zero_lt_two but this term has type 0 < 2 Note: Expected a function because this term is being applied to the argument rw",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -1.50817,
+       "outcome": "error",
+       "error_head": "unsolved goals x : ℝ ⊢ 0 ≤ x ^ 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "simp",
+       "logprob": -2.96375,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "positivity",
+       "logprob": -3.162339,
+       "outcome": "closed",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n    positivity",
+       "logprob": -5.676702,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 2,
+       "tactic": "by simp [rpow_two]",
+       "logprob": -7.917139,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 2,
+       "tactic": "by rw [two_mul]; exact pow_nonneg (x ^ 2) _",
+       "logprob": -10.974947,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 2,
+       "tactic": "R)",
+       "logprob": -11.837405,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 2,
+       "tactic": "← inr_self_ne_zero",
+       "logprob": -11.889801,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demo_or_swap",
+   "statement": "theorem demo_or_swap (p q : Prop) (h : p ∨ q) : q ∨ p",
+   "verified": true,
+   "solved_in_search": true,
+   "solved_at_expansion": 7,
+   "proof": "by\n  tauto",
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -1.433373
+   },
+   "expansions": 7,
+   "wall_s": 235.1,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "p q : Prop\nh : p ∨ q\n⊢ q ∨ p",
+     "expanded": true,
+     "expansions": 4,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -1.433373,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∨ q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by_cases hp : p",
+       "logprob": -2.488948,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 1
+      },
+      {
+       "expansion": 1,
+       "tactic": "simp_all [IntervalBool.not]",
+       "logprob": -4.992289,
+       "outcome": "error",
+       "error_head": "simp_all made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by\n    by_cases hp : p.Not",
+       "logprob": -12.038769,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∨ q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "cases h\n  exacts [h <| Or.inl h, @Infty _ _ _ h]",
+       "logprob": -21.215551,
+       "outcome": "error",
+       "error_head": "Function expected at h but this term has type p ∨ q Note: Expected a function because this term is being applied to the argument exacts",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -1.433373,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∨ q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by_cases hp : p",
+       "logprob": -2.488948,
+       "outcome": "duplicate",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 2,
+       "tactic": "by_cases h' : q",
+       "logprob": -3.60428,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 2
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -1.433373,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∨ q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "]",
+       "logprob": -3.67619,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∨ q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "rcases h with (rfl | rfl)",
+       "logprob": -5.709732,
+       "outcome": "error",
+       "error_head": "Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x) p case inl p q : Prop h✝ : p ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "obtain (rfl | rfl) := h\n  exacts [h, Or.inl em]",
+       "logprob": -21.159248,
+       "outcome": "error",
+       "error_head": "Function expected at h but this term has type p ∨ q Note: Expected a function because this term is being applied to the argument exacts",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by\n  by_cases h' : q\n  · exact Or.inl (completeGroup _ _)\n  · exact Or.inr (prop_of_true h')",
+       "logprob": -36.276211,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∨ q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by\n    by_cases! hp : Prop H\n    · exact Or.inl hp\n    · exact Or.inr fun hq => Or.inl fun hf => h (Or.inr hf) hq\n  · simp [hp, Or.inr hf]",
+       "logprob": -40.781944,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∨ q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by",
+       "logprob": -1.433373,
+       "outcome": "error",
+       "error_head": "unsolved goals p q : Prop h : p ∨ q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by_cases hp : p",
+       "logprob": -2.488948,
+       "outcome": "duplicate",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 4,
+       "tactic": "tauto",
+       "logprob": -4.317458,
+       "outcome": "closed",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 4,
+       "tactic": "or_comm",
+       "logprob": -6.970222,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 4,
+       "tactic": "simp only [← cast_nil, cast_nil, cast_nil] at h <;> simp [h]",
+       "logprob": -19.123898,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 4,
+       "tactic": "Prop.length_eq_zero_iff",
+       "logprob": -19.266184,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "tactic_from_parent": "by_cases hp : p",
+     "model_input_goal": "case pos\np q : Prop\nh : p ∨ q\nhp : p\n⊢ q ∨ p\ncase neg\np q : Prop\nh : p ∨ q\nhp : ¬p\n⊢ q ∨ p",
+     "expanded": true,
+     "expansions": 2,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "<;>",
+       "logprob": -0.794706,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected '['",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "· exact Or.inl hp",
+       "logprob": -1.704375,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument hp has type p but is expected to have type q in the application Or.inl hp",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "· cases hp",
+       "logprob": -6.226285,
+       "outcome": "error",
+       "error_head": "Tactic `cases` failed: major premise type is not an inductive type p Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' c",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "<;>",
+       "logprob": -0.794706,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected '['",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "·",
+       "logprob": -1.615887,
+       "outcome": "error",
+       "error_head": "unsolved goals case pos p q : Prop h : p ∨ q hp : p ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "· exact Or.inl hp",
+       "logprob": -1.704375,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument hp has type p but is expected to have type q in the application Or.inl hp",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": ";",
+       "logprob": -3.009689,
+       "outcome": "error",
+       "error_head": "unsolved goals case pos p q : Prop h : p ∨ q hp : p ⊢ q ∨ p case neg p q : Prop h : p ∨ q hp : ¬p ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "parent": 0,
+     "tactic_from_parent": "by_cases h' : q",
+     "model_input_goal": "case pos\np q : Prop\nh : p ∨ q\nh' : q\n⊢ q ∨ p\ncase neg\np q : Prop\nh : p ∨ q\nh' : ¬q\n⊢ q ∨ p",
+     "expanded": true,
+     "expansions": 1,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "<;>",
+       "logprob": -0.787746,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected '['",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "·",
+       "logprob": -1.55637,
+       "outcome": "error",
+       "error_head": "unsolved goals case pos p q : Prop h : p ∨ q h' : q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "· exact Or.inl h'",
+       "logprob": -1.593865,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 3
+      },
+      {
+       "expansion": 1,
+       "tactic": ";",
+       "logprob": -3.031782,
+       "outcome": "error",
+       "error_head": "unsolved goals case pos p q : Prop h : p ∨ q h' : q ⊢ q ∨ p case neg p q : Prop h : p ∨ q h' : ¬q ⊢ q ∨ p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "parent": 2,
+     "tactic_from_parent": "· exact Or.inl h'",
+     "model_input_goal": "case neg\np q : Prop\nh : p ∨ q\nh' : ¬q\n⊢ q ∨ p",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    }
+   ]
+  },
+  {
+   "name": "demo_sub_self",
+   "statement": "theorem demo_sub_self (a : ℤ) : a - a = 0",
+   "verified": true,
+   "solved_in_search": true,
+   "solved_at_expansion": 1,
+   "proof": "by\n  rw [sub_eq_zero]",
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -1.456628
+   },
+   "expansions": 1,
+   "wall_s": 19.3,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "a : ℤ\n⊢ a - a = 0",
+     "expanded": true,
+     "expansions": 1,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -1.456628,
+       "outcome": "error",
+       "error_head": "unsolved goals a : ℤ ⊢ a - a = 0",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [sub_eq_zero]",
+       "logprob": -2.638539,
+       "outcome": "closed",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "sub_eq_zero",
+       "logprob": -3.147854,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "ext",
+       "logprob": -4.663424,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "]",
+       "logprob": -5.85285,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "by\n  simp [sub_eq_zero]",
+       "logprob": -6.583895,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "simpa using Int.sub_eq_zero_of_le (natCast_le_one_of_ne_zero h0)",
+       "logprob": -19.471199,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demo_two_mul",
+   "statement": "theorem demo_two_mul (n : ℕ) : 2 * n = n + n",
+   "verified": false,
+   "solved_in_search": false,
+   "solved_at_expansion": null,
+   "proof": null,
+   "greedy_root": {
+    "tactic": "]",
+    "logprob": -0.772457
+   },
+   "expansions": 8,
+   "wall_s": 76.7,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "n : ℕ\n⊢ 2 * n = n + n",
+     "expanded": true,
+     "expansions": 6,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "]",
+       "logprob": -0.772457,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "induction n <;> simp",
+       "logprob": -5.975621,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [← mul_one (n + 1 : ℤ), mul_one, pow_succ]; simp",
+       "logprob": -28.438574,
+       "outcome": "error",
+       "error_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ↑n + 1 in the target expression 2 * n = n + n n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by\n  have : 1 + n = -((n + 1) * X + 1) := by rw [← add_assoc, neg_add_cancel, Int.ofNat_natCast]\n  rw [← this, ← add_assoc, neg_add_eq_sub]\n  norm_cast; lia",
+       "logprob": -54.432034,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "]",
+       "logprob": -0.772457,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": ";",
+       "logprob": -4.975549,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "]",
+       "logprob": -0.772457,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -2.203834,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by simp",
+       "logprob": -4.006233,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "induction n",
+       "logprob": -4.686606,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 1
+      },
+      {
+       "expansion": 3,
+       "tactic": "by ext; simp",
+       "logprob": -7.114215,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "]",
+       "logprob": -0.772457,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "rw [Nat.one_def]",
+       "logprob": -12.827041,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "injection n.edist_natCast 1",
+       "logprob": -15.565334,
+       "outcome": "error",
+       "error_head": "Tactic `injection` failed: equality expected n : ℕ h✝ : ?m.13 ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "]",
+       "logprob": -0.772457,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -2.203834,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "simp",
+       "logprob": -4.487247,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "induction n <;> simp [mul_add, *]",
+       "logprob": -8.670258,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 2
+      },
+      {
+       "expansion": 6,
+       "tactic": "]",
+       "logprob": -0.772457,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "by simp",
+       "logprob": -4.006233,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "induction n",
+       "logprob": -4.686606,
+       "outcome": "duplicate",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 6,
+       "tactic": "ext",
+       "logprob": -6.051888,
+       "outcome": "error",
+       "error_head": "No applicable extensionality theorem found for type ℕ Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "rw [CasesOn0, Case.forall_const]",
+       "logprob": -20.935167,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ 2 * n = n + n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "tactic_from_parent": "induction n",
+     "model_input_goal": "case zero\n⊢ 2 * 0 = 0 + 0\ncase succ\nn✝ : ℕ\na✝ : 2 * n✝ = n✝ + n✝\n⊢ 2 * (n✝ + 1) = n✝ + 1 + (n✝ + 1)",
+     "expanded": true,
+     "expansions": 2,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "<;>",
+       "logprob": -0.424344,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected '['",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "·",
+       "logprob": -1.804014,
+       "outcome": "error",
+       "error_head": "unsolved goals case zero ⊢ 2 * 0 = 0 + 0",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "mul_zero,",
+       "logprob": -6.138117,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "<;>",
+       "logprob": -0.424344,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected '['",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "·",
+       "logprob": -1.804014,
+       "outcome": "error",
+       "error_head": "unsolved goals case zero ⊢ 2 * 0 = 0 + 0",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "parent": 0,
+     "tactic_from_parent": "induction n <;> simp [mul_add, *]",
+     "model_input_goal": "case succ\nn✝ : ℕ\na✝ : 2 * n✝ = n✝ + n✝\n⊢ n✝ + n✝ + 2 = n✝ + 1 + (n✝ + 1)",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    }
+   ]
+  },
+  {
+   "name": "demo_even_add",
+   "statement": "theorem demo_even_add (m n : ℕ) (hm : Even m) (hn : Even n) : Even (m + n)",
+   "verified": false,
+   "solved_in_search": true,
+   "solved_at_expansion": 5,
+   "proof": null,
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -1.56682
+   },
+   "expansions": 5,
+   "wall_s": 368.8,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "m n : ℕ\nhm : Even m\nhn : Even n\n⊢ Even (m + n)",
+     "expanded": true,
+     "expansions": 5,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -1.56682,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "]",
+       "logprob": -5.009179,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "have := Nat.not_even_iff_odd.mp hm; infer_instance",
+       "logprob": -17.323193,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument hm has type Even m but is expected to have type ¬Even ?m.13 in the application Nat.not_even_iff_odd.mp hm",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "induction hn : n ≤ m with\n  | zero => exact .zero _\n  | succ n hn => rw [add_comm]; exact .single _ (by simp [hn])",
+       "logprob": -20.857544,
+       "outcome": "error",
+       "error_head": "Tactic `induction` failed: major premise type is not an inductive type Prop Explanation: the `induction` tactic is for constructor-based reasoning as well as for applying custom induction principles w",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -1.56682,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "hmn",
+       "logprob": -9.086987,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by simp [even_iff]; positivity",
+       "logprob": -11.576622,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "rw [← even_two.mul_eq_one_iff, even_two.2 ⟨_, hm, Nat.add_one_le_iff.2 hn⟩]\n  apply even_congr hm",
+       "logprob": -26.852026,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n  induction hn : p.natDegree using Nat.case_strong_induction_on generalizing m with | _ k h\n  simpa [h] using Even.add_of_le hm.le",
+       "logprob": -35.911907,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n  rw [even_iff] at hm hn\n  obtain ⟨n, hn⟩ := hm\n  rw [← Even.ofInjectiveElement_equiv equivOfInjectiveElement _ hn,\n    Equiv.Perm.even_congr hn (by simp)]\n  exact Even.add_of_subsingleton",
+       "logprob": -48.111828,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n  rcases hm with ⟨m', rfl⟩\n  rcases hm with ⟨m', rfl⟩\n  rcases em <| m with ⟨c, rfl⟩\n  rcases eq_or_ne c 0 with rfl | hc\n  · exact Even.add_right hn ⟨m', rfl⟩\n  · exact ⟨c, m', rfl⟩",
+       "logprob": -49.777466,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -1.56682,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "simp [Even]",
+       "logprob": -5.375709,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 1
+      },
+      {
+       "expansion": 3,
+       "tactic": "obtain ⟨n, rfl⟩ := Even.injective hm",
+       "logprob": -11.225774,
+       "outcome": "error",
+       "error_head": "Tactic `rcases` failed: `x✝ : ?m.14` is not an inductive datatype",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by\n  apply of_even_support\n  rwa [← Nat.not_even_iff_of_isEveny]",
+       "logprob": -21.809593,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "induction hn : m = 0 using Nat.zero_one.clcm_ne_zero rfl.bot_lt with ; simp",
+       "logprob": -22.242159,
+       "outcome": "error",
+       "error_head": "parse error (driver status P)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 3,
+       "tactic": "have := Even.ofSub hm\n  simp only [even_add, ← hn, Even.ofSub] at this\n  have := this.of_preconnected\n  rwa [← Nat.cast_add, ← Nat.cast_add, ← Nat.cast_ofSub n, ← Nat.cast_add] at this",
+       "logprob": -49.754105,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "rw [← even_def] at hm ⊢\n  lift m to Nat.zero k using hm\n  lift m to Nat.zero k using hn\n  lift m to Nat.zero k using hm\n  rintro (_ | k) <;> simp only [not_even_iff_of_isEvenyElem]",
+       "logprob": -65.14946,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by",
+       "logprob": -1.56682,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "]",
+       "logprob": -5.009179,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hm",
+       "logprob": -6.561155,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument hm has type Even m but is expected to have type ?m.12 ≤ ?m.13 in the application Nat.exists_eq_add_of_le hm",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "rwa [",
+       "logprob": -6.862088,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected ']'",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "rw [Even.range_eq_top] at hn",
+       "logprob": -11.378631,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -1.56682,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "rw [Even.add_right hm, Even.refl]",
+       "logprob": -9.728861,
+       "outcome": "error",
+       "error_head": "unsolved goals m n : ℕ hm : Even m hn : Even n ⊢ Even (m + n)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "induction hn : Nat.succ n using Nat.strong_induction_on generalizing m with | _ n h",
+       "logprob": -11.14122,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 2
+      },
+      {
+       "expansion": 5,
+       "tactic": "grind [Even.add_of_val, Even.false_pow hn]",
+       "logprob": -18.146597,
+       "outcome": "closed",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 5,
+       "tactic": "by\n  have := Nat.nontrivial N\n  rw [even_iff_true_or] at this ⊢\n  by_contra! h\n  exact nontrivial_of_even hm ⟨_, this⟩ (n + 1) n.succ_ne_zero",
+       "logprob": -64.809113,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "tactic_from_parent": "simp [Even]",
+     "model_input_goal": "m n : ℕ\nhm : Even m\nhn : Even n\n⊢ ∃ r, m + n = r + r",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    },
+    {
+     "id": 2,
+     "parent": 0,
+     "tactic_from_parent": "induction hn : Nat.succ n using Nat.strong_induction_on generalizing m with | _ n h",
+     "model_input_goal": "case ind\nn✝ : ℕ\nhn✝ : Even n✝\nn : ℕ\nh : ∀ m < n, ∀ (m_1 : ℕ), Even m_1 → n✝.succ = m → Even (m_1 + n✝)\nm : ℕ\nhm : Even m\nhn : n✝.succ = n\n⊢ Even (m + n✝)",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    }
+   ]
+  },
+  {
+   "name": "demo_abs_nonneg",
+   "statement": "theorem demo_abs_nonneg (x : ℝ) : 0 ≤ |x|",
+   "verified": true,
+   "solved_in_search": true,
+   "solved_at_expansion": 1,
+   "proof": "by\n  simp",
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -1.406709
+   },
+   "expansions": 1,
+   "wall_s": 29.7,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "x : ℝ\n⊢ 0 ≤ |x|",
+     "expanded": true,
+     "expansions": 1,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -1.406709,
+       "outcome": "error",
+       "error_head": "unsolved goals x : ℝ ⊢ 0 ≤ |x|",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "simp",
+       "logprob": -2.333177,
+       "outcome": "closed",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "simp [abs_eq_neg_self.mpr x]",
+       "logprob": -6.382742,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "obsing",
+       "logprob": -6.739797,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [Nat.abs_eq, Nat.pos_iff_ne_zero, Ne, abs_eq_zero, abs_eq_neg_self.mpr]",
+       "logprob": -17.43239,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "simpa only [abs_zero, neg_le_zero, abs_zero, zero_le_abs] using xIntegral_le_abs_le_of_abs_le_peg 0 ",
+       "logprob": -33.029831,
+       "outcome": "not_tried",
+       "error_head": null,
+       "child": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demo_sq_sum",
+   "statement": "theorem demo_sq_sum (a b : ℝ) : (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+   "verified": false,
+   "solved_in_search": false,
+   "solved_at_expansion": null,
+   "proof": null,
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -2.369347
+   },
+   "expansions": 8,
+   "wall_s": 675.0,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "a b : ℝ\n⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+     "expanded": true,
+     "expansions": 8,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -2.369347,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "grw [le_sqrt]",
+       "logprob": -7.025206,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "mul_add",
+       "logprob": -9.278691,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "  ← mul_assoc]\n      norm_cast\n      rw [CompactT2.coe_norm_mul, CompactT2.coe_norm_mul, pow_succ]\n      le_rfl",
+       "logprob": -43.371788,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "have := log_pos (a + b) (b + zero_le⟩\n    simp_rw [← exp_log (b - zero_le)] at this\n    exact le_trans this (by linarith [(b - zero_le).le])\n      (log_pos (by linarith) (by linarith))",
+       "logprob": -54.156857,
+       "outcome": "error",
+       "error_head": "unexpected token '⟩'; expected ')', ',' or ':'",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "sq]\n  rcases eq_or_ne (a + b) 1 with (rfl | hab)\n  · simp\n  rcases eq_or_ne a 2 with (rfl | hab)\n  · simp\n  by_cases ha : a = 0\n  · simp [ha]\n  revert hab\n  pendsto_infExponent hab",
+       "logprob": -57.138248,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -2.369347,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "y infer_instance",
+       "logprob": -12.464004,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "← mul_one (c : ℤ)",
+       "logprob": -14.686551,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "rcases lt_trichotomy a c with (a | a) <;> [use (b + 0)]",
+       "logprob": -18.090965,
+       "outcome": "error",
+       "error_head": "not enough tactics",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -2.369347,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "pow_nat_two (by simp [← right_distrib])]",
+       "logprob": -20.843998,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "convert add_linearStruct_strict_mono_add θ 0 (zero_lt_two 2)",
+       "logprob": -29.125351,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 3,
+       "tactic": "_le_log (by simp [← sq_le_sq, Complex.re_ofReal_re])\n    (by simp [Complex.re_ofReal, pow_re, ℂ]) zero_le_two",
+       "logprob": -58.166382,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "hℝ => linarith\n    · convert! ruzε.add_goepow 2 with n\n      rw [one_mul]\n    · rw [div_eq_inv_mul]",
+       "logprob": -65.973999,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by",
+       "logprob": -2.369347,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "l 1\n    _ = 2 * ((a + b) ^ 2 + (a * b) ^ 2 + (a * a * b + b ^ 2)) := by\n      ring",
+       "logprob": -31.750465,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "induction a using Rat.mul_induction with\n  | succ b =>\n    rw [pow_succ]\n    exact le_of_lt (mul_lt_mul_left (pow_ne_zero b hb) (b ^ 2))",
+       "logprob": -35.20842,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by rw [add_sq]; gcongr; exact prod_nonneg fun _ ↦ by by_cases b = η x; simp [not_two_zero, ← add_div]",
+       "logprob": -39.526848,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "norm_num_two_two_le, log_of_right_le_one]\n    rw [log_pow, mul_log_mul_left_le (by positivity) hab]",
+       "logprob": -46.033611,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "_le_two_mul_add_two two_ne_zero,\n    nhds_of_ne_two two_ne_zero, Metric.two_mul_add, two_mul, two_mul, two_mul]\n  gcongr",
+       "logprob": -48.726303,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -2.369347,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "simpa using",
+       "logprob": -6.943179,
+       "outcome": "error",
+       "error_head": "unexpected end of input",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "rw [pow_dd]\n  gcongr; exact inr_self_div_pow_two",
+       "logprob": -28.99876,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "using two_mul_add_mul_le_mul_add (|2 : ℝ) a (b ^ 2 * b ^ 2)",
+       "logprob": -38.732635,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "- pow_neg]\n    · field\n    · fies h := mul_pos one_ne_zero ha\n      simp only [Ne, real_inv_add_inv₀ ha hb, ← one_mul (b ^ 2), ← coe_add, add_comm, pow_two]\n      ring",
+       "logprob": -68.088142,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": " - b) / 2)) / 2\n    fies to denominated because sequence\n    rw [sq]\n    refine le_of_lt ?_\n    rw [add_mul]\n    gcongr\n    ring_nf",
+       "logprob": -75.108688,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "let _ := Cardinal.natCast_le_two 2\n  refine le_mul_two_iff.2 fun r => ?_\n  simpa only [← map_add_lt_iff, ← Nat.cast_add, ← one_mul (b ^ 2 + r)] using congr((· + ·) * (a + b) ^ 2 + (1 - r))",
+       "logprob": -90.151924,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "by",
+       "logprob": -2.369347,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "add_mul,",
+       "logprob": -6.376883,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "by\n  positivity",
+       "logprob": -8.77836,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "ll_sq_sq, add_pow, add_sq, add_sq, add_comm, sq]\n    _ ≤ 2 * (a + b) ^ 2 := by linarith",
+       "logprob": -38.261646,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "linarith [le_two_iff.2 ⟨_, rpow_ne_zero two_ne_zero, PiRay_sq_le_pow_two 2]⟩",
+       "logprob": -41.870125,
+       "outcome": "error",
+       "error_head": "unexpected token ']'; expected '⟩'",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "by",
+       "logprob": -2.369347,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "rcases le_or_gt a 1 with (h | h)",
+       "logprob": -9.081712,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 1
+      },
+      {
+       "expansion": 7,
+       "tactic": "C)",
+       "logprob": -10.239313,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "   gcongr <;> linarith",
+       "logprob": -13.63073,
+       "outcome": "error",
+       "error_head": "`gcongr` did not make progress. a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "rcases lt_trichotomy a c with (a | c)\n    · linarith [a]\n    · linarith [(add_eq_left (sq_nonneg _)).symm]",
+       "logprob": -26.20892,
+       "outcome": "error",
+       "error_head": "unsolved goals case inl a✝ b : ℝ a : a✝ < sorry ⊢ (a✝ + b) ^ 2 ≤ 2 * (a✝ ^ 2 + b ^ 2) case inr a b : ℝ c : a = sorry ∨ sorry < a ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "rw [mul_comm, add_pow_two]\n  exact parallel_norm_add.mul_left (abs_nonneg y)",
+       "logprob": -27.993042,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a ^ 2 + 2 * a * b + b ^ 2 ≤ (a ^ 2 + b ^ 2) * 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "by",
+       "logprob": -2.369347,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "apply le_trans _ (sqrt_le'.trans _)",
+       "logprob": -10.347734,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ ℝ a b : ℝ ⊢ (a + b) ^ 2 ≤ ?m.54",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "add_mul, pow_succ]\n    norm_cast\n    rw [mul_assoc]; norm_cast; ring",
+       "logprob": -21.637497,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "grw [log_pow_two, log_mul b 2]",
+       "logprob": -22.772715,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "linarith [sq_eq_push, (· ^ 2)]",
+       "logprob": -29.632395,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 8,
+       "tactic": "calc _ ≤ p * (a + b) ^ 2 := p.le_sqrt _ _\n      _ ≤ _ := by\n        rw [add_sq]\n        gcongr\n        exact add_le_add zero_le_two (pow_right_mono₀ zero_le_two 2)",
+       "logprob": -39.913097,
+       "outcome": "error",
+       "error_head": "unsolved goals case calc.step a b : ℝ ⊢ sorry * (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "tactic_from_parent": "rcases le_or_gt a 1 with (h | h)",
+     "model_input_goal": "case inl\na b : ℝ\nh : a ≤ 1\n⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)\ncase inr\na b : ℝ\nh : 1 < a\n⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    }
+   ]
+  },
+  {
+   "name": "demo_amgm",
+   "statement": "theorem demo_amgm (a b : ℝ) : a * b ≤ (a ^ 2 + b ^ 2) / 2",
+   "verified": false,
+   "solved_in_search": false,
+   "solved_at_expansion": null,
+   "proof": null,
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -2.386519
+   },
+   "expansions": 8,
+   "wall_s": 660.5,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "a b : ℝ\n⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+     "expanded": true,
+     "expansions": 7,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -2.386519,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [mul_assoc]",
+       "logprob": -7.692277,
+       "outcome": "error",
+       "error_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ?a * ?b * ?c in the target expression a * b ≤ (a ^ 2 + b ^ 2) / 2 a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [Complex.div_re]",
+       "logprob": -11.910845,
+       "outcome": "error",
+       "error_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern (?z / ?w).re in the target expression a * b ≤ (a ^ 2 + b ^ 2) / 2 a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "_lt_comm.mpr h''\n  linarith",
+       "logprob": -22.641396,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": " x▸ (add_lt_add tw x))\n  · exact div_le_one_of_le₀ hab hx",
+       "logprob": -47.678741,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -2.386519,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "rw [← div_add_mul_self]; positivity",
+       "logprob": -13.810326,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "simpa using div_le_div₀ div_nonneg b div_nonneg",
+       "logprob": -16.754635,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument div_nonneg has type 0 ≤ ?m.61 → 0 ≤ ?m.62 → 0 ≤ ?m.61 / ?m.62 but is expected to have type 0 < ?m.48 in the application div_le_div₀ ?m.55 ?m.56 div_nonneg",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n  have := div_le_one_of_le₀ (rpow_pos_of_pos (zero_le_two ",
+       "logprob": -19.603573,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "simpa only [← neg_div, sq_sub_of_one_le, div_le_iff₀ zero_le_two] using pow_nonneg a 2 b",
+       "logprob": -41.166447,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument zero_le_two has type 0 ≤ 2 but is expected to have type 0 < ?m.46 in the application div_le_iff₀ zero_le_two",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "rw [le_sqrt]\n  simpa only [add_sub_cancel, even_left, _root_.pow_succ']\n    using (le_or_gt (-(b • 1))).imp (fun ha ↦ ha.trans_lt <| lt_add_one _)",
+       "logprob": -48.101757,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -2.386519,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": " ring",
+       "logprob": -7.777988,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 1
+      },
+      {
+       "expansion": 3,
+       "tactic": "simpa using div_le_of_le_mul₀ (show (a * b : ℝ) ≤ _ by positivity) (convex_b ^ 2)",
+       "logprob": -20.005554,
+       "outcome": "error",
+       "error_head": "not a positivity goal",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by simpa only [add_self_eq_update, or_imp, ← neg_mul_eq_neg_mul]\n    using",
+       "logprob": -24.721268,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "vow 2 - 2,\n      ← mul_assoc, ← div_eq_inv_mul]\n    grind [div_le_one h]",
+       "logprob": -47.911411,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "g := congr_arg i * ($(sq_eq_or_comm.mpr hx).symm)\n    _ = (conj z x - b ^ 2) * (d n * a ^ 3) := by simp_rw [sq]; ring",
+       "logprob": -76.703606,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by",
+       "logprob": -2.386519,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "sq,",
+       "logprob": -5.193047,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "_iff_le_add,",
+       "logprob": -13.313782,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "ll _ _ (by linarith)",
+       "logprob": -18.94281,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": ": ℝ)= b ^ 2 + (a ^ 2) := by ring\n  rw [lt_div_iff₀ ha, ← mul_one (b ^ 2 + _ * _), pow_succ b 2 2, mul_assoc]\n  gcongr\n  exact sq_nonneg _",
+       "logprob": -60.584908,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -2.386519,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "← div_add_mul_self b",
+       "logprob": -8.24882,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "one_div,",
+       "logprob": -8.827151,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "rw [div_succ_eq_add_div]",
+       "logprob": -12.025375,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "induction b\n  · rw [← two_mul, pow_two]\n    gcongr\n  · exact mul_le_mul_right (by positivity) (by positivity)\n  · exact (lt_mul_of_lt_of_pos ha fun h ↦ h.1.le",
+       "logprob": -41.449528,
+       "outcome": "error",
+       "error_head": "unexpected end of input; expected ')', ',' or ':'",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "refine le_of_forall_gt b fun r => ?_\n  calc\n    a * a = #(b * b - a) * b := (card_bilinear_subbadd r b b).symm\n    _ ≤ _ := le_card_mul_add_mul a (b := b - a)",
+       "logprob": -66.842163,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument b has type ℝ of sort `Type` but is expected to have type ∀ (c : ?m.40), ?m.42 < c → ?m.43 < c of sort `Prop` in the application le_of_forall_gt b",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "by",
+       "logprob": -2.386519,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "]",
+       "logprob": -4.254969,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "one_div, neg_one_mul, one_div]\n        · rw [mul_comm _ b, mul_assoc]; ring",
+       "logprob": -28.537251,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "by",
+       "logprob": -2.386519,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": ") < _ := mul_le_mul (c := (a * b + b ^ 2)) (by simpa)\n        simpa using mul_self_le_mul_self two_ne_zero\n      exact div_le_of_le_mul₀ (by simp) (by simp)",
+       "logprob": -64.294144,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": " + b * (a ^ 2)) / 2 := by\n      gcongr\n      · exact quadratic_le_(1 - 0) _\n      · simp [(_ : 2 = 2 * (a ^ 2 + b • ↑a))]\n        simp [mul_assoc, (_ : _ = _)]",
+       "logprob": -68.324562,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": " by olcgicalClosure.rpow_mul_clog ha hb 2).trans_eq hab]\n  rw [rpow_two] at h\n  simpa [right_eq_arcliq hab] using h",
+       "logprob": -68.993668,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ (a ^ 2 + b ^ 2) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "tactic_from_parent": " ring",
+     "model_input_goal": "a b : ℝ\n⊢ a * b ≤ a ^ 2 * (1 / 2) + b ^ 2 * (1 / 2)",
+     "expanded": true,
+     "expansions": 1,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -2.372575,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ a ^ 2 * (1 / 2) + b ^ 2 * (1 / 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "ring",
+       "logprob": -4.13783,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ a ^ 2 * (1 / 2) + b ^ 2 * (1 / 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [le_mul_iff_of_pos_right (by positivity)]; positivity",
+       "logprob": -12.581945,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ a ^ 2 * (1 / 2) + b ^ 2 * (1 / 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "le_norm_sq_two",
+       "logprob": -15.329797,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ a ^ 2 * (1 / 2) + b ^ 2 * (1 / 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [← div_one (_ * _ - _), ← card_add_one.assoc, mul_comm, mul_one_sq, one_div]",
+       "logprob": -32.01487,
+       "outcome": "error",
+       "error_head": "unsolved goals a b : ℝ ⊢ a * b ≤ a ^ 2 * (1 / 2) + b ^ 2 * (1 / 2)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demo_gauss",
+   "statement": "theorem demo_gauss (n : ℕ) : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+   "verified": false,
+   "solved_in_search": false,
+   "solved_at_expansion": null,
+   "proof": null,
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -2.055438
+   },
+   "expansions": 8,
+   "wall_s": 595.6,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "n : ℕ\n⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+     "expanded": true,
+     "expansions": 7,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -2.055438,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "sum_range_succ,",
+       "logprob": -3.618468,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "sum,",
+       "logprob": -8.33557,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [← Nat.cast_sum, ← Nat.cast_sum, ← mul_sum]",
+       "logprob": -16.795296,
+       "outcome": "error",
+       "error_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ∑ x ∈ ?s, ↑(?f x) in the target expression ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2 n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n ",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "mul_divByMonic_eq_iff_isMax.mpr (Nat.succ_ne_zero _),",
+       "logprob": -20.040113,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [← Finset.sum_range_succ', ← Finset.sum_add_sum, Nat.add_sub_of_le ?_]\n    ring",
+       "logprob": -25.74485,
+       "outcome": "error",
+       "error_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ∑ k ∈ Finset.range ?n, ?f (k + 1) + ?f 0 in the target expression ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2 n : ℕ ⊢ ∑ i ∈ Finse",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by\n  cases subsingleton_or_nontrivial R\n  · rw [Finset.sum_range_succ, Nat.add_right_castlation_eq_zero_iff]; positivity\n  rw [Nat.sub_self, this, Nat.succ_zero, mul_one]",
+       "logprob": -45.181629,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -2.055438,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "rw [← Finset.sum_const, join_eq_two_pi_div_two, ← two_mul]",
+       "logprob": -22.080343,
+       "outcome": "error",
+       "error_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern Finset.card ?m.32 • ?b in the target expression ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2 n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "have := n.sum_range.sum_range\n  rw [← Nat.nsmul_eq_smul, Finset.sum_range_succ'] at this\n  norm_cast",
+       "logprob": -35.989178,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": ", even_sum_fin_sum_range_add two_pos this]\n    simpa [add_comm, add_left_comm] using\n      congr_arg₂ _ fun x ↦ ih (two_pos _) (two_mul _)\n  · simp [Fin.sum_univ_two]",
+       "logprob": -67.691002,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -2.055438,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "← nsmul_eq_mul,",
+       "logprob": -7.170125,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "rcases n.eq_zero_or_pos with rfl | hn",
+       "logprob": -8.633991,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 1
+      },
+      {
+       "expansion": 3,
+       "tactic": "by rw [← Finset.sum_comm]; ring",
+       "logprob": -11.252114,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "] using eq₃\n    rw [two_mul, two_mul, pow_succ, mul_assoc, mul_comm, mul_assoc]",
+       "logprob": -36.250473,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "have hn : (n : ℕ) < Nat.cast (n + 1) := Nat.succ_lt_succ_iff.mpr\n    (inv_le_of_inverse (Nat.succ_le_of_lt Fin.zero_lt_two).ne')\n  exact hn.le",
+       "logprob": -44.862637,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ hn : n < ↑(n + 1) ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by",
+       "logprob": -2.055438,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "]",
+       "logprob": -3.526918,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "sum_range_succ,",
+       "logprob": -3.618468,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "·",
+       "logprob": -7.649274,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "grind [Nat.add_sub_of_le]",
+       "logprob": -10.318456,
+       "outcome": "error",
+       "error_head": "`grind` has failed, use `+verbose` to obtain diagnostic information",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "rw [Finset.sum_range_succ, Finset.sum_range_succ', Nat.add_right_comm, Nat.add_right_comm,\n    Nat.sub_add_cancel Finset.sum_ne_zero]",
+       "logprob": -23.013519,
+       "outcome": "error",
+       "error_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ∑ k ∈ Finset.range (?n + 1), ?f k in the target expression ∑ x ∈ Finset.range n, x + n = n * (n + 1) / 2 n : ℕ ⊢ ∑ x ∈ Finset.range n",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "rw [← nsmul_eq_mul', Finset.sum_div, nsmul_eq_mul', Nat.sum_mul_left]",
+       "logprob": -23.094513,
+       "outcome": "error",
+       "error_head": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ?a * ↑?n in the target expression ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2 n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1)",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "t_piecewise, ← Finset.notMem_range]\n  grind",
+       "logprob": -34.558846,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -2.055438,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "Finset.range_add_one,",
+       "logprob": -9.635102,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "@Nat.succ_sum (n + 1)",
+       "logprob": -12.493628,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "Finset.sum_congr rfl\n    rintro ⟨i, rfl⟩\n    grind",
+       "logprob": -20.327978,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "simp only [div_eq_mul_inv, ← mul_sum]\n    rw [← inv_smul_eq_iff, smul_smul]\n    norm_cast",
+       "logprob": -29.07583,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "rw [← Nat.sub_add_cancel n.sub_one_lt_eq,\n    Nat.add_sub_cancel n.succ_ne_zero, ← Nat.sub_add_cancel n.succ_ne_zero,\n    ← nsmul_eq_mul n.succ_ne_zero (n := (n : ℝ)ᶜ), Nat.sub_self, C_0]",
+       "logprob": -53.188396,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "by",
+       "logprob": -2.055438,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "sum_range_succ,",
+       "logprob": -3.618468,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "Finset.sum_range_succ,",
+       "logprob": -4.827317,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "grind",
+       "logprob": -6.581118,
+       "outcome": "error",
+       "error_head": "`grind` has failed, use `+verbose` to obtain diagnostic information",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "rw [← Finset.sum_add_sum, Nat.sum_antidiagonal_eq_sum_range_succ_mk]",
+       "logprob": -7.833097,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "rw [← _root_.sum_finsetSum_eq_range _,\n    ← Finset.sum_range_one, Finset.sum_range_succ_sub_sum]\n  all_goals simp_all [Finset.sum_range_succ, nsmul_eq_mul, mul_assoc, mul_comm _ (n + 1)]",
+       "logprob": -53.808037,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "by",
+       "logprob": -2.055438,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "sum_range_succ,",
+       "logprob": -3.618468,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "simp_rw [← mul_sum, mul_index_eq_sum, Nat.sub_sub, sum_map]",
+       "logprob": -29.784496,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "rw [← Nat.sub_add_cancel (Finset.sum_nonneg fun _ _ ↦ nonpositivity)]\n  simp only [Finset.sum_apply, Finset.sum_const_zero, card_range, card_range]",
+       "logprob": -37.090408,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "_vecMul_of_commute, vecMul_sub, vecMul_vecMul, hn]; rfl\n  rw [← two_mul, mul_assoc, hd']",
+       "logprob": -56.393291,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "tactic_from_parent": "rcases n.eq_zero_or_pos with rfl | hn",
+     "model_input_goal": "case inl\n⊢ ∑ i ∈ Finset.range (0 + 1), i = 0 * (0 + 1) / 2\ncase inr\nn : ℕ\nhn : n > 0\n⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+     "expanded": true,
+     "expansions": 1,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "· simp",
+       "logprob": -0.86744,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 2
+      },
+      {
+       "expansion": 1,
+       "tactic": "·",
+       "logprob": -1.066559,
+       "outcome": "error",
+       "error_head": "unsolved goals case inl ⊢ ∑ i ∈ Finset.range (0 + 1), i = 0 * (0 + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "· simp [sum_range_succ _ (n + 1), add_mul, tsub_add, add_assoc, hn]",
+       "logprob": -19.81559,
+       "outcome": "duplicate",
+       "error_head": null,
+       "child": null
+      },
+      {
+       "expansion": 1,
+       "tactic": "· rw [Finset.sum_range_sub _ (n.sub_self n), tsub_zero]",
+       "logprob": -20.858009,
+       "outcome": "error",
+       "error_head": "unsolved goals case inr n : ℕ hn : n > 0 ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "· simp\n    rw [Finset.sum_eq_single (n + 1), Nat.mod_eq_sub_mul (by decide), Nat.mod_add_div]\n    simp",
+       "logprob": -23.900097,
+       "outcome": "error",
+       "error_head": "unsolved goals case inr n : ℕ hn : n > 0 ⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "parent": 1,
+     "tactic_from_parent": "· simp",
+     "model_input_goal": "case inr\nn : ℕ\nhn : n > 0\n⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    }
+   ]
+  },
+  {
+   "name": "demo_odd_prime",
+   "statement": "theorem demo_odd_prime (p : ℕ) (hp : p.Prime) (h2 : p ≠ 2) : Odd p",
+   "verified": false,
+   "solved_in_search": false,
+   "solved_at_expansion": null,
+   "proof": null,
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -1.744649
+   },
+   "expansions": 8,
+   "wall_s": 443.7,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "p : ℕ\nhp : Nat.Prime p\nh2 : p ≠ 2\n⊢ Odd p",
+     "expanded": true,
+     "expansions": 6,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -1.744649,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [odd_iff_of_embedding h2]",
+       "logprob": -8.464252,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [← Nat.not_even_iff_odd]\n  exact Nat.not_prime_one",
+       "logprob": -13.771132,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ ¬Even p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by\n  rw [natCast_eq_of_prime hp.pos] at h2\n  exact odd_pow_of_pow_eq_one h2 h2",
+       "logprob": -22.261293,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "loses exists_prime_three_localization_and_prime_localizationAway p with\n    ⟨⟨p, ⟨rfl⟩⟩⟩ <;> cases p <;> aesop",
+       "logprob": -57.438454,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -1.744649,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "contrapose! h2",
+       "logprob": -5.441211,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 1
+      },
+      {
+       "expansion": 2,
+       "tactic": "haveI : IsPrime p := p.toPrime",
+       "logprob": -22.581333,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 this : sorry ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "lcs, Nat.two_le_iff,\n    Set.disjoint_iff_forall_ne]",
+       "logprob": -35.815987,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "have : p < p := Nat.Prime.monic (h2.trans_le (Nat.Prime.monic_two_pow hp.ne_top))\n  rw [lt_mul_iff_of_pos_right (Nat.Prime.pos hp)] at this\n  simp_all [this]",
+       "logprob": -67.000366,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 this : p < p ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "rcases exists_prime_toComponent (α := Fin p) (Fintype.card (α := Fin p)) with\n    ⟨x, y, _, hxy, index⟩\n  exact transcendental_add_one (by simp [Fintype.card_fin hp.out, Fintype.card_pos])",
+       "logprob": -73.419701,
+       "outcome": "error",
+       "error_head": "Tactic `rcases` failed: `x✝ : ?m.7` is not an inductive datatype",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -1.744649,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "have : NeZero p := ⟨hp⟩",
+       "logprob": -8.441556,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument hp has type Nat.Prime p but is expected to have type p ≠ 0 in the application { out := hp }",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "simp_wf; infer_instance",
+       "logprob": -9.592345,
+       "outcome": "error",
+       "error_head": "type class instance expected Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "simpa using inv_of_mul_eq_one_left h2",
+       "logprob": -13.498817,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 3,
+       "tactic": "cases isEmpty_or_nonempty (Quotient p) with",
+       "logprob": -15.594828,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument p has type ℕ but is expected to have type Setoid ?m.7 in the application Quotient p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "rw [odd_iff, Nat.IsPrimitive.IsPrimitive.Primitive.odd_iff.mpr isPrimitive_prime_of_dvd hp.ne_zero h2]",
+       "logprob": -40.205292,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "Padic.ext\n      rw [Fin.pos_iff]\n      exact Nat.not_even_iff_odd.mpr h2\n        (odd_of_pos hp.out.pos).ne'\n        (Nat.even_add_of_ne_two (pos_iff_ne_zero.mpr hp.ne_zero)).symm.trans ",
+       "logprob": -79.878693,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by",
+       "logprob": -1.744649,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "rw [natCast_prime_iff]",
+       "logprob": -8.112755,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "apply (castProdExt <| Rat.castProd p).natAbs",
+       "logprob": -28.200201,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -1.744649,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by rwa [Nat.prime_iff_prime_infinite]",
+       "logprob": -10.110629,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "simp_rw [odd_iff_of_ne_top hp]",
+       "logprob": -13.182637,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "rw [← Nat.isCoprime_iff_dvd_mul_one] at h2\n  exact hp.out.odd_mul.isCoprime",
+       "logprob": -32.20755,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "rcases (Prime.cone_dvd (X := zero_le)).exists_pow_eq_one h2 with ⟨_, _, rfl⟩",
+       "logprob": -41.188934,
+       "outcome": "error",
+       "error_head": "Tactic `rcases` failed: `x✝ : ?m.7` is not an inductive datatype",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "have := Fact.mk hp.out.orderOf\n  rw [← orderOf_subset_self h2] at this\n  exact ((strictConcat_surjective f hp.out.ne_zero).resolve_right this).2",
+       "logprob": -49.758484,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "have : Finite { rw [Finite.infinite_iff_finite.mp hp.ne_bot] } := by\n    simpa using Finite.odd_congr (finite_of_injective Subtype.val_injective) (finite_of_nat_prime H)\n  exact Odd.odd",
+       "logprob": -63.189423,
+       "outcome": "error",
+       "error_head": "overloaded, errors 4:18 Unknown identifier `rw` 4:18 unsupported structure instance field abbreviation, expecting identifier",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": " show Walk p from this ▸\n        Odd.intro _ (frobeniusPrecoprime_coprime_iff_gcd hp)\n      exact gcd_pred_ frobeniusPrecoprime p f (hp.trans_lt h)",
+       "logprob": -86.376396,
+       "outcome": "error",
+       "error_head": "unexpected token 'from'; expected command",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "by",
+       "logprob": -1.744649,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "rw [natCast_eq_iff]",
+       "logprob": -6.563162,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : p ≠ 2 ⊢ Odd p",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "contrapose! h1",
+       "logprob": -10.183458,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 6,
+       "tactic": "rcases exists_primitive_prime_of_equivprind p h2 1 with ⟨one, h⟩",
+       "logprob": -23.29258,
+       "outcome": "error",
+       "error_head": "Tactic `rcases` failed: `x✝ : ?m.7` is not an inductive datatype",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "obtain ⟨a, b, (rfl | rfl)⟩ := ENat.ne_top_iff_exists.mp hp\n    · simp\n    · simp [← two_mul]; apply pow_ne_two' p; contradiction",
+       "logprob": -62.191513,
+       "outcome": "error",
+       "error_head": "Application type mismatch: The argument hp has type Nat.Prime p but is expected to have type ?m.7 ≠ ⊤ in the application ENat.ne_top_iff_exists.mp hp",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "pp.evalRange.aeval_X_pow.trans hp.ne_one)\n  rwa [map_natCast, hp.natCast_eq, ← prime_iff_nat_dvd, hp.natDegree_eq, pow_card] at this",
+       "logprob": -93.693985,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "tactic_from_parent": "contrapose! h2",
+     "model_input_goal": "p : ℕ\nhp : Nat.Prime p\nh2 : Even p\n⊢ p = 2",
+     "expanded": true,
+     "expansions": 2,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "]",
+       "logprob": -0.711837,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : Even p ⊢ p = 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "lia",
+       "logprob": -6.323176,
+       "outcome": "error",
+       "error_head": "`lia` has failed, use `+verbose` to obtain diagnostic information",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "have {x} : Finite {x | p x} := by rw [← Fintype.univ_bool, Finset.coe_univ, ofPred_true]",
+       "logprob": -32.965988,
+       "outcome": "error",
+       "error_head": "Function expected at p but this term has type ℕ Note: Expected a function because this term is being applied to the argument x",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "have := Fact.mk h2\n  simp_rw [← funext hp.ne_zero, Function.onFun, hp.out.ne_zero] at this\n  exact Nat.eq_of_floor_le (hp.mod_eq h2) (BoundedFormula.neg_of_prime_getElement this)",
+       "logprob": -77.714272,
+       "outcome": "error",
+       "error_head": "Function expected at { out := h2 } but this term has type Fact (Even p) Note: Expected a function because this term is being applied to the argument simp_rw",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "]",
+       "logprob": -0.711837,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : Even p ⊢ p = 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -2.03837,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : Even p ⊢ p = 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n  ext x\n  simpa using h2.symm",
+       "logprob": -14.818102,
+       "outcome": "error",
+       "error_head": "unsolved goals p : ℕ hp : Nat.Prime p h2 : Even p ⊢ p = 2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demo_sqrt_two",
+   "statement": "theorem demo_sqrt_two : Irrational (Real.sqrt 2)",
+   "verified": false,
+   "solved_in_search": false,
+   "solved_at_expansion": null,
+   "proof": null,
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -1.920588
+   },
+   "expansions": 8,
+   "wall_s": 387.0,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "⊢ Irrational √2",
+     "expanded": true,
+     "expansions": 8,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -1.920588,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "by simp",
+       "logprob": -4.198016,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "simp",
+       "logprob": -4.397623,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "simpa using",
+       "logprob": -5.37361,
+       "outcome": "error",
+       "error_head": "unexpected end of input",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "simpa using forall_continuous_toFun",
+       "logprob": -12.910275,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 1,
+       "tactic": "ff_subset_units_sdiff",
+       "logprob": -24.705578,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "s.irrantial.preirrational_subtype, Subtype.range_coe]\n  exact (Subtype.range_coe _).symm",
+       "logprob": -41.187473,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -1.920588,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "sssap",
+       "logprob": -18.811367,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "simpa using totalSpace_irrational] using\n    irrational_two_isometry.irrational",
+       "logprob": -25.918909,
+       "outcome": "error",
+       "error_head": "unexpected token ']'; expected command",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "rw [← not_forall] at h\n  exact lt_of_lt_of_le h lt_add_one (by simp)",
+       "logprob": -31.423513,
+       "outcome": "error",
+       "error_head": "unexpected identifier; expected command",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n  with_reducible_topology\n  exact ratio.toCompactSpace _",
+       "logprob": -34.064991,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -1.920588,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "apply rational_two_two",
+       "logprob": -14.388141,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 3,
+       "tactic": "rw [← span_singleton_eq_range, ← top_le_iff, ← span_singleton_zero]\n      exact Real.toNonUnitalStalar_le_one.trans_lt h",
+       "logprob": -31.724615,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "s _ _ ?_\n    simpa only [map_mul] using this one_mem",
+       "logprob": -36.493145,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by",
+       "logprob": -1.920588,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "exact Real.irrational_toReal _",
+       "logprob": -15.698128,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 4,
+       "tactic": "self (by simp) [u]]",
+       "logprob": -17.229269,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "refine Real.isRawa_tactic ?_",
+       "logprob": -17.308784,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 4,
+       "tactic": "simpa using totalSubsingleton_inter_map ⊤ (𝓞10)",
+       "logprob": -27.142941,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 4,
+       "tactic": "have := ∞ + 1\n  apply Rat.irreducible_three\n  exact\n    ⟨by simp, fun A B => ⟨A, B, fun _ F F F F F_B => inferInstance⟩⟩",
+       "logprob": -65.795044,
+       "outcome": "error",
+       "error_head": "expected token",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -1.920588,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "]",
+       "logprob": -4.592649,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "s",
+       "logprob": -7.347423,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "operty\n    · simp",
+       "logprob": -16.718521,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "rw [← factorThreTors, factortial_support]",
+       "logprob": -29.060551,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by\n  let := WithTop.rational (· * 2)\n  rwa [rational_top]",
+       "logprob": -33.085426,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "st_lt.2 hst with ⟨_, rfl⟩\n      exact this rfl",
+       "logprob": -34.711792,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "by",
+       "logprob": -1.920588,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "simpa using funext 𝟙 univ",
+       "logprob": -19.860659,
+       "outcome": "error",
+       "error_head": "Type mismatch: After simplification, term funext has type (∀ (x : ?m.3), ?m.5 x = ?m.6 x) → ?m.5 = ?m.6 but is expected to have type Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "set_right] at h21\n      exact h21.trans h12.trans h22.symm",
+       "logprob": -42.261135,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "r_left ∀ a : A, i ⟶ a := (forget₂ CommRingCat At).map a\n  constructor\n  cat_disch",
+       "logprob": -64.227036,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "by",
+       "logprob": -1.920588,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "intro a",
+       "logprob": -3.59064,
+       "outcome": "new_goals",
+       "error_head": null,
+       "child": 1
+      },
+      {
+       "expansion": 7,
+       "tactic": "apply Real.toNNReal_real",
+       "logprob": -8.452736,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 7,
+       "tactic": "rcases eq_or_ne x 0 with rfl | hx\n  · exact ⟨le_rfl, hx⟩\n  · exact ⟨1, hy⟩",
+       "logprob": -32.129787,
+       "outcome": "error",
+       "error_head": "unexpected token '·'; expected command",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "refine ⟨fun {a' N} b _ ⟨e, ha'⟩ ⟨u, hu⟩ => ?_⟩",
+       "logprob": -39.526215,
+       "outcome": "error",
+       "error_head": "Invalid `⟨...⟩` notation: The expected type √2 ∈ Set.range Rat.cast → False is not an inductive type Note: This notation can only be used when the expected type is an inductive type with a single cons",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "irrational_span (by simp) hₖ hℬ, fun t : ℕ ↦ ⟨t.val, t.property.1⟩⟩",
+       "logprob": -45.32378,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "exact (DirectLimit.orderIsoOfIso (toOrderEmbedding ⊤ : OrderDual → Type u)\n      (OrderEmbedding.toOrderEmbedding.toOrderEmbedding)).uniqueUpToIso (by exact .singleton _)",
+       "logprob": -49.48814,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 8,
+       "tactic": "by",
+       "logprob": -1.920588,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "by\n  rwa [",
+       "logprob": -12.63105,
+       "outcome": "error",
+       "error_head": "unsolved goals ⊢ Irrational √2",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "simpa using totalSpace_coe ⟮1⦌.toRatVal 0",
+       "logprob": -25.514076,
+       "outcome": "error",
+       "error_head": "expected token",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "refine ⟨fun x => ?_⟩\n  apply ContinuousMap.comp\n  · fun_prop\n  · fun_prop",
+       "logprob": -26.948257,
+       "outcome": "error",
+       "error_head": "Invalid `⟨...⟩` notation: The expected type of this term could not be determined",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "  grwow [this _ h2, mul_assoc, mul_comm 2,\n    coe_inv, coe_mul]",
+       "logprob": -54.272663,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": ".prop\n    exact ⟨Classical.arbitrary (PadicInt ℂ) ^ 2, 2, by simp⟩\n  simpa only [map_neg_eq_inv] using (two_lt_one.trans_le inv_le_one').trans h",
+       "logprob": -61.610107,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "parent": 0,
+     "tactic_from_parent": "intro a",
+     "model_input_goal": "a : √2 ∈ Set.range Rat.cast\n⊢ False",
+     "expanded": false,
+     "expansions": 0,
+     "candidates": []
+    }
+   ]
+  },
+  {
+   "name": "demo_sq_mod_four",
+   "statement": "theorem demo_sq_mod_four (n : ℕ) : n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+   "verified": false,
+   "solved_in_search": false,
+   "solved_at_expansion": null,
+   "proof": null,
+   "greedy_root": {
+    "tactic": "by",
+    "logprob": -1.676574
+   },
+   "expansions": 8,
+   "wall_s": 274.4,
+   "startup_ok": true,
+   "nodes": [
+    {
+     "id": 0,
+     "parent": null,
+     "tactic_from_parent": null,
+     "model_input_goal": "n : ℕ\n⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+     "expanded": true,
+     "expansions": 8,
+     "candidates": [
+      {
+       "expansion": 1,
+       "tactic": "by",
+       "logprob": -1.676574,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "pow_two,",
+       "logprob": -5.124737,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "rw [← card_ns₁, card_nat_two_pow_two]",
+       "logprob": -12.063016,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 1,
+       "tactic": "simpa only [sq] using div_mod_eq_self₀ n",
+       "logprob": -16.954666,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 1,
+       "tactic": "simpa using card_sq_of_model _ one_ne_zero (1 : ℤ)",
+       "logprob": -22.354244,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 1,
+       "tactic": "exact and_irreducible (not_isUnit_zero 2)\n      (IsUnit.pow _ (isUnit_pow 2 3).isUnit)",
+       "logprob": -49.789555,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 1,
+       "tactic": "simpa only [← Nat.cast_two, Nat.dvd_iff_mod_eq_zero] using!\n    pow_of_mod_eq_one (a := ⊤) (b := ![>]) (by simp) (compl (3 : Fin 3) 5)",
+       "logprob": -56.546524,
+       "outcome": "error",
+       "error_head": "unexpected token '>'; expected ']'",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by",
+       "logprob": -1.676574,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "]",
+       "logprob": -3.055493,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 2,
+       "tactic": "by\n  simpa using pow_lt_pow_iff_right one_ne_zero",
+       "logprob": -14.385607,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by",
+       "logprob": -1.676574,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "simp",
+       "logprob": -2.520912,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "]",
+       "logprob": -3.055493,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "Nat.dvd_iff_mod_eq_zero,",
+       "logprob": -5.762018,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "← Nat.sub_one_add_one (two_ne_zero' ℕ),",
+       "logprob": -12.595245,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by\n  rw [← pow_eq_zero_iff two_ne_zero, or_comm, pow_two]\n  norm_cast",
+       "logprob": -17.485003,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 3,
+       "tactic": "by\n  simp only [← val_inj, ZeroAnd.cast_natCast]",
+       "logprob": -22.986383,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by",
+       "logprob": -1.676574,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by simp",
+       "logprob": -3.97432,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "decide",
+       "logprob": -5.071163,
+       "outcome": "error",
+       "error_head": "Expected type must not contain free variables n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1 Hint: Use the `+revert` option to automatically clean up and revert free variables",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "Nat.dvd_iff_mod_eq_zero,",
+       "logprob": -5.762018,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "rcases lt_trichotomy 3 1 with (hlt | rfl | hpos)",
+       "logprob": -17.808577,
+       "outcome": "error",
+       "error_head": "Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x) 3 = 1 case inr.inl n : ℕ h✝ : 3 = 1 ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 4,
+       "tactic": "by\n  have hn : 2 / n = 2 * 2 := by rw [← Nat.mod_add_mod, Nat.mul_mod_mod n two_ne_zero]\n  rw [sq]\n  simpa only [sq] using (pow_olt_TwoSquare hn 2).symm",
+       "logprob": -60.767765,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "by",
+       "logprob": -1.676574,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "simp",
+       "logprob": -2.520912,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "wo_mul,",
+       "logprob": -10.310342,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "Nat.mod_mod_div ",
+       "logprob": -16.132938,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "simp_rw [Set.pow_ne_zero_iff, IsUdet, two_mul, mul_eq_left, Int.natCast_pow]",
+       "logprob": -38.247257,
+       "outcome": "error",
+       "error_head": "`simp` made no progress",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 5,
+       "tactic": "rw [← cast_mul, left_eq_iff_val_eq_zero, ← cast_pow, Int.two_eq_pow_natAbs_cast]",
+       "logprob": -42.156879,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "by",
+       "logprob": -1.676574,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "lia",
+       "logprob": -4.771733,
+       "outcome": "error",
+       "error_head": "`lia` has failed, use `+verbose` to obtain diagnostic information",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 6,
+       "tactic": "simpa only [sq] using div_sq_of_mod_eq_mul n.succ_ne_zero (div_ne_zero_of_odd n.succ_ne_zero)\n      (eq_of_mod_eq_s_mod n.succ_ne_zero (succ_ne_zero n).symm)",
+       "logprob": -40.15778,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 7,
+       "tactic": "by",
+       "logprob": -1.676574,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "pow_two,",
+       "logprob": -5.124737,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "simpa using pow_succ (n - 1)",
+       "logprob": -9.79596,
+       "outcome": "error",
+       "error_head": "Type mismatch: After simplification, term pow_succ (n - 1) has type ∀ (n_1 : ℕ), (n - 1) ^ (n_1 + 1) = (n - 1) ^ n_1 * (n - 1) but is expected to have type n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 7,
+       "tactic": "simpa using pow_lt_pow_iff_right two_pos 2",
+       "logprob": -10.582518,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 7,
+       "tactic": "simpa only [sq] using pow_natCast 2 𝓞 n",
+       "logprob": -11.272751,
+       "outcome": "error",
+       "error_head": "tactic failed (driver status E)",
+       "child": null,
+       "error_head_source": "driver_status"
+      },
+      {
+       "expansion": 7,
+       "tactic": "by rw [← ofNat_zero, zpow_natCast]",
+       "logprob": -17.518412,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "by",
+       "logprob": -1.676574,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "]",
+       "logprob": -3.055493,
+       "outcome": "error",
+       "error_head": "unsolved goals n : ℕ ⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "opow_ne_zero_iff two_ne_zero",
+       "logprob": -10.770394,
+       "outcome": "error",
+       "error_head": "unknown tactic",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      },
+      {
+       "expansion": 8,
+       "tactic": "simpa only [← Nat.prime_iff, Nat.sq_eq_zero_iff, not_or]\n    using",
+       "logprob": -22.028353,
+       "outcome": "error",
+       "error_head": "unexpected end of input",
+       "child": null,
+       "error_head_source": "cold_reelaboration"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "error_heads": "408 cold re-elaborations, 3 workers"
+}

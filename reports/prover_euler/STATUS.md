@@ -2,6 +2,20 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 04:15 CET · Check-in 12: C1 round 1 running (4 parents); website demo solved 7 / 16
+
+- **Website demo: solved 7 / 16** (verified). Output: `reports/prover_euler/demo/demo_search.json`.
+  - Model: R-LN-21M s1 pass-4; seed 41; training environment; harness unchanged; CPU.
+  - All 16 statements elaborated as written, so no notation fixes were needed.
+  - The rerun's verified set is **identical to the OOM-killed first run's** stdout (add_zero, le_add, mul_comm, sq_nonneg, or_swap, sub_self, abs_nonneg).
+  - demo_even_add closed in search but failed cold verification. It is recorded as unverified, with `solved_in_search: true`.
+  - The trees have 33 nodes. Candidate outcomes: closed 8, new_goals 17, duplicate 4, error 408 (all with cold error heads), not_tried 28.
+  - Wall clock 4,722 s, peak memory 20.6 GB with 3 error-head workers.
+- **C1 round 1, first phase:** all four parent jobs started at 04:07–04:10 on RTX 4090s (slots 0–31 × seeds 101–104).
+- **Parent re-scoring:** 1 of 4 cells running since 04:12; the other three are estimated at 04:12–04:51.
+- **Pilot smoke test:** the 4090 run is estimated at about 04:43.
+- **Our GPUs in use:** 5 now, 9 once everything is running.
+
 ## 2026-12-29 03:58 CET · Check-in 11: hardware comparison matches Zahedi 50 / 50; demo rerun after OOM fix
 
 - **Hardware comparison** (D8-42M s1, miniF2F Valid, seed 41, the 50-target sample; one RTX 4090; 8 parallel searches; started 03:47):
