@@ -20,3 +20,16 @@
 **Review chain as before:** one ZIP, director upload approval, Zahedi's static review, one confirmation note with every full checksum, one launch.
 
 **After reading,** the director posts aggregates only, by category (for example "same problem, renamed" or "shared generic fragment"), with a recommendation per family and use. Plum decides.
+
+## Addendum (same day): one-by-one review of all flagged statements
+
+**Owner decision (Plum, in session):**
+1. Plum and the director discuss preliminary opinions from the sample first.
+2. FormalMath then reads **every flagged statement (212)** and decides one by one whether to exclude it, under written criteria the director sets after that discussion.
+
+**To save a custody round, the same sampling run also writes the full flagged-statement list:**
+- **What:** all 212 statements, each with its matched references, the rule that fired and the match metrics.
+- **Where:** a second single owner-only file (mode 600) in FormalMath's private operations area. Never git or Drive.
+- **When it may be read:** only after the director's criteria note. Until then FormalMath records only its SHA-256 and count.
+
+**Per-item decisions** stay private. Git gets the counts per family and per decision category, and the criteria. Plum approves the resulting exact pool. Flagged proofs are decided separately, after the sample reading.
