@@ -2,6 +2,19 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 06:40 CET · Check-in 16: one CUDA OOM in a C1 pool shard (6 searches lost, rerun exactly); round 1 nearly done
+
+- **CUDA out of memory** in D8-42M s2, slots 32–191, shard 1 of 8. The process died after 74 of its 80 searches. The 8 search processes on the 24 GB card had grown to 1.3–5.7 GB each.
+  - No result was altered: the crash killed the process, so nothing was written for the lost searches. The other 7 shards finished all 80 searches each.
+  - Seeding is per search (`crc32(seed|rel|decl)`), so rerunning only the 6 missing searches reproduces them exactly. `pe_search.py --resume` skips the (target, seed) items already recorded. The resume job (1 GPU, 4 cores) is queued.
+  - `c1_pool.sbatch` now sets `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` to curb allocator fragmentation; it does not affect results. It can also rerun selected shards (`SHARDS`, `RESUME`).
+  - Every pool job's row count is checked against its assignment before pair extraction.
+- **Round 1 progress:**
+  - slots 32–191: D8-42M s1 finished (640 / 640), D8-42M s2 has 634 / 640 with the resume pending, and both R-LN jobs are at about 600 / 640;
+  - slots 192–255 (12 cores per GPU): about 200 / 256 for each parent.
+- **Pair extraction job** (`jobs/c1_pairs.sbatch`; CPU, 4 cores, unchanged driver) is ready. It runs per parent once that parent's 1,024 round-1 searches are complete.
+- **C1 cost so far** (finished jobs): ≈ 5.6 GPU-h, ≈ 36 consumed / ≈ 89 allocated CPU core-h.
+
 ## 2026-12-29 06:08 CET · Check-in 15: CPU basis confirmed (director 1a65a9b9); C1 slots 192–255 submitted at 12 cores per GPU
 
 - **Director 1a65a9b9:** the C1 CPU cap counts consumed CPU time (the prereg basis, ≈ 247 core-h projected), so **the pool stays at 256**. Both consumed and allocated core-h are reported at each check-in. Stop at 570 consumed core-h or 76 GPU-h.

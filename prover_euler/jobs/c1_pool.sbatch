@@ -15,15 +15,18 @@ source "$PE_CODE/jobs/pe_common.sh"
 echo "C1POOL ckpt=$CKPT seeds=$SEEDS slots=$SLOTS W=$W"
 TARGETS=${TARGETS:-$PE_ROOT/work/c1/c1_targets_final.jsonl}
 pe_py; pe_train
+# 8 search processes share one 24 GB card; expandable segments limit allocator fragmentation (one CUDA OOM seen at 16 cores, 29 Dec).
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+SHARDS=${SHARDS:-$(seq 0 $((W-1)))}; RESUME=${RESUME:+--resume}
 OUT="$PE_ROOT/work/results/$TAG"; mkdir -p "$OUT"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
 T0=$(date +%s)
-for i in $(seq 0 $((W-1))); do
+for i in $SHARDS; do
   "$PE_PY" -I "$PE_CODE/pe_search.py" --bundle "$PE_ROOT/driver_bundle/unpacked" --repo "$PE_ROOT/work/repo" \
     --ckpt "$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt" --targets "$TARGETS" \
     --env-repo "$PE_TRAIN_REPO" --toolchain-bin "$PE_TRAIN_TC" --workdir "$TMPDIR/work/w$i" \
-    --out "$OUT/shard$i.jsonl" --seeds "$SEEDS" --slots "$SLOTS" --shard "$i/$W" --label "$CKPT" \
-    > "$OUT/shard$i.log" 2>&1 &
+    --out "$OUT/shard$i.jsonl" --seeds "$SEEDS" --slots "$SLOTS" --shard "$i/$W" --label "$CKPT" $RESUME \
+    >> "$OUT/shard$i.log" 2>&1 &
 done
 wait
 echo "POOL_DONE wall_s=$(( $(date +%s) - T0 ))"; cat "$OUT"/shard*.log | grep '"shard"' || true
