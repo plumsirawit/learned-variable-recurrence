@@ -1,8 +1,10 @@
+@font-face{font-family:'Fira Code';src:url(fonts/FiraCode-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Fira Code';src:url(fonts/FiraCode-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Fira Sans';src:url(fonts/FiraSans-Regular.woff) format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:'Fira Sans';src:url(fonts/FiraSans-Medium.woff) format('woff');font-weight:500;font-display:swap}
 @font-face{font-family:DM;src:url(fonts/dm-400Regular.woff) format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:DM;src:url(fonts/dm-700Bold.woff) format('woff');font-weight:700;font-display:swap}
-:root{--paper:#faf9f5;--ink:#1e2428;--sub:#50575b;--muted:#616565;--rule:#d5d6ce;--soft:#f0efe9;--red:#b03615;--hot:#de4b24;--display:'Fira Sans',DM,Arial,sans-serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;color-scheme:light;scroll-padding-top:78px}
+:root{--paper:#faf9f5;--ink:#1e2428;--sub:#50575b;--muted:#616565;--rule:#d5d6ce;--soft:#f0efe9;--red:#b03615;--hot:#de4b24;--display:'Fira Sans',DM,Arial,sans-serif;--mono:'Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;color-scheme:light;scroll-padding-top:78px}
 :root[data-theme=dark]{--paper:#171b1d;--ink:#f3f1e9;--sub:#c4c7c4;--muted:#aaafad;--rule:#3c4142;--soft:#202629;--red:#ff8d6b;--hot:#ff7955;color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--paper:#171b1d;--ink:#f3f1e9;--sub:#c4c7c4;--muted:#aaafad;--rule:#3c4142;--soft:#202629;--red:#ff8d6b;--hot:#ff7955;color-scheme:dark}}
 *{box-sizing:border-box}body,h1,h2,h3,p,pre{margin:0}
