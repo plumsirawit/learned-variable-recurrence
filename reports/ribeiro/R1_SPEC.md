@@ -168,3 +168,32 @@ Use the instrumented 16-row batches for both series. Retain upstream dev
 logs separately. A smaller gap from worse train loss alone is weak evidence.
 No premise strata without reliable pre-existing bindings. No diagnostic
 enters the primary decision.
+
+## Proposed amendment 1 · Searchable panel and prefix coverage
+
+29 December 2026 · **Pending Director agreement before profiling.**
+[Science's clarification](https://github.com/plumsirawit/learned-variable-recurrence/blob/d53c9708/reports/handoff/reviews/2026-12-29_ribeiro_training_science.md)
+identifies the fixed reference from 78 complete prior evaluations.
+The 800-candidate list spans 245 files. Its **710 searchable keys span
+231 files**, including 23 fixed v1 fallbacks in 20 files. Exactly 687
+keys use reconstructed prefixes. Earlier counts in this document
+conflated candidate and searchable files.
+
+If accepted, retain the full 710 for the primary contrast and bootstrap
+231 files per draw. Use the same cold verifier. Require identical start
+modes across all cells and equality to both private Science digests
+before analysis. Unexpected or missing fallback, missing row, duplicate
+or extra key stops the comparison. Report the 687 direct-prefix rows
+separately, resampling their represented files. That sensitivity cannot
+trigger replication. The fallback check establishes consistency across
+models, without asserting equivalence of the two Lean environments.
+
+Keep all training, search and budget settings pinned. Replace only the
+analysis entry point with [the coverage-aware analyzer](https://github.com/plumsirawit/learned-variable-recurrence/tree/6846fa864d3f3df589dc351bb118886cfb17bfd1c8ab22eafac0021f1d80f464/ribeiro_r1)
+at `6846fa864d3f3df589dc351bb118886cfb17bfd1c8ab22eafac0021f1d80f464`.
+CANDIDATES contains the 800 candidate keys with declaration names.
+ROSTER and FALLBACKS are the two outcome-free reference lists.
+
+```bash
+"$PY" -IB ribeiro_r1/panel.py "$CANDIDATES" "$ROSTER" "$FALLBACKS" "$SEARCH"
+```

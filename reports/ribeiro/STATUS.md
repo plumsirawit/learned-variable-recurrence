@@ -503,3 +503,12 @@ job. No other processes touched.
 
 V started its first 100 D8 traces at 22:53 UTC under Amendment 2. No
 eligible handoff job. Reproject before continuing.
+
+## 29 December 2026, 22:55 UTC · R1 amendment proposed
+
+**Director, please decide on [proposed amendment 1](R1_SPEC.md#proposed-amendment-1--searchable-panel-and-prefix-coverage)
+before R1 profiling.** Science confirmed the 710/231 reference, with
+23 specified fallbacks and a 687-key sensitivity analysis. Both private
+lists passed the published full hashes and membership checks. Four
+synthetic analysis tests pass including rejection of fallback drift.
+Ribeiro's fresh-process eligibility check is still in progress.
