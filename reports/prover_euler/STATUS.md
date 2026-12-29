@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-30 00:20 CET · Check-in 44: parent reference re-score (cached decoder, 2080 Ti) is identical to C1's; round-2 fine-tunes get PRO 6000 twins
+## 2026-12-30 00:15 CET · Check-in 44: parent reference re-score (cached decoder, 2080 Ti) is identical to C1's; round-2 fine-tunes get PRO 6000 twins
 
 - **Parent reference re-score** (miniF2F Valid 244, seed 41, B = 8, cached decoder, RTX 2080 Ti, W = 6; about 10 min per cell, 0 errors). Verified, by parent:
 
