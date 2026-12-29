@@ -2,6 +2,41 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 14:25 CET · Check-in 25: D2 rendering parity passed; post-pin slice built (9,047 pairs, 644 declarations); D2 / D3 scoring running
+
+Science spec 89d713a7 (frozen). Director: the parity check goes first, then proceed.
+
+- **Rendering parity at the pin** (director-approved, before any D2 score):
+  - The tracer is the dataset's own extraction recipe (v0.4 `REPRODUCE.md`, the v0.3.2 bytes). `prepare_repl.py` instruments REPL 7cd717a and its source-hash check passes. Each goal is rendered by `Meta.ppGoal`. The pairs rule is the original flag, a present tactic slice and no null goals.
+  - Two seeded train-partition files at `0c200c9` (238 + 82 pairs) were compared ordinal by ordinal with the v0.3.2 rows. **Profile 1 (`pp.unicode.fun`, `autoImplicit false`, `maxSynthPendingDepth 3`; the dataset's most common profile) gives 320 / 320 identical (goals and tactic).**
+  - Profile 0 (REPL defaults) differs in 61 of 320 goals, all of them `fun x =>` vs `↦`. **The slice is traced with profile 1.**
+  - Pairs index check: 1,160,027 rows, 0 misaligned, 0 identity mismatches against the dataset's identity rule.
+- **Post-pin slice** (Mathlib `e06742a`, same toolchain v4.37.0-rc2 and REPL; environment built through Slurm):
+  - Declaration dumps from the compiled environments: 485,160 theorem / instance constants at the pin and 486,841 at `e06742a`.
+  - Selection, applying spec rules 1–4 in order:
+
+    | Step | Declarations |
+    |---|---|
+    | Name already present at the pin | 483,542 dropped |
+    | Internal or without a source range | 1,579 dropped |
+    | No source keyword | 280 dropped |
+    | Name mismatch | 2 dropped |
+    | Not a tactic block | 713 dropped |
+    | Deprecated | 1 dropped |
+    | Move or rename (statement text seen at the pin) | 80 dropped |
+    | **Selected** | **644 declarations in 160 files** |
+
+  - Cost guard: the seeded 20-file pilot projected 0.58 core-h for all 160 files, so all were traced (no subsampling). All 160 traced OK.
+  - Pairs: 9,212 traced inside the selected declarations. **165 were identical to a v0.3.2 training pair and dropped; 9,047 remain, fewer than 20,000, so all are used.** That is 644 declarations in 160 files.
+  - D3-post has 644 states (one per declaration; fewer than 2,000 exist).
+- **D2-ref:** 20,000 occurrences drawn from 1,045,031 train-partition occurrences. **D3-train:** 2,000 states, at most one per file (5,300 train files). The pairs view has no declaration field, so one per file is used, which is stricter than one per declaration. Both use seed 20261229.
+- **Scoring** (one RTX 4090; 20 checkpoints, each with its hash logged):
+  - D2 NLL uses `prep.py`'s windowing in fp32. Padded batches match single forwards to within 6e-6 nats.
+  - D3 uses the C1 search decoder's settings unchanged: k = 8, T = 1, row 0 greedy, max 192, seed 41 per state.
+  - For speed, D3 decodes with a key/value cache that applies the frozen model's weights in the model's order. Its logits match the full forward to within 2e-5.
+  - The first checkpoint took 202 s for all four sets. Parse share (the driver's tactic parser at the pin) and the analysis are chained.
+- **Cost so far:** tracing ≈ 0.5 CPU core-h (cap 30); GPU ≈ 0.4 GPU-h including two aborted slow / OOM attempts, with a projection of ≈ 1.5 GPU-h total (cap 3).
+
 ## 2026-12-29 12:10 CET · Check-in 24: C1 diagnosis D0 (audit) and D1 (control vs parent) done; D2 / D3 wait for Science's frozen spec
 
 Director 093d7b06 (owner-approved D0–D3; D4 not authorized). C1b (director 592309be) waits for its prereg, so no C1b search or training. The C1 parents, code and archive are kept ready.

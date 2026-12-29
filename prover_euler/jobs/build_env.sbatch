@@ -20,6 +20,9 @@ case "$ENV" in
   train)   LEAN=v4.37.0-rc2
            MATHLIB=0c200c9b54fe785fbaeea52be8f47c60245788bc
            REPL=7cd717a51e67c03a812db605c9a3478b3c1d6bce ;;
+  post)    LEAN=v4.37.0-rc2      # C1 diagnosis D2 (Science spec 89d713a7): post-pin Mathlib, same toolchain + REPL
+           MATHLIB=e06742a856ec7fa2ad4378f30e32e500e9015b08
+           REPL=7cd717a51e67c03a812db605c9a3478b3c1d6bce ;;
   minif2f) LEAN=v4.24.0
            MINIF2F=5746b7d6c47855ce1294bed87329618ff7f1bc31
            REPL_TAG=v4.24.0 ;;
@@ -40,7 +43,7 @@ mkdir toolchain && tar --zstd -xf lean.tar.zst -C toolchain --strip-components=1
 export PATH="$W/toolchain/bin:$PATH" ELAN_HOME=/nonexistent
 lean --version | tee lean.version
 
-if [ "$ENV" = train ]; then
+if [ "$ENV" = train ] || [ "$ENV" = post ]; then
   fetch_rev https://github.com/leanprover-community/mathlib4.git mathlib4 "$MATHLIB"
   grep -q "$LEAN" mathlib4/lean-toolchain || { echo "toolchain mismatch: $(cat mathlib4/lean-toolchain)"; exit 4; }
   (cd mathlib4 && lake exe cache get && lake build Mathlib 2>&1 | tail -3)
