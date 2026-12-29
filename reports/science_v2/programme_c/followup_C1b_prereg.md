@@ -150,3 +150,42 @@ With the base update fixed, does expert iteration on the model's own verified pr
 ## 7. Later variant (stated, not frozen)
 
 A C1b variant on **out-of-sample statements**: Formalpedia's statement-only pool, in place of the in-sample training-split pool. It needs Plum's separate pool approval after v0.5 clears, and its own preregistration.
+
+## 8. Amendments
+
+### Amendment 1 (conditional decoder) — 29 December 2026, written before any C1b round-1 data
+
+**Source.** Director note `2026-12-29_kv_cache_decoder.md`, on Plum's request. Science recorded it while every L4 round-1 job was still queued (Prover-Euler check-in 30). The L1 measurement searches and the fine-tune code tests are not round-1 data: §5 already reports the L1 searches as unused.
+
+**Decoders.**
+- **F** is the frozen, uncached fp32 `EvalPolicy.sample`.
+- **K** is the KV-cached fp32 decoder that Prover-Euler builds under that note. K keeps everything else identical: sampling call and seed stream, k, T, row-0 greedy, the 192-token cap and EOS handling. The old path stays selectable by flag.
+- Lower precision (bf16/fp16) is not adopted in either case.
+
+**Condition P.** K passes check (c) of the director note exactly:
+- D8-42M s1 on `hwcmp50` (miniF2F Valid, seed 41) matches Zahedi's 50 outcomes on every item, in solved, expansion and verified;
+- R-LN-21M s1 on the same 50 targets matches the C1 Euler parent re-score on every item.
+
+The result goes in `reports/prover_euler/STATUS.md` with K's code hash. The time that counts is the commit time on `prover-euler`, and it must be **before T0**. T0 is the Slurm start time of the first C1b round-1 L4 search job (seeds 101–104).
+
+**Rule. The decision is taken once, at T0, and recorded in STATUS.**
+- **If P holds before T0, C1b uses K for every search:**
+  - round-1 and round-2 pool search;
+  - the 8 primary cells;
+  - round-1 cells, if they are scored;
+  - the reference row. The 4 parents are re-scored on miniF2F Valid at seed 41 and budget 8 with K, 976 searches. This replaces "no new scoring" in §4. The C1 Euler re-scores under F are then shown beside it, descriptively, as a decoder check.
+  - Queued jobs are switched to K before they start.
+- **Otherwise C1b uses F throughout,** as frozen, and K is never used in C1b. The queued jobs are not held for K.
+
+**Never mixed.**
+- Every C1b search record logs the decoder (F or K) and its code hash.
+- Science's report asserts that a single decoder covers all C1b search records.
+- A record made with the other decoder is discarded and re-run with the chosen one, on C1b's ledger.
+- Comparisons with C1 (which ran on F) are descriptive, unless C1b also ran on F.
+
+**Unchanged.**
+- **Cost rung:** L4 stays, whatever K's speed. The §5 projection is not recomputed. The 95% stop rule applies to measured spend.
+- **K's parent re-score** is charged to C1b's ledger. That is about 1.3 GPU-h at F's Valid rate, which brings L4's projected 44.2 GPU-h to about 45.5, inside the 47.7 limit. K's build and validation (≤ 4 GPU-h) are charged to the January Programme C allowance, not to C1b.
+- **NLL** (teacher-forced) and **D3** keep their frozen procedures. D3's own sampler is a measurement tool from the diagnosis spec. It is not the search decoder, and it does not change here.
+- **Endpoints, tests and the C2 gate** are unchanged.
+

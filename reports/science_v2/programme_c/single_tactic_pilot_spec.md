@@ -176,3 +176,8 @@ If G0's pooled share is below 0.5%, report and wait for the director, as §4 say
 - the tactic-timeout count against the baseline (6 for R-LN-21M s1, 15 for D8-42M s1).
 
 A pilot-versus-baseline discordant item that involves a timeout or a wall-time stop is flagged in the report.
+
+### Amendment 2 — 29 December 2026 · decoder (director `2026-12-29_kv_cache_decoder.md`)
+
+The pilot keeps the frozen, uncached fp32 decoder (`EvalPolicy.sample`, the old path), as §1 and §3 already require. It does not use the KV-cached decoder, even if that decoder passes parity.
+
