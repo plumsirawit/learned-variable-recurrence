@@ -24,4 +24,6 @@ These files run the two Lean services behind section 3 of the website: the tacti
   - limited to one hour.
   At most six sessions run at once (`LVR_PLAYGROUND_SESSIONS`). Set `LVR_LEANBOX` to the install directory.
 - The lean4web server listens on a Unix socket on the compute host. An outbound reverse SSH tunnel exposes it to the web server on `127.0.0.1:8014`. On the web server, the tunnel account may only forward that port.
-- `nginx-playground.conf` serves the built client and proxies the API and websocket. It allows two websocket sessions per visitor and six in total.
+- `nginx-playground.conf` serves the built client and proxies the API and websocket. It allows three websocket sessions per visitor and six in total. Applying settings restarts the editor, which briefly holds two connections.
+- Fonts in the playground: Fira Code 6.2 (SIL OFL 1.1) for the editor and goal panel, falling back to JuliaMono for Unicode coverage, and Fira Sans for the chrome. `lean4monaco`'s `dist/leanmonaco.js` also registers the two Fira Code files (`/playground/fonts/FiraCode-{Regular,Bold}.woff2`) with the infoview iframe.
+- The page must not declare a `color-scheme` meta tag. If its colour scheme differs from the infoview iframe's, browsers paint an opaque white backdrop behind the goal panel.
