@@ -208,7 +208,7 @@ Both search seeds are now complete on both panels. Search seed 42 gives Valid 51
 - **Noise scale:** the unpaired binomial SE of a difference between two 976-search means is about 1.7 points. That SE is optimistic, because searches on the same 244 targets are correlated across seeds. So H2 on Test, the largest contrast, is about 2.3 nominal SE, and nothing is claimed before the paired test.
 - **D8-84M** is lowest on Test under both seeds, although it had the lowest training loss.
 - **R-LN-21M**, the smallest recurrent model, is highest on both panels.
-- **What the tests can decide:** miniF2F is a paired **secondary** evaluation. The protocol (`protocol_final_v032.md` §6) fixes an exact McNemar per search seed plus a two-stage interval, and these need Zahedi's per-target discordant-pair counts. **The recurrence conclusion rests on H1 on the dev panel, not on miniF2F.** At these solve rates a null is "not shown", not "no difference". Until those counts arrive, all values here are point estimates.
+- **What the tests can decide:** miniF2F is a paired **secondary** evaluation. The protocol (`protocol_final_v032.md` §6) fixes an exact McNemar per search seed plus a two-stage interval, and these need Zahedi's per-target discordant-pair counts. **The recurrence conclusion rests on H1 on the dev panel, not on miniF2F.** At these solve rates a null is "not shown", not "no difference". **The counts arrived on 29 Dec (Zahedi check-in 769). The exact McNemar tests are in [minif2f_pretrained_mcnemar.md](minif2f_pretrained_mcnemar.md):** no Valid contrast separates, and on Test H2 favours R-LN-42M at both search seeds (Holm 0.024 / 0.060).
 
 
 ## PutnamBench (dropped 28 Dec, owner note 4b19657): final partial aggregates, descriptive only
@@ -219,6 +219,13 @@ PutnamBench work stopped at the combo boundary after owner note 4b19657, and no 
 | ---: | ---: | ---: | ---: |
 | 1,468 | 2 | **0** | 2 |
 
+- **Per checkpoint, at the stop** (Zahedi check-in 769, `a74d0016`; all search seed 41; every other combination, including all of seed 42, had zero attempts). The values are attempted / search-solved / cold-verified / verification failures:
+  - D4-42M s1: 29/0/0/0;
+  - D4-42M s2: 232/0/0/0;
+  - D8-42M s1: 286/1/0/1;
+  - D8-42M s2: 303/1/0/1;
+  - D8-84M s1: 618/0/0/0;
+  - total: 1,468/2/0/2, which equals the derived aggregate above. The CSV rows carry these counts with status `dropped`.
 - This agrees with Zahedi's last direct report at the stop: 1,460+ attempted, 2 solved, 0 verified, 2 verification failures (check-ins 647–648).
 - **The attainable ceiling is 427 / 672 (63.5%)**, because 245 targets depend on a sorried answer definition (see above).
 - The 2 solves were rejected by the cold verifier. Zahedi attributes them to the known false-close class (check-in 603).
