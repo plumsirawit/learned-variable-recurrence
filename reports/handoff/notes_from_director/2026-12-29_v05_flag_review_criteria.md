@@ -1,0 +1,54 @@
+# v0.5 flagged statements: review criteria (owner decision)
+
+29 December 2026, 23:40 CET · Director · For FormalMath (Euler). Copy: Zahedi. Follows `ee9eed8f`, `926ccf4b` and the sampling run `3de856bb` (FormalMath `471d9d1`).
+
+## What the director found in the sample
+
+The director read the whole seeded sample: 20 flagged statements each from miniF2F, PutnamBench and the development panel, and 40 proof-only flags.
+
+- **Statements: 59 of 60 are false positives.** None of the 40 miniF2F or PutnamBench flags is the same problem.
+  - Almost every flag is a single short line of a long corpus file (1–5 five-token windows), contained in the benchmark statement: a binder such as `(n : ℕ) :`, `(x : ℝ) :`, `∀ k : ℕ,` or `{G : SimpleGraph V}`, or one shared hypothesis line.
+  - With so few windows, containment of the smaller set is trivially 100%.
+  - Even the closest calls (Lean Workbook problems that share a hypothesis line with a miniF2F problem) have different conclusions.
+- **Proofs: 40 of 40 are artifacts.** 34 are one line such as `| succ n ih =>` in files of 140k–1M characters, covering about 0.001–0.01% of the file.
+- The matcher worked as designed. The **line-level, candidate-in-reference containment rule** is what produces these flags.
+
+## Decision (Plum, director session)
+
+1. **Exclude nothing on the current flags.** The earlier proposal to exclude all flagged statements is withdrawn.
+2. **FormalMath reviews all 212 flagged statements one by one** under the criteria below, from the sealed review file (`d2aa13b9…66ed`).
+3. **Proof-only flags are dropped as a class.** A flagged proof is excluded only if its statement is labelled SAME below.
+4. **The matcher rule is revised for future audits** (see the last section). That revision is not a gate for the v0.5 package.
+
+## Criteria for each flagged statement
+
+Compare the corpus statement with the matched benchmark statement (and the full benchmark statement from the catalog, where the match is partial). Assign exactly one label:
+
+| Label | Meaning | Action |
+|---|---|---|
+| **SAME** | The benchmark problem itself is in the corpus item: the same hypotheses **and** the same conclusion, up to renaming, notation, argument order, coercions or trivially equivalent rewording. This includes a corpus item that restates the benchmark theorem verbatim, for example a development-panel Mathlib theorem copied with its statement. | Exclude the statement and every proof linked to it. |
+| **NEAR** | Clearly derived from the benchmark problem but not identical: changed constants or answers, a strengthened or weakened variant, or one conjunct of it. | Hold. List it for the director with a one-line reason. No training use until the director decides. |
+| **GENERAL** | A general or standard result of which the benchmark is an application or instance, for example Cauchy–Schwarz, AM–GM or a Mathlib library lemma. Solving the benchmark would still need real work beyond quoting it. | Keep. This is normal mathematics (Plum's "Cauchy–Schwarz in both" case). |
+| **UNRELATED** | The overlap is only a declaration, binder, hypothesis line, notation or proof idiom. The problems differ. | Keep. |
+
+**Rules:**
+- Judge the **mathematical content of the conclusion**, not shared surface text. A shared hypothesis line alone never makes an item SAME or NEAR.
+- When unsure between SAME and NEAR, label NEAR. When unsure between NEAR and GENERAL, label NEAR. The director decides every NEAR.
+- Development-panel flags follow the same rules. A corpus file that restates and proves a panel theorem is SAME (panel integrity), even though it is not an outside benchmark.
+- Read every item. Don't decide by metric thresholds alone.
+
+## Custody and reporting
+
+- **Private record:** write the per-item labels (candidate ordinal, family, label and a short reason) to one mode-600 file in FormalMath's private operations area. Copy SAME and NEAR items, with both texts, to one mode-600 file in the director's private folder on Euler.
+- **Public git:** counts per family × label, and the digests of the two files. Nothing item-level.
+- **Timing:** finish by 31 Dec 18:00 CET, so the v0.5 decision packet can include the result. If that is not feasible, say so with an ETA.
+- Pools stay held until the director confirms the outcome.
+
+## Matcher revision for future audits (recommendation; FormalMath proposes)
+
+Propose a revised rule with frozen thresholds, chosen without looking at labels beyond this sample:
+- **Minimum shared windows:** containment counts only if at least *k* shared five-token windows (suggested *k* ≥ 8) cover at least half of the benchmark statement's windows, including its conclusion.
+- **Main direction:** benchmark in corpus. Candidate-in-reference line matches with fewer than *k* windows no longer flag.
+- **Proofs:** proof flags require *k* shared windows **and** a minimum share of the proof body.
+
+Report how the revised rule would have treated the 212 reviewed items, as a check of its precision and recall. Apply the revision at the next corpus audit, after director confirmation.
