@@ -418,7 +418,8 @@ def main():
     print(f"train {len(tr)} dev {len(dv)} vocab {len(vocab)} params {n_params}", flush=True)
     for st in range(1, steps + 1):
         for g in opt.param_groups:
-            g["lr"] = lr0 * min(1.0, st / wu) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * st / steps)))
+            g["lr"] = lr0 * min(1.0, st / wu) * (1.0 if sp.get("lr_const") else   # lr_const: opt-in (learning pilot 2)
+                                                 (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * st / steps))))
         if extra:
             ef = sp.get("extra_frac", 0.5)
             if sp.get("extra_epochs"):           # P2: each found pair seen ~extra_epochs times, capped at ef
@@ -432,6 +433,8 @@ def main():
         # Memory guard (swart, 20 Dec): deep sampled r (up to 2*rbar) OOMs a 0.3 VRAM share. Split the batch into
         # micro-batches with a whole-batch token-sum normalisation, so the gradient equals the full-batch one.
         nmb = 1 if PTR else max(1, math.ceil(m.block_apps() / sp.get("apps_per_mb", 8)))
+        if sp.get("mb_sort") and not PTR:        # learning pilots (29 Dec), opt-in: same batch, same whole-batch-normalised
+            nmb = max(nmb, int(sp["mb_sort"]))   # gradient; micro-batches are length-sorted contiguous slices (less padding)
         if nmb == 1:
             with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
                 if PTR:
@@ -441,7 +444,11 @@ def main():
                     loss = F.cross_entropy(m(ids).float().view(-1, len(vocab) + 4), tgt.view(-1), ignore_index=-100)
             loss.backward()
         else:
-            chunks = [exs[i::nmb] for i in range(nmb)]
+            if sp.get("mb_sort"):
+                srt = sorted(exs, key=lambda e: len(e[0])); cs = math.ceil(len(srt) / nmb)
+                chunks = [srt[i * cs:(i + 1) * cs] for i in range(nmb) if srt[i * cs:(i + 1) * cs]]
+            else:
+                chunks = [exs[i::nmb] for i in range(nmb)]
             bts = [batchify(c, dev) for c in chunks]
             ntot = sum(int((t != -100).sum()) for _, t in bts); lsum = 0.0
             for ids, tgt in bts:
