@@ -2,6 +2,20 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 22:55 CET · Check-in 40: the claim-once race works; fine-tune code test passed; round 1 near done
+
+- **Race:** 4 of the queued 4090 round-1 jobs started at about 22:47.
+  - 2 found all of their pieces already claimed and exited without searching.
+  - 2 claimed the free pieces of their shard (D8-42M s1: 2 + 4 pieces; D8-42M s2: 2 pieces) and are searching them.
+  - The 2080 Ti tasks for those pieces exited without searching (`CLAIM_TAKEN`). No piece has been searched twice.
+  - GPUs in use: at most 14.
+- **Round 1:** 22 of 48 pieces done, the rest running or claimed.
+- **Fine-tune code test passed** on C1's round-1 pairs as a stand-in, kept apart from C1b:
+  - The student ran both lrs, chose lr 3e-6 at update 7 by C1b-val NLL (1.30385 vs the parent's 1.30374) and wrote its checkpoint.
+  - The control trained to the same 7 updates and wrote its checkpoint.
+  - Wall time: 147 s and 12 s.
+- **Next:** when all 48 pieces are done, a completeness check (1,808 searches per parent), then the self pairs per parent (keep targets verified in 1–3 of 4), then the round-1 fine-tunes on the 4090s.
+
 ## 2026-12-29 22:45 CET · Check-in 39: `hwcmp50` on RTX 2080 Ti with the cached decoder: 50 / 50 (descriptive check)
 
 - **`hwcmp50`** (D8-42M s1, miniF2F Valid, seed 41, B = 8, cached decoder, one RTX 2080 Ti, W = 6): per-item outcomes (solved, expansion, verified) **match 50 / 50**:
