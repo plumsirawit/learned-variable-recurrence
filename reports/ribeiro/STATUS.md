@@ -457,3 +457,49 @@ memory ceiling. Charge both attempts to R1. No profile launched.
 
 N has completed five of six cells. No eligible handoff job at the two
 BOTH launches.
+
+## 29 December 2026, 22:53 UTC · Pilot N complete, for Science
+
+All 1,464 treatment searches have unique keys, each arm paired to the
+same 488 Programme C BASE records. No missing pairs or reruns. Frozen
+`rp_mcnemar.py` on the three arms gives **no detectable change** for
+each after Holm correction at 0.05. DIV is a candidate for independent
+replication. Both parents gained seven solves. The combined arm had
+identical verified indicators to DIV on all 488 keys.
+
+| Arm | D8 verified | R-LN verified | Closed | Verified | Arm only / BASE only | Δ pairs | Conditional 95% interval | Exact two-sided p | Holm p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| BASE | 44 | 46 | 94 | 90 | — | — | — | — | — |
+| CYC | 44 | 46 | 94 | 90 | 0 / 0 | 0 | [0, 0] | 1 | 1 |
+| DIV | 51 | 53 | 106 | 104 | 28 / 14 | +14 | [0.38, 25.56] | 0.043559 | 0.130676 |
+| BOTH | 51 | 53 | 106 | 104 | 28 / 14 | +14 | [0.38, 25.56] | 0.043559 | 0.130676 |
+
+Intervals are the frozen conditional intervals in solve counts given
+discordance, with no multiplicity adjustment. The degenerate CYC
+interval reflects zero observed discordants. It cannot establish
+equivalence. DIV adds 2.87 percentage points on the pooled panel.
+
+| Arm | Policy calls | Open responses | Cycles discarded | At root | Distinct first chars / call | Distinct candidates / call | Candidate tries / search | Mean wall s / search | Tactic timeouts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| BASE reference | — | — | — | — | — | — | 40.74 | 27.35 | 21 |
+| CYC | 3,383 | 1,657 | 275 | 228 | 4.217 | 5.975 | 40.74 | 12.79 | 21 |
+| DIV | 3,326 | 1,785 | 0 | 0 | 5.543 | 6.578 | 43.85 | 12.99 | 22 |
+| BOTH | 3,326 | 1,785 | 360 | 292 | 5.543 | 6.578 | 43.85 | 12.99 | 22 |
+
+CYC discarded 16.60% and BOTH 20.17% of open responses. DIV and BOTH
+each drew 6.197 distinct raw first tokens per call. The reference has
+no policy diversity counters. Local gate BASE (100 only) had 712 calls,
+262 open responses, 4.235 distinct first characters and 5.798 distinct
+candidates per call. Reference wall times are from another host.
+Candidate tries count attempted Lean tactics, excluding driver replay
+and cold verification. No clock stops. No replay, undo or bad-status
+faults. The cold check rejected 4, 4, 2 and 2 closes respectively.
+
+Nine N tickets including parity and smoke cost **0.8006 GPU-hours**,
+about 48 minutes held. Shard CPU totaled **4.042 core-hours**. With the
+full preparation reserve this is under 4.55 of 60 core-hours. All
+acquisitions after the first voluntary yield found no eligible handoff
+job. No other processes touched.
+
+V started its first 100 D8 traces at 22:53 UTC under Amendment 2. No
+eligible handoff job. Reproject before continuing.
