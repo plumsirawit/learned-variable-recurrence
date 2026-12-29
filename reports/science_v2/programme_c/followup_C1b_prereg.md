@@ -1,6 +1,6 @@
-# Follow-up C1b: second expert-iteration attempt (preregistration; DRAFT, not frozen)
+# Follow-up C1b: second expert-iteration attempt (preregistration, FROZEN 2026-12-29 15:53 CET)
 
-**Status:** draft by Science (swart), 29 December 2026. It is frozen only after D2 and D3 report, with §0 filled in, and before any C1b search or training. Until then nothing here may run.
+**Status:** frozen 2026-12-29 15:53 CET by Science (swart), after D2 and D3 reported (Euler check-in 26, `297a77df`) and before any C1b search or training. Drafted at `a104008b`. The only changes since the draft are the filled-in §0 and the exact budget in §5. Diagnosis report: `followup_C1_diagnosis_report.md`.
 
 **Authority:**
 - director `592309be` (owner approval: "yes you can go ahead with the attempt");
@@ -13,10 +13,17 @@
 
 - **D0:** no re-heat, since pass 4 ended at the 3e-5 floor. The control's replay loss falls below the parent's late pass-4 level in 4 of 4 parents (memorization reading).
 - **D1:** control r2 against parent 29 / 51, two-sided p = 0.018.
-- **D2:** to be filled in at freeze.
-- **D3:** to be filled in at freeze.
+- **D2: memorization signature.** On the post-pin slice, control r2 − parent is +0.074 nats/token [90% +0.069, +0.079], 4 of 4 parents. On the train reference it is −0.0051, so unseen loss rises while in-sample loss falls.
+  - The rise grows from round 1 to round 2 in both arms.
+  - The student is less damaged than the control (−0.009).
+  - D8 parents are hurt about 3.5× more than R-LN parents.
+- **D3: "sharper" not met** (2 of 4 parents, both D8), and no parse drop. The decoder therefore stays unchanged.
 
-**Consequence, fixed now:** no C1b student continues training on the 1.16M replay stream. Each round restarts from the pretrained parent.
+**Consequences, fixed now:**
+- No C1b student continues training on the 1.16M replay stream. Each round restarts from the pretrained parent.
+- Update counts are small (≤ 4 epochs over the self pairs), and both lr values are below C1's 3e-5.
+- The stopping point and lr are chosen on held-out post-pin NLL (C1b-val), so a student cannot drift far from the parent's unseen-data loss without that being visible.
+- The decoder is unchanged (D3).
 
 ## 1. Question
 
@@ -98,8 +105,8 @@ With the base update fixed, does expert iteration on the model's own verified pr
 
 ## 5. Budget and cost-only rule
 
-**Budget:** the C1 remainder, i.e. 80 GPU-h and 600 consumed core-h minus C1 (28.3 GPU-h, 203 core-h) minus D0–D3. That is about 50 GPU-h and about 395 core-h before D0–D3; D0–D3 are expected to use under 2 GPU-h and 1 core-h.
-- The exact remainder is recorded at freeze.
+**Budget:** the C1 remainder: 80 GPU-h and 600 consumed core-h, minus C1 (28.3 GPU-h, 203 core-h), minus D0–D3 (about 1.5 GPU-h; about 6.5 core-h for tracing, dumps and environment builds). That leaves **50.2 GPU-h and 390.5 consumed core-h**.
+- The open-weight pilot runs under its own approval and is not counted here.
 - Stop at the next boundary if consumed CPU passes 95% of the remainder or GPU passes 95%.
 - Anything beyond goes back to Plum.
 

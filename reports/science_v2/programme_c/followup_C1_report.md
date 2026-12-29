@@ -77,6 +77,8 @@
 
 **Cost (final, check-in 23, from Slurm accounting):** about 28.3 GPU-h and about 203 consumed (about 359 allocated) CPU core-h, against 76 GPU-h and 570 consumed core-h. This replaces check-in 22's running figure of about 30.5 GPU-h and 192 core-h, which was taken while jobs were still running.
 
+**Diagnosis outcome (D0–D3, approved and run 29 December):** see `followup_C1_diagnosis_report.md`. The cause is over-training on the already-fit replay stream: a memorization signature on post-pin Mathlib, no re-heat, and no decoding effect.
+
 ## Proposed diagnosis of the fine-tune drop (non-benchmark signals only; nothing run, nothing selected on miniF2F)
 
 **The difficulty.** The v0.3.2 fits trained on all 1,160,027 published pair occurrences, including the historical dev and test partitions, for 4 passes (Amendment A). So **no in-distribution held-out slice exists** for these 12 models. Any NLL "held-out" check has to use genuinely new Lean data or measure in-sample behaviour.
