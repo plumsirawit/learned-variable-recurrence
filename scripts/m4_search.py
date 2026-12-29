@@ -24,6 +24,16 @@ import tempfile
 import time
 from pathlib import Path
 
+import os as _os
+if _os.environ.get("LVR_CUDA_BLOCKING") == "1":     # Programme S (29 Dec): opt-in, default off. Blocking CUDA sync so
+    import ctypes, glob as _glob                     # many shards waiting on one GPU sleep instead of spin; set before
+    for _lib in _glob.glob(str(Path(sys.prefix) / "lib/python3*/site-packages/nvidia/cu*/lib/libcudart.so*")):   # any
+        try:                                         # CUDA context exists. Results are unchanged (scheduling only).
+            ctypes.CDLL(_lib).cudaSetDeviceFlags(4)  # cudaDeviceScheduleBlockingSync
+            break
+        except OSError:
+            pass
+
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO)); sys.path.insert(0, str(REPO / "scripts"))
 from lvr.lean_repl import ENV, LEAN, Repl  # noqa: E402

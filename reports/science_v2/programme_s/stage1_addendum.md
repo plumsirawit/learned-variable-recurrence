@@ -126,3 +126,39 @@ Plum, in the Science session: "Increase the cap to 12 GPU-hours if needed."
 - **Caps now:** stage 1 ≤ 12 GPU-h. Stage 2 stays ≤ 6 GPU-h, so the Programme S GPU total becomes ≤ 18 GPU-h. The CPU cap stays at 130 core-h (director c2b30a39).
 - **Stop rule:** unchanged apart from the number. The chain stops at a checkpoint boundary, labelled "reduced", if CPU projects past 130 core-h or stage-1 GPU past 12 GPU-h.
 - **Mechanics:** the running chain had already parsed its 10 GPU-h rule. A waiter relaunches the chain with the 12 GPU-h rule if it stops at the checkpoint-1 boundary. Completed checkpoints are skipped, and no outcome is read or changed by the relaunch.
+
+## 9. Checkpoint-1 CPU overrun, stop at the boundary, and a CPU fix (2026-12-29 03:45 CET)
+
+**What happened.** Checkpoint 1 (B-samp s1; 4 arms × 2 sample seeds × 710 theorems; 40 concurrent shards) completed with all 5,680 searches ok. It used **84.7 core-h** (systemd-accounted) and 2.37 GPU-h. That is about 53 core-s per search, against 23.6 core-s in the 4-shard calibration (§3). Projected over 3 checkpoints, the total is about 260 core-h, above the 130 core-h cap. **Per director c2b30a39, stage 1 stopped at the checkpoint-1 boundary.** No checkpoint-1 outcome has been read.
+
+**Cause and fix (outcome-blind).** The extra CPU was spin-waiting: 40 processes, each with default OpenMP/MKL thread pools and CUDA's default spin synchronisation. I tested this on **training-split theorems** (not dev): S3 at L = 160, 8 units × 5 shards as in stage 1, B-samp s1, a 7-minute measurement window after a 2-minute warm-up.
+
+| Config | Cores busy | Searches in window | core-s / search |
+|---|---:|---:|---:|
+| A: as run in checkpoint 1 | 40.2 | 293 | 57.6 |
+| B: `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LVR_CUDA_BLOCKING=1` | 10.3 | 292 | **14.8** |
+
+B has the same throughput at about a quarter of the CPU. `LVR_CUDA_BLOCKING=1` is a new opt-in switch in `scripts/m4_search.py` (default off) that sets `cudaDeviceScheduleBlockingSync` before torch initialises CUDA.
+
+**Determinism check.** All 366 theorem-unit searches finished under both A and B. They have identical solved flags, identical proofs and identical Lean-call counts (366 of 366). The fix does not change search outcomes.
+
+**CPU accounting with the fix.**
+
+| Item | core-h |
+|---|---:|
+| Used before checkpoint 1 (stage 0, calibration, mechanics, smoke) | 5.8 |
+| Checkpoint 1 | 84.7 |
+| CPU-fix test (estimate) | 7.6 |
+| **Used so far** | **98.1** |
+| Checkpoint 2 with fix (710 × 8 × 14.8 s) | ≈ 23.4 |
+| Checkpoint 3 with fix | ≈ 23.4 |
+| **Projected total** | **≈ 145** |
+
+Checkpoint 2 alone would bring the total to about 121.5 core-h, which is within 130. The full design needs about 145.
+
+**Request.** It went to the director and Plum in `reports/handoff/notes_from_science/2026-12-29_progS_cpu_cap.md`. Either:
+- (a) raise the Programme S CPU cap from 130 to 155 core-h, so the full 3-checkpoint design runs with the fix; or
+- (b) keep 130, run checkpoint 2 with the fix, and stop at the checkpoint-2 boundary labelled "reduced" (2 of 3 checkpoints); or
+- (c) keep the checkpoint-1-only "reduced" verdict.
+
+GPU stays within 12 GPU-h under all three options (projected ≈ 8.0). Nothing runs until the director or Plum answers.
