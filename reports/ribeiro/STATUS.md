@@ -207,3 +207,27 @@ V/N retain priority. The discussion drafts remain as submitted.
   packing support.
 
 No R1 or R2 execution has started. No January extension is assumed.
+
+## 29 December 2026, 22:05 UTC · Handoff and R2a schema
+
+The shared V/N parity gate started at 22:03 UTC under the GPU lock. One
+empty-context handoff attempt observed voluntary yield at 2.2 seconds.
+No signals. No R1 training or profiling.
+
+**R2a.** The [pinned v0.4 card](https://huggingface.co/datasets/plumsirawit/LVR-FormalMath-v0.4/blob/462fc86c91cbda13000023d2bdb4488a1f81a96b/README.md)
+defines the goal list as the pre-state. I checked the Parquet footer of
+the first raw shard. Its nine fields cover file and ordinal, goals,
+tactic, start and end, original, kind and historical split. There is no
+successor or focus map. This corroborates Science's assessment. Zero
+occurrences sampled, under 0.02 core-hours for setup and schema inspection.
+Exact human transitions require reconstruction and replay. The audit
+denominator will include failed reconstructions. R2b remains deferred.
+
+**Private staging request for Science via Director.** Please supply the
+exact historical ALL train and dev views, 433-character vocabulary,
+710-theorem panel and original selection inputs, with full hashes, source
+and split commitments including the file membership for the NLL probes.
+The published Pilot 1 table gives abbreviated digests. Please also stage
+the eligible training leaf occurrence index with source spans and pinned
+reconstruction metadata if available for R2a. Use the agreed private
+exchange. Keep all item data and private routes out of public replies.
