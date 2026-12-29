@@ -19,7 +19,9 @@ PARENT="$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt"
 OUT="$C/$OUTTAG/r${ROUND}_${KIND}_$CKPT.pt"
 EX=()
 if [ "$KIND" = student ]; then EX=(--self-pairs "${PAIRS:-$C/pairs_r${ROUND}_$CKPT.jsonl}")
-else EX=(--select "$C/$OUTTAG/r${ROUND}_student_$CKPT.pt.select.json"); fi
+else EX=(--select "$C/$OUTTAG/r${ROUND}_student_$CKPT.pt.select.json")
+  [ -f "${EX[1]}" ] || { echo "NO_STUDENT_SELECTION ${EX[1]##*/}"; exit 4; }; fi
+echo "DEVICE_FT $(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"
 echo "C1BFT ckpt=$CKPT seed=$S kind=$KIND round=$ROUND parent_sha=$(sha256sum "$PARENT" | cut -c1-16)"
 mkdir -p "$TMPDIR/cand"
 "$PE_PY" -I "$PE_CODE/pe_c1b_finetune.py" --repo "$PE_ROOT/work/repo" --prep "$PE_ROOT/work/anc12/prep_full" \

@@ -50,10 +50,17 @@ json.dump({"device":sys.argv[4],"of":len(z),"done":len(e),"match":m},open(sys.ar
 pe_gate(){
   local dev; dev=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1); echo "DEVICE $dev job=${SLURM_JOB_ID:-}"
   case "$dev" in *4090*) ;; *) if [ "${PE_HWGATE:-0}" = 1 ]; then pe_hwparity "$dev" || { echo "HWPARITY_FAIL $dev"; exit 1; }; fi ;; esac
+  # C1b fine-tune twins (4090 / PRO 6000, addendum 7959be43): one race per (round, kind, parent), derived here so
+  # already-queued jobs take part too.
+  if [ -z "${RACE:-}" ] && [ "${SLURM_JOB_NAME:-}" = pe-c1bft ] && [ "${OUTTAG:-ckpt}" = ckpt ]; then
+    RACE="c1bft_r${ROUND}_${KIND}_${CKPT}"
+  fi
   if [ -n "${RACE:-}" ]; then
     mkdir -p "$PE_ROOT/work/locks"
     mkdir "$PE_ROOT/work/locks/$RACE" 2>/dev/null || { echo "RACE_LOST $RACE"; exit 0; }
     echo "${SLURM_JOB_ID:-} $dev" > "$PE_ROOT/work/locks/$RACE/owner"
+    PE_RACE_LOCK="$PE_ROOT/work/locks/$RACE"
+    trap 'rc=$?; if [ $rc -ne 0 ]; then rm -rf "$PE_RACE_LOCK"; echo "RACE_RELEASED rc=$rc"; fi' EXIT   # a failed winner frees the twin
   fi
 }
 

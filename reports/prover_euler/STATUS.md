@@ -2,6 +2,38 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 23:15 CET · Check-in 41: C1b round 1 complete; 619 self pairs; fine-tunes queued as 4090 / PRO 6000 twins
+
+**Round 1 search** (rung L4: B = 8, A = 4, seeds 101–104, cached decoder).
+- 48 pieces: 2080 Ti pieces plus the parts claimed by 3 RTX 4090 race jobs.
+- **Completeness check:** 1,808 / 1,808 searches per parent, 0 missing, 0 duplicated.
+
+| | D8-42M s1 | D8-42M s2 | R-LN-21M s1 | R-LN-21M s2 |
+|---|---|---|---|---|
+| Verified searches (of 1,808) | 576 | 595 | 333 | 354 |
+| Closed but failed cold verification | 86 | 84 | 147 | 159 |
+| Targets verified at least once (of 452) | 174 | 176 | 116 | 128 |
+| Kept targets (verified in 1–3 of 4) | 61 | 58 | 65 | 76 |
+| Dropped: 0 / 4 verified | 278 | 276 | 336 | 324 |
+| Dropped: 4 / 4 verified | 113 | 118 | 51 | 52 |
+| Verified proofs used | 124 | 123 | 129 | 146 |
+| **Self pairs (after deduplication)** | **145** | **154** | **144** | **176** |
+| of which only from non-final branches | 18 | 20 | 13 | 15 |
+| Stated-proposition steps | 2 | 6 | 0 | 0 |
+
+- **Total 619 pairs, so the "insufficient signal" stop rule (< 100) is not triggered.** C1's round 1 had 268.
+- Every verified proof's path was found intact in its recorded transitions.
+- R-LN-21M's cold-verification failures are higher (29–31% of closes, against 13% for D8-42M). The cold check rejects these closes, and they contribute no pairs.
+- **Cost so far** (C1b ledger, all jobs since the freeze, including the CPU decoder smoke tests): **8.8 GPU-h, 60 consumed core-h** of 50.2 / 390.5.
+
+**Fine-tunes** (addendum `7959be43`):
+- The 4 student jobs and 4 matched controls are queued as **claim-once twins**: on RTX 4090 (submitted earlier) and on RTX PRO 6000 (`cuda13pr.4h`).
+- The race is per (round, kind, parent): the first twin to start takes the lock and the other exits. A twin that fails releases its lock, so the other can still run.
+- Each control waits for both student twins to end and then needs the student's saved selection.
+- The device is logged for every fine-tune. One device class per round is preferred; if a round mixes classes, I report it.
+- If the first PRO 6000 fine-tune hits an environment or hardware fault, I cancel the PRO 6000 twins and the 4090s carry on.
+- The round-end CPU job finished in 9 s (shrinking it is moot). The 7 held 4090 round-1 pool jobs were redundant and are **cancelled**. Round 2 will use new jobs with the round-1 students.
+
 ## 2026-12-29 22:55 CET · Check-in 40: the claim-once race works; fine-tune code test passed; round 1 near done
 
 - **Race:** 4 of the queued 4090 round-1 jobs started at about 22:47.
