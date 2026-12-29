@@ -1,0 +1,34 @@
+{
+ "env_self_check": true,
+ "equivalence_max_abs_diff_T3": 0.0,
+ "equivalence_max_abs_diff_T1_T6": 0.0,
+ "nonzero_g_changes_output": 0.251549631357193,
+ "gradcheck_float64": true,
+ "params": {
+  "D8": 3562376,
+  "D4": 1782920,
+  "RLN": 1783304,
+  "E": 1849352
+ },
+ "train_flops_fwd_bwd_bs256_n12": {
+  "D8": 139357913088,
+  "D4": 69689868288,
+  "RLN": 139357913088,
+  "E": 145095720960
+ },
+ "block_apps": {
+  "D8": 8,
+  "D4": 4,
+  "RLN": 8,
+  "E": 8
+ },
+ "ratios": {
+  "RLN_vs_D8_flops": 1.0,
+  "E_vs_D8_flops": 1.0411731759241885,
+  "RLN_vs_D4_params": 1.000215377021964,
+  "E_vs_D4_params": 1.0372602247997667,
+  "D8_vs_RLN_params": 1.9976268768533014,
+  "D4_vs_D8_flops": 0.5000783001392473
+ },
+ "matched_within_5pct": true
+}

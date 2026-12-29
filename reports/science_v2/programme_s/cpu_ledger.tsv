@@ -8,3 +8,4 @@ date	item	cpu_core_h	note
 2026-12-29 03:48	item D sample construction (CPU only)	0.003	systemd 12.4 core-s; counts toward item D 30 core-h cap, not Programme S
 2026-12-29 06:31	stage-1 checkpoint 2 (B-samp s2; 4 arms x 2 seeds x 710; env fix)	34.49	systemd-accounted; GPU lock 2.41 h
 2026-12-29 08:55	stage-1 checkpoint 3 (B-samp s3; 4 arms x 2 seeds x 710; env fix)	33.82	systemd-accounted; GPU lock 2.38 h
+2026-12-29 10:20	stage-2 preparation (macro scans, env/model tests, CPU smokes, pools and eval sets; CPU only)	0.6	estimate from /usr/bin/time user times (scans ~0.3 h single core; pools 3 x 131 s + eval 95 s; tests and smokes ~0.1)
