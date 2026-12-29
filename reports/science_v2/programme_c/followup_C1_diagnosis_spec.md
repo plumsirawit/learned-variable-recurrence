@@ -125,3 +125,35 @@
   - D2 flat with D3 sharper: decoding is the cause.
   - Anything else: reported as mixed.
 - **Decision use:** no recipe changes on these results without a new preregistration. C1b (director `592309be`) is preregistered after D0 and D2 report. Its lr and update count are chosen on D2's post-pin NLL, never on miniF2F.
+
+## Amendment 1 (2026-12-29 13:52 CET, before any D2 or D3 score; after Euler check-in 24, `1f42fed2`)
+
+**A1 · Rendering parity (required before any D2 score).**
+
+Euler reports that its tracer, `scripts/trace_mathlib.py`, takes goals from the REPL's `allTactics` pretty-printing. The v0.3.2 rows were rendered by `Meta.ppGoal` at width 120 in the training driver. A rendering mismatch would shift NLL for every checkpoint, independently of generalization. So, before D2:
+1. Trace 2 pre-pin files at `0c200c9b` with the D2 pipeline. The files are drawn with seed 20261229 from historical-train files that hold ≥ 20 v0.3.2 rows.
+2. Compare the rendered goal string, after the 1,200-character window, with the v0.3.2 row for the same (declaration, tactic step).
+3. **Criterion:** ≥ 99% exact identity, and the same tactic strings.
+4. If it falls short, switch D2 to the driver's `ppGoal` rendering (or fix the tracer) and repeat.
+5. Report the identity rate. All of this is inside the 30 core-h tracing cap.
+
+D2-ref uses the stored v0.3.2 rows directly, so it needs no parity step.
+
+**A2 · D0 windows.** The parent fit logs hold only single-batch losses every 500 steps, so the windows in §D0 (control last 200 updates against parent last 2,000) cannot be formed exactly. Science accepts Euler's windows instead: the parent's logged losses over the second half of pass 4, against the mean of the control's logged 100-step means. The ≥ 2% relative threshold and the reading are unchanged.
+
+**Recorded from check-in 24** (D0 and D1 need no slice). Science checked these, but they are not yet reported. The C1 diagnosis report will carry them, together with D2 and D3.
+
+**D0:**
+- The pass-4 final lr is 3e-5 for all 4 parents, which is the cosine floor. It is above 1.5e-5, so **no re-heat**.
+- Control r2 replay loss against the parent's late pass-4 level, relative: −21%, −29%, −2.7% and −16%. All 4 are beyond −2%, so this **meets the memorization reading**.
+
+**D1:**
+
+| pooled b / c against the parent | two-sided exact McNemar |
+|---|---|
+| control r1: 39 / 50 | p = 0.29 |
+| **control r2: 29 / 51** | **p = 0.018** |
+| student r1: 37 / 45 | p = 0.44 |
+| student r2: 33 / 50 | p = 0.078 |
+
+Per parent and pooled, these reproduce the recorded cells. For example, control r2 = 174 − 51 + 29 = 152.
