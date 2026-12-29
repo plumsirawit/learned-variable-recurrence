@@ -1,0 +1,62 @@
+{
+ "attempted": 1000,
+ "verified": 8,
+ "yield": 0.008,
+ "yield_wilson95": [
+  0.004059147003819634,
+  0.01570652120518864
+ ],
+ "failures": {
+  "forbidden_tokens": 89,
+  "lt2_have": 390,
+  "no_code_block_hit_cap": 264,
+  "statement_changed": 79,
+  "empty_body": 8,
+  "lean_other": 131,
+  "lean_type_mismatch": 22,
+  "sorry_warning": 9
+ },
+ "hit_cap": 473,
+ "gen_tokens_total": 3034208,
+ "gen_tokens_median": 3630,
+ "lemmas": {
+  "total": 17,
+  "per_rewrite_dist": {
+   "2": 7,
+   "3": 1
+  },
+  "stmt_chars_median": 35,
+  "stmt_chars_p90": 89,
+  "share_fit_192_as_have": 1.0,
+  "share_distinct_from_conclusion": 0.7647058823529411,
+  "share_distinct_from_each_other": 0.8823529411764706
+ },
+ "triviality": {
+  "lemmas_checked": 17,
+  "trivial": 3,
+  "share_trivial": 0.17647058823529413,
+  "share_nontrivial": 0.8235294117647058,
+  "mean_share_trivial_per_rewrite": 0.1875,
+  "rewrites_all_trivial": 0
+ },
+ "overlap_hindsight": {
+  "teacher_T_matching": 0.058823529411764705,
+  "hindsight_recovered": 0.05555555555555555,
+  "hindsight_candidates": 18
+ },
+ "overlap_human_stated": {
+  "teacher_T_matching": 0.17647058823529413,
+  "human_recovered": 0.375,
+  "human_stated": 8
+ },
+ "proof_length": {
+  "orig_top_steps_median": 3,
+  "rewrite_top_steps_median": 3,
+  "mean_change": 0.125
+ },
+ "gate_GD": {
+  "yield_ge_30": false,
+  "nontrivial_ge_50": true,
+  "pass": false
+ }
+}

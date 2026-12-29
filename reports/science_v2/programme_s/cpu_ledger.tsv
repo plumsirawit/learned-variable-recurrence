@@ -12,3 +12,4 @@ date	item	cpu_core_h	note
 2026-12-29 12:54	stage-2 calibration (D8xs0 + Exs1, seed 1; GPU ticket 0.049 h)	0.08	systemd-accounted 102 s + 177 s
 2026-12-29 16:17	stage-2 main (36 cells; GPU ticket 0.407 h)	1.38	systemd-accounted, sum of 36 units
 2026-12-29 16:30	stage-2 post-hoc subgoal diagnostic (CPU)	0.004	13 s user
+2026-12-29	item D (sample, tests, generation est., verification)	10.7	itemD_report.md; generation CPU estimated (~1 core x 9.9 h), verification systemd-accounted 0.15
