@@ -2,6 +2,17 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 00:30 CET · Check-in 46: package for Ribeiro's re-fit (director `eff80233`)
+
+- **Path:** `/cluster/project/math/spongnakintr/lvr-prover/c1b_union_pairs_for_ribeiro.tar`
+- **SHA256:** `3f3250b52858b903ca3a34106fe91a49d1503a71bc3159d172a65d77192a4296` (2.78 GB, 60 entries, with an internal `SHA256SUMS`).
+- **Contents:**
+  - the union pairs per parent;
+  - the replay materials (encoding, rows, index and the order rule);
+  - the exclusion lists;
+  - the fine-tune config and code references.
+- The replay rows cover every split (train 1,045,031, dev 55,849, test 59,147, in 5,832 files), so the exclusion list covers all of their files plus the 512 pool targets' files.
+
 ## 2026-12-30 00:15 CET · Check-in 45: RTX 3090 third twins in for the round-2 fine-tunes (Addendum 2, `b9be801b`)
 
 - **Twins:** each round-2 fine-tune (4 students, 4 controls) now has 3 claim-once twins: RTX 4090, RTX PRO 6000 and **RTX 3090** (`gpuhe`, bf16). Same code and selection rule.
