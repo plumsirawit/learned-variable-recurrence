@@ -2,7 +2,7 @@
 
 **28 December 2026 · Evaluation authorized.** [Scoring order](../../handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md) · [Verified checkpoints](v032_training_table.md) · [Per-seed results](v032_pretrained_evaluation.csv)
 
-**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-29 01:48 wave 1 is complete: 24 of 48 miniF2F cells (all 12 Valid and all 12 Test at seed 41). Wave 2 (seed 42) is in progress: 32 of 48 cells complete.** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
+**Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. At 2026-12-29 02:09 wave 1 is complete: 24 of 48 miniF2F cells (all 12 Valid and all 12 Test at seed 41). Wave 2 (seed 42) is in progress: 33 of 48 cells complete.** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
 
 ## Protocol record (Science)
 
@@ -51,6 +51,7 @@ Fixed before any outcome was reported. These apply identically to all 72 cells.
 | 2026-12-29 01:28 | Zahedi check-in 662 (3ee1e52) | Cell 30 complete: G4-42M s1 Valid seed 42, 39/244 verified (16.0%), @1/2/4/8 = 20/25/33/39, 45 solved, 6 verification failures, 9 tactic timeouts, 0 infrastructure errors, wall 2681 s. |
 | 2026-12-29 01:48 | Zahedi check-in 664 (45520ed) | Cell 31 complete: D8-84M s2 Valid seed 42, 42/244 verified (17.2%), @1/2/4/8 = 18/25/32/42, 47 solved, 5 verification failures, 8 tactic timeouts, 0 infrastructure errors, wall 3916 s. |
 | 2026-12-29 01:48 | Zahedi check-in 664 (45520ed) | Cell 32 complete: G4-42M s2 Valid seed 42, 44/244 verified (18.0%), @1/2/4/8 = 20/26/35/44, 50 solved, 6 verification failures, 2 tactic timeouts, 0 infrastructure errors, wall 2613 s. |
+| 2026-12-29 02:09 | Zahedi check-in 666 (092f740) | Cell 33 complete: R-LN-21M s2 Valid seed 42, 40/244 verified (16.4%), @1/2/4/8 = 15/26/33/40, 40 solved, 0 verification failures, 11 tactic timeouts, 0 infrastructure errors, wall 2610 s. |
 
 ## Preliminary results · Search seed 41
 
@@ -167,7 +168,7 @@ Completed cells only, out of 244 at eight expansions. Valid and Test are never p
 | D8-42M | 1 | 42 (17.2%) [b973bd4] | — |
 | D8-42M | 2 | 44 (18.0%) [b973bd4] | — |
 | R-LN-21M | 1 | — | — |
-| R-LN-21M | 2 | — | — |
+| R-LN-21M | 2 | 40 (16.4%) [092f740] | — |
 | R-LN-42M | 1 | — | — |
 | R-LN-42M | 2 | — | — |
 | D4-42M | 1 | 39 (16.0%) [b64fbd7] | — |
@@ -189,6 +190,7 @@ Completed cells only, out of 244 at eight expansions. Valid and Test are never p
 | G4-42M | 1 | miniF2F Valid | 20 / 25 / 33 / 39 | 45 | 6 | 9 | 0 | 2681 |
 | D8-84M | 2 | miniF2F Valid | 18 / 25 / 32 / 42 | 47 | 5 | 8 | 0 | 3916 |
 | G4-42M | 2 | miniF2F Valid | 20 / 26 / 35 / 44 | 50 | 6 | 2 | 0 | 2613 |
+| R-LN-21M | 2 | miniF2F Valid | 15 / 26 / 33 / 40 | 40 | 0 | 11 | 0 | 2610 |
 <!-- seed42-k -->
 
 ## PutnamBench: dropped by owner decision (28 December, director 4b19657)
