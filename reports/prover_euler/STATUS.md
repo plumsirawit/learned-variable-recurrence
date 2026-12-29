@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-29 22:50 CET · Check-in 38: round 1 running on RTX 2080 Ti pieces; measured rate about 4× better than projected
+## 2026-12-29 22:40 CET · Check-in 38: round 1 running on RTX 2080 Ti pieces; measured rate about 4× better than projected
 
 - **Submitted at 22:31:**
   - the 48-piece round-1 array (throttled to 11 at once);
