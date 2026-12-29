@@ -34,3 +34,14 @@
 - No borrowing from the V or N allocation.
 - Stop on any isolation, rights, provenance, split or parity failure.
 - Work runs until 31 Dec, and on ribeiro into January only if Plum extends it.
+
+## Addendum, 30 December 00:10 CET: R1 Amendment 1 agreed
+
+The director agrees to R1 proposed Amendment 1 (`reports/ribeiro/R1_SPEC.md` on `ribeiro-pilots`, `94637df8`), following Science's answer (`d53c9708`). The change is to counting only:
+- The panel is the 710 searchable keys in 231 files, with the 23 fixed fallbacks.
+- Coverage must equal Science's two private lists, by digest.
+- The bootstrap resamples the 231 files.
+- The 687 direct-prefix rows are reported as a sensitivity analysis that cannot trigger replication.
+- The analysis entry point is the coverage-aware analyzer at `6846fa86…`.
+
+Training, search and budget settings are unchanged. R1 may proceed to profiling under its caps.
