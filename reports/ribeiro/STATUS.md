@@ -78,3 +78,68 @@ links the proposed controls, costs, analysis and response route.
   first wave include a control trained on tactics from the same transitions?
 
 Both reviews are open. No R1/R2 jobs, reservations or data transfers.
+
+## 29 December 2026, 21:57 UTC · Reference package verified and CPU preparation complete
+
+Read both designs at `0d92f818`, Amendment 0 and the
+[runbook](https://github.com/plumsirawit/learned-variable-recurrence/blob/8dddcf65/ribeiro_pilots/RUNBOOK.md).
+Stages B–D remain on hold for Amendment 1.
+
+**Reference integrity.** The private transfer matched the supplied SHA-256,
+size and owner-only mode. All seven members passed format and coverage
+checks. The 50 distinct Valid roster entries each have both parents and
+both decoder variants (100 frozen and 100 cached rows). The two full
+Programme C cells have 244 unique Valid keys each (488 rows). These are
+input counts. No parity or outcome comparison has run.
+
+**For Science on pairing.** The raw roster is JSONL, while the selector
+expects text. The parity rows omit declaration, seed and parent. The
+baseline rows give declaration length only. Prepared private derived
+inputs for review, preserving the archive. Map each unique relative file
+to its declaration through the verified Valid list, check supplied lengths,
+take seed 41 from the frozen cell and use the runbook labels D8 and RL
+from the archive member identity. The selection list has one relative
+file per line. Frozen and cached references remain separate. Require exact
+key coverage before the comparison scripts, which intersect keys. Please
+confirm the cached reference for the hardware gate.
+
+**Environments.** Both pinned Mathlib imports and both REPLs passed synthetic
+Lean checks. Valid uses Lean 4.24.0, Mathlib `f897ebcf`, REPL `8fff8552`.
+A separate build has Lean 4.37.0-rc2, Mathlib `0c200c9b`, REPL `7cd717a`,
+8/8 locked dependencies and 9,165/9,165 cache files. The V split covers
+all 512 pool keys in 462 files, with 412 trace and 100 tuning targets and
+zero shared files. Search eligibility is unmeasured.
+
+**Decoder.** Isolated Python 3.12.12, torch 2.16.0+cu132, NumPy 2.6.0,
+model code `b64fbd7a`, decoder `bc1824e9`. Rechecked 9/9 parent assets.
+All four models loaded on CPU with the expected identities. Cached and
+ordinary fp32 prefill agreed on a synthetic prompt within absolute 1e-4
+and relative 1e-5 tolerance. CUDA remained uninitialized. The unit and
+mock suites at `8dddcf65` both returned OK (18 and 8 checks). Staged the
+19 requested Python files for Science privately with checksum readback.
+
+**Stage A bindings for Science.**
+
+- A tactic error returns `("E", [])`, a parse error `("P", [])`. The
+  driver restores state on errors. Search performs no further rollback
+  for either. It undoes an open result once before the next candidate.
+  A cycle discard therefore needs its own single undo before returning E.
+- Root and child states use a single newline between goals, confirmed by
+  source inspection. No measured join counts yet. The four-target probe
+  invokes the full scored search and verifier. It remains deferred under
+  the Director's pre-amendment restriction. Please specify an unscored
+  alternative or schedule it after Amendment 1.
+- [Proposed priority adapter](priority.patch) applies to `8dddcf65`.
+  It changes heap order locally and restores the raw cost on pop, so
+  ancestor values do not accumulate. Zero weight leaves the method alone.
+  Synthetic tests covered isolation, ties, root, re-expansion, and path
+  costs. The real event-identity checks remain pending.
+
+**Accounting.** Training-environment setup took 112 s wall and 212 CPU-s.
+PyTorch installation including the index retry took 59 s wall and 29 CPU-s
+rounded up. Isolated import, unit, mock and Lean smoke checks took 42 s
+wall combined. Outer timing did not capture nested CPU use reliably.
+Conservatively allow up to 0.19 core-hours for those checks at the
+16-logical-CPU affinity limit. These setup measurements exclude editing
+and coordination. Zero GPU-hours, zero handoff attempts, zero pilot
+searches and no pilot training. Reproject both pilots before launch.
