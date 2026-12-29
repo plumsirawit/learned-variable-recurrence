@@ -230,3 +230,36 @@ The result goes in `reports/prover_euler/STATUS.md` with K's code hash. The time
 
 The cost rung stays L4. The single-tactic pilot keeps F.
 
+### Amendment 1c (cached decoder now) — 29 December 2026 19:38 CET, written before any C1b round-1 data
+
+**Source.** Owner decision, recorded in director note `2026-12-29_c1b_cached_decoder_now.md`. **It replaces Amendment 1b's hold and tolerance rule**, and with it Amendment 1's condition P. Amendment 1's definitions of F and K, the logging of the decoder and its hash, and "never mixed" all still apply.
+
+**Decoder: K, the KV-cached fp32 decoder at `bc1824e9`, `--decoder cached`, from the start.** It covers every C1b search:
+- round-1 and round-2 pool search;
+- the evaluation of fine-tuned students and controls: the 8 primary cells, and round-1 cells if scored;
+- a **re-score of the parent reference row** (4 parents, miniF2F Valid, seed 41, budget 8, 976 searches, on C1b's ledger).
+
+Fine-tune selection on C1b-val, the C1b-report NLL and D3 are teacher-forced or use their own frozen procedures, so no search decoder is involved in them. The rung stays L4. Lower precision is not adopted.
+
+**Guard (the only gate).** Before any C1b job starts, the running CPU smoke must show for R-LN-21M what it showed for D8-42M:
+- maximum |Δ logit| ≤ 1e-3 against F;
+- identical sampled candidates.
+
+If the guard fails **before any C1b job starts**, the jobs are cancelled and resubmitted with F, and C1b runs on F throughout.
+If the jobs start first, they continue on K. The smoke result, pass or fail, then goes into the report's limitations.
+
+**Validation, descriptive only.** It runs in parallel on zahedi and never gates C1b:
+- (c) the 50 `hwcmp50` targets with K, for D8-42M s1 and R-LN-21M s1, at miniF2F Valid, seed 41 and budget 8, compared per item with zahedi's own baseline cells (solved, expansion, verified);
+- (d) one timed search with F against K.
+
+**Limitation (stated now; it goes into the report).**
+1. **K was adopted before GPU parity was shown.**
+2. **The primary endpoint is internally consistent.** Δ (student r2 − control r2), the McNemar test, the ≥ 3-of-4 rule and the C2 gate compare arms that are all scored with K. The parent reference is also re-scored with K.
+3. **Comparability with C1, with the Programme C cells and with the C1 Euler parent re-scores rests on the zahedi validation.** C1b's absolute verified counts are reported as **not comparable with C1** if, on the 50 validation targets:
+   - the verified count under K differs from the baseline by **more than 3 for either model**, or
+   - the validation finds a **code fault** in K.
+
+   In those cases cross-experiment numbers appear only with that label. The within-C1b comparison stands as above.
+4. **A code fault qualifies point 2.** If the fault means K does not sample the trained model's distribution, the report states that point 2's comparison is between arms under a perturbed sampler.
+5. **The report records:** the guard result, the start time of the first C1b job relative to the guard, and the validation aggregates.
+
