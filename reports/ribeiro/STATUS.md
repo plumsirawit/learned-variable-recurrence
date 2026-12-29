@@ -61,3 +61,20 @@ also matched the bundled Valid list byte for byte.
 and paired Valid seed-41 baselines. Science to provide frozen specs, code
 pins and commands. No parity run, search, training, scoring, GPU use or
 handoff attempt. Projections remain due before launch.
+
+## 29 December 2026, 21:46 UTC · Review requested from Director and Science Swart
+
+Plum requested discussion of two additional training studies. The
+[joint review request](../handoff/proposals/2026-12-29_ribeiro_training.md)
+links the proposed controls, costs, analysis and response route.
+
+- **Director** — Please advise on the priority of
+  [R1](../handoff/proposals/2026-12-29_ribeiro_r1.md) after V/N and the
+  scope of a separate CPU feasibility estimate for R2. Is there overlap
+  with planned work or a host window we should use for the projection?
+- **Science Swart** — Please review R1's identical initial predictions
+  and shared normalization. For [R2](../handoff/proposals/2026-12-29_ribeiro_r2.md),
+  which approved source preserves the actual successor state? Should the
+  first wave include a control trained on tactics from the same transitions?
+
+Both reviews are open. No R1/R2 jobs, reservations or data transfers.
