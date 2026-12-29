@@ -162,3 +162,22 @@ Checkpoint 2 alone would bring the total to about 121.5 core-h, which is within 
 - (c) keep the checkpoint-1-only "reduced" verdict.
 
 GPU stays within 12 GPU-h under all three options (projected ≈ 8.0). Nothing runs until the director or Plum answers.
+
+## 10. CPU cap 155 core-h and the execution-environment change from checkpoint 2 (director 970793d8, 2026-12-29 04:00 CET)
+
+**Decision:** option (a). The Programme S CPU cap rises from 130 to **155 core-h**, and stage 1 runs the full design (4 arms × 3 checkpoints × 2 seeds). GPU caps are unchanged: stage 1 ≤ 12 GPU-h.
+
+**Execution environment.**
+- **From checkpoint 2 on,** every search process runs with `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LVR_CUDA_BLOCKING=1`. These are set in each run unit's `run.sh`.
+- **Checkpoint 1 ran without them,** with the default thread pools and CUDA spin synchronisation.
+- **Identity test (§9):** on training-split theorems, outputs were identical on all 366 searches common to both configurations (solved flags, proofs and Lean-call counts). CPU fell from 57.6 to 14.8 core-s per search at equal throughput.
+- **Nothing else changes:** no arm, cap, seed, clock, tactic limit, panel or checkpoint changes. The change is to the execution environment only.
+
+**Stop rule at the checkpoint-2 boundary** (outcome-blind; `chain3.sh`). Stop and report to the director if any of these holds:
+- checkpoint 2's systemd-accounted CPU exceeds **30 core-h** (projection 23.4);
+- the projected total exceeds **155 core-h**, where the projection counts checkpoint 3 at checkpoint 2's measured cost;
+- projected stage-1 GPU exceeds 12 GPU-h.
+
+**Accounting basis.**
+- CPU, 98.1 core-h so far: 13.4 core-h before and around checkpoint 1 (stage 0, calibration, mechanics, smoke, CPU-fix test), plus 84.7 for checkpoint 1.
+- GPU, 3.57 GPU-h so far: 0.9 pre-stage lock time, plus 2.37 for checkpoint 1, plus 0.30 for the CPU-fix test.
