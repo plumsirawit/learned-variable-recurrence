@@ -133,6 +133,26 @@ def first_tactic_col(r, src_lines):
     return indent(src_lines[r["decl_line"] - 1]) + 2
 
 
+BYLINE = {}  # key -> new-file line of the substituted `by` (set by build; read in trivial mode, same thread)
+
+
+def attached_start(L, decl_line):
+    """First line of the declaration including directly attached `@[...]` attribute lines and a `/-- ... -/` docstring."""
+    d0 = decl_line
+    while d0 > 1:
+        t = L[d0 - 2].strip()
+        if t.startswith("@["):
+            d0 -= 1; continue
+        if t.endswith("-/"):
+            k = d0 - 2
+            while k >= 0 and "/-" not in L[k]:
+                k -= 1
+            if k >= 0:
+                d0 = k + 1; continue
+        break
+    return d0
+
+
 def build(file, items):
     """items: list of (key, sample_row, body_lines). Returns (text, {key: (start_line, end_line)}) 1-based, new file."""
     src = open(f"{MATHLIB}/{file}", encoding="utf-8").read()
@@ -147,11 +167,14 @@ def build(file, items):
         assert src[a:a + 2] == "by" and pos <= a
         pre = src[pos:a]
         line += pre.count("\n")
-        start = line - (r["by_start"][0] - r["decl_line"])
+        d0 = attached_start(L, r["decl_line"])           # include attributes / docstring: Lean reports e.g.
+        by_line = line                                   # `declaration uses sorry` at the attribute line
+        start = line - (r["by_start"][0] - d0)
         new = "by\n" + "\n".join(reindent(body, first_tactic_col(r, L)))
         pieces += [pre, new]
         line += new.count("\n")
         regions[key] = (start, line)
+        BYLINE[key] = by_line
         pos = b
     pieces.append(src[pos:])
     return "".join(pieces), regions
@@ -270,10 +293,10 @@ def main():
             auto = auto_for(avail)
             its = [(i, r, [l.replace("{AUTO}", auto) for l in b], lem) for i, r, b, lem in its]
             text, regions = build(f, [(x[0], x[1], x[2]) for x in its])
+            by_lines = {k: BYLINE[k] for k in regions}
             sub = {}
             for i, r, b, lem in its:
-                s0, _ = regions[i]
-                body_first = s0 + (r["by_start"][0] - r["decl_line"]) + 1  # line after `by`
+                body_first = by_lines[i] + 1                 # line after the substituted `by`
                 for kk, ls, le in lem:
                     sub[(i, kk)] = (body_first + ls, body_first + le)
             out, rc, dt = compile_text(text)
