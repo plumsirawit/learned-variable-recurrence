@@ -91,3 +91,40 @@ Frozen before any 16- or 32-expansion outcome exists for any panel, and before a
   - stop wherever the budget or the 31 Dec 23:55 CET window runs out, at a recorded boundary;
   - before each step, Zahedi reports the projected CPU-h from the previous step's measured rate. If a step's projection exceeds the remaining budget, it runs checkpoint by checkpoint in roster order until the budget is reached. Completed cells are reported, and the rest are reported as not run.
 - Everything else in this preregistration is unchanged.
+
+## Amendment 2 (2026-12-29 19:12 CET): resource amendment, caps only (owner decision, director `2026-12-29_zahedi_budget_raise.md`)
+
+This changes resources only. Science records it after step 1 had started. Nothing here depends on any follow-up A outcome.
+
+**New caps:**
+
+| Limit | Old (Amendment 1 / 8925c12 §A) | New |
+|---|---:|---:|
+| Follow-up A CPU-hours, all four steps | 150 | **400** |
+| Follow-up A card-hours, all four steps | 40 | **200** |
+| zahedi CPU guard total (`track_d2/cpu_budget.py` LIMIT) | 550 | **700** |
+
+The guard total covers:
+- Programme C (about 270 h, closed);
+- follow-up A (≤ 400 h);
+- the single-tactic pilot, under its own unchanged cap of 20 core-h.
+
+**Unchanged:**
+- **Order:** step 1 Valid seed 41, step 2 Valid seed 42, step 3 Test seed 41, step 4 Test seed 42. Each step runs only after the previous one is reported.
+- **What is re-run,** F1 on every re-run, the F2 checks (Valid and Test), the endpoints, H1–H5, C3, the discordant counts, and never pooling Valid with Test.
+- **Harness and decoder:** the frozen decoder, and no batched decoding.
+
+**Projection rule (as in Amendment 1, with the new caps).**
+- Before each step launches, Zahedi pushes to Git a fresh projection of that step's CPU-h and card-h, from the previous step's measured rate.
+- If a step's projection exceeds the remaining budget, it runs checkpoint by checkpoint in roster order until the budget runs out.
+
+**Stop:** 31 December 23:55 CET at a recorded boundary, with no new dispatch from 23:45.
+
+**Reporting.**
+- Completed cells are reported.
+- A partial cell or step is reported as partial, with its attempted counts.
+- Anything not started is reported as not run.
+- A contrast is computed only over cells completed for both of its arms in the same panel and seed.
+
+**Cards.** Workers may use cards that yield through the voluntary handoff, sized to the free cards and cores, within the 128-CPU host ceiling and the per-worker taskset rules. If a card is taken back, the step continues on the remaining cards. Card placement never changes a count. The F1 and F2 checks guard decoder fidelity on every card.
+
