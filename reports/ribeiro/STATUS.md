@@ -529,3 +529,18 @@ scenario (750 trace, 672 tuning, 488 Valid, 32 smoke), head allowance
 and preparation project to 1.10 GPU-hours and 6.72 core-hours. Even
 reserving 100 more attempts adds only 0.042 GPU-hours and 0.269
 core-hours at this rate. Retain the full grid under the 10 and 60 caps.
+
+## 29 December 2026, 22:59 UTC · Exact R1 panel parity
+
+The corrected CPU-only v2 eligibility check finished all 245 files with
+zero setup errors or restarts. Of 800 candidate keys, 90 lacked an
+eligible state. The other **710/710 keys in 231 files** equal Science's
+reference exactly. All **23/23 fallback keys in 20 files** also match.
+The direct-prefix sensitivity set has 687 keys in 225 files. Both
+full reference digests matched. No policy loaded, no searches or scores.
+
+The five fresh-process shards took 1,003.659 seconds, 4,848.622 CPU
+seconds and 28.3 GiB peak. Including the discarded attempt, two-file
+precheck, synthetic tests, data checks and setup, conservatively carry
+1.55 core-hours into any profile projection. R1 GPU cost remains zero.
+Await Director agreement on the published panel amendment.
