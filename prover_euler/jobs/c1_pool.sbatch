@@ -1,7 +1,8 @@
 #!/bin/bash
 # C1 pool search: one parent x a slot range of the final C1 pool x several attempt seeds, one RTX 4090,
 # W parallel searches, training env (Lean v4.37.0-rc2 / Mathlib 0c200c9). Frozen harness unchanged.
-#   sbatch --export=ALL,PE_ROOT,PE_CODE,CKPT=<dir>,TAG=<tag>,SEEDS=101,102,103,104,SLOTS=0:32 c1_pool.sbatch
+#   sbatch --export=ALL,PE_ROOT,PE_CODE,CKPT=<dir>,TAG=<tag>,SEEDS=101:102:103:104,SLOTS=0:32 c1_pool.sbatch
+# SEEDS uses ":" because sbatch --export splits on commas (a comma list silently keeps only the first seed).
 #SBATCH -A ls_math
 #SBATCH --job-name=pe-c1pool
 #SBATCH --gpus=rtx_4090:1
@@ -10,7 +11,8 @@
 #SBATCH --tmp=40g
 #SBATCH --time=08:00:00
 source "$PE_CODE/jobs/pe_common.sh"
-: "${CKPT:?}" "${TAG:?}" "${SEEDS:?}" "${SLOTS:?}"; W=${W:-8}
+: "${CKPT:?}" "${TAG:?}" "${SEEDS:?}" "${SLOTS:?}"; W=${W:-8}; SEEDS=${SEEDS//:/,}
+echo "C1POOL ckpt=$CKPT seeds=$SEEDS slots=$SLOTS W=$W"
 TARGETS=${TARGETS:-$PE_ROOT/work/c1/c1_targets_final.jsonl}
 pe_py; pe_train
 OUT="$PE_ROOT/work/results/$TAG"; mkdir -p "$OUT"

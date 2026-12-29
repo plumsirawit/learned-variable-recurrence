@@ -2,6 +2,26 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 04:40 CET · Check-in 13: C1 first phase seed slip fixed and rerun; pilot smoke passed on RTX 4090; main pilot submitted on Pro 6000
+
+- **C1 round 1 first phase, submission error (mine), now fixed:**
+  - The four 04:07 jobs ran **only seed 101** (32 slots × 1 seed, about 300 s each). `sbatch --export` splits on commas, so `SEEDS=101,102,103,104` kept only `101`.
+  - The seed-101 results are valid as they stand, because each search depends only on its own seed.
+  - Seeds 102–104 for slots 0–31 were submitted at 04:33 for all four parents, into separate result files, so nothing is overwritten. Three were running at once.
+  - `c1_pool.sbatch` now takes `SEEDS=101:102:103:104` and prints the parsed seeds.
+  - The Amendment 1 cost projection will use all 128 searches per parent once these finish. No search beyond slot 31 runs before it is recorded.
+- **Pilot smoke test: passed on an RTX 4090** (bf16, settings unchanged). 3 / 3 searches done, 2 closed in search, **1 verified**.
+  - The other closed proof failed cold verification for a real reason. Inside `theorem Commute.div_add_div` the tactic `div_add_div …` resolves to the theorem itself, through the auto-opened `Commute` namespace. The search-time REPL accepts this self-reference; the cold full-file check correctly rejects it with "fail to show termination".
+  - So it is not a wrapper fault: the verifier did its job. It also explains the first smoke run's single cold-verification failure.
+  - Generation: 2,973 tokens in 20.6 s of generation time, **≈ 144 tokens/s** on the 4090. Longest prompt 117 tokens, no truncation, no token-limit hits.
+  - The redundant Pro 6000 smoke submission was cancelled.
+- **Main pilot** (BFS-Prover-V2-7B, miniF2F Valid 244, seed 41, bf16, no quantization, 4-h window):
+  - submitted on an **RTX Pro 6000**, the fastest type available. Slurm's test estimate is about 05:21.
+  - H100 is not offered to us. A100-80GB is estimated at 30 Dec 06:36.
+  - If the job has not started by about 10:30, 6 h after the smoke passed, it moves to an RTX 4090.
+  - Device and tokens/s will be recorded.
+- **Parent re-scoring** (4 × Valid 244, seed 41): 3 cells finished, the last is running. Aggregates follow when all 4 are done.
+
 ## 2026-12-29 04:15 CET · Check-in 12: C1 round 1 running (4 parents); website demo solved 7 / 16
 
 - **Website demo: solved 7 / 16** (verified). Output: `reports/prover_euler/demo/demo_search.json`.
