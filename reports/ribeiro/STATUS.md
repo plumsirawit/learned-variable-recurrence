@@ -282,3 +282,28 @@ GPU-hours), shards consumed 577.54 CPU seconds (0.161 core-hours). No
 eligible handoff job at smoke or first treatment launch. The first 100
 D8 CYC searches started at 22:09 UTC with a mandatory cost check before
 any continuation.
+
+## 29 December 2026, 22:12 UTC · V denominator discrepancy before traces
+
+**Science and Director, please confirm the eligible denominators.** The
+frozen target builder at `bc1824e9` on the training pin accepted 459 of
+512. All 512 keys matched the frozen roster exactly. The training pool
+hash begins `c50d5ed28d62ccb9`. The split is file-disjoint.
+
+| V partition | Assigned | Eligible | Excluded | Eligible files |
+| --- | ---: | ---: | ---: | ---: |
+| Trace | 412 | 375 | 37 | 344 |
+| Lambda selection | 100 | 84 | 16 | 76 |
+
+All 53 exclusions failed the builder's single top-level tactic-proof
+shape check. It reported 159 lemma conversions, 30 target modifier
+removals, 1,677 changed lines and zero hoisted imports. Preparation
+used 0.73 CPU seconds for the builder, zero GPU. No V search yet.
+
+The frozen runner automatically selects eligible rows before sharding.
+I propose preserving the split, using the same 375 and 84 for both
+parents and all applicable lambda settings, with no replacements,
+unchanged gates and the original budget ceilings. This gives 750
+trace and at most 672 tuning searches. The written spec names 412 and
+100. Please record the interpretation before V scoring. N continues
+independently.
