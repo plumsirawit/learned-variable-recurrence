@@ -324,3 +324,14 @@ from its existing keys and run the other five cells in order. Each cell
 has its own lock, a 1,300-second ceiling and eight isolated shards. Stop
 on a failed cell, incomplete coverage or a budget breach. No automatic
 successor to a different pilot.
+
+## 29 December 2026, 22:18 UTC · R2a sampling freeze
+
+[Audit protocol](R2A_AUDIT.md) frozen before drawing any occurrence.
+The synthetic replay initially rejected a context where the declaration
+was already visible. Using the pre-command environment gave exact matches
+on all three synthetic steps including two focused closes. The release
+metadata check found 699 files interior to train-only groups in both
+views. Restrict the audit to that frame and avoid full-pool extrapolation.
+No training labels admitted. D8 CYC has completed 244/244 and R-LN CYC
+has started. No eligible handoff job at either acquisition.
