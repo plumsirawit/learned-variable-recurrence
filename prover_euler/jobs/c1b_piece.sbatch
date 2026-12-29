@@ -6,7 +6,7 @@
 #SBATCH --job-name=pe-c1bpc
 #SBATCH --gpus=rtx_2080_ti:1
 #SBATCH --cpus-per-task=6
-#SBATCH --mem-per-cpu=4g
+#SBATCH --mem-per-cpu=5g
 #SBATCH --tmp=25g
 #SBATCH --time=04:00:00
 source "$PE_CODE/jobs/pe_common.sh"

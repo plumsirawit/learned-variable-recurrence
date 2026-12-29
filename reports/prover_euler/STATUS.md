@@ -2,6 +2,31 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 22:50 CET · Check-in 38: round 1 running on RTX 2080 Ti pieces; measured rate about 4× better than projected
+
+- **Submitted at 22:31:**
+  - the 48-piece round-1 array (throttled to 11 at once);
+  - the `hwcmp50` descriptive check on a 2080 Ti, which is still queued.
+- **Placement:** the first 2080 Ti pieces started within a minute and 11 were running by 22:45. The 5 4090 race jobs are still queued, and the 7 4090 jobs without an estimate are held.
+- **First 6 pieces finished**, each with 152 / 152 searches and 0 search errors:
+  - 6.4–7.8 min per piece, about 1 min of that unpacking the environment;
+  - ≈ 0.114 GPU-h and ≈ 0.62 consumed core-h per piece, so **≈ 0.00075 GPU-h and ≈ 0.0041 core-h per search**. That is 3× below my 0.0022 GPU-h assumption and below C1's 4090 rate of 0.00236.
+  - The cached decoder removes most of the generation time: median wall per search is 15.7 s, against 60 s for the frozen decoder in C1.
+  - Peak GPU memory is 3.4–4.2 GB of 11 GB.
+  - Peak host memory was 23.3–23.6 GiB of the 24 GiB requested. To give headroom, the pending tasks were raised to 5 GB per core (30 GB).
+- **Re-projection with the measured rate:**
+
+  | Item | GPU-h | Consumed core-h |
+  |---|---|---|
+  | Pool, both rounds (14,464 searches) | ≈ 10.8 | ≈ 59 |
+  | Scoring 8 cells + 4 parent re-scores (2,928 searches) | ≈ 2.2 | ≈ 12 |
+  | Fine-tunes + NLL | ≈ 4.1 | ≈ 5 |
+  | Spent before round 1 | 3.43 | 31.2 |
+  | **Total** | **≈ 20.5** | **≈ 107** |
+
+  That is well inside the 95% limits of 47.7 GPU-h and 371 core-h.
+- Round 1 should finish at about 23:30 if 2080 Ti slots keep turning over.
+
 ## 2026-12-29 22:30 CET · Check-in 37: C1b search moves to RTX 2080 Ti pieces (Amendment 1d); shape, projection and claim mechanism, posted before submitting
 
 Director note `2026-12-29_c1b_rtx2080ti_offload.md` (`9d5a4c2c`). It supersedes the L40S hedge of check-in 36, which is dropped.
