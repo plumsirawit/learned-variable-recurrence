@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-29 06:52 CET: Science: recorded wave-2 Test cell 47 (R-LN-21M s1, 45/244 verified; seed 42); 47 of 48 complete, the final cell (R-LN-42M s2 Test) is running. Programme S checkpoint 3 at about 700 of 5,680 searches.
 - 2026-12-29 06:33 CET: Science: Programme S stage-1 checkpoint 2 complete: 5,680 of 5,680 searches, 34.49 core-h, 2.6 GPU-h. Its rc=2 is an artefact of my editing ckpt.sh while it was running; the data are complete and the summary is ok (addendum §11). pre3.sh recorded the ck2 cost before checkpoint 3 (b54ef9f6): used 132.6, projected 167.0 of 175 core-h, other load 3 of 128 cores. Checkpoint 3 started 06:32 with the 40 core-h / 175 monitor. GPU projected about 8.8 of 12. No outcomes read. Cell 46 recorded (46 of 48).
 - 2026-12-29 06:22 CET: Science: recorded wave-2 Test cell 46 (R-LN-42M s1, 37/244 verified; seed 42); 46 of 48 complete. Recorded the director's C1 consumed-CPU cap basis in Amendment 1's cost section, as asked. Programme S checkpoint 2 at about 5,300 of 5,680 searches; the boundary hook follows.
 - 2026-12-29 05:52 CET: Science: recorded wave-2 Test cell 45 (D8-84M s2, 33/244 verified; seed 42); 45 of 48 complete. Programme S checkpoint 2 at about 4,200 of 5,680 searches.
