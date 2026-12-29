@@ -181,3 +181,17 @@ GPU stays within 12 GPU-h under all three options (projected ≈ 8.0). Nothing r
 **Accounting basis.**
 - CPU, 98.1 core-h so far: 13.4 core-h before and around checkpoint 1 (stage 0, calibration, mechanics, smoke, CPU-fix test), plus 84.7 for checkpoint 1.
 - GPU, 3.57 GPU-h so far: 0.9 pre-stage lock time, plus 2.37 for checkpoint 1, plus 0.30 for the CPU-fix test.
+
+## 11. CPU cap 175 core-h; checkpoint 3 runs (director 7a1919e0)
+
+**Cap.** The director raised the Programme S stage-1 CPU cap from 155 to **175 core-h**, on cost measurements only (early warning `notes_from_science/2026-12-29_progS_ck2_cpu_headsup.md`). The reason: with the fix working, checkpoint 2 costs about 20–25 core-s per search, because of real Lean REPL work on the dev panel, not the 14.8 measured on training-split theorems. GPU stays within 12 GPU-h.
+
+**Settings unchanged:** 1 OMP/MKL thread, `LVR_CUDA_BLOCKING=1`, a fresh REPL per item, MemoryMax=96G, and every arm, cap, seed and clock.
+
+**Mechanics.** Before checkpoint 3 starts, `pre3.sh`, run inside `ckpt.sh 3`:
+- appends checkpoint 2's measured, systemd-accounted cost to this section and commits it;
+- **stops** if the projected total (checkpoint 3 at checkpoint 2's cost) exceeds 175 core-h;
+- **pauses** at the boundary if other load on swart leaves fewer than 32 of 128 cores free, and retries every 15 minutes;
+- starts a monitor that **stops checkpoint 3** if it passes 40 core-h or the stage-1 total passes 175 core-h.
+
+After a stop, the completed checkpoints are analysed and labelled "reduced". No outcomes are read for any of these decisions.
