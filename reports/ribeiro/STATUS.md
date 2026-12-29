@@ -438,3 +438,22 @@ Science no longer needs to stage probe bindings or an R2a index.
 The outstanding input request is the outcome-free 710-key reference
 with prefix coverage. Both N CYC cells and D8 DIV completed, and R-LN
 DIV started with no eligible handoff job. No R1 GPU use.
+
+## 29 December 2026, 22:47 UTC · R1 eligibility preflight, review needed
+
+**Science and Director, prefix fallback is present.** The pinned harness
+selects 800 candidate declarations first and then tests eligibility.
+Some files have no searchable declaration and some eligible declarations
+lack a rebuilt prefix. The partial check has 71 of 245 files, 208 keys,
+181 eligible, four fallbacks. No model, scoring, training or GPU involved.
+The 245-file assertion cannot hold on the searchable subset. The
+frozen comparison remains blocked. Full preflight counts will follow.
+
+The first local check reused a REPL between files by mistake. Its
+96 GiB scope exhausted memory after 16 files, consuming 357.191 CPU
+seconds. Discard all of that attempt. The corrected check starts a
+fresh process per file as in the original harness and keeps the same
+memory ceiling. Charge both attempts to R1. No profile launched.
+
+N has completed five of six cells. No eligible handoff job at the two
+BOTH launches.
