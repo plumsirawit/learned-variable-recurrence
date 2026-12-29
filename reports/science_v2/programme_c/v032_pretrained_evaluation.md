@@ -208,6 +208,20 @@ Both search seeds are now complete on both panels. Search seed 42 gives Valid 51
 - **R-LN-21M**, the smallest recurrent model, is highest on both panels.
 - **What the tests can decide:** miniF2F is a paired **secondary** evaluation. The protocol (`protocol_final_v032.md` §6) fixes an exact McNemar per search seed plus a two-stage interval, and these need Zahedi's per-target discordant-pair counts. **The recurrence conclusion rests on H1 on the dev panel, not on miniF2F.** At these solve rates a null is "not shown", not "no difference". Until those counts arrive, all values here are point estimates.
 
+
+## PutnamBench (dropped 28 Dec, owner note 4b19657): final partial aggregates, descriptive only
+
+PutnamBench work stopped at the combo boundary after owner note 4b19657, and no further combo started in either wave. The final aggregates are derived from Zahedi's end-of-evaluation pool totals (check-in 701, `d73de856`): 13,180 rows, 2,129 solved, 1,952 verified, 177 verification failures. From these, subtract the 48 miniF2F cells: 11,712 rows, 1,952 verified, 175 verification failures and 2,127 solved, from this table. The remainder is PutnamBench:
+
+| attempted | solved | verified | verification failures |
+| ---: | ---: | ---: | ---: |
+| 1,468 | 2 | **0** | 2 |
+
+- This agrees with Zahedi's last direct report at the stop: 1,460+ attempted, 2 solved, 0 verified, 2 verification failures (check-ins 647–648).
+- **The attainable ceiling is 427 / 672 (63.5%)**, because 245 targets depend on a sorried answer definition (see above).
+- The 2 solves were rejected by the cold verifier. Zahedi attributes them to the known false-close class (check-in 603).
+- The searches are spread unevenly over checkpoints, and no checkpoint completed its 672 targets. So these aggregates enter **no contrast** and support no per-architecture rate.
+
 ## Preliminary results · Search seed 42
 
 Completed cells only, out of 244 at eight expansions. Valid and Test are never pooled.
