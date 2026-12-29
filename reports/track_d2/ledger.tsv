@@ -2434,3 +2434,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-29T01:40:08+00:00	policy_signing_verify_report	6.10	7	0	completed, 1-core ceiling rounded up
 2026-12-29T03:55:50+00:00	eval_redeal_m3c	20760.20	20761	0	completed, 1-core ceiling rounded up
 2026-12-29T05:16:50+00:00	eval_redeal_m3b	25623.59	25624	0	completed, 1-core ceiling rounded up
+2026-12-29T05:41:53+00:00	policy_transition_returns	104.82	105	0	completed, 1-core ceiling rounded up
