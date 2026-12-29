@@ -2,6 +2,14 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 22:45 CET · Check-in 39: `hwcmp50` on RTX 2080 Ti with the cached decoder: 50 / 50 (descriptive check)
+
+- **`hwcmp50`** (D8-42M s1, miniF2F Valid, seed 41, B = 8, cached decoder, one RTX 2080 Ti, W = 6): per-item outcomes (solved, expansion, verified) **match 50 / 50**:
+  - against Zahedi's reference outcomes;
+  - against Euler's 4090 frozen-decoder run.
+- Verified count 7 vs 7. Within Amendment 1c's comparability rule (≤ 3 verified difference, no code fault).
+- **Round 1 progress:** 8 of 48 pieces done, 11 running, the rest queued under the throttle.
+
 ## 2026-12-29 22:40 CET · Check-in 38: round 1 running on RTX 2080 Ti pieces; measured rate about 4× better than projected
 
 - **Submitted at 22:31:**
