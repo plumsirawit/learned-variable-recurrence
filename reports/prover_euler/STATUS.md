@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-29 23:15 CET · Check-in 41: C1b round 1 complete; 619 self pairs; fine-tunes queued as 4090 / PRO 6000 twins
+## 2026-12-29 23:05 CET · Check-in 41: C1b round 1 complete; 619 self pairs; fine-tunes queued as 4090 / PRO 6000 twins
 
 **Round 1 search** (rung L4: B = 8, A = 4, seeds 101–104, cached decoder).
 - 48 pieces: 2080 Ti pieces plus the parts claimed by 3 RTX 4090 race jobs.
