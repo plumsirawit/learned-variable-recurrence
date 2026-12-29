@@ -1,0 +1,472 @@
+diff --git a/client/config.tsx b/client/config.tsx
+index 258c9c4..58fd816 100644
+--- a/client/config.tsx
++++ b/client/config.tsx
+@@ -2,7 +2,7 @@ import { LeanWebConfig } from './src/api/config-types'
+ import * as React from 'react'
+ 
+ export const lean4webConfig: LeanWebConfig = {
+-  serverCountry: 'Germany',
++  serverCountry: 'Switzerland',
+   contactDetails: null,
+   impressum: null,
+ }
+diff --git a/client/index.html b/client/index.html
+index a118cff..9896fd9 100644
+--- a/client/index.html
++++ b/client/index.html
+@@ -2,7 +2,9 @@
+ <html>
+   <head>
+     <meta charset="UTF-8" />
+-    <title>Lean Web</title>
++    <title>Lean playground · LVR-Prover</title>
++    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
++    <meta name="color-scheme" content="light dark" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="stylesheet" href="src/css/index.css" />
+   </head>
+diff --git a/client/public/fonts/FiraSans-Medium.woff b/client/public/fonts/FiraSans-Medium.woff
+new file mode 100644
+index 0000000..9d48cf3
+Binary files /dev/null and b/client/public/fonts/FiraSans-Medium.woff differ
+diff --git a/client/public/fonts/FiraSans-OFL.txt b/client/public/fonts/FiraSans-OFL.txt
+new file mode 100644
+index 0000000..a2c1ae2
+--- /dev/null
++++ b/client/public/fonts/FiraSans-OFL.txt
+@@ -0,0 +1,93 @@
++Copyright (c) 2012-2015, The Mozilla Foundation and Telefonica S.A.
++
++This Font Software is licensed under the SIL Open Font License, Version 1.1.
++This license is copied below, and is also available with a FAQ at:
++http://scripts.sil.org/OFL
++
++
++-----------------------------------------------------------
++SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
++-----------------------------------------------------------
++
++PREAMBLE
++The goals of the Open Font License (OFL) are to stimulate worldwide
++development of collaborative font projects, to support the font creation
++efforts of academic and linguistic communities, and to provide a free and
++open framework in which fonts may be shared and improved in partnership
++with others.
++
++The OFL allows the licensed fonts to be used, studied, modified and
++redistributed freely as long as they are not sold by themselves. The
++fonts, including any derivative works, can be bundled, embedded,
++redistributed and/or sold with any software provided that any reserved
++names are not used by derivative works. The fonts and derivatives,
++however, cannot be released under any other type of license. The
++requirement for fonts to remain under this license does not apply
++to any document created using the fonts or their derivatives.
++
++DEFINITIONS
++"Font Software" refers to the set of files released by the Copyright
++Holder(s) under this license and clearly marked as such. This may
++include source files, build scripts and documentation.
++
++"Reserved Font Name" refers to any names specified as such after the
++copyright statement(s).
++
++"Original Version" refers to the collection of Font Software components as
++distributed by the Copyright Holder(s).
++
++"Modified Version" refers to any derivative made by adding to, deleting,
++or substituting -- in part or in whole -- any of the components of the
++Original Version, by changing formats or by porting the Font Software to a
++new environment.
++
++"Author" refers to any designer, engineer, programmer, technical
++writer or other person who contributed to the Font Software.
++
++PERMISSION & CONDITIONS
++Permission is hereby granted, free of charge, to any person obtaining
++a copy of the Font Software, to use, study, copy, merge, embed, modify,
++redistribute, and sell modified and unmodified copies of the Font
++Software, subject to the following conditions:
++
++1) Neither the Font Software nor any of its individual components,
++in Original or Modified Versions, may be sold by itself.
++
++2) Original or Modified Versions of the Font Software may be bundled,
++redistributed and/or sold with any software, provided that each copy
++contains the above copyright notice and this license. These can be
++included either as stand-alone text files, human-readable headers or
++in the appropriate machine-readable metadata fields within text or
++binary files as long as those fields can be easily viewed by the user.
++
++3) No Modified Version of the Font Software may use the Reserved Font
++Name(s) unless explicit written permission is granted by the corresponding
++Copyright Holder. This restriction only applies to the primary font name as
++presented to the users.
++
++4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
++Software shall not be used to promote, endorse or advertise any
++Modified Version, except to acknowledge the contribution(s) of the
++Copyright Holder(s) and the Author(s) or with their explicit written
++permission.
++
++5) The Font Software, modified or unmodified, in part or in whole,
++must be distributed entirely under this license, and must not be
++distributed under any other license. The requirement for fonts to
++remain under this license does not apply to any document created
++using the Font Software.
++
++TERMINATION
++This license becomes null and void if any of the above conditions are
++not met.
++
++DISCLAIMER
++THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
++MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
++OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
++COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
++INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
++DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
++OTHER DEALINGS IN THE FONT SOFTWARE.
+diff --git a/client/public/fonts/FiraSans-Regular.woff b/client/public/fonts/FiraSans-Regular.woff
+new file mode 100644
+index 0000000..dc5ab31
+Binary files /dev/null and b/client/public/fonts/FiraSans-Regular.woff differ
+diff --git a/client/public/mark.svg b/client/public/mark.svg
+new file mode 100644
+index 0000000..2d51a75
+--- /dev/null
++++ b/client/public/mark.svg
+@@ -0,0 +1,8 @@
++<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
++  <title>Trefoil knot</title>
++  <g stroke="#df4d28" stroke-width="4.3" fill="none" stroke-linecap="round">
++    <path id="strand" d="M29.33 25.94 C27.82 29.52 25.39 32.79 22.50 35.16 C19.62 37.54 16.30 39.00 13.26 39.35 C10.21 39.71 7.46 38.96 5.63 37.40 C3.80 35.84 2.91 33.48 3.21 30.94 C3.51 28.39 5.01 25.68 7.48 23.48"/>
++    <use xlink:href="#strand" transform="rotate(120 22.00 25.23)"/>
++    <use xlink:href="#strand" transform="rotate(240 22.00 25.23)"/>
++  </g>
++</svg>
+diff --git a/client/src/App.tsx b/client/src/App.tsx
+index eb61507..2778825 100644
+--- a/client/src/App.tsx
++++ b/client/src/App.tsx
+@@ -15,7 +15,6 @@ import { WebrtcProvider } from 'y-webrtc'
+ import * as Y from 'yjs'
+ 
+ import { CollabStates } from './api/collab-types'
+-import LeanLogo from './assets/logo.svg'
+ import { codeAtom } from './editor/code-atoms'
+ import { NavButton } from './navigation/NavButton'
+ import { Menu } from './navigation/Navigation'
+@@ -101,7 +100,7 @@ export function App() {
+     const signalingUrl =
+       (window.location.protocol === 'https:' ? 'wss://' : 'ws://') +
+       window.location.host +
+-      '/yjs-signaling'
++      import.meta.env.BASE_URL + 'yjs-signaling'
+     console.log('[Lean4web] collab signaling url:', signalingUrl)
+ 
+     const newYdoc = new Y.Doc()
+@@ -212,7 +211,7 @@ export function App() {
+     var socketUrl =
+       (window.location.protocol === 'https:' ? 'wss://' : 'ws://') +
+       window.location.host +
+-      '/websocket/' +
++      import.meta.env.BASE_URL + 'websocket/' +
+       project.folder
+     console.log(`[Lean4web] Socket url is ${socketUrl}`)
+     var _options: LeanMonacoOptions = {
+@@ -225,6 +224,18 @@ export function App() {
+          * menu next to the selected setting, and paste the copied string here.
+          */
+         'workbench.colorTheme': settings.theme,
++        // LVR-Prover site palette (paper, ink, rule, red), per theme
++        'workbench.colorCustomizations': {"[Visual Studio Light]": {"foreground": "#1e2428", "descriptionForeground": "#616565", "focusBorder": "#de4b24", "widget.shadow": "#0000001a", "editor.background": "#faf9f5", "editor.foreground": "#1e2428", "editorGutter.background": "#faf9f5", "editorLineNumber.foreground": "#61656599", "editorLineNumber.activeForeground": "#1e2428", "editor.lineHighlightBackground": "#f0efe9", "editor.lineHighlightBorder": "#00000000", "editor.selectionBackground": "#de4b2433", "editor.inactiveSelectionBackground": "#de4b241f", "editorCursor.foreground": "#b03615", "editorIndentGuide.background1": "#d5d6ce88", "editorWidget.background": "#f0efe9", "editorWidget.border": "#d5d6ce", "editorHoverWidget.background": "#faf9f5", "editorHoverWidget.border": "#d5d6ce", "editorSuggestWidget.background": "#faf9f5", "editorSuggestWidget.border": "#d5d6ce", "editorSuggestWidget.selectedBackground": "#f0efe9", "menu.background": "#faf9f5", "menu.foreground": "#1e2428", "menu.selectionBackground": "#f0efe9", "menu.selectionForeground": "#b03615", "menu.separatorBackground": "#d5d6ce", "menu.border": "#d5d6ce", "list.hoverBackground": "#f0efe9", "list.activeSelectionBackground": "#f0efe9", "list.activeSelectionForeground": "#1e2428", "textLink.foreground": "#b03615", "textLink.activeForeground": "#de4b24", "input.background": "#faf9f5", "input.foreground": "#1e2428", "input.border": "#d5d6ce", "dropdown.background": "#faf9f5", "dropdown.foreground": "#1e2428", "dropdown.border": "#d5d6ce", "button.background": "#1e2428", "button.foreground": "#faf9f5", "button.hoverBackground": "#b03615", "scrollbarSlider.background": "#1e242822", "scrollbarSlider.hoverBackground": "#1e242833", "scrollbarSlider.activeBackground": "#1e242844", "editorError.foreground": "#b03615", "list.dropBackground": "#f0efe9"}, "[Visual Studio Dark]": {"foreground": "#f3f1e9", "descriptionForeground": "#aaafad", "focusBorder": "#ff7955", "widget.shadow": "#00000066", "editor.background": "#171b1d", "editor.foreground": "#f3f1e9", "editorGutter.background": "#171b1d", "editorLineNumber.foreground": "#aaafad99", "editorLineNumber.activeForeground": "#f3f1e9", "editor.lineHighlightBackground": "#202629", "editor.lineHighlightBorder": "#00000000", "editor.selectionBackground": "#ff795533", "editor.inactiveSelectionBackground": "#ff79551f", "editorCursor.foreground": "#ff8d6b", "editorIndentGuide.background1": "#3c414288", "editorWidget.background": "#202629", "editorWidget.border": "#3c4142", "editorHoverWidget.background": "#171b1d", "editorHoverWidget.border": "#3c4142", "editorSuggestWidget.background": "#171b1d", "editorSuggestWidget.border": "#3c4142", "editorSuggestWidget.selectedBackground": "#202629", "menu.background": "#171b1d", "menu.foreground": "#f3f1e9", "menu.selectionBackground": "#202629", "menu.selectionForeground": "#ff8d6b", "menu.separatorBackground": "#3c4142", "menu.border": "#3c4142", "list.hoverBackground": "#202629", "list.activeSelectionBackground": "#202629", "list.activeSelectionForeground": "#f3f1e9", "textLink.foreground": "#ff8d6b", "textLink.activeForeground": "#ff7955", "input.background": "#171b1d", "input.foreground": "#f3f1e9", "input.border": "#3c4142", "dropdown.background": "#171b1d", "dropdown.foreground": "#f3f1e9", "dropdown.border": "#3c4142", "button.background": "#f3f1e9", "button.foreground": "#171b1d", "button.hoverBackground": "#ff8d6b", "scrollbarSlider.background": "#f3f1e922", "scrollbarSlider.hoverBackground": "#f3f1e933", "scrollbarSlider.activeBackground": "#f3f1e944", "editorError.foreground": "#ff8d6b", "list.dropBackground": "#202629"}},
++        'editor.fontFamily': "JuliaMono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace",
++        'editor.fontSize': 15,
++        'editor.tokenColorCustomizations': {"[Visual Studio Light]": {"textMateRules": [{"scope": ["keyword", "keyword.control", "keyword.other", "storage", "storage.type"], "settings": {"foreground": "#b03615"}}, {"scope": ["constant.numeric", "string", "string.quoted"], "settings": {"foreground": "#50575b"}}, {"scope": ["comment", "punctuation.definition.comment"], "settings": {"foreground": "#616565", "fontStyle": "italic"}}]}, "[Visual Studio Dark]": {"textMateRules": [{"scope": ["keyword", "keyword.control", "keyword.other", "storage", "storage.type"], "settings": {"foreground": "#ff8d6b"}}, {"scope": ["constant.numeric", "string", "string.quoted"], "settings": {"foreground": "#c4c7c4"}}, {"scope": ["comment", "punctuation.definition.comment"], "settings": {"foreground": "#aaafad", "fontStyle": "italic"}}]}},
++        'editor.semanticTokenColorCustomizations': {"[Visual Studio Light]": {"enabled": true, "rules": {"keyword": "#b03615", "variable": "#1e2428", "property": "#1e2428", "function": "#1e2428"}}, "[Visual Studio Dark]": {"enabled": true, "rules": {"keyword": "#ff8d6b", "variable": "#f3f1e9", "property": "#f3f1e9", "function": "#f3f1e9"}}},
++        'editor.bracketPairColorization.enabled': false,
++        'editor.guides.bracketPairs': false,
++        'editor.lineHeight': 1.6,
++        'editor.padding.top': 14,
++        'editor.renderLineHighlight': 'line',
++        'editor.minimap.enabled': false,
+         'editor.tabSize': 2,
+         'editor.rulers': settings.ruler ? [settings.ruler] : [],
+         'editor.lightbulb.enabled': 'on',
+@@ -509,7 +520,15 @@ export function App() {
+   return (
+     <div className="app monaco-editor">
+       <nav>
+-        <LeanLogo />
++        <a
++          className="brand"
++          href="https://plumsirawit.github.io/learned-variable-recurrence/#prover"
++          title="Back to LVR-Prover"
++        >
++          <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" width="28" height="28" />
++          <span className="brand-name">LVR-Prover</span>
++          <span className="brand-sub">Lean playground</span>
++        </a>
+         {isCollaborating && (
+           <NavButton
+             iconElement={<RotatingGlobe />}
+diff --git a/client/src/Popups/Tools.tsx b/client/src/Popups/Tools.tsx
+index 56d8fb8..0b3bd2c 100644
+--- a/client/src/Popups/Tools.tsx
++++ b/client/src/Popups/Tools.tsx
+@@ -197,7 +197,7 @@ function ToolsPopup({
+     if (!project) {
+       return
+     }
+-    const urlManifest = `${window.location.origin}/api/manifest/${project}`
++    const urlManifest = `${window.location.origin}${import.meta.env.BASE_URL}api/manifest/${project}`
+     fetch(urlManifest)
+       .then((response) => {
+         var _lastModified = response.headers.get('Last-Modified')
+@@ -211,7 +211,7 @@ function ToolsPopup({
+         console.error(err)
+       })
+ 
+-    const urlToolchain = `${window.location.origin}/api/toolchain/${project}`
++    const urlToolchain = `${window.location.origin}${import.meta.env.BASE_URL}api/toolchain/${project}`
+     fetch(urlToolchain)
+       .then((response) => {
+         response.text().then((toolchain) => {
+diff --git a/client/src/css/Navigation.css b/client/src/css/Navigation.css
+index a4ac7e0..3d7ebff 100644
+--- a/client/src/css/Navigation.css
++++ b/client/src/css/Navigation.css
+@@ -1,5 +1,4 @@
+ nav {
+-  /* box-shadow: 0 .3rem .3rem 0 var(--vscode-menu-separatorBackground); */
+   border-bottom: 1px solid var(--vscode-menu-separatorBackground);
+   background-color: var(--vscode-menu-background);
+   color: var(--vscode-menu-foreground);
+@@ -8,6 +7,43 @@ nav {
+   align-items: center;
+   flex-wrap: wrap;
+   justify-content: flex-end;
++  min-height: 58px;
++  padding: 0 14px 0 20px;
++  gap: 2px;
++  font-family: var(--lvr-display);
++}
++
++/* LVR-Prover brand, as on the website */
++nav .brand {
++  display: flex;
++  align-items: center;
++  gap: 9px;
++  margin-right: auto;
++  color: inherit;
++  text-decoration: none;
++  font-weight: 500;
++  font-size: 19px;
++  letter-spacing: -0.6px;
++  white-space: nowrap;
++}
++nav .brand img {
++  display: block;
++}
++nav .brand .brand-sub {
++  font-weight: 400;
++  font-size: 15px;
++  letter-spacing: 0;
++  color: var(--vscode-descriptionForeground);
++  padding-left: 10px;
++  border-left: 1px solid var(--vscode-menu-separatorBackground);
++}
++nav .brand:hover .brand-name {
++  color: var(--vscode-textLink-foreground);
++}
++@media only screen and (max-width: 640px) {
++  nav .brand .brand-sub {
++    display: none;
++  }
+ }
+ 
+ /* The Lean logo */
+@@ -24,6 +60,8 @@ nav .logo {
+ /* The menu items in the he top bar */
+ nav select {
+   margin-left: auto;
++  max-width: 22rem;
++  text-overflow: ellipsis;
+ }
+ 
+ /* A dropdown comprises a `nav-link` and a `dropdown-content`. The latter has absolute
+@@ -81,7 +119,19 @@ nav select {
+   padding-top: 0.6rem;
+   padding-bottom: 0.6rem;
+   flex-shrink: 0;
+-  font-size: 1rem;
++  font-size: 15px;
++  font-family: var(--lvr-display);
++  border-radius: 4px;
++}
++
++nav select {
++  border: 1px solid var(--vscode-menu-separatorBackground);
++  padding-top: 0.4rem;
++  padding-bottom: 0.4rem;
++  margin-right: 6px;
++  font-size: 13px;
++  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
++  background-color: var(--vscode-menu-background);
+ }
+ 
+ nav .dropdown-content .nav-link {
+@@ -110,8 +160,17 @@ nav .nav-link svg {
+ nav .nav-link:hover,
+ nav select:hover {
+   color: var(--vscode-menu-selectionForeground);
++  background-color: transparent;
++}
++nav .dropdown-content .nav-link:hover {
+   background-color: var(--vscode-menu-selectionBackground);
+ }
++nav .dropdown-content {
++  border-radius: 6px;
++  border: 1px solid var(--vscode-menu-separatorBackground);
++  overflow: hidden;
++  padding: 4px 0;
++}
+ 
+ nav .nav-link.leave-collab-button {
+   animation: pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+diff --git a/client/src/css/index.css b/client/src/css/index.css
+index 5cc416f..e8b1dde 100644
+--- a/client/src/css/index.css
++++ b/client/src/css/index.css
+@@ -1,24 +1,43 @@
+ #root {
+   height: 100vh;
++  height: 100dvh;
+ }
+ 
+-body {
+-  margin: 0;
+-  font-family: Arial, Helvetica, sans-serif;
+-  -webkit-font-smoothing: antialiased;
+-  -moz-osx-font-smoothing: grayscale;
+-  background-color: #2b2b2b;
+-  color: #fff;
++@font-face {
++  font-family: 'Fira Sans';
++  src: url('/fonts/FiraSans-Regular.woff') format('woff');
++  font-weight: 400;
++  font-display: swap;
+ }
+-
+-@media (prefers-color-scheme: light) {
+-  body {
+-    background: #fff;
+-    color: #000;
+-  }
++@font-face {
++  font-family: 'Fira Sans';
++  src: url('/fonts/FiraSans-Medium.woff') format('woff');
++  font-weight: 500;
++  font-display: swap;
+ }
+-
+ @font-face {
+   font-family: 'JuliaMono';
+   src: local('JuliaMono'), url('/fonts/JuliaMono-Regular.ttf');
+ }
++
++/* LVR-Prover site palette; the editor itself takes its colours from workbench.colorCustomizations */
++:root {
++  --lvr-paper: #faf9f5;
++  --lvr-ink: #1e2428;
++  --lvr-display: 'Fira Sans', Arial, sans-serif;
++}
++@media (prefers-color-scheme: dark) {
++  :root {
++    --lvr-paper: #171b1d;
++    --lvr-ink: #f3f1e9;
++  }
++}
++
++body {
++  margin: 0;
++  font-family: var(--lvr-display);
++  -webkit-font-smoothing: antialiased;
++  -moz-osx-font-smoothing: grayscale;
++  background: var(--lvr-paper);
++  color: var(--lvr-ink);
++}
+diff --git a/client/src/navigation/Navigation.tsx b/client/src/navigation/Navigation.tsx
+index 5d4194c..709d1a5 100644
+--- a/client/src/navigation/Navigation.tsx
++++ b/client/src/navigation/Navigation.tsx
+@@ -117,7 +117,7 @@ function FlexibleMenu({
+               title={`${it.config.name}: ${example.name}`}
+               onClick={() => {
+                 setImportUrlAndProject({
+-                  url: `${window.location.origin}/api/example/${it.folder}/${example.file}`,
++                  url: `${window.location.origin}${import.meta.env.BASE_URL}api/example/${it.folder}/${example.file}`,
+                   project: it.folder,
+                 })
+                 setOpenExample(false)
+@@ -347,15 +347,15 @@ export function Menu({
+         />
+         <NavButton
+           icon={faArrowUpRightFromSquare}
+-          text="Lean FRO"
+-          href="https://lean-lang.org"
++          text="LVR-Prover"
++          href="https://plumsirawit.github.io/learned-variable-recurrence/"
+           onClick={() => {
+             setOpenNav(false)
+           }}
+         />
+         <NavButton
+           icon={faArrowUpRightFromSquare}
+-          text="GitHub"
++          text="Built on lean4web"
+           href="https://github.com/leanprover-community/lean4web"
+           onClick={() => {
+             setOpenNav(false)
+diff --git a/client/src/store/project-atoms.ts b/client/src/store/project-atoms.ts
+index b5096bf..16a454f 100644
+--- a/client/src/store/project-atoms.ts
++++ b/client/src/store/project-atoms.ts
+@@ -7,7 +7,7 @@ import { urlArgsAtom, urlArgsStableAtom } from './url-atoms'
+ const projectsQueryAtom = atomWithQuery<LeanWebProject[]>(() => ({
+   queryKey: ['projects'],
+   queryFn: async () => {
+-    const res = await fetch(`/api/projects`)
++    const res = await fetch(`${import.meta.env.BASE_URL}api/projects`)
+     return res.json()
+   },
+ }))
+diff --git a/client/src/utils/SaveToFile.tsx b/client/src/utils/SaveToFile.tsx
+index cd7c89f..08530bd 100644
+--- a/client/src/utils/SaveToFile.tsx
++++ b/client/src/utils/SaveToFile.tsx
+@@ -25,7 +25,7 @@ export async function save(content: string, project?: string) {
+     projectFiles.map(async ({ endpoint, filename }) => {
+       try {
+         const response = await fetch(
+-          `${window.location.origin}/api/${endpoint}/${project}`,
++          `${window.location.origin}${import.meta.env.BASE_URL}api/${endpoint}/${project}`,
+         )
+         if (!response.ok) return undefined
+         return {
+diff --git a/client/vite.config.ts b/client/vite.config.ts
+index 1b33789..dbb43d5 100644
+--- a/client/vite.config.ts
++++ b/client/vite.config.ts
+@@ -53,7 +53,7 @@ export default defineConfig({
+     }),
+   ],
+   publicDir: 'public',
+-  base: '/', // setting this to `/leanweb/` means the server is now accessible at `localhost:3000/leanweb`
++  base: '/playground/', // setting this to `/leanweb/` means the server is now accessible at `localhost:3000/leanweb`
+   server: {
+     port: 3000,
+     proxy: {
