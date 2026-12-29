@@ -2,6 +2,31 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 02:12 CET · Check-in 10: C1 round 1 submitted (4 parents in parallel); parent re-scoring queued; parity noise floor closes the update question
+
+- **Director 02:06:** C1 first on the RTX 4090s. Science accepted parity at 5d4b204c. Start round 1 when GPUs allow. The smoke test may use any GPU.
+- **Parity noise floor** (RTX 4090): running `fit.py`'s reference step twice gives the same size of update difference as reference vs `pe_c1_finetune`.
+
+  | Arm | lr | Reference vs ours | Reference vs reference |
+  |---|---|---|---|
+  | D8-42M s1 | 3e-5 | 0.104 % | 0.086 % |
+  | R-LN-21M s1 | 3e-5 | 0.146 % | 0.149 % |
+  | D8-42M s1 | 3e-7 | 0.45 % | 0.45 % |
+  | R-LN-21M s1 | 3e-7 | 0.49 % | 0.49 % |
+
+  - Loss is bit-identical in all cases. The update difference is the reference's own non-determinism, so the fine-tune step matches `fit.py` within noise.
+- **C1 round 1, first phase** (`jobs/c1_pool.sbatch`; RTX 4090; 16 cores; 8 parallel searches; training environment; harness unchanged):
+  - final-pool slots 0–31 × attempt seeds 101–104, so 128 searches per parent;
+  - all four parents at once: D8-42M s1/s2 and R-LN-21M s1/s2;
+  - the private targets file (256 rows in slot order) has SHA-256 `32d8c2ad…`.
+  - The Amendment 1 cost projection will be recorded from these jobs' accounting before any further pool search.
+  - `pe_search.py` now takes `--seeds` (several attempts per target, target-major) and `--slots`.
+- **Parent re-scoring:** 4 parents × miniF2F Valid 244 at seed 41 (976 searches), queued as 4 RTX 4090 cells.
+- **Pilot smoke test:** resubmitted on both an RTX Pro 6000 and an RTX 4090. The first to start takes a lock and the other exits at once and is cancelled; the device will be recorded. Each run has its own workdir for the cold-verification diagnosis. Settings are unchanged (bf16).
+- **Website demo:** running on CPU, 11 / 16 theorems finished so far.
+- **GPU use when everything starts:** at most 11 of the 16 allowed on our side (hwcmp 1, C1 4, re-scoring 4, smoke 2 until one exits).
+- **Queue:** all `pe-*` GPU jobs are pending on priority with no Slurm start estimate yet. The previous estimate for hwcmp was about 05:15.
+
 ## 2026-12-29 01:25 CET · Check-in 9: C1 eligibility and replacement list recorded (pre-search); parity loss exact; C2 code 8/8 tests; pilot smoke
 
 - **C1 eligibility** (CPU, no search; director c2b30a39, C1 amendment 2):

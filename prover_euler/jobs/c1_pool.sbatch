@@ -1,0 +1,27 @@
+#!/bin/bash
+# C1 pool search: one parent x a slot range of the final C1 pool x several attempt seeds, one RTX 4090,
+# W parallel searches, training env (Lean v4.37.0-rc2 / Mathlib 0c200c9). Frozen harness unchanged.
+#   sbatch --export=ALL,PE_ROOT,PE_CODE,CKPT=<dir>,TAG=<tag>,SEEDS=101,102,103,104,SLOTS=0:32 c1_pool.sbatch
+#SBATCH -A ls_math
+#SBATCH --job-name=pe-c1pool
+#SBATCH --gpus=rtx_4090:1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem-per-cpu=2900m
+#SBATCH --tmp=40g
+#SBATCH --time=08:00:00
+source "$PE_CODE/jobs/pe_common.sh"
+: "${CKPT:?}" "${TAG:?}" "${SEEDS:?}" "${SLOTS:?}"; W=${W:-8}
+TARGETS=${TARGETS:-$PE_ROOT/work/c1/c1_targets_final.jsonl}
+pe_py; pe_train
+OUT="$PE_ROOT/work/results/$TAG"; mkdir -p "$OUT"
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
+T0=$(date +%s)
+for i in $(seq 0 $((W-1))); do
+  "$PE_PY" -I "$PE_CODE/pe_search.py" --bundle "$PE_ROOT/driver_bundle/unpacked" --repo "$PE_ROOT/work/repo" \
+    --ckpt "$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt" --targets "$TARGETS" \
+    --env-repo "$PE_TRAIN_REPO" --toolchain-bin "$PE_TRAIN_TC" --workdir "$TMPDIR/work/w$i" \
+    --out "$OUT/shard$i.jsonl" --seeds "$SEEDS" --slots "$SLOTS" --shard "$i/$W" --label "$CKPT" \
+    > "$OUT/shard$i.log" 2>&1 &
+done
+wait
+echo "POOL_DONE wall_s=$(( $(date +%s) - T0 ))"; cat "$OUT"/shard*.log | grep '"shard"' || true
