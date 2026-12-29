@@ -117,3 +117,12 @@ Without these keys every frozen run is unchanged.
 - **Solves:** not inspected. They belong to the stage-1 analysis.
 - **Cost:** 0.49 core-h (35 core-s per theorem), with a memory peak of 49.7 GB for 8 shards. This is above the §4 rate of 21 core-s, in part because of per-file setup: 39 files for 50 theorems, against about 1.3 theorems per file on the full panel. The full-run projection is re-checked against the systemd-measured CPU of the first full AO run, before the second.
 - **Programme S CPU used so far:** 5.8 of 40 core-h.
+
+## 8. Stage-1 GPU cap raised to 12 GPU-h (owner, 2026-12-29 01:02 CET)
+
+Plum, in the Science session: "Increase the cap to 12 GPU-hours if needed."
+
+- **Why it was needed:** early throughput of about 32 theorem-searches/min (B2: 32/min) projected the full stage 1 to about 10.2 GPU-h, including the 0.9 h of calibration, mechanics and smoke runs. That exceeds the old 10 GPU-h cap.
+- **Caps now:** stage 1 ≤ 12 GPU-h. Stage 2 stays ≤ 6 GPU-h, so the Programme S GPU total becomes ≤ 18 GPU-h. The CPU cap stays at 130 core-h (director c2b30a39).
+- **Stop rule:** unchanged apart from the number. The chain stops at a checkpoint boundary, labelled "reduced", if CPU projects past 130 core-h or stage-1 GPU past 12 GPU-h.
+- **Mechanics:** the running chain had already parsed its 10 GPU-h rule. A waiter relaunches the chain with the 12 GPU-h rule if it stops at the checkpoint-1 boundary. Completed checkpoints are skipped, and no outcome is read or changed by the relaunch.
