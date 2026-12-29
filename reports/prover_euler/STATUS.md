@@ -2,6 +2,34 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 23:55 CET · Check-in 43: round 2 search complete; union pairs 202 / 236 / 275 / 307; scoring queued
+
+**Round-1 controls** (RTX 4090, 7 updates at 3e-6, replay only). C1b-val NLL:
+
+| | D8-42M s1 | D8-42M s2 | R-LN-21M s1 | R-LN-21M s2 |
+|---|---|---|---|---|
+| Control | 1.30391 | 1.30246 | 0.82679 | 0.82911 |
+| Student | 1.30393 | 1.30242 | 0.82686 | 0.82925 |
+
+**Round 2 search** (round-1 students; seeds 201–204, B = 8, cached decoder, 48 RTX 2080 Ti pieces). **Completeness: 1,808 / 1,808 per parent, 0 missing, 0 duplicated.**
+
+| | D8-42M s1 | D8-42M s2 | R-LN-21M s1 | R-LN-21M s2 |
+|---|---|---|---|---|
+| Verified searches (of 1,808) | 579 | 589 | 336 | 366 |
+| Closed but failed cold verification | 83 | 79 | 151 | 148 |
+| Targets verified at least once | 173 | 173 | 125 | 134 |
+| Kept targets (1–3 of 4) | 52 | 50 | 78 | 81 |
+| Verified proofs used | 95 | 97 | 148 | 154 |
+| **Union pairs, rounds 1 + 2** | **202** | **236** | **275** | **307** |
+| Stated-proposition steps in the union | 4 | 6 | 1 | 1 |
+
+- In-pool solve rates hardly move from round 1 to round 2. That fits round-1 students that are nearly identical to their parents.
+
+**Queued, chained by dependency:**
+- Round-2 student fine-tunes (from the parent, on the union pairs), each followed by its matched control, on RTX 4090.
+- **Primary scoring:** student r2 and control r2 × 4 parents on miniF2F Valid (244), seed 41, B = 8, cached decoder, RTX 2080 Ti, W = 6. Each cell starts when its fine-tune finishes.
+- **Parent reference re-score:** 4 parents, same settings, already submitted and partly running. Decoders are not mixed: every C1b cell uses the cached decoder.
+
 ## 2026-12-29 23:15 CET · Check-in 42: round-1 students selected (all on RTX 4090); round-2 search submitted
 
 **Round-1 student fine-tunes.** All 4 ran on an **RTX 4090**, so the PRO 6000 twins were cancelled (one device class per round).
