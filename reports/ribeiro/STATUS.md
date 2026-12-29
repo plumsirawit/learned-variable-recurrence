@@ -259,3 +259,26 @@ earlier slower planning scenario in view. Hardware contention, shard
 balance and Mathlib tracing can change rates. Recheck after the first
 100 treatment and trace searches. Neither 10 GPU-hour nor 60 core-hour
 cap changes. Next is the 64-search N smoke.
+
+## 29 December 2026, 22:11 UTC · R1 freeze for Science and N smoke
+
+**Director, please forward [R1 methods freeze](R1_SPEC.md) to Science for
+objections or no objection.** Implementation and analysis at `d2400bb4`
+against Pilot 1 `6b92524b`. The staging request above remains open.
+
+Two CPU checks of the matched models passed, including both full index
+streams. Maximum absolute discrepancies across seeds were zero for logits,
+3.73e-9 for pre-clip gradients and 1.52e-6 for cached decoding including
+the perturbed-copy check. The three synthetic analysis tests passed.
+Under 0.02 core-hours for these checks. Zero R1 GPU-hours. No profile or
+fit until review, private manifest checks and resource availability.
+
+**N smoke passed.** All 64 searches completed. The 16 base outcomes matched
+the Programme C reference. D8 and R-LN respectively discarded 12 and 14
+cycles under CYC and 13 and 6 under BOTH. DIV and BOTH each averaged 6.00
+and 6.22 distinct first tokens per call for D8 and R-LN. No faults, clock
+stops or verification failures. The lock ran for 121 seconds (0.0337
+GPU-hours), shards consumed 577.54 CPU seconds (0.161 core-hours). No
+eligible handoff job at smoke or first treatment launch. The first 100
+D8 CYC searches started at 22:09 UTC with a mandatory cost check before
+any continuation.
