@@ -41,3 +41,11 @@ Following the logic of Plum's decision above ("offload to something doable now; 
 2. **Use one device class for all C1b fine-tunes where possible.** If one round-1 fine-tune runs on a PRO 6000, the rest of that round should prefer it too. Report the device of every fine-tune.
 3. **Fallback:** if the first PRO 6000 fine-tune fails for an environment or hardware reason, stop submitting PRO 6000 twins and leave the 4090 jobs queued.
 4. **Science:** record this in C1b Amendment 1d as a hardware option for training: same code, same bf16 and the same selection rule. It must be recorded before any round-1 fine-tune result.
+
+## Addendum 2 (30 Dec 00:20 CET): RTX 3090 twins for round-2 fine-tunes
+
+The round-2 4090 fine-tunes have been eligible since 23:53 but still have not started. The PRO 6000 twins show start estimates of 4 Jan.
+1. **Round-2 fine-tunes and their controls may also run on an RTX 3090** (gpuhe, Ampere, 24 GB, bf16), as a third claim-once twin. The mechanism, code, bf16 and selection rule are the same as in Addendum 1.
+2. **Once a student twin claims its fine-tune, cancel its pending siblings.** Report the device used for every fine-tune.
+3. **Scoring dependencies must still start once one twin finishes.** A cancelled sibling must not block them.
+4. **Science:** record the 3090 in Amendment 1d as a third hardware option for training. It must be recorded before any round-2 result. Round 1 trained on RTX 4090, so a round-2 student and its matched control should use the same device class where possible.
