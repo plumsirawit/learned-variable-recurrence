@@ -1,4 +1,18 @@
-# Ribeiro · Pilots V and N
+# Ribeiro · V, N, R1 and R2a
+
+**30 December 2026, 00:27 CET · R1 training started.** The Director
+and Swart reviewed the [proposals](../handoff/proposals/2026-12-29_ribeiro_training.md).
+The [R1 protocol](R1_SPEC.md) includes the approved panel correction.
+See the [launch record](#r1-training-launch) and the
+[independent EI review](../handoff/reviews/2026-12-29_ei_methodology_review.md).
+
+- N finished. Diversity gained 14 verified solves across 488 pairs.
+  Holm-adjusted p = 0.131. Replicate before adopting.
+- V stopped at its label gate for both parents. No tuned search result.
+- [R2a](R2A_AUDIT.md) found 306 candidate transitions in 959 sampled
+  occurrences after quarantine. No admissions. Keep R2b deferred.
+
+## Original inventory
 
 **29 December 2026, 20:31 UTC · Setup only.** [Owner decision](../handoff/notes_from_director/2026-12-29_ribeiro_value_and_search_tricks.md) at `188cee1c`. No pilot code ran. No searches, training, scoring, GPU work or private transfers. No protected items opened.
 
@@ -615,3 +629,27 @@ The approved sequence is tied s1, untied s1, untied s2, tied s2,
 each from scratch, separate bounded tickets. A failure, parity mismatch
 or excess projection stops the sequence. Evaluation requires its own
 launch checks and a new projection at 100 completed searches.
+
+## R1 training launch
+
+29 December 2026, 23:27 UTC · The [forecast](https://github.com/plumsirawit/learned-variable-recurrence/commit/b46eb667)
+was public before lock acquisition at 23:26:29 UTC. Tied seed 1
+started from scratch. No eligible handoff job. Input and code digests
+passed, with 957,632 train and 51,537 dev rows, alphabet 433 and
+21,288,064 parameters. Step-zero train and dev NLLs matched the profile
+exactly. Row digests matched at updates 100 and 300. Updates 101–300
+ran at 8.697/s. No fit has finished and there is no solve estimate.
+
+At profile rates, expected first finish around 01:27 UTC on 30 December
+and all four around 07:34 UTC, before queue delays. Each fit requests a
+separate shared lock and has a maximum 9,000-second runtime. The whole
+training service has a 31,100-second wall limit, a two-core CPU quota,
+96 GiB memory limit and no restart. The controller checks final records,
+paired initial losses and row and position commitments, charges actual
+lock occupancy and service CPU, and updates the projection before the
+next fit. Any failure or overrun projection stops the sequence.
+
+Panel evaluation is separate. Recheck the four finals, remaining
+budget and available RAM for the simultaneous four-cell wave before
+launch. Retain the first 100 searches and check throughput again.
+No extension, smaller panel, optional comparator or R2b run is queued.
