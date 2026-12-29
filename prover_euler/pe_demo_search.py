@@ -156,8 +156,38 @@ for name, stmt in THEOREMS:
                     "startup_ok": root is not None, "nodes": nodes})
     print(json.dumps({"theorem": name, "verified": results[-1]["verified"], "nodes": len(nodes),
                       "wall_s": results[-1]["wall_s"]}), flush=True)
-# ---- cold error heads (parallel CPU) ----
-with cf.ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ex:
+def build_out():
+    meta = json.load(open(meta_p))
+    out = {"model": "R-LN-21M, training seed 1, pass-4 (Programme C frozen checkpoint)",
+           "checkpoint_sha256": hashlib.sha256(open(ckpt, "rb").read()).hexdigest(),
+           "encoder_metadata_sha256": hashlib.sha256(open(meta_p, "rb").read()).hexdigest(),
+           "encoder": {"embedding_rows": 435, "goal_window_chars": GOAL, "tactic_cap_chars": 192, "goal_join": "\\n"},
+           "environment": {"lean": "v4.37.0-rc2", "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+                           "repl": "7cd717a51e67c03a812db605c9a3478b3c1d6bce", "header": "import Mathlib",
+                           "harness": "Zahedi driver bundle 7aa290c5 (search.py 2b00c34b), unchanged"},
+           "settings": {"search": "S3 best-first, priority = cumulative log-prob, re-expansion penalty 2.0",
+                        "expansions": 8, "k": 8, "temperature": 1.0, "row0": "greedy", "generation_cap_chars": 192,
+                        "tactic_timeout_s": 10, "theorem_clock_s": 1800, "search_seed": 41,
+                        "seeding": "crc32(f'41|demo/<name>.lean|<name>') per theorem",
+                        "verification": "independent cold full-file lake env lean; error or sorry warning = fail",
+                        "device": str(pol.dev), "torch": torch.__version__},
+           "goal_rendering": "Lean Meta.ppGoal at width 120, goals joined with a single newline, model sees the last 1,200 characters",
+           "logprob": "sum of per-character log-probabilities of the sampled tactic, including the end-of-tactic token",
+           "outcomes": {"closed": "tactic closed all goals", "new_goals": "goals remain, unseen state (child node)",
+                        "duplicate": "goals remain, state already in the tree", "error": "Lean rejected the tactic",
+                        "timeout": "no reply within 10 s", "rejected": "harness filter (sorry/admit/native_decide)",
+                        "not_tried": "the expansion stopped first (e.g. after a close)"},
+           "solved": f"{sum(r['verified'] for r in results)}/{len(results)}",
+           "wall_s": round(time.time() - t_all, 1), "theorems": results}
+    return out
+# ---- write the searches first, so a late failure cannot lose them ----
+out = build_out(); out["error_heads"] = "pending"
+json.dump(out, open(out_p + ".partial", "w"), ensure_ascii=False, indent=1)
+print(json.dumps({"partial_written": True, "solved": out["solved"], "error_heads_todo": len(err_jobs)}), flush=True)
+# ---- cold error heads (parallel CPU). Workers from the job's own CPU set, capped by memory: each cold
+# `lake env lean` imports Mathlib (several GB), so ~3 at a time fit the 32 GB job. ----
+n_workers = max(1, min(len(os.sched_getaffinity(0)) - 1, int(os.environ.get("DEMO_HEAD_WORKERS", "3"))))
+with cf.ProcessPoolExecutor(max_workers=n_workers) as ex:
     heads = dict(ex.map(cold_error, [j[:5] for j in err_jobs]))
 for j in err_jobs:
     ri, nid, ci = j[5]
@@ -165,27 +195,7 @@ for j in err_jobs:
     if h:
         c = results[ri]["nodes"][nid]["candidates"][ci]
         c["error_head"], c["error_head_source"] = h, "cold_reelaboration"
-meta = json.load(open(meta_p))
-out = {"model": "R-LN-21M, training seed 1, pass-4 (Programme C frozen checkpoint)",
-       "checkpoint_sha256": hashlib.sha256(open(ckpt, "rb").read()).hexdigest(),
-       "encoder_metadata_sha256": hashlib.sha256(open(meta_p, "rb").read()).hexdigest(),
-       "encoder": {"embedding_rows": 435, "goal_window_chars": GOAL, "tactic_cap_chars": 192, "goal_join": "\\n"},
-       "environment": {"lean": "v4.37.0-rc2", "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
-                       "repl": "7cd717a51e67c03a812db605c9a3478b3c1d6bce", "header": "import Mathlib",
-                       "harness": "Zahedi driver bundle 7aa290c5 (search.py 2b00c34b), unchanged"},
-       "settings": {"search": "S3 best-first, priority = cumulative log-prob, re-expansion penalty 2.0",
-                    "expansions": 8, "k": 8, "temperature": 1.0, "row0": "greedy", "generation_cap_chars": 192,
-                    "tactic_timeout_s": 10, "theorem_clock_s": 1800, "search_seed": 41,
-                    "seeding": "crc32(f'41|demo/<name>.lean|<name>') per theorem",
-                    "verification": "independent cold full-file lake env lean; error or sorry warning = fail",
-                    "device": str(pol.dev), "torch": torch.__version__},
-       "goal_rendering": "Lean Meta.ppGoal at width 120, goals joined with a single newline, model sees the last 1,200 characters",
-       "logprob": "sum of per-character log-probabilities of the sampled tactic, including the end-of-tactic token",
-       "outcomes": {"closed": "tactic closed all goals", "new_goals": "goals remain, unseen state (child node)",
-                    "duplicate": "goals remain, state already in the tree", "error": "Lean rejected the tactic",
-                    "timeout": "no reply within 10 s", "rejected": "harness filter (sorry/admit/native_decide)",
-                    "not_tried": "the expansion stopped first (e.g. after a close)"},
-       "solved": f"{sum(r['verified'] for r in results)}/{len(results)}",
-       "wall_s": round(time.time() - t_all, 1), "theorems": results}
+out = build_out(); out["error_heads"] = f"{len(heads)} cold re-elaborations, {n_workers} workers"
 json.dump(out, open(out_p, "w"), ensure_ascii=False, indent=1)
+if os.path.exists(out_p + ".partial"): os.remove(out_p + ".partial")
 print(json.dumps({"solved": out["solved"], "error_heads": len(err_jobs), "wall_s": out["wall_s"]}), flush=True)
