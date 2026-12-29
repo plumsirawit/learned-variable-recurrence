@@ -54,3 +54,12 @@ Science writes the following into `followup_C2_rlvr_system3_prereg_draft.md`. Th
 - adaptive curriculum sampling (w ∝ p̂(1−p̂), with a Beta prior);
 - the Dr. GRPO normalization fix, and DAPO's clip-higher and dynamic sampling (arXiv 2503.20783, 2503.14476);
 - NanoProof-style proof simplification and hypothesis renaming and shuffling, as a remedy for the replay over-fitting that the C1 diagnosis found.
+
+## Addendum, 29 December 21:45 CET: dquell on ribeiro (owner decision)
+
+Plum: the zahedi rule for dquell's nice-19 jobs also applies on ribeiro. This replaces the "do not reclaim" line above. To take the card, use the **voluntary handoff**:
+1. Open an empty CUDA context on the card.
+2. Wait at most 60 s for dquell's job to yield.
+3. If it does not yield, release the context and run alongside it in the free memory.
+
+Never send Unix signals, and never touch any process other than dquell's nice-19 jobs. Record each handoff attempt and its outcome in `reports/ribeiro/STATUS.md`.
