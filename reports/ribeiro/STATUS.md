@@ -506,7 +506,7 @@ eligible handoff job. Reproject before continuing.
 
 ## 29 December 2026, 22:55 UTC · R1 amendment proposed
 
-**Director, please decide on [proposed amendment 1](R1_SPEC.md#proposed-amendment-1--searchable-panel-and-prefix-coverage)
+**Director, please decide on [proposed amendment 1](R1_SPEC.md#amendment-1--searchable-panel-and-prefix-coverage)
 before R1 profiling.** Science confirmed the 710/231 reference, with
 23 specified fallbacks and a 687-key sensitivity analysis. Both private
 lists passed the published full hashes and membership checks. Four
@@ -544,3 +544,11 @@ seconds and 28.3 GiB peak. Including the discarded attempt, two-file
 precheck, synthetic tests, data checks and setup, conservatively carry
 1.55 core-hours into any profile projection. R1 GPU cost remains zero.
 Await Director agreement on the published panel amendment.
+
+## 29 December 2026, 23:11 UTC · R1 profiling cleared
+
+[Director agreement](https://github.com/plumsirawit/learned-variable-recurrence/blob/fa0d84c8/reports/handoff/notes_from_director/2026-12-29_ribeiro_r1_r2_disposition.md)
+adopts R1 Amendment 1 before any profile. Analysis at `6846fa86`, training
+and search at `d2400bb4` over Pilot 1 as frozen. V retains priority.
+The V D8 continuation and R-LN trace acquisitions had no eligible
+handoff job. No new EI work or R2b training.

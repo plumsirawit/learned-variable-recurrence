@@ -3,9 +3,7 @@
 Frozen for methods review on 29 December 2026, before any fit or profile.
 [Owner decision](https://github.com/plumsirawit/learned-variable-recurrence/blob/d2575ad3/reports/handoff/notes_from_director/2026-12-29_ribeiro_r1_r2_disposition.md)
 and [Science commitments](https://github.com/plumsirawit/learned-variable-recurrence/blob/db805e95/reports/handoff/reviews/2026-12-29_ribeiro_training_science.md)
-govern. **Science review and private input checks are pending.** Director,
-please relay this version to Swart. Record any objection or no objection
-before profiling. Elapsed review time grants no clearance.
+govern. **[Science review](https://github.com/plumsirawit/learned-variable-recurrence/blob/e95789e3/reports/handoff/reviews/2026-12-29_ribeiro_training_science.md) and [private input checks](STATUS.md) passed.** Amendment 1 below supersedes the original panel counting and fallback requirements.
 
 ## Frozen code and inputs
 
@@ -169,9 +167,9 @@ logs separately. A smaller gap from worse train loss alone is weak evidence.
 No premise strata without reliable pre-existing bindings. No diagnostic
 enters the primary decision.
 
-## Proposed amendment 1 · Searchable panel and prefix coverage
+## Amendment 1 · Searchable panel and prefix coverage
 
-29 December 2026 · **Pending Director agreement before profiling.**
+30 December 2026 CET · **[Director agreed before profiling](https://github.com/plumsirawit/learned-variable-recurrence/blob/fa0d84c8/reports/handoff/notes_from_director/2026-12-29_ribeiro_r1_r2_disposition.md).**
 [Science's clarification](https://github.com/plumsirawit/learned-variable-recurrence/blob/d53c9708/reports/handoff/reviews/2026-12-29_ribeiro_training_science.md)
 identifies the fixed reference from 78 complete prior evaluations.
 The 800-candidate list spans 245 files. Its **710 searchable keys span
@@ -179,7 +177,7 @@ The 800-candidate list spans 245 files. Its **710 searchable keys span
 keys use reconstructed prefixes. Earlier counts in this document
 conflated candidate and searchable files.
 
-If accepted, retain the full 710 for the primary contrast and bootstrap
+Retain the full 710 for the primary contrast and bootstrap
 231 files per draw. Use the same cold verifier. Require identical start
 modes across all cells and equality to both private Science digests
 before analysis. Unexpected or missing fallback, missing row, duplicate
