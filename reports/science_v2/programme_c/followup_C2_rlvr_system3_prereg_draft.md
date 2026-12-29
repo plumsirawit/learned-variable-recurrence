@@ -297,3 +297,62 @@ At P = 256 this is 10,240 + 2,048 + 35,840 + 13,664 ≈ **61,800 searches**.
   - the TypeSafe/Jev value-model reference named in `ff5fcc7b`.
 
   None is used as evidence here.
+
+## 10. Candidate additions (director `188cee1c`; drafting only, decided after C1b reports)
+
+Nothing here runs. Each item is written so it can be adopted or dropped at freezing. Each item that changes compute or Lean calls must keep §3's matching across arms.
+
+### 10.1 Adaptive curriculum sampling (replaces or augments the round-2 pool refresh in §3)
+
+**Signal.** In GRPO with a binary reward, a group's advantage is non-zero only when its rewards are mixed. The expected learning signal per target scales with p(1 − p), where p is the target's per-attempt verified rate under the current policy.
+
+**Rule.** For target i with s_i verified attempts out of n_i so far (round 1, plus any earlier pool attempts of the same parent):
+- p_i ~ Beta(a_i, b_i), with a_i = α₀ + s_i and b_i = β₀ + n_i − s_i;
+- sampling weight **w_i = E[p(1 − p)] = a_i b_i / ((a_i + b_i)(a_i + b_i + 1))**.
+
+This is the posterior expectation, not the plug-in p̂(1 − p̂). An untried target therefore keeps a positive weight.
+
+**Prior.** α₀ = m·μ and β₀ = m·(1 − μ), with μ the parent's round-1 mean pool rate and m = 2 **[fix at freeze]**.
+
+**Use.** The round-2 groups are drawn without replacement with probability ∝ w_i from the round-1 targets plus the next-rank fresh targets.
+- The fresh targets' n_i = 0, so they get the prior weight.
+- The draw is seeded and identical across arms of a parent, which keeps §3's "same target list in every arm".
+- The fixed 3P/8 + P/8 split is replaced.
+
+**To report.**
+- The share of drawn groups that turn out mixed, against §3's rule replayed on the same round-1 data (offline, no extra Lean calls).
+- The entropy of the target distribution.
+
+**Literature.** Variance- or "learnability"-based prompt curricula for RL on LLMs. The exact references are verified at freezing, and none is used as evidence here.
+
+### 10.2 Dr. GRPO normalisation fix (Liu et al., arXiv 2503.20783)
+
+Two changes to §4.0:
+1. **Advantage without std scaling:** A_i = R_i − mean R. With binary rewards, std R = √(p̂(1 − p̂)), so dividing by it up-weights nearly-all-0 or nearly-all-1 groups (Dr. GRPO's "question-level difficulty bias").
+2. **No per-trajectory length normalisation.** The token-level surrogate is summed over tactic tokens and divided by a **constant**, G × L_max with L_max = 192, instead of by each trajectory's own token count. A trajectory's weight then does not depend on its length.
+
+**Check at freezing:** a hand-computed toy group (§8) for both changes.
+
+### 10.3 DAPO: clip-higher and dynamic sampling (Yu et al., arXiv 2503.14476)
+
+1. **Clip-higher:** decoupled clip ranges, ε_low = 0.2 and ε_high = 0.28, where §4.0 has a symmetric 0.2. Low-probability tactic tokens can then gain probability, which counters entropy collapse.
+   - **To report:** mean token entropy per update and the clipped-token share on each side.
+2. **Dynamic sampling.** Groups with all-equal rewards are already skipped (§4.0). Under DAPO the batch is also **refilled**: further targets' groups are drawn (in the §10.1 order, if adopted) until each update has 8 mixed groups.
+   - The extra attempts cost Lean calls. Matching (§3) is kept by charging them to every arm alike: the refill draws are generated once per parent and shared by all arms, as round 1 is.
+   - The number of refill attempts is reported.
+3. **Not adopted:** DAPO's overlong reward shaping, since tactics are capped at 192 by the decoder. Its token-level loss averaging is also not adopted, because 10.2's constant normaliser replaces it. The two papers' normalisers conflict, and only one may be frozen.
+
+### 10.4 Proof simplification and hypothesis renaming/shuffling (remedy for C1's replay over-fitting)
+
+**Motivation.** The C1 diagnosis (`followup_C1_diagnosis_report.md`) found that continued training on the already-fit replay stream over-fits it: unseen-data loss rises while in-sample loss falls (the memorization signature). Augmentation lowers repetition of identical strings without adding new sources.
+
+1. **Proof simplification (NanoProof §3.3/§3.5, in spirit):** before a verified proof enters the replay or auxiliary stream, a Lean-checked greedy pass:
+   - (a) drops each step in turn and keeps the drop if the proof still verifies;
+   - (b) tries closing each remaining suffix with one tactic from a fixed list (`simp`, `omega`, `linarith`, `norm_num`, `decide`, `rfl`, `exact?` excluded) and keeps the first that verifies.
+
+   Only cold-verifier-accepted results are used. **To report:** steps removed per proof and the Lean calls spent, which are charged to the arm's data generation.
+2. **Hypothesis renaming:** for a training pair (goals, tactic), a seeded consistent renaming of local hypothesis names. It is applied to the context and to every token-boundary occurrence in the goal targets and the tactic, using fresh names from a fixed pool that clash with nothing in scope. Inaccessible (`✝`) names are left alone.
+   - **Validity check:** a seeded 2% sample is replayed in the REPL. On the original state, Mathlib's `rename' h₁ => n₁, …` is run, then the renamed tactic. The check passes if the outcome status equals the original tactic's. The failure rate is reported, and renaming is dropped if more than 5% fail.
+3. **Hypothesis shuffling:** a seeded permutation of the context lines that keeps dependency order. A hypothesis whose type mentions a name moves only after that name's line. No Lean check is needed, since the printed context order does not change the goal.
+4. **Use:** each replay pair is shown in an augmented form with probability ½ (seeded), only in arms that adopt 10.4. The same augmentation stream is used across those arms.
+   - **To report:** replay CE on unaugmented pairs (the memorization signature) and post-pin NLL, against the unaugmented control.
