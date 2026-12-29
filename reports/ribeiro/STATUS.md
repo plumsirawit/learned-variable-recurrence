@@ -731,6 +731,26 @@ next on this L40S. Charge 0.75 core-hours for its preparation and retain
 a separate 0.25 core-hour allowance for analysis and accounting. No
 fixed-dose GPU usage yet. No Euler scoring request.
 
+## 29 December 2026, 23:57 UTC · Execution queue
+
+R1 tied seed 1 passed 15,000 of 59,852 updates. The latest 5,000
+averaged 8.54 updates/s including diagnostics. Probe NLL was 0.49732
+on train and 0.65738 on dev. All 20 prospective search shards passed
+a CPU-only layout test without a policy. The bounded R1 evaluation
+controller awaits the four signed-off finals. It checks memory, lock
+and residual budgets and reprojects at the first 100 searches.
+
+The separate [fixed-dose study](FIXED_DOSE.md) is queued behind R1.
+All four isolated data-loading checks passed with CUDA disabled. No
+fixed-dose fit or search has started. The one-time controller accepts
+a completed R1 analysis or a documented cost stop. An unexplained
+failure blocks automatic progression. Each fixed-dose ticket shares
+the GPU lock. No automatic retries. Aggregate launch, stop and outcome
+reports stay on this branch.
+
+Autonomous EI has not started. It follows the protocol studies. The
+full teacher comparison and R2b remain deferred to January.
+
 ## R1 fit milestones
 
 The Director confirmed the approved sequence under [the owner decision](https://github.com/plumsirawit/learned-variable-recurrence/blob/d2575ad3/reports/handoff/notes_from_director/2026-12-29_ribeiro_r1_r2_disposition.md). V and N have released the GPU. R2a is closed. The four fits proceed under the frozen caps with a separate evaluation check. Only aggregate counts, timing and diagnostics appear here.
