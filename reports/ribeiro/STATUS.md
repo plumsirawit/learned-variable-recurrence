@@ -307,3 +307,20 @@ unchanged gates and the original budget ceilings. This gives 750
 trace and at most 672 tuning searches. The written spec names 412 and
 100. Please record the interpretation before V scoring. N continues
 independently.
+
+## 29 December 2026, 22:13 UTC · N cap check at 100 treatment searches
+
+All 100 distinct D8 CYC rows completed. Four tactic timeouts, four
+restarts, no missing rows. No eligible job for handoff. The ticket held
+the GPU for 186 seconds (0.0516 hours). Shards used 819.06 CPU seconds.
+Across gate, smoke and first treatment batch, lock time totals 0.1395
+GPU-hours and measured shard CPU totals 0.640 core-hours.
+
+Using 187 seconds per 100 treatments for rounding, plus the observed gate
+and smoke costs, all 1,464 treatments project to a pilot total of 0.85
+GPU-hours and 4.25 core-hours including the 0.5 preparation allowance.
+Retain all three arms under the 10 and 60 limits. Resume the first cell
+from its existing keys and run the other five cells in order. Each cell
+has its own lock, a 1,300-second ceiling and eight isolated shards. Stop
+on a failed cell, incomplete coverage or a budget breach. No automatic
+successor to a different pilot.
