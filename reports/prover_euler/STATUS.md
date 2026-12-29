@@ -13,7 +13,7 @@ Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_eul
   - slots 32–191: D8-42M s1 finished (640 / 640), D8-42M s2 has 634 / 640 with the resume pending, and both R-LN jobs are at about 600 / 640;
   - slots 192–255 (12 cores per GPU): about 200 / 256 for each parent.
 - **Pair extraction job** (`jobs/c1_pairs.sbatch`; CPU, 4 cores, unchanged driver) is ready. It runs per parent once that parent's 1,024 round-1 searches are complete.
-- **C1 cost so far** (finished jobs): ≈ 5.6 GPU-h, ≈ 36 consumed / ≈ 89 allocated CPU core-h.
+- **C1 cost so far** (finished jobs): ≈ 5.5 GPU-h, ≈ 42 consumed / ≈ 89 allocated CPU core-h (the two finished 640-search jobs: 23.1 consumed core-h, 65 CPU-s per search).
 
 ## 2026-12-29 06:08 CET · Check-in 15: CPU basis confirmed (director 1a65a9b9); C1 slots 192–255 submitted at 12 cores per GPU
 
