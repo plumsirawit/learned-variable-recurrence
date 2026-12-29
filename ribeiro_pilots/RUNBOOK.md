@@ -2,8 +2,6 @@
 
 **Specs:** `reports/science_v2/programme_c/ribeiro_pilotN_search_tricks_spec.md` and `ribeiro_pilotV_value_spec.md`. **Code:** this folder at the commit named in each spec's Amendment 1.
 
-Run nothing past stage A until Amendment 1 of the relevant spec is on `main`.
-
 **Rules (director `188cee1c` + `ee5e3b17`):**
 - ≤ 10 GPU-h and ≤ 60 core-h per pilot.
 - dquell's nice-19 job gets the voluntary handoff: an empty CUDA context, wait ≤ 60 s, otherwise run alongside. No signals. Log every attempt in `reports/ribeiro/STATUS.md`.
@@ -25,18 +23,21 @@ O=/tmp/spongn/rp_out; mkdir -p $O; chmod 700 $O
 S="$PY -I $RB/ribeiro_pilots/rp_search.py --bundle $BUNDLE --repo $REPO --pe-dir $PE"
 ```
 
-## A. Before Amendment 1 (no pilot search)
+## A. Checks before the gate (no pilot search)
 
-1. **Unit tests:** `cd $RB/ribeiro_pilots && $PY rp_tests.py && $PY rp_mocktest.py $PE` must print `"ok": true` twice. The mock test runs the real `pe_kvpolicy.py` against mocks of the bundle interfaces.
-2. **Report three facts from the bundle's `search.py`/`driver_py.py`** (aggregates or one-line descriptions only; no code is published):
-   - **(a)** What `Driver.tactic` returns for a tactic that errors (status letter and payload type). Does `TheoremSearch` call `undo()` or `reset()` itself after an error, or after an open result before the next candidate? This binds `rp_trace.ERR` and validates the CYC discard path.
-   - **(b)** The join probe, on 4 Valid targets (base arm, no other change):
-     ```bash
-     $S --ckpt $CK_D8 --targets $VALID_T --env-repo $VALID_ENV --toolchain-bin $VALID_TC --workdir $O/w_probe \
-        --out $O/probe.jsonl --seed 41 --arm base --limit 4 --join-probe
-     ```
-     Report the printed `join_probe` counts. They bind `rp_value.JOIN`.
-   - **(c)** A **proposed diff** for `rp_hooks.install_value_priority`: the one line or method of `TheoremSearch` that computes a child's priority, wrapped as described in that file. Push it to a branch. Science reviews it and writes Amendment 1.
+All three bundle bindings were fixed by Science on swart from the bundle copy the director staged (spec Amendment 1):
+- `rp_trace.ERR = ("E", [])`;
+- `rp_value.JOIN = "\n"`;
+- `rp_hooks.install_value_priority` = a `heapq` proxy on the `search` module.
+
+They were tested against the bundle's unchanged `TheoremSearch` and Lean driver (`rp_realtest.py`). On ribeiro, run:
+
+```bash
+cd $RB/ribeiro_pilots && $PY rp_tests.py && $PY rp_mocktest.py $PE
+$PY rp_realtest.py $BUNDLE $TRAIN_ENV $TRAIN_TC /tmp/spongn/rp_realtest_work     # needs `import Mathlib` in that env
+```
+
+Each prints `"ok": true`. Post the three JSON lines in STATUS. If any fails, stop and report.
 
 ## B. Gate (shared by both pilots; charged to N)
 
@@ -94,7 +95,7 @@ for ARM in cyc div both; do for P in D8 RL; do CK=$([ $P = D8 ] && echo $CK_D8 |
    **Cap check** after the first 100 searches (spec V §8).
 3. **Head per parent:**
    ```bash
-   $PY -I $RB/ribeiro_pilots/rp_train_head.py --bundle $BUNDLE --repo $REPO --pe-dir $PE --ckpt $CK --join "<JOIN>" \
+   $PY -I $RB/ribeiro_pilots/rp_train_head.py --bundle $BUNDLE --repo $REPO --pe-dir $PE --ckpt $CK \
        --out-dir $O/head_$P "$O/V_trace_$P.*.jsonl"
    ```
    Post `metrics.json`. If `gate_V0_auc_gt_0_6` or `enough_positives` is false for a parent, that parent stops here.

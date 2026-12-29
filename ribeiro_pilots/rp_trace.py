@@ -13,7 +13,8 @@ for CYC discards (below).
 """
 from rp_canon import is_cycle
 
-ERR = None      # (status, payload) the bundle Driver.tactic returns for an erroring tactic; bound at Amendment 1
+ERR = ("E", [])  # what the bundle Driver.tactic returns for an erroring tactic (driver_py._cmd on an "E" line);
+# search.py then assumes the driver is already back at the node (no undo), which the discard path guarantees
 
 
 def attach(d, trace=True, cyc=False):

@@ -14,7 +14,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-JOIN = None     # bound at Amendment 1 to the bundle's goal join (rp_search --join-probe reports the observed one)
+JOIN = "\n"     # the bundle joins a state's goals with "\n" before pol.sample (search.py: "\n".join(goals))
 
 
 def labels(trace):
@@ -145,7 +145,9 @@ class Scorer:
         self.pol, self.head, self.memo = pol, head.to(pol.dev).eval(), {}
 
     def logv(self, goals):
-        t = JOIN.join(goals)
+        return self.logv_text(JOIN.join(goals))
+
+    def logv_text(self, t):
         if t not in self.memo:
             with torch.no_grad():
                 p = float(torch.sigmoid(self.head(pooled_hidden(self.pol, t)[None])))

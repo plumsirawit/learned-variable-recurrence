@@ -8,7 +8,7 @@ import argparse, glob, json, os, random, sys
 ap = argparse.ArgumentParser()
 for a in ("bundle", "repo", "pe_dir", "ckpt", "out_dir"):
     ap.add_argument("--" + a.replace("_", "-"), dest=a, required=True)
-ap.add_argument("--join", required=True, help="the goal join observed by rp_search --join-probe, e.g. '\\n\\n'")
+ap.add_argument("--join", default="\\n", help="goal join; the bundle uses a newline (search.py)")
 ap.add_argument("--device", default="cuda")
 ap.add_argument("results", nargs="+")
 A = ap.parse_args()
@@ -32,6 +32,8 @@ for r in recs:
     for goals, y in zip(r["trace"]["states"], lab):
         texts.append(rp_value.JOIN.join(goals)); ys.append(y); cal.append(r["rel"] in cal_files)
 chk = max(rp_value.hidden_check(pol, t) for t in texts[:16])        # forward identity vs decoder K (spec V §7)
+if chk > 1e-3:
+    sys.exit(f"ABORT: value forward differs from decoder K prefill by {chk:.2e} (> 1e-3)")
 cache = os.path.join(A.out_dir, "hidden_cache.pt")
 if os.path.exists(cache):
     X = torch.load(cache)
