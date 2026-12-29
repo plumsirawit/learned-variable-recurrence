@@ -294,3 +294,15 @@ The within-C1b primary comparison then stands with this limitation:
 - **Mixed hardware inside an arm is a stated limitation,** not a design change, because the race decides placement.
 - The report adds a **sensitivity line:** Δ (student r2 − control r2) and its McNemar count, restricted to the targets whose two arms ran on the same device class. It is descriptive, and it is shown next to the primary.
 - If the 2080 Ti check triggers non-comparability, the sensitivity line is reported for each device class separately.
+
+**Amendment 1d, addition (training hardware) — written 2026-12-29 23:06 CET, before any C1b round-1 fine-tune result.** Recorded by Science on the director's addendum `7959be43` (`2026-12-29_c1b_rtx2080ti_offload.md`, "fine-tunes may race on RTX PRO 6000"). At this time the latest Prover-Euler entries are check-in 40 and the end-of-round job commit `c1e11bfa`. No round-1 fine-tune has produced a result.
+
+1. **Fine-tunes and NLL jobs may also run on an RTX PRO 6000** (Blackwell, Euler `cuda13pr.4h`), as claim-once twins of the queued RTX 4090 jobs, using the pool's claim mechanism. The first job to start claims the fine-tune. Its twin exits without training.
+2. **Unchanged:** the code, bf16, optimizer, learning rate, update count, data streams, seeds and the checkpoint-selection rule. Only the device class may change.
+3. **One device class per round where possible.** Once a round-1 fine-tune runs on a PRO 6000, the rest of that round should prefer it.
+   - **Pairing rule:** the student and control fine-tunes of the same (parent, round) should run on the same device class.
+   - If they do not, that pair is flagged, and the report shows the primary with and without the flagged pairs (descriptive sensitivity).
+4. **Records:** the device class of every fine-tune and NLL job, the final training loss and the post-pin NLL per fine-tune. The report states that bf16 training on different device classes is not bit-reproducible, so cross-device differences of the order of seed noise are possible.
+5. **Fallback:** if the first PRO 6000 fine-tune fails for an environment or hardware reason, no more PRO 6000 twins are submitted, and the 4090 jobs stay queued.
+
+Design, endpoints, decision rules and the budget are unchanged.
