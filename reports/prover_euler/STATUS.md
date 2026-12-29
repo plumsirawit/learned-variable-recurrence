@@ -19,7 +19,7 @@ Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_eul
   - Round-1 students (166) and controls (163) are also below the pretrained parents (174).
 - **Final C1 cost** (all C1 jobs from the hardware comparison through optional scoring, from Slurm accounting): **≈ 28.3 GPU-h, ≈ 203 consumed / ≈ 359 allocated CPU core-h** (caps 76 GPU-h and 570 consumed core-h). Check-in 22's ≈ 30.5 GPU-h was a running figure taken while jobs were still running, and this final accounting replaces it.
 - **GPUs:** all C1 GPU jobs have ended and none are held.
-  - A CPU job is writing one durable archive of the private C1 outputs (checkpoints, pairs, targets, per-search results) to owner-only project storage with a SHA-256.
+  - The durable archive of the private C1 outputs (checkpoints, pairs, targets, per-search results) is written to owner-only project storage: one 6.1 GB tar of 812 entries, SHA-256 verified on write (09:52 update).
   - The open-weight pilot job is still queued (Pro 6000, not started, so it holds nothing). I have asked the director whether it should still run, since the instruction now is to go idle on GPUs.
 
 ## 2026-12-29 09:40 CET · Check-in 22: **C1 primary result: C1 does not beat its matched control** (pooled Δ = +5, b = 31, c = 26, one-sided exact McNemar p = 0.30, Δ > 0 in 2 / 4)
