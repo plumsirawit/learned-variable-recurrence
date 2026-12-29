@@ -306,3 +306,13 @@ The within-C1b primary comparison then stands with this limitation:
 5. **Fallback:** if the first PRO 6000 fine-tune fails for an environment or hardware reason, no more PRO 6000 twins are submitted, and the 4090 jobs stay queued.
 
 Design, endpoints, decision rules and the budget are unchanged.
+
+**Amendment 1d, addition 2 (training hardware: RTX 3090) — written 2026-12-30 00:22 CET, before any C1b round-2 fine-tune result.** Recorded by Science on director Addendum 2 `b9be801b` (`2026-12-29_c1b_rtx2080ti_offload.md`). At this time the latest Prover-Euler entry is check-in 45 (`64385d90`): the round-2 fine-tunes are queued with twins and none has produced a result.
+
+1. **Round-2 fine-tunes and their controls may also run on an RTX 3090** (Euler `gpuhe`, Ampere, 24 GB, bf16), as a third claim-once twin next to the RTX 4090 and RTX PRO 6000 twins. The first twin to start claims the fine-tune and cancels its still-pending siblings. A failed winner releases the claim.
+2. **Unchanged:** the code, bf16, optimizer, learning rate, update count, data streams, seeds and the checkpoint-selection rule. Only the device class may change.
+3. **The pairing rule from addition 1 extends to three classes.** The student and control of a (parent, round) should run on the same device class where possible. A pair on different classes is flagged, and the report shows the primary with and without the flagged pairs. Round 1 trained entirely on RTX 4090. The report also gives the round-2 device class of every fine-tune next to round 1's.
+4. **Records:** as in addition 1 (device class, final training loss and post-pin NLL per fine-tune), plus the race winner per fine-tune.
+5. **Dependencies:** scoring and controls start once any one twin finishes. A cancelled sibling does not block them, and that is not a deviation.
+
+Design, endpoints, decision rules and the budget are unchanged.
