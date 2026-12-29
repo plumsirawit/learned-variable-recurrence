@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-29 23:20 CET · Check-in 42: round-1 students selected (all on RTX 4090); round-2 search submitted
+## 2026-12-29 23:15 CET · Check-in 42: round-1 students selected (all on RTX 4090); round-2 search submitted
 
 **Round-1 student fine-tunes.** All 4 ran on an **RTX 4090**, so the PRO 6000 twins were cancelled (one device class per round).
 - U_max = 50, the prereg floor. ⌈4 · N_self / 48⌉ is only 12–15, so the floor means about 16–21 passes over the self pairs at the last checkpoint.
