@@ -2,6 +2,28 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 23:20 CET · Check-in 42: round-1 students selected (all on RTX 4090); round-2 search submitted
+
+**Round-1 student fine-tunes.** All 4 ran on an **RTX 4090**, so the PRO 6000 twins were cancelled (one device class per round).
+- U_max = 50, the prereg floor. ⌈4 · N_self / 48⌉ is only 12–15, so the floor means about 16–21 passes over the self pairs at the last checkpoint.
+- C1b-val NLL is scored every 7 updates.
+
+| Parent | N_self | Selected lr / update | C1b-val NLL: student | C1b-val NLL: parent | Δ |
+|---|---|---|---|---|---|
+| D8-42M s1 | 145 | 3e-6 / 7 | 1.30393 | 1.30374 | +0.00020 |
+| D8-42M s2 | 154 | 3e-6 / 7 | 1.30242 | 1.30241 | +0.00001 |
+| R-LN-21M s1 | 144 | 3e-6 / 7 | 0.82686 | 0.82677 | +0.00009 |
+| R-LN-21M s2 | 176 | 3e-6 / 7 | 0.82925 | 0.82910 | +0.00015 |
+
+- **The rule picked the earliest, lowest-lr checkpoint for every parent.** No checkpoint at either lr beat the parent on unseen data, but none was 0.1 above it, so this is not a divergence.
+- The round-1 students therefore barely differ from their parents.
+- Round-1 controls (7 updates at 3e-6, replay only, RTX 4090) are queued.
+
+**Round 2:**
+- Search with the round-1 students: 48 RTX 2080 Ti pieces (seeds 201–204, cached decoder, B = 8). Submitted.
+- Then the completeness check and the union pairs.
+- Then student and control fine-tunes on 4090s, each restarted from the parent, chained by dependency.
+
 ## 2026-12-29 23:05 CET · Check-in 41: C1b round 1 complete; 619 self pairs; fine-tunes queued as 4090 / PRO 6000 twins
 
 **Round 1 search** (rung L4: B = 8, A = 4, seeds 101–104, cached decoder).
