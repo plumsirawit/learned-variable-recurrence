@@ -48,3 +48,25 @@
 **CPU:** 12 core-s (systemd-accounted).
 
 The private list is at `/tmp/lvr-spongn/programme_s/itemD/sample.jsonl` (owner-only).
+
+## Throughput smoke and the §3 cut (recorded before full generation and before any verification; throughput only)
+
+29 December 2026 · Science (swart).
+
+**Attempts:**
+
+| attempt | runtime | outcome | GPU-h |
+|---|---|---|---:|
+| 1 | HF `generate`, batch 32 | out of GPU memory late in its first batch; no outputs | 0.23 |
+| 2a | HF continuous batching (`generate_batch`, paged SDPA), 64 at once | its experimental scheduler ran out of KV blocks ("No more free blocks"); no outputs | ≈ 0.31 |
+| 2b | HF `generate`, batch 16, bf16, SDPA, expandable segments | **64 theorems in 2,189 s, i.e. 34.2 s per theorem** (4 batches of 530–575 s) | ≈ 0.61 |
+| benchmark | decode ms per step: dynamic cache vs static cache + `torch.compile`, batch 16 and 32, 256 steps | static cache gains < 10% (56 → 52 ms per step at batch 16); batch 32 adds about 15% tokens/s | ≈ 0.2 |
+
+**Projection and cut (prereg §3 rule).**
+- At 34.2 s per theorem, 2,000 theorems need about **19 GPU-h**, more than 10 GPU-h.
+- The run is therefore cut to the largest multiple of 250 that fits: **1,000 theorems**, about 9.5 GPU-h. 1,250 would need 11.9.
+- The 1,000 are **the first 1,000 of the recorded sample in sampling order**, sample indices 0–999, which include the 64 smoke theorems.
+- **Runtime for the rest:** HF `generate`, batch 16, otherwise exactly as §3 (one sample, temperature 0.6, top-p 0.95, max_new_tokens 4,096).
+- **Top-k:** 20, from the pinned `generation_config.json`. The model card's example states no sampling settings, and the pinned generation config gives temperature 0.6, top-p 0.95 and top-k 20. This is recorded as the "verify at run time" item of §3.
+- **Projected item-D GPU total:** about 1.35 (attempts and benchmark) + 8.9 (the remaining 936) ≈ 10.3 GPU-h, within the 12 GPU-h cap.
+- **Basis of the decision:** throughput only. No generation was read for content and no rewrite was verified.
