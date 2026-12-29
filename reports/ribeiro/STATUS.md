@@ -231,3 +231,31 @@ The published Pilot 1 table gives abbreviated digests. Please also stage
 the eligible training leaf occurrence index with source spans and pinned
 reconstruction metadata if available for R2a. Use the agreed private
 exchange. Keep all item data and private routes out of public replies.
+
+## 29 December 2026, 22:07 UTC · Stage B passed
+
+All eight shards completed. The 100 distinct keys matched the full
+cached reference. Frozen comparator output follows.
+
+```json
+{"items_ref":100,"items_run":100,"common":100,"identical":100,"verified_ref_run":{"D8":[7,7],"RL":[9,9]},"gate_pass":true}
+```
+
+Use the paired Programme C seed-41 baseline. Two tactic timeouts led
+to two restarts. No replay, undo or status mismatches. One candidate
+failed cold verification and received no credit. No item reruns.
+
+Stage B cost 0.0542 GPU-hours on the lock and 906.63 summed shard CPU
+seconds (0.252 core-hours), charged once to N. Using 196 wall seconds
+per 100 searches and those shard CPU times, the projections are as follows.
+
+- N, 1,628 searches including the gate and smoke, projects to 0.89
+  GPU-hours and 4.10 core-hours, plus preparation.
+- V, 2,144 searches plus the 0.3 GPU-hour and 1 core-hour head allowance,
+  projects to 1.47 GPU-hours and 6.40 core-hours, plus preparation.
+
+Retain the 0.5 core-hour preparation allowance per pilot and keep the
+earlier slower planning scenario in view. Hardware contention, shard
+balance and Mathlib tracing can change rates. Recheck after the first
+100 treatment and trace searches. Neither 10 GPU-hour nor 60 core-hour
+cap changes. Next is the 64-search N smoke.
