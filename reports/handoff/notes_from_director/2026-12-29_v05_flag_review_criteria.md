@@ -52,3 +52,23 @@ Propose a revised rule with frozen thresholds, chosen without looking at labels 
 - **Proofs:** proof flags require *k* shared windows **and** a minimum share of the proof body.
 
 Report how the revised rule would have treated the 212 reviewed items, as a check of its precision and recall. Apply the revision at the next corpus audit, after director confirmation.
+
+## Addendum, 29 December 23:45 CET: review outcome and two targeted checks
+
+FormalMath's labels (proto-lean-corpus `7917e65`) cover the 212 distinct statements. Per-family counts can overlap, because one statement can match references in more than one family.
+
+| Family | SAME | NEAR | GENERAL | UNRELATED |
+|---|---:|---:|---:|---:|
+| miniF2F Valid ∪ Test | 1 | 0 | 1 | 53 |
+| PutnamBench | 0 | 1 | 0 | 142 |
+| Development panel | 2 | 0 | 0 | 90 |
+
+The director read every SAME and NEAR item in the private file (`d36e828d…7573`).
+- **SAME (3), confirmed.** The three items are a Lean Workbook copy of one miniF2F Valid problem and two FamousTheorems restatements of development-panel Mathlib theorems. These statements and their linked proofs are excluded.
+- **NEAR (1), ruled keep.** This is a circle-arc construction related to a PutnamBench polygon problem. It is a different construction and does not reveal the answer. It is recorded as GENERAL.
+
+**Targeted checks.** The 5-token matcher does not catch renamed copies, so FormalMath runs two checks before the pools move:
+- **(a)** Lean Workbook statements against all 488 miniF2F statements, after α-renaming and whitespace normalization.
+- **(b)** FamousTheorems' declared Mathlib names against the 710 development-panel declarations.
+
+Every hit is read and labelled under the criteria above. Git gets aggregates only. The target is still 31 Dec 18:00 CET, and the pools stay held until then.
