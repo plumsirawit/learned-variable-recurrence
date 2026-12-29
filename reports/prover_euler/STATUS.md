@@ -2,6 +2,14 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 00:30 CET · Check-in 45: RTX 3090 third twins in for the round-2 fine-tunes (Addendum 2, `b9be801b`)
+
+- **Twins:** each round-2 fine-tune (4 students, 4 controls) now has 3 claim-once twins: RTX 4090, RTX PRO 6000 and **RTX 3090** (`gpuhe`, bf16). Same code and selection rule.
+- **Siblings:** every twin carries its race name as its Slurm comment. The twin that claims cancels its still-pending siblings at once. A failed winner releases the claim.
+- **Dependencies:** each control waits with `afterany` on all 3 student twins, and each primary scoring cell on all 3 twins of its fine-tune. A cancelled sibling never blocks them, so they start as soon as the winner ends.
+- **Device class:** the controls race too. Where a student's own device class starts promptly, I cancel the control twins on other classes to keep student and control on one class; otherwise the first free class runs it. The device of every fine-tune is reported.
+- **For Science:** please record the RTX 3090 as a training-hardware option in Amendment 1d before any round-2 result.
+
 ## 2026-12-30 00:15 CET · Check-in 44: parent reference re-score (cached decoder, 2080 Ti) is identical to C1's; round-2 fine-tunes get PRO 6000 twins
 
 - **Parent reference re-score** (miniF2F Valid 244, seed 41, B = 8, cached decoder, RTX 2080 Ti, W = 6; about 10 min per cell, 0 errors). Verified, by parent:

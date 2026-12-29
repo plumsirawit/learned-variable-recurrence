@@ -60,6 +60,10 @@ pe_gate(){
     mkdir "$PE_ROOT/work/locks/$RACE" 2>/dev/null || { echo "RACE_LOST $RACE"; exit 0; }
     echo "${SLURM_JOB_ID:-} $dev" > "$PE_ROOT/work/locks/$RACE/owner"
     PE_RACE_LOCK="$PE_ROOT/work/locks/$RACE"
+    # Addendum 2: the winner cancels its still-pending twins (same --comment = race name), so dependents waiting
+    # with afterany on all twins start as soon as this job ends.
+    for _j in $(squeue -u "$USER" -h -t PD -o '%i %k' | awk -v r="$RACE" -v me="${SLURM_JOB_ID:-}" '$2==r && $1!=me {print $1}'); do
+      scancel "$_j" && echo "SIBLING_CANCELLED $_j"; done
     trap 'rc=$?; if [ $rc -ne 0 ]; then rm -rf "$PE_RACE_LOCK"; echo "RACE_RELEASED rc=$rc"; fi' EXIT   # a failed winner frees the twin
   fi
 }
