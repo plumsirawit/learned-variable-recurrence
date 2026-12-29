@@ -51,6 +51,9 @@ if A.select:
 if A.slots:
     lo, hi = map(int, A.slots.split(":"))
     targets = [t for t in targets if lo <= t["slot"] < hi]
+if os.environ.get("PE_ALLOWED_SLOTS"):         # C1b claim-once pieces (Amendment 1d): search only claimed slot ranges
+    rng_ = [tuple(map(int, x.split(":"))) for x in os.environ["PE_ALLOWED_SLOTS"].split(",")]
+    targets = [t for t in targets if any(lo <= t["slot"] < hi for lo, hi in rng_)]
 seeds = [int(s) for s in A.seeds.split(",")] if A.seeds else [A.seed]
 items = [(t, s) for t in targets for s in seeds]          # target-major: the 4 attempts of a target together
 i, n = map(int, A.shard.split("/"))

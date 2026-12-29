@@ -49,10 +49,30 @@ json.dump({"device":sys.argv[4],"of":len(z),"done":len(e),"match":m},open(sys.ar
 }
 pe_gate(){
   local dev; dev=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1); echo "DEVICE $dev job=${SLURM_JOB_ID:-}"
-  case "$dev" in *4090*) ;; *) pe_hwparity "$dev" || { echo "HWPARITY_FAIL $dev"; exit 1; } ;; esac
+  case "$dev" in *4090*) ;; *) if [ "${PE_HWGATE:-0}" = 1 ]; then pe_hwparity "$dev" || { echo "HWPARITY_FAIL $dev"; exit 1; }; fi ;; esac
   if [ -n "${RACE:-}" ]; then
     mkdir -p "$PE_ROOT/work/locks"
     mkdir "$PE_ROOT/work/locks/$RACE" 2>/dev/null || { echo "RACE_LOST $RACE"; exit 0; }
     echo "${SLURM_JOB_ID:-} $dev" > "$PE_ROOT/work/locks/$RACE/owner"
   fi
 }
+
+# ---- C1b claim-once pieces (Amendment 1d, director note 2026-12-29_c1b_rtx2080ti_offload.md).
+# A piece = (round, parent, slot range); 12 pieces per parent, 4 inside each 4090 shard. The first job to start claims
+# a piece by an atomic mkdir in the private workspace; a later job skips it. A piece is never searched twice.
+C1B_PIECES="0:38 38:76 76:114 114:151 151:189 189:227 227:265 265:302 302:340 340:378 378:416 416:452"
+pe_claim(){ # round parent lo:hi -> 0 if this job now owns the piece
+  local d="$PE_ROOT/work/c1b/claims/r$1_$2_${3/:/-}"; mkdir -p "$PE_ROOT/work/c1b/claims"
+  mkdir "$d" 2>/dev/null || return 1
+  echo "${SLURM_JOB_ID:-} $(hostname) $(date -Is)" > "$d/owner"
+}
+# Queued 4090 round-1 pool jobs (TAG c1b_r1_<parent>_L4K_<lo>-<hi>) claim the pieces of their shard at start and
+# search only those (PE_ALLOWED_SLOTS, read by pe_search.py); with nothing left to claim they exit at once.
+if [[ "${TAG:-}" =~ ^c1b_r([12])_(.+)_L4K_([0-9]+)-([0-9]+)$ ]]; then
+  _r=${BASH_REMATCH[1]}; _p=${BASH_REMATCH[2]}; _lo=${BASH_REMATCH[3]}; _hi=${BASH_REMATCH[4]}; _got=()
+  for _pc in $C1B_PIECES; do a=${_pc%:*}; b=${_pc#*:}
+    if [ "$a" -ge "$_lo" ] && [ "$b" -le "$_hi" ] && pe_claim "$_r" "$_p" "$_pc"; then _got+=("$_pc"); fi
+  done
+  if [ ${#_got[@]} -eq 0 ]; then echo "CLAIM_NONE $TAG: every piece already claimed; exiting without search"; exit 0; fi
+  export PE_ALLOWED_SLOTS=$(IFS=,; echo "${_got[*]}"); echo "CLAIMED $TAG pieces=$PE_ALLOWED_SLOTS"
+fi

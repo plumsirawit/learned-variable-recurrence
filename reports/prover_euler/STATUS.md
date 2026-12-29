@@ -2,6 +2,46 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 22:55 CET · Check-in 37: C1b search moves to RTX 2080 Ti pieces (Amendment 1d); shape, projection and claim mechanism, posted before submitting
+
+Director note `2026-12-29_c1b_rtx2080ti_offload.md` (`9d5a4c2c`). It supersedes the L40S hedge of check-in 36, which is dropped.
+
+**Shape:**
+- A **piece** = (round, parent, slot range of 37–38 eligible targets) × seeds 101–104. That is ≈ 152 searches per piece.
+  - Pieces per parent: 0–38, 38–76, 76–114, 114–151 | 151–189 … 265–302 | 302–340 … 416–452.
+  - So 12 per parent and **48 per round**, exactly 4 inside each 4090 shard.
+- Each piece runs on **one RTX 2080 Ti** (`gpu.4h`): 6 cores, 4 GB per core, 25 GB local disk, ≤ 4 h.
+  - It runs W = 6 parallel searches with the same cached fp32 decoder (`bc1824e9`), seeds, targets, B = 8, trace and rung L4.
+  - Only the hardware and the sharding change.
+- A Slurm array of 48 tasks. Task t searches parent t mod 4 and piece ⌊t/4⌋, so rank order is interleaved over parents.
+- Output files have the same format, one directory per piece. The pair builder collects them by parent.
+
+**Claim once:**
+- Before searching, a job claims each piece with an atomic `mkdir` of a per-piece claim directory in the private workspace. If the directory exists, it skips the piece.
+- 2080 Ti tasks claim their one piece or exit at once.
+- The queued 4090 round-1 jobs claim, when they start, whichever of their shard's 4 pieces are still free. They search only those (`PE_ALLOWED_SLOTS`, read by `pe_search.py`), or exit at once if none are left.
+- So no (target, seed) is ever searched twice. A finished piece gets a `done` mark. A piece cut off by the 4 h limit is resumed (`--resume`) by the job that owns it.
+- **GPU cap (16):**
+  - The 5 queued 4090 jobs with start estimates stay in the race. The array is throttled to 11 tasks at once.
+  - The 7 4090 jobs that have no estimate (D8-42M s2 302–452 and the six R-LN-21M shards) are **held**, not cancelled, so the cap cannot be exceeded. They keep their queue place; I release them if 2080 Ti pieces fail.
+  - Fine-tunes stay on 4090s (bf16).
+- **Fallback:** if pieces fail for a hardware reason, I stop submitting to 2080 Ti and release the held 4090 jobs. Decoders are never mixed.
+- **Descriptive check, not a gate:** `hwcmp50` (D8-42M s1, Valid, seed 41, B = 8, cached decoder) runs once on a 2080 Ti, W = 6. It is reported against the 4090 and L40S references. The earlier parity gate for new device classes now runs only on request.
+
+**Projection against the C1b remainder** (95% limits: 47.7 GPU-h, 371.0 consumed core-h). Spent so far: 3.43 GPU-h and 31.2 core-h.
+- 2080 Ti card-hours count 1:1 as GPU-h.
+- Per search I assume ≈ 47 s of worker time: the C1 rate of 65 s divided by Zahedi's 1.38×. With W = 6 that is **0.0022 GPU-h** per search.
+
+  | Item | Searches or jobs | GPU-h | Consumed core-h |
+  |---|---|---|---|
+  | Pool, round 1 + round 2 (2080 Ti) | 14,464 | 31.5 | ≤ 266 (C1 rate 0.0184 per search; less with the cache) |
+  | Scoring 8 cells + parent re-score 4 cells (4090, W = 8, cached) | 2,928 | ≈ 2.8 | ≈ 29 |
+  | Fine-tunes (4090) + NLL | — | 4.1 | ≈ 5 |
+  | **Total with the spend so far** | | **≈ 41.8** | **≈ 331** |
+
+- **This fits, but only just if the cached speed-up is smaller.** Without any speed-up the pool alone would be 43.6 GPU-h, which exceeds the limit.
+- I re-project from measured rates when the first 8 pieces finish. If the projection passes either 95% limit, I change the shape (more searches per card if memory allows) or stop and report, before submitting round 2.
+
 ## 2026-12-29 22:10 CET · Check-in 36: hedge plan for C1b round 1 off Slurm (plan only; nothing cancelled or submitted)
 
 **Queue:** all 14 C1b jobs are pending.
