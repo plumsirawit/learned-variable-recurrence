@@ -2,6 +2,18 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 20:35 CET · Check-in 34: cached-decoder guard passed for R-LN-21M; C1b stays on the cached decoder
+
+- **CPU smoke test, R-LN-21M at r = 3** (1 training-split state, 192 steps):
+  - max |Δ logit| 3.2e-5 and max |Δ log-softmax| 4.2e-5, within the ≤ 1e-3 guard;
+  - identical candidates on 1 of 1 call;
+  - max |Δ logprob| 1.5e-5;
+  - CPU sampling 81× faster.
+- D8-42M repeated on 1 state: |Δ logit| 5.1e-5, identical candidates.
+- **Guard passed.** No C1b job had started. C1b stays on the cached decoder.
+- G4-42M is still running in the same smoke test and will be reported as a further check.
+- The C1b round-1 pool jobs (12) and the fine-tune test jobs (2) are still queued.
+
 ## 2026-12-29 19:40 CET · Check-in 33: C1b switched to the cached decoder now (owner decision); round 1 resubmitted
 
 Director note `2026-12-29_c1b_cached_decoder_now.md` supersedes the hold and the tolerance rule of check-in 32.
