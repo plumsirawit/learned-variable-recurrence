@@ -189,3 +189,44 @@ The result goes in `reports/prover_euler/STATUS.md` with K's code hash. The time
 - **NLL** (teacher-forced) and **D3** keep their frozen procedures. D3's own sampler is a measurement tool from the diagnosis spec. It is not the search decoder, and it does not change here.
 - **Endpoints, tests and the C2 gate** are unchanged.
 
+### Amendment 1b (decoder tolerance rule) — 29 December 2026 18:50 CET, written before any validation result and any round-1 data
+
+**Source.** Owner decision, recorded in director note `2026-12-29_c1b_decoder_tolerance.md`. It replaces Amendment 1's **condition P** (exact parity before T0) and its **timing rule**. Everything else in Amendment 1 stands: the decoder definitions F and K, never mixed, decoder logging, rung L4, ledgers, NLL and D3 unchanged, and no lower precision.
+
+**Hold.** C1b's round-1 pool jobs and fine-tune test jobs are held until the decoder decision. Validation job `bc1824e9` (steps (a)–(d)) runs on the January allowance (≤ 4 GPU-h).
+
+**Rule, fixed now. ADOPT K for all of C1b if all three hold:**
+1. **Item match ≥ 97 of 100.** Validation (c) covers 100 `hwcmp50` searches:
+   - D8-42M s1, 50 items against Zahedi's outcomes;
+   - R-LN-21M s1, the same 50 targets against the C1 Euler parent re-score.
+
+   An item matches when solved, expansion and verified are all equal.
+2. **Verified count within 1 per model.** For each model, |verified(K) − verified(reference)| ≤ 1 over its 50 items.
+3. **Speed-up ≥ 1.5× per search.** From validation (d): (total wall time under F) / (total wall time under K) over the same timed searches, on the same device class and under comparable load, must be ≥ 1.5. If (d) times one search per decoder, that one ratio is used.
+
+**How Science reads "an exact match adopts".** A 100/100 match satisfies conditions 1 and 2. Condition 3 still has to hold. If the director means that an exact match adopts K whatever its speed, a correcting note before the validation result replaces this sentence.
+
+**Otherwise C1b keeps F.**
+
+**Decision and release.**
+- Prover-Euler records the decision in its STATUS with:
+  - the matched-item count per model;
+  - the verified counts;
+  - the speed-up and how it was measured;
+  - K's code hash.
+- Validation (a) (maximum logit difference per architecture) and (b) (share of differing samples) are reported descriptively. They do not enter the rule.
+- **C1b is released as soon as the decision is recorded,** under the decoder the rule picks.
+- **If no decision is recorded by 30 December 12:00 CET,** C1b is released under F, and K is not used in C1b.
+
+**If K is adopted, it covers every C1b search:**
+- round-1 and round-2 pool search;
+- the evaluation searches of fine-tuned students and controls, including the 8 primary cells and any round-1 cells;
+- a re-score of the parent reference row: the 4 parents on miniF2F Valid at seed 41 and budget 8, 976 searches, charged to C1b's ledger.
+
+**Comparisons across decoders.**
+- Under K, Δ (student − control) and the C2 gate are computed only from K records.
+- A comparison with C1 (decoder F) is labelled cross-decoder and kept descriptive. That includes the parents' F re-scores, shown beside their K re-scores as a decoder check.
+- **Teacher-forced NLL** (selection on C1b-val, report on C1b-report) and **D3** use no search decoder, so they are unchanged.
+
+The cost rung stays L4. The single-tactic pilot keeps F.
+
