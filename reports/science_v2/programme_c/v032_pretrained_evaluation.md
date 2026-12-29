@@ -4,6 +4,8 @@
 
 **Status at registration** — 12 final checkpoints verified. **Wave 1 (search seed 41) started 14:24 on 28 Dec. Wave 1 (seed 41) completed 2026-12-28 23:49 and wave 2 (seed 42) completed 2026-12-29 07:59: all 48 of 48 miniF2F cells are complete (12 checkpoints × Valid and Test × 2 search seeds).** **PutnamBench was dropped by owner decision on 28 Dec (director 4b19657); the remaining panels are miniF2F Valid and Test, with both seeds.** A dash means pending. A measured zero requires a completed attempt.
 
+**Experiment report (29 Dec):** [minif2f_pretrained_report.md](minif2f_pretrained_report.md) freezes the budget-8 comparison of all 48 cells. Follow-up A and the paired tests are reported separately.
+
 ## Protocol record (Science)
 
 Fixed before any outcome was reported. These apply identically to all 72 cells.
