@@ -1,0 +1,88 @@
+{
+ "panel": 710,
+ "checkpoints": [
+  1,
+  2,
+  3
+ ],
+ "seeds": [
+  11,
+  12
+ ],
+ "mean_verified_pct": {
+  "S3": 20.586854460093896,
+  "AO": 19.976525821596244,
+  "AOsplit": 19.976525821596244,
+  "RST": 20.305164319248828
+ },
+ "comparator": "S3",
+ "delta_pts": -0.6103286384976521,
+ "delta_split_pts": -0.6103286384976521,
+ "ci90": [
+  -1.1737089201877922,
+  -0.11737089201877637
+ ],
+ "ci90_split": [
+  -1.1737089201877922,
+  -0.11737089201877637
+ ],
+ "mcnemar": {
+  "ao_only": 52,
+  "comp_only": 78,
+  "p_two_sided": 0.027944840955287754
+ },
+ "verdict": "not supported",
+ "verdict_parts": {
+  "delta_ge_2": false,
+  "lo_gt_0": false,
+  "ci_within_1.5": true,
+  "ao_gain_le_split_gain": true
+ },
+ "mechanism": {
+  "ao_verified": 851,
+  "ao_verified_using_lemma": 0,
+  "lemma_props": 5976,
+  "lemma_true": 0,
+  "lemma_used": 0,
+  "cache_hits": 52899,
+  "and_nodes": 35991,
+  "nonlocal_flat": 21574,
+  "assembly_fail": 0,
+  "exp": 98214,
+  "exp_with_lemma": 5415,
+  "gained_vs_S3": 52,
+  "displaced_vs_S3": 78,
+  "searches": 4260,
+  "share_ao_proofs_using_lemma": 0.0,
+  "proposals_per_theorem": 1.4028169014084506,
+  "proposals_true_unused": 0,
+  "cache_hits_per_search": 12.417605633802816
+ },
+ "verified_per_run": {
+  "ck1_S3_sd11": 141,
+  "ck1_S3_sd12": 144,
+  "ck1_AO_sd11": 136,
+  "ck1_AO_sd12": 142,
+  "ck1_AOsplit_sd11": 136,
+  "ck1_AOsplit_sd12": 142,
+  "ck1_RST_sd11": 136,
+  "ck1_RST_sd12": 144,
+  "ck2_S3_sd11": 150,
+  "ck2_S3_sd12": 148,
+  "ck2_AO_sd11": 148,
+  "ck2_AO_sd12": 142,
+  "ck2_AOsplit_sd11": 148,
+  "ck2_AOsplit_sd12": 142,
+  "ck2_RST_sd11": 149,
+  "ck2_RST_sd12": 149,
+  "ck3_S3_sd11": 149,
+  "ck3_S3_sd12": 145,
+  "ck3_AO_sd11": 143,
+  "ck3_AO_sd12": 140,
+  "ck3_AOsplit_sd11": 143,
+  "ck3_AOsplit_sd12": 140,
+  "ck3_RST_sd11": 144,
+  "ck3_RST_sd12": 143
+ },
+ "boot": 10000
+}
