@@ -2,6 +2,57 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 22:10 CET · Check-in 36: hedge plan for C1b round 1 off Slurm (plan only; nothing cancelled or submitted)
+
+**Queue:** all 14 C1b jobs are pending.
+- Slurm estimates 00:05–00:13 for 5 pool shards (D8-42M s1 × 3, D8-42M s2 slots 0–151 and 151–302) and the first fine-tune test.
+- There is **no estimate** for 7 shards: D8-42M s2 slots 302–452 and all six R-LN-21M shards. These are the natural hedge candidates.
+
+**1. Per pool shard** (151 targets × 4 seeds = 604 searches; the last shard has 600):
+- With the frozen decoder, at the C1 rate (0.00236 GPU-h and 0.0184 core-h per search, W = 8): ≈ 1.4 h wall = 1.4 GPU-h, ≈ 11 core-h consumed, ≈ 17 allocated.
+- With the cached decoder, at Zahedi's single-search speed-up of 1.38×: **≈ 1.0–1.05 h wall ≈ 1.0 GPU-h, ≈ 8–11 core-h consumed.** The gain at W = 8, where the card is shared, may be larger; that is not measured.
+- Round 1 in total: ≈ 12–17 GPU-h.
+
+**2. Running shards on an L40S off Slurm** (Zahedi card 1 or Ribeiro's L40S). What it needs:
+- **Code:**
+  - `prover-euler` @ `72de290a` (`pe_search.py`, `pe_kvpolicy.py`);
+  - Zahedi's driver bundle, unchanged (`code/evaldev`, `code/anc12`);
+  - model code from the Zahedi branch at `b64fbd7a` (`track_d2/programme_c/{model,sampler}.py`, `cpu_budget.py`, `scripts/train_tacgen.py`);
+  - the 4 parent `pass4_step72502.pt` files, sha-verified (Ribeiro holds them).
+  - Python and torch versions are recorded per run. Ours is torch 2.16.0+cu132.
+- **Environment:** the **training-split** environment: Lean v4.37.0-rc2, Mathlib `0c200c9b`, REPL `7cd717a`, packages as in our manifest.
+  - Either build it with our `build_env.sbatch ENV=train` recipe (`lake exe cache get` plus a check build, about 30 min), or copy our archive `env-train-20261228.tar.zst` (2.97 GB, sha256 `b7ad7ee5…1152`).
+  - **The Lean 4.24 / Mathlib f897ebcf environment being built on Ribeiro is not the right one for pool search.**
+- **Targets:** the private C1b pool file (452 eligible, slots 0–451), sha256 `d69091fd…5e7e`.
+  - It can be regenerated without moving per-item data: run `pe_c1_targets.py` on Mathlib `0c200c9b` with the public pool file `c50d5ed2…`, keep the 452 eligible ranks (Amendment 2), and set slot = position. Then check the sha.
+  - Otherwise it is copied privately.
+- **Run, per shard:** 8 processes, i = 0–7:
+
+  ```
+  pe_search.py --bundle B --repo R --ckpt <parent>/pass4_step72502.pt --targets targets.jsonl \
+    --env-repo <mathlib4> --toolchain-bin <toolchain/bin> --workdir W/w$i --out OUT/shard$i.jsonl \
+    --seeds 101,102,103,104 --slots LO:HI --shard $i/8 --label <parent dir> --max-exp 8 --decoder cached --trace
+  ```
+
+  - Set `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
+  - It needs ≥ 12 CPU cores and about 35 GB RAM; peak GPU memory is about 9 GB.
+- **Output to merge back:** one private JSONL line per search with `rel, decl, slot, search_seed, checkpoint, solved_at, verified, found, trace, decoder, max_exp, host, wall_s`, faults and timers.
+  - The shard files are copied into the Euler results directory for that parent and slot range. The pair builder collects them by parent.
+- **No double run:**
+  - Only shards whose Euler job has not started are moved. **Before an external start, I `scontrol hold` that shard's Euler job.** If the job is already running, the shard is not started elsewhere.
+  - Each shard runs in exactly one place. The merge checks that (rel, decl, search_seed) is unique.
+  - If a duplicate ever appears, the Euler copy is kept and the other is discarded, never chosen by outcome.
+  - A held Euler job can later run with `--resume` to fill gaps only.
+
+**3. Prereg implications:**
+- The frozen prereg names Euler as the executor, and §4 scores "on Euler". **Pool search on another host needs a Science amendment.** It records the host and device per search, and cites hwcmp50 (4090) and Zahedi's 100 / 100 cached-decoder check (L40S) as the equivalence evidence.
+- **Primary scoring stays on Euler 4090s.**
+- **Limitations to state:**
+  - The equivalence evidence is 100 miniF2F searches, not training-environment pool searches.
+  - The 10 s tactic and 1,800 s theorem clocks are wall-clock, so a slower or busier host could flip rare timeouts. Timeouts are about 0.5% of wall time.
+  - The decoder is cached everywhere and is never mixed.
+- **Cost:** L40S GPU-h and core-h count in the C1b ledger against the remainder, and the 95% stop rule covers them. The rung (L4) is unaffected.
+
 ## 2026-12-29 20:40 CET · Check-in 35: Zahedi's GPU validation of the cached decoder cited (Amendment 1c limitation record)
 
 - **Zahedi GPU validation** (track-d2-zahedi check-in 783, `d59985fb`; NVIDIA L40S):
