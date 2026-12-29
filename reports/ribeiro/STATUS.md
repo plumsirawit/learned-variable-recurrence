@@ -586,3 +586,32 @@ wrapper before handoff, CUDA or any fit and is included in the ledger.
 
 The two approved R1 profiles began at 23:20 UTC after V stopped. No
 eligible handoff job. Full fits remain subject to the measured projection.
+
+## 29 December 2026, 23:23 UTC · R1 projection before the main fits
+
+**Proceed under the original limits.** No eligible job for handoff.
+Both seed-1 profiles completed 300 updates at the full schedule
+and wrote no weights. Lock held 0.0421 GPU-hours, 168.70 CPU seconds.
+For conservative forecasting use 153 elapsed seconds. Initial train
+and dev NLLs matched exactly. Row commitments at 100 and 300 matched,
+as did the 6,891,723 non-padding, 10,153,072 padded and 692,995
+supervised positions per arm. Both profiles clipped on 300/300 steps.
+
+| Profile | Updates/s, steps 101–300 | Peak allocated GB | Optimizer ms/update | Mean pre-clip norm | GPU-hours per fit | Core-hours per fit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tied | 8.688 | 5.54 | 3.26 | 4.281 | 2.013 | 2.018 |
+| Untied | 8.513 | 5.88 | 6.17 | 4.043 | 2.046 | 2.049 |
+
+Use measured startup through step 100, the steady rate for the remaining
+59,752 steps and 12 × 2 × 12.774 seconds per fit for diagnostic rounds,
+using the slower probe across both arms. Include 1.55 core-hours for
+preflight and 0.25 for later accounting. Preserve 3.5 GPU-hours and
+19.73 core-hours for all four panel evaluations. Total projection
+**11.66 GPU-hours and 29.71 core-hours**. GPU margin about 20 minutes.
+Check cumulative cost and reforecast after each fit. Stop before a cap
+breach. No trimming the panel or changing the number of seeds.
+
+The approved sequence is tied s1, untied s1, untied s2, tied s2,
+each from scratch, separate bounded tickets. A failure, parity mismatch
+or excess projection stops the sequence. Evaluation requires its own
+launch checks and a new projection at 100 completed searches.
