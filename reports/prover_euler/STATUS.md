@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-29 14:25 CET · Check-in 25: D2 rendering parity passed; post-pin slice built (9,047 pairs, 644 declarations); D2 / D3 scoring running
+## 2026-12-29 14:05 CET · Check-in 25: D2 rendering parity passed; post-pin slice built (9,047 pairs, 644 declarations); D2 / D3 scoring running
 
 Science spec 89d713a7 (frozen). Director: the parity check goes first, then proceed.
 
