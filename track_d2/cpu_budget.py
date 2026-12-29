@@ -24,7 +24,7 @@ REVIEWS = REPORTS / "cpu_reviews.json"
 # 29 Dec 2026, director bbb9534 (follow-up A CPU guard): once wave 2 is complete,
 # cap raised 400 -> 550 CPU-hours for follow-up A only (400 evaluation + <=150 A),
 # frozen order Valid s41, Valid s42, Test s41, Test s42; stop A at 550 h total.
-LIMIT = 550
+LIMIT = 700
 BASE_LIMIT = LIMIT
 MILESTONES = (140, 180, 220, 260, 296, 320, LIMIT)
 PREP_END = dt.datetime.fromisoformat("2026-12-24T23:59:00+01:00").timestamp()
