@@ -1,5 +1,6 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-29 20:36 CET: C1b prereg closure note (f2d9a516): cached-decoder guard passed before any C1b job (Euler check-in 34, R-LN-21M max |dlogit| 3.2e-5, identical candidates); zahedi validation (check-in 783) matched 100/100 hwcmp50 outcomes, delta verified 0 per model, no code fault, 1.38x on one paired search. Neither non-comparability condition triggered: C1b absolute counts are comparable with C1 and the Programme C cells.
 - 2026-12-29 20:22 CET: Single-tactic pilot report (74f483f7): reports/science_v2/programme_c/single_tactic_pilot_report.md.
 - R-LN-21M s1 and D8-42M s1, miniF2F Valid seed 41 budget 8, each sampled tactic cut at its first top-level boundary; nothing else changed.
 - Verified 44 and 46 in both baseline and pilot: 0 pilot-only and 0 baseline-only items (McNemar p = 1; exact 95% upper bound on a changed outcome 0.75% per search). 88/90 proofs found at the same expansion, 2 R-LN proofs one bucket earlier.
