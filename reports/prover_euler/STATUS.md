@@ -2,6 +2,37 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 16:40 CET · Check-in 27: C1b launched (frozen prereg 13228254); split recorded; round-1 cost-measurement searches queued
+
+Director: launch C1b exactly as frozen. Budget remainder 50.2 GPU-h / 390.5 consumed core-h; stop at 95%.
+
+- **Prereg step 2, C1b-val / C1b-report split** (160 slice files sorted bytewise, `random.Random(20261230).shuffle`, first 80 = val). Counts recorded before any training:
+
+  | Half | Files | Declarations | Pairs |
+  |---|---|---|---|
+  | C1b-val | 80 | 313 | 4,838 |
+  | C1b-report | 80 | 331 | 4,209 |
+
+- **Prereg step 3, eligibility.** Pool `c1_target_pool.jsonl` sha256 `c50d5ed2…926a` verified, all 512 ranks. C1 Amendment 2 status:
+  - 452 eligible;
+  - 53 shape-ineligible;
+  - 7 with no initial state.
+
+  Ranks 0–383 hold 341 eligible and ranks 0–255 hold 226; these are the L5 and L6 pool sizes.
+- **Code (new, committed):**
+  - `pe_search.py --max-exp B --trace`. The trace wraps the bundle driver's calls and records every REPL transition. It is kept only for searches that close. The search code and its calls are unchanged.
+  - `pe_c1b_pairs.py` builds the pairs offline from the trace. A closed subgoal is a state `[g, *R]` with recorded transitions to `R`, or to the REPL close, through states that keep `R` as a proper suffix. All transitions on any such path count, alternative branches included. Only searches whose root proof verified are used. Pairs are deduplicated, and round 2 is the union.
+  - `pe_c1b_finetune.py`:
+    - restarts from the parent's pass-4 weights and AdamW state;
+    - batches 48 self rows + 16 replay rows; replay order `sampler.order(n, 20261231 + r)`, control rows `S[64t:64t+64]`;
+    - `U_max = max(50, ⌈4N/48⌉)`, 20-update warmup, cosine to 0;
+    - lr ∈ {3e-6, 1e-5};
+    - C1b-val NLL (fp32, the D2 metric) every `⌈U_max/8⌉` updates;
+    - applies the frozen tie and divergence rules; the control stops at the student's selected update count.
+  - `pe_cost.py` keeps the cost ledger.
+- **Round 1, rung L1 measurement:** B = 16, A = 6 (seeds 101–106), the first 32 eligible targets in rank order, all 4 parents in parallel (one RTX 4090 and 12 cores each). It is queued. The cost projection and the chosen rung will be recorded before any further pool search.
+- A fine-tune code test (one short job on C1's own round-1 pairs, output kept apart) is also queued. It is not part of C1b's selection. Its GPU time counts in the C1b ledger.
+
 ## 2026-12-29 15:35 CET · Check-in 26: D2 reads as a memorization signature, D3 is not sharper, open-weight pilot 126 / 244
 
 Science spec 89d713a7 (frozen). All D2 / D3 jobs and the pilot have finished. No `pe-*` jobs are running and no allocations are held.

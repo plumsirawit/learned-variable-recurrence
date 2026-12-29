@@ -6,6 +6,8 @@ apply. TheoremSearch (search.py), Driver (driver_py.py), mktemp.py and EvalPolic
 (eval_policy.py) are imported from the bundle byte-for-byte and called exactly as
 multi_worker.py calls them (max_exp=8, k=8, clock 1800 s, tactic timeout 10 s,
 per-theorem seed crc32(f"{seed}|{rel}|{decl}") applied inside TheoremSearch.run).
+C1b: --max-exp sets the expansion budget B of the cost ladder; --trace logs REPL transitions for the closed-subgoal
+pairs (pe_c1b_pairs.py).
 
 Usage: pe_search.py --bundle B --repo R --ckpt CKPT.pt --targets T.jsonl --env-repo E
                     --toolchain-bin TC --workdir W --out OUT.jsonl --seed 41
@@ -27,6 +29,10 @@ ap.add_argument("--shard", default="0/1")
 ap.add_argument("--bound-s", dest="bound_s", type=float, default=1e12)
 ap.add_argument("--label", default="")
 ap.add_argument("--device", default="cuda")
+ap.add_argument("--max-exp", dest="max_exp", type=int, default=8, help="expansion budget B (C1b ladder: 16 or 8)")
+ap.add_argument("--trace", action="store_true",
+                help="C1b: record every REPL transition (state, tactic, status, next state) of the search; stored "
+                     "only for searches that reach a close. Pure observation: driver calls are wrapped, never altered")
 A = ap.parse_args()
 
 sys.path.insert(0, os.path.join(A.bundle, "code/evaldev"))
@@ -52,6 +58,48 @@ if A.resume and os.path.exists(A.out):
 os.makedirs(A.workdir, exist_ok=True)
 t_start = time.time()
 pol = EvalPolicy(A.ckpt, device=A.device)
+
+
+def attach_trace(d):
+    """Wrap the bundle Driver's navigation calls to log transitions. The search code and its calls are unchanged;
+    each wrapper returns exactly what the original returned. cur = goal list the driver is at (None = unknown)."""
+    T = {"cur": None, "states": {}, "edges": set()}
+
+    def sid(goals):
+        k = "\x00".join(goals)
+        if k not in T["states"]:
+            T["states"][k] = len(T["states"])
+        return T["states"][k]
+    o_init, o_tac, o_undo, o_reset, o_restart = d.initial, d.tactic, d.undo, d.reset, d.restart
+
+    def initial(*a, **k):
+        g = o_init(*a, **k); T["cur"] = list(g) if g is not None else None; return g
+
+    def tactic(text):
+        st, g = o_tac(text)
+        pre = T["cur"]
+        if st == "O" and g is not None:
+            if pre is not None:
+                T["edges"].add((sid(pre), text, "O", sid(list(g))))
+            T["cur"] = list(g)
+        elif st == "C":
+            if pre is not None:
+                T["edges"].add((sid(pre), text, "C", -1))
+            T["cur"] = None
+        elif st is None:
+            T["cur"] = None
+        return st, g          # E / P / B: driver stays at the node state
+
+    def undo():
+        st, g = o_undo(); T["cur"] = list(g) if st == "O" and g is not None else None; return st, g
+
+    def reset():
+        st, g = o_reset(); T["cur"] = list(g) if st == "O" and g is not None else None; return st, g
+
+    def restart(*a, **k):
+        T["cur"] = None; return o_restart(*a, **k)
+    d.initial, d.tactic, d.undo, d.reset, d.restart = initial, tactic, undo, reset, restart
+    return T
 done = ver = sol = 0
 with open(A.out, "a") as rf:
     os.chmod(A.out, 0o600)
@@ -62,9 +110,14 @@ with open(A.out, "a") as rf:
         if remaining < 300:
             break
         ts = TheoremSearch(pol, A.env_repo, A.toolchain_bin, A.workdir, tag=f"s{i}_{j}",
-                           max_exp=8, k=8, clock_s=min(1800.0, remaining - 120.0),
+                           max_exp=A.max_exp, k=8, clock_s=min(1800.0, remaining - 120.0),
                            tac_timeout=10.0)
+        tr = attach_trace(ts.d) if A.trace else None
         res = ts.run(t["text"], sample_seed=seed, rel=t["rel"], decl=t["decl"])
+        if tr is not None and res.get("solved_at") is not None:          # private: transitions of a closed search
+            res["trace"] = {"states": [k.split("\x00") for k, _ in sorted(tr["states"].items(), key=lambda kv: kv[1])],
+                            "edges": sorted(tr["edges"], key=lambda e: (e[0], e[1], e[3]))}
+        res["max_exp"] = A.max_exp
         fp = os.path.join(A.workdir, f"found_s{i}_{j}.json")       # written by TheoremSearch on a close
         if os.path.exists(fp):
             res["found"] = json.load(open(fp))                         # private: tactics + verified flag
