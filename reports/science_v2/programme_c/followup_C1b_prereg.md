@@ -1,0 +1,145 @@
+# Follow-up C1b: second expert-iteration attempt (preregistration; DRAFT, not frozen)
+
+**Status:** draft by Science (swart), 29 December 2026. It is frozen only after D2 and D3 report, with §0 filled in, and before any C1b search or training. Until then nothing here may run.
+
+**Authority:**
+- director `592309be` (owner approval: "yes you can go ahead with the attempt");
+- the director's C1b input after D0–D3;
+- the director's acceptance of the C1b-val / C1b-report split.
+
+**Executor:** Prover-Euler on Euler, with the existing C1 code, parents and environments (C1 prereg Amendments 1–2). Science analyses and reports.
+
+## 0. D0–D3 readings this design responds to (filled in at freeze)
+
+- **D0:** no re-heat, since pass 4 ended at the 3e-5 floor. The control's replay loss falls below the parent's late pass-4 level in 4 of 4 parents (memorization reading).
+- **D1:** control r2 against parent 29 / 51, two-sided p = 0.018.
+- **D2:** to be filled in at freeze.
+- **D3:** to be filled in at freeze.
+
+**Consequence, fixed now:** no C1b student continues training on the 1.16M replay stream. Each round restarts from the pretrained parent.
+
+## 1. Question
+
+With the base update fixed, does expert iteration on the model's own verified proofs raise verified solves on miniF2F Valid beyond a matched control? The update is fixed by restarting from the parent, a low decaying lr, capped self-pair epochs, and early stopping on unseen-data loss. The endpoint and test are unchanged from C1.
+
+## 2. Parents, pool and data slices
+
+**Parents:** the same 4 pass-4 checkpoints (D8-42M s1/s2, R-LN-21M s1/s2), hashes as in C1.
+
+**Pool:** the full C1 pool file `c1_target_pool.jsonl`, sha256 `c50d5ed2…926a`.
+- All 512 ranks (primary 0–255 and reserves 256–511), minus the ineligible targets.
+- Eligibility follows C1 Amendment 2.
+- The eligible set and the count for each ineligibility reason are recorded before any search.
+- Same exclusions as C1: miniF2F, PutnamBench, the development panel, and the dev and test splits.
+
+**Post-pin unseen-data slices,** from the D2 slice: Mathlib `e06742a`, 644 declarations, 160 files, 9,047 pairs.
+- Sort the 160 file paths bytewise.
+- Shuffle them with Python `random.Random(20261230).shuffle`.
+- The first 80 files form **C1b-val**, the remaining 80 **C1b-report**.
+- C1b-val is used only for C1b's stopping and lr choice. C1b-report is used only to report.
+- Record the pair and declaration counts of each half before any training.
+- D2 itself still reports on the whole slice, as frozen.
+
+## 3. Procedure (per parent; rounds r = 1, 2)
+
+1. **Search** with the round's search model: the parent in round 1, the round-1 student in round 2.
+   - The pool runs under the frozen C1 harness and decoder: S3, k = 8, T = 1, generation cap 192, 10 s / 1,800 s.
+   - Use the expansion budget B and the A attempts per target set by the cost rule in §5.
+   - Search seeds are 101 to 100 + A in round 1 and 201 to 200 + A in round 2, never 41 or 42.
+2. **Verify** with the unchanged independent cold full-file verifier.
+3. **Adaptive filter:** keep a target if it is verified in at least 1 and at most ⌊0.75 · A⌋ of its A attempts (1–3 of 4, or 1–6 of 8). This is the C1 rule, 1–3 of 4, scaled to A.
+4. **Self pairs:**
+   - For every verified proof of a kept target, take the (goal state, tactic) pairs of **every closed subgoal in that search tree**. A subgoal counts as closed when the REPL reports it closed within the tree of a search whose root proof verified. This includes alternative closing branches, not only the final path.
+   - Render the pairs exactly as in training.
+   - Deduplicate identical pairs across attempts and branches.
+   - Round 2's set is the union of the round-1 and round-2 sets.
+   - Closed subgoals in unsolved searches are **not** used, since they are not independently verified.
+5. **Fine-tune, restarting from the pretrained parent** (weights and pass-4 AdamW state), not from the previous round's student.
+   - **Batch:** 64 rows, of which 48 are self pairs and 16 are replay rows drawn in a fresh seeded order (seed 20261231 + r) from the v0.3.2 occurrences.
+   - **Updates:** U_max = ⌈4 · N_self / 48⌉, i.e. at most 4 epochs over the round's self pairs. There is a floor of 50 updates.
+   - **Schedule:** a 20-update linear warmup to lr_peak, then cosine decay to 0 at U_max.
+   - **lr grid (fixed now):** lr_peak ∈ {3e-6, 1e-5}. Both are below C1's 3e-5, which D0 and D1 implicate.
+   - **Early stopping and lr choice:** score C1b-val NLL every ⌈U_max / 8⌉ updates. The round's student is the (lr_peak, checkpoint) with the lowest C1b-val NLL. Update 0, the parent itself, is not a candidate. Ties within 1e-4 nats go to the lower lr, then the earlier checkpoint.
+6. **Matched control:**
+   - the same parent restart and optimizer state;
+   - the same lr_peak, schedule and U_max;
+   - taken at the **same update count** as the selected student checkpoint;
+   - every batch is 64 replay rows from the same replay stream;
+   - no selection of its own.
+
+## 4. Scoring and endpoints
+
+**Primary scoring:** student r2 and control r2 for each of the 4 parents, so 8 cells. Each is scored on miniF2F Valid (244) at search seed 41 under the frozen protocol, at budget 8, on Euler.
+
+**Reference:** the Euler parent re-scores from C1 (no new scoring) are reported as a third row.
+
+**Primary endpoint and test, unchanged from C1:**
+- Δ = verified(student r2) − verified(control r2), paired by (arm, seed) and by item.
+- An exact one-sided McNemar test on the pooled discordants.
+- **"C1b beats its control" iff all hold:**
+  - pooled Δ > 0;
+  - p < 0.05;
+  - Δ > 0 in ≥ 3 of 4 pairs.
+
+**Secondary (descriptive):**
+1. **C1b-report NLL** for the parent, students and controls (both rounds).
+2. **D3** (D3-train and D3-post; entropy rate, first-token entropy, distinct share and parse share) for students and controls.
+3. Student and control against the parent on Valid (b, c).
+4. Round-1 cells, scored only if the budget allows, after the primary cells.
+5. Pool statistics:
+   - in-pool solve rates;
+   - kept targets;
+   - N_self per round and the share coming from non-final branches;
+   - the share of stated-proposition steps;
+   - verification failures.
+6. The selected lr_peak and update count per parent and round.
+
+**Gate:** C2 stays closed unless C1b beats its control.
+
+## 5. Budget and cost-only rule
+
+**Budget:** the C1 remainder, i.e. 80 GPU-h and 600 consumed core-h minus C1 (28.3 GPU-h, 203 core-h) minus D0–D3. That is about 50 GPU-h and about 395 core-h before D0–D3; D0–D3 are expected to use under 2 GPU-h and 1 core-h.
+- The exact remainder is recorded at freeze.
+- Stop at the next boundary if consumed CPU passes 95% of the remainder or GPU passes 95%.
+- Anything beyond goes back to Plum.
+
+**Scoring reserve:** 8 primary cells, i.e. 1,952 searches at the C1 per-search rate, plus fine-tuning and NLL scoring.
+
+**Settings ladder (fixed now; the rule looks only at cost).** Round 1 starts in rank order, interleaved over parents, at rung L1. After the first 32 ranks × A attempts per parent, Prover-Euler projects the full design's GPU-h and consumed core-h from the measured rates, scoring reserve included. Budget-8 rates come from C1's measured rates. The run then takes the **first** rung whose projection fits 95% of both remainders:
+
+| rung | budget B | attempts A | pool |
+|---|---|---|---|
+| L1 | 16 | 6 | all eligible of 512 |
+| L2 | 16 | 4 | all eligible |
+| L3 | 8 | 6 | all eligible |
+| L4 | 8 | 4 | all eligible |
+| L5 | 8 | 4 | ranks 0–383 eligible |
+| L6 | 8 | 4 | ranks 0–255 eligible |
+
+- If even L6 does not fit, stop and report to the director.
+- Searches already done at L1 settings count if the chosen rung keeps B = 16. Otherwise round 1 restarts at the chosen rung, and the L1 measurement searches are reported but not used.
+- The measured rates, the projections and the chosen rung are recorded before any further pool search.
+
+**Stop rules:**
+- **Insufficient signal:** fewer than 100 self pairs over all 4 parents in round 1. Report and stop after round 1.
+- **Divergence:** non-finite loss, or C1b-val NLL more than 0.1 nats above the parent's at every checkpoint of both lrs. In that case report "no update improves unseen-data loss", train no further for that parent, and still score its best checkpoint as the student. Its control is taken at the same update count.
+
+## 6. Order and reporting
+
+**Order:**
+1. Freeze.
+2. Split C1b-val and C1b-report; record the counts.
+3. Eligibility, then round 1 searches.
+4. Cost rule.
+5. Round 1 fine-tunes, including lr and stopping.
+6. Round 2 searches and fine-tunes.
+7. Primary scoring.
+8. Secondary scoring.
+
+**Reporting:**
+- Aggregates go in Prover-Euler's STATUS. Per-item and per-pair data stay on Euler.
+- Science writes the report in `reports/science_v2/programme_c/`.
+
+## 7. Later variant (stated, not frozen)
+
+A C1b variant on **out-of-sample statements**: Formalpedia's statement-only pool, in place of the in-sample training-split pool. It needs Plum's separate pool approval after v0.5 clears, and its own preregistration.
