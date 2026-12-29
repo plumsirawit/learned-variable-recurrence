@@ -44,10 +44,14 @@ def main():
         done = {json.loads(l)["i"] for l in open(out)}
     todo = [i for i in range(a, min(b, len(S))) if i not in done]
     tok = AutoTokenizer.from_pretrained(MODEL); tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.bfloat16, attn_implementation="sdpa").cuda().eval()
+    attn = "sdpa_paged" if os.environ.get("ITEMD_MODE") == "cb" else "sdpa"
+    global model
+    model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.bfloat16, attn_implementation=attn).cuda().eval()
     json.dump({"prompt_template_sha256": hashlib.sha256(PROMPT.encode()).hexdigest(), "prompt_template": PROMPT},
               open(os.path.join(os.path.dirname(out), "prompt.json"), "w"), indent=1)
     t_all = time.time(); ntok = 0
+    if os.environ.get("ITEMD_MODE") == "cb":   # continuous batching (HF generate_batch, paged SDPA); bs = chunk size
+        return run_cb(S, todo, out, bs, tok, t_all)
     with open(out, "a") as fo:
         for k in range(0, len(todo), bs):
             idx = todo[k:k + bs]
@@ -75,6 +79,45 @@ def main():
             print(json.dumps({"batch_first": idx[0], "n": len(idx), "sec": round(dt, 1),
                               "prompt_tok": enc["input_ids"].shape[1], "elapsed": round(time.time() - t_all, 1),
                               "gen_tok_total": ntok}), flush=True)
+
+
+def run_cb(S, todo, out, chunk, tok, t_all):
+    from transformers import GenerationConfig
+    gc = GenerationConfig(max_new_tokens=4096, do_sample=True, temperature=0.6, top_p=0.95, top_k=20,
+                          eos_token_id=[151645, 151643], pad_token_id=tok.pad_token_id,
+                          block_size=int(os.environ.get("ITEMD_BLOCK", "128")),
+                          num_blocks=int(os.environ.get("ITEMD_NBLOCKS", "0")) or None,
+                          max_batch_tokens=int(os.environ.get("ITEMD_MBT", "0")) or None)
+    ntok = 0
+    with open(out, "a") as fo:
+        for k in range(0, len(todo), chunk):
+            idx = todo[k:k + chunk]
+            ids = [tok.apply_chat_template([{"role": "user", "content": PROMPT.format(code=code_of(S[i]))}],
+                                           tokenize=True, add_generation_prompt=True) for i in idx]
+            torch.manual_seed(20261230 + idx[0])
+            t0 = time.time()
+            with torch.no_grad():
+                res = model.generate_batch(inputs=ids, generation_config=gc, progress_bar=False)
+            dt = time.time() - t0
+            byprompt = {}
+            for r in res.values():
+                byprompt.setdefault(tuple(r.prompt_ids), []).append(r)
+            nfail = 0
+            for i, p in zip(idx, ids):
+                rs = byprompt.get(tuple(p)) or []
+                if not rs or rs[0].error:
+                    nfail += 1; continue                    # not written: retried on resume
+                g = list(rs.pop(0).generated_tokens)
+                n = len(g)
+                while n and g[n - 1] == tok.pad_token_id:
+                    n -= 1
+                text = tok.decode(g[:n], skip_special_tokens=True)
+                ntok += n
+                fo.write(json.dumps({"i": i, "file": S[i]["file"], "decl_line": S[i]["decl_line"], "out": text,
+                                     "gen_tokens": n, "hit_cap": n >= 4096}, ensure_ascii=False) + "\n")
+            fo.flush()
+            print(json.dumps({"chunk_first": idx[0], "n": len(idx), "failed": nfail, "sec": round(dt, 1),
+                              "elapsed": round(time.time() - t_all, 1), "gen_tok_total": ntok}), flush=True)
 
 
 if __name__ == "__main__":
