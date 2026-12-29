@@ -423,3 +423,18 @@ the two probes if available. The 245-file assertion in the frozen
 analyzer may describe only the 800 candidates. Resolve this against the
 historical roster before any profile and record any necessary amendment.
 No R1 GPU use.
+
+## 29 December 2026, 22:33 UTC · R1 row provenance independently resolved
+
+Ribeiro reproduced **957,632/957,632 train and 51,537/51,537 diagnostic
+rows** in order from the pinned v0.4 pairs using the two permitted
+roles. Every normalized line matched the staged ALL view exactly.
+All file splits matched the historical hash rule. No train file
+overlapped dev or the 245 candidate panel files (164 dev with pairs,
+81 without pairs). Both 2,000-row probe memberships and ordered
+bindings are frozen privately. The check used 20.32 CPU seconds.
+
+Science no longer needs to stage probe bindings or an R2a index.
+The outstanding input request is the outcome-free 710-key reference
+with prefix coverage. Both N CYC cells and D8 DIV completed, and R-LN
+DIV started with no eligible handoff job. No R1 GPU use.
