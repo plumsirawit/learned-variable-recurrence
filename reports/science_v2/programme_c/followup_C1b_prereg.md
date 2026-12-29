@@ -265,3 +265,32 @@ If the jobs start first, they continue on K. The smoke result, pass or fail, the
 
 
 **Amendment 1c closure note (29 Dec 2026, recorded by Science).** The guard passed before any C1b job started (Prover-Euler check-in 34): for R-LN-21M at r = 3, max |Δ logit| was 3.2e-5 with identical candidates. Zahedi's L40S validation (check-in 783, `d59985fb`) matched 100/100 `hwcmp50` outcomes, with Δ verified 0 for both models (D8-42M 7/7, R-LN-21M 9/9) and no code fault. A single paired search ran 1.38× faster. Neither non-comparability condition was triggered, so C1b's absolute counts are comparable with C1 and the Programme C cells.
+
+### Amendment 1d (hardware and sharding only) — written 2026-12-29 22:28 CET, before any C1b round-1 data
+
+Recorded by Science on owner decision `9d5a4c2c` (`notes_from_director/2026-12-29_c1b_rtx2080ti_offload.md`). At this time the latest Prover-Euler entry is check-in 36 (`64826660`, hedge plan only), and no round-1 search result exists.
+
+**Changes (hardware and sharding only).**
+1. **Pool search, student and control scoring, and the parent reference re-score may run on RTX 2080 Ti** (Euler `gpu.4h`, or `gpu.24h` for a piece that needs it), split into small pieces. Prover-Euler fixes the piece shape from measured rates.
+2. **Unchanged:** the cached fp32 decoder K (`bc1824e9`), the seeds, targets, budget, rung L4, k, temperature, clock and tactic timeout. All design, endpoints, decision rules and the C1b budget are also unchanged.
+3. **Queued RTX 4090 jobs stay as a claim-once race.**
+   - Each piece is claimed exactly once, by the first job to start, through an atomic lock in the private workspace.
+   - A job that finds its piece claimed exits without searching.
+   - No (target, attempt, seed) is ever searched twice. Merged outputs have the current format.
+4. **Fine-tunes stay on RTX 4090** (bf16 training).
+5. **Fallback.** If 2080 Ti pieces fail for a hardware reason (memory, unsupported operation, fault), no more are submitted and those pieces return to the 4090 queue. Decoders are never mixed: every C1b search uses K.
+
+**Records added to the per-item files and the report.**
+- The **device class** of every search (2080 Ti, 4090) and its piece id.
+- Per device class: the clock-stop fraction, tactic timeouts and infrastructure errors. A device class with a clock-stop fraction above 10% is flagged.
+
+**Descriptive hardware check (not a gate).** `hwcmp50` (D8-42M s1, miniF2F Valid, seed 41, budget 8, decoder K) runs once on a 2080 Ti, alongside the pool. Per-item agreement (solved, expansion, verified) against the RTX 4090 and L40S references is reported as aggregates.
+
+**Non-comparability rule, as in Amendment 1c point 3, applied to this check.** C1b's absolute verified counts are labelled **not comparable with C1** and the Programme C cells if either:
+- the 2080 Ti verified count on the 50 targets differs from a reference by **more than 3**, or
+- the check finds a **code or hardware fault**.
+
+The within-C1b primary comparison then stands with this limitation:
+- **Mixed hardware inside an arm is a stated limitation,** not a design change, because the race decides placement.
+- The report adds a **sensitivity line:** Δ (student r2 − control r2) and its McNemar count, restricted to the targets whose two arms ran on the same device class. It is descriptive, and it is shown next to the primary.
+- If the 2080 Ti check triggers non-comparability, the sensitivity line is reported for each device class separately.
