@@ -512,3 +512,20 @@ before R1 profiling.** Science confirmed the 710/231 reference, with
 lists passed the published full hashes and membership checks. Four
 synthetic analysis tests pass including rejection of fallback drift.
 Ribeiro's fresh-process eligibility check is still in progress.
+
+## 29 December 2026, 22:56 UTC · V first 100 trace attempts and cap check
+
+D8, seed 301, first 100 distinct assigned keys. 98 initial states,
+two startup failures, three tactic timeouts and restarts. No eligible
+handoff job. Lock held 147 seconds (0.041 GPU-hours). Shard CPU 966.40
+seconds. Prover-Euler's [C1b eligibility log](https://github.com/plumsirawit/learned-variable-recurrence/blob/9fec663d29b3570c3cc73838cecc4ffb24c2f6edbdf2796b32e940a476129bd4/reports/prover_euler/STATUS.md)
+records seven no-initial-state cases beyond the 53 shape exclusions
+in this pool. Keep both stages distinct. Retry each failed search once
+and remove twice-failed pairs symmetrically per the frozen rule. Never
+treat a failed startup as a negative state.
+
+At 148 wall seconds and 966.40 CPU seconds per 100, the 1,942-search
+scenario (750 trace, 672 tuning, 488 Valid, 32 smoke), head allowance
+and preparation project to 1.10 GPU-hours and 6.72 core-hours. Even
+reserving 100 more attempts adds only 0.042 GPU-hours and 0.269
+core-hours at this rate. Retain the full grid under the 10 and 60 caps.
