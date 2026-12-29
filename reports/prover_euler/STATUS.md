@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-29 16:40 CET · Check-in 27: C1b launched (frozen prereg 13228254); split recorded; round-1 cost-measurement searches queued
+## 2026-12-29 16:00 CET · Check-in 27: C1b launched (frozen prereg 13228254); split recorded; round-1 cost-measurement searches queued
 
 Director: launch C1b exactly as frozen. Budget remainder 50.2 GPU-h / 390.5 consumed core-h; stop at 95%.
 
