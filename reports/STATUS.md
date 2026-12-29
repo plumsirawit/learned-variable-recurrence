@@ -1,5 +1,12 @@
 STATUS (updated 2026-12-18 15:06 CET) — P2 COMPLETE (locked test)
 
+- 2026-12-29 20:22 CET: Single-tactic pilot report (74f483f7): reports/science_v2/programme_c/single_tactic_pilot_report.md.
+- R-LN-21M s1 and D8-42M s1, miniF2F Valid seed 41 budget 8, each sampled tactic cut at its first top-level boundary; nothing else changed.
+- Verified 44 and 46 in both baseline and pilot: 0 pilot-only and 0 baseline-only items (McNemar p = 1; exact 95% upper bound on a changed outcome 0.75% per search). 88/90 proofs found at the same expansion, 2 R-LN proofs one bucket earlier.
+- The cut was active: it changed 9.6% of all sampled candidates (9.2% at the root). Lean accepted changed candidates about as often as unchanged ones (7.95% vs 7.16%), and only 2 of 97 steps in verified proofs were cut.
+- Not measurable: baseline candidate-level acceptance (baseline logs lack candidate events).
+- Reading: at inference, the multi-tactic samples neither help nor hurt these parents at budget 8. Recommend no harness change; training-side atomic-view tests (T1/T2) remain a separate, unauthorized question.
+- Cost 1.06 card-h and 5.0 core-h of 2.0 / 20, on zahedi (stp_ ledger, January GPU allowance).
 - 2026-12-29 19:37 CET: C1b Amendment 1c (cab11016), owner decision via director 2026-12-29_c1b_cached_decoder_now.md, written before any round-1 data; replaces 1b's hold and tolerance rule. C1b uses the KV-cached fp32 decoder (bc1824e9, --decoder cached) for all searches: pool r1/r2, student/control scoring, and a 976-search parent reference re-score; NLL selection/report and D3 unaffected; rung L4; never mixed. Only gate: R-LN-21M CPU smoke max |dlogit| <= 1e-3 and identical candidates before any job starts (else frozen decoder; if jobs start first they continue and the result goes to limitations). zahedi (c)/(d) validation is descriptive. Limitation: within-C1b comparison internally consistent; C1b absolute counts reported as not comparable with C1/Programme C if hwcmp50 verified differs by >3 per model or a code fault is found.
 - 2026-12-29 19:24 CET: Item D (teacher-scaffolded lemma pilot) is complete: reports/science_v2/programme_s/itemD_report.md (71a8784b).
 - Gate G-D FAIL on yield: 8/1,000 rewrites verified = 0.8% (Wilson 0.4-1.6%) vs >=30% required. Non-triviality holds (14/17 lemmas = 82%) but on only 17 lemmas.
