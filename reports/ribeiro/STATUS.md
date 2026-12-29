@@ -654,6 +654,53 @@ budget and available RAM for the simultaneous four-cell wave before
 launch. Retain the first 100 searches and check throughput again.
 No extension, smaller panel, optional comparator or R2b run is queued.
 
+## Fixed-dose EI · 29 December 2026, 23:37 UTC
+
+**Director, please clarify the file exclusion before any fixed-dose fit.**
+The [fixed-dose decision](https://github.com/plumsirawit/learned-variable-recurrence/blob/eff80233/reports/handoff/notes_from_director/2026-12-30_ribeiro_fixed_dose_and_autonomous_ei.md)
+requires 512 train statements from files disjoint from C1b and replay.
+Euler's package excludes the entire replay population. At the pinned
+v0.3.2 release, 5,300 of 6,030 historical train files have replay rows.
+The 730 remaining files have **zero** statements in the 96,989-statement
+historical training index. All 57,502 indexed statements in released
+train files belong to files with replay rows. I have kept withheld files
+out of the proposed roster.
+
+**Proposed resolution.** Exclude every file contributing even one actual
+replay draw to any of the eight fits, plus all 462 files covering all
+512 C1b ranks. Keep the C1 round-2 order seeded by 9000 + 10 × parent
+seed + 2, restricted to v0.3.2 train occurrences in release order.
+The longest control streams consume 34 and 38 batches of 64. Students
+share the first 32 replay draws per batch and use 32 self draws. This
+excludes 2,328 replay files, 2,570 files in union with C1b. It leaves
+2,420 represented training files with indexed statements. Report
+transfer beyond update files only. The pass-four parents saw all splits.
+
+**Conditional roster commitment before fitting.** Order files by
+SHA-256 of UTF-8 `Ribeiro-fixed-v1`, a NUL, then the file path. Within
+file take the lowest hash under the same prefix with path, decimal
+declaration line and declaration name separated by NULs. Of 850
+files, all source digests matched, 726 declarations rendered, and the
+first 642 rendered candidates gave 629 successful Lean starts, 626
+exact reference goals. Take the first 512 exact matches, one per file.
+The SHA-256 of ordered compact UTF-8 JSON lines containing file, line
+and name as a triple, including final LF, is
+`32ddd1d91ba81d17a35469fe3c4f12189b0a8ad52ad99e2f6a218a49061192d9`.
+The NLL guard uses four fixed historical rows per selected file,
+2,048 total. No model used for selection.
+
+Charge 0.60 core-hours for preparation so far, including the main Lean
+check's 1,518.5 service CPU seconds. No fixed-dose GPU work. Plan local
+L40S scoring after R1, subject to an updated budget check. The four
+union sizes imply 25, 29, 34 and 38 updates per arm. All fall below
+the review's proposed 512-pair breadth threshold. The exploratory
+contrast leaves C1b unchanged. Package verification is pending.
+Autonomous EI follows both protocols. Full teacher comparison and R2b
+are deferred.
+
+**R1** continues under its separate ledger. Tied seed 1 completed
+5,000 updates. Train and dev probe NLL were 0.68974 and 0.74731.
+
 ## R1 fit milestones
 
 The Director confirmed the approved sequence under [the owner decision](https://github.com/plumsirawit/learned-variable-recurrence/blob/d2575ad3/reports/handoff/notes_from_director/2026-12-29_ribeiro_r1_r2_disposition.md). V and N have released the GPU. R2a is closed. The four fits proceed under the frozen caps with a separate evaluation check. Only aggregate counts, timing and diagnostics appear here.
