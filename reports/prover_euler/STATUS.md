@@ -2,6 +2,15 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 06:08 CET · Check-in 15: CPU basis confirmed (director 1a65a9b9); C1 slots 192–255 submitted at 12 cores per GPU
+
+- **Director 1a65a9b9:** the C1 CPU cap counts consumed CPU time (the prereg basis, ≈ 247 core-h projected), so **the pool stays at 256**. Both consumed and allocated core-h are reported at each check-in. Stop at 570 consumed core-h or 76 GPU-h.
+- **Slots 192–255** × seeds 101–104 were submitted for all 4 parents and all started at 06:06.
+  - These jobs try **12 cores per GPU** (was 16) with the same 8 parallel searches. Per-search GPU time will be compared against the 16-core rate (9.67 GPU-s/search) before the round 2 jobs are sized.
+- **Slots 32–191** (16 cores per GPU) are about two thirds done, with an estimated finish of about 06:30–06:45.
+- **C1 cost so far** (finished jobs only; running jobs are counted when they end): ≈ 2.6 GPU-h, **≈ 19 consumed / ≈ 42 allocated CPU core-h**.
+- **GPUs in use:** 8 (C1). The main pilot is still queued on the Pro 6000 and moves to an RTX 4090 at about 10:30 if it has not started.
+
 ## 2026-12-29 05:05 CET · Check-in 14: parents re-scored on Euler; C1 first phase done (4 × 128 searches); Amendment 1 cost projection recorded; slots 32–191 submitted
 
 - **Parent re-scoring** (Amendment 1 scoring step 1; miniF2F Valid 244, seed 41, RTX 4090, 976 searches):
