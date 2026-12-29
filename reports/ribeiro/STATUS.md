@@ -38,3 +38,26 @@ Setup used a 16-logical-CPU affinity limit and no GPU. Under the
 [owner addendum](https://github.com/plumsirawit/learned-variable-recurrence/commit/ee5e3b17),
 voluntary handoff applies only at GPU launch. No handoff attempted, no
 signals sent, no searches, scoring or training.
+
+## 29 December 2026, 20:49 UTC · Private staging and Valid roster verified
+
+After staging finished, all **9/9** applicable SHA-256 entries matched
+for D8-42M and R-LN-21M s1/s2 (four pass-4 checkpoints, four run logs,
+one encoder metadata file). The encoder metadata also matched the driver
+copy byte for byte. No weights were loaded.
+
+The driver archive matched the staged and published digests. All **36/36**
+listed files matched their sizes and SHA-256 entries. The other two archive
+members are the contents index and environment documentation. The non-Valid
+roster received only an opaque transfer checksum and stayed unextracted.
+
+The unmodified `build_targets.build()` ran with only `PANELS` and `OUTDIR`
+redirected for Valid. **244 files produced 244 tactic-position targets.**
+All seven checks passed, including the repository pin, roster and Lake
+manifest hashes, counts and both target-list hashes. The generated list
+also matched the bundled Valid list byte for byte.
+
+**Next:** Director to stage the frozen `hwcmp50` roster, parity references
+and paired Valid seed-41 baselines. Science to provide frozen specs, code
+pins and commands. No parity run, search, training, scoring, GPU use or
+handoff attempt. Projections remain due before launch.
