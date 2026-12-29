@@ -2448,3 +2448,13 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-29T17:56:35+00:00	stp_positive	16.88	68	0	completed, 4-core ceiling rounded up
 2026-12-29T18:02:28+00:00	stp_g0	346.01	2776	0	failed, 8-core ceiling rounded up
 2026-12-29T18:06:08+00:00	stp_g0finish	44.34	360	0	completed, 8-core ceiling rounded up
+2026-12-29T18:14:00+00:00	eval_fa_fa1a	1613.617496	1614	0	reconciled_interrupted, start_utc=2026-12-29T17:47:06.382504+00:00, 1-core ceiling rounded up
+2026-12-29T18:14:00+00:00	eval_fa_fa1b	1611.012686	1612	0	reconciled_interrupted, start_utc=2026-12-29T17:47:08.987314+00:00, 1-core ceiling rounded up
+2026-12-29T18:14:00+00:00	eval_fa_fa1c	1608.308290	1609	0	reconciled_interrupted, start_utc=2026-12-29T17:47:11.691710+00:00, 1-core ceiling rounded up
+2026-12-29T18:14:00+00:00	stp_pilot	440.172236	1764	0	reconciled_interrupted, start_utc=2026-12-29T18:06:39.827764+00:00, 4-core ceiling rounded up
+2026-12-29T18:26:12+00:00	eval_fa_fas10	564.73	565	0	completed, 1-core ceiling rounded up
+2026-12-29T18:26:49+00:00	eval_fa_fas12	599.47	600	0	completed, 1-core ceiling rounded up
+2026-12-29T18:27:02+00:00	eval_fa_fas14	610.40	611	0	completed, 1-core ceiling rounded up
+2026-12-29T18:27:13+00:00	eval_fa_fas15	620.23	621	0	completed, 1-core ceiling rounded up
+2026-12-29T18:27:20+00:00	eval_fa_fas13	629.14	630	0	completed, 1-core ceiling rounded up
+2026-12-29T18:28:11+00:00	eval_fa_fas11	682.54	683	0	completed, 1-core ceiling rounded up
