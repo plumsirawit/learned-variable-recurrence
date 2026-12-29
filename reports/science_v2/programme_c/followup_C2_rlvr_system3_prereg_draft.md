@@ -131,7 +131,7 @@ These steps fill the 8 auxiliary slots. The update is applied to the model at it
 
 Keep the verified steps that the k = 8 policy does not rank in its top 8, by the same rule.
 
-**Prior risk (stated now).** r = 6 is inside the trained support but rarely sampled in training: Poisson(2) puts about 1.7% mass on r = 6. C0 showed that more loops than the training mode can hurt, so the teacher may find few or no extra verified steps.
+**Prior risk (stated now).** r = 6 is inside the trained support but sampled in only about 5.3% of training steps: training depth is r = 1 + Poisson(2), capped at 6, with a mean of about 2.9 (`model.depth`). C0 showed that more loops than the training mode can hurt, so the teacher may find few or no extra verified steps.
 
 **Option R-ext (flagged; not part of the primary design).** A teacher at r = 12 needs a model-code change, because the frozen code requires r ≤ 6. It runs only if Plum approves it at freezing, and only after this parity test:
 - the changed code reproduces the frozen code's logits bit-for-bit (or to within bf16 tolerance, stated) at every r ∈ {1, …, 6} on fixed fixtures, for both looped parents;
