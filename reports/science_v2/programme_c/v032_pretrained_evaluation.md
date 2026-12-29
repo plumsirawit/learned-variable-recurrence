@@ -206,7 +206,7 @@ Both search seeds are now complete on both panels. Search seed 42 gives Valid 51
 - **Noise scale:** the unpaired binomial SE of a difference between two 976-search means is about 1.7 points. That SE is optimistic, because searches on the same 244 targets are correlated across seeds. So H2 on Test, the largest contrast, is about 2.3 nominal SE, and nothing is claimed before the paired test.
 - **D8-84M** is lowest on Test under both seeds, although it had the lowest training loss.
 - **R-LN-21M**, the smallest recurrent model, is highest on both panels.
-- **What decides H1–H5:** the preregistered paired tests (McNemar on per-target outcomes, both seeds). They need Zahedi's per-target discordant-pair counts, and those counts go into the final per-architecture summaries. Until then, all values here are point estimates.
+- **What the tests can decide:** miniF2F is a paired **secondary** evaluation. The protocol (`protocol_final_v032.md` §6) fixes an exact McNemar per search seed plus a two-stage interval, and these need Zahedi's per-target discordant-pair counts. **The recurrence conclusion rests on H1 on the dev panel, not on miniF2F.** At these solve rates a null is "not shown", not "no difference". Until those counts arrive, all values here are point estimates.
 
 ## Preliminary results · Search seed 42
 
