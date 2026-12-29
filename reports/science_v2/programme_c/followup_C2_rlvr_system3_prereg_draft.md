@@ -119,17 +119,25 @@ None of these seeds is 41 or 42 except scoring.
 
 ### 4.3 Arm R: depth distillation, with a matched dense counterpart
 
-**Looped parents (R-LN-21M).** The 2 extra attempts run as teacher searches at test depth r = 12, about 4× the forward FLOPs of the mean training depth of about 3. Each has the same Lean-call cap L_C2.
+**Revision 1 (director, after Prover-Euler check-in 9).** The frozen Programme C model code accepts only 1 ≤ r ≤ 6, and R-LN is evaluated at r = 3. The primary teacher depth is therefore **r = 6**, inside the frozen code. A deeper teacher is a separate, flagged option (R-ext, below).
+
+**Looped parents (R-LN-21M).** The 2 extra attempts run as teacher searches at test depth **r = 6**, the maximum of the trained support (Poisson(2), cap 6). That is about 2× the core forward FLOPs of the evaluation depth r = 3. Each has the same Lean-call cap L_C2, and the model code is unchanged.
 
 From the teacher's verified proofs, keep the steps (s, a) where a is not in the depth-3 policy's top-8. Concretely, depth-3 log π(a|s) is below the 8th-best of the 8 candidates the depth-3 policy samples at s under the attempt's seed.
 
 These steps fill the 8 auxiliary slots. The update is applied to the model at its training-depth distribution.
 
-**Dense parents (D8-42M): the fair counterpart.** The 2 extra attempts run as teacher searches with **k = 32** candidates per expansion, about 4× the decode FLOPs per expansion. That matches the looped teacher's roughly 4× inference cost. They run under the same Lean-call cap L_C2, so a k = 32 search makes fewer expansions for the same Lean calls.
+**Dense parents (D8-42M): the fair counterpart.** The 2 extra attempts run as teacher searches with **k = 16** candidates per expansion, about 2× the decode FLOPs per expansion. That matches the looped teacher's roughly 2× inference cost. They run under the same Lean-call cap L_C2, so a k = 16 search makes fewer expansions for the same Lean calls. The exact FLOP ratios of both teachers are measured with the profiler and reported.
 
 Keep the verified steps that the k = 8 policy does not rank in its top 8, by the same rule.
 
-**Prior risk (stated now).** C0 showed that untrained test-time depth extrapolation fails, and r = 12 is outside R-LN-21M's trained support (Poisson(2), cap 6). The teacher may find few or no extra verified steps.
+**Prior risk (stated now).** r = 6 is inside the trained support but rarely sampled in training: Poisson(2) puts about 1.7% mass on r = 6. C0 showed that more loops than the training mode can hurt, so the teacher may find few or no extra verified steps.
+
+**Option R-ext (flagged; not part of the primary design).** A teacher at r = 12 needs a model-code change, because the frozen code requires r ≤ 6. It runs only if Plum approves it at freezing, and only after this parity test:
+- the changed code reproduces the frozen code's logits bit-for-bit (or to within bf16 tolerance, stated) at every r ∈ {1, …, 6} on fixed fixtures, for both looped parents;
+- the r = 12 forward equals 12 explicit applications of the core block.
+
+If approved, R-ext is an **additional secondary arm** with the same rules and a dense counterpart at k = 32 (about 4×). It is not in the Holm family, and P3 stays defined on the r = 6 teacher.
 - **Rule:** if fewer than 50 teacher-only steps exist over both looped parents in round 1, the R arm is reported as **"no depth signal"**. It still runs, for the record.
 - That outcome is itself evidence on the depth hypothesis and feeds the 42M depth-curriculum draft.
 
@@ -271,7 +279,7 @@ At P = 256 this is 10,240 + 2,048 + 35,840 + 13,664 ≈ **61,800 searches**.
 - **Parity:** the replay CE path of the C2 step matches `pe_c1_finetune.py`'s step to within bf16 tolerance.
 - **Disagreement:** rank computation on fixtures; w ∈ [1, 2].
 - **Hindsight extraction:** reproduces the stage-0 candidate counts on a fixed 100-proof sample; elaboration check at s_j.
-- **Depth teacher:** an r = 12 forward equals the model's own unrolled loop; the k = 32 path decodes identically to k = 8 for the first 8 candidates under a fixed seed, or the divergence is documented.
+- **Depth teacher:** the r = 6 teacher runs through the frozen model code, and its r = 6 logits match the frozen `Policy` on fixtures. The k = 16 path decodes identically to k = 8 for the first 8 candidates under a fixed seed, or the divergence is documented. R-ext only: the parity test in §4.3.
 - **Value head:**
   - detached, so the policy gradients are bit-identical with and without the head;
   - log-loss gradcheck in float64;
