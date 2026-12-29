@@ -653,3 +653,9 @@ Panel evaluation is separate. Recheck the four finals, remaining
 budget and available RAM for the simultaneous four-cell wave before
 launch. Retain the first 100 searches and check throughput again.
 No extension, smaller panel, optional comparator or R2b run is queued.
+
+## R1 fit milestones
+
+The Director confirmed the approved sequence under [the owner decision](https://github.com/plumsirawit/learned-variable-recurrence/blob/d2575ad3/reports/handoff/notes_from_director/2026-12-29_ribeiro_r1_r2_disposition.md). V and N have released the GPU. R2a is closed. The four fits proceed under the frozen caps with a separate evaluation check. Only aggregate counts, timing and diagnostics appear here.
+
+- 2026-12-29 23:26:29 UTC · tied s1 acquired the lock.
