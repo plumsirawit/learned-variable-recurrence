@@ -2,6 +2,18 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 03:58 CET · Check-in 11: hardware comparison matches Zahedi 50 / 50; demo rerun after OOM fix
+
+- **Hardware comparison** (D8-42M s1, miniF2F Valid, seed 41, the 50-target sample; one RTX 4090; 8 parallel searches; started 03:47):
+  - Euler result: **solved 8 / 50, verified 7 / 50**, the same as Zahedi's aggregate (8 / 7).
+  - Per-target agreement with Zahedi's outcomes: **50 / 50 on solved, 50 / 50 on the expansion at which each proof was found, 50 / 50 on verified.**
+  - Wall clock 276 s for all 50 searches, so about 0.08 GPU-h.
+  - The Euler harness, environment and checkpoint reproduce the reference outcome for outcome. This step of the Amendment 1 order is done.
+- **Website demo:** the first run (16 / 16 searches finished) was OOM-killed in the cold error-head phase before writing output. The cause was a worker pool sized from the node's core count rather than the job's.
+  - Fix (commit 234c2a97): workers come from the job's CPU set, capped at 3 Lean processes. The search trees are written to a partial file before the error-head phase.
+  - The rerun has the same seed and settings. **Verified flags so far match the first run's flags** for all 14 of 16 theorems finished.
+- **Queue:** the C1 first-phase jobs (4 parents) are estimated at 05:18–07:15, re-scoring and the 4090 smoke test at about 07:30. The Pro 6000 smoke estimate has slipped to 30 Dec.
+
 ## 2026-12-29 02:12 CET · Check-in 10: C1 round 1 submitted (4 parents in parallel); parent re-scoring queued; parity noise floor closes the update question
 
 - **Director 02:06:** C1 first on the RTX 4090s. Science accepted parity at 5d4b204c. Start round 1 when GPUs allow. The smoke test may use any GPU.
