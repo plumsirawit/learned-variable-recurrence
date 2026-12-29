@@ -79,25 +79,3 @@ function study(data){
 fetch('results.json').then(r=>r.json()).then(data=>options(el('studies'),data,study)).catch(()=>{
   el('plot').textContent='The interactive data could not load. Use the experiment report or download the JSON above.';
 });
-
-// Prepared proof states for the example, independent of experiment measurements.
-const trace=[
-  ['⊢ Q ∧ P','Choose a tactic to start the proof.','constructor','exact h','The hypothesis has type P ∧ Q. The goal asks for the reverse order.'],
-  ['⊢ Q\n⊢ P','Two goals remain. Which projection proves Q?','exact h.2','exact h.1','h.1 proves P. The first open goal is Q.'],
-  ['⊢ P','One goal remains. Find the proof of P in h.','exact h.1','exact h.2','h.2 proves Q. This time the goal is P.'],
-  ['No goals remaining','The proof is complete. Both parts of Q ∧ P have been supplied.']
-];
-function step(i,focus=false){
-  el('script').textContent=trace.slice(0,i).map(x=>'\n  '+x[2]).join('');
-  const [state,hint,correct,wrong,why]=trace[i];
-  el('state').textContent=state;el('hint').textContent=hint;
-  const slot=el('tactics');slot.replaceChildren();
-  if(correct){
-    for(const choice of [correct,wrong].sort()){
-      const b=add(slot,'button',choice);
-      b.onclick=()=>{if(choice===correct)step(i+1,true);else el('hint').textContent=why};
-    }
-  }else add(slot,'button','Try again').onclick=()=>step(0,true);
-  if(focus)slot.firstElementChild.focus({preventScroll:true});
-}
-el('reset').onclick=()=>step(0);step(0);

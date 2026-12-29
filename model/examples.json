@@ -1,0 +1,65 @@
+{
+ "about": "Handwritten, non-benchmark theorems for the live search demo. goal: the root proof state as Lean v4.37.0-rc2 with Mathlib 0c200c9 prints it.",
+ "examples": [
+  {
+   "label": "and_swap",
+   "statement": "(p q : Prop) (h : p ∧ q) : q ∧ p",
+   "goal": "p q : Prop\nh : p ∧ q\n⊢ q ∧ p"
+  },
+  {
+   "label": "or_swap",
+   "statement": "(p q : Prop) (h : p ∨ q) : q ∨ p",
+   "goal": "p q : Prop\nh : p ∨ q\n⊢ q ∨ p"
+  },
+  {
+   "label": "add_zero",
+   "statement": "(n : ℕ) : n + 0 = n",
+   "goal": "n : ℕ\n⊢ n + 0 = n"
+  },
+  {
+   "label": "le_add",
+   "statement": "(a b : ℕ) : a ≤ a + b",
+   "goal": "a b : ℕ\n⊢ a ≤ a + b"
+  },
+  {
+   "label": "two_mul",
+   "statement": "(n : ℕ) : 2 * n = n + n",
+   "goal": "n : ℕ\n⊢ 2 * n = n + n"
+  },
+  {
+   "label": "even_add",
+   "statement": "(m n : ℕ) (hm : Even m) (hn : Even n) : Even (m + n)",
+   "goal": "m n : ℕ\nhm : Even m\nhn : Even n\n⊢ Even (m + n)"
+  },
+  {
+   "label": "sq_nonneg",
+   "statement": "(x : ℝ) : 0 ≤ x ^ 2",
+   "goal": "x : ℝ\n⊢ 0 ≤ x ^ 2"
+  },
+  {
+   "label": "abs_nonneg",
+   "statement": "(x : ℝ) : 0 ≤ |x|",
+   "goal": "x : ℝ\n⊢ 0 ≤ |x|"
+  },
+  {
+   "label": "sq_sum",
+   "statement": "(a b : ℝ) : (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)",
+   "goal": "a b : ℝ\n⊢ (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2)"
+  },
+  {
+   "label": "gauss",
+   "statement": "(n : ℕ) : ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2",
+   "goal": "n : ℕ\n⊢ ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) / 2"
+  },
+  {
+   "label": "sq_mod_four",
+   "statement": "(n : ℕ) : n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1",
+   "goal": "n : ℕ\n⊢ n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1"
+  },
+  {
+   "label": "sqrt_two",
+   "statement": ": Irrational (Real.sqrt 2)",
+   "goal": "⊢ Irrational √2"
+  }
+ ]
+}
