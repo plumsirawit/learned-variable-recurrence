@@ -552,3 +552,37 @@ adopts R1 Amendment 1 before any profile. Analysis at `6846fa86`, training
 and search at `d2400bb4` over Pilot 1 as frozen. V retains priority.
 The V D8 continuation and R-LN trace acquisitions had no eligible
 handoff job. No new EI work or R2b training.
+
+## 29 December 2026, 23:20 UTC · V stops at V0 for both parents
+
+**No tuning or Valid cell qualifies.** D8 cleared AUC with 0.705 but
+had only 176 positives. R-LN had 125 positives and AUC 0.5487. The
+frozen gates require at least 200 positives and AUC above 0.6 per
+parent. This leaves the effect on verified search unmeasured.
+
+Both parents attempted all 375 trace assignments under Amendment 2.
+The same seven failed to produce an initial state for each parent and
+failed again on the one retry. Removing both sides left 368 traces in
+337 files per parent. This reconciles 512 assigned, 53 shape exclusions,
+seven additional startup failures and 452 remaining across the two
+partitions. The 84 selection targets were never searched. Trace D8 had
+131 closes, 122 cold verifications and nine tactic timeouts. R-LN had
+104 closes, 76 cold verifications and 15 tactic timeouts. Labels follow
+the frozen transition-graph reachability rule. They are distinct from
+the cold-verified proof counts.
+
+Frozen head metrics follow in D8 then R-LN order.
+
+```jsonl
+{"cal_logloss":0.46997,"epochs_logloss":[0.65275,0.56543,0.51872,0.50491,0.50101,0.48812,0.47829,0.46997,0.47553,0.47441,0.47656],"brier":0.14899,"ece10":0.0822,"auc":0.705,"n_train":808,"n_cal":89,"base_rate_train":0.19554,"base_rate_cal":0.20225,"searches":368,"searches_solved":131,"states":897,"positives":176,"cal_files":34,"hidden_check_max_abs_logit":1.049041748046875e-05,"gate_V0_auc_gt_0_6":true,"enough_positives":false}
+{"cal_logloss":0.24541,"epochs_logloss":[0.24751,0.24541,0.25091,0.36902,0.26953],"brier":0.05867,"ece10":0.02821,"auc":0.5487,"n_train":901,"n_cal":114,"base_rate_train":0.13097,"base_rate_cal":0.0614,"searches":368,"searches_solved":104,"states":1015,"positives":125,"cal_files":34,"hidden_check_max_abs_logit":5.7220458984375e-06,"gate_V0_auc_gt_0_6":false,"enough_positives":false}
+```
+
+V cost **0.4322 GPU-hours** (about 26 minutes held) and **2.020
+measured core-hours** rounded up, under 2.53 including the preparation
+allowance. Both retry acquisitions and the head acquisition found no
+eligible handoff job. A local timing filename error stopped an earlier
+wrapper before handoff, CUDA or any fit and is included in the ledger.
+
+The two approved R1 profiles began at 23:20 UTC after V stopped. No
+eligible handoff job. Full fits remain subject to the measured projection.
