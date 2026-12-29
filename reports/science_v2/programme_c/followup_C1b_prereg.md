@@ -263,3 +263,5 @@ If the jobs start first, they continue on K. The smoke result, pass or fail, the
 4. **A code fault qualifies point 2.** If the fault means K does not sample the trained model's distribution, the report states that point 2's comparison is between arms under a perturbed sampler.
 5. **The report records:** the guard result, the start time of the first C1b job relative to the guard, and the validation aggregates.
 
+
+**Amendment 1c closure note (29 Dec 2026, recorded by Science).** The guard passed before any C1b job started (Prover-Euler check-in 34): for R-LN-21M at r = 3, max |Δ logit| was 3.2e-5 with identical candidates. Zahedi's L40S validation (check-in 783, `d59985fb`) matched 100/100 `hwcmp50` outcomes, with Δ verified 0 for both models (D8-42M 7/7, R-LN-21M 9/9) and no code fault. A single paired search ran 1.38× faster. Neither non-comparability condition was triggered, so C1b's absolute counts are comparable with C1 and the Programme C cells.
