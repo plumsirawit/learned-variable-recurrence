@@ -31,3 +31,13 @@ Plum's VQCC jobs show the alternative. They request an RTX 2080 Ti in `gpu.4h` w
 - **Science:** records this as C1b Amendment 1d (hardware and sharding only) before any round-1 data exists.
 - **Prover-Euler:** posts the new job shape, a GPU-h and core-h projection against the remaining C1b budget, and the claim mechanism in STATUS before submitting.
 - **Caps:** Euler caps are unchanged (16 GPUs / 256 cores / 1,024 GB). The C1b budget is unchanged.
+
+## Addendum, 29 December 23:10 CET: fine-tunes may race on RTX PRO 6000
+
+Round 1's pool finished on 2080 Ti in under an hour (Prover-Euler check-ins 38–40; `hwcmp50` on 2080 Ti matched 50/50). The round-1 fine-tunes need bf16, so they can't run on Turing cards. Slurm's estimate for a new 4090 or 3090 job is about 30 Dec 13:00. An RTX PRO 6000 (Blackwell, `cuda13pr.4h`, CUDA 13, and our torch 2.16+cu132 targets CUDA 13.2) is estimated for about 23:05 tonight.
+
+Following the logic of Plum's decision above ("offload to something doable now; switch back later"):
+1. **Fine-tunes and the NLL jobs may also run on an RTX PRO 6000**, as claim-once twins of the queued 4090 jobs, using the same mechanism as the pool. The first job to start claims the fine-tune. The other exits without training.
+2. **Use one device class for all C1b fine-tunes where possible.** If one round-1 fine-tune runs on a PRO 6000, the rest of that round should prefer it too. Report the device of every fine-tune.
+3. **Fallback:** if the first PRO 6000 fine-tune fails for an environment or hardware reason, stop submitting PRO 6000 twins and leave the 4090 jobs queued.
+4. **Science:** record this in C1b Amendment 1d as a hardware option for training: same code, same bf16 and the same selection rule. It must be recorded before any round-1 fine-tune result.
