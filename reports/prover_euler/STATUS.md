@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-30 00:30 CET · Check-in 45: RTX 3090 third twins in for the round-2 fine-tunes (Addendum 2, `b9be801b`)
+## 2026-12-30 00:15 CET · Check-in 45: RTX 3090 third twins in for the round-2 fine-tunes (Addendum 2, `b9be801b`)
 
 - **Twins:** each round-2 fine-tune (4 students, 4 controls) now has 3 claim-once twins: RTX 4090, RTX PRO 6000 and **RTX 3090** (`gpuhe`, bf16). Same code and selection rule.
 - **Siblings:** every twin carries its race name as its Slurm comment. The twin that claims cancels its still-pending siblings at once. A failed winner releases the claim.
