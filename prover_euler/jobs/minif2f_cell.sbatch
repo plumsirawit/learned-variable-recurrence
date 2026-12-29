@@ -9,7 +9,7 @@
 #SBATCH --tmp=40g
 #SBATCH --time=08:00:00
 source "$PE_CODE/jobs/pe_common.sh"
-: "${CKPT:?}" "${PANEL:?}" "${SEED:?}" "${TAG:?}"; W=${W:-8}
+: "${CKPT:?}" "${PANEL:?}" "${SEED:?}" "${TAG:?}"; W=${W:-8}; DECODER=${DECODER:-frozen}; echo "CELL decoder=$DECODER"
 pe_py; pe_gate; pe_mini
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # 8 searches per 24 GB card; allocator only, results unchanged
 # C1 primary scoring: CKPT_PATH=<work/c1/ckpt/r2_<kind>_<parent>.pt>; CKPT stays the parent name (label).
@@ -22,7 +22,7 @@ for i in $(seq 0 $((W-1))); do
   "$PE_PY" -I "$PE_CODE/pe_search.py" --bundle "$PE_ROOT/driver_bundle/unpacked" --repo "$PE_ROOT/work/repo" \
     --ckpt "$CKPT_PATH" --targets "$PE_ROOT/work/targets/$PANEL.jsonl" \
     --env-repo "$PE_MINI_REPO" --toolchain-bin "$PE_MINI_TC" --workdir "$TMPDIR/work/w$i" \
-    --out "$OUT/shard$i.jsonl" --seed "$SEED" --shard "$i/$W" --label "$CKPT" ${SELECT:+--select "$SELECT"} \
+    --out "$OUT/shard$i.jsonl" --seed "$SEED" --shard "$i/$W" --label "$CKPT" --decoder "$DECODER" ${SELECT:+--select "$SELECT"} \
     > "$OUT/shard$i.log" 2>&1 &
 done
 wait

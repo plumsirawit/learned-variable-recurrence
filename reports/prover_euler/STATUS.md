@@ -2,6 +2,26 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 19:40 CET · Check-in 33: C1b switched to the cached decoder now (owner decision); round 1 resubmitted
+
+Director note `2026-12-29_c1b_cached_decoder_now.md` supersedes the hold and the tolerance rule of check-in 32.
+
+- **Cancelled:**
+  - the 14 held C1b jobs (12 round-1 L4 pool jobs and 2 fine-tune test jobs), none of which had started;
+  - the GPU validation job `pe-kvval`, which never started. Steps (c) and (d) move to Zahedi.
+- **Resubmitted with `--decoder cached`** (new `DECODER` option in the pool and Valid-cell job scripts):
+  - round 1 at rung L4, unchanged: seeds 101–104, B = 8, all 452 eligible targets, trace on, 3 jobs per parent, 12 RTX 4090s × 12 cores;
+  - the 2 fine-tune test jobs. Fine-tune selection is teacher-forced NLL and needs no decoder.
+- **Still to come, also with the cached decoder:** primary scoring, and the parent reference re-score (4 parents × Valid 244, seed 41, B = 8).
+  - The re-score goes in after the pool jobs to stay within 16 GPUs.
+  - It adds about 1.3 GPU-h at the frozen-decoder rate, so the L4 projection becomes ≤ 45.5 of 47.7 GPU-h. The cached decoder should only lower the real cost.
+  - Decoders are never mixed within C1b.
+- **Guard:** a CPU smoke test is running (R-LN-21M, G4-42M and D8-42M).
+  - D8-42M has already passed on 2 states: max |Δ logit| 5.4e-5 and |Δ log-softmax| 7.2e-5 over 301 steps, with identical candidates on 2 of 2 calls and CPU sampling 61× faster.
+  - R-LN-21M must show max |Δ logit| ≤ 1e-3 and identical candidates.
+  - If it fails before any C1b job starts, the jobs are cancelled and resubmitted with the frozen decoder. If jobs have started, they continue and the result is reported as a limitation.
+  - The first CPU smoke test ran out of memory at 16 GB during R-LN-21M. The rerun has 48 GB and one state per arm.
+
 ## 2026-12-29 19:00 CET · Check-in 32: C1b jobs held for the decoder decision; rule recorded before any result
 
 Owner decision via the director; Science records it as Amendment 1b.
