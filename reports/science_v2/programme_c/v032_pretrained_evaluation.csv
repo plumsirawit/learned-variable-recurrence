@@ -37,9 +37,9 @@ D8-84M,1,41,PutnamBench_Lean,672,dropped,,,,,,,,,,,,,
 D8-84M,2,41,PutnamBench_Lean,672,dropped,,,,,,,,,,,,,
 D8-42M,1,42,miniF2F_Valid,244,complete,244,21,29,36,42,17.2,9,0,1,,,2789,b973bd4b
 D8-42M,2,42,miniF2F_Valid,244,complete,244,14,22,29,44,18.0,6,0,5,,,2532,b973bd4b
-R-LN-21M,1,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
+R-LN-21M,1,42,miniF2F_Valid,244,complete,244,17,25,35,53,21.7,6,0,1,,,3089,a9cac1e0
 R-LN-21M,2,42,miniF2F_Valid,244,complete,244,15,26,33,40,16.4,11,0,0,,,2610,092f7408
-R-LN-42M,1,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
+R-LN-42M,1,42,miniF2F_Valid,244,complete,244,21,30,35,50,20.5,7,0,2,,,3699,bb8024c9
 R-LN-42M,2,42,miniF2F_Valid,244,pending,,,,,,,,,,,,,
 D4-42M,1,42,miniF2F_Valid,244,complete,244,25,31,34,39,16.0,4,0,2,,,2547,b64fbd7a
 D4-42M,2,42,miniF2F_Valid,244,complete,244,23,30,32,42,17.2,6,0,2,,,2612,9e1f356f
@@ -53,7 +53,7 @@ R-LN-21M,1,42,miniF2F_Test,244,pending,,,,,,,,,,,,,
 R-LN-21M,2,42,miniF2F_Test,244,pending,,,,,,,,,,,,,
 R-LN-42M,1,42,miniF2F_Test,244,pending,,,,,,,,,,,,,
 R-LN-42M,2,42,miniF2F_Test,244,pending,,,,,,,,,,,,,
-D4-42M,1,42,miniF2F_Test,244,pending,,,,,,,,,,,,,
+D4-42M,1,42,miniF2F_Test,244,complete,244,16,25,33,39,16.0,7,0,3,,,2591,bb8024c9
 D4-42M,2,42,miniF2F_Test,244,pending,,,,,,,,,,,,,
 G4-42M,1,42,miniF2F_Test,244,pending,,,,,,,,,,,,,
 G4-42M,2,42,miniF2F_Test,244,pending,,,,,,,,,,,,,
