@@ -2,6 +2,20 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 00:20 CET · Check-in 44: parent reference re-score (cached decoder, 2080 Ti) is identical to C1's; round-2 fine-tunes get PRO 6000 twins
+
+- **Parent reference re-score** (miniF2F Valid 244, seed 41, B = 8, cached decoder, RTX 2080 Ti, W = 6; about 10 min per cell, 0 errors). Verified, by parent:
+
+  | | D8-42M s1 | D8-42M s2 | R-LN-21M s1 | R-LN-21M s2 |
+  |---|---|---|---|---|
+  | Verified | **44** | **43** | **46** | **41** |
+
+  - **Item by item, the verified sets are identical to C1's Euler re-scores** (frozen decoder, RTX 4090): 174 / 174 pooled, with 0 items verified by only one of the two.
+  - This is the C1b reference row.
+- **Round-2 fine-tunes:** the 4 RTX 4090 student jobs are still pending on priority. Claim-once RTX PRO 6000 twins were added, as in round 1.
+  - Each control waits for both student twins. Each primary scoring cell waits for both twins of its fine-tune.
+  - Losing twins that are still pending are cancelled once a winner finishes. The device is reported per fine-tune.
+
 ## 2026-12-29 23:55 CET · Check-in 43: round 2 search complete; union pairs 202 / 236 / 275 / 307; scoring queued
 
 **Round-1 controls** (RTX 4090, 7 updates at 3e-6, replay only). C1b-val NLL:
