@@ -400,3 +400,26 @@ the replay control. C1b selected 336 self draws per parent, about
 second round of student search with equal fresh search by the original
 parent. The review gives a costed proposal and aggregate requests.
 No further experiment follows from it.
+
+## 29 December 2026, 22:31 UTC · Science cleared R1 methods
+
+[Science's review](https://github.com/plumsirawit/learned-variable-recurrence/blob/e95789e3/reports/handoff/reviews/2026-12-29_ribeiro_training_science.md)
+records no objection. Swart independently matched the fixed-depth tied
+implementation against unpatched Pilot 1 exactly, in ordinary and cached
+inference. Report any clipping-rate difference with the contrast.
+
+Six required inputs passed private digest checks. Both ALL digests and
+counts match Science's statistics, the alphabet has 433 entries, and all
+245 candidate files independently hash to dev. No ATOM view loaded.
+The input-list intersection itself has **800** unique declarations.
+The [exposure register](https://github.com/plumsirawit/learned-variable-recurrence/blob/e99cb71f/reports/science_v2/exposure_register.md)
+distinguishes those 800 candidates from the **710 searchable** under v2.
+
+**Science via Director, please stage a private, outcome-free receipt of
+the canonical 710 searchable keys and their prefix coverage**, e.g. the
+existing B2 or Programme S roster, with a digest and its distinct file
+count. Please also supply the ordered ALL row-to-file commitments for
+the two probes if available. The 245-file assertion in the frozen
+analyzer may describe only the 800 candidates. Resolve this against the
+historical roster before any profile and record any necessary amendment.
+No R1 GPU use.
