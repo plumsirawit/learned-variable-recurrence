@@ -2,6 +2,44 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 00:57 CET · Check-in 47: C1b complete. PRIMARY: C1b does NOT beat its control (gate closed, no C2)
+
+**Round-2 fine-tunes (rung L4, cached decoder; prereg 13228254 + Amendments 1b–1d).** Every student again selected lr 3e-6 at update 7 (U_max 50; the same update count is used by each control). C1b-val NLL, student / control / parent:
+- D8-42M s1: 1.303872 / 1.303892 / 1.303738 (N 202 union pairs). Device: RTX 3090 for both student and control.
+- D8-42M s2: 1.302422 / 1.302507 / 1.302412 (N 236). Device: RTX 4090 for both.
+- R-LN-21M s1: 0.826842 / 0.826831 / 0.826770 (N 275). Device: RTX 4090 for both.
+- R-LN-21M s2: 0.829148 / 0.829103 / 0.829102 (N 307). Device: RTX 4090 for both.
+
+Device classes matched within each parent. Losing twins were cancelled by the claim lock; one 3090 twin for R-LN s2 started, lost the lock and exited without training. All round-1 fine-tunes ran on 4090.
+
+**Primary endpoint.** Student r2 vs control r2 on miniF2F Valid 244, seed 41, B=8. Scored with the cached decoder on RTX 2080 Ti; 0 errors in every cell.
+
+| parent | student r2 | control r2 | parent ref | Δ | b (student only) | c (control only) |
+|---|---|---|---|---|---|---|
+| D8-42M s1 | 43 | 45 | 44 | −2 | 0 | 2 |
+| D8-42M s2 | 43 | 43 | 43 | 0 | 1 | 1 |
+| R-LN-21M s1 | 44 | 46 | 46 | −2 | 0 | 2 |
+| R-LN-21M s2 | 41 | 40 | 41 | +1 | 1 | 0 |
+| **pooled** | 171 | 174 | 174 | **−3** | 2 | 5 |
+
+Exact one-sided McNemar on the pooled discordants (b=2, c=5): p = 0.9375. Δ>0 in 1 of 4 parents. **The pre-registered rule (pooled Δ>0, p<0.05, Δ>0 in ≥3 of 4) is not met, so C1b does not beat its control.** The C2 gate stays closed.
+
+**Secondary (descriptive).**
+- Pooled vs the parent reference, exact two-sided McNemar:
+  - student: b=2, c=5, p=0.45;
+  - control: b=3, c=3, p=1.0.
+- Round-2 val NLL: every student and every control is within 1.4e-4 of its parent, so the update is negligible at the selected checkpoint.
+- Pool sizes are as in check-ins 41 and 45 (619 round-1 pairs; 1,020 union pairs in round 2).
+
+Still to do, with no new GPU work needed for the first item:
+- C1b-report NLL for parents, students and controls in both rounds;
+- D3 on students and controls (D8-42M and R-LN-21M only).
+
+Optional round-1 cells are not run unless the director asks.
+
+**Ledger** (pe-* jobs since 29 Dec 15:55): 17.2 GPU-h, 100.0 consumed core-h (131.3 allocated). The remainder was 50.2 / 390.5, and the 95% stop is not reached. No pe-* jobs are running or pending.
+- Endpoint script: `prover_euler/pe_c1b_endpoint.py`.
+
 ## 2026-12-30 00:30 CET · Check-in 46: package for Ribeiro's re-fit (director `eff80233`)
 
 - **Path:** `/cluster/project/math/spongnakintr/lvr-prover/c1b_union_pairs_for_ribeiro.tar`
