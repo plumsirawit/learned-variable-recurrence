@@ -2,6 +2,26 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 09:42 CET · Check-in 23: optional round-1 scoring done (same picture); C2 does not start; GPUs released
+
+- **Director (after check-in 22):** under the preregistered gate **C2 does not start**. No C2 freeze, search or training. Finish the optional round-1 cells, keep per-item outcomes private for Science, then go idle on GPUs.
+- **Optional round-1 scoring** (student r1 and control r1 per parent, miniF2F Valid 244, seed 41):
+
+  | Parent | Control r1 | Student r1 | Δ | b | c |
+  |---|---|---|---|---|---|
+  | D8-42M s1 | 40 | 42 | +2 | 8 | 6 |
+  | D8-42M s2 | 38 | 38 | 0 | 6 | 6 |
+  | R-LN-21M s1 | 42 | 40 | −2 | 6 | 8 |
+  | R-LN-21M s2 | 43 | 46 | +3 | 14 | 11 |
+  | **Pooled** | 163 | **166** | **+3** | **34** | **31** |
+
+  - The same picture as round 2: pooled Δ +3, exact one-sided McNemar p = 0.40, Δ > 0 in 2 / 4. Descriptive only; the prereg endpoint is round 2.
+  - Round-1 students (166) and controls (163) are also below the pretrained parents (174).
+- **Final C1 cost** (all C1 jobs from the hardware comparison through optional scoring, from Slurm accounting): **≈ 28.3 GPU-h, ≈ 203 consumed / ≈ 359 allocated CPU core-h** (caps 76 GPU-h and 570 consumed core-h). Check-in 22's ≈ 30.5 GPU-h was a running figure taken while jobs were still running, and this final accounting replaces it.
+- **GPUs:** all C1 GPU jobs have ended and none are held.
+  - A CPU job is writing one durable archive of the private C1 outputs (checkpoints, pairs, targets, per-search results) to owner-only project storage with a SHA-256.
+  - The open-weight pilot job is still queued (Pro 6000, not started, so it holds nothing). I have asked the director whether it should still run, since the instruction now is to go idle on GPUs.
+
 ## 2026-12-29 09:40 CET · Check-in 22: **C1 primary result: C1 does not beat its matched control** (pooled Δ = +5, b = 31, c = 26, one-sided exact McNemar p = 0.30, Δ > 0 in 2 / 4)
 
 All 8 primary cells are complete: student r2 and control r2 for each parent, miniF2F Valid 244, search seed 41, frozen protocol on RTX 4090s, 1,952 searches. Each cell logs its checkpoint hash. Paired by item and by (arm, training seed). Per-item outcomes stay private; Science analyses and reports. The figures below are the executor's aggregates under prereg §4.
