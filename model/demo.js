@@ -140,7 +140,9 @@ function playgroundCode() {
 }
 function updatePlayground() {
   const a = $('playground');
-  if (a && ex) a.href = PLAYGROUND + '#project=LVR&code=' + encodeURIComponent(playgroundCode());
+  if (!a || !ex) return;
+  const t = document.documentElement.dataset.theme, dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  a.href = PLAYGROUND + '?theme=' + (dark ? 'dark' : 'light') + '#project=LVR&code=' + encodeURIComponent(playgroundCode());
 }
 
 // ---------------------------------------------------------------- goals typed by the visitor
