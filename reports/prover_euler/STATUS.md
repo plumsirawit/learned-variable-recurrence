@@ -2,6 +2,24 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 19:00 CET · Check-in 32: C1b jobs held for the decoder decision; rule recorded before any result
+
+Owner decision via the director; Science records it as Amendment 1b.
+
+- **Held** (`scontrol hold`): the 12 round-1 L4 pool jobs and the 2 fine-tune test jobs. Not one had started. The validation job is still queued and the CPU smoke test is running.
+- **Decision rule, fixed before any validation result:**
+  - **ADOPT** the cached decoder for C1b if all three hold:
+    - in (c), per-item outcomes (solved, expansion, verified) match on ≥ 97 of the 100 `hwcmp50` searches (D8-42M s1 vs Zahedi, R-LN-21M s1 vs the C1 re-score);
+    - the verified count differs by ≤ 1 per model;
+    - in (d), per-search wall time falls by ≥ 1.5×.
+
+    An exact match adopts.
+  - **Otherwise KEEP** the frozen decoder.
+- **Release C1b right after the decision.** If adopting, the held jobs are cancelled and resubmitted with `--decoder cached`, for pool search, scoring and a parent reference re-score. Decoders are never mixed in C1b.
+  - The fine-tune's C1b-val selection is teacher-forced NLL with no decoding, so the decoder does not touch it.
+  - If there is no decision by 30 Dec 12:00 CET, the jobs are released under the frozen decoder.
+- The rung stays L4.
+
 ## 2026-12-29 18:50 CET · Check-in 31: KV-cached decoder built; validation (a)–(d) queued
 
 Director note `2026-12-29_kv_cache_decoder.md`. Its cost comes from the January allowance (≤ 4 GPU-h), not C1b's ledger. The queued C1b jobs are not held.
