@@ -181,3 +181,33 @@ A pilot-versus-baseline discordant item that involves a timeout or a wall-time s
 
 The pilot keeps the frozen, uncached fp32 decoder (`EvalPolicy.sample`, the old path), as §1 and §3 already require. It does not use the KV-cached decoder, even if that decoder passes parity.
 
+### Amendment 3 — 29 December 2026, 19:05 CET · G0 completion (director, on zahedi check-ins 771–772)
+
+**What happened**, from aggregates in check-ins 771–772 on `track-d2-zahedi`.
+
+*Before G0.* Both frozen checksums matched at job start, and all 48 cut fixtures passed. The smoke test (§7) passed:
+- **Hook disabled:** 8 targets reproduced the baseline exactly, 4 of 4 per model in solved, expansion and verified. The director asked for 4 more targets with the hook disabled, the first 2 baseline-verified targets per model. They also matched exactly: 2 of 2 per model, all cold-verified, with no timeouts.
+- **Hook enabled:** all 8 completed. 58 of 416 candidates were cut (35/200 D8, 23/216 R-LN), 8 of 55 at the root, and one duplicate merged.
+
+*G0 itself.* The baseline records hold no samples, so G0 sampled the 244 cached root states offline. It stopped at its 357 s time bound after **429 of the 488 model–target pairs**. No gate pass was issued and no pilot search started.
+
+| Parent | Roots sampled | Cut / sampled candidates |
+|---|---:|---:|
+| D8-42M s1 | 229 / 244 | 120 / 1,331 (9.0%) |
+| R-LN-21M s1 | 200 / 244 | 113 / 1,210 (9.3%) |
+| Total | 429 / 488 | 233 / 2,541 (**9.17%**) |
+
+The worst case gives the 59 missing pairs 8 uncut candidates each. Even then the pooled share is 233 / 3,013 = 7.73%, about 15 times the 0.5% stop threshold of §4.
+
+**Amendment.**
+- G0 gets up to **120 more card-seconds**, offline, for only the 59 missing pairs. It uses the same seeds and cached root states and keeps the 429 completed pairs.
+- G0 is declared passed only after all 488 pairs are sampled. The threshold and the rule in §4 are unchanged.
+- G0 therefore goes a little over §6's estimate of "under 0.1 GPU-h". The total cap is **unchanged** at 2.0 GPU-h and 20 consumed core-h, inclusive.
+- Before the full launch, a fresh projection is pushed. Zahedi's provisional ceilings are about 6,953 card-seconds of 7,200 and about 30,928 core-seconds of 72,000, with a 6,300 s outer bound on four workers for the 488 searches.
+
+**Observation for §4's reference points (descriptive).** These parents sample a cut-changing candidate at the miniF2F root about 9% of the time, more than 200 times the 0.04% seen in Programme S stage 1. The two settings differ in more than one way:
+- **Models:** v0.3.2 21M/42M parents trained on all pairs, wrapper and sequence slices included, against B2 5M D4 checkpoints fine-tuned from C0.
+- **Goals:** miniF2F competition statements against Mathlib development-panel states.
+
+So the stage-1 figure was the wrong prior for these models. The cut affects a non-trivial share of what the parents actually propose, so the pilot can, in principle, move the solved count.
+
