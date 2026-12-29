@@ -335,3 +335,56 @@ metadata check found 699 files interior to train-only groups in both
 views. Restrict the audit to that frame and avoid full-pool extrapolation.
 No training labels admitted. D8 CYC has completed 244/244 and R-LN CYC
 has started. No eligible handoff job at either acquisition.
+
+## 29 December 2026, 22:25 UTC · R2a complete, V amendment acknowledged
+
+**R2a decision.** Keep R2b deferred. The [frozen audit](R2A_AUDIT.md)
+found real reconstructible transitions but no stored after-state column.
+The selected 128 training files had 5,785 eligible leaves. One file
+had none. All 959 sampled occurrences are accounted for, without
+replacement. Two Arrow setup failures preceded the draw and consumed
+no sample. No GPU, search data or model used for this audit.
+
+| Outcome | Occurrences |
+| --- | ---: |
+| Exact ordered replay and source binding | 659 |
+| Pre-state rendering mismatch | 145 |
+| Enclosing proof or target visibility check failed | 122 |
+| No matching tactic node | 6 |
+| Ambiguous node | 6 |
+| Independent cold file compilation failed | 8 |
+| Tactic errors or exceptions | 9 |
+| Replayed and recorded successors disagree | 4 |
+| **Total** | **959** |
+
+Of the 659 matches, 333 closed the local focus, one was unchanged and
+11 further rows exceeded the 1,200-character state bound. **314/959
+(32.74%)** were changed, nonterminal candidates from 314 distinct input
+states, 233 declarations and 104 files. The inverse-inclusion-weighted
+ratio is 33.28% within this frame. A descriptive 10,000-draw file
+bootstrap of this ratio gives 27.92–38.72% (seed 20261229, percentile
+ranks 250 and 9,750, added after the audit). The restricted frame
+excludes edge files and mixed groups. Do not extrapolate to all train
+leaves or set an auxiliary schedule from this estimate.
+
+Of matched steps, one had multiple input goals and 38 had multiple output
+goals. Fifteen nonterminal renderings lost at least one apparent local
+name, a textual diagnostic that includes legitimate discharge or renaming.
+No repeated within-declaration triples, conflicting displayed successors
+among matches or detected unstable IDs. Exact replay measures local
+goals, so a terminal observation does not establish theorem completion.
+The four replay disagreements occurred in four files. Quarantining all
+four files leaves **306** candidates. No label is admitted. Resolve the
+disagreements and pre-state mismatches before considering supervision.
+
+126 files completed both checks, one failed cold compilation and one was
+empty. Cold checks and replay used 1,104.63 measured CPU seconds (3.52
+seconds per preliminary candidate). Summed one-core file wall was
+1,113.49 seconds. Charge 0.31 core-hours for file jobs plus the full
+2 core-hour setup and analysis reserve, at most 2.31 of 15 core-hours.
+
+**Queue.** [Science's V amendment](https://github.com/plumsirawit/learned-variable-recurrence/blob/e99cb71f/reports/science_v2/programme_c/ribeiro_pilotV_value_spec.md)
+confirms 375/84 per parent and a fallback of 188 eligible traces. N CYC
+completed 488/488. D8 DIV started with no eligible handoff job. R1 review
+and input commitments are pending. The aggregate-only EI review will use
+the requested round-1 evidence cutoff.
