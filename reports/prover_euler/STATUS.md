@@ -2,6 +2,24 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 07:18 CET · Check-in 18: round 1 gives 268 self-training pairs (stop rule passed); 8 round-1 fine-tunes running
+
+- **Pair extraction, round 1** (CPU, about 5 min per parent; every verified proof of a kept target replayed in the unchanged driver):
+
+  | Parent | Kept targets | Verified proofs | Proofs replayed | Proof steps | Duplicates removed | **Pairs** | Stated-proposition proofs |
+  |---|---|---|---|---|---|---|---|
+  | D8-42M s1 | 29 | 61 | 61 | 98 | 36 | **62** | 0 |
+  | D8-42M s2 | 32 | 68 | 68 | 123 | 50 | **73** | 5 |
+  | R-LN-21M s1 | 30 | 59 | 59 | 78 | 19 | **59** | 0 |
+  | R-LN-21M s2 | 34 | 66 | 66 | 91 | 17 | **74** | 0 |
+
+  - **268 pairs over all 4 parents, so the insufficient-signal stop rule (< 100) does not trigger.**
+  - Each fine-tune has 2,000 updates × 16 self rows, so each pair is seen about 430–540 times. That repetition is what the prereg specifies.
+- **Round 1 fine-tunes:** student and matched control for each parent, 8 RTX 4090s in parallel, started 07:12. Each takes about 0.3 s per update, so about 10 min per run.
+  - At 200–300 steps all losses are finite and far below the 2× divergence line (references are the parent pass-4 mean losses).
+  - Students' losses fall faster than controls', as expected from the self rows.
+- **Round 2 prep:** `c1_pool.sbatch` takes `CKPT_PATH` so that round 2 searches with each parent's round-1 student (seeds 105–108, all 256 targets) and logs the checkpoint hash. The bundle's `EvalPolicy` loads the fine-tuned checkpoints unchanged (`arm`, `vocab`, `model`).
+
 ## 2026-12-29 06:58 CET · Check-in 17: C1 round 1 pool search complete (4 × 1,024); 125 kept targets; pair extraction running
 
 - **Round 1 pool search complete**, all 4 parents: 256 targets × seeds 101–104, so **1,024 searches per parent**.

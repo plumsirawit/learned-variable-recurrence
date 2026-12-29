@@ -14,6 +14,9 @@ source "$PE_CODE/jobs/pe_common.sh"
 : "${CKPT:?}" "${TAG:?}" "${SEEDS:?}" "${SLOTS:?}"; W=${W:-8}; SEEDS=${SEEDS//:/,}
 echo "C1POOL ckpt=$CKPT seeds=$SEEDS slots=$SLOTS W=$W"
 TARGETS=${TARGETS:-$PE_ROOT/work/c1/c1_targets_final.jsonl}
+# Round 2 searches with the round-1 student: CKPT_PATH=<work/c1/ckpt/r1_student_<parent>.pt>; CKPT stays the parent name (label).
+CKPT_PATH=${CKPT_PATH:-$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt}
+echo "C1POOL ckpt_path=$(basename "$CKPT_PATH") sha256=$(sha256sum "$CKPT_PATH" | cut -c1-16)"
 pe_py; pe_train
 # 8 search processes share one 24 GB card; expandable segments limit allocator fragmentation (one CUDA OOM seen at 16 cores, 29 Dec).
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -23,7 +26,7 @@ nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
 T0=$(date +%s)
 for i in $SHARDS; do
   "$PE_PY" -I "$PE_CODE/pe_search.py" --bundle "$PE_ROOT/driver_bundle/unpacked" --repo "$PE_ROOT/work/repo" \
-    --ckpt "$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt" --targets "$TARGETS" \
+    --ckpt "$CKPT_PATH" --targets "$TARGETS" \
     --env-repo "$PE_TRAIN_REPO" --toolchain-bin "$PE_TRAIN_TC" --workdir "$TMPDIR/work/w$i" \
     --out "$OUT/shard$i.jsonl" --seeds "$SEEDS" --slots "$SLOTS" --shard "$i/$W" --label "$CKPT" $RESUME \
     >> "$OUT/shard$i.log" 2>&1 &
