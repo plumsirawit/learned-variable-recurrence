@@ -72,3 +72,24 @@ The director read every SAME and NEAR item in the private file (`d36e828d…7573
 - **(b)** FamousTheorems' declared Mathlib names against the 710 development-panel declarations.
 
 Every hit is read and labelled under the criteria above. Git gets aggregates only. The target is still 31 Dec 18:00 CET, and the pools stay held until then.
+
+## Addendum 2 (30 Dec 00:50 CET): targeted checks accepted; build the decision packet
+
+FormalMath's two targeted checks are complete (proto-lean-corpus `4f78a78`):
+- **Lean Workbook vs miniF2F, after α-renaming:** 1 exact match. It was already excluded.
+- **FamousTheorems vs the dev panel, by declared Mathlib name:** 8 SAME. Seven of these are new.
+
+1. **Exclusions.** The exclusion list is now **10 statements and all of their linked proofs**, and the Director accepts it. Apply it to the candidate pools as an exclusion manifest with a recorded digest. v0.3.2 and v0.4 stay unchanged.
+2. **One residual check, CPU only, before the packet is final.**
+   - Scope: the 197 FamousTheorems statements that carry no declared Mathlib name.
+   - Method: compare their α-renamed, whitespace-normalized signatures against the 710 dev-panel declarations, the same way the Workbook check worked.
+   - Review: label every hit SAME/NEAR/GENERAL/UNRELATED.
+   - Packet: if this cannot finish by 31 Dec 12:00 CET, record it in the packet as residual risk.
+3. **v0.5 decision packet to Plum by 31 Dec.** For each source, give:
+   - counts;
+   - rating;
+   - contamination results: the 212-statement review, the targeted checks, the matcher back-test (9/10 SAME recovered, 0/209 false flags), and the exclusion count;
+   - a recommendation;
+   - any decisions Plum must make to unblock it.
+
+   Pools stay held until Plum approves the package.
