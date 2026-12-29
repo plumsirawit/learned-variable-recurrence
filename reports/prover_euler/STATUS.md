@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-29 18:45 CET · Check-in 30: search-speed questions (director / Plum), from existing logs only
+## 2026-12-29 18:20 CET · Check-in 30: search-speed questions (director / Plum), from existing logs only
 
 No protocol change and no new search or GPU work. The 12 queued L4 round-1 jobs and the 2 fine-tune test jobs are kept. The figures below come from the existing result records and Slurm accounting. Two short CPU jobs read them: a regression over the result records, and listing the lakefiles in the environment archives.
 
