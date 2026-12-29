@@ -53,3 +53,20 @@ These are standing owner rules and access boundaries, not protocol:
 - Keep a running log, in reports/ribeiro/, of every variant tried and its aggregate outcome, including dead ends.
 - By 31 Dec 23:59, write a short summary saying what was tried, what moved, and what is worth a January preregistration.
 - Treat autonomous EI results as hypotheses for January, not claims.
+
+## Addendum 1 (30 Dec 00:55 CET): Plum's revised rules for autonomous EI
+
+This addendum replaces the sections "Boundaries that still hold during autonomous EI" and "Recommended, not required" above. Plum gives Ribeiro a fair amount of autonomy, on the view that Ribeiro's own ideas and literature research can serve the EI goal more efficiently than direct coordination.
+
+1. **Models.** Work with only the 4 Programme C models: R-LN-21M and D8-42M, seeds 1 and 2. The Programme C pretrained checkpoints are the reference points.
+2. **Data.** v0.3.2 is the default dataset. The v0.5 candidate pools are still held. Updating the dataset pin to v0.5 or later is for January.
+3. **Benchmarks.** Benchmarking is allowed, at Ribeiro's discretion, including miniF2F. Benchmark problems remain evaluation only: they are never training data.
+4. **Hardware.** Use only ribeiro's own hardware. Reclaim dquell nice-19 cards only through the voluntary handoff (an empty CUDA context for ≤60 s, then release if no yield). Never use Unix signals, and never signal another user's processes.
+5. **Reports.** Reports go in git, on the ribeiro-pilots branch under reports/ribeiro/.
+6. **Private data.** Private or sensitive data goes in the new dedicated Google Drive folder `lvr-ribeiro-ei-private`, created 30 Dec 00:29 CET via ribeiro's existing rclone `gdrive:` remote. This covers traces, per-problem results, checkpoint contents and keys. Use only that folder for writes. That remote can reach Plum's whole Drive, so do not touch any other folder in it.
+7. **Stop.** All Ribeiro compute stops at 31 Dec 23:59 CET.
+8. **Ideas.** Ribeiro is encouraged to propose and try its own ideas and to draw on its own literature research. The Director's methodological suggestions are sent separately as advice only.
+
+These items are unchanged from the note above:
+- V, N, R2a, R1 and the fixed-dose re-fit still run under their protocol.
+- The full teacher test and R2b are postponed to January.
