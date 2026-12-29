@@ -1,0 +1,108 @@
+{
+ "a": {
+  "pairs": 1160027,
+  "share_fragment": 0.3476712179975121,
+  "share_wrapper": 0.33987570978951354,
+  "share_step": 0.31245307221297436,
+  "all_pairs": {
+   "multiline": 0.23377128290979435,
+   "over192": 0.08299030970830851
+  },
+  "steps": {
+   "n": 362454,
+   "container_share": 0.17607751604341518,
+   "atomic_share": 0.8239224839565849,
+   "multiline": 0.15554525539792635,
+   "over192": 0.04604722254410215,
+   "container_multiline": 0.541240990285177,
+   "atomic_multiline": 0.07311960459961023,
+   "atomic_over192": 0.009831432455781995,
+   "multiline_steps_with_inner_step_pairs": 0.6126857994253078
+  },
+  "top_container_kinds": [
+   [
+    "Lean.cdot",
+    30450
+   ],
+   [
+    "Lean.Parser.Tactic.tacticHave__",
+    8374
+   ],
+   [
+    "Lean.Parser.Tactic.\u00abtactic_<;>_\u00bb",
+    4656
+   ],
+   [
+    "Lean.Parser.Tactic.exact",
+    3500
+   ],
+   [
+    "Lean.Parser.Tactic.induction",
+    1958
+   ],
+   [
+    "Lean.Parser.Tactic.classical",
+    1952
+   ],
+   [
+    "Lean.Parser.Tactic.tacticSuffices_",
+    1552
+   ],
+   [
+    "Lean.Parser.Tactic.rwSeq",
+    1186
+   ],
+   [
+    "Lean.Parser.Tactic.refine",
+    1182
+   ],
+   [
+    "Lean.Parser.Tactic.obtain",
+    1057
+   ]
+  ],
+  "top_fragment_kinds": [
+   [
+    "null",
+    171516
+   ],
+   [
+    "by",
+    111098
+   ],
+   [
+    "\u00ab]\u00bb",
+    50810
+   ],
+   [
+    "Lean.cdotTk",
+    30505
+   ],
+   [
+    "\u00ab;\u00bb",
+    13008
+   ],
+   [
+    "ident",
+    11502
+   ],
+   [
+    "\u00ab[\u00bb",
+    5263
+   ],
+   [
+    "\u00ab<;>\u00bb",
+    4723
+   ]
+  ]
+ },
+ "b_stage1": {
+  "single_line_atomic_solved": 3454,
+  "single_line_atomic_verified": 3430,
+  "steps_total": 6211,
+  "steps_multiline": 3,
+  "steps_nested": 11,
+  "container_or_multiline_solved": 14,
+  "container_or_multiline_verified": 14
+ }
+}
