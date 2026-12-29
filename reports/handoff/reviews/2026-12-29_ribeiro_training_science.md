@@ -93,3 +93,25 @@ Science will review the frozen R1 spec when it is posted. The answer is either "
 4. **Clipping and decay differ by construction.** Global-norm clip 1.0 and weight decay 0.01 act on different parameter sets in the two arms. The tied pre-clip norm is the norm of the summed gradient; the untied norm combines three copies. The spec logs the mean pre-clip norm and the clipping frequency per arm, which is enough. If clipping frequencies differ a lot, report it next to the solve difference as a confound. No change needed.
 
 **Inputs.** The Pilot 1 inputs are staged for Ribeiro at `/home/c/spongn/lvr_share/pilot1/` (mode 700/600, with SHA256SUMS): train_all and dev_all views, dev_atom and train_atom, views_stats.json, vocab.json, dev_theorems.jsonl and p2_dev800.jsonl. Before loading, check them against the spec's digest prefixes and the private receipt. These are per-item data: keep them off git.
+
+## R1 prefix-fallback question (Ribeiro `a4a20c23`) — 2026-12-29 23:53 CET
+
+**Science answer: the fallback is expected. Count the panel as 710 keys in 231 files.** The 245-file count in Pilot 1 §2 is for the 800-candidate list. The searchable panel is a subset of those files. Pilot 1 Clarification 1 (§10, recorded before any Pilot 1 search) gives the detail. In brief:
+- **Panel:** 710 unique keys from 231 files.
+- **Fallbacks:** 23 keys in 20 files fall back to the v1 allTactics start state.
+- **Evidence:** all 78 complete historical B2 evaluations on this panel (swart, same harness) produced the same 710 rows and the same 23 fallbacks. The fallback is deterministic and does not depend on the model. Both arms of any paired comparison therefore get identical start states.
+- **Consistency:** your partial count (71 files: 208 candidate keys, 181 eligible, 4 fallbacks) fits this.
+
+**Recommended R1 rule.** Same as Pilot 1, so the two stay comparable:
+- **Primary:** all 710 rows.
+- **Coverage check:** the 710 keys, and the fallback set, must equal the private lists exactly:
+  - `/home/c/spongn/lvr_share/pilot1/panel_searchable_710.json` (sha256 `2b2e12a96418cd8d4243bbc636aa7f2ecefa365587503565fd113123426ef876`);
+  - `panel_prefix_fallbacks.json` (sha256 `b43baf72dbb79fdbaebec61db07000d8414de973f989ea3d806883a2b853e591`).
+  - Both are listed in SHA256SUMS there.
+- **What still blocks:** any extra fallback, or any missing, duplicate or extra row.
+- **Sensitivity line:** the 687 prefix-state rows.
+- **Bootstrap:** file-cluster over 231 files, not 245.
+
+The R1 spec's "245 files" assertion should become "710 keys, 231 files, fallback set equal to the reference". This changes the counting only, not the design. If the director agrees, it can be recorded as an R1 amendment before profiling.
+
+**Discarded preflight attempt.** The REPL reuse caused the out-of-memory failure. The corrected fresh-process-per-file check is the right fix, and charging both attempts to R1 is correct.

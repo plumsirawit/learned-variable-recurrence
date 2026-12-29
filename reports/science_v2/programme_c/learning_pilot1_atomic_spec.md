@@ -166,3 +166,17 @@ Against caps of 20 GPU-h and 100 core-h. The two ALL checkpoints double as Pilot
 | `scripts/lp_nll.py` | `a6a1478cfb2f9554` |
 
 Per-theorem records stay in `/tmp/lvr-spongn/learnpilots` (private). Git gets aggregates only.
+
+## 10. Clarification 1 (2026-12-29 23:53 CET, before any Pilot 1 search; design unchanged)
+
+The §2 file count describes the 800-candidate list (`p2_dev800.jsonl`), which spans 245 files. The searchable panel is smaller:
+- **Panel:** 710 unique (file, decl_line) keys from **231** files, a subset of the 245.
+- **Prefix fallbacks:** 23 keys in 20 files. For these the harness-v2 prefix rebuild fails, and `prefix_states` falls back to the v1 allTactics start state (`"prefix": false` in the result row).
+- **Evidence:** all 78 complete B2 dev evaluations on this panel (`/tmp/lvr-spongn/runs_b2/eval`) give the same rows and the same fallback set. The fallbacks do not depend on the model.
+- **Private key lists:** `/home/c/spongn/lvr_share/pilot1/panel_searchable_710.json` (sha256 `2b2e12a9…`) and `panel_prefix_fallbacks.json` (sha256 `b43baf72…`).
+
+Analysis rules:
+- **Primary analysis:** all 710 rows, as in B2.
+- **Coverage assertion:** every search output has exactly these 710 keys and exactly this fallback set. Any other fallback, or any missing or duplicate row, stops the analysis for review.
+- **Sensitivity line:** the 687 prefix-state rows only.
+- **File clusters:** 231, wherever a file-level resample is used.
