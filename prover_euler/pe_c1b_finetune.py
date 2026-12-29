@@ -18,7 +18,7 @@ C1b changes, all from the frozen prereg:
   * control: same lr_peak, schedule and U_max, stopped at the student's selected update count, no selection.
 Aggregates on stdout; private run log next to the output.
 """
-import argparse, json, math, os, random, sys, time
+import argparse, json, math, os, random, shutil, sys, time
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--repo", required=True)
@@ -225,7 +225,7 @@ if A.kind == "student":
     best = min(c["val"] for c in cands)
     pick = sorted((c for c in cands if c["val"] <= best + 1e-4), key=lambda c: (c["lr"], c["u"]))[0]
     diverged = nonfinite or all(c["val"] > parent_nll + 0.1 for c in cands)
-    os.replace(pick["path"], A.out)
+    shutil.copyfile(pick["path"], A.out + ".tmp"); os.replace(A.out + ".tmp", A.out); os.chmod(A.out, 0o600)
     sel = {"lr_peak": pick["lr"], "update": pick["u"], "val_nll": pick["val"], "parent_val_nll": parent_nll,
            "u_max": UMAX, "n_self": N, "diverged": diverged, "nonfinite": nonfinite,
            "candidates": [{k: c[k] for k in ("lr", "u", "val")} for c in cands]}

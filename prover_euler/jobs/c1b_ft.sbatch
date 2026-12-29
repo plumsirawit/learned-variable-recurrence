@@ -12,7 +12,7 @@
 #SBATCH --time=04:00:00
 source "$PE_CODE/jobs/pe_common.sh"
 : "${CKPT:?}" "${KIND:?}" "${ROUND:?}"
-pe_py
+pe_py; pe_gate
 C="$PE_ROOT/work/c1b"; OUTTAG=${OUTTAG:-ckpt}; mkdir -p "$C/$OUTTAG"
 S=$(echo "$CKPT" | sed -E 's/.*_s([0-9]+)_.*/\1/')
 PARENT="$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt"

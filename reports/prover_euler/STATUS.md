@@ -2,6 +2,22 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 17:15 CET · Check-in 28: C1b round-1 measurement running (4 × RTX 4090); device gate added
+
+- **Rung L1 measurement:** the 4 parent jobs started at about 16:55 on RTX 4090s. After about 15 minutes, 32–39 of 192 searches per parent were done. That projects to about 80 minutes per job.
+- **Fine-tune code test:** it ran end to end on C1's own round-1 pairs, through both lrs and every C1b-val checkpoint. The final copy of the selected checkpoint failed on a cross-filesystem move. That is fixed, and the test is rerun with the student and then the control. The test output is kept apart and is not part of C1b.
+- **Device gate** (director, 29 Dec), in all C1b job scripts:
+  - Duplicates of one job may be queued on other GPU types.
+  - A non-4090 device class first runs the 50-target hardware parity once (D8-42M s1, miniF2F Valid, seed 41, the `hwcmp50` sample). Every item must match Zahedi's 50 outcomes (solved, expansion, verified). The existing parity covers the RTX 4090 only.
+  - The first copy that passes takes the lock. Later copies exit at once and are cancelled. The device is logged per job.
+  - Settings and decoder are unchanged.
+- **Queue estimates for the other GPU types**, from Slurm `--test-only`:
+  - RTX 3090, Quadro RTX 6000 and Titan RTX: 30 Dec, about 12:50–13:20;
+  - Pro 6000: 1 Jan; Pro 4500: 5 Jan; A100 (40 GB and 80 GB): 11 Jan;
+  - H100 is not offered to us.
+
+  The 4090 jobs started first, so no duplicates were queued this time. I will queue duplicates when a 4090 wait gets long.
+
 ## 2026-12-29 16:00 CET · Check-in 27: C1b launched (frozen prereg 13228254); split recorded; round-1 cost-measurement searches queued
 
 Director: launch C1b exactly as frozen. Budget remainder 50.2 GPU-h / 390.5 consumed core-h; stop at 95%.

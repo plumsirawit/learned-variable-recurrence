@@ -10,7 +10,7 @@
 #SBATCH --time=08:00:00
 source "$PE_CODE/jobs/pe_common.sh"
 : "${CKPT:?}" "${PANEL:?}" "${SEED:?}" "${TAG:?}"; W=${W:-8}
-pe_py; pe_mini
+pe_py; pe_gate; pe_mini
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # 8 searches per 24 GB card; allocator only, results unchanged
 # C1 primary scoring: CKPT_PATH=<work/c1/ckpt/r2_<kind>_<parent>.pt>; CKPT stays the parent name (label).
 CKPT_PATH=${CKPT_PATH:-$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt}

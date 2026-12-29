@@ -19,7 +19,7 @@ TARGETS=${TARGETS:-$PE_ROOT/work/c1/c1_targets_final.jsonl}
 # Round 2 searches with the round-1 student: CKPT_PATH=<work/c1/ckpt/r1_student_<parent>.pt>; CKPT stays the parent name (label).
 CKPT_PATH=${CKPT_PATH:-$PE_ROOT/programme_c_fits/$CKPT/pass4_step72502.pt}
 echo "C1POOL ckpt_path=$(basename "$CKPT_PATH") sha256=$(sha256sum "$CKPT_PATH" | cut -c1-16)"
-pe_py; pe_train
+pe_py; pe_gate; pe_train
 # 8 search processes share one 24 GB card; expandable segments limit allocator fragmentation (one CUDA OOM seen at 16 cores, 29 Dec).
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 SHARDS=${SHARDS:-$(seq 0 $((W-1)))}; RESUME=${RESUME:+--resume}
