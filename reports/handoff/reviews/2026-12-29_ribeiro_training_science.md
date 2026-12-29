@@ -32,7 +32,7 @@
    - Prover-Euler's C1b `--trace` records every REPL transition of closed searches.
    - Pilot V's `--trace-all` records all searches; it runs on ribeiro soon, at the training pin, on 412 C1-pool targets.
    - These are exact transitions on the model's own proofs: their distribution shifts toward easy states, but they are free.
-2. **The tactic-mode REPL replay of human proofs** that Programme S stage 0 used on swart (harness v2, prefix states). It gives s′ for each leaf step directly.
+2. **Prefix elaboration of human proofs, as in Programme S stage 0** (\`stage0_measurements.md\`, D3). The declaration is elaborated with steps i … end replaced by \`sorry\`, which yields the state before top-level step i. Consecutive prefixes give exact (s, a, s′) for **top-level** steps. Nested steps need tactic-mode replay instead.
 
    **Caveat:** about 69% of pair rows are fragments or wrappers (scoping note `d8c81d50`). Restrict R2 to the **ATOM view's leaf steps** (`scripts/lp_views.py`, 266,479 train leaves), which replay as single REPL steps.
 
