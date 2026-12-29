@@ -2,6 +2,22 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-29 08:58 CET · Check-in 21: round 2 search complete (4 × 1,024); round 2 students and their scoring chained
+
+- **Round 2 search complete**, run by each parent's round-1 student: 256 targets × seeds 105–108. Integrity checked: one result per (target, seed), all 4 parents, no errors.
+
+  | Parent | Round 1 verified (parent) | Round 2 verified (student r1) | Round 2 targets verified in 0 / 1 / 2 / 3 / 4 of 4 | Round 2 kept |
+  |---|---|---|---|---|
+  | D8-42M s1 | 317 / 1,024 | 368 / 1,024 | 156 / 4 / 7 / 6 / 83 | 17 |
+  | D8-42M s2 | 324 / 1,024 | 387 / 1,024 | 157 / 1 / 2 / 2 / 94 | 5 |
+  | R-LN-21M s1 | 195 / 1,024 | 259 / 1,024 | 181 / 8 / 7 / 3 / 57 | 18 |
+  | R-LN-21M s2 | 198 / 1,024 | 274 / 1,024 | 178 / 9 / 3 / 5 / 61 | 17 |
+
+  - This is the **self-training pool itself** (in-sample), so its rise is expected and is not a C1 result. The endpoint is miniF2F Valid, student r2 against control r2.
+- **Round 2 pairs, D8-42M s1:** 17 kept targets, 36 proofs replayed, giving 98 pairs after the union with round 1's 62. The student r2 fine-tune finished (final loss 0.0793, no divergence) and its primary scoring cell is running.
+- **The other 3 parents** are chained: round 2 pairs (union) → student r2 fine-tune → primary scoring on miniF2F Valid at seed 41. Each step starts only if the previous one succeeds.
+- **Control r2 scoring:** 4 / 4 cells done. Results are held until the student cells finish, so both arms are reported together.
+
 ## 2026-12-29 07:55 CET · Check-in 20: round 2 controls done; their primary scoring started; round 2 search at about 40 %
 
 - **Round 2 controls** (from the round-1 controls, replay only, 2,000 updates): 4 / 4 completed and reloaded. Final losses (mean of last 100): D8-42M s1 0.0892, D8-42M s2 0.0886, R-LN-21M s1 0.2596, R-LN-21M s2 0.2615. No divergence.
