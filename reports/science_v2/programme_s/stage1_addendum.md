@@ -195,3 +195,5 @@ GPU stays within 12 GPU-h under all three options (projected ≈ 8.0). Nothing r
 - starts a monitor that **stops checkpoint 3** if it passes 40 core-h or the stage-1 total passes 175 core-h.
 
 After a stop, the completed checkpoints are analysed and labelled "reduced". No outcomes are read for any of these decisions.
+
+**Checkpoint-2 measured cost (recorded automatically by pre3.sh at 2026-12-29 06:32 CET, before checkpoint 3 starts):** checkpoint 2 used **34.49 core-h** (systemd-accounted). Stage-1 CPU used so far is 132.6 core-h; projected total with checkpoint 3 at checkpoint 2's cost is 167.0 core-h, against the 175 cap. Other load on swart at the boundary: about 3.2 of 128 cores busy. Checkpoint 3 starts.
