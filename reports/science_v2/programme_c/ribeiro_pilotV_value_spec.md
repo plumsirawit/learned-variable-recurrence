@@ -173,3 +173,22 @@ The bundle stays private and off git.
 2. B (the `hwcmp50` gate, with references from the director's relay of Zahedi's package, check-in 791);
 3. C (N);
 4. D (V).
+
+### Amendment 2 — 2026-12-29 23:22 CET, before any V trace search: eligible denominators
+
+LVR Ribeiro reported (ribeiro STATUS, 22:12 UTC) that the frozen target builder `pe_c1_targets.py` (`bc1824e9`, training pin) accepts **459 of the 512** pool names. All 53 exclusions fail its single top-level `:= by` shape rule, the same eligibility rule C1 used.
+
+| partition | assigned | eligible | eligible files |
+|---|---:|---:|---:|
+| trace | 412 | **375** | 344 |
+| λ-slice | 100 | **84** | 76 |
+
+**Interpretation (adopted as Ribeiro proposed):**
+- The split is unchanged and nothing is replaced.
+- The eligible 375 trace targets and 84 slice targets are used for both parents and for every λ: 750 trace searches and at most 672 slice searches.
+- The runner already drops ineligible rows before sharding.
+- Gates, the AUC rule, the ≥ 200-positives rule, λ selection and the caps are unchanged.
+
+**Cap-check fallback (§8):** "the first 206 trace targets" now means **the first 188 eligible trace targets** in the runner's order, about half of 375. The calibration slice remains 10% of the eligible trace targets' files (seed 7).
+
+**N gate reference, confirmed:** the cached (decoder K) `hwcmp50` reference is the right one for the K-only pilots. The gate passed 100/100 identical with verified counts 7/7 (D8) and 9/9 (RL), so BASE = the paired Programme C seed-41 cells.
