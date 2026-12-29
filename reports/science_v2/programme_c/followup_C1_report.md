@@ -56,9 +56,26 @@
    That last count is consistent with Programme S stage 1, where the 5M models proved none of their own stated lemmas.
 4. **Verification failures in pool searches:** 20.7% of closes in round 1 and 14.0% in round 2. One mechanism has been seen directly: a tactic names the target theorem through its auto-opened namespace. Only verified proofs entered the pairs.
 
+5. **Optional round-1 scoring** (check-in 23, `655fe2d2`; same panel, seed 41; descriptive, the endpoint is round 2):
+
+   | parent | control r1 | student r1 | Δ | b | c |
+   |---|---:|---:|---:|---:|---:|
+   | D8-42M s1 | 40 | 42 | +2 | 8 | 6 |
+   | D8-42M s2 | 38 | 38 | 0 | 6 | 6 |
+   | R-LN-21M s1 | 42 | 40 | −2 | 6 | 8 |
+   | R-LN-21M s2 | 43 | 46 | +3 | 14 | 11 |
+   | **pooled** | **163** | **166** | **+3** | **34** | **31** |
+
+   - Science re-derived the sums and the one-sided exact McNemar p = 0.402. Δ > 0 holds in 2 of 4. This is the same picture as round 2.
+   - Both arms are already below the parents after round 1, and they fall further by round 2:
+     - control: 174 → 163 → 152;
+     - student: 174 → 166 → 157.
+   - The decline grows with the number of continued-training updates, in both arms. This fits the reading in "The fine-tune drop" above.
+   - It is still one search seed, and the r1→r2 steps (−11 and −9 solves, pooled over 4 runs) are about the size of the between-run noise. D0–D4 below is still the way to settle it.
+
 **Stop rules:** none triggered (268 round-1 pairs, no divergence).
 
-**Cost:** about 30.5 GPU-h and about 192 consumed CPU core-h, against 76 GPU-h and 570 core-h.
+**Cost (final, check-in 23, from Slurm accounting):** about 28.3 GPU-h and about 203 consumed (about 359 allocated) CPU core-h, against 76 GPU-h and 570 consumed core-h. This replaces check-in 22's running figure of about 30.5 GPU-h and 192 core-h, which was taken while jobs were still running.
 
 ## Proposed diagnosis of the fine-tune drop (non-benchmark signals only; nothing run, nothing selected on miniF2F)
 

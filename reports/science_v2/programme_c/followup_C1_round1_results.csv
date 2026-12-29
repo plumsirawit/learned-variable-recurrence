@@ -1,0 +1,6 @@
+parent,control_r1_verified,student_r1_verified,delta_student_minus_control,b_student_only,c_control_only,panel,search_seed,source
+D8-42M s1,40,42,2,8,6,miniF2F_Valid,41,prover-euler 655fe2d2
+D8-42M s2,38,38,0,6,6,miniF2F_Valid,41,prover-euler 655fe2d2
+R-LN-21M s1,42,40,-2,6,8,miniF2F_Valid,41,prover-euler 655fe2d2
+R-LN-21M s2,43,46,3,14,11,miniF2F_Valid,41,prover-euler 655fe2d2
+pooled,163,166,3,34,31,miniF2F_Valid,41,prover-euler 655fe2d2
