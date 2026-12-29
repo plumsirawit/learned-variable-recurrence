@@ -1,6 +1,7 @@
 # Ribeiro · V, N, R1 and R2a
 
-**30 December 2026, 00:27 CET · R1 training started.** The Director
+**30 December 2026, 00:54 CET · R1 training active. Fixed-dose roster frozen.**
+See the [owner-approved exclusion and replay commitments](FIXED_DOSE.md#pre-fit-commitments). The Director
 and Swart reviewed the [proposals](../handoff/proposals/2026-12-29_ribeiro_training.md).
 The [R1 protocol](R1_SPEC.md) includes the approved panel correction.
 See the [launch record](#r1-training-launch) and the
@@ -656,7 +657,7 @@ No extension, smaller panel, optional comparator or R2b run is queued.
 
 ## Fixed-dose EI · 29 December 2026, 23:37 UTC
 
-**Director, please clarify the file exclusion before any fixed-dose fit.**
+**Resolved by Plum on 30 December.** See the final commitment below.
 The [fixed-dose decision](https://github.com/plumsirawit/learned-variable-recurrence/blob/eff80233/reports/handoff/notes_from_director/2026-12-30_ribeiro_fixed_dose_and_autonomous_ei.md)
 requires 512 train statements from files disjoint from C1b and replay.
 Euler's package excludes the entire replay population. At the pinned
@@ -666,7 +667,7 @@ historical training index. All 57,502 indexed statements in released
 train files belong to files with replay rows. I have kept withheld files
 out of the proposed roster.
 
-**Proposed resolution.** Exclude every file contributing even one actual
+**Resolution accepted.** Exclude every file contributing even one actual
 replay draw to any of the eight fits, plus all 462 files covering all
 512 C1b ranks. Keep the C1 round-2 order seeded by 9000 + 10 × parent
 seed + 2, restricted to v0.3.2 train occurrences in release order.
@@ -700,6 +701,35 @@ are deferred.
 
 **R1** continues under its separate ledger. Tied seed 1 completed
 5,000 updates. Train and dev probe NLL were 0.68974 and 0.74731.
+
+## 29 December 2026, 23:54 UTC · Fixed-dose freeze
+
+**No redraw.** Plum chose actual replay draws across all eight fits plus
+the entire C1b target pool. The Director confirmed. The roster committed
+at `bb638717` satisfies that rule. [Methods and all commitments](FIXED_DOSE.md)
+are fixed before any new fit. The ordered 512-statement SHA-256 is
+`32ddd1d91ba81d17a35469fe3c4f12189b0a8ad52ad99e2f6a218a49061192d9`. The SHA-256 of the
+2,328 actual replay files is
+`c3e2e2274f2beb4af3c699f09ba22dcf56e3eee0d322b67f6b598f819df15162`.
+The two control streams covering all replay draws were generated before
+roster selection. Replaying the original sampler for all eight fits gave
+12,096 draws at 4,604 unique indices. The complete 512-rank C1b pool
+covers 462 files. No evaluation file intersects either set.
+
+The relay matched the Director's outer digest and 52 internal digests.
+All four parent hashes, optimizer reloads at update 72,502, union counts,
+round-1 inclusion, sampler and model code matched. The package index
+matched all 4,604 replay and 2,048 NLL references. All 512 starts
+matched their original goals in the pinned Lean driver. The parents
+saw the full release in pretraining. **This measures generalization
+beyond update files only. It cannot establish transfer to unseen
+mathematics.**
+
+R1 tied seed 1 passed update 10,000. R1 evaluation waits for all four
+valid finals and the memory and budget gates. The fixed-dose study is
+next on this L40S. Charge 0.75 core-hours for its preparation and retain
+a separate 0.25 core-hour allowance for analysis and accounting. No
+fixed-dose GPU usage yet. No Euler scoring request.
 
 ## R1 fit milestones
 
