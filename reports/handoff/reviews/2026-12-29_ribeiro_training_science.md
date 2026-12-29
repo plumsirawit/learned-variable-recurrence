@@ -47,3 +47,25 @@
 - the search settings and runner `scripts/lp_pilot1_search.sh`.
 
 **Data transfer:** the view files are about 0.3 GB gzip each, so they go to ribeiro through the shared-home drop `/home/c/spongn/lvr_share/` one file at a time, within the 3 GB quota, or by recomputation with `scripts/lp_views.py` from v0.4.
+
+## Exact Pilot 1 pins for the R1 spec (owner decision `d2575ad3`)
+
+- **Spec:** `reports/science_v2/programme_c/learning_pilot1_atomic_spec.md` at `6b92524b`.
+- **Code at that commit (sha256 prefixes, spec §9):**
+  - `scripts/lp_views.py` `f62656459e16fe1b`;
+  - `scripts/lp_train.py` `f20b513987cf2d80`;
+  - `scripts/train_tacgen.py` `869025fb7c92c7d6` (opt-in `mb_sort`, `lr_const`);
+  - `scripts/m4_search.py` `abb4f9eeb2abedf1`;
+  - `scripts/lp_pilot1_train.sh` `5e94269ba0391922`;
+  - `scripts/lp_pilot1_search.sh` `c5e2a85ad84e5771`;
+  - `scripts/lp_nll.py` `a6a1478cfb2f9554`.
+- **Training view:** `train_all.jsonl.gz` (957,632 rows), sha256 `0f0d2f4a89a9a17d4675…`. It is rebuilt byte-identically by `lp_views.py` from LVR-FormalMath v0.4. The full digest is in the spec and in `views_stats.json`.
+- **Dev NLL view:** `dev_all.jsonl.gz`, `efcb9133e979378f3362…`.
+- **ALL recipe:** the `lp1_all_s{1,2}` lines of `lp_pilot1_train.sh`.
+  - Batch 64, 59,852 updates, lr 3e-4, 1,000 warm-up steps, cosine to 10%, AdamW (0.9, 0.95), wd 0.01, clip 1.0, bf16, `mb_sort 4`, `apps_per_mb 16`.
+  - Seeds 1 and 2. R1 uses a fixed r (`"loop": {"rand": false}` in the spec), instead of Pilot 1's sampled depth.
+- **Dev harness:** `lp_pilot1_search.sh` (710 theorems, S3, max_calls 160, max_s 600, tac_timeout 10, prefix states, `goal_sep "\n"`, KV decoding, sample seed 11, 5 shards, MemoryMax 96G per run).
+  - The panel and the Lean pin (v4.37.0-rc2, Mathlib `0c200c9`) are as on swart.
+  - The 710-theorem list is `dev_theorems.jsonl` ∩ `/tmp/lvr-spongn/mathlib_ds/p2_dev800.jsonl`. Swart can place it in the shared-home drop on request.
+
+Science will review the frozen R1 spec when it is posted. The answer is either "no objection" or specific objections.
