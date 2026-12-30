@@ -30,7 +30,7 @@ def classify(out):
     if re.search(r"unknown (identifier|constant|namespace)|unknown declaration", t): c = "unknown_name"
     elif re.search(r"unknown module|object file .* does not exist|file not found", t): c = "import"
     elif re.search(r"unexpected token|expected '|unexpected identifier|expected term|expected command", t): c = "parse"
-    elif re.search(r"(deterministic\) timeout|maxHeartbeats|maximum recursion", t): c = "timeout_heartbeats"
+    elif re.search(r"\(deterministic\) timeout|maxHeartbeats|maximum recursion", t): c = "timeout_heartbeats"
     else: c = "elab_other"
     return c, len(errs)
 
@@ -48,11 +48,14 @@ def run(rel):
     try:
         p = subprocess.run(["lake", "env", "lean", path], cwd=A.project, env=env, capture_output=True, text=True,
                            timeout=A.timeout)
-        cat, n = classify(p.stdout + p.stderr)
+        outp = p.stdout + p.stderr
+        cat, n = classify(outp)
         if cat == "ok" and p.returncode != 0: cat = "elab_other"
+        if cat == "ok" and "declaration uses 'sorry'" not in outp: cat = "ok_no_sorry_warning"
     except subprocess.TimeoutExpired:
-        cat, n = "timeout_wall", 0
-    return {"panel": A.panel, "rel": rel, "cat": cat, "n_err": n}
+        cat, n, outp = "timeout_wall", 0, ""
+    return {"panel": A.panel, "rel": rel, "cat": cat, "n_err": n, "has_import": bool(re.search(r"(?m)^import ", src)),
+            "out_head": outp[:600]}
 
 
 with cf.ThreadPoolExecutor(A.jobs) as ex:
@@ -61,4 +64,5 @@ fd = os.open(A.out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
 with os.fdopen(fd, "w") as f:
     for r in res: f.write(json.dumps(r) + "\n")
 cnt = collections.Counter(r["cat"] for r in res)
-print("CENSUS", json.dumps({"panel": A.panel, "n": len(res), "imports_rewritten": rewritten, **dict(sorted(cnt.items()))}))
+print("CENSUS", json.dumps({"panel": A.panel, "n": len(res), "imports_rewritten": rewritten,
+                            "files_with_import": sum(r["has_import"] for r in res), **dict(sorted(cnt.items()))}))

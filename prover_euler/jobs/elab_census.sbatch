@@ -15,7 +15,8 @@ pe_train; pe_mini
 git init -q "$TMPDIR/putnam" && git -C "$TMPDIR/putnam" remote add origin https://github.com/trishullab/PutnamBench.git
 git -C "$TMPDIR/putnam" fetch -q --depth 1 origin 5fb50bbcdc24954889e571005dee91c199384360 && git -C "$TMPDIR/putnam" checkout -q FETCH_HEAD
 echo "PUTNAM_HEAD $(git -C "$TMPDIR/putnam" rev-parse HEAD) files=$(ls "$TMPDIR/putnam/lean4/src"/*.lean | wc -l)"
-echo "MINIF2F_IMPORTS $(cat "$PE_MINI_REPO"/MiniF2F/Valid/*.lean "$PE_MINI_REPO"/MiniF2F/Test/*.lean | grep '^import' | sort | uniq -c | tr '\n' ';')"
+echo "MINIF2F_HEAD_LINES $(head -q -n 3 "$PE_MINI_REPO"/MiniF2F/Valid/*.lean | cut -c1-30 | sort | uniq -c | sort -rn | head -5 | tr "\n" ";")"
+echo "MINIF2F_TREE $(ls "$PE_MINI_REPO"/MiniF2F | tr "\n" " ")"
 echo "PUTNAM_IMPORTS $(cat "$TMPDIR/putnam/lean4/src"/*.lean | grep '^import' | sort | uniq -c | tr '\n' ';')"
 C="$PE_CODE/pe_elab_census.py"; J=14
 for s in Valid Test; do
