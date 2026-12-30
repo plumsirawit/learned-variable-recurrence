@@ -103,3 +103,71 @@ eligible human alternatives. Of 629 verified path pairs, 137 were new
 against eligible replay. All 462 paths passed the game-root exclusion.
 The student has 543 multi-positive states. The human arm has 530.
 Eight paired fits started after baseline completion.
+
+## What has to improve?
+
+| Outcome of an unchanged-parent search | Natural numbers | Real analysis | Combined |
+| --- | ---: | ---: | ---: |
+| No accepted nonclosing tactic and no close | 103 | 172 | 275 |
+| At least one accepted nonclosing tactic, no close | 156 | 328 | 484 |
+| Search closed, cold verification failed | 11 | 5 | 16 |
+| Open proof, rejected under strict inventory | 41 | 47 | 88 |
+| Strict proof | 5 | 0 | 5 |
+| All attempts | 316 | 552 | 868 |
+
+An accepted tactic can leave the goal unchanged. This table cannot
+tell whether it made mathematical progress. Of 93 verified paths,
+83 contained a single proposed tactic, which can itself be compound.
+Only ten required multiple search actions. Of the 93 successes, 43
+closed in the first expansion and 17 first closed after expansion four.
+In the separate 512-file Mathlib comparison the parents had no accepted
+move or close on 241/2,048 searches (11.8%), versus 275/868 (31.7%) here.
+The Mathlib files were in pretraining and the environments differ, so the
+difference is descriptive.
+
+**Additional diagnostic decided after seeing the baseline.** Reject
+unavailable actions while searching, using the respective game server's
+syntax and inventory checks adapted to the interactive driver. Keep the
+same four unchanged parents, seed and budget. Apply the original cold
+and strict verifiers to every resulting proof. Replaying the 93 open
+baseline paths through this filter admitted the five strict successes
+and rejected the other 88. That is an implementation check on known paths.
+Report this diagnostic separately from the fixed search comparison.
+
+## Would mastering the games transfer?
+
+Completing a memorized roster would establish fit. Transfer needs fresh
+problems, different notation and longer combinations of the same actions.
+A legal-action mask can improve compliance even if the policy never
+learns a new mathematical fact. Separate the effects of the mask,
+verified supervision and practice order.
+
+[Polu et al.](https://arxiv.org/abs/2202.01344) found expert iteration useful
+across statements with varied difficulty. [Goedel-Prover-V2](https://arxiv.org/abs/2508.03613)
+combined progressively harder synthetic problems with verifier feedback
+and weight averaging. Neither tests transfer from these two games at this
+model scale.
+
+My proposed test uses separate, approved training families.
+
+1. Split by theorem family and upstream source before any rewriting or
+   proof generation. Freeze unseen families and independent standard
+   Mathlib versions for transfer. Supply only formal state, available
+   declaration signatures and the permitted action vocabulary.
+2. Start one step from the end of verified paths. Move the starting
+   point back through longer suffixes, first with formal subgoals, then
+   with no intermediate goal supplied. Require full independent replay
+   before counting a resulting proof. Keep a mixture of earlier tasks.
+3. Compare against identical supervision in shuffled order at equal
+   updates, teacher calls and student search budgets. Measure new
+   multistep proofs, losses of prior solves, candidate diversity, legal
+   move rate and time. Evaluate both with and without scaffolding.
+4. Try outcome-based RL only where rollouts include both verified and
+   unsuccessful attempts. If all fail, generate more accessible verified
+   exercises first. Penalize no-op cycles without treating a temporary
+   increase in the number of goals as failure.
+5. Lock the recipe using separate training files. Measure unattended
+   transfer on fresh families and miniF2F Valid. Preserve Test for an
+   approved confirmatory evaluation. The games remain evaluation-only.
+   A future decision to use them for training would retire them as
+   independent benchmarks.
