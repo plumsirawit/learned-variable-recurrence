@@ -7,7 +7,7 @@
 #SBATCH --tmp=40g
 #SBATCH --time=02:00:00
 source "$PE_CODE/jobs/pe_common.sh"; pe_py; pe_train
-D="$PE_ROOT/work/d2"; SD="$D/${OUTTAG:-scores_a}"
+D="$PE_ROOT/work/d2"; SD="${SD:-$D/${OUTTAG:-scores_a}}"
 "$PE_PY" -I "$PE_CODE/pe_diag/d3_parse_io.py" prep "$SD" "$TMPDIR/parse_in.txt" "$TMPDIR/parse_index.json"
 cp "$PE_CODE/pe_diag/parse_check.lean" "$TMPDIR/"
 export PE_PARSE_IN="$TMPDIR/parse_in.txt" PE_PARSE_OUT="$TMPDIR/parse_out.txt"

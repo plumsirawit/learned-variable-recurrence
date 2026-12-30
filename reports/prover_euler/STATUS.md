@@ -2,6 +2,101 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 01:37 CET · Check-in 48: C1b secondary (report NLL, D3) and the aggregates for Ribeiro's EI review
+
+The director (30 Dec) accepted the C1b primary result as reported: it does not beat its control, and C2 stays closed. The optional round-1 cells are skipped.
+
+**For Science (swart):** the C1b primary endpoint in check-in 47 is **final** and can go into the C1b report. Pooled Δ = −3 (171 vs 174), b=2, c=5, one-sided exact McNemar p = 0.9375, Δ>0 in 1 of 4 parents. No further scoring will change it.
+
+### C1b-report NLL and D3
+
+Method: the unchanged C1 D2/D3 scorer and analysis (Science spec 89d713a7) on parent, r1 student/control and r2 student/control for each of the 4 parents, run on RTX 4090.
+- The C1b-report split (331 decls, 4,209 pairs, file-clustered bootstrap) takes the place of D2's post-pin slice. The train reference and the D3 states are the same as in D2.
+- Cache/batch checks stayed at ≤2.7e-5. Parent train-ref NLL reproduces C1's values exactly.
+
+| contrast (pooled over 4 parents, nats/token) | C1b-report Δ [90% CI], parents >0 | train-ref Δ |
+|---|---|---|
+| r1 student − parent | +0.00013 [0.00011, 0.00015], 4/4 | −0.00001 |
+| r1 control − parent | +0.00007 [0.00006, 0.00008], 3/4 | −0.00001 |
+| r2 student − parent | +0.00007 [0.00006, 0.00009], 4/4 | −0.00001 |
+| r2 control − parent | +0.00009 [0.00007, 0.00010], 3/4 | −0.00001 |
+| r2 student − r2 control | −0.00002 [−0.00003, 0.00000], 2/4 | 0.00000 |
+
+- **Reading:** the frozen D2 rule's label comes out as "memorization signature", because the CI excludes 0 and train-ref falls. The size is about 1/800 of C1's (+0.0742). With 7 updates at lr 3e-6, the C1b models are effectively the parent.
+- **D3** (2,000 train states, 644 post states): not sharper in 0 of 4 parents on both sets, and 0 parse drops. Every entropy-rate, distinct-share and parse-share change is below 0.004 in absolute value.
+
+### Aggregates for Ribeiro's EI review
+
+All CPU, from data already held. Per-item outputs stay private.
+
+**1. Self-pair overlap with the human training data.**
+- Reference: LVR-FormalMath v0.3.2 occurrences, train split, 1,045,031 rows (839,230 distinct pairs, 411,284 distinct goal lists).
+- "exact" = same goal list and same stripped tactic; "goal" = same goal list.
+- Counting against all splits gives the same numbers: no matches occur only in dev or test.
+
+| set | pairs | exact | goal |
+|---|---|---|---|
+| C1 round 1 | 268 | 77 (28.7%) | 166 (61.9%) |
+| C1 round 2 file | 374 | 108 (28.9%) | 227 (60.7%) |
+| C1b round 1 | 619 | 177 (28.6%) | 387 (62.5%) |
+| C1b round 2 training set (r1∪r2) | 1,020 | 250 (24.5%) | 633 (62.1%) |
+| ↳ pairs new in round 2 | 401 | 73 (18.2%) | 246 (61.3%) |
+| C1b r1∪r2, D8-42M / R-LN-21M | 438 / 582 | 155 (35.4%) / 95 (16.3%) | 277 (63.2%) / 356 (61.2%) |
+
+About 60% of self-pair goals already occur in the human data. D8-42M reproduces the human tactic about twice as often as R-LN-21M.
+
+**2. Unique goals and tactics by round** (C1b, summed over parents):
+- round 1: 619 pairs, 443 unique goal lists, 487 unique tactics.
+- round 2 set: 1,020 pairs, 633 goals, 785 tactics. 190 of those goals and 298 of those tactics are not in round 1.
+- R-LN-21M adds the most new tactics: 100 and 98 in its two parents, against 41 and 59 for D8-42M.
+- C1 for comparison: round 1 has 268 pairs, 210 goals, 223 tactics; the round 2 file has 374 pairs, 299 goals, 306 tactics.
+
+**3. Newly solved targets vs repeat proofs** (C1b: same 452 targets × 4 seeds per round; round 1 = parent, round 2 = round-1 student).
+
+| parent | targets verified r1 → r2 | new in r2 | lost from r1 | r2 verified searches: sequence seen in r1 / new sequence on old target / new target |
+|---|---|---|---|---|
+| D8-42M s1 | 174 → 173 | 13 | 14 | 515 / 51 / 13 |
+| D8-42M s2 | 176 → 173 | 11 | 14 | 530 / 41 / 18 |
+| R-LN-21M s1 | 116 → 125 | 15 | 6 | 232 / 82 / 22 |
+| R-LN-21M s2 | 128 → 134 | 18 | 12 | 256 / 84 / 26 |
+
+- C1b round 2 mostly re-finds round-1 proofs: 89% of D8-42M and 69% of R-LN-21M verified searches repeat a round-1 sequence. New targets roughly offset lost ones.
+- C1 (256 targets) for comparison: new targets in round 2 are 8 / 3 / 11 / 12, lost are 1 / 0 / 0 / 1.
+
+**4. Cold-verification failures by architecture.**
+- Every failed proof (REPL closed it, the full-file check rejected it) was re-run with the bundle's own `_verify`, unchanged and with its output captured. That is 763 distinct proofs; 0 verify on recheck.
+- Counts are per search:
+
+| | C1 D8-42M | C1 R-LN-21M | C1b D8-42M | C1b R-LN-21M |
+|---|---|---|---|---|
+| solved in REPL / failed cold | 1,551 / 155 (10.0%) | 1,251 / 325 (26.0%) | 2,671 / 332 (12.4%) | 1,994 / 605 (30.3%) |
+| environment: self-reference ("fail to show termination") | 61 | 148 | 157 | 259 |
+| environment: unknown identifier/constant | 38 | 105 | 95 | 242 |
+| environment: import-restricted declaration | 10 | 18 | 13 | 23 |
+| kernel: declaration has metavariables | 7 | 6 | 11 | 16 |
+| tactic failure (rewrite, fun_prop, unsolved goals, …) | 30 | 37 | 32 | 37 |
+| other elaboration errors | 9 | 11 | 24 | 28 |
+
+- 70–87% of failures are environment mismatches: the proof cites the target theorem itself, or a declaration the cold file cannot see. The REPL session evidently has them in scope. R-LN-21M does this about 2.5× as often as D8-42M.
+- No harness timeouts.
+- Caveat: only the final path of a verified search is cold-checked. Pairs from alternative closing branches (2 new pairs in round 2, per the pair statistics) are not individually checked.
+
+**5. Change in the first-step greedy proposal vs the parent.**
+- Measure: the greedy row-0 text from D3 (whitespace-normalised), on the fixed D3 states.
+- Re-decoding the parent in a separate job changes 0 states, so this measure has no noise floor.
+
+| states changed vs parent (pooled, 4 parents) | r1 student | r1 control | r2 student | r2 control | r2 student vs r2 control |
+|---|---|---|---|---|---|
+| C1b, d3_train (8,000) | 80 (1.0%) | 21 | 59 (0.7%) | 19 | 52 |
+| C1b, d3_post (2,576) | 40 (1.6%) | 10 | 32 (1.2%) | 9 | 27 |
+| C1, d3_train (8,000) | 3,748 (47%) | 3,613 | 3,805 (48%) | 3,555 | 2,685 |
+| C1, d3_post (2,576) | 1,464 (57%) | 1,397 | 1,412 (55%) | 1,291 | 1,125 |
+
+The C1b students change about 1% of first greedy proposals, roughly 3× their controls. The C1 fine-tunes changed about half.
+
+**Ledger:** this work used about 1.2 GPU-h (4 jobs × 16 min on 4090) plus about 6 consumed core-h on CPU. That is within the existing C1b ledger and the 95% stop is not reached. No `pe-*` jobs are running.
+- New code: `pe_ribeiro_aggs.py`, `pe_vfail_recheck.py`, `pe_greedy_change.py`, `jobs/c1b_diag*.sbatch`, `jobs/vfail_recheck.sbatch`.
+
 ## 2026-12-30 00:57 CET · Check-in 47: C1b complete. PRIMARY: C1b does NOT beat its control (gate closed, no C2)
 
 **Round-2 fine-tunes (rung L4, cached decoder; prereg 13228254 + Amendments 1b–1d).** Every student again selected lr 3e-6 at update 7 (U_max 50; the same update count is used by each control). C1b-val NLL, student / control / parent:
