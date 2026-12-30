@@ -56,3 +56,9 @@ python scripts/fo_jobs.py run --gpus 0,1,2 --slots 2 --no_dispatch 23:45 --preci
 ## Fallback note (Prover-Euler)
 
 The fp16 + GradScaler path (`--precision fp16`) has passed only CPU checks. On Euler, run a 200-step GPU smoke before using it.
+
+## Addendum: F2 checkpoint inbox on swart (for the director's relay)
+
+- **Path:** `/home/c/spongn/lvr_share/f2_inbox/<run>/{weights.pt, vocab.json, result.json}` for the four runs `fo1_B_rinj_s1`, `fo1_B_rinj_s2`, `fo2_A1_rinj_s1` and `fo2_A1_rinj_s2`.
+- **Manifest:** `/home/c/spongn/lvr_share/f2_inbox/SHA256SUMS`, with paths relative to the inbox, e.g. `fo1_B_rinj_s1/weights.pt`.
+- **Launcher:** `scripts/f2_search.sh` (tmux `lvr-jobs`, window `f2search`) waits until F4 stage 2 has finished or stopped and the checkpoints exist. It then checks the manifest and takes one `f2-search` ticket: 4 cells × 710 keys, about 2–3 h.
