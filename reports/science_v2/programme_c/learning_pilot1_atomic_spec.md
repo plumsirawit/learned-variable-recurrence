@@ -208,7 +208,7 @@ Analysis rules:
 
 ## 12. Analysis script (2026-12-30 13:23 CET, while the search wave runs, before any search count was looked at)
 
-`scripts/lp_pilot1_analyze.py` (sha256 `e86d6906dd1673f1…`) implements §4 with Clarifications 1 and 2 exactly as written:
+`scripts/lp_pilot1_analyze.py` (sha256 `a7c0031ee9ec62c0…`) implements §4 with Clarifications 1 and 2 exactly as written:
 - the coverage assertion stops on any key or fallback mismatch;
 - ATOM-M vs ALL is printed as exploratory while both fits are guard-triggered;
 - the secondary rule is applied to ATOM-4p vs ALL;

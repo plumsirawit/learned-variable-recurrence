@@ -5,7 +5,7 @@ Written 30 Dec 2026 ~13:30 CET while the search wave was running, before any sea
 Solved = verified by the harness's independent file-level verification (m4_search `verified`).
 Pairing: (theorem key, training seed). Keys = (file, decl_line) on the 710-theorem dev panel.
 Coverage assertion (§10): every run has exactly the 710 panel keys, no duplicates, and exactly the 23-key prefix
-fallback set (rows with "prefix": false). Any deviation -> exit 2 (analysis stops for review).
+fallback set (rows with "prefix": false). Any deviation -> exit 1 with a STOP message (analysis stops for review).
 
 Contrasts (Delta = arm - ALL, pooled over seeds 1, 2; n = 1,420 pairs):
 - ATOM-M vs ALL: the frozen primary. Under §11 both ATOM-M fits are "guard-triggered" if flagged so (default yes):
