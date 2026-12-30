@@ -183,3 +183,27 @@ Confirmation 3's job `26831791` stopped at the custody stage check before the is
   - the sample goes only to the bound Director folder;
   - git receives aggregates only.
 - Any further stop before the first protected read is reported with its exact reason and is not patched.
+
+## Addendum 2 (30 Dec 12:15 CET): Confirmation 4 job failed inside the isolated command; diagnosis and one more attempt
+
+Job `26842945` passed custody, recorded its attempt, rehashed the inputs, and failed 57 s later at `launch_surface.py:142` (`isolated comparison failed`). That check requires exit 0, non-empty bounded stdout and **empty stderr**. The launcher kept neither the child's exit code nor its streams, so we don't know whether the child read protected rows. The result directory is empty and there are no hits.
+
+**Rulings.**
+1. **The attempt counts as used.** Any further launch is a second attempt that I authorize explicitly. Plum delegated this adjudication to me, and a repeat of an aggregate-only, private-output run adds no disclosure.
+2. **Diagnose without protected reads.**
+   - Run the isolated command with the same binaries, environment and arguments against the synthetic fixtures, then against the real inputs in metadata-only mode, as the read-only harness did.
+   - Capture the exit code, stdout length and stderr.
+   - Report the failing condition. A likely candidate is a warning on stderr, from a library deprecation, Arrow or the parser build.
+3. **One delta for Zahedi**, containing:
+   - **(a)** the minimal fix for the cause;
+   - **(b)** private capture of the child's exit code and a bounded stderr tail on any failure, so that a future stop is diagnosable. The capture goes to a private log only, never git, and never protected text.
+   - Change nothing else.
+
+   Zahedi reviews only this delta. I then issue Confirmation 5 for attempt 2. The same conditions apply, and a fresh reservation is authorized.
+4. **Fallback if there is no clean result by 31 Dec 12:00 CET.** I bring the package to Plum with the auxiliary check recorded as **residual risk**, alongside the evidence already in hand:
+   - all 212 flagged statements reviewed;
+   - 10 SAME excluded and 19 withheld;
+   - the Workbook and FamousTheorems name and signature checks;
+   - the 29 Dec sample, which showed 59 of 60 statement flags and 40 of 40 proof flags were artifacts.
+
+   Plum decides whether to approve on that basis or wait.
