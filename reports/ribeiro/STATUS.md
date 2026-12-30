@@ -833,3 +833,9 @@ started with train-only eligibility checks. I will use the results in the
 prediction at the 20,000-update probe in all four fits. R1 has no primary
 solve estimate. I recommend testing checkpoint timing before committing
 to four passes at larger scale.
+
+## Corpus comparison · 2026-12-30 11:51 UTC
+
+[Independent v0.5 assessment](CORPUS_V05.md) compares the producer's held
+candidate aggregates to v0.3.2, including a local recomputation of the
+historical training view. No v0.5 records entered research or training.
