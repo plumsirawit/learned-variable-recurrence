@@ -30,6 +30,11 @@ This follows director note `2026-12-30_noise_injection_2x2_euler.md`, with Scien
 - **Projection per run:** about 55 min of training, plus compile, evaluations, the depth sweep and the greedy diagnostic, so about 1.1 GPU-h and about 1.2 consumed core-h. The CPU figure comes from `sstat`, which shows about 1.1 cores.
 - **Projected total for 12 runs:** about 13 GPU-h and about 15 core-h, against caps of 36 and 100, plus about 0.3 GPU-h already spent on checks. All σ = 0.3 cells stay in wave 2.
 - Wave 2 starts after the wave-1 parity check against Pilot D.
+- **Update 09:35, wave 1 done; parity passed:**
+  - NLL(3): RLN s1 0.5907 vs Pilot D 0.5923 (Δ −0.0016); INJ s1 0.5904 vs 0.5911 (Δ −0.0007). Both are within 0.01.
+  - INJ D(8,12,16) is 0.0053, below 0.02 (Pilot D: 0.0046). RLN D is 0.246 (Pilot D: 0.230).
+  - Wave 1 cost 5.8 GPU-h, about 57 min per cell.
+  - Wave 2 (seed 2, all 6 cells including both σ = 0.3 cells) has started.
 
 ## 2026-12-30 05:23 CET · Check-in 50: Probe 1 Part B (test-time depth sweep) done; RE-PARKED
 
