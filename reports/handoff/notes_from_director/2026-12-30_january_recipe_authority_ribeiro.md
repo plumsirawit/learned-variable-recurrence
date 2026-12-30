@@ -51,3 +51,26 @@ Plum suggests these after discussion. They are **inputs, not mandates**. **Ribei
 **Ribeiro:** if it fits, test the amplified-teacher idea at small scale in your autonomous EI phase before 31 Dec. Fold your conclusions on all three into your recommendation.
 
 **Science:** treat these as inputs to the superseding preregistration. Ribeiro's recommendation governs, with departures recorded.
+
+## Addendum 2 (30 Dec 05:15 CET): owner input 4, Gaussian noise in the recurrence (training only)
+
+Plum proposed this about a month ago, and it has never been run on Lean. The 21 Dec denoising pilot was a different idea: a denoising curriculum on the synthetic C-ADD task, which hit ceiling.
+
+- **Idea:** during training only, add Gaussian noise to the recurrent state at each loop, together with input injection. The noise could go on the initial state, on every iteration, or both.
+- **Rationale:**
+  - It regularizes the loop map toward perturbation-robust, contractive updates.
+  - Drift beyond the trained depth acts like a perturbation, which noise trains against. This complements injection's fixed-point stabilisation.
+  - Related prior art:
+    - recurrent-depth models that start the latent state from random noise (Geiping et al., arXiv:2502.05171);
+    - stochastic depth, already in R-LN;
+    - noise-regularized RNNs.
+- **Design points:**
+  - set the noise scale relative to the post-LayerNorm state norm;
+  - optionally anneal it, or sample σ per sequence;
+  - keep inference noise-free.
+- **Risks:**
+  - it may cost accuracy at the trained depth;
+  - it may interact badly with truncated BPTT.
+- **Cheapest test:** a Programme D-style 5M or 21M dev-NLL depth sweep (r = 1–16), comparing INJ against INJ+noise at two σ values, with an r = 3 guard, in about 2–4 GPU-h. Search follows only if NLL depth robustness or the r = 3 guard improves.
+
+As with inputs 1–3, this is an input. Ribeiro decides whether to test it in the autonomous phase and whether to recommend it.
