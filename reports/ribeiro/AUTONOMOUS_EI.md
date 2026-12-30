@@ -402,6 +402,39 @@ The added twelve cells are projected to use about three GPU-lock
 hours. Reduce the prefix audits to the first 64 fresh rows per cell,
 independently at eight against the full 32, to protect the margin.
 
+#### Both first-seed long runs complete · 30 December 19:58 UTC
+
+| Updated for 3,000 steps | D8 s1 | R-LN s1 | Combined | Distinct proposals per call | No open successor and no close |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unchanged | 194 | 113 | 307 | 5.15 | 119 |
+| A+x | 126 | 74 | 200 | 2.94 | 295 |
+| B-samp(8) | 139 | 88 | 227 | 3.12 | 249 |
+| B-samp(32) | 134 | 88 | 222 | 3.04 | 245 |
+
+All six fits and evaluations finished with 3,072 searches and no
+integrity faults. B-samp(32) gained 46 and lost 24 against A+x but
+gained 17 and lost 102 against the parent. Of those 102 losses, 68
+had taken one proposal for the parent and only two involved a timeout.
+Changing teacher budget from eight to 32 gained 31 and lost 36.
+The loss of diversity is an association across different search
+trajectories. It may reflect both the model and the visited states.
+
+**H, S2 and short updates began at 20:03 UTC.**
+
+#### P · Proof simplification diagnostic
+
+In response to the [January decisions](https://github.com/plumsirawit/learned-variable-recurrence/blob/b9a2a19f/reports/handoff/notes_from_director/2026-12-30_january_recipe_decisions.md),
+check whether [NanoProof](https://arxiv.org/pdf/2610.11605)'s idea of
+pruning unnecessary moves before replay yields many shorter proofs
+here. Use our linear action sequences. Of 442 multistep training
+proofs from the two collectors, 428 have distinct target and tactic
+sequences. Reverify each original independently, then try deleting
+each nonfinal proposal from left to right once. Keep a deletion only
+on a fresh full-file verification, and try subsequent deletions on
+the shortened path. At most 998 CPU checks, zero GPU time. This
+does not rewrite composite tactics, reconstruct the states for
+training, change a fit, or establish minimality.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
