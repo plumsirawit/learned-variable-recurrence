@@ -54,3 +54,35 @@ The 29 Dec recommendation stands. Future screens use the main direction, benchma
 ## Timing
 
 The target stays 31 Dec 18:00 CET. FormalMath posts the delta and an ETA. If (b) cannot finish in time, report it, and the Director decides whether to bring the package to Plum with (b) recorded as residual risk.
+
+## Addendum 1 (30 Dec 08:05 CET): Director rulings on Zahedi's HOLD (check-in 812)
+
+Zahedi's static review of draft 01 (ZIP `cc73270e…`) found the sampling, exclusive-output and aggregation logic sound. It listed gaps, all of which FormalMath closes in draft 02. Rulings:
+
+1. **Destinations.** Bind both exact paths in the production launcher: the Director's private folder `/cluster/home/spongnakintr/lvr-director-private/` for the sample, and FormalMath's private operations folder for the hits and receipt. Reject any other path, a swap, or a symlink.
+2. **Declaration census: a source-level census, not a Lean replay.**
+   - Build it with a parser over the exact package source bytes. It records every declaration keyword (`theorem`, `lemma`, `def`, `abbrev`, `instance`, `example`, `structure`, `class`, `inductive`), tracks `namespace`/`section`/`open` for qualified names, and gives each declaration's signature span and proof span.
+   - This is enough for the name and signature checks. Those checks are source-text based, like the Workbook and FamousTheorems checks. **No frontend replay**: the 470–580 core-hour path is not needed.
+   - **Coverage report:**
+     - declarations per source;
+     - files with zero parsed declarations;
+     - and, most important, files that contribute packaged pairs but have no parsed declaration covering those pairs' source positions. Report these as parser gaps by count.
+   - A parser-gap rate above 1% of files with pairs is a stop-and-report.
+3. **Name rule: the broader rule is confirmed**, because it maximises recall. Compare the candidate's full and final-component names with the dev names' full and final components, and keep the matched reference name in the private evidence.
+   - Report hits split as full-name and final-component-only.
+   - Label every full-name hit. Label every final-only hit that also matches by signature or root goal.
+   - For other final-only hits, report the count and label a seeded sample of 100. If any of those 100 is SAME or NEAR, stop and report so the Director can extend the review.
+4. **Signatures.** Connect the parser and normalizer to the production source and reference readers. Use the same α-renaming and whitespace normalization as the earlier checks. Report missing reference signatures and parser gaps separately for each of the four panels.
+5. **Root goals.**
+   - Bind the root events to the existing trace inventory. A root is the first recorded event of a declaration's proof span, taken from the census join.
+   - Report unavailable roots, from candidates or references, per panel as coverage gaps.
+   - Gaps are reported; they do not block. The name and signature checks still cover those declarations.
+6. **Custody.** Supply the production adapter and the single-use isolated launcher, binding:
+   - the request;
+   - the package `313ed1ac…` and readback `29cc6be7…`;
+   - the census digest;
+   - the trace inventory.
+
+   Keep the private receipt private, and include the aggregate-only Git projection for re-review.
+7. **Process.** FormalMath delivers draft 02 as one ZIP plus a SHA-256. Zahedi reviews only the delta against these rulings. The Director then confirms one launch.
+8. **Timing.** The aim is a launch by 31 Dec 10:00 CET, which leaves time for labelling and the Director's reading before 18:00. If draft 02 cannot be ready by 31 Dec 08:00, FormalMath says so. The Director will then decide whether to bring the package to Plum with the auxiliary check recorded as residual risk, or to move the target.
