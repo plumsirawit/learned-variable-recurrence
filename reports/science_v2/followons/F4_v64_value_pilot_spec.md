@@ -110,3 +110,28 @@ If kept, the January use is a proposal under a separate approval.
 - panel search to about 19:30.
 
 Anything not finished by 23:59 continues on swart at its 1 Jan priority, or stops at the director's choice.
+
+## Addendum 1 (2026-12-30 20:46 CET, before any label data; director approval e949c1b0 noted)
+
+Implementation details, plus one correction to §2. **Gate thresholds and decision rules are unchanged.**
+
+1. **Panel exclusion is stricter than written.** All 245 files of `p2_dev800` (the panel's source) are excluded, not only the 231 panel files.
+   - The out-of-distribution set is therefore **449 dev theorems in 100 files** (not 604).
+   - 200 of them (seed 65) are reserved for β selection; **249** form the OOD AUC set.
+2. **Target sampling.** 4,000 train theorems are drawn as up to 4 per file (seed 64, 1,150 files) to spread the about 25 s prefix-setup cost per file.
+   - **Split:** file-disjoint by sha256(file): train / val / **cal** = 2,747 / 454 / **799** theorems. This is stricter than theorem-disjoint.
+   - **Layout:** 6 label cells (`scripts/f4_labels.sh`):
+     - c0–c1 (parent s1) and c2–c3 (parent s2), about 1,000 train targets each, 7 shards;
+     - c4 / c5, the OOD halves (247 / 202), 2 shards;
+     - each cell in a 96G scope. Pilot 1's peak was about 7.5 GB per shard.
+   - Lists are private in `lvr_share/f4/` (`scripts/f4_targets.py`).
+3. **Correction to §2: positives per solved search equal the proof-path length, not "tens of states".**
+   - A larger search budget adds *negatives* (unsolved trees, at most 40 states each), not positives. The CPU smoke gave 3 positives from 2 solved train theorems.
+   - The gate is cleared by **target count** (4,000 against Ribeiro's few hundred), not by states per search.
+   - **Revised projection:** cal positives ≈ 799 × 0.89 (searchable share, as on the dev panel) × solve rate × path length. At 30% solves and 1.6 states per path that is **about 340**, above the 200 gate.
+   - **The §4 pre-flight (8,000 targets if projected below 300) is therefore likely to fire.** An 8,000-target expansion adds about 4 h of label search on 31 Dec. Whatever is unfinished at 23:59 follows the approval's rule (continue on swart at 1 Jan priority, or stop, at the director's choice).
+4. **Model, details.** The 64 "bin tokens" are realised as 64 output rows read only at the `<V>` query position (a restricted softmax over the bins), plus one input row for `<V>`.
+   - This is mathematically the same as 65 extra vocabulary rows where policy positions never see the bins.
+   - The policy head is unchanged, so at initialisation the policy is exactly the parent's.
+5. **Search, details.** The β·log V term enters only the heap priority. Children inherit the cumulative log-probability without the value term. With β = 0 the search must reproduce `m4_search` exactly (a parity check before any ticket).
+6. **Labels.** Solved-but-not-verified theorems are excluded (`scripts/f4_build_labels.py`).
