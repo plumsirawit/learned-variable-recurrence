@@ -780,3 +780,7 @@ R1 reached its prespecified panel cost stop. Launching the eight paired fixed-do
 ## Fixed-dose EI · 2026-12-30 07:45:01 UTC
 
 Eight final checkpoints passed the initial-NLL, update-count and depth checks. Launching the 12 scoring cells with 512 statements each. Conservative usage through training was 0.041 GPU-hours and 1.040 core-hours.
+
+## Fixed-dose EI · 2026-12-30 08:19:02 UTC
+
+Completed 1536 of 6,144 searches with full coverage in the completed cells. The 100-search gate passed. Projected total cost is 2.311 GPU-hours and 18.847 core-hours.
