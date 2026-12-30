@@ -867,3 +867,54 @@ statement-bootstrap interval of [−0.72, +2.25]. The 12-solve advantage
 over the historic C1b student total is descriptive. No change to its gate.
 All 12 cells finished with zero integrity faults. R-LN s1 training-file
 collection is running. Test remains sealed.
+
+## Handoff plan · 30 December 17:25 CET
+
+**Target stop 31 December 22:00 CET.** Reserve the last two hours
+for verification, transfer and handoff. The hard stop is 23:59 CET.
+V, N, R2a, R1, fixed dose, games and fixed-dose Valid are closed.
+All times below are CET. Estimates assume continued access to one L40S,
+serial GPU use and eight Lean workers. Only the first row is running.
+The other rows are a plan, conditional on checks and remaining time.
+
+| Remaining step | GPU-lock h | CPU core-h | Projected finish |
+| --- | ---: | ---: | --- |
+| R-LN s1 acquisition and pool audit | 2.2 | 18 | 30 Dec 19:40 |
+| Human A+x, B-samp 8 and 32, four parents, repeated panel | 4.6 | 22 | 31 Dec 00:20 |
+| Shuffled vs staged practice, four parents, repeated panel | 2.1 | 14 | 31 Dec 02:30 |
+| Optional novel-pair arm, four parents | 1.6 | 8 | 31 Dec 04:10 |
+| Locked student, control and parents on fresh files at 32 with prefix checks | 9.3 | 75 | 31 Dec 13:30 |
+| Locked student and control on Valid, reuse unchanged parents | 1.0 | 8 | 31 Dec 14:30 |
+| Final analysis, checksum index and archive verification | 0 | 2 | 31 Dec 16:00 |
+
+These are extrapolations from completed cells and live counters, not
+reservations. The first 627 R-LN searches used 3,097 lock seconds.
+One unverified search returned a bad status and will be excluded.
+The controller checks at each 1,024-row boundary. Inspect the stop
+and start only the unattempted half after the audit. Both 64-item
+shorter runs matched their longer prefixes. D8 used 2.41 hours for
+2,048 at 32. The 512-file panel took about 0.20 hours per eight-expansion
+cell, Valid 0.112. The 256-step fits took 56–60 seconds including
+startup. Allow 0.18 hours per 3,000-step fit, 0.032 per 512-step fit
+and about eight CPU cores per active search. Update after measuring
+the longer fits. The estimate leaves six hours before the target stop.
+
+Cut the optional novelty arm first, then shorten fresh-file scoring
+to eight expansions **for every member of a matched block**. Preserve
+both practice orders, both architectures, the human control and the
+teacher-budget contrast. If needed stop at complete seed pairs and
+label incomplete cells. No new full teacher comparison or R2b here.
+
+**Handoff.** The dedicated private Drive folder will contain the four
+pass-four references, fixed-dose students and controls, search and fit
+receipts, traces, pool and replay manifests, paired schedules, snapshots
+of the private runners and completed descendants. Each archive has
+a SHA-256 and a file-level digest manifest. Publish the index digest
+and put the full index in that folder. Treat the entire Ribeiro scratch
+tree, environments, local checkpoint paths, locks and service logs as
+unavailable after handoff. The private runbook will map local inputs
+to portable artifacts. January needs the reference checkpoints, both
+collector outputs, pooled labels and both orders to reproduce the
+small study. Rebuild supervision from cleared training files under any
+new data pin. The January recommendation will include Slurm and single
+L40S budgets. No January job launches here.
