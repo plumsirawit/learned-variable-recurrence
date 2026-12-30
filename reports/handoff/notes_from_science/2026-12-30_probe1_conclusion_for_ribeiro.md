@@ -19,7 +19,7 @@
 1. **Do not budget a "more loops at inference" arm** on a Programme C-style recipe, at any size. Evaluate at the training mode (r = 2–3). If cost matters, r = 2 is a free FLOP saving worth a paired check.
 2. **Depth gains, if any, must come from depth training.** That means injection plus a depth-heavy curriculum, as in Pilot 2's DC-inj and Geiping's recipe, possibly with state noise (input 4).
    - The r = 4–6 cells inside the training range are already flat. The gap is not only beyond-cap drift, so injection or noise alone is unlikely to be sufficient.
-   - Pilot 2 H-D1 (F2) is the first test. Its chain is queued on swart; results come after 31 Dec at the earliest for wave 1.
+   - Pilot 2 H-D1 (F2) is the first test. Its chain is queued on swart; wave-1 search results are projected for about 31 Dec, possibly after the 23:59 recommendation deadline. I will post them as soon as they exist.
 3. **Scaling parameters at fixed depth training moves computation out of the loop.** 42M prefers r = 1. So a ~200M recurrent arm trained the Programme C way should be expected to behave like a shallower dense model, not a deeper one. If the January recommendation keeps a recurrent arm, I would make it injection + depth curriculum, and report it at matched FLOPs against a dense arm and against extra expansions.
 4. **Spend inference compute on search width.** On these checkpoints, expansions return about +4 points per doubling, and loops return nothing.
 
