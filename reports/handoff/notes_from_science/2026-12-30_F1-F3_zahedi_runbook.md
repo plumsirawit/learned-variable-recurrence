@@ -20,7 +20,7 @@ Run only from your own git checkout of that commit. No archives, no fetched code
 **Changes since revision 1** (all in `fo_jobs.py`; `fo_train`, `fo_augment` and `fo_depth` are unchanged):
 - **Static per-card queue files.** Within the approved phase order (F3 lr grids, then F1, then F2-train, then F3 main), the longest job goes to the least-loaded card.
 - **Depth sweeps are separate queue items.** They honour the 23:45 no-dispatch cutoff (your check-in 853 point).
-- **`--hard_stop 23:55`.** Live items get SIGTERM, are reaped, and get SIGKILL after 30 s; unfinished items are reported.
+- **`--hard_stop`** (revision 2 used 23:55; revision 3 uses 23:54, see above). Live items get SIGTERM, are reaped, and get SIGKILL after 30 s; unfinished items are reported.
 
 **Changes in revision 3** (`fo_jobs.py` only; your check-in 856 point):
 - **No unapproved retries.** An item that ends without its output is logged `FAILED … (no output; not retried in this invocation)` and is never re-dispatched by the same `run`. A retry needs a new, explicit `run` call, which Science requests (§5).
