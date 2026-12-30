@@ -210,3 +210,36 @@ All eight fits passed the checks on parent loss, checkpoint digest,
 update count and recurrent depths. The 1,736 follow-up searches used
 1,804 GPU-lock seconds and 13,080 CPU seconds with zero integrity
 faults and zero tactic timeouts. Game levels remained evaluation-only.
+
+## Enforcing the inventory during search · 30 December 14:10 UTC
+
+All 868 first calls matched the baseline on ordered proposals, goal
+digest and recorded lengths. Only the interactive action checks changed.
+The independent verifiers accepted all nine closes. There were zero
+integrity faults and zero tactic timeouts. The diagnostic used 1,317
+GPU-lock seconds and 9,954 CPU seconds.
+
+| Unchanged model, early filtering | Natural numbers strict / 79 | Analysis strict / 138 |
+| --- | ---: | ---: |
+| D8-42M s1 | 1 | 0 |
+| D8-42M s2 | 1 | 1 |
+| R-LN-21M s1 | 2 | 0 |
+| R-LN-21M s2 | 4 | 0 |
+| Any parent | 5 | 1 |
+
+Filtering kept all five strict successes and added four. Two gains
+replaced open proofs that had violated the inventory. The other two
+replaced paths that closed interactively and failed the cold check.
+None of the 759 searches that previously failed to close became a
+strict success. All nine used a single proposal. Of 868 searches, 570
+never made an accepted move, 289 had a nonclosing move but did not
+finish, and nine passed. The models tried 37,162 tactics over 6,910
+policy calls, compared with 33,401 over 6,348 originally.
+
+**Implication.** Enforcing legality helps when an early shortcut would
+end the search. The missing skill is proposing useful legal moves and
+combining them. The model has no inventory input. Test legal proposal
+generation with available signatures, separately from removing bad
+proposals. Keep independent task families for transfer, plus an
+unscaffolded evaluation. An analogous [practice-order test](AUTONOMOUS_EI.md)
+on verified Mathlib paths can be run now without training on these levels.

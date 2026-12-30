@@ -218,6 +218,19 @@ Reserve the second 512 for checking a locked contrast. Failure of an
 arm to beat the unchanged parent matters even when a control fares
 worse. Do not choose among variants on a benchmark.
 
+**G diagnostic complete, 14:10 UTC.** The unchanged parents with early
+inventory checks kept five strict successes and added four. None of
+the nine paths required multiple proposals. Of 868 attempts, 570
+had no accepted move and no close. All 868 first calls matched the
+baseline. Details and caveats are in the [game report](GAMES.md).
+
+**T started, 14:10 UTC.** Bound all eight re-fit hashes and four
+original parents before launching the 12 Valid cells. On the original
+512-file training panel the paired +20 versus replay is +0.98 percentage
+points with a descriptive 95% file bootstrap interval of −0.10 to +2.10.
+The +21 against the parent is +1.03 points [−0.05, +2.10]. Each interval
+holds the four models and search seed fixed.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,

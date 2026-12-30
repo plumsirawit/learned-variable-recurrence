@@ -846,3 +846,14 @@ historical training view. No v0.5 records entered research or training.
 starting goals. All four original parents are queued before the transfer
 fits. The separate fixed-dose transfer check and R-LN collection will
 follow the requested game evaluation.
+
+## Game results and transfer · 2026-12-30 14:10 UTC
+
+[Game evaluation](GAMES.md) completed 3,472 searches and eight fits.
+Unchanged, human-control and EI groups had 93, 77 and 76 verified open
+proofs. Strict totals were 5, 6 and 5. Enforcing the inventory during
+search gave the unchanged parents 9 strict proofs, across five distinct
+natural-number levels and one analysis level. No game input was used
+for updates. The [fixed-dose transfer check](AUTONOMOUS_EI.md) is
+running on miniF2F Valid. The same log specifies a matched test of
+practice order on independent training proofs.
