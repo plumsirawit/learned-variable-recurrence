@@ -762,3 +762,5 @@ The Director confirmed the approved sequence under [the owner decision](https://
 - 2026-12-30 03:29:20 UTC · untied s2 acquired the lock.
 - 2026-12-30 05:33:09 UTC · untied s2 finished 59,852 updates. Final train and dev probe NLL 0.12016 and 0.94791. Clipping on 1,241 updates. Cumulative fits used 6.112 GPU-hours and 6.123 core-hours. Full projection 11.667 GPU-hours and 29.710 core-hours.
 - 2026-12-30 05:33:09 UTC · tied s2 acquired the lock.
+- 2026-12-30 07:32:13 UTC · tied s2 finished 59,852 updates. Final train and dev probe NLL 0.16284 and 0.87689. Clipping on 2,069 updates. Cumulative fits used 8.097 GPU-hours and 8.111 core-hours. Full projection 11.639 GPU-hours and 29.680 core-hours.
+- All four final checks passed. Recheck panel resources and budget before evaluation. No search has started.
