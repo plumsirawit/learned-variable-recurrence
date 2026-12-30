@@ -270,3 +270,26 @@ Branches and log paths are unchanged.
 - exclusion of AMC, AIME, IMO, MATH and Putnam material, which overlaps miniF2F and PutnamBench.
 
 Recent problems from these competitions are also candidates for a fresh, uncontaminated evaluation set.
+
+## Addendum 8: v0.5.1 closed, v0.5.2 on hold, v0.5-clean is the fallback; new candidate sources (30 Dec 2026, about 22:10 CET, Plum)
+
+**1. The v0.5.1 auxiliary check is closed.** Attempt 4 (job 26891598) failed with a `ValueError` in the hit-search stage after 1 h 02 min, and there will be no attempt 5.
+- Plum's reading: four failures point to a defect in the submitted code, or at least to exception handling too weak to give a usable result. Either way, no result came out.
+- The risk from protected statements copied into auxiliary declarations remains residual risk on v0.5, as the v0.5 card already states.
+- The v0.6 admission screen covers this risk by construction: per-declaration `decl_name` and `used_constants` from the 4.37 traces, and `problem_cluster_id`.
+
+**2. v0.5.2 is on hold.** The independent clean fork `plumsirawit/LVR-FormalMath-v0.5-clean` is the current fallback for January pretraining if v0.6 misses the freeze.
+- It is at HF revision `f096bfc55be3e89985980016bbc52545ad4b47ea`, Apache-2.0, with `computational_certs` as a separate config.
+- FormalMath-01 verifies it: SHA256SUMS, the aggregate counts in `audit_summary.json`, and a reproduction of `build_v05_clean.py` as a Slurm job.
+- It inherits v0.5's residual auxiliary risk.
+- Its multiline-container rule differs from Pilot 1's ATOM rule, so any fallback use records that difference.
+
+**3. New candidate sources.**
+- **`nvidia/Nemotron-Math-Proofs-v1`** (revision `3b328da0`, CC-BY-SA-4.0, a 29.5 GB JSONL file): about 900k Lean 4 proofs, found by Goedel-Prover-V2-32B and verified by the compiler.
+  - The statements are about 550k formalizations, by gpt-oss-120b, of proof problems from AoPS, Math StackExchange and MathOverflow.
+  - Most of the file is reasoning text; only the final Lean proofs are traced.
+  - It goes into FormalMath-02's pilot.
+  - **Licence:** CC-BY-SA requires share-alike for derived rows. They go in a separately licensed config, and Plum decides on publication.
+  - **Vacuity screen required:** the card itself reports placeholder definitions. Admit a proof only if its axioms are limited to `propext`, `Classical.choice` and `Quot.sound`.
+- **`PrincetonPLI/Goedel-Prover-V3-train`** (CC-BY-SA-4.0): agent trajectories over about 1.3k tasks only, on Lean 4.34. Low volume, so it is not a priority.
+- **Goedel-Prover-V3** (`PrincetonPLI/Goedel-Prover-V3`, Apache-2.0, 27B, base Qwen3.8-27B, released 3 Dec 2026) is a candidate prover for searched proofs. See the director's report to Plum; it is not adopted yet.
