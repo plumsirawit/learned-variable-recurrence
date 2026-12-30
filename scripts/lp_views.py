@@ -14,7 +14,15 @@ ATOM = one REPL-style step per row:
             depth-0 `:=` / `by` (e.g. `have h : T`), at the container's goals-before;
   calc      a `calc` container, kept whole (already <= 192 characters);
   dropped   other multi-line containers, `·` focus blocks, `classical`, fragments and wrappers (counted).
-Usage: lp_views.py OUTDIR   -> OUTDIR/{train,dev}_{all,atom}.jsonl.gz, OUTDIR/views_stats.json (train split for
+ATOM v1.1 (director Addendum 6 §3(1), auditor note 2026-12-30_gemini_neon_v06_data.md §1), opt-in flag --v11; without
+it the output is ATOM v1 exactly as Pilot 1 ran (byte-identical files):
+  - every Lean.Parser.Term.* kind is not a step (no ATOM row, and it no longer makes its enclosing tactic a container);
+  - kinds then / else / Lean.Parser.Termination.decreasingBy, bare punctuation kinds (no alphanumeric character) and
+    sorry / admit rows are not steps;
+  - exact-span ties: of several step rows with the same (file, start, end), only the lowest ordinal is kept.
+  views_stats.json counts then also have v11_<reason>|<kind>: v1 step rows excluded by the v1.1 rules (the net change
+  in emitted ATOM rows is the n difference against a v1 build).
+Usage: lp_views.py OUTDIR [--v11]   -> OUTDIR/{train,dev}_{all,atom}.jsonl.gz, OUTDIR/views_stats.json (train split for
 training; dev split for NLL only - the 710 dev-panel files are in the dev split, so dev pairs are never trained on)
 """
 import sys, glob, json, gzip, collections, re, hashlib
@@ -31,8 +39,30 @@ TACPFX = ('Lean.Parser.Tactic.', 'Mathlib.Tactic.', 'Lean.Elab.Tactic.', 'Batter
 HEAD_KW = ('have', 'haveI', 'suffices', 'obtain', 'replace')
 
 
-def isstep(k):
+V11 = False
+V11_KINDS = {'then', 'else', 'Lean.Parser.Termination.decreasingBy', 'sorry', 'admit',
+             'Lean.Parser.Tactic.tacticSorry', 'Lean.Parser.Tactic.tacticAdmit'}
+
+
+def isstep_v1(k):
     return k not in WRAP and k not in ('Lean.cdotTk', 'by', 'null', 'ident') and (k.startswith(TACPFX) or k.startswith('«tactic'))
+
+
+def v11_reason(k, t=None):
+    """Why ATOM v1.1 removes a v1 step kind (None: kept)."""
+    if k.startswith('Lean.Parser.Term.'):
+        return 'term_kind'
+    if k in V11_KINDS:
+        return 'keyword_termination_sorry'
+    if not any(c.isalnum() for c in k):
+        return 'bare_punctuation'
+    if t is not None and t.strip() in ('sorry', 'admit'):
+        return 'keyword_termination_sorry'
+    return None
+
+
+def isstep(k):
+    return isstep_v1(k) and not (V11 and v11_reason(k) is not None)
 
 
 def head_of(t):
@@ -68,10 +98,19 @@ def main(outdir):
     files = P.column('file').to_pylist(); ords = P.column('ordinal').to_pylist()
     goals = P.column('goals').to_pylist(); tacs = P.column('tactic').to_pylist(); spl = P.column('lvr_historical_split').to_pylist()
     byf = collections.defaultdict(list)
+    tie_dup = set()
     for i, (f, o) in enumerate(zip(files, ords)):
         s, e, k = raw[(f, o)]
-        if isstep(k):
+        if isstep(k) and not (V11 and (tacs[i] or '').strip() in ('sorry', 'admit')):
             byf[f].append((s, e, i))
+    if V11:                                   # exact-span ties: keep the lowest ordinal per (file, start, end)
+        for f, L in byf.items():
+            best = {}
+            for s, e, i in L:
+                if (s, e) not in best or ords[i] < ords[best[(s, e)]]:
+                    best[(s, e)] = i
+            keep = set(best.values()); tie_dup |= {i for _, _, i in L if i not in keep}
+            byf[f] = [x for x in L if x[2] in keep]
     child = collections.Counter()
     for f, L in byf.items():
         L.sort(key=lambda x: (x[0], (-x[1][0], -x[1][1])))
@@ -85,12 +124,12 @@ def main(outdir):
             st.append((s, e, i))
     res = {}
     for split in ('train', 'dev'):
-        res[split] = build(split, spl, goals, tacs, raw, files, ords, child, outdir)
+        res[split] = build(split, spl, goals, tacs, raw, files, ords, child, outdir, tie_dup)
     json.dump(res, open(f'{outdir}/views_stats.json', 'w'), indent=1)
     print(json.dumps(res, indent=1))
 
 
-def build(split, spl, goals, tacs, raw, files, ords, child, outdir):
+def build(split, spl, goals, tacs, raw, files, ords, child, outdir, tie_dup=frozenset()):
     C = collections.Counter(); ALL, ATOM = [], []
     for i in range(len(tacs)):
         if spl[i] != split:
@@ -108,6 +147,9 @@ def build(split, spl, goals, tacs, raw, files, ords, child, outdir):
         if len(tacs[i]) > 192 and not (isstep(k) and child[i] and '\n' in t and head_of(t) is not None):
             C['atom_drop_gt192'] += 1; continue          # the 192 rule applies to the emitted text: a long container
                                                           # can still contribute its (short) head
+        if V11 and isstep_v1(k) and (v11_reason(k, t) is not None or i in tie_dup):
+            C['atom_drop_v11'] += 1
+            C['v11_' + ('tie_dup' if v11_reason(k, t) is None else v11_reason(k, t)) + '|' + k] += 1; continue
         if not isstep(k):
             C['atom_drop_fragment_or_wrapper'] += 1; continue
         if not child[i]:
@@ -140,4 +182,5 @@ def build(split, spl, goals, tacs, raw, files, ords, child, outdir):
 
 
 if __name__ == '__main__':
+    V11 = '--v11' in sys.argv
     main(sys.argv[1])
