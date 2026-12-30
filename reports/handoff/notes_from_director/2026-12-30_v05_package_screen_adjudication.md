@@ -207,3 +207,35 @@ Job `26842945` passed custody, recorded its attempt, rehashed the inputs, and fa
    - the 29 Dec sample, which showed 59 of 60 statement flags and 40 of 40 proof flags were artifacts.
 
    Plum decides whether to approve on that basis or wait.
+
+## Director confirmation 5 (30 Dec 13:05 CET): attempt 2 of the v0.5 auxiliary verification
+
+FormalMath reproduced the failure of job `26842945` without protected payloads (`48c45a5`). The namespace helper asserted `/statement-output` as its only writable target, but the launcher supplied `/result`. The assertion runs before any input mount. The isolation-transport delta does three things:
+- aligns the writable target;
+- matches the worker's exact `checked\n` reply;
+- adds private, allowlisted capture of the exit code and stderr on failure.
+
+Zahedi passed the delta in check-in 828. Attempt 1 counts as used. **The Director confirms attempt 2**, a single launch with these full pins:
+
+| Pin | SHA-256 |
+|---|---|
+| Draft 04 code ZIP (base) | `d52a4ec399f53f2a3cbf8607e24ff29493baf0fa697d909750e2d7db78d65a78` |
+| Isolation transport delta ZIP (16,043 bytes) | `65e6d935d2b8d28d8e3f8a8766a0ebe2f0a8ac4527934fc2b93eec18d2e3aca8` |
+| Runtime manifest (new) | `66599b0778d1fa1bd7496a7b24cb39e4ccb92730ebb72974550286bbb6b2a8a5` |
+| Completed request (unchanged) | `c1f8180fd2ff4d45f83328447f010099b0339e24a7581dd68631cfad3ae4a670` |
+| Final package checksum inventory | `313ed1ac289453f704375f540d380550005e67a6f359e8dd88c65ec9b4ed9217` |
+| Offline readback | `29cc6be7ebde246eb0d1f8170ece78c2c7fe9eeefcf98057c3cae5016051d484` |
+| Trace inventory | `26faa08b05e56388a68f8eef7ef4836f4add575d2c6d3b59e1c07b408e7f46e2` |
+
+**Conditions:**
+- This supersedes Confirmation 4.
+- Preserve the attempt-1 reservation, marker and log privately.
+- Make a fresh reservation with the default account, partition and QoS, 25 CPUs and 4 h.
+- All earlier conditions apply:
+  - rehash first and abort on mismatch;
+  - no retry within this attempt;
+  - the parser-gap stop and the final-only sample stop;
+  - the sample goes only to the bound Director folder;
+  - aggregates only in git.
+- On any failure, report the captured exit code, stage and allowlisted diagnostics. Do not patch.
+- The 31 Dec 12:00 CET fallback in Addendum 2 stands.
