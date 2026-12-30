@@ -33,3 +33,16 @@ Plum's decision, made in the Director session: approve all three now and publish
 - Upload and independent download verification cover all three.
 
 These approvals are tied to the exact digests above. Any change to a pool means a new digest and a new approval.
+
+## Addendum 2: exact release digest approved (30 Dec 2026, 17:45 CET)
+
+Plum approved upload of the v0.5 release package with SHA256SUMS digest `6be0157574a50c8d6817c8428580299842853b62b0fcb67d80b8450bea0b2e4f`. The offline readback is `2dc3d1c67c56f6a255d6f61a354e7ae12e54b245845502641129468449fe27d8`. The target is `plumsirawit/LVR-FormalMath-v0.5`, 610 files.
+
+The Director verified before approval:
+
+- The selection files match the approved pools: `ef93525e…` for pair training and `2a22ddac…` for statement-only.
+- The card has a Formalpedia selections section with the approved uses.
+- The card has a contamination and residual-risk section, which states that the auxiliary declaration check did not complete.
+- All 11 non-Parquet files verify against SHA256SUMS. FormalMath reports the 598 Parquet files are unchanged from the previous candidate.
+
+FormalMath uploads, then verifies by fresh download against SHA256SUMS. Any byte change voids this approval. v0.5.1 (helper-lemma check, attempt 4) follows a verified upload under Addendum 3. The statement-only pool's EI and self-training use remains undecided.
