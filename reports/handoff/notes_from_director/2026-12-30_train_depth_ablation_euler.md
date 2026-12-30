@@ -49,3 +49,30 @@ This is a bounded reactivation of Prover-Euler, like the noise × injection 2×2
 - **Unchanged rules:** no test sets, no fetched-code execution, no touching `m35-*` / `vn-*` / `ve-*` or Codex Euler's jobs.
 - **Science** analyses the aggregates and writes the January implication: whether to scale r̄ for the 200M R-LN arm. A verified-search follow-up needs a separate approval.
 - **When done:** re-park.
+
+## Addendum 1: hardware, caps and accounting (30 Dec 2026, about 19:10 CET, Plum)
+
+**Queue measurement.**
+- The 4090 smoke `pe-tdasmk` is pending for Priority.
+- `sbatch --test-only` estimates a start on **31 Dec about 11:20** for both RTX 4090 and RTX 3090 in gpuhe.
+- Jobs routed to gpu.4h (Turing: Titan RTX, Quadro RTX 6000, 2080 Ti) are estimated to start **within minutes**.
+
+**A5 is replaced.** Choose one hardware class for the whole ablation, so that every arm is comparable:
+
+- **(a) Turing class: Titan RTX or Quadro RTX 6000, 24 GB, gpu.* partitions.**
+  - Turing has no native bf16. Use **fp16 autocast with dynamic loss scaling** (`torch.cuda.amp.GradScaler`). Keep the LayerNorm and loss computation in fp32 as autocast does by default. This precision change is the only code change.
+  - Retrain r̄ = 3 (P = F, seeds 1 and 2) on this class.
+  - The 2×2 bf16 INJ checkpoints become a cross-check only, not the shared arm.
+  - 2080 Ti (11 GB) is allowed for arms that fit memory, with gradient accumulation if needed.
+- **(b) bf16 class: RTX 4090 or RTX 3090**, as the original spec, reusing the 2×2 r̄ = 3 checkpoints.
+
+**Decision rule.** Run a 1,000-step smoke at r̄ = 3 and at r̄ = 32 on class (a) now. Choose (a) if all of these hold:
+- the loss curve at 1,000 steps tracks the 4090 bf16 2×2 reference within the seed spread plus 0.02;
+- there is no inf or NaN and no scaler collapse;
+- the projected total for the full ablation, including the r̄ = 3 retrains, is ≤ 100 GPU-h.
+
+Otherwise use (b) and accept the queue. Report the measurements either way. Do not mix classes within the ablation. A diagnostic cross-check is the exception.
+
+**Caps raised by Plum:** ≤ **100 GPU-h** and ≤ **160 core-h**, including the A4 extension.
+
+**Accounting line replaced.** The constraint on Euler is not a total budget. It is the rate: don't saturate the ls_math shareholder pool. Stay within the account's concurrent limits (16 GPUs), and don't hold more than that in the queue at once. Nothing is charged against a January total.
