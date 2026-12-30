@@ -231,3 +231,7 @@ Analysis rules:
 - Labelled **exploratory** (declared after the data), with no verdict language. It informs the January recipe only.
 
 **Caps.** Within the §5 Pilot 1 caps (20 GPU-h, 100 core-h), checked before launch.
+
+**§13 analysis script (2026-12-30 18:52 CET, while the §13 search is running, before any of its counts were looked at).** `scripts/lp_pilot1_s13.py` (sha256 `a57de8a8c027604e…`) reuses the §12 definitions and reports two contrasts, on all 710 keys and on the 687 prefix-state keys, exploratory and with no verdict language:
+- ATOM-4p − ALL-0.3U, the view at matched updates and schedule;
+- ALL-0.3U − ALL, training length within the same view.
