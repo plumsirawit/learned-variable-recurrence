@@ -77,3 +77,14 @@ Seed spread from Pilot D: about 0.0007 nats/char for INJ at r = 3.
   - standing Euler rules apply: Slurm only, bf16-capable GPUs only, no test sets;
   - re-park when done.
 - **Science** writes the analysis and the January implication: whether to scale r̄ for 200M R-LN.
+
+## 7. Director amendments (30 Dec 2026)
+
+Approved with amendments A1–A6 in `reports/handoff/notes_from_director/2026-12-30_train_depth_ablation_euler.md`. These amendments take precedence over this spec where the two differ:
+
+- A1: checkpoints every 5k steps, with dev NLL at r̄ and at 3; secondary readout is the best intermediate NLL.
+- A2: fixed divergence guard, with one rerun allowed at lr 5e-4.
+- A3: seed 2 launches as soon as the projections from wave 1 at 1k steps fit the cap.
+- A4: conditional single-seed P-r̄100, cap +25 GPU-h.
+- A5: RTX 4090 only.
+- A6: additional reporting.
