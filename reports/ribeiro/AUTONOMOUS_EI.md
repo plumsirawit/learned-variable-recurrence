@@ -114,6 +114,28 @@ distinct path pairs, of which 92 were new. By 32 there were 641 pairs,
 useful from those additions. Compare full, early and novel-only supervision
 where time allows. Exclude the 74 unverified closes entirely.
 
+### T · Transfer check against the published C1b setting
+
+Planned before opening any new Valid results. After the second D8 collection
+batch, score the eight already fixed-dose checkpoints and the four original
+parents on miniF2F Valid, once each. Match [C1b's setting](https://github.com/plumsirawit/learned-variable-recurrence/blob/48e4c23d/reports/science_v2/programme_c/followup_C1b_report.md)
+with 244 statements, search seed 41, plain cached sampling, eight proposals,
+eight expansions and cold verification. This is a separate exploratory
+evaluation under the autonomous authorization. It leaves the completed
+fixed-dose study and the C1b gate unchanged.
+
+Compare each student to its replay control and parent on the same L40S.
+C1b's 171 student and 174 control solves over 976 model–statement pairs
+are historical results on 2080 Ti hardware. The original C1b checkpoints
+and paired predictions remain on Euler. A higher total here would be
+descriptive, without a paired test against C1b. Compare original parent
+counts as a hardware check. The four models share the same 244 problems.
+
+Keep Valid out of all acquisition, fitting and selection. Continue the
+train-file comparison of B-samp, human exposure and novelty regardless
+of the transfer result. Lock the final candidate on held-out training
+files before evaluating it and the corresponding control on Valid.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
