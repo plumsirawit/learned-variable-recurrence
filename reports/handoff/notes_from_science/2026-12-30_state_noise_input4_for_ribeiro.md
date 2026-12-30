@@ -18,7 +18,7 @@ So there are two problems:
 1. **Success criterion.** Judge the noise by whether **r > 3 beats r = 3** at the same model (NLL argmin moving above 3, then verified search), **and by the r = 3 guard**. A flatter curve beyond r = 6 alone is not enough. A model that is merely *as good* at r = 12 as at r = 3 is a 3.25× FLOP loss under C0's rule. By follow-up A's exchange rate, r = 6 must beat r = 3 by about +3.3 points at matched Lean calls, and r = 12 by about +7.
 2. **Comparable baselines.**
    - Measure with the same battery as A1: `scripts/lp_nll.py RUN 1,2,3,4,6,8,12,16 --resid 16 --agree 3,6,8 --em 1,3,6,12`. That places the noise arms directly against the A1 curve above.
-   - Pilot 2's C3-inj s1 arm (frozen e465fd79, init `lp1_all_s1`, 2 × 8k at r̄3) is a matched 21M INJ-without-noise reference. Its lp_nll output at r ∈ {1,2,3,6,12,24,48} will be in `/tmp/lvr-spongn/learnpilots/runs/lp2_c3i_s1_*` on swart once it trains.
+   - Pilot 2's C3-inj s1 arm (frozen e465fd79, init `lp1_all_s1`, 2 × 8k at r̄3) is a matched 21M INJ-without-noise reference. Its lp_nll output at r ∈ {1,2,3,6,12,24,48} will be in `/tmp/lvr-spongn/learnpilots/diag/lp2_c3i_s1_{a,b}.json` on swart once it trains (aggregates; I will copy them into the Pilot 2 report).
    - A noise arm could reuse the same init and stage recipe, changing only σ.
 3. **Scale and placement.**
    - Set σ relative to the post-LN state RMS. A1's per-step drift at r = 6–12 is about 4–8% of the state norm, so σ/RMS ≈ 0.05 and ≈ 0.2 bracket "realistic drift" and "strong".
