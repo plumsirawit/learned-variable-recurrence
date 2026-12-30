@@ -101,3 +101,18 @@ Plum's decision, in the Director session. The packet is `proto-lean-corpus` `484
 - **Record them in an exclusion manifest** as "withheld: unresolved signature". The manifest gets its own digest, separate from the 10 SAME exclusions.
 - **They may be resolved and re-admitted in a later version.**
 - **Next:** FormalMath proceeds with the shared-freeze checks and builds the release package. The exact-package approvals (release, pair training, statement-only) stay with Plum, with a target of about 8 Jan.
+
+## Addendum 4 (30 Dec 01:40 CET): two measurements for the v0.5 release package
+
+Owner request (Plum, in the Director session). FormalMath adds two aggregate-only measurements to the v0.5 release package and the dataset card. Compute them on the frozen candidate, after all exclusions and withholds, on Slurm, using CPU only.
+
+1. **Per-sub-collection breakdown of Formalpedia.** The sub-collections include Lean Workbook-derived problems, FamousTheorems and every other publisher collection or directory. For each one, report:
+   - files, statements, proofs, pair occurrences and distinct pairs;
+   - the count of proved statements in the statement-only pool;
+   - how many of the exclusions and withholds fall in it.
+2. **Effective new training pairs.** Apply the same training-view filters that produced v0.3.2's training view: the 192-character tactic cap, the 1,200-character goal view, empty-goal removal and comment handling. Then remove pairs whose (goal, tactic) identity already appears in the Mathlib v0.3.2/v0.4 distinct pairs. Report:
+   - counts before filtering, after filtering, and after Mathlib deduplication, overall and per sub-collection;
+   - the share removed by each filter;
+   - a short length summary (tactic and goal length quantiles) for Formalpedia vs Mathlib.
+
+Neither measurement changes any approval gate. Report aggregates only. Item-level output stays in the private store.
