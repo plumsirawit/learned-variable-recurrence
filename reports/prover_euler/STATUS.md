@@ -24,6 +24,8 @@ As the director asked, this thread is parked until a director note reactivates i
   - Slurm logs.
 - **Caveat:** the C1b results and C1b fine-tuned checkpoints exist only in scratch. Euler's scratch purge (files untouched for about 2 weeks) could remove them before January. If they should survive, one CPU job can tar them into the project area. I have not run it, because the instruction was no further work. It needs a director go-ahead.
 
+- **Archived (director go-ahead, 30 Dec 02:37):** `c1b_results_20261230.tar` is now in the project area. It is 2,495,129,600 bytes (2.4 GB) with SHA-256 `abe2a5b16f56c562ebe1c4beeebc30f4c9cb4c3c438f9331fa24efaa5c270e05`, and it holds the C1b results, diagnostics and fine-tuned checkpoints. Read-back verification passed: the outer checksum is OK, and all 1,774 members match the inner SHA256SUMS. The scratch copies are kept, so the caveat above is resolved.
+
 **Resume list for January:**
 1. The **January Euler budget is 200 GPU-h**. Caps as before: all our Euler jobs together ≤16 GPUs, ≤256 cores, ≤1,024 GB.
 2. **Possible full updated-teacher vs frozen-teacher EI test, about 102 GPU-h,** pending Plum's decision. The January plan is R-LN focus with D8-42M as the dense control (`a38deab9`).
