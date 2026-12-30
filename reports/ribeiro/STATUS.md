@@ -772,3 +772,7 @@ Four checkpoints passed final checks. The full 20-shard wave started on the shar
 ## R1 panel · 2026-12-30 07:42:07 UTC
 
 The evaluation stopped before a complete comparison. No partial effect estimate or retry. At the 100-search gate the projections were 12.223 GPU-hours and 48.285 core-hours. Conservative total lock charge 8.284 GPU-hours.
+
+## Fixed-dose EI · 2026-12-30 07:42:36 UTC
+
+R1 reached its prespecified panel cost stop. Launching the eight paired fixed-dose fits on the L40S under the separate 8 GPU-hour and 30 core-hour limits. The roster and replay commitments remain unchanged.
