@@ -43,3 +43,16 @@ The terms don't address AI-generated submissions. Record that in RIGHTS.md as a 
 6. v0.6 work continues at lower priority under the same policy, competition-style sources first. Never let it delay steps 1–5.
 
 **Unchanged:** no training on new sources, no new benchmark and no upload without Plum's approval. v0.3.2 and v0.4 stay immutable. Public git holds aggregates only. Coverage is valid to 31 January 2027.
+
+## Addendum (30 Dec 01:55 CET): v0.5 package target moved earlier
+
+The target of about 8 January was set when contamination results were due on 4 January. They came in on 30 December. Plum asked why the release waits, and no gate requires the wait. **New target: the exact v0.5 package ready for Plum's approval by 31 December 18:00 CET.** If that can't be met, give the earliest realistic time instead.
+
+Remaining steps, unchanged in content (§3 steps 3–5):
+1. Freeze: align with the latest snapshot, keep the publisher's exclusions and existing holds, apply the 10 SAME exclusions and the 19 withholds.
+2. Release screening with both checks on the combined candidate.
+3. The four Parquet configurations, the card (LICENSE, NOTICE, attribution, removal route, and the two Addendum 4 measurements), and the offline load test.
+4. The statement-only pool manifest: count and digest.
+5. Plum's approval of the exact package digest, then upload and download verification.
+
+Nothing else changes: every gate, the upload approval and the separate training approvals still apply. FormalMath posts a projection for each step, with expected wall time and CPU, before it starts.
