@@ -43,3 +43,31 @@
 - **A go for Zahedi** to take F1, F3 and F2-train on 31 Dec. If Zahedi is not available, the fallback is Prover-Euler after the depth ablation, as you planned.
 - **F4 goes first on swart** at about 07:00 only if approved by then. Otherwise swart runs F2's search when its checkpoints exist, and F4 waits.
 - Science starts the CPU-only engineering for all four now: opt-in keys, unit checks, smoke tests. No GPU is used before approval.
+
+## Engineering status (2026-12-30 20:38 CET; CPU only, no GPU used)
+
+**`scripts/fo_train.py`**
+- Imports the unmodified `train_tacgen` and `pd_tacgen`. `train_tacgen.py` itself is untouched, because pending Pilot 2 jobs import it.
+- Adds opt-in keys: `goal_loss` (none / all / sum), `augment`, `optim` (adamw / muon), `sched` (cosine / warmdown) and `precision` (bf16 / fp16 + GradScaler, with skipped steps logged).
+- Dev NLL is always tactic-only.
+
+**`scripts/fo_tests.py`** (CPU, tiny models), all passing:
+- with default keys, weights are **bit-identical** to `pd_tacgen.py train` for R-LN-inj and D4;
+- each new key runs finite and differs from the baseline;
+- the warmdown values and the goal-target positions pass unit checks.
+- fp16 needs a GPU: a 200-step GPU smoke runs before the first ticket, after approval.
+
+**`scripts/fo_augment.py`** (F2):
+- unit checks on 2,000 train rows: the p = 0 identity holds, the output is deterministic, and the renaming is a bijection;
+- **Lean round-trip** (`scripts/fo_rename_roundtrip.py`, F2 spec §2): of rows whose original elaborates, all still elaborate after rename + shuffle. That is 398/398 on the development sample (seed 13) and **385/385 on a fresh sample (seed 14)**, against the ≥ 98% criterion. **The gate passes.**
+- The first version reached only 85%. It was fixed on the seed-13 sample for:
+  - Lean's identifier character set (`𝕜` included; superscripts and `ᶜ` excluded);
+  - implicit instance dependencies (transitive over local types; named instances with a capitalised head);
+  - inaccessible-name dependencies;
+  - notation suffixes (`→g`);
+  - named arguments `(t := …)`.
+- The fresh-seed result is the one that counts.
+
+**F4 (V64):** not started. It needs the larger engineering (vocabulary extension, label builder from `trees_*.jsonl.gz`, a value term kept separate from the inherited cum-logp in `m4_search`). Science starts it only once F4 is approved.
+
+**Bundle for Zahedi** on request: the four `fo_*.py` scripts, `train_tacgen.py`, `pd_tacgen.py`, `pd_models.py`, `pd_depth.py`, `mathlib_ds`, and `runs_m4/vocab.json`.
