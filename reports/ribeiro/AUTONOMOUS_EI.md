@@ -377,6 +377,31 @@ Repeat with the second seeds. Keep the fresh panel closed until the
 comparison is fixed. Give the added S2 arm priority over the optional
 novelty-only fit in the [handoff plan](STATUS.md).
 
+#### First B-samp comparison and a shorter follow-up · 30 December 19:06 UTC
+
+The first D8 s1 A+x and B-samp(32) fits passed the initial loss and
+checkpoint checks. On the 512 repeated files they solved 126 and 134
+versus 194 for the unchanged model. B-samp gained 26 and lost 18
+against A+x, but gained six and lost 66 against the parent. NLL rose
+by 0.0521 and 0.0517 nats per token. Distinct proposed tactics per
+call fell from 4.93 to 2.85 and 2.93. Both arms lost substantial
+capability on this panel. Complete the paired repeats.
+
+**Shorter schedule.** Replace the optional novelty-only arm with
+A+x, B-samp(8) and B-samp(32) under H's 512-step schedule. All
+three take the same first 8,192 practice draws, same replay rows and
+same depth draws as the first 512 steps of their respective long
+versions. Use the parent's optimizer moments, peak 1e-5 and the H
+learning-rate schedule. This changes the entire update recipe, so
+a difference from 3,000 steps cannot identify a single cause. Check
+per-update supervised lengths against the long runs and evaluate
+without hints. This also provides a same-schedule human comparator
+for H. Its 1,239-state pool is an exposure control with different
+state frequencies, not an exact counterfactual at novel states.
+The added twelve cells are projected to use about three GPU-lock
+hours. Reduce the prefix audits to the first 64 fresh rows per cell,
+independently at eight against the full 32, to protect the margin.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
