@@ -64,3 +64,26 @@ The confirmed launch stopped at preflight after 12 seconds (proto-lean-corpus `f
 5. **Director** then confirms one new launch in this note, with the updated launcher/ZIP pin. The other five pins carry over unchanged. The conditions from the first confirmation (rehash first, no retry, aggregates only) still apply.
 
 The 31 Dec 13:30 CET latest start still leaves ample margin.
+
+## Director confirmation 2 (30 Dec 03:40 CET): single relaunch after custody correction
+
+Zahedi passed the custody-path correction (check-in 804). **The Director confirms one relaunch** of the protected combined-package screen. The pins are:
+
+| Pin | SHA-256 |
+|---|---|
+| Release package checksum inventory | `313ed1ac289453f704375f540d380550005e67a6f359e8dd88c65ec9b4ed9217` (unchanged) |
+| Offline readback | `29cc6be7ebde246eb0d1f8170ece78c2c7fe9eeefcf98057c3cae5016051d484` (unchanged) |
+| Exact package-screen request | `4a7e68963269d036875a8632ab30290b6d971070be90f676b937b1da0a8c3e80` (unchanged) |
+| Arrow dependency inventory | `2c2c5802da0ce5575e5af8c3387dc0c44299c6e3723444cc447ed8b32c0cb090` (unchanged) |
+| Launcher (new) | `d10c376a6f251df4903e17929bccb719937f12b52dbe05f2df01543b583bdf38` |
+| Reader manifest (new) | `23d7c10fb3c3ba89a8ae841092d965a794072fc82317f18b796b7ffd556302f1` |
+| Copied module checksum list | `7eb2d5cf493234b192661ea6e39f319b47d96478056a1d6eb95c8ce8223ec369` |
+| Correction review ZIP | `f99fed757f40f76d75949396b39dc91bec40221f0a203e315695401aabf112d3` (supplements the original ZIP `c1b3399b…`) |
+
+All conditions from the first confirmation still apply:
+- rehash the helpers and Arrow files before any protected read, and abort with no output on any mismatch;
+- one launch, no retry;
+- aggregates only;
+- with zero findings, bring the three candidate digests to the Director; on any finding, stop and report.
+
+The legacy STOP marker stays in place.
