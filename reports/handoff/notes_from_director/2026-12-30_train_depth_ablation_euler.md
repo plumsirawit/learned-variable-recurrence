@@ -76,3 +76,16 @@ Otherwise use (b) and accept the queue. Report the measurements either way. Do n
 **Caps raised by Plum:** ≤ **100 GPU-h** and ≤ **160 core-h**, including the A4 extension.
 
 **Accounting line replaced.** The constraint on Euler is not a total budget. It is the rate: don't saturate the ls_math shareholder pool. Stay within the account's concurrent limits (16 GPUs), and don't hold more than that in the queue at once. Nothing is charged against a January total.
+
+## Addendum 2: one fixed precision for every run (30 Dec 2026, about 19:10 CET, Plum)
+
+This supersedes Addendum 1's hardware-class choice and its smoke decision rule. The choice of GPU must not become a factor in the outcome. The fix is to hold the numerics constant, not the card.
+
+- **Precision for every run, on every GPU:** fp16 autocast with dynamic loss scaling (`GradScaler`). LayerNorm, softmax and loss stay in fp32, as autocast does. This applies to all R arms, all dense references and any A2 or A4 runs.
+- **r̄ = 3 is retrained** in fp16 for seeds 1 and 2, as part of this ablation. The 2×2 bf16 INJ checkpoints are not an arm. They serve only as an optional cross-check, labelled as such.
+- **Hardware:** any GPU that queues fast. Titan RTX / Quadro RTX 6000 and 2080 Ti on gpu.*, and 3090/4090 on gpuhe if free, are all fine. Mixing types across runs is allowed.
+  - Record the GPU model for each run in the report.
+  - On 11 GB cards, use gradient accumulation where needed. It is mathematically identical; check it with the existing parity test.
+- **Pending jobs:** cancel any of your own pending jobs that use the old bf16 setup. Touch only `pe-*`.
+- **fp16 trouble:** if an arm shows inf or NaN or scaler collapse, that is a result. Apply the A2 guard (one lr-half rerun, still fp16) and report it. Do not switch the precision for that arm.
+- **Unchanged:** A1–A4 and A6, the caps (100 GPU-h / 160 core-h), the rate rule and the reporting.
