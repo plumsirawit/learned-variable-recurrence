@@ -290,3 +290,15 @@ The launcher's wording check did not accept Confirmation 6 (`3d0bc00`), so this 
 - no patching on failure.
 
 This supersedes Confirmation 6, which was never launched.
+
+## Addendum 3 (30 Dec 16:20 CET): attempt 3 failed inside the isolated child; one bounded diagnosis cycle, then the fallback
+
+Attempt 3 (job `26862685`, 15:37–16:10 CET) ran for 33 minutes with CPU still advancing and memory peaking at 127.8 GiB of 256. The isolated child then exited 1 with 575 bytes of stderr. The allowlist redacted every line, so the failing check is unknown. There is no aggregate, no sample and no hits. Attempt 3 counts as used.
+
+**Rulings.**
+1. **Identify the failing check without capturing protected text.** Change the failure capture to record the exception class name, the source file and line of each frame in the traceback, and the worker stage label. Record no exception message strings or values.
+   - Deliver this as one small delta.
+   - Also check the code paths reached after about 30 minutes, after the census and before or during the hit search, for any assert or exception that synthetic fixtures don't reach. Report what you find.
+2. **Zahedi** reviews only that delta: no message or value text can be emitted.
+3. **The Director then confirms attempt 4,** with the same pins plus the new delta and manifest, and the same resources. This is the last attempt.
+4. **Fallback.** If attempt 4 does not yield a clean aggregate by **31 Dec 12:00 CET**, the Director brings Plum the package with the auxiliary check recorded as residual risk, as in Addendum 2. FormalMath prepares the aggregate fallback packet now, in parallel, so it is ready either way.
