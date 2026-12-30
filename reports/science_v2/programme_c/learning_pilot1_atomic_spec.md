@@ -217,3 +217,17 @@ Analysis rules:
 **Exact 95% CI.** §4 does not define it further. It is Clopper–Pearson on b / (b + c), mapped to the paired rate difference, conditional on the discordant count.
 
 **Synthetic check.** On fabricated rows, the assertions fire on a missing row, and the statistics are sane.
+
+## 13. Exploratory addendum: ALL-0.3U control (2026-12-30 14:53 CET, declared AFTER the §4 results were seen)
+
+**Why.** The secondary result (ATOM-4p beats ALL, +1.9 points) is confounded by training length. ALL's dev NLL bottoms near 25k updates and rises to the end, and ATOM-4p trains 0.30 as long.
+
+**Arm.** **ALL-0.3U**, seeds 1 and 2: view ALL, batch 64, 17,944 updates, cosine schedule over 17,944 steps, every other setting identical to §3. Run names `lp1_all03_s{1,2}`.
+
+**Search.** Identical §4 protocol through `scripts/lp_pilot1_search.sh` (`RUNS="lp1_all03_s1 lp1_all03_s2"`).
+
+**Analysis.**
+- Paired ATOM-4p vs ALL-0.3U and ALL-0.3U vs ALL, with the same statistics as §4.
+- Labelled **exploratory** (declared after the data), with no verdict language. It informs the January recipe only.
+
+**Caps.** Within the §5 Pilot 1 caps (20 GPU-h, 100 core-h), checked before launch.
