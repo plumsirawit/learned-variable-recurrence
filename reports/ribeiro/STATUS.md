@@ -792,3 +792,31 @@ Completed 3072 of 6,144 searches with full coverage in the completed cells. The 
 ## Fixed-dose EI · 2026-12-30 09:29:31 UTC
 
 Completed 4608 of 6,144 searches with full coverage in the completed cells. The 100-search gate passed. Projected total cost is 2.364 GPU-hours and 19.419 core-hours.
+
+## Fixed-dose EI · 2026-12-30 10:06:15 UTC
+
+**Exploratory fixed-dose comparison.** Each cell covers 512 train statements, held out from all updates. The parents saw these files in pretraining. The results measure generalization beyond the update files only and cannot establish transfer to unseen mathematics. All four unions fell below the proposed 512-pair breadth threshold. C1b remains unchanged.
+
+| Parent | Parent verified | Control verified | Student verified | Student vs control, gains / losses / net / pp | Student vs parent, gains / losses / net / pp |
+| --- | ---: | ---: | ---: | --- | --- |
+| D8 s1 | 194 | 198 | 200 | 16 / 14 / +2 / +0.391 | 19 / 13 / +6 / +1.172 |
+| D8 s2 | 211 | 210 | 211 | 15 / 14 / +1 / +0.195 | 15 / 15 / +0 / +0.000 |
+| R-LN s1 | 113 | 110 | 118 | 18 / 10 / +8 / +1.562 | 16 / 11 / +5 / +0.977 |
+| R-LN s2 | 111 | 112 | 121 | 22 / 13 / +9 / +1.758 | 21 / 11 / +10 / +1.953 |
+
+| Parent | Variant | Closed | Timeouts | Human NLL | Change vs parent | Supervised positions in updates |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| D8 s1 | parent | 213 | 6 | 0.096014 | +0.000000 | 0 |
+| D8 s1 | control | 216 | 5 | 0.095615 | -0.000399 | 110,813 |
+| D8 s1 | student | 223 | 12 | 0.095697 | -0.000317 | 75,756 |
+| D8 s2 | parent | 224 | 10 | 0.094135 | +0.000000 | 0 |
+| D8 s2 | control | 229 | 12 | 0.093856 | -0.000278 | 125,599 |
+| D8 s2 | student | 231 | 13 | 0.094190 | +0.000056 | 91,973 |
+| R-LN s1 | parent | 146 | 26 | 0.248536 | +0.000000 | 0 |
+| R-LN s1 | control | 149 | 27 | 0.248049 | -0.000487 | 154,331 |
+| R-LN s1 | student | 161 | 28 | 0.248374 | -0.000162 | 100,032 |
+| R-LN s2 | parent | 149 | 24 | 0.247598 | +0.000000 | 0 |
+| R-LN s2 | control | 146 | 23 | 0.247228 | -0.000370 | 167,479 |
+| R-LN s2 | student | 163 | 31 | 0.247802 | +0.000204 | 119,736 |
+
+Conservative charges including allowances were 2.396 GPU-hours and 19.663 core-hours. Positive NLL changes indicate worse human-reference prediction. The fixed dose and evaluation were independent of those changes.
