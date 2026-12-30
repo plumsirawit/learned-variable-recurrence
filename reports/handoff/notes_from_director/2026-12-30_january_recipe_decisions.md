@@ -247,3 +247,26 @@ Input: Ribeiro's v0.5 deep audit, `reports/ribeiro/V05_DEEP_REVIEW.md` (ribeiro-
 - LVR-Science Ribeiro
 
 Branches and log paths are unchanged.
+
+## Addendum 7: searched proofs allowed; CPU limit unchanged (30 Dec 2026 night, Plum)
+
+**1. CPU cores:** postponed. The existing concurrent limits stay until at least 31 Dec.
+
+**2. Searched proofs are allowed where no upstream proof matches.** This relaxes the "no proofs newly written by an LLM" rule in Addendum 3 §3 and Addendum 6 §2.
+- **Scope:** a proof found by search (an open-weight prover, our own models, or any other method) may enter v0.6 when no released verified proof exists for that statement.
+- **Requirements:**
+  - every proof is verified on Lean 4.37.0-rc2 / Mathlib 0c200c9b;
+  - each row is tagged `proof_origin` = `upstream`, `migrated` or `searched`;
+  - the dataset card documents the search method: model and revision, its licence, sampling settings, attempt budget and verification.
+- **Screens:**
+  - The existing contamination screen applies unchanged, by `problem_cluster_id`.
+  - A **vacuity screen** is added: drop or flag statements whose hypotheses are contradictory, or that close without using the goal. Autoformalized statement pools contain such cases.
+- **Statement pools, in order:** Lean Workbook unproved statements, Goedel-Pset, NuminaMath-LEAN, then others. Their statements are already formal Lean.
+- **Compute:** search runs within the existing concurrent limits on ls_math (≤16 GPUs across all our jobs, CPU as before). It must not displace the January pretraining reservation from 6 Jan.
+
+**3. New natural-language competition sources** (AoPS, TMO, POSN, IMC, ICMC and similar) are possible, but need autoformalization first. They are secondary for volume and are not started yet:
+- they need licence and terms review;
+- a statement-fidelity check;
+- exclusion of AMC, AIME, IMO, MATH and Putnam material, which overlaps miniF2F and PutnamBench.
+
+Recent problems from these competitions are also candidates for a fresh, uncontaminated evaluation set.
