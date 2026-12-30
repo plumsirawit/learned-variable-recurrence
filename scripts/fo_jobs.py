@@ -4,7 +4,8 @@
 as static per-card queues (RUNS/fo_queues/queue_card<g>.jsonl: item, gpu, seed, steps, keys, output path, expected
 GPU-h), SLOTS items at a time per card. Resume-safe: finished items (result.json / depth.json) are skipped. Every
 R-LN-inj run is followed by its depth-sweep item on the same card. Nothing is dispatched at or after --no_dispatch;
-at --hard_stop live items are terminated and reported unfinished.
+at --hard_stop live items are terminated and reported unfinished. An item that ends without its output is reported
+FAILED and is never re-dispatched within the same invocation (rev 3); a retry needs a new, explicit `run` call.
 
   fo_jobs.py plan --gpus 0,1,2         # write + print the static per-card queues (no GPU)
   fo_jobs.py run --gpus 0,1,2 --slots 2 --no_dispatch 23:45 --hard_stop 23:55 [--precision bf16]
@@ -176,6 +177,8 @@ def cmd_for(item, sp, gpu, precision, slots):
         n = sp["name"]
         return (f"{PY} {S / 'fo_depth.py'} {RUNS / n} {RUNS / n / 'depth.json'} --device {'cpu' if SMOKE else 'cuda'}"
                 f" > {LOGS / (n + '_depth.log')} 2>&1"), env
+    if SMOKE and sp["name"] in os.environ.get("FO_SMOKE_FAIL", "").split(","):
+        return "exit 1", env                                   # smoke-only failure injection (never for results)
     sp = dict(sp, precision=precision, vram_frac=0.9 / slots)
     return f"{PY} {S / 'fo_train.py'} '{json.dumps(sp)}' > {LOGS / (sp['name'] + '.log')} 2>&1", env
 
@@ -201,12 +204,15 @@ def run(gpus, slots, no_dispatch, hard_stop, precision):
         print(f"{dt.datetime.now():%H:%M:%S} queues written to {qdir}; expected GPU-h per card {tot}", flush=True)
     queues = {g: [json.loads(l)["item"] for l in open(qdir / f"queue_card{g}.jsonl")] for g in gpus}
     live = {}                                                  # item -> (Popen, gpu)
+    failed = []                                                # ended without output: no retry in this invocation
     say = lambda m: print(f"{dt.datetime.now():%H:%M:%S} {m}", flush=True)
     while True:
         now = dt.datetime.now()
         for it, (p, g) in list(live.items()):
             if p.poll() is not None:
-                say(f"end {it} gpu{g} rc={p.returncode} ok={done(it)}"); del live[it]
+                ok = done(it); say(f"end {it} gpu{g} rc={p.returncode} ok={ok}"); del live[it]
+                if not ok:
+                    failed.append(it); say(f"FAILED {it} (no output; not retried in this invocation)")
         if now >= hs and live:
             for it, (p, g) in live.items():
                 try:
@@ -227,14 +233,16 @@ def run(gpus, slots, no_dispatch, hard_stop, precision):
                         os.killpg(p.pid, signal.SIGKILL); say(f"HARD STOP: SIGKILL {it} (did not exit in 30 s)")
                     except ProcessLookupError:
                         pass
-            live.clear()
-        remaining = {g: [it for it in queues[g] if not done(it) and it not in live] for g in gpus}
+            failed.extend(live); live.clear()
+        remaining = {g: [it for it in queues[g] if not done(it) and it not in live and it not in failed] for g in gpus}
         if not any(remaining.values()) and not live:
+            if failed:
+                say(f"DONE WITH FAILURES: {failed}"); return 3
             say("ALL DONE"); return 0
         if now >= nd:
             if not live:
                 left = [it for g in gpus for it in remaining[g]]
-                say(f"NO-DISPATCH reached; not started: {left}"); return 2
+                say(f"NO-DISPATCH reached; not started: {left}; failed or unfinished: {failed}"); return 2
         else:
             for g in gpus:
                 nlive = sum(1 for _, (_, gg) in live.items() if gg == g)
@@ -243,6 +251,8 @@ def run(gpus, slots, no_dispatch, hard_stop, precision):
                         break
                     sp = spec_of(it)
                     if sp == "WAIT":
+                        if any(f.startswith("fo3g_") for f in failed):
+                            say(f"skip {it} (F3 grid incomplete: a grid run failed)"); queues[g].remove(it); continue
                         break                                  # F3 main needs the grid selection: keep queue order
                     if sp is None:
                         say(f"skip {it} (shared with F1 B)"); queues[g].remove(it); continue
