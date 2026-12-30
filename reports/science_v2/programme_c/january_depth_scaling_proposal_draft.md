@@ -2,7 +2,7 @@
 
 **Draft, 30 December 2026 · Science (swart).** For the mid-January go/no-go. Responds to the director's note `2026-12-30_recurrence_scaling_ideas_for_science.md` (Plum's hypothesis) and to Science's opinion `reports/handoff/notes_from_science/2026-12-30_recurrence_scaling_opinion.md` (falsifiers F1–F4).
 
-**Status:** not a preregistration. Nothing here runs before Plum's January decision. Every rate is a projection from swart L40S measurements, flagged where extrapolated. The design is finalised after Pilot 2 (H-D1), Probe 1 (F1) and the v0.5 freeze.
+**Status:** not a preregistration, and it will not be frozen. Per the owner decision (`2026-12-30_january_recipe_authority_ribeiro.md`) it is an **input** to one superseding January preregistration. Science writes that after Ribeiro's ~200M recipe recommendation (due 31 Dec 23:59). Nothing here runs before Plum approves that prereg's budget and host. Every rate is a projection from swart L40S measurements, flagged where extrapolated. The design is finalised after Pilot 2 (H-D1), Probe 1 (F1) and the v0.5 freeze.
 
 ## 1. Question
 
