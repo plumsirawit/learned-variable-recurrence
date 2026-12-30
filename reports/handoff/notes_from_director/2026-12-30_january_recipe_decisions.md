@@ -112,3 +112,32 @@ The reference implementation is `scripts/lp_views.py` at main `6b92524b`. Scienc
 **Finer LeanTree / NanoProof splits.** These split `calc` into `have` steps, split multi-rule `rw` into single rewrites, and separate `cases` and `induction` branches. They are **untested here**, so they ship as a separate, flagged view, not the default, with replay rates reported. The January default stays the ATOM rule unless a pilot shows that the finer view is better.
 
 Existing views are kept unchanged alongside the new ones. Every release gets an exact digest that Plum confirms before upload.
+
+## Addendum 3: sampling caps, clipped rows, competition batch (30 Dec 2026, Plum)
+
+Input: Ribeiro's v0.5 deep audit, `reports/ribeiro/V05_DEEP_REVIEW.md` (ribeiro-pilots da8ff8d6).
+
+**1. Per-template sampling caps: yes.** Director recommendation, adopted:
+- **Weighting:** a family's sampling weight is proportional to the square root of its total occurrences, uniform within the family.
+  - "Family" means FormalMath's template or generator family ID; failing that, Ribeiro's filename group.
+  - On Ribeiro's numbers this cuts the five numerical families from about 90% to about 6% of Formalpedia draws (V06_DATA).
+- **Sources:** balance them explicitly. Mathlib, Formalpedia and new competition data each get a stated share, which Prover-Euler and Science set in the pretraining spec and report.
+- **Text:** no deduplication or digit masking of training text.
+- **Helper rows:** kept, and region-labelled so their share can be reported.
+
+**2. Rows whose goal is clipped away: dropped by default.** A row is dropped if the model-visible state no longer contains the goal's target.
+- **The aim is that v0.6 rows are not clipped away.** FormalMath stores full ordered goals and local context.
+- **Default input projection: target-preserving**, as Ribeiro proposed. If the state fits the 1,200-character window, nothing changes, so every row that fits today is identical. If it doesn't fit, keep the first goal's target and fill the remaining budget from the start and end of its context.
+- Drop only rows whose target alone exceeds the window.
+- Prover-Euler implements it and Science sanity-checks it. Measure first on the training data, then enable it in the pretraining spec:
+  - the share of rows changed;
+  - collisions;
+  - the share of actions whose names survive.
+- The 1,200-character window itself is unchanged for January.
+
+**3. Competition batch (Ribeiro §5): attempt it inside the v0.6 freeze.** Plum notes that agent throughput allows it.
+- Scope: about 1,000 competition problems that already have verified Lean proofs, by subject as in Ribeiro's table, from approved sources (NuminaMath-LEAN, Compfiles, the Drive corpus and similar).
+- Requirements: parent problem IDs, the family holdout, and a contamination screen against miniF2F and PutnamBench.
+  - The screen must be especially strict, because miniF2F itself is drawn from competitions (AMC, AIME, IMO, MATH).
+- FormalMath decides the achievable size by 3 Jan 23:59 and reports it.
+- Autoformalizing new problems, including Plum's own competition problems, is a later step.
