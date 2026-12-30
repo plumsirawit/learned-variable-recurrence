@@ -180,3 +180,28 @@ Analysis rules:
 - **Coverage assertion:** every search output has exactly these 710 keys and exactly this fallback set. Any other fallback, or any missing or duplicate row, stops the analysis for review.
 - **Sensitivity line:** the 687 prefix-state rows only.
 - **File clusters:** 231, wherever a file-level resample is used.
+
+## 11. Clarification 2 (2026-12-30 04:23 CET): how the §5 divergence rule is applied to ATOM-M. Recorded before any search and before the 55,000-update or final dev NLL of `lp1_atomm_s1` exists.
+
+**Observation.** The in-training dev NLL is on dev **ALL** pairs, for every arm (§3). ATOM-M's dev NLL relative to ALL's, same seed and same step:
+
+| update | 5k | 15k | 25k | 35k | 45k | 50k |
+|---|---:|---:|---:|---:|---:|---:|
+| ATOM-M / ALL | 1.45 | 1.58 | 1.64 | 1.77 | 1.92 | 1.97 |
+
+- ATOM-M's training loss falls smoothly, to 0.17 at 50k. Nothing is non-finite.
+- The rise reflects 12.7 passes over the atom view (overfitting) plus the view mismatch. ATOM-4p (4 passes) exists to control for exactly this.
+
+**Rule as applied (wording unchanged; applied literally):**
+- If a logged ATOM-M dev NLL exceeds 2× ALL's at the same step and seed, that ATOM-M fit is **classed "stopped by the §5 divergence rule"** at that step.
+- The primary endpoint (ATOM-M vs ALL) is then reported as **not available under the frozen rule** for that seed. If both seeds trigger, the primary as a whole is not available.
+
+**Deviation (declared now, before any search outcome).** The training chain runs each fit to its end regardless, so a final checkpoint will exist.
+- The search wave still evaluates the final ATOM-M checkpoints.
+- Their comparison with ALL is reported as **exploratory, labelled "guard-triggered"**, never as the primary.
+
+**Why the rule was written and why the label is needed.**
+- §5 heads the rule "Divergence". It was meant to catch broken training, not overfitting on a different view.
+- Even so, a rule is not relaxed after the data that trigger it are seen, hence the label.
+
+**Unchanged:** the secondary (ATOM-4p vs ALL) and all other rules. ATOM-4p is checked against the same 2× rule.
