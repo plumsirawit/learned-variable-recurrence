@@ -337,6 +337,46 @@ Five pairs appeared at several distances and take the minimum.
 request because a digest helper expected a path object. Corrected the
 argument conversion and rechecked all bindings before the first search.
 
+#### S complete · 30 December 18:34 UTC
+
+| Teacher path population | Unassisted at 8 | Unassisted at 32 | Two hidden at 8 | One hidden at 8 |
+| --- | ---: | ---: | ---: | ---: |
+| At least two proposals (303) | 58 | 85 | — | 152 |
+| At least three proposals (86) | 8 | 16 | 27 | 50 |
+
+One and two refer to teacher moves removed from the end. The student
+can take more moves. Against starting at the root with eight expansions,
+hiding the last move gave 98 gains and four losses on the 303, including
+78 completions of tasks unsolved from the root even at 32. On 79 of
+the 152 completions the suffix differed from the teacher's. On the same
+86 longer proofs, one hidden move won 25 and lost two against two hidden
+moves. Across both exercises 109 distinct suffix pairs were absent from
+both unassisted collector pools. There were 17 tactic timeouts and zero
+integrity faults in 477.5 GPU-lock seconds and 3,809.1 CPU seconds.
+
+These results support using verified prefixes to vary exercise difficulty.
+They provide no evidence yet of learning or unassisted transfer.
+
+#### S2 · Fit on student completions at matched states
+
+Compare the ordered H arm to a version with the same 8,192 practice
+states in exactly the same order, replacing a teacher action with the
+first action of a verified student suffix whenever they differ at the
+same boundary. This changes 93 distinct pairs, including 86 replacements
+absent from both collector pools. Of the changes, 64 came from failures
+at the root at eight expansions and 54 from failures at 32. Retain
+collisions. The new pool has 1,713 distinct pairs. The two seeds change
+443 and 455 slots respectively, with 2,831 and 2,738 fewer character
+and EOS labels. Match steps, replay, learning rates and student depths.
+Evaluate from the root without hints. This measures label replacement
+at the assisted boundary. It does not test a full online curriculum.
+
+**B-samp fits began at 18:34 UTC.** Run the three longer variants on
+the first seed of each architecture, then the two H orders and S2.
+Repeat with the second seeds. Keep the fresh panel closed until the
+comparison is fixed. Give the added S2 arm priority over the optional
+novelty-only fit in the [handoff plan](STATUS.md).
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
