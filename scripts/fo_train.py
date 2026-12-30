@@ -26,8 +26,13 @@ sys.argv = [sys.argv[0], sys.argv[1]]
 import pd_tacgen  # noqa: E402,F401  (installs the pd families on train_tacgen)
 import train_tacgen as TG  # noqa: E402
 import fo_augment  # noqa: E402
+import os  # noqa: E402
 
 torch, F = TG.torch, TG.F
+if os.environ.get("LVR_DS"):                       # hosts other than swart (Zahedi): data and run roots by env
+    TG.DS = Path(os.environ["LVR_DS"])
+if os.environ.get("LVR_RUNS"):
+    TG.ROOT = Path(os.environ["LVR_RUNS"])
 
 
 def batchify_fo(exs, dev, mode):
