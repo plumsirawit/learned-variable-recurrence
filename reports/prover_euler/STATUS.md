@@ -2,6 +2,41 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 02:34 CET · Check-in 49: PARKED until January (director)
+
+As the director asked, this thread is parked until a director note reactivates it. The recurring check-in cron (7,27,47) is stopped and deleted. Slurm is clear: no `pe-*` jobs are running or queued. Nothing on Euler was deleted.
+
+**Final ledger** (Slurm accounting, `pe-*` jobs):
+- **C1b** (since 29 Dec 15:55, including its secondary analyses and the Ribeiro aggregates): 18.2 GPU-h and 103.1 consumed core-h (138.7 allocated). The budget remainder was 50.2 / 390.5, so the 95% stop was never reached.
+- **Whole Prover-Euler programme on Euler** (since 28 Dec, all `pe-*` jobs): 48.3 GPU-h and 325.6 consumed core-h (537.8 allocated).
+
+**Durable artifacts on Euler** (described only; paths are in the private env file):
+- **Project area (durable)**, each with a SHA-256 file:
+  - the director's Programme C checkpoint copy, as one archive;
+  - the C1 results archive, from 29 Dec;
+  - the relayed Zahedi driver bundle;
+  - the Ribeiro package, which holds the C1b union pairs, replay materials, exclusion lists, config and code.
+- **Scratch area (working copy):**
+  - the unpacked checkpoints;
+  - the C1b fine-tuned checkpoints (round 1 and round 2, students and controls);
+  - all C1/C1b search, scoring and diagnosis results (pools, primary cells, parent re-scores, D2/D3 scores, verification-failure recheck);
+  - the toolchain and environment archives;
+  - Slurm logs.
+- **Caveat:** the C1b results and C1b fine-tuned checkpoints exist only in scratch. Euler's scratch purge (files untouched for about 2 weeks) could remove them before January. If they should survive, one CPU job can tar them into the project area. I have not run it, because the instruction was no further work. It needs a director go-ahead.
+
+**Resume list for January:**
+1. The **January Euler budget is 200 GPU-h**. Caps as before: all our Euler jobs together ≤16 GPUs, ≤256 cores, ≤1,024 GB.
+2. **Possible full updated-teacher vs frozen-teacher EI test, about 102 GPU-h,** pending Plum's decision. The January plan is R-LN focus with D8-42M as the dense control (`a38deab9`).
+3. Before any January run:
+   - check that the scratch working copy survived; if not, restore it from the project-area archives;
+   - re-check `lquota`;
+   - fetch the latest director notes.
+4. Tools ready to reuse:
+   - the cached decoder (`pe_kvpolicy`, validated);
+   - 2080 Ti search pieces with the claim-once lock;
+   - fine-tune copies queued on several GPU types (first to start wins);
+   - the endpoint, aggregate and verification-recheck scripts on this branch.
+
 ## 2026-12-30 01:37 CET · Check-in 48: C1b secondary (report NLL, D3) and the aggregates for Ribeiro's EI review
 
 The director (30 Dec) accepted the C1b primary result as reported: it does not beat its control, and C2 stays closed. The optional round-1 cells are skipped.
