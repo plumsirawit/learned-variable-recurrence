@@ -231,6 +231,44 @@ points with a descriptive 95% file bootstrap interval of −0.10 to +2.10.
 The +21 against the parent is +1.03 points [−0.05, +2.10]. Each interval
 holds the four models and search seed fixed.
 
+#### T complete · 30 December 15:31 UTC
+
+| Parent | Unchanged | Replay | Student | Won / lost vs replay | Won / lost vs unchanged |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| D8 s1 | 44 | 49 | 52 | 8 / 5 | 13 / 5 |
+| D8 s2 | 43 | 41 | 40 | 4 / 5 | 6 / 9 |
+| R-LN s1 | 46 | 46 | 46 | 8 / 8 | 10 / 10 |
+| R-LN s2 | 41 | 40 | 45 | 13 / 8 | 12 / 8 |
+| Sum over 976 | 174 | 176 | 183 | 33 / 26 | 41 / 32 |
+| Distinct problems out of 244 | 71 | 75 | 76 | | |
+
+The student gained 0.72 percentage points against replay, 95% paired
+bootstrap interval [−0.72, +2.25]. Against the unchanged parent it
+gained 0.92 points [−0.82, +2.77]. Resample the 244 statements jointly
+across the four models with the procedure in H. Intervals condition on
+these models and one search seed. The replay comparison changed 59
+model outcomes on 45 distinct statements. Only two of four cells
+favored EI and one tied. This is inconclusive.
+
+The prior C1b student total was 171, compared with 174 for replay.
+All four original parent counts reproduced exactly here. The absolute
+difference of 12 student solves spans two studies, with different
+training procedures and hardware. We have no paired comparison to
+those historical student predictions. Keep the C1b decision unchanged.
+
+Multistep proofs numbered 16, 12 and 17 for the parents, replay and
+EI. Searches without a successful nonclosing move or a close numbered
+191, 192 and 171. Mean distinct candidates per policy call were 5.97,
+5.98 and 6.09. Most solves used one proposal, including compound
+tactics. There were 107 tactic timeouts and zero integrity failures.
+The 2,928 searches used 4,853 GPU-lock seconds and 37,040 CPU seconds.
+
+#### A2 started · 30 December 15:31 UTC
+
+R-LN s1 began with its separate eight-expansion prefix audit. Both
+collectors use identical targets, decoder, budget, diversity rule
+and seed. Compare their overlap before fitting H.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,

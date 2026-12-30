@@ -857,3 +857,13 @@ natural-number levels and one analysis level. No game input was used
 for updates. The [fixed-dose transfer check](AUTONOMOUS_EI.md) is
 running on miniF2F Valid. The same log specifies a matched test of
 practice order on independent training proofs.
+
+## Fixed-dose transfer · 2026-12-30 15:31 UTC
+
+[Valid results](AUTONOMOUS_EI.md) at eight expansions, search seed 41.
+Parents 174, replay 176, students 183 over 976 model–statement pairs.
+The 33 gains and 26 losses against replay give +0.72 points with a
+statement-bootstrap interval of [−0.72, +2.25]. The 12-solve advantage
+over the historic C1b student total is descriptive. No change to its gate.
+All 12 cells finished with zero integrity faults. R-LN s1 training-file
+collection is running. Test remains sealed.
