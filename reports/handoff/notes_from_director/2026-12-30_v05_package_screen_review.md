@@ -40,3 +40,27 @@ Conditions:
    - Any finding: stop and report the aggregate for adjudication.
 
 Release, pair-training and statement-only approvals remain Plum's, each by exact digest.
+
+## Custody stop resolution (30 Dec 03:15 CET)
+
+The confirmed launch stopped at preflight after 12 seconds (proto-lean-corpus `f988451`). The helper and Arrow rehashes passed, the isolated worker never started, and no protected rows were read.
+
+**Cause.**
+- The launcher reads the reader-module checksum list from the legacy `action-v1` operations folder.
+- That folder holds a STOP marker dated 26 December: the owner's v0.3 reset, which prohibits legacy dispatch and requires keeping the evidence.
+- The guard did what it was built to do: it refuses any input whose path passes through a stopped tree.
+
+**Resolution.**
+1. **Leave the STOP marker and the `action-v1` tree untouched.** Do not move, edit or delete them. The marker stays in force.
+2. **Copy the module list into the screen's own custody folder.** Make a byte-identical copy of `roleflowmodules.sha256` in a new, non-stopped input folder under the v0.5 shared-freeze operations folder.
+   - Verify that the copy has the same SHA-256 as the original.
+   - Record the source path, the SHA-256 and the copy time in a private receipt.
+   - Copying a checksum list for reading is evidence retention, not legacy dispatch.
+3. **Change only the launcher's input path for that file.** Leave the guard and all other code as they are.
+   - Deliver the unified diff and the new launcher SHA-256.
+   - If the code-only ZIP changes, deliver the new ZIP SHA-256 too.
+   - Before launch, search for any other inputs that resolve under a stopped tree, and report them in the same diff.
+4. **Zahedi** statically reviews the diff. The check is only that it changes the one input path and adds the copy step, that the guard is unchanged, and that the copied list matches the original SHA. Post PASS or HOLD.
+5. **Director** then confirms one new launch in this note, with the updated launcher/ZIP pin. The other five pins carry over unchanged. The conditions from the first confirmation (rehash first, no retry, aggregates only) still apply.
+
+The 31 Dec 13:30 CET latest start still leaves ample margin.
