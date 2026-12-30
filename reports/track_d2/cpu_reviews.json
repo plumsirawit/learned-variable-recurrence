@@ -1,6 +1,6 @@
 {
-  "limit_hours": 700,
-  "amendment": "29 December 2026, director-authorized raise confirmed by Plum in session (2026-12-29_zahedi_budget_raise.md). Guard 550 to 700 CPU-hours. Follow-up A across all steps up to 400 CPU-hours and 200 card-hours. Pilot remains at 20 core-hours and 2 card-hours. All other limits and stops unchanged. Previous amendment follows. 28 December 2026, director 1da57b6 (Programme C evaluation, on Plum's authorization in the director session). The shared cumulative cap is raised 320 -> 400 CPU-hours, to be used only to finish the 72-cell evaluation sooner. Intermediate reports never block authorized work. Existing job, time, concurrency and safety limits remain. 29 December 2026, director bbb9534 (follow-up A CPU guard): once wave 2 is complete the cap is raised 400 -> 550 CPU-hours for follow-up A only (400 evaluation + <=150 A), frozen order Valid s41, Valid s42, Test s41, Test s42; A stops at 550 h total.",
+  "limit_hours": 800,
+  "amendment": "30 December 2026, director all-cards standing order Addendum 2, confirmed by Plum in session. Shared CPU guard raised from 700 to 800 hours. Follow-up A raised from 400 to 500 CPU-hours across all four steps, including active reservations. Combined Test allowance 320 CPU-hours. Card cap remains 200 hours. Pilot limits unchanged. Default no dispatch from 31 December 23:45 CET and stop by 23:55 CET. Only if Test 41 or 42 needs more time, last dispatch 1 January 2027 at 01:45 CET and all compute stopped and cards released by 02:00 CET. This margin is not activated. Previous amendment follows. 29 December 2026, director-authorized raise confirmed by Plum in session (2026-12-29_zahedi_budget_raise.md). Guard 550 to 700 CPU-hours. Follow-up A across all steps up to 400 CPU-hours and 200 card-hours. Pilot remains at 20 core-hours and 2 card-hours. All other limits and stops unchanged. Previous amendment follows. 28 December 2026, director 1da57b6 (Programme C evaluation, on Plum's authorization in the director session). The shared cumulative cap is raised 320 -> 400 CPU-hours, to be used only to finish the 72-cell evaluation sooner. Intermediate reports never block authorized work. Existing job, time, concurrency and safety limits remain. 29 December 2026, director bbb9534 (follow-up A CPU guard): once wave 2 is complete the cap is raised 400 -> 550 CPU-hours for follow-up A only (400 evaluation + <=150 A), frozen order Valid s41, Valid s42, Test s41, Test s42; A stops at 550 h total.",
   "milestones": [
     140,
     180,
@@ -8,7 +8,7 @@
     260,
     296,
     320,
-    700
+    800
   ],
   "approval_prefix": "d7d25d686ca408c507db03c363c2c022d4bb2246511f651992576c719fe2d4a9",
   "approval_utc_date": "2026-12-22",
@@ -31,5 +31,6 @@
       "yield": "Ten verified immutable pass-four checkpoints across the D8-42M, R-LN-21M, R-LN-42M, D4-42M and G4-42M families (both seeds each); pass-4 mean losses range 0.123-0.294 (training diagnostics only, no validation slice per owner order); full per-pass occurrence reconciliation recorded for every completed fit.",
       "decision": "Continue. Filed as a reporting-only intermediate review under the 27 December owner amendment (director 0203ad6): intermediate reports never block authorized work. The two remaining authorized fits continue within existing reservation, per-job, concurrency and safety limits; no new launches beyond the 12 authorized fits; no training beyond them, no scoring, no release."
     }
-  ]
+  ],
+  "followup_a_limit_hours": 500
 }

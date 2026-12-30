@@ -24,7 +24,10 @@ REVIEWS = REPORTS / "cpu_reviews.json"
 # 29 Dec 2026, director bbb9534 (follow-up A CPU guard): once wave 2 is complete,
 # cap raised 400 -> 550 CPU-hours for follow-up A only (400 evaluation + <=150 A),
 # frozen order Valid s41, Valid s42, Test s41, Test s42; stop A at 550 h total.
-LIMIT = 700
+# 30 Dec 2026, all-cards standing order Addendum 2. Count A within the shared cap.
+LIMIT = 800
+FOLLOWUP_A_HOURS = 500
+FOLLOWUP_A_PREFIX = "eval_fa_"
 BASE_LIMIT = LIMIT
 MILESTONES = (140, 180, 220, 260, 296, 320, LIMIT)
 PREP_END = dt.datetime.fromisoformat("2026-12-24T23:59:00+01:00").timestamp()
@@ -55,6 +58,7 @@ def accounting(ledger=LEDGER, reviews=REVIEWS):
     require(len(raw) >= 638 and raw[-1].endswith(b"\n"))
     policy = json.loads(reviews.read_bytes())
     require(policy["limit_hours"] == LIMIT and tuple(policy["milestones"]) == MILESTONES)
+    require(policy["followup_a_limit_hours"] == FOLLOWUP_A_HOURS)
     require(sha256(b"".join(raw[:638])).hexdigest() == policy["approval_prefix"])
     used = total(line.decode() for line in raw)
     done = policy["reviews"]
@@ -119,15 +123,25 @@ def reserve(name, seconds, cores):
         fcntl.flock(lock, fcntl.LOCK_EX)
         active = []
         eo_active = []
+        followup_reserved = 0
         for job in root.glob("*.start"):
             if not job.with_suffix(".end").exists():
                 old = json.loads(job.read_bytes())
                 require(old["name"] != name)
                 active.append((old["cores"], old["seconds"]))
+                if old["name"].startswith(FOLLOWUP_A_PREFIX):
+                    followup_reserved += old["cores"] * old["seconds"]
                 if old["name"].startswith("eo_"):
                     eo_active.append(active[-1])
         used, mark = state()
         check_room(used, mark, seconds, cores, active)
+        if name.startswith(FOLLOWUP_A_PREFIX):
+            with LEDGER.open() as ledger:
+                charged = sum(
+                    Decimal(row["cpu_s"]) for row in csv.DictReader(ledger, delimiter="\t")
+                    if row["job"].startswith(FOLLOWUP_A_PREFIX)
+                )
+            require(charged + followup_reserved + seconds * cores <= FOLLOWUP_A_HOURS * 3600)
         if name.startswith("eo_"):
             eo_room(total(eo_rows()), eo_active, seconds, cores)
         if name.startswith("pc_"):
