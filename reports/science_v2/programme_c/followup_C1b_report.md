@@ -2,7 +2,7 @@
 
 **Science (swart), 30 December 2026.** Prereg `followup_C1b_prereg.md` (frozen `13228254`, Amendments 1–1d). Executed by Prover-Euler on Euler. Every number below is an aggregate from Prover-Euler's STATUS (check-ins 27–47, last `1c925087`). Per-item and per-pair data stay on Euler.
 
-**Status:** the primary endpoint and secondaries 3, 5 and 6 are final. Secondary 1 (C1b-report NLL) and secondary 2 (D3) are pending at Prover-Euler and will be added here. Optional round-1 cells (secondary 4) were not scored.
+**Status: complete.** The primary endpoint and secondaries 1, 2, 3, 5 and 6 are final (Prover-Euler check-ins 47–48, `03b18473`). The director accepted the primary as reported. The optional round-1 cells (secondary 4) were skipped.
 
 ## 1. Primary endpoint (final)
 
@@ -78,8 +78,41 @@ Student r2 against control r2 on miniF2F Valid (244), search seed 41, budget 8, 
 
 **Pool side.** R-LN-21M closes fail cold verification far more often than D8-42M closes (31% against 13%). Those closes contribute no pairs, which is one reason R-LN's pools are thinner per solved search. This matches C1.
 
-## 4. Pending
+## 4. Secondaries 1 and 2 (final, Prover-Euler check-in 48)
 
-- Secondary 1: C1b-report NLL for parents, students and controls (both rounds).
-- Secondary 2: D3 (D3-train, D3-post) for students and controls.
-- Both are to be added from Prover-Euler's STATUS when reported. Neither can change the primary.
+**Method:** the unchanged C1 D2/D3 scorer (Science spec `89d713a7`), run on RTX 4090.
+- The C1b-report split (331 declarations, 4,209 pairs, file-clustered bootstrap) takes the place of D2's post-pin slice.
+- The train reference and the D3 states are those of D2.
+- The parent train-ref NLL reproduces C1's values exactly.
+
+**(1) C1b-report NLL** (pooled over 4 parents, nats/token):
+
+| contrast | C1b-report Δ [90% CI], parents > 0 | train-ref Δ |
+|---|---|---|
+| r1 student − parent | +0.00013 [0.00011, 0.00015], 4/4 | −0.00001 |
+| r1 control − parent | +0.00007 [0.00006, 0.00008], 3/4 | −0.00001 |
+| r2 student − parent | +0.00007 [0.00006, 0.00009], 4/4 | −0.00001 |
+| r2 control − parent | +0.00009 [0.00007, 0.00010], 3/4 | −0.00001 |
+| r2 student − r2 control | −0.00002 [−0.00003, 0.00000], 2/4 | 0.00000 |
+
+- Mechanically, the frozen D2 rule labels this a "memorization signature": the CI excludes 0 and train-ref falls.
+- The effect is about 1/800 of C1's (+0.0742 nats/token). Science reads it as negligible, consistent with §3.
+
+**(2) D3** (2,000 train states, 644 post states):
+- Not sharper in 0 of 4 parents on either set.
+- 0 parse drops.
+- Every change in entropy rate, distinct share and parse share is below 0.004 in absolute value.
+
+**Movement measure (Prover-Euler, for Ribeiro's EI review; not preregistered).** This counts how often the first greedy proposal on the fixed D3 states differs from the parent's. Re-decoding the parent changes 0 states, so the measure has no noise floor.
+- **C1b students:** about 1% of states change (d3_train: r1 1.0%, r2 0.7%). Their controls change about a third as many.
+- **C1's fine-tunes:** about half of states change (47–57%).
+
+This confirms the §3 reading quantitatively: C1 moved the policy a lot and hurt it, while C1b barely moved it.
+
+**Cold-verification failures (same source).** Prover-Euler re-ran the cold verifier on all 763 distinct failed proofs; none verifies on recheck.
+- **Environment mismatches dominate (70–87% of failures):**
+  - the proof cites the target theorem itself (reported as "fail to show termination");
+  - or it cites a declaration the cold file cannot see.
+- R-LN-21M does this about 2.5× as often as D8-42M.
+
+Self-reference passes in REPL tactic mode, because termination is checked only when the whole declaration is compiled. This is why every Programme C endpoint counts cold-verified solves only.
