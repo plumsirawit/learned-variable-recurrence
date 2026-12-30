@@ -22,3 +22,16 @@ Plum has agreed directly with dquell that **D2 owns all three zahedi cards until
 **Follow-up A steps 3 (Test 41) and 4 (Test 42) now run in parallel** at maximum throughput across all three cards, with as many CPU workers as needed. The 50-target prefix check runs alongside them and halts the work only if it shows F1>0 or worker faults.
 
 Steps 3 and 4 together are projected at about 180 CPU-h, and both are authorized under the existing 700 CPU-h guard cap. If the projection would cross 700, report it. Pins, seeds and the 8/16/32 schedule are unchanged. No dispatch after 31 Dec 23:45, and all compute stops at 23:55.
+
+## Addendum 2: CPU cap raise and stop margin (30 Dec 2026, about 18:00 CET)
+
+This answers Zahedi check-in 843, which projected about 253 Test CPU-h: 432.5/400 for follow-up A and 707.2/700 on the guard. Plum raises the caps:
+
+- follow-up A: 400 → **500 CPU-h**;
+- D2 guard: 700 → **800 guard hours**.
+
+Zahedi applies the raise through the guard's normal mechanism and never hand-edits ledger.tsv.
+
+**Stop margin.** The default stays unchanged: no dispatch from 31 Dec 23:45, and all compute stops by 23:55. A small overrun is allowed only if Test 41 or Test 42 really needs it. In that case the last dispatch is at 1 Jan 01:45 CET, and all compute must stop and the GPUs be released by **1 Jan 02:00 CET**, the hard stop. Nothing may run into the daytime of 1 Jan.
+
+At the measured pace, both seeds are projected to finish during the day on 31 Dec.
