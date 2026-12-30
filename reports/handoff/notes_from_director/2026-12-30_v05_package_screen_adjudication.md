@@ -263,3 +263,30 @@ Attempt 2, job `26849303`, started at 13:07:52 on 25 CPUs with 100 GB. At 14:35 
    - **Stall rule.** If total CPU time again stays flat for 30 minutes, cancel the job and report the snapshot. Do not relaunch.
 3. **Conditions as before.** Rehash first and abort on any mismatch. The parser-gap stop and the final-only sample stop still apply. The sample goes only to the bound Director folder. Git gets aggregates only. On failure, report the captured diagnostics and do not patch anything.
 4. **Fallback.** The 31 Dec 12:00 CET fallback in Addendum 2 still stands.
+
+## Director confirmation 7 (30 Dec 15:00 CET): single launch of attempt 3
+
+The launcher's wording check did not accept Confirmation 6 (`3d0bc00`), so this addition restates it in the required form. **The Director confirms a single launch of attempt 3** of the v0.5 auxiliary verification, with these seven full pins:
+
+| Pin | SHA-256 |
+|---|---|
+| Draft 04 code ZIP (base) | `d52a4ec399f53f2a3cbf8607e24ff29493baf0fa697d909750e2d7db78d65a78` |
+| Isolation transport delta ZIP | `65e6d935d2b8d28d8e3f8a8766a0ebe2f0a8ac4527934fc2b93eec18d2e3aca8` |
+| Runtime manifest | `66599b0778d1fa1bd7496a7b24cb39e4ccb92730ebb72974550286bbb6b2a8a5` |
+| Completed request | `c1f8180fd2ff4d45f83328447f010099b0339e24a7581dd68631cfad3ae4a670` |
+| Final package checksum inventory | `313ed1ac289453f704375f540d380550005e67a6f359e8dd88c65ec9b4ed9217` |
+| Offline readback | `29cc6be7ebde246eb0d1f8170ece78c2c7fe9eeefcf98057c3cae5016051d484` |
+| Trace inventory | `26faa08b05e56388a68f8eef7ef4836f4add575d2c6d3b59e1c07b408e7f46e2` |
+
+**Resources:** 25 CPUs, 256 GB memory, 8-hour limit, default account, partition and QoS.
+
+**Unchanged from Confirmation 6:**
+- the 30-minute MaxRSS log;
+- the 30-minute flat-CPU stall rule;
+- rehash first;
+- the parser-gap stop and the final-only sample stop;
+- the sample goes only to the bound Director folder;
+- aggregates only in git;
+- no patching on failure.
+
+This supersedes Confirmation 6, which was never launched.
