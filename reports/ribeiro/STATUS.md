@@ -768,3 +768,7 @@ The Director confirmed the approved sequence under [the owner decision](https://
 ## R1 panel · 2026-12-30 07:33:26 UTC
 
 Four checkpoints passed final checks. The full 20-shard wave started on the shared L40S. Before evaluation, conservative charges were 8.139 GPU-hours and 9.958 core-hours including the accounting reserve.
+
+## R1 panel · 2026-12-30 07:42:07 UTC
+
+The evaluation stopped before a complete comparison. No partial effect estimate or retry. At the 100-search gate the projections were 12.223 GPU-hours and 48.285 core-hours. Conservative total lock charge 8.284 GPU-hours.
