@@ -947,3 +947,22 @@ proofs, local context and helper links. Family ID can begin with just
 a parent problem key plus generator or source exercise. Compare unseen
 families and held-out variants separately. January planning assumes
 v0.6 if approved. No v0.5 training or new game runs.
+
+## Additional v0.6 checks · 30 December 19:43 CET
+
+[Main proof variation and context checks](V05_DEEP_REVIEW.md#6-check-the-proposal-against-the-wider-export).
+The five numerical patterns yield 67,985 exact short pairs but only
+48 when masking standalone numbers. The Workbook-like subset yields
+62,961 and 59,273. Cap repetition while retaining literal numbers and
+examples where they change the proof. Review existing finite-set
+proofs outside Workbook before buying additional counting problems.
+For 10,481 of 67,894 Workbook-like short candidates the first target
+alone exceeds 1,200 characters. Preserve full states.
+
+[Scaffold test](AUTONOMOUS_EI.md#s-complete--30-december-1834-utc)
+finished with 152 of 303 verified after supplying a prefix, versus
+58 from scratch at the same student budget. The added label comparison
+fits inside the margin. The first 3,000-step control took 534 seconds
+on the L40S. The held-out reference loss rose by 0.0521 nats per token.
+Paired search is in progress. Neither hint completion nor a loss change
+establishes unassisted improvement.

@@ -198,3 +198,87 @@ supply. Count parent problems before variants and chunks.
 This is a recommendation for the next data pin. No use of the v0.5
 statement-only selection for EI follows from it. The pending auxiliary
 screen and any exclusions must be resolved before confirmatory evaluation.
+
+## 6. Check the proposal against the wider export
+
+I rejoined the 455,390 short action candidates in the estimated main
+proof regions to their full ordered goal text. The first two groups
+contribute almost the same number of rows. They teach very different
+levels of variation.
+
+| Group | Occurrences | Exact pairs | Pairs after masking digit runs and normalizing spaces | Distinct actions after the same masking |
+| --- | ---: | ---: | ---: | ---: |
+| Five numerical patterns | 67,986 | 67,985 | 48 | 26 |
+| Workbook-like | 67,894 | 62,961 | 58,752 | 4,175 |
+| Other files | 319,510 | 311,764 | 291,961 | 164,630 |
+
+The exact comparison uses newline-joined goals and trimmed actions.
+Masking only standalone ASCII numbers, preserving identifiers and
+whitespace, gives 48 and 59,273 for the first two groups. In the
+numerical groups, masking the goals alone leaves 11,629 patterns.
+Many differences are in numerical arguments to the tactic itself.
+A held-out exercise can therefore test getting the right number into
+the right slot even when its proof structure is familiar.
+
+This also changes the case for collecting new material. Exact
+deduplication would remove **one** of those 67,986 numerical rows.
+Start with a cap per source template, sample several different
+instances, and retain tests where the correct move changes with the
+numbers. Do not collapse all instances or train on masked numbers.
+A generator ID is helpful. A trial sampler can already use source
+and normalized structure to identify the most repetitive groups.
+
+### How much subject coverage is hiding outside Workbook?
+
+Every statement header linked to at least one proof header. Omit
+129 proof files with unmatched headers and six statements for which
+the simple declaration parser could not isolate one theorem or lemma.
+Count a target if any linked proof has at least three short action
+candidates in its estimated solution region. This is a sampling proxy.
+Nested syntax means that three candidates can come from one move.
+For the 37,570 linked statements with a parse, 24,589 pass this test.
+
+| Marker in the declaration after removing its name | All targets | With at least three candidates | Distinct digit-masked statement patterns among those |
+| --- | ---: | ---: | ---: |
+| Divisibility, prime, modular or gcd notation | 10,950 | 10,447 | 762 |
+| Finite types, sums, products or counting | 5,288 | 2,463 | 2,340 |
+| Function property or numerical function type | 2,405 | 1,679 | 1,664 |
+| A natural-indexed numerical sequence type | 894 | 605 | 595 |
+
+The markers overlap. For example, sequences can also be functions.
+The numerical groups account for 9,548 of the 10,447 modular and
+prime-related targets but only three masked patterns in that column.
+In contrast, **2,444 of the 2,463 finite or counting targets come from
+outside Workbook and the five numerical groups**. Summation in an
+applied proof need not involve devising a counting argument. For
+v0.6 I would first review the existing proofs for constructions,
+bijections, double counting and induction. Buy new examples for the
+missing moves even when their subject tags look well represented.
+The original Workbook numbers describe that subset only.
+
+### Which context change would I try first?
+
+Of 67,894 Workbook-like short main-proof candidates, 10,481 have a
+first target that **itself** exceeds 1,200 characters, measured from
+the turnstile to the end of that goal. Changing how we select local
+hypotheses cannot recover these targets at that length. The count falls
+to 2,943 at 2,400 and 585 at 4,096. Measure tokenizer lengths before
+translating these character counts into a January window.
+
+For a cheap input-only check I prioritized the first goal. If that goal
+is too long but its target fits with space for context, keep the target
+and split the remaining space between the start and end of its context.
+Use the first goal's suffix when the target consumes the budget.
+Of 28,523 rows with a recognizable, unambiguous local name used in the
+action, a plain suffix lost at least one such name on 11,485 rows at
+1,200 characters. The split view lost one on 8,080. At 2,400 the
+counts were 6,324 and 3,019. Name matches remain a lexical proxy,
+especially for multiline types. The action was used only to audit
+what survived.
+
+There is a tradeoff. At 1,200 characters the number of projected strings
+representing multiple different full goal texts rose from 1,620 to 1,701.
+At 2,400 it rose from 393 to 413. Test both views on verified tactic
+execution before changing the default. Store full goals now, route
+oversized targets to a longer window, and log which states still
+cannot be represented.
