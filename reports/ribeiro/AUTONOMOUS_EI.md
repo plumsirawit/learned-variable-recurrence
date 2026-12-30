@@ -471,6 +471,40 @@ unavailable, record that and stop K. Do not treat K versus H as a
 clean loss ablation because the numerical mode also changes. Estimated
 additional cost about three GPU-lock hours before the handoff margin.
 
+#### S2 early read · 30 December 21:46 UTC
+
+Across D8 and R-LN seed one, assisted-boundary labels gained five
+solves per model over the same ordered inputs. Combined, 23 gains
+and 13 losses give +0.98 points (paired 95% file bootstrap −0.20
+to +2.15). Against the unchanged parents the result was 309 versus
+307, 41 gains and 39 losses. Both intervals include zero. The order
+alone gained two net over shuffled. The R-LN warmup also differed
+numerically on 63 of 64 steps (maximum 0.00104). Both architectures
+passed row, replay, total label and schedule audits.
+
+Include the assisted-boundary arm in K to check whether substituting
+a shorter action benefits from equal tactic weighting. This adds four
+short runs, an estimated 0.7 GPU-lock hours. The longer schedules and
+the first-seed short schedules finished faster than projected. Keep
+the whole second seed block unchanged. The fresh panel remains sealed.
+
+#### First short block complete · 30 December 21:48 UTC
+
+| 512-step schedule | D8 s1 | R-LN s1 | Combined | Distinct proposals per call |
+| --- | ---: | ---: | ---: | ---: |
+| A+x | 168 | 83 | 251 | 3.10 |
+| B-samp(8) | 175 | 90 | 265 | 3.25 |
+| B-samp(32) | 174 | 96 | 270 | 3.31 |
+| Verified pairs, shuffled | 188 | 109 | 297 | 3.90 |
+| Verified pairs, ordered | 186 | 113 | 299 | 3.92 |
+| Ordered with student substitutions | 191 | 118 | 309 | 3.92 |
+
+All 6,144 searches passed the integrity checks. The deeper teacher
+added five net versus the shallower one (25 gains, 20 losses).
+All six short versions of the longer fits matched their first
+512 batches on label counts, depths and planned draws. Second seeds
+started at 21:48 UTC.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
