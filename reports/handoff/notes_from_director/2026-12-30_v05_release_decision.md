@@ -15,3 +15,21 @@
    - Any confirmed SAME is excluded in v0.5.1 under the adjudication rules.
    - Before any confirmatory miniF2F Test evaluation of a v0.5-trained model, the check must have completed. Any benchmark items it implicates are then excluded from that evaluation.
 3. **v0.6 stays unauthorized** until Plum decides on scope and resources.
+
+## Addendum 1 (30 Dec 17:35 CET): Plum approves all three candidates for publication; EI use deferred
+
+Plum's decision, made in the Director session: approve all three now and publish them on Hugging Face. This does not commit the statement-only pool to EI or self-training. Ribeiro's recommendation will answer that later, and the answer may be amended.
+
+| Candidate | Digest | Approved for |
+|---|---|---|
+| Release | **new digest after the card-only rebuild (pending)** | Publication on Hugging Face. Plum confirms the exact new digest before upload. |
+| Pair-training pool (67,146,729 Formalpedia occurrences) | `ef93525eacd3479a29a6829d974cc91c21e76f19d118f7c59bbdb59caad4d881` | Publication on Hugging Face and supervised training use in January. Sampling, passes and source balance stay with the January recipe. |
+| Statement-only pool (37,576 proved targets) | `2a22ddac8ea53d6ea17c7d59a457b5908239e409818be9ea769fbae3cdb82811` | Publication on Hugging Face only. Use for EI or self-training is not yet approved. It is decided after Ribeiro's January recommendation and may be amended. |
+
+**Packaging for upload:**
+- FormalMath publishes the two pools as clearly labelled selections, using a separate configuration or membership files, bound to their digests.
+- The card says that the statement-only pool's training role is undecided.
+- The card's contamination section applies to all three candidates.
+- Upload and independent download verification cover all three.
+
+These approvals are tied to the exact digests above. Any change to a pool means a new digest and a new approval.
