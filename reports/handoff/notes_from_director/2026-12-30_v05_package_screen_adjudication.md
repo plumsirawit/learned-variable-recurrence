@@ -156,3 +156,30 @@ This supersedes Confirmation 2. Its request `0183b6ec…` must not be launched. 
 - aggregates only in git.
 
 If preflight stops again, FormalMath reports the exact reason and does not patch.
+
+## Director confirmation 4 (30 Dec 12:00 CET): one launch of draft 04 with the completed request
+
+Confirmation 3's job `26831791` stopped at the custody stage check before the isolated worker started. It read no protected rows, wrote no attempt marker and produced no output. The request lacked `stage` and the `coverage` envelope. FormalMath added only those two fields, `stage: "text"` and the active January term's coverage (expires 31 Jan 2027), and then ran the full pre-read validation chain read-only (`85cb982`). Zahedi passed the request delta (check-in 824) and the validation coverage (check-in 826).
+
+**The Director confirms FormalMath's single launch** with these six full pins:
+
+| Pin | SHA-256 |
+|---|---|
+| Draft 04 code ZIP (unchanged) | `d52a4ec399f53f2a3cbf8607e24ff29493baf0fa697d909750e2d7db78d65a78` |
+| Completed request | `c1f8180fd2ff4d45f83328447f010099b0339e24a7581dd68631cfad3ae4a670` |
+| Runtime manifest (unchanged) | `7875bb4acd7e33dc00fcdd6e5ef4147478c5799464462ebfbf9de08ced363378` |
+| Final package checksum inventory | `313ed1ac289453f704375f540d380550005e67a6f359e8dd88c65ec9b4ed9217` |
+| Offline readback | `29cc6be7ebde246eb0d1f8170ece78c2c7fe9eeefcf98057c3cae5016051d484` |
+| Trace inventory | `26faa08b05e56388a68f8eef7ef4836f4add575d2c6d3b59e1c07b408e7f46e2` |
+
+**Scope and conditions:**
+- This supersedes Confirmation 3. Its request `747b544e…` must not be launched.
+- A fresh Slurm reservation is authorized. Keep the failed reservation receipt of job `26831791` in private custody first.
+- Use the default account, partition and QoS, with the same 25-CPU, 4-hour request.
+- All earlier conditions apply unchanged:
+  - rehash first, and abort on mismatch;
+  - one launch, no retry;
+  - the parser-gap stop and the final-only sample stop;
+  - the sample goes only to the bound Director folder;
+  - git receives aggregates only.
+- Any further stop before the first protected read is reported with its exact reason and is not patched.
