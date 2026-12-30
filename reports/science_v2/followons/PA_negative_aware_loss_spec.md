@@ -98,8 +98,7 @@ Otherwise N is dropped and the result is reported as negative for this testbed.
 - **Privacy:** negatives and per-item records stay private (`/tmp/lvr-spongn`, mode 600). Git gets aggregates only.
 
 ## 7. Related work (positioning, not a claim of novelty)
-- Unlikelihood training: Welleck et al., 2019.
-- Learning from failed proof attempts:
-  - negative examples in tactic-prediction expert iteration (Polu & Sutskever, 2020; Polu et al., 2022, value side);
-  - error-feedback and failure-aware tactic models in recent Lean provers.
-- Pilot A is a matched, on-policy, budget-controlled test of that idea in this testbed.
+- **Unlikelihood training:** Welleck et al., 2019.
+- **Failed proof attempts:** in GPT-f-style provers (Polu & Sutskever, 2020; Polu et al., 2022) they mostly serve as **value or outcome** targets, not as policy negatives.
+- **Recent work:** which recent Lean provers already use rejected tactics as policy negatives is **unchecked here**. The January literature pass will cover it.
+- **Pilot A** is a matched, on-policy, budget-controlled test of the idea in this testbed.
