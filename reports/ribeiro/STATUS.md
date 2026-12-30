@@ -764,3 +764,7 @@ The Director confirmed the approved sequence under [the owner decision](https://
 - 2026-12-30 05:33:09 UTC · tied s2 acquired the lock.
 - 2026-12-30 07:32:13 UTC · tied s2 finished 59,852 updates. Final train and dev probe NLL 0.16284 and 0.87689. Clipping on 2,069 updates. Cumulative fits used 8.097 GPU-hours and 8.111 core-hours. Full projection 11.639 GPU-hours and 29.680 core-hours.
 - All four final checks passed. Recheck panel resources and budget before evaluation. No search has started.
+
+## R1 panel · 2026-12-30 07:33:26 UTC
+
+Four checkpoints passed final checks. The full 20-shard wave started on the shared L40S. Before evaluation, conservative charges were 8.139 GPU-hours and 9.958 core-hours including the accounting reserve.
