@@ -181,3 +181,36 @@ Input: Ribeiro's v0.5 deep audit, `reports/ribeiro/V05_DEEP_REVIEW.md` (ribeiro-
   - Results produced under 4.24, including Tests 41 and 42, stay valid as recorded but are not directly comparable with January numbers.
   - A small re-baseline (C1/C0 on the dev panel and miniF2F Valid) runs on 4.37 before the January evals. Any statements that fail to elaborate on 4.37 are reported as aggregates.
   - miniF2F Test remains reserved for confirmatory runs.
+
+## Addendum 5: schedule, the version pin, and the auditor's data note (30 Dec 2026 late evening, Plum)
+
+**1. Schedule.** Pretraining starts on 6 Jan, and the posttraining deadline is extended beyond 15 Jan, possibly to 24 Jan. This supersedes the 15 Jan deadline in the main note and the window trade-off in Addendum 4 §1.
+- Pretraining keeps its full 8-day window, 6 Jan to about 14 Jan, under the 8-node / 16-GPU working limit.
+- The posttraining recipe will be decided later.
+
+**2. Lean version pin, from 1 Jan 2027.** All new work pins Lean 4.37.0-rc2 / Mathlib 0c200c9b: v0.6, the January pretraining runs, the January evaluation harness and posttraining.
+- Work before 31 Dec may use any version. Ablations and experiments already approved continue unchanged under their own specs and are not suspended. These are the depth ablation, F1–F4, Tests 41/42 and Ribeiro's pilots.
+- This refines Addendum 4 §6: the harness migration targets the January runs and doesn't touch any experiment already in flight.
+
+**3. Independent auditor's data note.** Gemini Neon, at Plum's request: `reports/handoff/notes_from_auditor/2026-12-30_gemini_neon_v06_data.md`. The `v0.5-clean` fork is still uploading. Director rulings:
+- **(1) ATOM rule patches: approved, as a named revision (ATOM v1.1).**
+  - The patches:
+    - exclude every `Lean.Parser.Term.*` kind;
+    - exclude `then`, `else`, `Lean.Parser.Termination.decreasingBy`, bare punctuation, and `sorry` / `admit`;
+    - break exact-span ties deterministically, one row per (file, start, end), keeping the lowest ordinal.
+  - Science patches `scripts/lp_views.py` and reports the removed-row counts per kind. FormalMath applies the patches in the v0.5.2 and v0.6 ATOM builds.
+  - Pilot 1's result is attributed to ATOM v1 as run.
+  - FormalMath reconciles v0.5.2 with `v0.5-clean`, explaining the delta by the documented differences.
+- **(2) 4.37 tracer fields: approved now, before bulk tracing.**
+  - Record per row: `is_original`, `is_substantive`, `goals_after`, `used_constants`, `decl_name`, `decl_kind` and `decl_span`.
+  - Archive the verified `.lean` source files in a private `sources` artifact. That makes a later term-mode view possible; it is not part of the January training.
+- **(3) Deduplication keys: compute them now, because they are lossless.** For each row: `decl_sig_sha256` and `decl_body_sha256`, which give `is_duplicate_helper` and `helper_copy_count`, plus a cross-source `problem_cluster_id` and `proof_variant_idx`.
+  - `problem_cluster_id` is the unit for the contamination screen and the family holdout. Report unique clusters and unique supervised characters per source.
+  - In the 4.37 migration, each unique helper declaration is traced or repaired once.
+  - **Pending Plum:** whether the sampling weights count an inlined helper once per family (director recommendation: yes). Training text stays unmodified either way.
+- **(4) Failure traces.**
+  - The `abortTactic` error-message fix goes into the 4.37 January harness (Prover-Euler).
+  - `log_fail` archiving of search dumps is approved for January EI. It is used for F4 only if Science confirms it doesn't change the F4 protocol or its outputs.
+  - Pilot A (negative-aware tactic loss, ≤10 GPU-h at 21M) is queued for a Science spec and runs in January after F1–F4.
+  - Pilot B (repair and backtracking trajectories) is parked until after the posttraining deadline.
+  - All traces stay private.
