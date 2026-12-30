@@ -21,6 +21,29 @@ budget. A result on repeatedly consulted files is exploratory. The parents
 already saw these files in pretraining. Keep miniF2F Test sealed for January
 and keep all benchmark problems out of training.
 
+## Evidence before autonomous runs · 30 December, 01:03 CET
+
+[Prover-Euler check-in 47](https://github.com/plumsirawit/learned-variable-recurrence/blob/1c925087/reports/prover_euler/STATUS.md)
+reports 171 verified solves for C1b, 174 for replay and 174 for the
+unchanged parents on miniF2F Valid. Student and replay agreed on 969 of
+976 paired outcomes. Two gains and five losses give one-sided exact
+McNemar p = 0.9375. One of four parents improved. The C2 gate stays
+closed. This is prior evidence from Euler, outside the variant count.
+
+Every round-2 student again selected update 7 at peak LR 3e-6. All
+student validation NLLs were within 0.00014 nats per token of the
+parent. The seven warmup steps sum to 4.2e-6 in learning rates.
+The frozen re-fit schedules sum to 1.25e-4 through 1.90e-4, about
+30–45 times as much. These ratios describe the schedule. Actual
+parameter movement also depends on gradients and optimizer state.
+
+Check whether the larger update changes which problems get solved
+before interpreting the net gain. Many gains offset by losses would
+point to a retention problem. Few changes would motivate checking
+novelty and first-step policy changes in Euler's pending diagnostics.
+The re-fit also changes replay composition and the evaluation domain,
+so comparing its score directly with C1b cannot isolate a dose effect.
+
 ## Experiment log
 
 Add an entry at launch and update it on completion or stop. Count every
