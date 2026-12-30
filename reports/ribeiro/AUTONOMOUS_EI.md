@@ -136,6 +136,25 @@ train-file comparison of B-samp, human exposure and novelty regardless
 of the transfer result. Lock the final candidate on held-out training
 files before evaluating it and the corresponding control on Valid.
 
+#### A1 complete and game transfer launched · 30 December 12:49 UTC
+
+D8 s1 closed 1,074/2,048 and verified 914, including 752 by expansion
+eight. The two batches used 8,663 GPU-lock seconds and 67,567 CPU
+seconds with 117 tactic timeouts and zero integrity or path extraction
+faults. The early pool had 936 path pairs and 182 new against eligible
+human actions. At 32 expansions these reached 1,325 and 317. The extra
+389 pairs included 135 new actions (34.7%). Across all 1,325 states,
+1,182 had a matching human state and 1,092 had multiple positives.
+
+The owner requested a [game benchmark and small transfer pilot](GAMES.md)
+before the remaining comparisons. Its unchanged-parent series acquired
+the GPU at 12:47 UTC. From the six preselected training subject areas,
+932 statements yielded 462 verified proofs and 629 distinct path pairs,
+137 new. Zero solved paths hit the exact game-root exclusion. The student
+has 629 states, 543 multi-positive. The human control has 575 states,
+530 multi-positive. Both replay streams passed the same exclusion.
+No training change is selected from benchmark outcomes.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
