@@ -2,6 +2,41 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 19:34 CET · Check-in 53: training-depth ablation (bounded reactivation): smoke done, wave 1 launched
+
+This follows spec `train_depth_ablation_spec.md` with director amendments A1–A6, **Addendum 1** and **Amendment 2 (Plum)**. Amendment 2 fixes the precision instead of the hardware: every run is fp16 autocast + GradScaler, mixed GPUs are allowed, and the GPU model is recorded per run.
+
+**Code** (`prover_euler/pd_fp16/`).
+- `train_tacgen.py` is the main `e17c0544` byte copy plus only the fp16 change, behind the spec key `"amp": "fp16"`: fp16 autocast and `torch.amp.GradScaler`, with the scale logged at each evaluation. Without the key every scaler call is the identity, so bf16 is unchanged.
+- `pd_tacgen.py` and `pd_depth.py` are unchanged copies.
+- `tda.py` is the launcher, with σ = 0 and no noise:
+  - **A1:** at each of the trainer's evaluations (every 5,000 steps and the last step) it saves `ckpt_step<N>.pt` and logs dev NLL at r̄ and at r = 3.
+  - **A2:** it stops on a non-finite NLL, or on NLL(r̄) above 2× the reference at the same step fraction. The job then reruns once at lr 5e-4 ("lrhalf"), still in fp16.
+  - **A2 reference:** fixed before data as the 2×2 INJ log of the same seed (bf16, evaluations at 5k–30k). It is compared only at fractions ≥ 1/6 − 0.05, because the smoke showed that comparing step 500 with the 5k point trips the guard spuriously.
+  - **Sweep:** dev NLL at r ∈ {1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64}, the relative-step and turning diagnostics run to the largest r, and greedy agreement between r̄ and 2r̄ on 200 dev goals.
+
+**Smoke (pipeline and throughput, Amendment 2), fp16:**
+- **RTX 3090, r̄ = 3, 30k schedule, run to step 5k:**
+  - dev NLL 1.290 / 0.979 / 0.880 / 0.825 / 0.782 at 1k–5k, against **0.7833 for the 4090 bf16 2×2 run at 5k**;
+  - the loss scale rose from 65,536 to 262,144, with no inf or NaN;
+  - peak memory 10.4 GB; 195 s per 1,000 steps.
+  - fp16 evaluation of the bf16 2×2 INJ s1 checkpoint at r = 3 gives 0.59030, against 0.59036 in bf16 (labelled cross-check).
+- **RTX 3090, r̄ = 32, P schedule:** about 1.1 s per step. It ran only to step 500, where the A2 fraction mismatch above stopped it spuriously; that is now fixed.
+- **RTX 2080 Ti (11 GB), accumulation parity:** `apps_per_mb` 8 vs 4 (the trainer's own micro-batching, whole-batch token-sum normalisation) gives dev NLL 2.79008 / 2.78993 at 200 steps and 1.92589 / 1.92580 at 400 steps.
+  - Peak memory is 9.7 GB and 5.2 GB respectively. r̄ = 32 at `apps_per_mb` 4 peaks at 6.4 GB.
+  - Speed: about 0.3 s per step at r̄ = 3 and about 2.0 s per step at r̄ = 32. No inf or NaN.
+- **Choices:** `apps_per_mb` 4 on every arm, and `vram_frac` 0.95 (a memory cap only).
+- **Queue (`--test-only`):** 3090/4090 jobs of 4 h or less start about 31 Dec 11:50, while 2080 Ti slots (`gpu.24h`/`gpu.120h`) start within minutes. **Wave 1 therefore runs on RTX 2080 Ti.**
+
+**Wave 1** (seed 1) consists of 14 jobs: the 13 arms of spec §3, plus **r̄ = 3 retrained in fp16** (Amendment 2). They were submitted longest first: P32, P12, P6, D4-60k, F1, F2, D8-30k, F6, F12, F32, R3, P2, D4-30k, P1.
+- This is within the 16-GPU concurrency limit, and nothing more is queued.
+
+**Projection** from smoke rates, at about 2.5 GPU-h per r̄ = 3-equivalent on a 2080 Ti, where P-r̄32 measured about 6.7×:
+- about 54 GPU-h per seed, so about 107 GPU-h for both seeds. **That exceeds the 100 GPU-h cap.**
+- Following the spec's rule, **P-r̄32 would be dropped in seed 2**, giving about 90 GPU-h.
+- I'll re-project from wave 1's measured 1k-step rates (A3) before submitting seed 2.
+- A4 (P-r̄100) cannot fit in what remains under the cap and would be reported as not run.
+
 ## 2026-12-30 10:17 CET · Check-in 52: noise × injection 2×2 done; RE-PARKED
 
 This is the result of director note `2026-12-30_noise_injection_2x2_euler.md`, with Science's amendments in `f2072043`. It covers 12 runs on RTX 4090 (one per GPU) at the Programme D 5M recipe. Setup and checks are in check-in 51. Dev data only, no test sets. These are aggregates; Science writes the opinion.
