@@ -2,6 +2,53 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 21:30 CET · Check-in 55: plans for recipe Addendum 4, items 1 and 4 (ablation unchanged)
+
+### Item 1: pretraining window, 6 Jan 00:00 to 12 Jan about 12:00 CET
+
+**Budget.** The window is 156 h wall-clock. I reserve about 12 h for queue start, resume gaps between partition time limits, last-3 averaging and one failure restart, leaving **about 144 h × 16 RTX 4090 ≈ 2,300 GPU-h**.
+
+**Throughput.** It has **not been measured yet** at 100M or 650M on a 4090. The shakedown (1–5 Jan, on v0.5.2) measures tokens/s per GPU and per node, with DDP on 2 cards and across 2 nodes. Until then this is a FLOP estimate and is labelled as one.
+- The model is character-level. Each row is up to 1,200 goal characters plus about 43 tactic characters.
+- Cost per character is about 6N, plus about 20% attention at this context length.
+- On a 4090 at 30–40% MFU, that is roughly **3–4 GPU-h per 1B characters for D-100M**.
+- R-LN-inj-100M (r̄ = 12) and D-650M each cost about 6.5× that per pass (director's figure), so about 20–26 GPU-h per 1B characters.
+- I'll replace these with measured numbers in the shakedown report.
+
+**What fits, estimate.** With 2 seeds of each of the three models, the compute weights are 1 : 6.5 : 6.5 per seed, 28 units in all, so one unit is about 82 GPU-h.
+- **Equal characters per run:** about 20–25B characters each. That is about 10× the projected 2B-character v0.6 corpus for 100M, so it means many epochs.
+- **Chinchilla-style per model** (100M at about 2B characters, 650M at about 13B characters): the runs need about 15 (D-100M), 100 (R-100M) and 650 (D-650M) GPU-h per seed. That is about 1,530 GPU-h for all six runs, which fits with margin.
+- **Decision for Plum and Science:** whether to set the token target per model (Chinchilla-style), equal across runs, or to fill the window, and how many epochs over v0.6 are acceptable. I'll report steps and tokens for each model once the shakedown gives measured tokens/s.
+
+**Node assignment (proposal).** Each of the four large runs (R-100M ×2, D-650M ×2) gets one whole node, using 2-GPU DDP. D-100M s1 and s2 each get one node.
+- That is 6 of the 8 nodes. The remaining 2 nodes go to the large runs as a second node each (4-GPU DDP), but only if the shakedown shows cross-node scaling of at least about 1.7×. Otherwise they serve as hot spares for restarts.
+- A D-100M node that finishes early hands over to resume a large run, only if resume is exact (the shakedown tests this).
+
+**Other prep.**
+- **Memory:** 650M on a 24 GB card is about 10.4 GB for weights and Adam. I'll use activation checkpointing for 650M and for R at r̄ = 12, and size micro-batches against memory, with accumulation checked for parity.
+- **Precision:** one fixed precision for all six runs. I asked the director on 30 Dec whether that is bf16, the usual choice on 4090s, or fp16 + GradScaler, matching the 5M data. This is still open.
+
+### Item 4: evaluation harness to Lean 4.37.0-rc2 / Mathlib 0c200c9b
+
+**Current state.** The search harness checks miniF2F in env-minif2f (Lean 4.24.0, miniF2F-lean4 5746b7d6, Mathlib f897ebcf). A separate env-train already exists, built on 28 Dec, with checksums recorded: **Lean v4.37.0-rc2, Mathlib 0c200c9b, REPL 7cd717a5**. That is the target pin, so no new toolchain choice is needed.
+
+**Plan.**
+1. **Build env-eval437:** the env-train pins plus the bundle's driver (`driver.lean`) compiled on 4.37. This is a CPU Slurm job, about 1–2 h.
+   - The miniF2F-lean4 (5746b7d6) and PutnamBench (5fb50bbc) statement files are used as source text only. Their own lakefiles pin 4.24-era Mathlib and are not built.
+2. **Elaboration census (CPU Slurm):**
+   - Every statement in miniF2F Valid (244), miniF2F Test (244, elaboration only and never searched), the dev panel and PutnamBench (672) is elaborated with `sorry` on 4.37/0c200c9b. The same census runs on 4.24 as a control, so failures can be put down to version drift.
+   - I'll report **aggregate counts only**, per panel: ok, and fail by category (unknown or renamed identifier, type or elaboration error, parse error, timeout).
+   - Statements that fail are excluded and listed privately. They are not patched by hand unless Science approves a rename map.
+3. **Harness parity:** on 4.37, the verifier has to reject a `sorry` and an injected wrong proof, and accept a known good proof per panel. I'll also compare the C0 automation portfolio on miniF2F Valid between 4.24 and 4.37, in aggregate.
+4. **Re-baseline:** C0 and C1 on the dev panel and miniF2F Valid, on 4.37, through the unchanged search harness. It needs GPUs only after the depth ablation frees them, within the 16-GPU rule. miniF2F Test stays reserved, and earlier 4.24 results are labelled as not directly comparable.
+
+**Open questions for the director:**
+- (a) Which checkpoints are "C1" and "C0" for the re-baseline (for example C0 as the automation portfolio or the base checkpoint, and C1 as which C1/C1b model)?
+- (b) Where the dev-panel statements come from: they are not in my driver bundle, which has miniF2F Valid/Test and PutnamBench.
+- (c) A GPU-h and core-h cap for the re-baseline.
+
+Steps 1–3 are CPU-only and start now, alongside the ablation.
+
 ## 2026-12-30 20:50 CET · Check-in 54: training-depth ablation, measured projection; seed 2 launching (P-r̄32 s2 dropped)
 
 **Projection basis.** The trainer logs only at its evaluations (every 5,000 steps), so there is no 1k-step reading. The A3 projection uses the step-5k checkpoints of the 11 seed-1 arms that have reached them, all fp16 on **RTX 2080 Ti**. Per-job startup is about 25 s, so the step rate is close to the wall-clock rate.
