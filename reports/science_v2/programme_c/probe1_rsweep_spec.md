@@ -80,3 +80,9 @@ R-LN was trained with r ~ 1 + Poisson(2), capped at 6, and evaluated only at r =
 2. A2 runs after Pilot 1's search wave and after Pilot 2's training stages are in the queue. Pilot 2's searches keep priority.
 3. Part B runs on the director's host decision.
 4. Aggregates go to `reports/science_v2/programme_c/probe1_rsweep_report.md`. Per-item records stay private (swart /tmp; Euler).
+
+## 6. Host decision (2026-12-30 03:36 CET, before any probe-1 data)
+
+**Part B:** the director's decision (main `3dceed7d`) gives Part B to Prover-Euler on Euler 2080 Tis, capped at ≤ 8 GPU-h and ≤ 40 core-h. The r = 3 item-level parity gate runs first, on Valid only. Prover-Euler posts the aggregates in its STATUS, and Science writes the analysis. The analysis includes the FLOP-matched view against follow-up A's 32-expansion r = 3 results for the same checkpoints.
+
+**Part A:** stays on swart under the full 6 GPU-h and 30 core-h. The A2 prefix rule (§2) therefore no longer reserves anything for Part B.
