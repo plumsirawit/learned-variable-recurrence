@@ -99,6 +99,21 @@ D8 s1 audit at eight expansions closed 29/64, verified 25 and yielded
 CPU time 697 seconds. The first 1,024-statement collection at 32 expansions
 started at 10:22 UTC.
 
+At 11:36 UTC the first D8 half finished. All 64 shorter audits matched
+on candidate sequences, closure and verification. Of 1,024 searches,
+524 closed, 450 verified, 367 verified by eight and 83 more by 32.
+There were 65 tactic timeouts, no integrity faults and no path extraction
+failures. The search used 18,759 policy calls, 24.75M padded decode
+positions and 105,100 candidate attempts in 4,400 GPU-lock seconds and
+34,755 CPU seconds. The second half started at 11:36 UTC.
+
+Against eligible human replay, the first eight expansions supplied 448
+distinct path pairs, of which 92 were new. By 32 there were 641 pairs,
+160 new. Thus the marginal novelty rate was 68/193 (35%) versus 92/448
+(21%) early. This is an acquisition result. A student may learn nothing
+useful from those additions. Compare full, early and novel-only supervision
+where time allows. Exclude the 74 unverified closes entirely.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
