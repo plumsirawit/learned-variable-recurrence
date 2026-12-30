@@ -107,3 +107,16 @@ The [supervised curves](SUPERVISED.md) motivate a low-repeat pilot. They
 cannot set the stopping point on a substantially larger or differently
 weighted corpus. This assessment changes no dataset, permissions or active
 EI inputs.
+
+## Update after the owner decision
+
+[Addendum 1](https://github.com/plumsirawit/learned-variable-recurrence/blob/c9f7dd2e/reports/handoff/notes_from_director/2026-12-30_v05_release_decision.md)
+approves the 67,146,729-occurrence pair pool for January supervised
+training. The 37,576-target statement pool has publication approval only.
+My recommendation is to test a small, screened, training-only subset
+for verified prefix exercises after separate approval and after checking
+the overlap with the supervised view. Report how many roots, subgoals
+and actions are genuinely new to the model. Do not draw targets from
+evaluation families. The pending helper-lemma screening and resulting
+exclusions must be resolved before confirmatory Test scoring. No v0.5
+records were used in the December experiments.

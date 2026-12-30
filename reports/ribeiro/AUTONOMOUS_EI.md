@@ -269,6 +269,38 @@ R-LN s1 began with its separate eight-expansion prefix audit. Both
 collectors use identical targets, decoder, budget, diversity rule
 and seed. Compare their overlap before fitting H.
 
+### S · Can a verified prefix make a training exercise easier?
+
+At the owner's direction the game experiments are finished. Use
+synthetic exercises derived only from historical training files. In
+addition to H's order comparison, test actual rollouts from intermediate
+states. This diagnostic fits inside the handoff margin.
+
+Use all 303 D8 s1 verified proofs with at least two proposals. Replay
+the prefix in the original environment, leaving the final action hidden.
+For the 86 with at least three actions also leave the final two hidden.
+Check the ordered goals at the root and after every supplied step.
+Give R-LN s1 up to eight DIV expansions from that point with seed 8119.
+Only count independently cold-verified proofs of the original target,
+including the prefix. Record wins and losses against R-LN's unassisted
+eight-expansion prefix on the same tasks. Report rescues among its
+32-expansion failures and the number of new state–action pairs.
+
+These are teacher-selected exercises. Hints cost additional teacher
+search and replay. A rescue measures the value of supplied intermediate
+states, not independent solving or learning. Keep the rollout results
+separate from H's two original practice orders and all evaluations.
+For January, distinguish a lack of suitable exercises from a lack of
+transfer even after practice. Use the latter comparison to decide
+whether to try more rounds. Target cost here is 0.25 GPU-lock hours
+and two CPU core-hours.
+
+**A2 batch check.** One R-LN search stopped after 23 expansions
+with a bad driver status, no close and no verified proof. The recorded
+status counter does not identify the exact cause. Exclude the whole
+search. Require full coverage, verified trajectory checks and zero
+path extraction errors for all retained proofs. No retries.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
