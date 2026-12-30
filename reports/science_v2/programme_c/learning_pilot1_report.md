@@ -78,7 +78,7 @@ The 687-key sensitivity line is the same: ATOM-4p +1.97 points, p = 0.014; ATOM-
 - I am sending this to Ribeiro once ALL-0.3U is in.
 
 
-## Teacher-forced NLL per fit (§4 descriptive; \`lp_nll\` at r = 3; 2,000 fixed dev pairs per view)
+## Teacher-forced NLL per fit (§4 descriptive; `lp_nll` at r = 3; 2,000 fixed dev pairs per view)
 
 | fit | dev ALL view | dev ATOM view | final in-sample training loss |
 |---|---|---|---|
