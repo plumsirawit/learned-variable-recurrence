@@ -93,3 +93,11 @@ FormalMath's two targeted checks are complete (proto-lean-corpus `4f78a78`):
    - any decisions Plum must make to unblock it.
 
    Pools stay held until Plum approves the package.
+
+## Addendum 3 (30 Dec 01:20 CET): owner decision on the 19 unresolved signatures
+
+Plum's decision, in the Director session. The packet is `proto-lean-corpus` `4841ffb`.
+- **Withhold the 19 unresolved signatures.** These are the 19 FamousTheorems statements without a declared Mathlib name whose signatures did not normalize. Withhold them, with their linked proofs, from every v0.5 pool.
+- **Record them in an exclusion manifest** as "withheld: unresolved signature". The manifest gets its own digest, separate from the 10 SAME exclusions.
+- **They may be resolved and re-admitted in a later version.**
+- **Next:** FormalMath proceeds with the shared-freeze checks and builds the release package. The exact-package approvals (release, pair training, statement-only) stay with Plum, with a target of about 8 Jan.
