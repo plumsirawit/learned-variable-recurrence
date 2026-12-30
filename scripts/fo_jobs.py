@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Follow-on job driver for F1-F3 (followons/*_spec.md; director approval e949c1b0). Runs the approved order
   F3 lr grids -> F1 -> F2 training -> F3 main runs (needs the grid selection)
-on the given GPUs with SLOTS concurrent runs per GPU. Resume-safe: a run whose result.json exists is skipped.
-After every R-LN-inj run, the depth sweep (fo_depth.py) runs in the same slot. No run starts after --no_dispatch.
+as static per-card queues (RUNS/fo_queues/queue_card<g>.jsonl: item, gpu, seed, steps, keys, output path, expected
+GPU-h), SLOTS items at a time per card. Resume-safe: finished items (result.json / depth.json) are skipped. Every
+R-LN-inj run is followed by its depth-sweep item on the same card. Nothing is dispatched at or after --no_dispatch;
+at --hard_stop live items are terminated and reported unfinished.
 
-  fo_jobs.py plan                      # print the job list (no GPU)
-  fo_jobs.py run --gpus 0,1,2 --slots 2 --no_dispatch 23:45 [--precision bf16]
+  fo_jobs.py plan --gpus 0,1,2         # write + print the static per-card queues (no GPU)
+  fo_jobs.py run --gpus 0,1,2 --slots 2 --no_dispatch 23:45 --hard_stop 23:55 [--precision bf16]
   fo_jobs.py summary > fo_summary.json # aggregates only (final dev NLL, depth sweep, skipped, sup, wall time)
 Env: LVR_DS (mathlib_ds dir), LVR_RUNS (run root; must contain vocab.json), LVR_PY (python), LVR_LOGS (log dir).
 F2's A0 is F1's B (same host type and precision; director rule). F3's AdamW+cosine cell is F1's B / D4-B when the
@@ -102,45 +104,155 @@ def all_jobs():
     return grid_jobs() + f1_jobs() + f2_jobs() + (j3 or [])
 
 
-def cmd_for(sp, gpu, precision):
-    sp = dict(sp, precision=precision, vram_frac=0.9 / SLOTS)
-    log = LOGS / f"{sp['name']}.log"
+# expected GPU-h per job on one card alone (4090-equivalent; Programme D measured 0.95 GPU-h for R-LN-inj 30k steps;
+# D4, 10k-step grids and Muon overhead are scaled estimates, unmeasured). With 2 slots per card expect ~1.3-1.6x wall.
+def expected_h(name):
+    if name.endswith(":depth"):
+        return 0.05
+    r = "_rinj_" in name
+    if name.startswith("fo3g_"):
+        h = 0.32 if r else 0.17
+    else:
+        h = 0.95 if r else 0.5
+    return round(h * (1.1 if "muon" in name else 1.0), 3)
+
+
+def f3_names():
+    return [f"fo3_{o}_{s}_{a}_s{seed}" for a in ("rinj", "d4") for seed in (1, 2) for o in ("adamw", "muon")
+            for s in ("cosine", "warmdown")]
+
+
+def phases():
+    """Approved order; every analysed R-LN-inj run (not the lr grids) is followed by its depth sweep item '<name>:depth'."""
+    ph = [[j["name"] for j in grid_jobs()], [j["name"] for j in f1_jobs()], [j["name"] for j in f2_jobs()], f3_names()]
+    return [[x for n in p for x in ([n, n + ":depth"] if "_rinj_" in n and not n.startswith("fo3g_") else [n])]
+            for p in ph]                                    # lr-grid runs get no depth sweep (selection only)
+
+
+def make_queues(ncards):
+    """Static per-card queues: within each phase, longest job first onto the least-loaded card (a depth item stays
+    on its run's card, right after it). Returns {card_index: [items]}."""
+    q = {c: [] for c in range(ncards)}; load = [0.0] * ncards
+    for p in phases():
+        runs = [n for n in p if not n.endswith(":depth")]
+        for n in sorted(runs, key=lambda n: -expected_h(n)):
+            c = min(range(ncards), key=lambda i: load[i])
+            q[c].append(n); load[c] += expected_h(n)
+            if n + ":depth" in p:
+                q[c].append(n + ":depth"); load[c] += expected_h(n + ":depth")
+    return q
+
+
+def write_queues(gpus, outdir):
+    outdir.mkdir(parents=True, exist_ok=True)
+    q = make_queues(len(gpus)); total = {}
+    for c, items in q.items():
+        with open(outdir / f"queue_card{gpus[c]}.jsonl", "w") as f:
+            for n in items:
+                base = n.split(":")[0]; sp = next((j for j in all_jobs() if j["name"] == base), None)
+                rec = {"item": n, "gpu": gpus[c], "expected_gpu_h": expected_h(n),
+                       "out": str(RUNS / base / ("depth.json" if n.endswith(":depth") else "result.json"))}
+                if sp and not n.endswith(":depth"):
+                    rec.update(seed=sp["seed"], steps=sp["steps"],
+                               keys={k: v for k, v in sp.items() if k not in BASE or BASE[k] != v})
+                elif base.startswith("fo3_"):
+                    rec["note"] = "spec resolved at dispatch from the grid selection (dropped if it equals F1 B)"
+                f.write(json.dumps(rec) + "\n")
+        total[gpus[c]] = round(sum(expected_h(n) for n in items), 2)
+    return q, total
+
+
+def spec_of(name):
+    base = name.split(":")[0]
+    if base.startswith("fo3_") and f3_jobs() is None:
+        return "WAIT"
+    return next((j for j in all_jobs() if j["name"] == base), None)       # None: F3 cell shared with F1 B -> skip
+
+
+def cmd_for(item, sp, gpu, precision, slots):
     env = dict(os.environ, CUDA_VISIBLE_DEVICES="" if SMOKE else str(gpu), OMP_NUM_THREADS="2",
                PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
-    c = f"{PY} {S / 'fo_train.py'} '{json.dumps(sp)}' > {log} 2>&1"
-    if sp.get("pd"):
-        c += (f" && {PY} {S / 'fo_depth.py'} {RUNS / sp['name']} {RUNS / sp['name'] / 'depth.json'} --device {'cpu' if SMOKE else 'cuda'}"
-              f" > {LOGS / (sp['name'] + '_depth.log')} 2>&1")
-    return c, env
+    if item.endswith(":depth"):
+        n = sp["name"]
+        return (f"{PY} {S / 'fo_depth.py'} {RUNS / n} {RUNS / n / 'depth.json'} --device {'cpu' if SMOKE else 'cuda'}"
+                f" > {LOGS / (n + '_depth.log')} 2>&1"), env
+    sp = dict(sp, precision=precision, vram_frac=0.9 / slots)
+    return f"{PY} {S / 'fo_train.py'} '{json.dumps(sp)}' > {LOGS / (sp['name'] + '.log')} 2>&1", env
 
 
-def run(gpus, slots, no_dispatch, precision):
-    global SLOTS
-    SLOTS = slots
+def done(item):
+    n = item.split(":")[0]
+    return (RUNS / n / ("depth.json" if item.endswith(":depth") else "result.json")).exists()
+
+
+def run(gpus, slots, no_dispatch, hard_stop, precision):
+    """Each card runs its own static queue (queue_card<g>.jsonl, written on first start) in order, `slots` at a time.
+    A depth item starts only after its run's result exists. Nothing (runs or sweeps) is dispatched at or after
+    no_dispatch; at hard_stop every live item is terminated (SIGTERM to its process group) and reported unfinished."""
+    import signal
     LOGS.mkdir(parents=True, exist_ok=True)
     assert (RUNS / "vocab.json").exists(), f"missing {RUNS / 'vocab.json'}"
-    stop_at = dt.datetime.combine(dt.date.today(), dt.time.fromisoformat(no_dispatch))
-    free = [g for g in gpus for _ in range(slots)]
-    live, done_names, started = {}, set(), set()
+    today = dt.date.today()
+    nd = dt.datetime.combine(today, dt.time.fromisoformat(no_dispatch))
+    hs = dt.datetime.combine(today, dt.time.fromisoformat(hard_stop))
+    qdir = RUNS / "fo_queues"
+    if not all((qdir / f"queue_card{g}.jsonl").exists() for g in gpus):
+        _, tot = write_queues(gpus, qdir)
+        print(f"{dt.datetime.now():%H:%M:%S} queues written to {qdir}; expected GPU-h per card {tot}", flush=True)
+    queues = {g: [json.loads(l)["item"] for l in open(qdir / f"queue_card{g}.jsonl")] for g in gpus}
+    live = {}                                                  # item -> (Popen, gpu)
+    say = lambda m: print(f"{dt.datetime.now():%H:%M:%S} {m}", flush=True)
     while True:
-        for n, (p, g) in list(live.items()):
+        now = dt.datetime.now()
+        for it, (p, g) in list(live.items()):
             if p.poll() is not None:
-                ok = (RUNS / n / "result.json").exists()
-                print(f"{dt.datetime.now():%H:%M:%S} end {n} rc={p.returncode} ok={ok}", flush=True)
-                free.append(g); del live[n]; done_names.add(n)
-        pending = [j for j in all_jobs() if j["name"] not in started and not (RUNS / j["name"] / "result.json").exists()]
-        waiting_f3 = f3_jobs() is None
-        if not pending and not live and not waiting_f3:
-            print(f"{dt.datetime.now():%H:%M:%S} ALL DONE", flush=True); return 0
-        if dt.datetime.now() >= stop_at:
+                say(f"end {it} gpu{g} rc={p.returncode} ok={done(it)}"); del live[it]
+        if now >= hs and live:
+            for it, (p, g) in live.items():
+                try:
+                    os.killpg(p.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                say(f"HARD STOP: SIGTERM {it} gpu{g} (unfinished)")
+            t_end = time.time() + 30                            # wait for each process group to drain, then SIGKILL
+            for it, (p, g) in live.items():
+                while time.time() < t_end:
+                    p.poll()                                    # reap the shell: a zombie still counts in the group
+                    try:
+                        os.killpg(p.pid, 0); time.sleep(1)
+                    except ProcessLookupError:
+                        break
+                else:
+                    try:
+                        os.killpg(p.pid, signal.SIGKILL); say(f"HARD STOP: SIGKILL {it} (did not exit in 30 s)")
+                    except ProcessLookupError:
+                        pass
+            live.clear()
+        remaining = {g: [it for it in queues[g] if not done(it) and it not in live] for g in gpus}
+        if not any(remaining.values()) and not live:
+            say("ALL DONE"); return 0
+        if now >= nd:
             if not live:
-                print(f"{dt.datetime.now():%H:%M:%S} NO-DISPATCH reached; {len(pending)} not started", flush=True)
-                return 2
+                left = [it for g in gpus for it in remaining[g]]
+                say(f"NO-DISPATCH reached; not started: {left}"); return 2
         else:
-            while free and pending:
-                sp = pending.pop(0); g = free.pop(0); c, env = cmd_for(sp, g, precision)
-                live[sp["name"]] = (subprocess.Popen(c, shell=True, env=env), g); started.add(sp["name"])
-                print(f"{dt.datetime.now():%H:%M:%S} start {sp['name']} gpu{g}", flush=True)
+            for g in gpus:
+                nlive = sum(1 for _, (_, gg) in live.items() if gg == g)
+                for it in remaining[g]:
+                    if nlive >= slots:
+                        break
+                    sp = spec_of(it)
+                    if sp == "WAIT":
+                        break                                  # F3 main needs the grid selection: keep queue order
+                    if sp is None:
+                        say(f"skip {it} (shared with F1 B)"); queues[g].remove(it); continue
+                    if it.endswith(":depth") and not done(it.split(":")[0]):
+                        if it.split(":")[0] in live:
+                            continue                           # its run is still training; later items may start
+                        say(f"skip {it} (run has no result)"); queues[g].remove(it); continue
+                    c, env = cmd_for(it, sp, g, precision, slots)
+                    live[it] = (subprocess.Popen(c, shell=True, env=env, start_new_session=True), g); nlive += 1
+                    say(f"start {it} gpu{g} expected {expected_h(it)} GPU-h")
         time.sleep(20)
 
 
@@ -162,17 +274,18 @@ def summary():
     print(json.dumps(out, indent=1))
 
 
-SLOTS = 2
 if __name__ == "__main__":
     a = sys.argv[1:]
+    kw = dict(zip(a[1::2], a[2::2]))
+    gpus = [int(x) for x in kw.get("--gpus", "0,1,2").split(",")]
     if a[:1] == ["plan"]:
-        for j in all_jobs():
-            print(j["name"], json.dumps({k: v for k, v in j.items() if k not in BASE or BASE[k] != v}))
+        q, tot = write_queues(gpus, Path(kw.get("--outdir", str(RUNS / "fo_queues"))))
+        for g in gpus:
+            print(f"card {g}: expected {tot[g]} GPU-h:", " ".join(q[gpus.index(g)]))
         print("F3 main:", "pending grid selection" if f3_jobs() is None else f"{len(f3_jobs())} runs")
     elif a[:1] == ["run"]:
-        kw = dict(zip(a[1::2], a[2::2]))
-        sys.exit(run([int(x) for x in kw["--gpus"].split(",")], int(kw.get("--slots", 2)),
-                     kw.get("--no_dispatch", "23:45"), kw.get("--precision", "bf16")))
+        sys.exit(run(gpus, int(kw.get("--slots", 2)), kw.get("--no_dispatch", "23:45"), kw.get("--hard_stop", "23:55"),
+                     kw.get("--precision", "bf16")))
     elif a[:1] == ["summary"]:
         summary()
     else:
