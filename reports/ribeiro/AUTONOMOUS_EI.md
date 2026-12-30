@@ -170,6 +170,54 @@ A separate unchanged-parent test began at 13:48 UTC. Reject proposals
 that violate the game inventory before expanding them. Keep independent
 verification and the official runner as final judges.
 
+### H · Teacher budget, exposure and practice order
+
+Plan at 13:50 UTC, before scoring these variants. After the fixed-dose
+transfer check, complete collection with R-LN s1 on the same 2,048
+files. Use a shared pool from both seed-one parents. See [Science's
+recipe](https://github.com/plumsirawit/learned-variable-recurrence/blob/19459ef5/reports/handoff/science_to_engineering/2026-12-25_B2_phaseIII_bsamp_recipe.md).
+I will separate two questions.
+
+1. **Does buying a longer teacher search help the student?** Start
+   with D8 s1 and R-LN s1. Compare the 32-expansion B-samp pool to its
+   eight-expansion prefix and the 32-expansion A+x human control.
+   A+x samples eligible human pairs uniformly at matched states.
+   B-samp samples states uniformly, then a distinct tactic uniformly
+   from the union of human and verified path actions at that state,
+   capped at eight by deterministic hash. The comparison includes
+   state coverage and weighting as well as new labels. Use a fresh
+   AdamW optimizer, 3,000 updates, peak 1e-4, 100-step warmup and
+   cosine decay with a 10% floor. This imports the earlier 42M dose
+   into both families as an exploratory stress test.
+2. **Does finishing a proof first help the model learn longer proofs?**
+   Use only verified path pairs in the intervention slots. For each
+   ordered state and action, take the minimum observed distance from
+   there to closure, including that action. Group into one, two, and
+   three or more steps. These are observed distances along a proof,
+   not proof of minimum length. Shuffle complete passes over unique
+   pairs and truncate to fill each schedule segment. Compare the same
+   8,192 exposures per student in two orders. Both schedules start
+   and end with the same 64 mixed updates. In between, use 384
+   constant-rate steps, either shuffled or in three equal stages.
+   The stages start with finishing steps, then mix one- and two-step
+   examples, then include longer suffixes while retaining both earlier
+   groups. Resume parent AdamW with linear warmup and decay on the two
+   outside blocks and peak 1e-5. Check exact example multiplicities
+   and summed learning rates per example. This tests the order of
+   supervised actions. There is no live rollout from an intermediate
+   state and no additional information at inference.
+
+Use 16 intervention and 48 common replay examples per update, gradient
+clip one, equal weight per tactic sequence and the final checkpoint.
+Compare verified solves at eight expansions on the 512 repeated
+files with seed 7331, including gains, losses and multistep counts.
+Check human-reference loss and proposal diversity. Report exploratory
+intervals by resampling files with all models together, 20,000 draws,
+seed 20261230. These omit seed and model-selection uncertainty.
+Reserve the second 512 for checking a locked contrast. Failure of an
+arm to beat the unchanged parent matters even when a control fares
+worse. Do not choose among variants on a benchmark.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
