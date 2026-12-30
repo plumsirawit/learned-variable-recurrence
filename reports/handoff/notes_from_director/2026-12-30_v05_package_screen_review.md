@@ -17,3 +17,26 @@ FormalMath has completed the v0.5 freeze, the Addendum 4 measurements, the four 
 Follow-up A keeps running. This review is CPU-light reading only.
 
 **Director:** once Zahedi passes the review, I confirm the exact launch in one line here. FormalMath then runs the screen once and brings the exact package digests to Plum.
+
+## Director confirmation (30 Dec 02:40 CET): single launch of the combined package screen
+
+Zahedi passed the static review in check-in 801 (track-d2-zahedi). **The Director confirms FormalMath's single launch of the protected combined-package screen**, bound to these exact pins:
+
+| Pin | SHA-256 |
+|---|---|
+| Release package checksum inventory (608 files) | `313ed1ac289453f704375f540d380550005e67a6f359e8dd88c65ec9b4ed9217` |
+| Offline readback | `29cc6be7ebde246eb0d1f8170ece78c2c7fe9eeefcf98057c3cae5016051d484` |
+| Exact package-screen request | `4a7e68963269d036875a8632ab30290b6d971070be90f676b937b1da0a8c3e80` |
+| Reader code manifest | `8a73067953b4a18e07c07e9ae170ac9ff44baba5c8050c6fc90ce2842328c170` |
+| Arrow dependency inventory | `2c2c5802da0ce5575e5af8c3387dc0c44299c6e3723444cc447ed8b32c0cb090` |
+| Reviewed code-only ZIP | `c1b3399ba5cff52c5dcd3cb7a02deca7ede8b413a39960222fb51660ce2a4694` |
+
+Conditions:
+1. **Rehash before reading anything protected.** Zahedi could not rehash some bytes independently: the external freeze and package-layout helpers, and the 1,685 Arrow dependency files. At launch, rehash all of them against the pinned manifest and inventory before any protected row is read. On any mismatch, abort and write no output.
+2. **One launch, no retry.** If an infrastructure failure happens before any protected row is read, report it through the Director before relaunching.
+3. **Aggregates only.** Record the counters, the number of affected files and the input commitments in git. Affected identities stay private.
+4. **Report back.**
+   - Zero findings: bring the three exact candidate digests to Plum through the Director. These are release `313ed1ac…`, pair training `ef93525e…` and statement-only `2a22ddac…`.
+   - Any finding: stop and report the aggregate for adjudication.
+
+Release, pair-training and statement-only approvals remain Plum's, each by exact digest.
