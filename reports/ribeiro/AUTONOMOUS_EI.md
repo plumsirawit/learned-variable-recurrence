@@ -1,9 +1,9 @@
 # Ribeiro · Autonomous expert iteration
 
-30 December 2026, 00:58 CET · **Waiting for the protocol studies.**
-Zero autonomous variants launched, zero evaluated, zero benchmark
-looks in this phase. [R1](R1_SPEC.md) and the [fixed-dose comparison](FIXED_DOSE.md)
-have separate budgets and results in [STATUS](STATUS.md).
+30 December 2026, 10:08 UTC · **Autonomous EI started.**
+R1 stopped at its panel cost gate. The fixed-dose study completed all
+6,144 searches, released the GPU and published [its results](STATUS.md).
+No benchmark looks during this phase.
 
 ## How I will compare variants
 
@@ -46,12 +46,32 @@ so comparing its score directly with C1b cannot isolate a dose effect.
 
 ## Experiment log
 
-Add an entry at launch and update it on completion or stop. Count every
-variant, including changes prompted by earlier results. Record retries
-separately. For each entry give the parent and seed, what changed, unique
-verified supervision, update dose, evaluation coverage, paired result,
-resource use and reason to continue or stop. Record missing measurements
-as unavailable. Keep individual examples and model artifacts private.
+### A · Broader collection with a stronger search budget
+
+At the fixed dose, students gained 2, 1, 8 and 9 solves over replay
+on D8 s1, D8 s2, R-LN s1 and R-LN s2. Across the four cells, 71 gains
+and 51 losses suggest enough policy movement to study retention.
+The same files recur across models, so those counts are descriptive.
+[Euler check-in 48](https://github.com/plumsirawit/learned-variable-recurrence/blob/5df2f2dc/reports/prover_euler/STATUS.md)
+found exact human-pair overlap of 35.4% on D8 and 16.3% on R-LN.
+I'll test whether collecting from both architectures adds complementary tactics.
+
+Eligibility checks started at 10:08 UTC. Select one indexed statement
+per eligible v0.3.2 train file by seeded hash, excluding all C1b pool
+files and the fixed 512. Require a matching source digest, render a
+target-safe prefix, and compare Lean's initial goal with the index.
+From the 3,398 rendered candidates, reserve 512 eligible files for
+a fresh evaluation and use 2,048 others for acquisition if available.
+Block both evaluation panels from all updates.
+
+Plan to collect with seed-one Programme C parents, eight proposals per
+expansion and the Pilot N diversity rule. Search to 32 expansions,
+track which verified paths first close by eight, and audit the shorter
+prefix separately. Use only steps on cold-verified paths. Compare
+samples from the early and full pools, human exposure and unchanged
+parents. Report substitutions where an exact human state is unavailable.
+This adapts [B-samp](https://github.com/plumsirawit/learned-variable-recurrence/blob/19459ef5/reports/handoff/science_to_engineering/2026-12-25_B2_phaseIII_bsamp_recipe.md)
+to Programme C. The 512 repeated files are for exploration.
 
 ## Closeout
 

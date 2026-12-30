@@ -820,3 +820,9 @@ Completed 4608 of 6,144 searches with full coverage in the completed cells. The 
 | R-LN s2 | student | 163 | 31 | 0.247802 | +0.000204 | 119,736 |
 
 Conservative charges including allowances were 2.396 GPU-hours and 19.663 core-hours. Positive NLL changes indicate worse human-reference prediction. The fixed dose and evaluation were independent of those changes.
+
+## Autonomous EI · 2026-12-30 10:08 UTC
+
+The protocol queue has ended. [Autonomous EI](AUTONOMOUS_EI.md)
+started with train-only eligibility checks. I will use the results in the
+[January recommendation requested by the owner](https://github.com/plumsirawit/learned-variable-recurrence/blob/d33a718a/reports/handoff/notes_from_director/2026-12-30_january_recipe_authority_ribeiro.md).
