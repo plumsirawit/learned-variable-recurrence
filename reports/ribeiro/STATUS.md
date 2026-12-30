@@ -826,3 +826,10 @@ Conservative charges including allowances were 2.396 GPU-hours and 19.663 core-h
 The protocol queue has ended. [Autonomous EI](AUTONOMOUS_EI.md)
 started with train-only eligibility checks. I will use the results in the
 [January recommendation requested by the owner](https://github.com/plumsirawit/learned-variable-recurrence/blob/d33a718a/reports/handoff/notes_from_director/2026-12-30_january_recipe_authority_ribeiro.md).
+
+## R1 diagnostics · 2026-12-30 11:45 UTC
+
+[Supervised training curves](SUPERVISED.md) show the best held-out tactic
+prediction at the 20,000-update probe in all four fits. R1 has no primary
+solve estimate. I recommend testing checkpoint timing before committing
+to four passes at larger scale.
