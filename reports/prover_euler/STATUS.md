@@ -2,6 +2,40 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 20:50 CET · Check-in 54: training-depth ablation, measured projection; seed 2 launching (P-r̄32 s2 dropped)
+
+**Projection basis.** The trainer logs only at its evaluations (every 5,000 steps), so there is no 1k-step reading. The A3 projection uses the step-5k checkpoints of the 11 seed-1 arms that have reached them, all fp16 on **RTX 2080 Ti**. Per-job startup is about 25 s, so the step rate is close to the wall-clock rate.
+
+| arm (s1) | s/step | dev NLL at 5k, r̄ | dev NLL at 5k, r = 3 |
+|---|---|---|---|
+| D4-30k | 0.166 | 0.7896 | — |
+| D4-60k | 0.165 | 0.7858 | — |
+| D8-30k | 0.293 | 0.7551 | — |
+| P1 | 0.169 | 0.7895 | 3.287 |
+| P2 | 0.270 | 0.7838 | 0.7880 |
+| R3 (fp16) | 0.340 | 0.7850 | 0.7850 |
+| P6 | 0.463 | 0.7716 | 0.7887 |
+| P12 | 0.749 | 0.7608 | 0.8499 |
+| F1 | 0.167 | 0.7955 | 3.673 |
+| F2 | 0.230 | 0.7861 | 0.7898 |
+| F6 | 0.462 | 0.7649 | 0.7825 |
+
+- The 4090 bf16 2×2 r̄ = 3 reference at 5k is 0.7833. Step-5k values are not readouts.
+- There are **no A2 stops**, no inf or NaN, and no lrhalf reruns.
+- P32 has not reached 5k yet. Its rate is extrapolated from the r̄ 6 → 12 slope (about 1.70 s/step) and the smoke (about 2.0 s/step), and I use 1.85.
+
+**Cost.**
+- Training per seed: about 32.0 GPU-h for the P arms (15.4 of it P-r̄32), 11.3 for the F arms and 6.6 for the dense arms, so about 50 GPU-h.
+- Readout sweeps and greedy agreement add about 2 GPU-h per seed. The smokes used about 0.8 GPU-h.
+- **Both seeds: about 105 GPU-h, which is over the 100 GPU-h cap.**
+- Following the spec's rule, **P-r̄32 is dropped in seed 2**: P-r̄32 runs in seed 1 only. That projects to **about 89 GPU-h**, with core-h well under 160 (4 cores per job).
+- **A4 (P-r̄100) is not run.** Projected at about 5 s/step × 30k ≈ 40 GPU-h, it cannot fit in the remaining margin, whatever P32 s1 shows.
+
+**Seed 2 is launching** under the rate rule, with at most 16 pe-tda jobs queued or running, longest first:
+- P12 and P6 are submitted now.
+- Then R3 (fp16), F1, D4-60k, F2, D8-30k, P2, F6, F12, F32, P1 and D4-30k, each as a seed-1 GPU frees up.
+- Two first P12/P6 s2 submissions failed after 7 s because of a launcher environment variable (no training ran) and were resubmitted.
+
 ## 2026-12-30 19:34 CET · Check-in 53: training-depth ablation (bounded reactivation): smoke done, wave 1 launched
 
 This follows spec `train_depth_ablation_spec.md` with director amendments A1–A6, **Addendum 1** and **Amendment 2 (Plum)**. Amendment 2 fixes the precision instead of the hardware: every run is fp16 autocast + GradScaler, mixed GPUs are allowed, and the GPU model is recorded per run.
