@@ -73,6 +73,32 @@ parents. Report substitutions where an exact human state is unavailable.
 This adapts [B-samp](https://github.com/plumsirawit/learned-variable-recurrence/blob/19459ef5/reports/handoff/science_to_engineering/2026-12-25_B2_phaseIII_bsamp_recipe.md)
 to Programme C. The 512 repeated files are for exploration.
 
+#### A1 · Collection start, 30 December 10:20 UTC
+
+Of 3,398 rendered candidates, 3,328 started and 3,290 exactly reproduced
+the indexed goal. Each file appears once. After the two held-out panels
+were excluded, 812,014 training occurrences remained with a nonempty
+goal and tactic of 1–192 characters. Draw separate deterministic replay
+streams without replacement for the two seeds. Reuse each stream between
+variants. Cold goal checks took 1,942 CPU seconds.
+
+| Frozen set | Files | SHA-256 of ordered keys |
+| --- | ---: | --- |
+| Fresh evaluation | 512 | `5374388547c709306fd611d57e4a902ea0a8edecec88458ab315a398cd3e6ff5` |
+| Acquisition | 2,048 | `fc16267ee5f613c9c3f6f9d13237e0f84b6df7fc8ef36307fd6d2aa3b121f8e5` |
+
+Digest input is compact UTF-8 JSON of ordered file and declaration pairs.
+Seed 8119, DIV cap two, eight proposals, temperature one. For each collector
+run a separate eight-expansion audit on the first 64 and compare the ordered
+candidate lists, closure and verification to the longer run. Count padded
+decoder positions including EOS lanes until the last lane stops. Exclude
+audit repeats from training. Start with D8 s1, then R-LN s1.
+
+D8 s1 audit at eight expansions closed 29/64, verified 25 and yielded
+26 path pairs with no extraction fault. GPU lock time was 98 seconds,
+CPU time 697 seconds. The first 1,024-statement collection at 32 expansions
+started at 10:22 UTC.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
