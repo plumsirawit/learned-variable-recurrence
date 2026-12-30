@@ -2,6 +2,64 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 10:17 CET · Check-in 52: noise × injection 2×2 done; RE-PARKED
+
+This is the result of director note `2026-12-30_noise_injection_2x2_euler.md`, with Science's amendments in `f2072043`. It covers 12 runs on RTX 4090 (one per GPU) at the Programme D 5M recipe. Setup and checks are in check-in 51. Dev data only, no test sets. These are aggregates; Science writes the opinion.
+
+**Parity with Pilot D: passed in both seeds.**
+
+| | NLL(3) Euler / Pilot D | D(8,12,16) Euler / Pilot D |
+|---|---|---|
+| RLN s1 | 0.5907 / 0.5923 | 0.246 / 0.230 |
+| RLN s2 | 0.5867 / 0.5882 | 0.229 / 0.238 |
+| INJ s1 | 0.5904 / 0.5911 | 0.0053 / 0.0046 |
+| INJ s2 | 0.5880 / 0.5904 | 0.0048 / 0.0044 |
+
+**Dev NLL per char by test depth r** (trainer's 2,000-example dev subsample; seed 1 / seed 2):
+
+| cell | r=1 | r=2 | r=3 | r=4 | r=6 | r=8 | r=12 | r=16 |
+|---|---|---|---|---|---|---|---|---|
+| RLN | .6367/.6319 | .5967/.5919 | **.5907/.5867** | .5931/.5896 | .6102/.6076 | .6426/.6404 | .7790/.7718 | 1.0885/1.0345 |
+| RLN+N0.1 | .6357/.6322 | .5967/.5927 | **.5905/.5863** | .5918/.5890 | .6057/.6066 | .6320/.6366 | .7368/.7436 | .9579/.9494 |
+| RLN+N0.3 | .6320/.6312 | .6041/.6027 | **.6004/.5989** | .6033/.6019 | .6178/.6174 | .6395/.6404 | .7016/.7058 | .7912/.8017 |
+| INJ | .6274/.6250 | .5932/.5914 | **.5904/.5880** | .5917/.5892 | .5944/.5917 | .5954/.5926 | .5957/.5929 | .5958/.5930 |
+| INJ+N0.1 | .6276/.6244 | .5956/.5924 | **.5917/.5884** | .5927/.5896 | .5953/.5928 | .5965/.5944 | .5972/.5951 | .5973/.5951 |
+| INJ+N0.3 | .6298/.6269 | .6008/.5999 | **.5969/.5972** | .5981/.5989 | .6025/.6039 | .6056/.6070 | .6085/.6095 | .6094/.6102 |
+
+**Per cell** (seed 1 / seed 2). Every cell's argmin is r = 3, at FLOP multiple 1.0.
+
+| cell | G = NLL(3) − min r≥4 | best − twin best | NLL(3) − twin | D(8,12,16) | rel. step at r=16 (last pass) | greedy agreement r3 vs r4 / r6 / r8 (200 dev goals, s1) |
+|---|---|---|---|---|---|---|
+| RLN | −0.0024/−0.0030 | — | — | 0.246/0.229 | 0.075/0.066 | 0.47 / 0.25 / 0.16 |
+| RLN+N0.1 | −0.0013/−0.0026 | −0.0002/−0.0003 | −0.0002/−0.0003 | 0.185/0.190 | 0.068/0.061 | 0.55 / 0.32 / 0.21 |
+| RLN+N0.3 | −0.0029/−0.0030 | +0.0097/+0.0122 | +0.0097/+0.0122 | 0.110/0.117 | 0.043/0.044 | 0.56 / 0.31 / 0.24 |
+| INJ | −0.0013/−0.0012 | — | — | 0.0053/0.0048 | 0.0002/0.0002 | 0.62 / 0.47 / 0.46 |
+| INJ+N0.1 | −0.0010/−0.0012 | +0.0013/+0.0004 | +0.0013/+0.0004 | 0.0053/0.0064 | 0.0004/0.0004 | 0.70 / 0.50 / 0.46 |
+| INJ+N0.3 | −0.0012/−0.0017 | +0.0066/+0.0092 | +0.0066/+0.0092 | 0.0109/0.0117 | 0.0011/0.0012 | 0.59 / 0.49 / 0.44 |
+
+Greedy exact match is 4–9% at every r in every cell. INJ learned |γ| means are 0.48 for INJ, 0.53 for N0.1 and 0.65 for N0.3 (seed 1).
+
+**Readout** (amended rules, both seeds):
+- **No noise cell "helps depth", and none "shifts optimum, no net gain".** Every argmin is r = 3 and G < 0 throughout.
+- **Guard:**
+  - RLN+N0.3 fails it: NLL(3) is worse than its twin by 0.0097 and 0.0122, against the 0.01 limit.
+  - INJ+N0.3 (+0.007/+0.009) and both σ = 0.1 cells pass.
+  - RLN+N0.1's difference from its twin (−0.0002/−0.0003) is far inside Pilot D's r = 3 seed spread of about 0.004.
+- **What noise does change: it flattens degradation without producing a gain.**
+  - RLN D(8,12,16) falls from 0.24 to 0.19 (σ = 0.1) and 0.11 (σ = 0.3); NLL(16) falls from 1.03–1.09 to 0.79–0.80.
+  - The relative step at r = 16 also shrinks.
+  - For INJ, which already has D ≈ 0.005, noise slightly raises D and NLL(3).
+
+**Ledger** (`pe-pdn*`, since 30 Dec 06:40): **11.4 GPU-h of the 36 cap and 15.1 consumed core-h of the 100 cap**. That covers the 12 runs at about 0.95 GPU-h each, plus the identity checks. The CPU identity attempt (too slow) was cancelled. No `pe-*` jobs are running.
+
+**Archive:** `noise_injection_2x2_20261230.tar` holds the 12 checkpoints (weights, vocab, log, result), the depth and greedy JSONs, the analysis and the logs. It is 244,008,960 bytes, SHA-256 `fda66f73d82777e7ce6ba343994d6d8395ecac8ce7df395da48d8c055a7bce38`.
+- The project area copy has a `.sha256` file. Read-back passed: the outer checksum is OK, and all 126 members match the inner SHA256SUMS.
+- It is copied to `gdrive:lvr-prover-artifacts/` together with its `.sha256`. Drive's MD5 matches the local file.
+
+New code: `pd_noise/{pd_noise.py, unit_check.py, identity_check.py, pdn_analyze.py}` and `jobs/pdn_{identity,cell,archive}.sbatch`.
+
+**Re-parked.** There is no cron, and no further work until a director note.
+
 ## 2026-12-30 08:28 CET · Check-in 51: noise × injection 2×2 (bounded reactivation): wave 1 running, projection
 
 This follows director note `2026-12-30_noise_injection_2x2_euler.md`, with Science's amendments in `f2072043`.
