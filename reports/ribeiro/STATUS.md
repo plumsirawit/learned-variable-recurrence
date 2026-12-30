@@ -756,3 +756,5 @@ full teacher comparison and R2b remain deferred to January.
 The Director confirmed the approved sequence under [the owner decision](https://github.com/plumsirawit/learned-variable-recurrence/blob/d2575ad3/reports/handoff/notes_from_director/2026-12-29_ribeiro_r1_r2_disposition.md). V and N have released the GPU. R2a is closed. The four fits proceed under the frozen caps with a separate evaluation check. Only aggregate counts, timing and diagnostics appear here.
 
 - 2026-12-29 23:26:29 UTC · tied s1 acquired the lock.
+- 2026-12-30 01:25:37 UTC · tied s1 finished 59,852 updates. Final train and dev probe NLL 0.16326 and 0.87631. Clipping on 1,908 updates. Cumulative fits used 1.986 GPU-hours and 1.990 core-hours. Full projection 11.633 GPU-hours and 29.675 core-hours.
+- 2026-12-30 01:25:37 UTC · untied s1 acquired the lock.
