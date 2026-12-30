@@ -86,3 +86,29 @@ Submit with `-A ls_math`. Slurm shows no per-user GPU limit on our associations.
   - Each GPU gets about 24 GB of host RAM, so stream data rather than loading it whole.
 
 The RTX Pro 6000 nodes (96 GB) are an option for posttraining or for the 650M runs if the 4090 queue is long. Keep one precision per experiment.
+
+## Addendum 2: atomic-step view is the January pretraining view (30 Dec 2026, Plum)
+
+**Evidence.** Pilot 1 at 21M on Mathlib, dev panel of 710, two seeds (Science 59cf0e92):
+- the atomic-step view (ATOM-4p) beats the all-pairs view trained identically (ALL-0.3U) by **+1.69 points in each seed** (p 0.018);
+- shorter training alone adds nothing (ALL-0.3U − ALL +0.2 points, p 0.85).
+
+**Decision (Plum).** January pretraining uses the atomic-step view. Datasets that don't yet support it gain it now:
+
+| Release | Contents |
+|---|---|
+| **v0.5.2** | v0.5.1 plus an atomic-step view for every source where one can be derived. It becomes the fallback dataset if v0.6 misses the 3 Jan freeze. |
+| **v0.6** | Built with the atomic-step view from the start. |
+
+**Definition.** Use **Pilot 1's ATOM rule**, the tested definition:
+- leaf tactic steps;
+- container heads for `have` / `haveI` / `suffices` / `obtain … :` / `replace`, emitted at the container's goals-before;
+- `·` and `classical` dropped;
+- `calc` kept whole if it is ≤ 192 characters;
+- other containers dropped and counted.
+
+The reference implementation is `scripts/lp_views.py` at main `6b92524b`. Science answers any questions on the definition.
+
+**Finer LeanTree / NanoProof splits.** These split `calc` into `have` steps, split multi-rule `rw` into single rewrites, and separate `cases` and `induction` branches. They are **untested here**, so they ship as a separate, flagged view, not the default, with replay rates reported. The January default stays the ATOM rule unless a pilot shows that the finer view is better.
+
+Existing views are kept unchanged alongside the new ones. Every release gets an exact digest that Plum confirms before upload.
