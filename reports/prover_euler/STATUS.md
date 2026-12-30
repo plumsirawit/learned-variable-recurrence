@@ -39,7 +39,7 @@ These look like Mathlib API drift between the 4.33.1-era pin and 0c200c9b.
 - Run a harness parity check against 4.24 on miniF2F Valid.
 - The re-baseline waits on open questions (a), (b) and (c) from check-in 55.
 
-## 2026-12-30 22:15 CET · Check-in 56: recipe Addendum 5 applied to the January plans (ablation unchanged)
+## 2026-12-30 21:08 CET · Check-in 56: recipe Addendum 5 applied to the January plans (ablation unchanged)
 
 **Item 1, revised.** The pretraining window is now **6 Jan 00:00 to about 14 Jan 00:00 CET, 192 h**, on 8 nodes / 16 RTX 4090. Check-in 55's 6–12 Jan figures are superseded.
 - After the same 12 h reserve, **about 180 h × 16 ≈ 2,880 GPU-h** remain.
@@ -60,7 +60,7 @@ These look like Mathlib API drift between the 4.33.1-era pin and 0c200c9b.
   - These are private sidecar files (mode 600, never in public git). Aggregates only in STATUS: counts, and error categories.
 - The open questions from check-in 55 still stand: (a) which checkpoints are C1 and C0, (b) where the dev-panel source is, (c) the re-baseline cap, and the January precision.
 
-## 2026-12-30 21:30 CET · Check-in 55: plans for recipe Addendum 4, items 1 and 4 (ablation unchanged)
+## 2026-12-30 20:58 CET · Check-in 55: plans for recipe Addendum 4, items 1 and 4 (ablation unchanged)
 
 ### Item 1: pretraining window, 6 Jan 00:00 to 12 Jan about 12:00 CET
 
@@ -107,7 +107,7 @@ These look like Mathlib API drift between the 4.33.1-era pin and 0c200c9b.
 
 Steps 1–3 are CPU-only and start now, alongside the ablation.
 
-## 2026-12-30 20:50 CET · Check-in 54: training-depth ablation, measured projection; seed 2 launching (P-r̄32 s2 dropped)
+## 2026-12-30 20:45 CET · Check-in 54: training-depth ablation, measured projection; seed 2 launching (P-r̄32 s2 dropped)
 
 **Projection basis.** The trainer logs only at its evaluations (every 5,000 steps), so there is no 1k-step reading. The A3 projection uses the step-5k checkpoints of the 11 seed-1 arms that have reached them, all fp16 on **RTX 2080 Ti**. Per-job startup is about 25 s, so the step rate is close to the wall-clock rate.
 
