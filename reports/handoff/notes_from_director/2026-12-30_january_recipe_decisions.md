@@ -65,3 +65,24 @@ Posttraining compute is decided later, possibly on smaller GPUs if queues are lo
 
 - AND-OR MCTS search.
 - Scaling to NanoProof's 1B size.
+
+## Addendum 1: pretraining compute (30 Dec 2026, Plum)
+
+**Access.** Plum holds approved D-MATH shareholder access on Euler, share `ls_math`, sponsored by Prof. Iozzi. This is not an exclusive reservation: the share is shared with other D-MATH users. Per `my_share_info` and the ISG guide (18 June 2026), the share holds:
+
+- **1,216 cores, 4,160 GiB RAM and 72 GPUs.**
+- **28 nodes with 2× RTX 4090 (24 GB) each, 56 GPUs in total.** Each of these nodes has 16 cores and 48 GB RAM.
+- **16 nodes with 1× RTX Pro 6000 Blackwell (96 GB) each.** Each has 8 cores and 96 GB.
+
+Submit with `-A ls_math`. Slurm shows no per-user GPU limit on our associations.
+
+**Working limit for January pretraining:** **8 nodes × 2 RTX 4090 = 16 GPUs**, for 8 days (4–12 Jan). That is about 29% of the share's 4090s. If the queue makes 16 GPUs impractical, Plum may raise the limit, at the cost of a longer queue.
+
+- **Budget check.** 16 GPUs × 192 h ≈ 3,070 GPU-h. The six runs need about 1,060 4090-GPU-h per pass at r̄ = 12 (estimated, about 40% MFU), so about 2 passes fit with margin. Throughput is to be measured.
+- **Engineering notes for Prover-Euler:**
+  - Use whole-node jobs (2 GPUs, 16 cores, 48 GB) with DDP.
+  - Multi-node DDP is needed only if a run must exceed one node's throughput. Measure the interconnect cost first.
+  - Partition time limits require checkpoint and resume chaining. gpuhe.120h allows 5 days, and `.bulk` partitions allow longer.
+  - Each GPU gets about 24 GB of host RAM, so stream data rather than loading it whole.
+
+The RTX Pro 6000 nodes (96 GB) are an option for posttraining or for the 650M runs if the 4090 queue is long. Keep one precision per experiment.
