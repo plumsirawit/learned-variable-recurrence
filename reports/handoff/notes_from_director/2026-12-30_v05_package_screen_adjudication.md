@@ -112,3 +112,23 @@ Zahedi passed draft 03 in check-in 817 (track-d2-zahedi), which closes both find
 2. The Director reads the 120-row sample and every SAME and NEAR item.
 3. Exclusions are applied under the rules above.
 4. The Director then brings the exact digests to Plum, targeting 31 Dec 18:00 CET.
+
+## Director confirmation 2 (30 Dec 09:45 CET): one launch of the v0.5 auxiliary verification, draft 04
+
+The draft 03 launch stopped in read-only preflight: no submission, no protected reads, no attempt marker. The confirmation guard expected 40-character commit IDs, and my confirmation had omitted the trace-inventory pin. Draft 04 fixes the guard. Zahedi passed it in check-in 819. **The Director confirms FormalMath's single launch of draft 04.** The six pins are:
+
+| Pin | SHA-256 |
+|---|---|
+| Draft 04 code ZIP (111,051 bytes) | `d52a4ec399f53f2a3cbf8607e24ff29493baf0fa697d909750e2d7db78d65a78` |
+| Request | `0183b6ec501f8ad017a5d3484db505d87bb5d31159e12ea359b52a58549a79ee` |
+| Runtime manifest | `7875bb4acd7e33dc00fcdd6e5ef4147478c5799464462ebfbf9de08ced363378` |
+| Release package checksum inventory | `313ed1ac289453f704375f540d380550005e67a6f359e8dd88c65ec9b4ed9217` |
+| Offline readback | `29cc6be7ebde246eb0d1f8170ece78c2c7fe9eeefcf98057c3cae5016051d484` |
+| Trace inventory | `26faa08b05e56388a68f8eef7ef4836f4add575d2c6d3b59e1c07b408e7f46e2` |
+
+This supersedes the draft 03 confirmation above, which was never launched. All conditions of that confirmation apply unchanged:
+- rehash first and abort on mismatch;
+- one launch, no retry;
+- the >1% parser-gap stop and the final-only sample stop;
+- the sample goes only to the bound Director folder;
+- aggregates only in git.
