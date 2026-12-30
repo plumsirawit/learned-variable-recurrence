@@ -171,3 +171,42 @@ My proposed test uses separate, approved training families.
    approved confirmatory evaluation. The games remain evaluation-only.
    A future decision to use them for training would retire them as
    independent benchmarks.
+
+## Transfer result · 30 December 13:48 UTC
+
+The small EI treatment did **not** improve transfer. Counts below are
+model–level outcomes over 217 levels and four models. Each group used
+identical search settings. The groups share parents and problems.
+
+| Group | Natural numbers strict / open (316) | Analysis strict / open (552) | No accepted move or close | Distinct proposals per call | Multistep open proofs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unchanged | 5 / 46 | 0 / 47 | 275 | 5.32 | 10 |
+| Human control | 6 / 33 | 0 / 44 | 376 | 3.66 | 6 |
+| EI | 5 / 33 | 0 / 43 | 356 | 3.76 | 6 |
+
+| EI vs reference | Strict wins / losses | Open wins / losses | Net open |
+| --- | ---: | ---: | ---: |
+| Unchanged | 2 / 2 | 11 / 28 | −17 |
+| Human control | 1 / 2 | 12 / 13 | −1 |
+
+The four EI models together reached 14 distinct open natural-number
+levels (two strict) and 15 open analysis levels (zero strict). The
+human controls reached 16 (four strict) and 16 (zero strict).
+No strict solution required multiple proposals on any of these runs.
+No initial state reached the 1,200-character context limit.
+
+The prediction loss on historical human actions rose by 0.0090–0.0118
+nats per token after EI and 0.0089–0.0123 after human-only training.
+Of 868 ordered first-call candidate lists, only 15 stayed identical
+to the parent's after EI and 13 after human training. The search budget
+allows eight sampled sequences, but repeated or invalid outputs leave
+fewer distinct proposals. Both fits narrowed the returned sets and
+increased the frequency of stalled searches. These observations cannot
+isolate an effect of diversity from changes in tactic quality, the
+update size, or transfer across domains. The controlled comparison
+gives little reason to blame the machine-generated labels alone.
+
+All eight fits passed the checks on parent loss, checkpoint digest,
+update count and recurrent depths. The 1,736 follow-up searches used
+1,804 GPU-lock seconds and 13,080 CPU seconds with zero integrity
+faults and zero tactic timeouts. Game levels remained evaluation-only.

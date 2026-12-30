@@ -155,6 +155,21 @@ has 629 states, 543 multi-positive. The human control has 575 states,
 530 multi-positive. Both replay streams passed the same exclusion.
 No training change is selected from benchmark outcomes.
 
+#### G · Small independent transfer pilot, 30 December 13:48 UTC
+
+[Full results](GAMES.md). Across 868 model–level attempts each, open
+proofs fell from 93 to 77 with human-only updates and 76 with EI. Strict
+counts were 5, 6 and 5. EI gained 12 and lost 13 open proofs against
+the control. Distinct proposals per policy call fell from 5.32 to 3.66
+and 3.76. Both fits increased human-reference loss. This pilot used
+a single collector, subject filtering, resumed optimizer and a short
+schedule. The B2 comparison below will use an independent training
+panel. The benchmarks cannot select the next checkpoint.
+
+A separate unchanged-parent test began at 13:48 UTC. Reject proposals
+that violate the game inventory before expanding them. Keep independent
+verification and the official runner as final judges.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
