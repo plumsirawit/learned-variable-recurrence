@@ -966,3 +966,30 @@ fits inside the margin. The first 3,000-step control took 534 seconds
 on the L40S. The held-out reference loss rose by 0.0521 nats per token.
 Paired search is in progress. Neither hint completion nor a loss change
 establishes unassisted improvement.
+
+## Updated ETA and advice · 30 December 21:24 CET
+
+The [long first-seed fits](AUTONOMOUS_EI.md) finished by 20:58 CET.
+Over 1,024 cases the parents solved 307, the human control 200, and
+B-samp 227 and 222 at teacher budgets eight and 32. Treat these
+as warning signs for retention. The shorter block is running. H
+exposure matches, but the first shuffled and staged losses differ
+after update one despite identical warmup inputs. Check deterministic
+training separately. CPU-only proof simplification shortened 62 of
+428 multistep proofs at a cost of 0.70 core-hours.
+
+| Remaining work | GPU-lock h | CPU core-h | Estimated finish CET |
+| --- | ---: | ---: | --- |
+| First-seed short runs, including H and scaffold replacements | 1.7 | 12 | 30 Dec 23:10 |
+| Second-seed long and short repeats | 3.8 | 23 | 31 Dec 03:00 |
+| Deterministic character-weighted comparison K, conditional | 3.5 | 22 | 31 Dec 06:30 |
+| Locked fresh evaluation and shorter prefix checks | 9.3 | 75 | 31 Dec 15:50 |
+| Locked Valid evaluation | 1.0 | 8 | 31 Dec 16:50 |
+
+Projection uses 480–534 s per long fit, 104–106 s per short fit and
+309–447 s per new panel cell so far. The novelty-only variant has been
+dropped. Cut the K extension first if needed. Still targeting compute
+stop by 22:00 CET. Final handoff by 23:59 CET. January advice will
+follow the updated [owner decisions through Addendum 5](https://github.com/plumsirawit/learned-variable-recurrence/blob/b9a2a19f/reports/handoff/notes_from_director/2026-12-30_january_recipe_decisions.md).
+I favor counting each exact helper once per family for sampling mass,
+with original occurrences and provenance retained.

@@ -435,6 +435,42 @@ the shortened path. At most 998 CPU checks, zero GPU time. This
 does not rewrite composite tactics, reconstruct the states for
 training, change a fit, or establish minimality.
 
+#### P complete · 30 December 20:22 UTC
+
+All 428 originals passed again. Of 570 full-file deletion attempts,
+62 succeeded. This shortened 62 proofs (14.5%) and reduced 28 to one
+move. Of the 62 shortened proofs, 54 differed from every original
+proof recorded on that target. Removing the first move worked 41 times.
+We saved 62 of 998 proposals and 1,176 characters including EOS.
+The full audit used 2,504 CPU seconds, with zero timeouts. Within
+D8, 36 of 303 shortened. Within R-LN, 27 of 139 shortened. Fourteen
+proofs overlap. Recommend a bounded simplification pass and fresh
+replay of the resulting states, with the original retained for audit.
+
+#### H warmup audit and token-weighted check · 30 December 20:24 UTC
+
+D8 s1 verified 188 shuffled and 186 staged against 194 for the parent.
+The schedules matched on all examples, per-example learning-rate sums,
+total labels, depths and warmup and cooldown draws. The stronger
+numerical check failed. The first losses were identical, the first
+gradient norms differed by 0.00000131, and 63 of 64 warmup losses
+differed, by at most 0.00182. These runs used ordinary bf16 training
+without deterministic algorithms. Preserve the audit failure. The
+numbers include run-to-run variation before order changes. Continue
+the original design for both seeds and report this limitation.
+
+**K, after the repeats.** Test the alternative of weighting each
+supervised character including EOS equally, as in the original
+fixed-dose update. Equal weight per tactic can increase the influence
+of very short actions. Reuse the exact practice and replay rows of
+shuffled, ordered, A+x and B-samp(32) under the 512-update schedule.
+Require deterministic PyTorch algorithms for this block. Compare
+ordered against shuffled within K and check equal warmup losses and
+gradient norms before scoring ordered. If deterministic training is
+unavailable, record that and stop K. Do not treat K versus H as a
+clean loss ablation because the numerical mode also changes. Estimated
+additional cost about three GPU-lock hours before the handoff margin.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
