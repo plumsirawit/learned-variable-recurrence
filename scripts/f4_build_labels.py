@@ -28,9 +28,9 @@ NEG_PER_TREE = 40
 def main(dry):
     split = json.loads((T / "split.json").read_text())
     beta = {(d["file"], d["decl_line"]) for d in map(json.loads, open(T / "ood_beta.jsonl"))}
-    targets = {"train": sum(1 for f in glob.glob(str(T / "train_c*.jsonl")) for _ in open(f))}
-    cal_targets = sum(1 for f in glob.glob(str(T / "train_c*.jsonl")) for d in map(json.loads, open(f))
-                      if split[d["file"]] == "cal")
+    launched = [T / f"train_{c.name}.jsonl" for c in L.glob("c*") if (T / f"train_{c.name}.jsonl").exists()]
+    targets = {"train": sum(1 for f in launched for _ in open(f))}       # only cells that were launched
+    cal_targets = sum(1 for f in launched for d in map(json.loads, open(f)) if split[d["file"]] == "cal")
     out = collections.defaultdict(list); st = collections.Counter()
     for cell in sorted(L.glob("c*")):
         res = {}
@@ -38,10 +38,13 @@ def main(dry):
             for d in map(json.loads, open(f)):
                 res[(d["file"], d["decl_line"])] = d
         for f in cell.glob("trees_*.jsonl.gz"):
-            try:
-                lines = gzip.open(f, "rt").read().splitlines()
-            except EOFError:                                      # live shard: last member incomplete
-                lines = []
+            lines = []
+            try:                                                  # live shard: keep the complete lines read so far
+                with gzip.open(f, "rt") as g:
+                    for line in g:
+                        lines.append(line)
+            except (EOFError, OSError, zlib.error):
+                pass
             for line in lines:
                 try:
                     t = json.loads(line)
