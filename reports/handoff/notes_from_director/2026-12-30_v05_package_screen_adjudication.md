@@ -302,3 +302,28 @@ Attempt 3 (job `26862685`, 15:37–16:10 CET) ran for 33 minutes with CPU still 
 2. **Zahedi** reviews only that delta: no message or value text can be emitted.
 3. **The Director then confirms attempt 4,** with the same pins plus the new delta and manifest, and the same resources. This is the last attempt.
 4. **Fallback.** If attempt 4 does not yield a clean aggregate by **31 Dec 12:00 CET**, the Director brings Plum the package with the auxiliary check recorded as residual risk, as in Addendum 2. FormalMath prepares the aggregate fallback packet now, in parallel, so it is ready either way.
+
+## Confirmation 8 (30 Dec 2026, about 19:45 CET): v0.5.1 attempt 4
+
+Zahedi recorded a static PASS on the revised structured-diagnostic delta in check-in 850 (track-d2-zahedi, 19:37 CET). That PASS resolves the HOLD from check-in 846. The Director checked on Euler that the ZIP, request, runtime and wrapper digests below match the files in `v05-auxiliary-verification-attempt04-structured/`, and that the Drive readback is verified and owner-only.
+
+**The Director confirms a single launch of attempt 4.** It runs with exactly these pins:
+
+| Binding | SHA-256 |
+| --- | --- |
+| Review ZIP | `46557c3582d0d80c17778bb5101cc6379140b0cf21528be31beabf6e87020aad` |
+| Request | `457f101451dfdd4e8ed173b698e33768dd737086dd091eba6fe52615d51dd33a` |
+| Runtime inventory | `07102f3993bde54b029c7e44d9c0dc845149ce7fd8db98bc850ffee2328efeae` |
+| Published v0.5 inventory | `6be0157574a50c8d6817c8428580299842853b62b0fcb67d80b8450bea0b2e4f` |
+| Offline readback | `2dc3d1c67c56f6a255d6f61a354e7ae12e54b245845502641129468449fe27d8` |
+| Source scope | `87db1295b4d487470b6b297ba7adca8583f477e4dd46940344a3153ac3f8894e` |
+| Trace inventory | `26faa08b05e56388a68f8eef7ef4836f4add575d2c6d3b59e1c07b408e7f46e2` |
+| Slurm wrapper | `fe430bf8a4934a3d3d42ff787bebc5d5d32f447833fb4a18d1ff51f593e14eaa` |
+
+- **Resources:** 25 CPUs, `--mem-per-cpu=10486M` (262,150 MiB), 8 h, `--tmp=40G`, scheduler defaults, no requeue. The isolated comparison cap stays at 13,900 s, together with the live-reader lease guard.
+- **Package:** HF revision `cc2908630911aac10ec1be246792602032f315da`, with producer record `04413cd704f6828e4570d933add35ec91cc0b159`.
+- **This is the last attempt.** The standing authorization for syntax-only scheduler fixes still applies. Any other change voids this confirmation.
+- **Outcomes:**
+  - SAME items are excluded and published as v0.5.1 under a new digest, which Plum confirms before upload.
+  - NEAR items go to the director-private folder for one-by-one reading.
+  - A failure leaves only the structured receipt. The Director then reads the flagged items manually, under Plum's standing fallback.
