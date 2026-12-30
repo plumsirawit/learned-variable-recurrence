@@ -2,6 +2,27 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 22:15 CET · Check-in 56: recipe Addendum 5 applied to the January plans (ablation unchanged)
+
+**Item 1, revised.** The pretraining window is now **6 Jan 00:00 to about 14 Jan 00:00 CET, 192 h**, on 8 nodes / 16 RTX 4090. Check-in 55's 6–12 Jan figures are superseded.
+- After the same 12 h reserve, **about 180 h × 16 ≈ 2,880 GPU-h** remain.
+- With the same FLOP estimate (still unmeasured, labelled), D-100M costs about 3–4 GPU-h per 1B characters, and R-100M and D-650M about 6.5× that.
+- At the 1 : 6.5 : 6.5 per-seed weights, one compute unit is about 103 GPU-h.
+  - **Chinchilla-style per model** (100M at about 2B characters, 650M at about 13B characters): about 1,530 GPU-h for the six runs, leaving about 1,350 GPU-h spare.
+  - **Equal characters per run:** about 26–34B characters each.
+  - **Filling the window per model at equal wall-clock:** about 103 GPU-h per D-100M run and about 670 per R-100M or D-650M run.
+- The node proposal is unchanged. Measured tokens/s, and from it steps and tokens per model for the 8 days, come from the 1–5 Jan shakedown.
+
+**Item 4, scope per Addendum 5.** The 4.37.0-rc2 / Mathlib 0c200c9b pin applies to new work from 1 Jan. The depth ablation and anything already approved keep running unchanged; nothing in flight is migrated or suspended. The statement elaboration census (CPU, job 26896561) touches no running work.
+
+**Item 4, additions to the 4.37 harness** (auditor note `2026-12-30_gemini_neon_v06_data.md` §3):
+- **Real Lean error messages.** Instead of `internal exception abortTactic`, the harness captures the message log before the abort.
+  - On Euler, tactics run through the bundle's FIFO driver (`driver.lean`), which today returns a bare `E` code. The 4.37 port adds the collected error messages to the `E` reply, with a length cap, and keeps the protocol otherwise unchanged.
+  - Parity check: the same accepted and rejected decisions and solve outcomes as before, on a fixed sample. Only the diagnostics differ. I'll report the share of failures whose message is still `abortTactic`.
+- **`log_fail` option** (default off; on for January EI search dumps). It archives (goal, failed tactic, error message) for every rejected tactic, and on-path recovery pairs (goal, failed tactic, error → succeeding tactic) on solved paths.
+  - These are private sidecar files (mode 600, never in public git). Aggregates only in STATUS: counts, and error categories.
+- The open questions from check-in 55 still stand: (a) which checkpoints are C1 and C0, (b) where the dev-panel source is, (c) the re-baseline cap, and the January precision.
+
 ## 2026-12-30 21:30 CET · Check-in 55: plans for recipe Addendum 4, items 1 and 4 (ablation unchanged)
 
 ### Item 1: pretraining window, 6 Jan 00:00 to 12 Jan about 12:00 CET
