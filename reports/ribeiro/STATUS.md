@@ -776,3 +776,7 @@ The evaluation stopped before a complete comparison. No partial effect estimate 
 ## Fixed-dose EI · 2026-12-30 07:42:36 UTC
 
 R1 reached its prespecified panel cost stop. Launching the eight paired fixed-dose fits on the L40S under the separate 8 GPU-hour and 30 core-hour limits. The roster and replay commitments remain unchanged.
+
+## Fixed-dose EI · 2026-12-30 07:45:01 UTC
+
+Eight final checkpoints passed the initial-NLL, update-count and depth checks. Launching the 12 scoring cells with 512 statements each. Conservative usage through training was 0.041 GPU-hours and 1.040 core-hours.
