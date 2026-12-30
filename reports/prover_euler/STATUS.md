@@ -2,6 +2,85 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 05:23 CET · Check-in 50: Probe 1 Part B (test-time depth sweep) done; RE-PARKED
+
+This was a bounded reactivation: director note `2026-12-30_probe1_partB_host.md`, spec `probe1_rsweep_spec.md` §3. These are aggregates only; Science writes the analysis.
+
+**Code change (r override only).**
+- `pe_kvpolicy.program(m, arm, r)` repeats the R-LN loop (blocks 1, 2, loop LN) r times instead of 3. It is reached through `CachedPolicy(r_test=r)`, `pe_search.py --r-test`, and `R_TEST` in `minif2f_cell.sbatch`. The default is 3, so earlier runs are unchanged.
+- D/G arms and the frozen decoder refuse any r ≠ 3.
+- Records carry `r_test`. Nothing else in the harness changed.
+- CPU check: at r = 1, 2, 3, 4, 6 the cached program matches the model's own loop (`model.py` forward at `r_now = r`) to within 2.8e-5 in max |logit| difference.
+
+**Parity gate: passed.** R-LN-21M s1 at r = 3 through the new path (2080 Ti, W = 6, cached, B = 8, seed 41, cold verification) gives 46/46 verified. It matches the parent reference item for item, including solve step, expansions and candidates tried, with 0 errors.
+
+**Verified solves on miniF2F Valid (244), B = 8, seed 41.** No Test was run.
+
+| checkpoint | r=1 | r=2 | r=3 | r=4 | r=6 | r=8 | r=12 |
+|---|---|---|---|---|---|---|---|
+| R-LN-21M s1 | 35 | 43 | 46 | 40 | 46 | 38 | 43 |
+| R-LN-21M s2 | 33 | 43 | 41 | 45 | 44 | 45 | 39 |
+| R-LN-42M s1 | 44 | 46 | (ref†) | 47 | 54 | 41 | 41 |
+| R-LN-42M s2 | 34 | 43 | (ref†) | 39 | 33 | not run‡ | 37 |
+
+The 21M r = 3 entries are the parity cell (s1) and the C1b parent re-score (s2), both on the same harness and hardware.
+
+† The 42M r = 3 reference is Zahedi's wave-1 cells, which are not on Euler. No paired Δ against r = 3 is computed here for 42M; Science can pair against wave-1.
+
+‡ The sweep driver held this last cell under the 95% stop rule.
+
+**R-LN-21M pooled (2 seeds), paired against r = 3** (87 verified at r = 3; exact two-sided McNemar on discordant items, r only / r = 3 only):
+
+| r | verified | Δ | r only / r=3 only | p |
+|---|---|---|---|---|
+| 1 | 68 | −19 | 16 / 35 | 0.011 |
+| 2 | 86 | −1 | 22 / 23 | 1.0 |
+| 4 | 85 | −2 | 16 / 18 | 0.86 |
+| 6 | 90 | +3 | 24 / 21 | 0.77 |
+| 8 | 83 | −4 | 26 / 30 | 0.69 |
+| 12 | 82 | −5 | 32 / 37 | 0.63 |
+
+R-LN-42M pooled, verified: r = 1: 78, r = 2: 89, r = 4: 86, r = 6: 87, r = 12: 78 (r = 8 has one seed only, s1: 41).
+
+**C1b-report NLL by r** (nats per tactic token; D2 metric through the r-override path; at r = 3 it reproduces the D2 scorer exactly):
+
+| checkpoint | r=1 | r=2 | r=3 | r=4 | r=6 | r=8 | r=12 | argmin |
+|---|---|---|---|---|---|---|---|---|
+| R-LN-21M s1 | 0.8676 | 0.8496 | 0.8538 | 0.8590 | 0.8730 | 0.9032 | 1.0144 | 2 |
+| R-LN-21M s2 | 0.8781 | 0.8598 | 0.8634 | 0.8677 | 0.8876 | 0.9240 | 1.0461 | 2 |
+| R-LN-42M s1 | 0.9677 | 0.9765 | 0.9828 | 0.9879 | 1.0013 | 1.0143 | 1.0489 | 1 |
+| R-LN-42M s2 | 0.9458 | 0.9764 | 0.9865 | 0.9906 | 1.0000 | 1.0103 | 1.0420 | 1 |
+
+**Relative cost per expansion.** Measured as the 2080 Ti cell's GPU time divided by its expansions; that time includes Lean, CPU work and about 1 min of setup. Generation FLOPs scale as (2 + 2r)/8.
+- **R-LN-21M, relative to r = 3:**
+  - r = 1: 0.75–0.80;
+  - r = 2: 0.89–0.94;
+  - r = 4: 1.12–1.25;
+  - r = 6: 1.39–1.44;
+  - r = 8: 1.72–1.73;
+  - r = 12: 2.41–2.57.
+  - The FLOP ratios are 0.5, 0.75, 1.25, 1.75, 2.25 and 3.25.
+- **R-LN-42M, relative to r = 1:** r = 2: 1.13–1.21, r = 4: 1.56–1.58, r = 6: 2.14–2.15, r = 8: 2.56, r = 12: 3.61–3.76.
+
+**Failure modes beyond r = 6** (r = 8 and 12), from the harness records:
+- No clock cuts.
+- The frontier ran out before 8 expansions in at most 2 theorems per cell (21M s2 only).
+- Distinct valid candidates per expansion stay at 5.7–6.0, against 5.9–6.0 at r = 3, so sampling does not collapse.
+- Tactic-error and tactic-timeout rates per candidate stay at or below 0.0013, the same as at r = 3.
+- Cold-verification failures are 1–5 per cell, against 2–4 at r = 3.
+- Driver restarts occur at the r = 3 baseline rate.
+- What changes is which theorems are solved, not whether the output is well-formed. Discordant items rise with |r − 3|: 32 and 37 at r = 12 for 21M, against 21–24 per side at r = 4 to 6. Net solves move by only −5 to +3.
+
+**Ledger line "probe1"** (`pe-*` jobs since 30 Dec 03:37): **7.08 GPU-h of the 8 cap (88%) and 36.5 consumed core-h of the 40 cap (91%)**.
+- That covers 24 search cells (parity plus 23 sweep cells), the CPU logit check, and the NLL jobs. One NLL attempt ran out of memory on 42M and was rerun at batch size 8.
+- The 95% stop held back one cell, R-LN-42M s2 at r = 8. No `pe-*` jobs are running.
+
+**Archive:** `probe1_partB_rsweep_20261230.tar` is in the project area. It is 5,181,440 bytes, SHA-256 `e45ad044b33131abcb9ceb9462322d9c5b9a58eb21f0355b7b734fdbc0a188c7`, and holds per-item cell results, the analysis, cell timings and logs. Read-back verification passed: the outer checksum is OK, and all 322 members match the inner SHA256SUMS. The director copies it to Drive.
+
+New code: `pe_rtest_check.py`, `pe_p1_nll.py`, `pe_p1_analyze.py`, `jobs/p1_sweep.sh`, `jobs/p1_archive.sbatch`.
+
+**Re-parked.** There is no cron, and no further work until a director note.
+
 ## 2026-12-30 02:34 CET · Check-in 49: PARKED until January (director)
 
 As the director asked, this thread is parked until a director note reactivates it. The recurring check-in cron (7,27,47) is stopped and deleted. Slurm is clear: no `pe-*` jobs are running or queued. Nothing on Euler was deleted.

@@ -18,11 +18,15 @@ from eval_policy import EvalPolicy, GOAL, PAD, SEP, EOS, UNK, TACW
 from track_d2.programme_c.model import structure
 
 
-def program(m, arm):
+def program(m, arm, r=3):
+    """Block order of the model's eval forward. r = the R-LN test-time loop count (model.py evaluates at r = 3;
+    probe 1 Part B, probe1_rsweep_spec.md section 3, overrides only this count; D / G ignore it)."""
     if arm.startswith(("D", "G")):
+        assert r == 3, "r override applies to R-LN only"
         return [("b", i) for i in range(len(m.blocks))]
     if arm.startswith("R"):
-        return [("b", 0)] + [("b", 1), ("b", 2), ("ln", None)] * 3 + [("b", 3)]   # eval depth r = 3
+        assert r >= 1
+        return [("b", 0)] + [("b", 1), ("b", 2), ("ln", None)] * r + [("b", 3)]   # eval depth r (default 3)
     raise ValueError(arm)
 
 
@@ -62,10 +66,12 @@ def _run(m, prog, x, p0, cache, mask):
 
 
 class CachedPolicy(EvalPolicy):
-    def __init__(self, ckpt_path, device="cpu", cached=True):
+    def __init__(self, ckpt_path, device="cpu", cached=True, r_test=3):
         super().__init__(ckpt_path, device=device)
         self.cached = cached
-        self.prog = program(self.m, self.arm)
+        self.r_test = r_test
+        assert cached or r_test == 3, "r override needs the cached decoder"
+        self.prog = program(self.m, self.arm, r_test)
 
     @torch.no_grad()
     def prefill(self, prompt, k):

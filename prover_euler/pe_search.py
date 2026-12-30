@@ -30,6 +30,8 @@ ap.add_argument("--bound-s", dest="bound_s", type=float, default=1e12)
 ap.add_argument("--label", default="")
 ap.add_argument("--device", default="cuda")
 ap.add_argument("--max-exp", dest="max_exp", type=int, default=8, help="expansion budget B (C1b ladder: 16 or 8)")
+ap.add_argument("--r-test", dest="r_test", type=int, default=3,
+                help="R-LN test-time loop count (probe 1 Part B); cached decoder only; default 3 = the frozen eval depth")
 ap.add_argument("--decoder", choices=["frozen", "cached"], default="frozen",
                 help="frozen = the bundle's EvalPolicy.sample (default); cached = pe_kvpolicy KV-cached loop (director 29 Dec)")
 ap.add_argument("--timers", action="store_true", help="record wall time in sampling / REPL calls / cold verification")
@@ -66,10 +68,11 @@ t_start = time.time()
 if A.decoder == "cached":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from pe_kvpolicy import CachedPolicy  # noqa: E402
-    pol = CachedPolicy(A.ckpt, device=A.device, cached=True)
+    pol = CachedPolicy(A.ckpt, device=A.device, cached=True, r_test=A.r_test)
 else:
+    assert A.r_test == 3, "--r-test needs --decoder cached"
     pol = EvalPolicy(A.ckpt, device=A.device)
-print(json.dumps({"decoder": A.decoder, "policy": type(pol).__name__}), flush=True)
+print(json.dumps({"decoder": A.decoder, "policy": type(pol).__name__, "r_test": A.r_test}), flush=True)
 
 
 def attach_timers(ts):
@@ -159,6 +162,7 @@ with open(A.out, "a") as rf:
                             "edges": sorted(tr["edges"], key=lambda e: (e[0], e[1], e[3]))}
         res["max_exp"] = A.max_exp
         res["decoder"] = A.decoder
+        res["r_test"] = A.r_test
         if tm is not None:
             res["timers"] = {k: round(v, 3) for k, v in tm.items()}
         fp = os.path.join(A.workdir, f"found_s{i}_{j}.json")       # written by TheoremSearch on a close
