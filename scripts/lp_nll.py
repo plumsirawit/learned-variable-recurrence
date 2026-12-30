@@ -3,7 +3,8 @@
 Samples: 2,000 rows each of /tmp/lvr-spongn/learnpilots/dev_all.jsonl.gz and dev_atom.jsonl.gz, random.Random(7).
 Optional r list (pilot 2 diagnostics): NLL at each test-time depth r, plus the fixed-point residual
 ||s_{t+1} - s_t|| / ||s_t|| over core iterations and the greedy-agreement share between r and r+1 on 200 rows.
-Usage: lp_nll.py RUN_DIR [r1,r2,...] [--resid R] [--agree r1,r2,...]  -> JSON on stdout (aggregates only)."""
+Optional --em r1,...: greedy exact match (whitespace-exact tactic) at each listed r on the same 200 dev ALL rows.
+Usage: lp_nll.py RUN_DIR [r1,r2,...] [--resid R] [--agree r1,r2,...] [--em r1,...]  -> JSON on stdout (aggregates only)."""
 import gzip, json, random, sys
 from pathlib import Path
 import torch
@@ -20,6 +21,7 @@ args = sys.argv[2:]
 rs = [int(x) for x in args[0].split(',')] if args and not args[0].startswith('--') else [None]
 resid_r = int(args[args.index('--resid') + 1]) if '--resid' in args else None
 agree = [int(x) for x in args[args.index('--agree') + 1].split(',')] if '--agree' in args else []
+em_rs = [int(x) for x in args[args.index('--em') + 1].split(',')] if '--em' in args else []
 dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 vocab = json.loads((run / 'vocab.json').read_text()); inv = {i: c for c, i in vocab.items()}
 m = TG.model_from_spec(rspec, len(vocab) + 4, vocab).to(dev)
@@ -87,4 +89,10 @@ if agree:                                                # greedy agreement r vs
         m.r_eval = r + 1; o2 = TG.greedy_batch(m, goals, vocab, inv, dev)
         ag[str(r)] = round(sum(a == b for a, b in zip(o1, o2)) / len(goals), 4)
     out['greedy_agree_r_r1'] = ag
+if em_rs:                                                # greedy exact match by depth on 200 dev ALL rows
+    rows = S['dev_all'][:200]; goals = [g for g, _ in rows]; em = {}
+    for r in em_rs:
+        m.r_eval = r; o = TG.greedy_batch(m, goals, vocab, inv, dev)
+        em[str(r)] = round(sum(a == t for a, (_, t) in zip(o, rows)) / len(rows), 4)
+    out['greedy_em'] = em
 print(json.dumps(out))
