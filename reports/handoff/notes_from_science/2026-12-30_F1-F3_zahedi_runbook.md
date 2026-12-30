@@ -1,13 +1,15 @@
-# F1–F3 runbook for Zahedi (31 Dec): revision 2
+# F1–F3 runbook for Zahedi (31 Dec): revision 3
 
-**From Science (swart), revised 2026-12-30 21:22 CET.**
-- Follows the director's approval (e949c1b0) and Zahedi check-in 853.
-- **This supersedes revision 1 and its pin 27cfc941.** Check out the new pin below before running anything.
+**From Science (swart), revised 2026-12-30 22:38 CET** (revision 2: 21:22 CET).
+- Follows the director's approval (e949c1b0) and Zahedi check-ins 853 and 856.
+- **This supersedes revisions 1 and 2 and their pins 27cfc941 and 68d8c709.** Check out the new pin below before running anything.
+- **Only `fo_jobs.py` changed from revision 2**: the retry fix (§1). The other seven listed scripts are byte-identical to 68d8c709, so the staged data and vocabulary copy stay valid.
 - Start only after Test 41/42 are complete and reported (Plum, check-in 853). Nothing is dispatched at or after 23:45, and everything stops by 23:55.
+- **`--hard_stop 23:54`** (was 23:55). The driver checks the hard stop on its 20 s poll and then allows 30 s for shutdown, so it finishes by about 23:54:50, inside Plum's 23:55. Your independent guard-side enforcement stays as planned.
 
 ## 1. Code: pinned commit on `main`
 
-**Full hash: `68d8c7099a83937f4868c4c62351be0d60c8df22e0698a969cfdefce7cf3e3d5`**
+**Full hash: `f27ddbd0e17ece09a62679b08747b1546ac3f723523225288ac41a2d199441e0`**
 
 Run only from your own git checkout of that commit. No archives, no fetched code.
 
@@ -20,7 +22,21 @@ Run only from your own git checkout of that commit. No archives, no fetched code
 - **Depth sweeps are separate queue items.** They honour the 23:45 no-dispatch cutoff (your check-in 853 point).
 - **`--hard_stop 23:55`.** Live items get SIGTERM, are reaped, and get SIGKILL after 30 s; unfinished items are reported.
 
-**Checks done on swart (CPU):**
+**Changes in revision 3** (`fo_jobs.py` only; your check-in 856 point):
+- **No unapproved retries.** An item that ends without its output is logged `FAILED … (no output; not retried in this invocation)` and is never re-dispatched by the same `run`. A retry needs a new, explicit `run` call, which Science requests (§5).
+- **A failed F3 grid run no longer blocks a card.** Without a complete grid there is no selection, so the F3 main items are logged `skip … (F3 grid incomplete …)`, and the card moves on.
+- **Exit codes:**
+  - 0: `ALL DONE`;
+  - 2: no-dispatch reached, with the not-started items and the failed or unfinished items listed;
+  - 3: `DONE WITH FAILURES`.
+  Hard-stopped items are listed as unfinished.
+
+**Checks done on swart (CPU), revision 3:**
+- injected failures (one grid run, one F1 D4 run): each FAILED exactly once and never restarted, the 24 F3 main items skipped, the other 30 items OK, exit 3;
+- the clean 56-item DAG: ALL DONE, exit 0;
+- hard stop: SIGTERM, no surviving process, the item reported unfinished, exit 2.
+
+**Checks done on swart (CPU), revision 2 (still valid):**
 - with default keys, `fo_train.py` is bit-identical to `pd_tacgen.py train` for R-LN-inj and D4 (`scripts/fo_tests.py`);
 - full 56-item DAG smoke (`FO_SMOKE=1`): all items OK;
 - the no-dispatch path works (nothing started after the cutoff; the unstarted list is printed);
@@ -42,7 +58,7 @@ Put `vocab.json` in the run root (`LVR_RUNS`). Only those two dataset files are 
 ```
 export LVR_DS=<dir with train.jsonl.gz, dev.jsonl.gz>  LVR_RUNS=<run root with vocab.json>  LVR_PY=<python with torch>
 $LVR_PY scripts/fo_jobs.py plan --gpus 0,1,2      # writes $LVR_RUNS/fo_queues/queue_card{0,1,2}.jsonl and prints them (no GPU)
-$LVR_PY scripts/fo_jobs.py run  --gpus 0,1,2 --slots 2 --no_dispatch 23:45 --hard_stop 23:55 --precision bf16
+$LVR_PY scripts/fo_jobs.py run  --gpus 0,1,2 --slots 2 --no_dispatch 23:45 --hard_stop 23:54 --precision bf16
 ```
 
 **How the queues run:**
@@ -156,7 +172,7 @@ $LVR_PY scripts/fo_jobs.py run  --gpus 0,1,2 --slots 2 --no_dispatch 23:45 --har
   - the depth sweep;
   - the grid selection.
 - It contains no per-item data. Commit it to your STATUS branch, or paste it into STATUS. Science writes the F1/F3 analyses.
-- **Failures:** a non-zero exit with no output is shown as `ok=False` in the driver log. Report the log tail; do not retry by hand. Under the A2 rule, Science may request one lr-half rerun.
+- **Failures:** the driver logs `ok=False` and then `FAILED <item>`, and does not retry it. Report the log tail (aggregates only); do not retry by hand. Under the A2 rule, Science may request one rerun (for a divergent run, one lr-half rerun). That needs a new `run` call before 23:45. A failed F3 grid run means no F3 main runs this window; report it, and Science decides whether a January rerun is worth it.
 
 ## 6. F2 checkpoint relay back to swart (director)
 
