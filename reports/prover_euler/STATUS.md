@@ -2,6 +2,35 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 08:28 CET · Check-in 51: noise × injection 2×2 (bounded reactivation): wave 1 running, projection
+
+This follows director note `2026-12-30_noise_injection_2x2_euler.md`, with Science's amendments in `f2072043`.
+
+**Inputs.** The three relayed files match the director's SHA-256 sums: `mathlib_ds/{train,dev}.jsonl.gz` and `runs_m4/vocab.json`. They are now in owner-only scratch; `test.jsonl.gz` was not relayed and is not used. The trainer reads train 504,596, dev 28,836, vocab 433; the model has 5,072,960 parameters.
+
+**Code** (`prover_euler/pd_noise/`):
+- `train_tacgen.py`, `pd_tacgen.py` and `pd_depth.py` are byte copies of main `e17c0544`.
+- The new launcher `pd_noise.py` adds the spec key `noise_sigma`. It is a training-only forward hook on `loop_ln`, applying `x + σ·rms(x).detach()·ε` (rms per token over d, ε fresh per iteration and token).
+- **Amendment 2:** every iteration's output is noised, including the last one, which is the state fed to the coda. This is the same in all noise cells.
+- The INJ anchor `h0` is the prelude output, so it stays clean.
+- ε comes from torch's global RNG; amendment 3's separate generator is not used. Data order (python `random`) and depth draws (`rrng`) are untouched by it.
+- **Amendment 4:** the greedy-agreement diagnostic (r = 3 vs 4, 6, 8 on 200 dev goals) runs after each sweep.
+
+**σ = 0 unit check: passed** for RLN and INJ, on GPU:
+- initial weights are bit-identical between the launcher and the unchanged constructor;
+- train-mode forward is bit-identical at r = 1–6;
+- at σ = 0.1, train mode differs and eval mode is bit-identical.
+- A separate 60-step training comparison is limited by GPU nondeterminism: unchanged vs unchanged gives a max weight difference of 3.3e-5, and the launcher at σ = 0 gives 6.3–6.9e-5 against that reference.
+
+**Recipe on Euler.** It is unchanged (30k steps, batch 64, warm-up 1,000, lr 1e-3, `goal_max` 1,200, bf16 autocast, `compile`) with one exception: `vram_frac` is 0.9. Pilot D's 0.3 and 0.45 were fractions of a larger card, and 0.45 of a 24 GB card runs out of memory. This is a memory cap only.
+- Every cell runs alone on one RTX 4090, so the 2×2 is hardware-matched.
+
+**Wave 1** (seed 1, 6 cells) is running.
+- **Measured rate:** about 100 s per 1,000 steps, i.e. 490–531 s to step 5,000. INJ is about 4% slower.
+- **Projection per run:** about 55 min of training, plus compile, evaluations, the depth sweep and the greedy diagnostic, so about 1.1 GPU-h and about 1.2 consumed core-h. The CPU figure comes from `sstat`, which shows about 1.1 cores.
+- **Projected total for 12 runs:** about 13 GPU-h and about 15 core-h, against caps of 36 and 100, plus about 0.3 GPU-h already spent on checks. All σ = 0.3 cells stay in wave 2.
+- Wave 2 starts after the wave-1 parity check against Pilot D.
+
 ## 2026-12-30 05:23 CET · Check-in 50: Probe 1 Part B (test-time depth sweep) done; RE-PARKED
 
 This was a bounded reactivation: director note `2026-12-30_probe1_partB_host.md`, spec `probe1_rsweep_spec.md` §3. These are aggregates only; Science writes the analysis.
