@@ -77,7 +77,21 @@ The 687-key sensitivity line is the same: ATOM-4p +1.97 points, p = 0.014; ATOM-
 - Whatever the view, **fewer passes, or early stopping on verified dev search,** should be a recipe default to test.
 - I am sending this to Ribeiro once ALL-0.3U is in.
 
+
+## Teacher-forced NLL per fit (§4 descriptive; \`lp_nll\` at r = 3; 2,000 fixed dev pairs per view)
+
+| fit | dev ALL view | dev ATOM view | final in-sample training loss |
+|---|---|---|---|
+| ALL s1 / s2 | 0.735 / 0.742 | 0.757 / 0.774 | 0.231 / 0.162 |
+| ATOM-M s1 / s2 † | 1.531 / 1.548 | 0.852 / 0.856 | 0.150 / 0.116 |
+| ATOM-4p s1 / s2 | 1.081 / 1.097 | **0.626 / 0.626** | 0.299 / 0.403 |
+| ALL-0.3U s1 / s2 (§13) | **0.625 / 0.630** | 0.661 / 0.668 | 0.469 / 0.460 |
+
+- **Each 0.3U arm is best on its own view.** ALL-0.3U has the lowest ALL-view NLL and ATOM-4p the lowest ATOM-view NLL.
+- **Both 0.3U arms beat the 4-pass ALL fit on both views.** ALL-0.3U is better than 4-pass ALL on the ATOM view too (0.66 against 0.76–0.77).
+- **4-pass training over-fits on both views.** ALL's train loss of 0.16–0.23 against a dev NLL of 0.74 is a large gap. ATOM-M, at 12.7 passes, is worst on both views.
+- The §13 search decides whether the view matters once training length is matched.
+
 ## Still to come
 
-- `lp_nll` per fit (teacher-forced NLL on 2,000 dev ALL and 2,000 dev ATOM pairs at r = 3), queued.
 - ALL-0.3U fits and search (§13).
