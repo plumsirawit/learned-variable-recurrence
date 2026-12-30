@@ -301,6 +301,42 @@ status counter does not identify the exact cause. Exclude the whole
 search. Require full coverage, verified trajectory checks and zero
 path extraction errors for all retained proofs. No retries.
 
+#### A2 complete · 30 December 18:24 UTC
+
+R-LN s1 closed 749 and verified 464 over 2,048 training problems.
+The two collection batches used 10,159 GPU-lock seconds and 80,313
+CPU seconds with 225 tactic timeouts. All 64 shorter audits agreed
+with the corresponding longer prefixes. Both batches completed all
+eight lanes and each stopped its controller at the final integrity
+check. One unverified trajectory per batch returned a bad driver
+status. Quarantine both entire rows, keep them as non-solves in the
+denominator, and do not rerun them. Independent review found zero
+path faults in the 464 retained proofs.
+
+| Teacher expansions | D8 verified | R-LN verified | Both | Union | Distinct path pairs | Absent from eligible human pairs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 752 | 381 | 342 | 791 | 1,200 | 414 |
+| 16 | 844 | 428 | 384 | 888 | 1,495 | 568 |
+| 32 | 914 | 464 | 428 | 950 | 1,720 | 681 |
+
+At 32 the second teacher added only 36 solved targets beyond D8,
+yet contributed 395 additional distinct pairs, of which 364 were
+new against the eligible human pool. Collecting different proofs
+of common targets can be valuable even when target coverage barely
+changes. Of 520 pairs added by expansions 9–32, 267 were new against
+the human pool. These are measured yields before student training.
+
+The 32-expansion B-samp pool contains 1,494 states, 1,166 with at
+least two labels and 255 without matching human actions. The eight-
+expansion version contains 1,044 states. A+x samples 4,028 human pairs
+on the 1,239 matched states. For the order comparison, 1,166 pairs
+are one step from closure, 418 two steps away and 136 farther back.
+Five pairs appeared at several distances and take the minimum.
+
+**S launched, 18:26 UTC.** An initial preflight stopped before the GPU
+request because a digest helper expected a path object. Corrected the
+argument conversion and rechecked all bindings before the first search.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
