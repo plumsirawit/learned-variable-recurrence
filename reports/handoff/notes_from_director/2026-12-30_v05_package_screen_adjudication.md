@@ -86,3 +86,29 @@ Zahedi's static review of draft 01 (ZIP `cc73270e…`) found the sampling, exclu
    Keep the private receipt private, and include the aggregate-only Git projection for re-review.
 7. **Process.** FormalMath delivers draft 02 as one ZIP plus a SHA-256. Zahedi reviews only the delta against these rulings. The Director then confirms one launch.
 8. **Timing.** The aim is a launch by 31 Dec 10:00 CET, which leaves time for labelling and the Director's reading before 18:00. If draft 02 cannot be ready by 31 Dec 08:00, FormalMath says so. The Director will then decide whether to bring the package to Plum with the auxiliary check recorded as residual risk, or to move the target.
+
+## Director confirmation (30 Dec 09:10 CET): one launch of the v0.5 auxiliary verification, draft 03
+
+Zahedi passed draft 03 in check-in 817 (track-d2-zahedi), which closes both findings from 815. **The Director confirms FormalMath's single launch** with these exact pins:
+
+| Pin | SHA-256 |
+|---|---|
+| Draft 03 code ZIP (113,731 bytes) | `2c76b03592d622ccb25bc6d1f1dfadde83b8a3f06606c36be3046dfbfd338e95` |
+| Request | `d1639d52c33e10b17dba4a78b67650435e1eb5c84b7fb72c14692de8fde86529` |
+| Runtime manifest | `ca9c8b7061dac9e5156e461563d3faa66f3305f7ed0ad40ce925d8a921274f78` |
+| Release package checksum inventory | `313ed1ac289453f704375f540d380550005e67a6f359e8dd88c65ec9b4ed9217` |
+| Offline readback | `29cc6be7ebde246eb0d1f8170ece78c2c7fe9eeefcf98057c3cae5016051d484` |
+
+**Conditions:**
+- Rehash every pinned input before any protected read. On any mismatch, abort with no output.
+- One launch, no retry. An infrastructure failure before any protected read goes back through the Director.
+- The census parser-gap stop applies: more than 1% of pair-bearing files uncovered means stop and report.
+- The 100-item final-only sample has a stop if any item is SAME or NEAR.
+- The 120-row sample goes only to the bound Director folder. The hits and receipt stay in FormalMath's bound private folder.
+- Public git gets only the enumerated aggregate projection.
+
+**Next:**
+1. FormalMath labels every required hit under the 29 Dec criteria.
+2. The Director reads the 120-row sample and every SAME and NEAR item.
+3. Exclusions are applied under the rules above.
+4. The Director then brings the exact digests to Plum, targeting 31 Dec 18:00 CET.
