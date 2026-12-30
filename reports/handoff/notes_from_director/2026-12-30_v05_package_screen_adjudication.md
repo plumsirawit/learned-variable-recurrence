@@ -132,3 +132,27 @@ This supersedes the draft 03 confirmation above, which was never launched. All c
 - the >1% parser-gap stop and the final-only sample stop;
 - the sample goes only to the bound Director folder;
 - aggregates only in git.
+
+## Director confirmation 3 (30 Dec 10:15 CET): one launch of draft 04 with the corrected request
+
+Preflight stopped at the source-scope receipt (proto-lean-corpus `567b862`). No protected reads happened. FormalMath changed only `scope_readback`: it now points to the final package receipt `3a913031b5dccd2700de185273b61dc014c2022c8301323d0e7392019519ca33` instead of the earlier freeze receipt (`82301a4`). Zahedi passed this delta in check-in 821.
+
+**The Director confirms FormalMath's single launch** with these six full pins:
+
+| Pin | SHA-256 |
+|---|---|
+| Draft 04 code ZIP (unchanged) | `d52a4ec399f53f2a3cbf8607e24ff29493baf0fa697d909750e2d7db78d65a78` |
+| Corrected request | `747b544e9d49b8b8c4abcd555690af80ca6278e1adc8d6b4cd2599c94f415834` |
+| Runtime manifest (unchanged) | `7875bb4acd7e33dc00fcdd6e5ef4147478c5799464462ebfbf9de08ced363378` |
+| Final package checksum inventory | `313ed1ac289453f704375f540d380550005e67a6f359e8dd88c65ec9b4ed9217` |
+| Offline readback | `29cc6be7ebde246eb0d1f8170ece78c2c7fe9eeefcf98057c3cae5016051d484` |
+| Trace inventory | `26faa08b05e56388a68f8eef7ef4836f4add575d2c6d3b59e1c07b408e7f46e2` |
+
+This supersedes Confirmation 2. Its request `0183b6ec…` must not be launched. The conditions are unchanged:
+- rehash first, and abort on mismatch;
+- one launch, no retry;
+- the parser-gap stop and the final-only sample stop apply;
+- the sample goes only to the bound Director folder;
+- aggregates only in git.
+
+If preflight stops again, FormalMath reports the exact reason and does not patch.
