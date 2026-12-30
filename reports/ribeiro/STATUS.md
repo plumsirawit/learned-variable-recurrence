@@ -918,3 +918,14 @@ collector outputs, pooled labels and both orders to reproduce the
 small study. Rebuild supervision from cleared training files under any
 new data pin. The January recommendation will include Slurm and single
 L40S budgets. No January job launches here.
+
+## January data note · 30 December 18:11 CET
+
+[Proposed v0.6 changes and v0.5 readback](V06_DATA.md). Across all
+Formalpedia metadata, five basename patterns with digits masked cover
+90.16% of pair occurrences and at least 89.58% of the training selection.
+On three verified shards, masking digits in the projected Lean pairs
+leaves 255,318 patterns from 1,728,852 distinct pairs. Use this as an
+audit signal only. Recommend stable generator and parent identifiers,
+family-disjoint evaluation and replayable trajectories. Plan January
+around v0.6 subject to an approved pin. No change to December data.
