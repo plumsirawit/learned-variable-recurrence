@@ -72,11 +72,51 @@ The 687-key sensitivity line is the same: ATOM-4p +1.97 points, p = 0.014; ATOM-
 - If ALL-0.3U ≈ ATOM-4p, the effect is under-training-vs-over-training, not the view. If ATOM-4p still beats it, the view helps.
 - Projected cost about 1.2 GPU-h of training plus about 1.5–2 GPU-h and about 13 core-h of search, inside the Pilot 1 caps (total about 15.5 / 20 GPU-h).
 
-**Implication for January (provisional, pending ALL-0.3U):**
+**Implication for January (provisional, pending ALL-0.3U; superseded by the §13 result below):**
 - On this evidence, the 4-pass schedule used across Programme C is past the dev optimum at 21M.
 - Whatever the view, **fewer passes, or early stopping on verified dev search,** should be a recipe default to test.
 - I am sending this to Ribeiro once ALL-0.3U is in.
 
+
+## §13 result: ALL-0.3U control (exploratory, declared after the §4 results; 2026-12-30 19:52 CET)
+
+`scripts/lp_pilot1_s13.py` (sha256 `a57de8a8…`, pinned before the §13 counts).
+- **Coverage assertion:** passed.
+- **Search:** 1.64 GPU-h and 10.9 core-h (5.4 per run). Clock cuts: 0.
+
+| run | verified | ≤ 4 exp | ≤ 8 | ≤ 16 | ≤ 32 |
+|---|---|---|---|---|---|
+| ALL-0.3U s1 | 114 | 52 | 74 | 97 | 114 |
+| ALL-0.3U s2 | 109 | 48 | 76 | 93 | 109 |
+| (ATOM-4p s1 / s2, from above) | 126 / 121 | 79 / 71 | 95 / 91 | 114 / 110 | 126 / 121 |
+| (ALL s1 / s2, from above) | 107 / 113 | 54 / 60 | 68 / 77 | 95 / 101 | 107 / 113 |
+
+| contrast (exploratory) | A only / B only | Δ pooled | per seed | p | exact 95% CI | file bootstrap 95% |
+|---|---|---|---|---|---|---|
+| **ATOM-4p − ALL-0.3U** (view, matched updates and schedule) | 60 / 36 | **+24 (+1.69 pts)** | **+1.69 / +1.69** | **0.018** | **+0.27, +3.00** | +0.31, +3.06 |
+| ALL-0.3U − ALL (training length, same view) | 58 / 55 | +3 (+0.21 pts) | +0.99 / −0.56 | 0.85 | −1.31, +1.73 | −1.60, +1.97 |
+
+The 687-key sensitivity line is the same: +1.75 and +0.22 points.
+
+### Reading: the view matters, training length does not (for search)
+
+1. **The over-training caveat is resolved.** Training ALL for 30% as long improves its dev NLL a lot (0.625 / 0.630 against 0.735 / 0.742) but gives **no** search gain (+0.2 points, p = 0.85). The lower NLL does not turn into more verified proofs.
+2. **ATOM-4p beats ALL-0.3U at identical updates, batch and schedule** by +1.69 points in each seed, p = 0.018. The atomic view itself is what helps.
+   - The advantage is largest early in the search: 79 / 71 against 52 / 48 verified within 4 expansions. That fits ATOM producing executable, REPL-style steps rather than fragments.
+3. **Mechanism (descriptive).**
+   - The ALL view trains every pair row, including fragments and wrappers. Of the 1.05M train rows, 646k are dropped from ATOM as fragments or wrappers: `by`, focus dots, `<;>` pieces and multi-line containers.
+   - A policy trained on ALL spends probability mass on these non-steps. ATOM trains only steps that the search can execute.
+4. **Dev NLL is again a poor proxy for search,** both across views and within a view.
+5. **Caveats.**
+   - Exploratory and declared after the data; one pilot at 21M, 2 seeds; Mathlib dev panel only.
+   - ATOM-4p versus ALL-0.3U is a single comparison. With no correction it is the cleanest test here, but it is not confirmatory.
+
+### Revised January implication (supersedes the provisional one above)
+
+- **Train on an ATOM-style step view, not on all pair rows.**
+- The v0.5 release's pairs appear to be ALL-style: the card's viewer shows rows such as `by`, `·` and `<;>`, and pairs are "observed tactic events".
+- So the January data pipeline should apply the `scripts/lp_views.py` ATOM rules (leaf / one-line / head / calc; drop fragments and wrappers) to v0.5, using its raw spans. If v0.5's raw rows lack the span information those rules need, that has to be checked first.
+- Fewer passes is **not** shown to help search; it only lowers NLL. Choose training length by dev verified search, not by dev NLL.
 
 ## Teacher-forced NLL per fit (§4 descriptive; `lp_nll` at r = 3; 2,000 fixed dev pairs per view)
 
@@ -92,6 +132,6 @@ The 687-key sensitivity line is the same: ATOM-4p +1.97 points, p = 0.014; ATOM-
 - **4-pass training over-fits on both views.** ALL's train loss of 0.16–0.23 against a dev NLL of 0.74 is a large gap. ATOM-M, at 12.7 passes, is worst on both views.
 - The §13 search decides whether the view matters once training length is matched.
 
-## Still to come
+## Status
 
-- ALL-0.3U fits and search (§13).
+Complete: §4 analysis, §13 control and per-fit NLL. Pilot 1 total: 14.99 / 20 GPU-h (gpucoord tickets lp1*); search 48.9 core-h plus about 1 core per training GPU-h, well under 100.
