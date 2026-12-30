@@ -38,6 +38,13 @@ ap.add_argument("--timers", action="store_true", help="record wall time in sampl
 ap.add_argument("--trace", action="store_true",
                 help="C1b: record every REPL transition (state, tactic, status, next state) of the search; stored "
                      "only for searches that reach a close. Pure observation: driver calls are wrapped, never altered")
+ap.add_argument("--driver-body", dest="driver_body", default=None,
+                help="Lean 4.37 harness (recipe Addenda 4-5): use this driver body instead of the bundle's (the "
+                     "error-capture port: E replies carry the Lean error text; decisions unchanged)")
+ap.add_argument("--log-fail", dest="log_fail", action="store_true",
+                help="January EI dumps (Addendum 5): record every tactic call as (goal, tactic, status, error text) for "
+                     "rejected calls and (goal, tactic, next goal) for applied ones, so failures and on-path recovery "
+                     "pairs can be rebuilt offline. Private (OUT is mode 600). Pure observation: calls are wrapped")
 A = ap.parse_args()
 
 sys.path.insert(0, os.path.join(A.bundle, "code/evaldev"))
@@ -45,6 +52,9 @@ sys.path.insert(0, os.path.join(A.bundle, "code/anc12"))
 sys.path.insert(0, A.repo)
 from eval_policy import EvalPolicy  # noqa: E402
 from search import TheoremSearch  # noqa: E402
+if A.driver_body:
+    import mktemp  # noqa: E402  (build_temp reads mktemp.BODY at call time)
+    mktemp.BODY = open(A.driver_body).read()
 
 targets = [json.loads(l) for l in open(A.targets)]
 if A.select:
@@ -142,6 +152,47 @@ def attach_trace(d):
         T["cur"] = None; return o_restart(*a, **k)
     d.initial, d.tactic, d.undo, d.reset, d.restart = initial, tactic, undo, reset, restart
     return T
+
+
+def attach_failog(d, cap=4000):
+    """Wrap the Driver's navigation calls (results returned unchanged) to log tactic calls at the current state.
+    E replies of the 4.37 driver carry the error text as their single payload blob."""
+    L = {"cur": None, "calls": [], "dropped": 0}
+    o_init, o_tac, o_undo, o_reset, o_restart = d.initial, d.tactic, d.undo, d.reset, d.restart
+
+    def initial(*a, **k):
+        g = o_init(*a, **k); L["cur"] = list(g) if g is not None else None; return g
+
+    def tactic(text):
+        st, g = o_tac(text)
+        pre = "\n".join(L["cur"]) if L["cur"] is not None else None
+        rec = {"goal": pre, "tactic": text, "status": st}
+        if st == "E":
+            rec["err"] = g[0] if g else ""
+        elif st == "O" and g is not None:
+            rec["next"] = "\n".join(g)
+        if len(L["calls"]) < cap:
+            L["calls"].append(rec)
+        else:
+            L["dropped"] += 1
+        if st == "O" and g is not None:
+            L["cur"] = list(g)
+        elif st not in ("E", "P", "B"):
+            L["cur"] = None
+        return st, g
+
+    def undo():
+        st, g = o_undo(); L["cur"] = list(g) if st == "O" and g is not None else None; return st, g
+
+    def reset():
+        st, g = o_reset(); L["cur"] = list(g) if st == "O" and g is not None else None; return st, g
+
+    def restart(*a, **k):
+        L["cur"] = None; return o_restart(*a, **k)
+    d.initial, d.tactic, d.undo, d.reset, d.restart = initial, tactic, undo, reset, restart
+    return L
+
+
 done = ver = sol = 0
 with open(A.out, "a") as rf:
     os.chmod(A.out, 0o600)
@@ -156,10 +207,13 @@ with open(A.out, "a") as rf:
                            tac_timeout=10.0)
         tr = attach_trace(ts.d) if A.trace else None
         tm = attach_timers(ts) if A.timers else None
+        fl = attach_failog(ts.d) if A.log_fail else None
         res = ts.run(t["text"], sample_seed=seed, rel=t["rel"], decl=t["decl"])
         if tr is not None and res.get("solved_at") is not None:          # private: transitions of a closed search
             res["trace"] = {"states": [k.split("\x00") for k, _ in sorted(tr["states"].items(), key=lambda kv: kv[1])],
                             "edges": sorted(tr["edges"], key=lambda e: (e[0], e[1], e[3]))}
+        if fl is not None:                                                 # private: EI search-trace sidecar
+            res["fail_log"] = {"calls": fl["calls"], "dropped": fl["dropped"]}
         res["max_exp"] = A.max_exp
         res["decoder"] = A.decoder
         res["r_test"] = A.r_test

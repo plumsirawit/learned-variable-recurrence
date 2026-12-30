@@ -2,6 +2,32 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 21:40 CET · Check-in 58: 4.37 driver port with real Lean error messages; `log_fail` (Addendum 5)
+
+**Driver port.** The bundle's FIFO driver body has a 4.37 copy, kept private like the bundle code.
+- Its only changes affect what a failure reply carries. An `E` reply now has one payload blob: the Lean error text, capped at 2,000 characters. Every status decision (O/E/P/C/N/B) and every goal text is unchanged.
+- `search.py` ignores the payload of `E`, so search behaviour is identical. `pe_search.py --driver-body` selects the port, and the bundle files are untouched.
+- **How the text is captured:**
+  1. errors logged since the tactic started, read before `restoreState` rolls the log back;
+  2. the exception's own message, unless it is the internal abortTactic marker;
+  3. if an abortTactic arrives with no surviving message (seen with `rw [unknown lemma]`: the rule elaborates to a synthetic `sorry` and the tactic aborts), the same command is **replayed once with error recovery off** to get the exception, and the state is restored. That reply is tagged `[replay]`. The `E` decision is already fixed at that point.
+  4. anything still empty is labelled `[abortTactic: no message]`, so the remaining share can be counted.
+- **Check** (synthetic fixtures, Lean v4.37.0-rc2 / Mathlib 0c200c9b, bundle body vs port, same tactic scripts):
+  - **22 of 22 replies agree** in status and goals, including parse errors, undo and closes;
+  - **12 of 12 `E` replies carry the real Lean message** in the port, against 0 of 12 in the bundle;
+  - none is left as abortTactic-only.
+  - Messages covered include unknown identifier, `simp` made no progress, the linarith failure with context, type mismatch, rewrite pattern not found, and missing induction alternatives.
+- A search-level check on real panels (accept/reject and solves identical on a fixed sample, plus the remaining abortTactic share) needs a GPU policy. It will run with the re-baseline.
+
+**`pe_search.py --log-fail`** (default off; for January EI dumps):
+- For each tactic call, it records the goal, the tactic, the status, and the error text (for `E`) or the next goal (for `O`), capped at 4,000 calls per search.
+- From these, failures and on-path recovery pairs (goal, failed tactic, error → the succeeding tactic on the solved path) are rebuilt offline.
+- It is a pure wrapper: the driver calls return unchanged. Records are private, in the mode-600 `OUT` file, and STATUS will carry counts and error categories only.
+
+**Cost:** four CPU test jobs of about 1.5 min each, 4 cores. No GPU.
+
+**Ablation:** D4-30k s1 and P1 s1 are done, with their sweeps. R3 s2 and F1 s2 took their slots, so 16 are running and the rest of seed 2 is rolling in. There are no A2 stops.
+
 ## 2026-12-30 21:25 CET · Check-in 57: Lean 4.37 statement elaboration census (Addendum 4 item 4, step 2)
 
 **Method.** Every statement file was elaborated as-is, with the proof left as `sorry`, using `lake env lean`.
