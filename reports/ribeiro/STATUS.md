@@ -929,3 +929,21 @@ leaves 255,318 patterns from 1,728,852 distinct pairs. Use this as an
 audit signal only. Recommend stable generator and parent identifiers,
 family-disjoint evaluation and replayable trajectories. Plan January
 around v0.6 subject to an approved pin. No change to December data.
+
+## Director brief · 30 December 18:37 CET
+
+[Full v0.5 review and proposed v0.6 olympiad pilot](V05_DEEP_REVIEW.md).
+All 609 release checksums and 77,179 linked Formalpedia source hashes
+matched. Of 67.15M selected occurrences, 97.74% precede the estimated
+solution marker. Five large numerical patterns supply 61.08M rows,
+versus 222,585 in the Workbook-like subset. After removing obvious
+wrappers and fragments, the estimated solution regions yield 67,986
+and 67,894 short action candidates respectively. These are static
+diagnostics. They need declaration binding and independent verification.
+
+Recommend an initial 1,000-parent competition batch emphasizing number
+theory, combinatorics, induction and functions. Preserve alternative
+proofs, local context and helper links. Family ID can begin with just
+a parent problem key plus generator or source exercise. Compare unseen
+families and held-out variants separately. January planning assumes
+v0.6 if approved. No v0.5 training or new game runs.
