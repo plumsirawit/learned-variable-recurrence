@@ -141,3 +141,43 @@ Input: Ribeiro's v0.5 deep audit, `reports/ribeiro/V05_DEEP_REVIEW.md` (ribeiro-
   - The screen must be especially strict, because miniF2F itself is drawn from competitions (AMC, AIME, IMO, MATH).
 - FormalMath decides the achievable size by 3 Jan 23:59 and reports it.
 - Autoformalizing new problems, including Plum's own competition problems, is a later step.
+
+## Addendum 4: freeze 5 Jan, data first, Lean 4.37 everywhere (30 Dec 2026 evening, Plum)
+
+**1. The v0.6 freeze moves to 5 Jan 2027 23:59 CET** (from 3 Jan).
+- Pretraining starts on 6 Jan. With the 15 Jan 23:59 deadline, the pretraining and posttraining windows now compete:
+  - eight days of pretraining would end about 14 Jan, leaving about 1.5 days for posttraining and final evals;
+  - the director proposes about 6–6.5 days (6 Jan to midday 12 Jan) with no change to model sizes, leaving 12–15 Jan for EI/RL and evals. **Plum decides.**
+- Prover-Euler runs shakedown runs on v0.5.2 (the ATOM fallback) during 1–5 Jan, so infrastructure is proven before the freeze: DDP, resume, streaming, averaging and throughput.
+- FormalMath reports the achievable competition-batch size (Addendum 3 §3) by 5 Jan 23:59.
+
+**2. A second data agent, LVR-FormalMath-02 Euler** (Claude Opus 5.5, high effort), started 30 Dec.
+- **Role:** it traces released, already-verified Lean 4 proofs and libraries into atomic rows on Lean 4.37 and hands candidate source packages to FormalMath. Sources: Lean Workbook, Goedel-Pset/Prover-V2, NuminaMath-LEAN/Kimina, DeepSeek-Prover data, Batteries/Archive/PFR/Carleson/FLT and similar.
+- **Corpus:** FormalMath remains the lead and the only corpus writer.
+- **Setup:** branch `lvr-formalmath-02` in proto-lean-corpus, log `docs/formalmath_02/STATUS.md`.
+- **Rules:** Slurm only, the ls_math rate rule, a dedicated Drive folder, licence checks, a strict contamination screen, and no proofs newly written by an LLM.
+- **Independent cross-check:** Plum separately has an independent auditor building a v0.5-clean fork. FormalMath compares its aggregate counts with v0.5.2 when it arrives.
+
+**3. Model sizes stay fixed: R-LN-inj-100M, D-100M, D-650M. Grow the data toward Chinchilla.**
+- **Target:** about 20 training tokens per parameter, so about 2B characters through the model for the 100M runs.
+  - FormalMath reports two figures per source: total characters (state + tactic) and clean supervised characters (tactic + EOS).
+  - The floor is enough unique data to keep the 100M runs to about 4 epochs or fewer.
+- **D-650M will be data-limited:** Chinchilla would need about 13B tokens. It stays the equal-FLOP reference and is read as such.
+- **Current position:** after the audit fixes, clean distinct data is about 1.8M rows, so new sources matter more than re-cleaning.
+
+**4. EI statement pool: the five certificate families are excluded.** The families are syracuse, Brocard, RamareSaouter2003, TaoFivePrimes and WeakGoldbach.
+- They are excluded from the statement-only pool for EI and self-training.
+- Ribeiro manages EI within the current data until v0.6 fixes the underlying problem.
+
+**5. Priority:** FormalMath v0.6 comes first. Ablations (depth, F1–F4) and EI continue in the background under existing approvals. They don't need Plum's attention, and the director handles them.
+
+**6. Lean 4.37.0-rc2 / Mathlib 0c200c9b for everything.**
+- **Corpus:** all rows move to this toolchain, including Formalpedia (upstream 4.33.1) and every new source.
+  - First recompile unchanged. Most rows are expected to pass.
+  - Rows that fail get an agent repair applied directly to the row. They are tagged `migrated=true` and keep their original source revision.
+  - Rows are re-traced on 4.37, and the toolchain is recorded per row.
+  - FormalMath reports aggregate pass, repair and drop counts per source.
+- **Evaluation:** the January evaluation harness (miniF2F Valid/Test, dev panel, PutnamBench) also moves to 4.37, from 4.24 / Mathlib f897ebcf. Prover-Euler owns this.
+  - Results produced under 4.24, including Tests 41 and 42, stay valid as recorded but are not directly comparable with January numbers.
+  - A small re-baseline (C1/C0 on the dev panel and miniF2F Valid) runs on 4.37 before the January evals. Any statements that fail to elaborate on 4.37 are reported as aggregates.
+  - miniF2F Test remains reserved for confirmatory runs.
