@@ -2,6 +2,43 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-30 21:25 CET · Check-in 57: Lean 4.37 statement elaboration census (Addendum 4 item 4, step 2)
+
+**Method.** Every statement file was elaborated as-is, with the proof left as `sorry`, using `lake env lean`.
+- **4.37:** Lean v4.37.0-rc2 and Mathlib 0c200c9b (env-train).
+- **4.24 control:** Lean 4.24.0 and Mathlib f897ebcf with miniF2F-lean4 5746b7d6 (env-minif2f).
+- **PutnamBench:** at the bundle pin 5fb50bbc, 4.37 only. Its own 4.33.1 environment isn't built, so it has no control.
+- A file counts as **ok** only if Lean reports no error and emits the expected `sorry` warning. Lean 4.37 quotes `sorry` with backticks, so this was reclassified from the saved outputs.
+- No statement or import was changed: every file already imports Mathlib.
+- Per-file outcomes are private (mode 600).
+
+**Aggregate counts:**
+
+| panel | n | ok on 4.37 | fail on 4.37 | ok on 4.24 (control) |
+|---|---|---|---|---|
+| miniF2F Valid | 244 | **244** | 0 | 244 |
+| miniF2F Test (elaboration only, still reserved) | 244 | **242** | 2 (maximum recursion depth) | 244 |
+| PutnamBench | 672 | **652** | 20 | n/a (not built) |
+
+PutnamBench failures by category:
+- 9: function expected
+- 5: application type mismatch
+- 3: invalid field
+- 2: failed to synthesize an instance
+- 1: unknown constant
+
+These look like Mathlib API drift between the 4.33.1-era pin and 0c200c9b.
+
+**Rule:** statements that fail are excluded on 4.37 and counted as version drift, as `scripts/minif2f_search.py` already does. Nothing is hand-patched unless Science approves.
+- On 4.37, miniF2F Valid loses nothing, miniF2F Test loses 2 of 244 (only relevant to confirmatory runs) and PutnamBench loses 20 of 672.
+
+**Cost:** two CPU jobs of 16 cores, 5 min (the first run failed on a regex bug in my census script) and 10 min, about 4 core-h. No GPU.
+
+**Next for item 4:**
+- Port the search driver to 4.37 with error-message capture, plus the `log_fail` option.
+- Run a harness parity check against 4.24 on miniF2F Valid.
+- The re-baseline waits on open questions (a), (b) and (c) from check-in 55.
+
 ## 2026-12-30 22:15 CET · Check-in 56: recipe Addendum 5 applied to the January plans (ablation unchanged)
 
 **Item 1, revised.** The pretraining window is now **6 Jan 00:00 to about 14 Jan 00:00 CET, 192 h**, on 8 nodes / 16 RTX 4090. Check-in 55's 6–12 Jan figures are superseded.

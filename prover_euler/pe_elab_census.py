@@ -27,8 +27,11 @@ def classify(out):
     if not errs:
         return "ok", 0
     t = "\n".join(errs)
-    if re.search(r"unknown (identifier|constant|namespace)|unknown declaration", t): c = "unknown_name"
+    # Lean 4.37 capitalises some messages ("Unknown constant") and tags errors as error(lean.<kind>): match case-blind.
+    if re.search(r"unknown (identifier|constant|namespace)|unknown declaration|lean\.unknownIdentifier", t, re.I): c = "unknown_name"
     elif re.search(r"unknown module|object file .* does not exist|file not found", t): c = "import"
+    elif re.search(r"lean\.synthInstanceFailed|failed to synthesize", t, re.I): c = "synth_instance"
+    elif re.search(r"type mismatch|function expected|invalid field|lean\.invalidField", t, re.I): c = "type_or_field"
     elif re.search(r"unexpected token|expected '|unexpected identifier|expected term|expected command", t): c = "parse"
     elif re.search(r"\(deterministic\) timeout|maxHeartbeats|maximum recursion", t): c = "timeout_heartbeats"
     else: c = "elab_other"
@@ -51,7 +54,7 @@ def run(rel):
         outp = p.stdout + p.stderr
         cat, n = classify(outp)
         if cat == "ok" and p.returncode != 0: cat = "elab_other"
-        if cat == "ok" and "declaration uses 'sorry'" not in outp: cat = "ok_no_sorry_warning"
+        if cat == "ok" and not re.search(r"declaration uses ['`]sorry", outp): cat = "ok_no_sorry_warning"
     except subprocess.TimeoutExpired:
         cat, n, outp = "timeout_wall", 0, ""
     return {"panel": A.panel, "rel": rel, "cat": cat, "n_err": n, "has_import": bool(re.search(r"(?m)^import ", src)),
