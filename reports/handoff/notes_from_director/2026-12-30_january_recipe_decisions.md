@@ -293,3 +293,24 @@ Recent problems from these competitions are also candidates for a fresh, unconta
   - **Vacuity screen required:** the card itself reports placeholder definitions. Admit a proof only if its axioms are limited to `propext`, `Classical.choice` and `Quot.sound`.
 - **`PrincetonPLI/Goedel-Prover-V3-train`** (CC-BY-SA-4.0): agent trajectories over about 1.3k tasks only, on Lean 4.34. Low volume, so it is not a priority.
 - **Goedel-Prover-V3** (`PrincetonPLI/Goedel-Prover-V3`, Apache-2.0, 27B, base Qwen3.8-27B, released 3 Dec 2026) is a candidate prover for searched proofs. See the director's report to Plum; it is not adopted yet.
+
+## Addendum 9: lightweight acquisition, native Lean, kernel-decision time sinks, v0.6 repo, FormalMath head (30 Dec 2026, about 22:40 CET, Plum)
+
+**1. Keep acquisition lightweight.** Use the simplest correct pipeline: download, then extract, then verify and trace in one pass, then a screen, then parquet. Extra receipts, custody layers, review cycles and bespoke wrappers are avoided, because each one adds delay.
+
+**2. Use a natively compiled, optimized Lean 4.37.0-rc2 on Euler**, not the precompiled release binary.
+- It is built once from the exact tag as a Slurm job (Release, optimized for the partition's CPU type, pinned with `--constraint`) and shared across the FormalMath track. The build flags are recorded in the v0.6 manifest.
+- **Runtime:** long-lived workers that elaborate the Mathlib header once, one worker per core, per-proof time and heartbeat limits, and few large array tasks.
+- **CPU:** the FormalMath track uses up to 256 concurrent cores on ls_math until at least 31 Dec.
+
+**3. `native_decide` and `decide +kernel`.**
+- `native_decide` proofs are dropped by text prefilter before compiling: they are inadmissible because of the `Lean.ofReduceBool` axiom.
+- Heavy kernel-reduction `decide` proofs get a hard per-proof time limit and are dropped on timeout.
+- The five certificate families are subsampled, a capped number of files per family, for the 4.37 migration, instead of recompiled in full. Sampling weights still use sqrt(original family size).
+
+**4. v0.6 starts now** as a private local dataset repo on Euler scratch. It is seeded from v0.5-clean (`f096bfc5`), with the Formalpedia rows migrated to 4.37. Nemotron-Math-Proofs-v1 is added (best 1–2 proofs per proved statement first, CC-BY-SA rows in a separate config), then Goedel-V2 SFT if time allows. Finished configs are mirrored to Drive. No HF upload without Plum's exact-digest approval.
+
+**5. Organisation.**
+- **The FormalMath track gets a head agent, LVR-FormalMath-03 Euler (Gemini Neon).** It supervises all FormalMath jobs and agents (FormalMath-01, FormalMath-02) and sets their split.
+- **The director keeps the high-level view** across the three tracks, FormalMath, Engineering and Science, and hands day-to-day data acquisition to FormalMath-03.
+- **Launch is pending:** the Euler environment's link allows only auto mode, which the Gemini provider doesn't support. Plum chooses how to host it.
