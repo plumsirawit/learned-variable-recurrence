@@ -839,3 +839,10 @@ to four passes at larger scale.
 [Independent v0.5 assessment](CORPUS_V05.md) compares the producer's held
 candidate aggregates to v0.3.2, including a local recomputation of the
 historical training view. No v0.5 records entered research or training.
+
+## Game evaluation · 2026-12-30 12:36 UTC
+
+[The two games](GAMES.md) have 217 playable levels with matched native
+starting goals. All four original parents are queued before the transfer
+fits. The separate fixed-dose transfer check and R-LN collection will
+follow the requested game evaluation.
