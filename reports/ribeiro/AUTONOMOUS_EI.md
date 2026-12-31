@@ -545,8 +545,26 @@ selecting variants or uncertainty over seeds.
 
 ## Closeout
 
-By 31 December at 23:59 CET, summarize the number of attempts and failures,
-what improved relative to the original parents, which findings survived
-a change of seed, and which question merits a larger January study. Specify
-what a new data pin would require us to recheck. No January experiment is
-authorized by this log.
+**31 December 2026, 02:44 CET · stopped at the owner's request.**
+See [Ralph's report for Dante and the next agent](JANUARY_RECIPE.md).
+The original repeated-panel comparison and four deterministic
+follow-ups completed, for 40 fits and 20,480 evaluations. The last
+human-only evaluation finished all 512 keys with no integrity fault.
+The stop assertion prevented every remaining launch. The ticket and
+controller lock were released. The old ETA and remaining queue are
+superseded.
+
+| D8-42M s1, character-weighted | Verified out of 512 | Gains / losses vs human A+x |
+| --- | ---: | ---: |
+| Parent | 194 | 15 / 19 |
+| A+x | 198 | — |
+| Shuffled | 222 | 26 / 2 |
+| Ordered | 225 | 30 / 3 |
+| Ordered plus student substitutions | 224 | 31 / 5 |
+
+Shuffled and ordered had identical warmup losses and gradient norms.
+All four completed fits matched the earlier exposure schedules.
+These results are from a single model on a reused panel. The 16
+other character-weighted fits, fresh-file comparison, and final
+Valid study did not run. Earlier fixed-dose Valid results remain
+separate. No January experiment follows automatically.

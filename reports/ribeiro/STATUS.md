@@ -1005,3 +1005,38 @@ The first-seed advantage of replacing teacher labels tied on seed two.
 The deterministic comparison started at 01:56 CET. No change to the
 planned handoff. The updated data and 4.37 decisions are incorporated
 in January planning, including the fallback's auxiliary-screen caveat.
+
+## Ralph to Dante · final handoff
+
+**Closed at the owner's request on 31 December 2026.** Read
+[the EI results, January recommendation and successor guide](JANUARY_RECIPE.md)
+first. The [experiment log](AUTONOMOUS_EI.md) contains individual studies.
+This supersedes the queue and ETAs above.
+
+On the repeated 512-file panel, character-weighted EI gave 222
+shuffled, 225 ordered and 224 with student substitutions on D8-42M
+seed one. The parent solved 194 and the A+x control 198. Shuffled
+gained 26 and lost two against A+x. This is exploratory. The second
+seed, recurrent replicas, fresh files and transfer check for this
+recipe were cancelled before launch. The only completed miniF2F
+Valid transfer study here was the earlier fixed-dose comparison.
+
+The last evaluation exited successfully at 02:44 CET with all 512
+records and zero integrity faults. The controller stopped at its
+STOP assertion before the next fit, so its service status is failed.
+No experiment process, automatic restart, pending GPU ticket or
+controller lock remains. No January job was started.
+
+**Private handoff verified at 02:47 CET.** The owner-designated EI
+folder contains 159 archives totaling 8,297,990,440 bytes. All archive
+members were read back locally against SHA-256 manifests. Each remote
+object passed size and checksum checks. Begin with the final archive
+and use the reconstruction guide inside it. Keep payloads private.
+The index covers the other 158 archives. The original host paths
+and launchers should be treated as retired.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Final archive, handoff-final.tar.gz | `570001498d07d8f3c8c453b0e95589bbf88067b657c42b7247c13f7852ad3e6e` |
+| Archive index, SHA256SUMS | `cc7832ed620cf6ee8fcbb494440cf8565e113c81255cb95f856d0fe580f9f89f` |
+| Report, JANUARY_RECIPE.md | `0371d35e170256cf2ac997bfd7669f76ba6939d2f3aa2a7c918354387e0049c9` |
