@@ -1,0 +1,69 @@
+{
+  "admitted": 0,
+  "deliveries": {
+    "0c217375b6eda437e0e018e2fe00ea62513eac5fa07ee018c16b182b1650a40f": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-classfieldrecovery-01": "ce2d4a0e6fbc3f854340615a6b71a5bcdd783aaafac8672c7e53846ad7696948",
+        "e-screen-classfieldrecovery-20261222-01": "160cb093335dce0a7fe57abd501f129a9551a8bd1c3715c27f011da05b482279"
+      },
+      "size": 11197321
+    },
+    "189f2711b61337da839ace71343d47f990c25c5d9f3c4b52aa6576853290a153": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-differentialfinalbreadth1-01": "46aeea233a2193afc1130b43e40085befd609fd9024fc359714b2c9ae0bbeccb",
+        "e-screen-differentialfinalbreadth1-20261222-01": "2122514485cc8c66690610d4f11f0709b663ecbaca63411dc101cf7f14b605e2"
+      },
+      "size": 26042681
+    },
+    "3d94d9b01668474de229c57c1b55db801825c11f96283e0db96b37e4354b1a16": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-differentialfinalbreadth0-environment-01": "85412845aee70f502fb32665c938a6ff0d989dbaeb16fc1d9fa95fadb6ac7efb"
+      },
+      "size": 6543787
+    },
+    "4f5690c6b82eca98380fbbfb56de04946dba30714154952c791101e69e717a66": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-differentialfinalbreadth2-environment-01": "d86f10ecfa86f5107c13c2565ed0c5e6bbc0ee2fadac011c4a85b916c80a24e6"
+      },
+      "size": 6544623
+    },
+    "653a9ee0636c4d671d6a5f920bfc01cb7b91698eed060e505c13f3a1e4784527": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-differentialfinalbreadth1-environment-01": "44f0c0c984e2e1032b874e4ef656d5605c49b6aa18627a6bef7126cc4fca8fa0"
+      },
+      "size": 6544499
+    },
+    "86f5722e3367b01919c16e458cf9669193acc288035b4c117c5e231aa71325f6": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-classfieldrecovery-environment-01": "436d6d21989a50c7478a290e28c4bc170ed75ee768bfd9d2ed295c1a65ebadda"
+      },
+      "size": 5878858
+    },
+    "d12ec59f100c6da6e15a4f5e67cbd1e431e164f29db9ef967a624a9ee34710cc": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-differentialfinalbreadth2-01": "d75b61d66a268593d8b607c643e56c2404a0e649364e9feab0f5eb7528c9ae99",
+        "e-screen-differentialfinalbreadth2-20261222-01": "dde38d1b8615e56f8fe1f470b92e8df4162094d8cc02b84c8790833159665b53"
+      },
+      "size": 26088478
+    },
+    "d8c92b4283c9048e521f0f3eeea3222dc1483be0df501d37168346995048a421": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-differentialfinalbreadth0-01": "052bb233e86746eaafb600a9a23a2d748b9252f90ea3765d626fa58ddc5be681",
+        "e-screen-differentialfinalbreadth0-20261222-01": "8b4eed7ca98cc05b8cc4976a2400501c52a185bef6942bfbc51c0dd5f89f682b"
+      },
+      "size": 24697303
+    }
+  },
+  "release": false,
+  "screening33": "8c5400a5bd5558682e6cf3fbc43ef43bf867750a94663a3288342bc0e37874d9",
+  "training_authorization": false,
+  "uses": []
+}

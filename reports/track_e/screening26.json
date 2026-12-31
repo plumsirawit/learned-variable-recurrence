@@ -1,0 +1,201 @@
+{
+  "differentialbreadth": {
+    "offer": {
+      "batch_id": "e-screen-differentialbreadth-20261222-01",
+      "distinct_structural": 4757,
+      "files": [
+        {
+          "bytes": 51689777,
+          "path": "screen.jsonl.gz",
+          "rows": 4757,
+          "sha256": "2d805669c80265786f3fdb048742fea5174e56d1e334c51074a9494cabccfa21",
+          "uncompressed_bytes": 100225702,
+          "uncompressed_sha256": "2e347a234e338fbc52422c6c8bf2f0f4c139d155828cf41c9eec9a26e827325c"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "601cc8c733e6b04f3037703a21083f123cfc337c",
+      "projection_sha256": "a5dccda99e5fe62cbf63326cbdb167e9c56edaf72714737fda2d7cf9de915d8c",
+      "roles": {
+        "proof_supervision": 4757
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "69760b7b0278e072da9672d38399c0714cc8e08de252f1569aff7a963e1687ac",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "73b8cbb40a21813cc1713a590834e3a78e12a5b1a02b6f6c24817245cb2b0852",
+    "comparison": "8f134edfdf07a13fe1817f97a1c0baa7d5add4785d3fb2e7b1c8385226ddeaff",
+    "outcomes": {
+      "hold": 4287,
+      "screen_negative": 470
+    },
+    "audit_families": 300,
+    "subset": "2dedfe3bed18618729c777b778a8eff622d9d224439bec073c893eee87902e7e",
+    "retained": 470,
+    "uses": []
+  },
+  "infinitaryyesmeta": {
+    "offer": {
+      "batch_id": "e-screen-infinitaryyesmeta-20261222-01",
+      "distinct_structural": 45,
+      "files": [
+        {
+          "bytes": 162054,
+          "path": "screen.jsonl.gz",
+          "rows": 45,
+          "sha256": "66f96de8802f15660b9d9c6643ec2dc91ec1059da71dd0c05044d00847ccc9b9",
+          "uncompressed_bytes": 386269,
+          "uncompressed_sha256": "effe4bebbe46efad74ad9eb3b19dd087e9cb5da60f05c33452b9aeccbbdd644e"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "77d16d2e79b5598f325fda025f0d048e0e383ea8",
+      "projection_sha256": "47bf3e11388eafd145fe9f6c3f093a617df837ab9f0319e4c96268d38903e3f1",
+      "roles": {
+        "proof_supervision": 45
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "EgoFakeFantasy/InfinitaryCombinatorics": "fc2c313e9355eb4aeb876129e1c1f827664c6bab"
+      },
+      "staging_sha256": "e739876b0fe95a4d77987bcdd72e814f617545dea9766479cf22756e3d825d46",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "64b39796dd9136981ab09749f2cedbed26839a2c6c9f6d9bace68d8425e94e09",
+    "comparison": "cd8d04450db1af8c05438cad0ccb5ecdf5957c7cadbe3b6e20816a7d6ffaa9f1",
+    "outcomes": {
+      "hold": 32,
+      "screen_negative": 13
+    },
+    "audit_families": 13,
+    "subset": "b6611157f868289301b2dc66c2290c0cfe2b4d20b56b875c5db84c39c844a4a3",
+    "retained": 13,
+    "uses": []
+  },
+  "yesmetavolume": {
+    "offer": {
+      "batch_id": "e-screen-yesmetavolume-20261222-01",
+      "distinct_structural": 3,
+      "files": [
+        {
+          "bytes": 7451,
+          "path": "screen.jsonl.gz",
+          "rows": 3,
+          "sha256": "58c836193e3708e4bfe94bda45774887ef9c717cb438123e8fe5651523ad32b1",
+          "uncompressed_bytes": 14933,
+          "uncompressed_sha256": "60ab210d04d40074251654c4e5e27e12d91b5f772ace810092dc53aaeecf2a68"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "77d16d2e79b5598f325fda025f0d048e0e383ea8",
+      "projection_sha256": "9d59041651faba6b4b50614bb3b8ed5d5292f8695936e77b9b622e50bff194d9",
+      "roles": {
+        "proof_supervision": 3
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "lanxinge/YesMetaZFC": "fdf328e5e071457225cbe981b98f7091b7e341b5"
+      },
+      "staging_sha256": "c0bacfc5e8044f3d3006df9e2f55c82cf625ffa1ea7573fd6459401ad52e1574",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "edd95114f8e091623475321d1b9c8af29760b8eb5ee5c79c3c3b561723d5f192",
+    "comparison": "c6fe0602dd292f82412dee63d497af5d4d509a1bc336e2618932657bd4b1da43",
+    "outcomes": {
+      "screen_negative": 3
+    },
+    "audit_families": 3,
+    "subset": "70aa26584d5cef3b7a041201e3ca816383a8734cd440ebfccb5bcd04d694355c",
+    "retained": 3,
+    "uses": []
+  },
+  "axeloverlapspilot": {
+    "offer": {
+      "batch_id": "e-screen-axeloverlapspilot-20261222-01",
+      "distinct_structural": 47,
+      "files": [
+        {
+          "bytes": 357929,
+          "path": "screen.jsonl.gz",
+          "rows": 47,
+          "sha256": "9dd5a85217f1ee3bb24ef85379304d4ec4e5f69c65714de88e08862b7d036eae",
+          "uncompressed_bytes": 797733,
+          "uncompressed_sha256": "e609f2d6b41caab75f5c9f5acf831e89106e5d7f970cc653c4b16874dce41b8f"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "ce0914d12d902cbb8e6d753b0a09738ba304056c",
+      "projection_sha256": "663fabd2280357a90a731f7ebb7761aeb629db1561b5cfad314104f9292b0b80",
+      "roles": {
+        "proof_supervision": 47
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "AxelHu/exact-overlaps": "1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f"
+      },
+      "staging_sha256": "59d6d46b091d76bb8db8149758480f85787e0122489a385c030649f4ba4b5e3a",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "54a399f4e2a693ac418bc0f1a0fe0e23af81ff4e91cb7ba45c117ab6e549e1ff",
+    "comparison": "520c76378ad498bad71a54cd0933f9c5c91ee495294927b4b4c76e089bc72085",
+    "outcomes": {
+      "hold": 43,
+      "screen_negative": 4
+    },
+    "audit_families": 4,
+    "subset": "ac72ebd5ade21d84d0bf34ca059735c266fff58506ae848e8370c7b09664db80",
+    "retained": 4,
+    "uses": []
+  },
+  "axelresearchpilot": {
+    "offer": {
+      "batch_id": "e-screen-axelresearchpilot-20261222-01",
+      "distinct_structural": 597,
+      "files": [
+        {
+          "bytes": 3851533,
+          "path": "screen.jsonl.gz",
+          "rows": 597,
+          "sha256": "019acbec41a575788ff55966d2dfcd0165bca82e6fb981cecdee6000ca3cbe52",
+          "uncompressed_bytes": 8221854,
+          "uncompressed_sha256": "fb2e8f1230c787ee2836a94bd6d441a6b478b2bf8ccc63415b894f9da667663d"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "ce0914d12d902cbb8e6d753b0a09738ba304056c",
+      "projection_sha256": "49e68dfb4f2d8acc07a988c8a575a88d43a18552ab533462259f78026ac2f3e6",
+      "roles": {
+        "proof_supervision": 597
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "AxelHu/math-research": "9a368c2e113188b54c3838c9bd1d046d67a0ca92"
+      },
+      "staging_sha256": "39a1ecfaa1531f67ec01503620be4eaf4aa8e7738850d5b31acda498095a638c",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "83730fd7e829af46e7872b376b20ed3fcf5ed93b11dceb9edc7e961639fd56e1",
+    "comparison": "5d28547a11badd93716052f8f2982e746470678ef76f130820b73b7b393c99b2",
+    "outcomes": {
+      "hold": 536,
+      "screen_negative": 61
+    },
+    "audit_families": 61,
+    "subset": "33883f8970c4f28b3e98aacf465dfd7b1b4104a956521eaa0812c476fdfcf1dd",
+    "retained": 61,
+    "uses": []
+  }
+}

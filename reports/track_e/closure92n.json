@@ -1,0 +1,16 @@
+{
+  "admitted": 0,
+  "counts": {
+    "source_match_only": 368
+  },
+  "identities": 156,
+  "imports": "1b2e2c89b1939c30bcb9f1efff4dbc04603bdcc7b6e96b436b5b8f358051b2a9",
+  "modules": 368,
+  "owner": "d4b3bcf24b2aa943cd14968536e102895bae219a30966656c4adaf537753b74e",
+  "project": "Nyll",
+  "release": false,
+  "review": "07d35c5e0d92f1e21a2abe899f7a38712b2cbb5657ea99ed4f57b07cd28c6c47",
+  "training_authorization": false,
+  "uses": [],
+  "worker": "8a5741d07a1d26a5e8008e68042e775dc94101cf06d2a2d4fcefe2eedd01cc8b"
+}

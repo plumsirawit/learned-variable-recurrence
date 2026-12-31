@@ -1,0 +1,15 @@
+{
+  "admitted": 0,
+  "held": {
+    "unlinked_in_producer_report": 168
+  },
+  "independent_traversal": false,
+  "manifests": {
+    "audit.json": "38d4e96a7f01edaef6c6678adcd89b4ef496df8b3dbcbe779b968299201b8bdb",
+    "review.json": "ccd145517b5a9e0e6b17099eb80eadb24acdd8cbf8210e7d339d8c321e7c2abc"
+  },
+  "release": false,
+  "training_authorization": false,
+  "transport": "44dbebb61ebba4d0dd530edba330ef418953fba240450fdade9dd9d2ac7acb2c",
+  "uses": []
+}

@@ -1,0 +1,7 @@
+# Formal artifact eligibility
+
+Apply the owner's origin amendment. Assess every upstream grant individually. Keep CC0, verified public domain, MIT, permissive BSD, Apache-2.0, attributed CC BY and explicit compatible permissions as GREEN candidates. Hold copyleft, share-alike, custom, standard arXiv and ambiguous terms for review. Exclude NC, ND, explicit no-AI, missing rights and unauthorized proprietary sources. These are internal engineering decisions. Preserve attribution, modifications, versions, restrictions and notices in private, hash-bound records.
+
+AI credit alone carries no adverse disposition. Retain credited contributors and tools. For direct teacher generation, record model and revision, rights to inputs and outputs, applicable terms, generation process, proof evidence and derivation. Distinguish upstream attribution from direct teacher use. Do not infer teacher-free origin from a null teacher field. Offline reasoning can use authorized tools. Only reviewed formal artifacts can reach any student, even under loss masking. An offer cannot grant clearance to another batch, new family, software or weights.
+
+The [paired pilot decisions](lineage.json) apply only to three symbolic alternatives on existing positive tasks. No automatic adoption or double counting. Previous statuses are historical. Revoke affected descendants on real license objections, invalid provenance, protected overlap or failed objective requirements. Keep independently assessed software and weight rights pending final review.

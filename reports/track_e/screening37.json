@@ -1,0 +1,166 @@
+{
+  "infogeometryexpansion0": {
+    "offer": {
+      "batch_id": "e-screen-infogeometryexpansion0-20261222-01",
+      "distinct_structural": 1270,
+      "files": [
+        {
+          "bytes": 5830696,
+          "path": "screen.jsonl.gz",
+          "rows": 1270,
+          "sha256": "c7fb8965c31926999d10d6dfb00bca41fae23d8bcaf30c726c352bf41d9e00e3",
+          "uncompressed_bytes": 13214084,
+          "uncompressed_sha256": "72490a0def1f17d55acce937fa42d53f95f197a70a894fcbe95f9faeef2e65c4"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "036b81eb21d728de8673c221416942d8d3e04c2e",
+      "projection_sha256": "a994350a3d8c39b9c539d9b6c202d83f1959a12f7468c3f7c41828d7f8ae2b8a",
+      "roles": {
+        "proof_supervision": 1270
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "nickgou-nuke/info-geometry-lean": "fe24e350b08fdea04f74c0748ef9fd9417c47529"
+      },
+      "staging_sha256": "c21acb24cbaf5679a7ee0dc4263cf09770ef09f3dc96dca7e1af691686653282",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "88c4dae463c5261801770ee4b72cc643c2ce9b747176e0a7b50a51b2b604f64c",
+    "comparison": "f1e70fe93147142b8bf05bce205bc3236da9b4a06ef8a021febb5443f0153a30",
+    "outcomes": {
+      "hold": 54,
+      "screen_negative": 1216
+    },
+    "audit_families": 300,
+    "subset": "74c0f91a7ab484de0197edbe2573abec1d5dc2ec3c0bf45054a058884b2f3feb",
+    "retained": 1216,
+    "uses": [],
+    "reference_policy": "external-mathlib-reference/1"
+  },
+  "infogeometryexpansion1": {
+    "offer": {
+      "batch_id": "e-screen-infogeometryexpansion1-20261222-01",
+      "distinct_structural": 1269,
+      "files": [
+        {
+          "bytes": 5840963,
+          "path": "screen.jsonl.gz",
+          "rows": 1269,
+          "sha256": "b62ccf7a5b248de5074f3566095b4bd042aa7304965cd0b8a184a6d44060659c",
+          "uncompressed_bytes": 13149788,
+          "uncompressed_sha256": "480d8fd8cd6909f11ccb0752ebe3e8ae252e7da3ebb206536ed69de25faefa81"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "036b81eb21d728de8673c221416942d8d3e04c2e",
+      "projection_sha256": "fc7e77c3eb27a3faef79f9b724ff89c33d7e093cb553f560992a92c6c633cbf8",
+      "roles": {
+        "proof_supervision": 1269
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "nickgou-nuke/info-geometry-lean": "fe24e350b08fdea04f74c0748ef9fd9417c47529"
+      },
+      "staging_sha256": "79554d838cb31c765d2cc1d3cdb172fe9c2330fc99fe70ca300cfb0ded08b6ef",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "3854cc48274cb20a3c3a75f2139a89dfa9fa7e6e8c2cef2136009e6af4865be7",
+    "comparison": "eeb64d8b636a16717f100b7ba28fac2ee191249ff9bdd70d325a5734eee99b03",
+    "outcomes": {
+      "hold": 63,
+      "screen_negative": 1206
+    },
+    "audit_families": 300,
+    "subset": "2f42293e32b901fcc599e3358bd154264007d6c993a0ebd6bd778f11adb45932",
+    "retained": 1206,
+    "uses": [],
+    "reference_policy": "external-mathlib-reference/1"
+  },
+  "infogeometryexpansion2": {
+    "offer": {
+      "batch_id": "e-screen-infogeometryexpansion2-20261222-01",
+      "distinct_structural": 1269,
+      "files": [
+        {
+          "bytes": 6035824,
+          "path": "screen.jsonl.gz",
+          "rows": 1269,
+          "sha256": "39b597cdd620295bc7a326e5f3993d3c1501ace3abd2aacaf1c10487365d70a1",
+          "uncompressed_bytes": 13543279,
+          "uncompressed_sha256": "0d8956b60ebc7abe4f8c1ed9b298ecaecdf23f0a20c8789c9fe948d61b47bdc2"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "036b81eb21d728de8673c221416942d8d3e04c2e",
+      "projection_sha256": "eff7779095315a247d415ddc8c0c1b62bfdc36a0739b609d30e684ee126ce9e2",
+      "roles": {
+        "proof_supervision": 1269
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "nickgou-nuke/info-geometry-lean": "fe24e350b08fdea04f74c0748ef9fd9417c47529"
+      },
+      "staging_sha256": "1b62454cdc39e05ae2c350a701913b737d1e2a3d46345d05d18f7210fe3bfa83",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "8cd2776b6b1af43347da9583d11368f30442cfe0f1538292d61295ae1e1b855a",
+    "comparison": "f0c3d6cbf44d4785411dfec6966076b5cd493c1e6429426298be8b4a9f9531b8",
+    "outcomes": {
+      "hold": 65,
+      "screen_negative": 1204
+    },
+    "audit_families": 300,
+    "subset": "2baf26ec76bf3ad9319f2712a5d02095c5dd99cfc5751e2a73ed3773d0d21e6d",
+    "retained": 1204,
+    "uses": [],
+    "reference_policy": "external-mathlib-reference/1"
+  },
+  "infogeometryexpansion3": {
+    "offer": {
+      "batch_id": "e-screen-infogeometryexpansion3-20261222-01",
+      "distinct_structural": 1269,
+      "files": [
+        {
+          "bytes": 6011720,
+          "path": "screen.jsonl.gz",
+          "rows": 1269,
+          "sha256": "f08a5f3a5236a6170378a3bd254cc8d7dbf1acbb559359daa716da063f314450",
+          "uncompressed_bytes": 13643310,
+          "uncompressed_sha256": "3c463f384d864a88ab007645e8a11577196a303e3110aa8bd2cabca7f8441451"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "036b81eb21d728de8673c221416942d8d3e04c2e",
+      "projection_sha256": "8180b7a695290949c138354bd6c593a51f2bf09986264dc3db2eb8f95f227b1f",
+      "roles": {
+        "proof_supervision": 1269
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "nickgou-nuke/info-geometry-lean": "fe24e350b08fdea04f74c0748ef9fd9417c47529"
+      },
+      "staging_sha256": "b848f3c72ff9e0e28d256e334328774591d149dc38457e51bcee5f4ffdd4085f",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "7f848c13c5e3d39deeecff45830e45e5e602ed93a42953a44245bdd204504b86",
+    "comparison": "39b758e3f8df1e9ab9ff449479f8697d421e6ff22e239628f258e7281ea4658e",
+    "outcomes": {
+      "hold": 69,
+      "screen_negative": 1200
+    },
+    "audit_families": 300,
+    "subset": "860863fc8d74f69d4b4360971ecb1b35910b0db9db3cd2ec364b703ce630a637",
+    "retained": 1200,
+    "uses": [],
+    "reference_policy": "external-mathlib-reference/1"
+  }
+}

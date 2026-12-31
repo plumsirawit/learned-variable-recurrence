@@ -1,0 +1,22 @@
+{
+  "admitted": 0,
+  "estimates": {
+    "classfield": {
+      "outside_current": 1,
+      "prior_manifest_matches": 0,
+      "source_matches": 4,
+      "static_closure": 154,
+      "unresolved_roots": 0
+    },
+    "geometry": {
+      "outside_current": 4,
+      "prior_manifest_matches": 1,
+      "source_matches": 4,
+      "static_closure": 50,
+      "unresolved_roots": 0
+    }
+  },
+  "plan": "08ab35f91be955fc8d05066501550d6c1eb407c51b9e0094c43b9b79b53b247d",
+  "training_authorization": false,
+  "uses": []
+}

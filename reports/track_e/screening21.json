@@ -1,0 +1,82 @@
+{
+  "differentialscale": {
+    "offer": {
+      "batch_id": "e-screen-differentialscale-20261222-01",
+      "distinct_structural": 1834,
+      "files": [
+        {
+          "bytes": 16442392,
+          "path": "screen.jsonl.gz",
+          "rows": 1834,
+          "sha256": "c42685918f3a810049951b17927fe69b26d021c2e3def8005da69f164a30d017",
+          "uncompressed_bytes": 32369487,
+          "uncompressed_sha256": "61a4a524a423c8f39e29c087be03595255947dc590fe9a8a6c0efdadf21eb515"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "7751ae4aef232e1d855a66c2125eac187e3c6b66",
+      "projection_sha256": "8db89e1f7190c97ed20a6f646a14ec3389edcb79b004b2c97bfeb39bd5e6cabe",
+      "roles": {
+        "proof_supervision": 1834
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "e5774c51b666cffda8d0ceb1097f4aa141817a76ed4a8ede684dd81ab7827512",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "f000ba5d7f4dae5682e29f45248581514f1e21a718882483a44bb9b237b7c505",
+    "comparison": "3876f38ac2534ef308b4d9f074858c45b3634efc713e6d2b2f1127bbb1628cab",
+    "outcomes": {
+      "hold": 1598,
+      "screen_negative": 236
+    },
+    "audit_families": 236,
+    "subset": "f626cde44fc027c883de599580b93668da9f6b361b581ec98be58bb8c3e3bbee",
+    "retained": 236,
+    "uses": []
+  },
+  "classfieldpartial": {
+    "offer": {
+      "batch_id": "e-screen-classfieldpartial-20261222-01",
+      "distinct_structural": 1361,
+      "files": [
+        {
+          "bytes": 14637330,
+          "path": "screen.jsonl.gz",
+          "rows": 1361,
+          "sha256": "4f444389c29a64b48c96d51aa33a4f8ceafba170104ec825eb1ae8962cc48d44",
+          "uncompressed_bytes": 27411922,
+          "uncompressed_sha256": "344f9c8562278a09dfa8e9e3fe4a32123646e77aa853f969f8145e29ddd62b69"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "bcc05026ad79a0809f9de1d4a977feac4a9171fe",
+      "projection_sha256": "cc9d1b99f351b8c6badfa3c1bfa748c58a9fe7960e05039c9114709b903de00e",
+      "roles": {
+        "proof_supervision": 1361
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "n-yamaguchi-0729/ClassFieldTheory": "dd6dad148c10d51f94b4d1972d89a4fcaff89314"
+      },
+      "staging_sha256": "9794f6b3b9da527c8c991e214ce4477ae4160f2f79d475d8db5c081fcf268f93",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "3076af5308e40ff1cc223990bd1322947e460a1b02154cd5ed493f92649cd680",
+    "comparison": "d5cbbdb8a20477aee8d41c7ad8ddb90d3799163dea803185a574948f4c7c32b7",
+    "outcomes": {
+      "hold": 1088,
+      "screen_negative": 273
+    },
+    "audit_families": 273,
+    "subset": "ab987cebc7a1e4beae674a57042d92b6899a41ed78aff024dcee908ce59ded58",
+    "retained": 273,
+    "uses": []
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "unique_examples": 1249,
+  "files": 315,
+  "first": {
+    "MathFinLib": {
+      "admitted": 0,
+      "engine": "86454b3764fa55246f07958d5c719919e21edf1fcec76ba7eeffc5bcd6e5a81d",
+      "files": {
+        "ok": 30
+      },
+      "grants": "563b19790f9c3fb3579dbc22391642ced763332b619989340fe56704b2c0d127",
+      "lane": "a",
+      "library": "9f074b2b02250d6dec6ed4494ceaddac82c97c5435dd75be00649aea94fcb885",
+      "passed": 49,
+      "project": "MathFinLib",
+      "receipt": "8b4fb62fb93d243b146394616377041200fe81c16cec79aecaf9318a0f5333b5",
+      "selected": 144,
+      "submitted": 49,
+      "uses": []
+    },
+    "DifferentialGeometry": {
+      "admitted": 0,
+      "engine": "ea2a0305b255372af3cddb84df37cc4b3acb6034bcfb7fb58db98a6a774506f6",
+      "files": {
+        "ok": 119
+      },
+      "grants": "ddc0e5e8e1047ee1c50ec2da77919853bf8f1775b11e25eeca5cbc783dc64910",
+      "lane": "a",
+      "library": "33aa1487b483051e34ef7edf72e86cc079e7adcef47a8630c8563676ec499302",
+      "passed": 354,
+      "project": "DifferentialGeometry",
+      "receipt": "aa004b95235c30d0467ddee71af43bbb94731e2e864fbfc4872ee9c8d9047706",
+      "selected": 358,
+      "submitted": 354,
+      "uses": []
+    },
+    "Nyll": {
+      "admitted": 0,
+      "engine": "4b33dd2b0e93fb3e41e1bf2f89afe5457a018e4a9faf77a0be56e28998aa3bd6",
+      "files": {
+        "ok": 166
+      },
+      "grants": "c098bd1e156fc9c1a33299820b058d24d159df96a173ad83fbb3192b28bd4a8f",
+      "lane": "a",
+      "library": "e6a8db37b016d593c247dab3ef6e1e02492bb48556e8d35437a6d3dbffe9df7f",
+      "passed": 846,
+      "project": "Nyll",
+      "receipt": "dd4cf56ba2d612df6eb2a6f1971a2cd1d98ef6460a13fd36e049efd69539ab91",
+      "selected": 918,
+      "submitted": 846,
+      "uses": []
+    }
+  },
+  "second": {
+    "MathFinLib": {
+      "admitted": 0,
+      "engine": "86454b3764fa55246f07958d5c719919e21edf1fcec76ba7eeffc5bcd6e5a81d",
+      "files": {
+        "ok": 30
+      },
+      "grants": "563b19790f9c3fb3579dbc22391642ced763332b619989340fe56704b2c0d127",
+      "lane": "b",
+      "library": "9f074b2b02250d6dec6ed4494ceaddac82c97c5435dd75be00649aea94fcb885",
+      "passed": 49,
+      "project": "MathFinLib",
+      "receipt": "8b4fb62fb93d243b146394616377041200fe81c16cec79aecaf9318a0f5333b5",
+      "selected": 144,
+      "submitted": 49,
+      "uses": []
+    },
+    "DifferentialGeometry": {
+      "admitted": 0,
+      "engine": "ea2a0305b255372af3cddb84df37cc4b3acb6034bcfb7fb58db98a6a774506f6",
+      "files": {
+        "ok": 119
+      },
+      "grants": "ddc0e5e8e1047ee1c50ec2da77919853bf8f1775b11e25eeca5cbc783dc64910",
+      "lane": "b",
+      "library": "33aa1487b483051e34ef7edf72e86cc079e7adcef47a8630c8563676ec499302",
+      "passed": 354,
+      "project": "DifferentialGeometry",
+      "receipt": "aa004b95235c30d0467ddee71af43bbb94731e2e864fbfc4872ee9c8d9047706",
+      "selected": 358,
+      "submitted": 354,
+      "uses": []
+    },
+    "Nyll": {
+      "admitted": 0,
+      "engine": "4b33dd2b0e93fb3e41e1bf2f89afe5457a018e4a9faf77a0be56e28998aa3bd6",
+      "files": {
+        "ok": 166
+      },
+      "grants": "c098bd1e156fc9c1a33299820b058d24d159df96a173ad83fbb3192b28bd4a8f",
+      "lane": "b",
+      "library": "e6a8db37b016d593c247dab3ef6e1e02492bb48556e8d35437a6d3dbffe9df7f",
+      "passed": 846,
+      "project": "Nyll",
+      "receipt": "dd4cf56ba2d612df6eb2a6f1971a2cd1d98ef6460a13fd36e049efd69539ab91",
+      "selected": 918,
+      "submitted": 846,
+      "uses": []
+    }
+  },
+  "admitted": 0,
+  "uses": [],
+  "release": false,
+  "training_authorization": false,
+  "consumer": "160b499ce5451652c999472ffc10cd52d196e26c39ca50dc2c23ccf25fedfcaf",
+  "register": "0a131312e9919583d8730082181f8327e6ff8d32d5d2a1c41d84f30f4a0d2550",
+  "reviewer": "32604079f87db617c9bd7379d6e61385cf9b4b302629220f864489501b045cbd"
+}

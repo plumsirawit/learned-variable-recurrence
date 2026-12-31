@@ -1,0 +1,99 @@
+{
+  "admitted": 0,
+  "alpha_register": "772aedee8f8c6842379b8cd85b221309ecc60209e31096c5442a3b4b9f382d2e",
+  "build": {
+    "admitted": 0,
+    "failures": {},
+    "finished": true,
+    "holds": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "matched": 19,
+    "planned": 19,
+    "token": "aa0c9b5ae027bbcd6fc991cc8d204f743dbafb7f02726d60db57046f029937a7",
+    "training_authorization": false,
+    "uses": [],
+    "verified": "5ba479803453ea1c6e5f725e3c11ed7c00368862b902b6da4c7dc95a5f178be8"
+  },
+  "definition_closures": {
+    "a": "ecab5a405c72bfffb28fc855bff967b4d1775f9937bec8b8128aaada758a0c88",
+    "b": "4083d052dc51dd7165a4a16063d9f6046058074e419645f2def4cae45df5cb29"
+  },
+  "definitions": {
+    "admitted": 0,
+    "grant": "280ecb24923368f2cfb9e1f5ee7f61e762d343de8dfcdf6c7043e2a7c6ac5586",
+    "manifest": "171f6bffc6129f4fb11d5695220c667971219d23479fa9b061578c1d6e020c44",
+    "positive_return": "f402e83b9a1734d1791545016add1e84f4d5a153702161a033a27208a5ee4fab",
+    "producer": "457818746707bed2935b423c2ef1a4cd15dd0c38",
+    "release": false,
+    "roles": {
+      "proof": 0,
+      "segment": 0,
+      "source": 117,
+      "statement": 0,
+      "transition": 0
+    },
+    "source_only": true,
+    "training_authorization": false,
+    "transport": "74461511520adb13f0e900ab6c9aaf606229654ec38b6598117eb85527800104",
+    "uses": []
+  },
+  "proof_build": "53015bd2f3984ce2e6ce62d94f28c992a8d95ad23f9fa3f08c818095043cfc2d",
+  "research": {
+    "admitted": 0,
+    "library": "71250238c71671b1eb72f9e17cbb5b88aebdd0c0ccdfce54cc88096d28f0bd34",
+    "manifests": {
+      "proof_supervision": "fe47ff572898b38acf86b25bc8d1f2a7b8ebf3af14d800315f32f2bbb9d116d2",
+      "source_lm": "061b160c2eabf191eab0fd3b859198d80ce58c2820605ab4ac537cbd08b385dc"
+    },
+    "offered": 4242,
+    "producer": "457818746707bed2935b423c2ef1a4cd15dd0c38",
+    "register": "9efa65d8dc88ceb58a965f1ef4759549a8843a24ed175ff642a87b286d7cec20",
+    "release": false,
+    "screen": "88eb93dea4fda1537df75e22b65d12be02645e6735cc4d371a4faa339575aa62",
+    "selected": 349,
+    "subset": "cb45f87f5f7a3980e40a8ec35b8b253a5bbb2b6d14e9b743ea60393f8758fdd2",
+    "training_authorization": false,
+    "transport": "38c0ff6f97d890e2082e786b6bfef9b304a97d8412a02a2971f1cb2d6275caa2",
+    "uses": []
+  },
+  "source_checks": {
+    "owner": {
+      "admitted": 0,
+      "engine": "9cc17b8329804a1bebc8ad0d904f68e43798ceeb7cd0895fa3fd41f8eafc5ff0",
+      "files": {
+        "build": 11,
+        "dependency": 12,
+        "ok": 9
+      },
+      "library": "6574dfd3ed772ef99aab057a95d7dbfc6beee807ae1c9d0d621bf5e3418135ac",
+      "matched": 43,
+      "mode": "owner",
+      "modules": 99,
+      "receipt": "8810c4b3295815745ce636356481428d5d7da73357ff7b7107ad97beaa6d4eea",
+      "release": false,
+      "training_authorization": false,
+      "uses": []
+    },
+    "source": {
+      "admitted": 0,
+      "engine": "39a3dc4ee0c1c02ea3df59f0acf96d4c6f8d939446da59bd49859110e9d6aaca",
+      "files": {
+        "build": 11,
+        "ok": 21
+      },
+      "library": "6574dfd3ed772ef99aab057a95d7dbfc6beee807ae1c9d0d621bf5e3418135ac",
+      "matched": 71,
+      "mode": "source",
+      "modules": 99,
+      "receipt": "776099094e0b62ae8c05f14e87cfe55f8ba87e13cbd60788085f59ffbc9a8d40",
+      "release": false,
+      "training_authorization": false,
+      "uses": []
+    }
+  },
+  "source_pins": {
+    "owner": "f26137e93b83de1583c4a0dfbb9a9d28de0669c0b993bd3c07f92d542ace4489",
+    "source": "e24e261bfe131c3d88c87a77dab0f70ab4379272c5b9b7f2412f28e943f4749f"
+  },
+  "training_authorization": false,
+  "uses": []
+}

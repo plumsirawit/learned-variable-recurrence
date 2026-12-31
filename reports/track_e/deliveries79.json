@@ -1,0 +1,48 @@
+{
+  "admitted": 0,
+  "deliveries": {
+    "0dc07f8205cee09531573a0a5e0108767ace8c04b17217bc59b1725a54ae9776": {
+      "files": 8,
+      "manifests": {
+        "e-original-axeloverlapswide-20261222-01": "5f0b35bd7b11d8ee326d929b2598ff9d3cc5b267d9a0ac9546c5945ca4036e74",
+        "e-source-axeloverlapswide-20261222-01": "e7ac5556af232c78589229033f4b49dc6646ac937a4b15b43f982a1030e0c251"
+      },
+      "size": 326447
+    },
+    "25c05553baaddceb360dbfdadd3e1cce6bab0c39d9cd7c8957cce1fe7fa73de3": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-axelresearchwide-01": "106763e33e52034861c64b89d2e7516a223ad5cc6287baf8fd6bbebf8a9da58a",
+        "e-screen-axelresearchwide-20261222-01": "90a2ad327254add90098fccbaf6793e720105816409fa2270f0acfebbd0c017a"
+      },
+      "size": 42343926
+    },
+    "596ab32d6642179aa5aea5d60e666092706d09bde5780e28ea9252ce20470ad0": {
+      "files": 8,
+      "manifests": {
+        "e-original-axeloverlapsvolume-20261222-01": "0385d005078ab59b114def8f7f73b1397380b28e03d5f34d50aa7da3a52c9248",
+        "e-source-axeloverlapsvolume-20261222-01": "7cac911590ad37d04fbb7776f1b8585164460573de119250752e78cccc1b41c7"
+      },
+      "size": 1637973
+    },
+    "8dc992dadf8246a668c54ac5aba56cc4822df6272b516686b432b2412863e290": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-axelhu-wide-environments-01": "73ddc163d462c80feff5cc1aff38af56592d628bc00fa3c113e0779f3fdbe573"
+      },
+      "size": 11779660
+    },
+    "b9ef768e46bc67fd5636b6bb9a64eb990df37b873f9bbe6852f3d0c7784c1099": {
+      "files": 8,
+      "manifests": {
+        "e-original-foundationpilot-20261222-01": "1e8241fba70829a88bcad63c72c1bb82319426e82574eeb8197d82b55983ff09",
+        "e-source-foundationpilot-20261222-01": "ff9da0dea317f1ead6b7c78bad4a22bd92e68dc1e1c544dca480635c11b18c93"
+      },
+      "size": 474708
+    }
+  },
+  "release": false,
+  "screening29": "ba13b3cd56576c6c1b73686c7ae6ba3278a21fb7f6703e43322a7f3290120548",
+  "training_authorization": false,
+  "uses": []
+}

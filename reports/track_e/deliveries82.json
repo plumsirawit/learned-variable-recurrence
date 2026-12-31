@@ -1,0 +1,24 @@
+{
+  "admitted": 0,
+  "deliveries": {
+    "7952562bc276f924bb157ce66143c7cb9c70bae9c82c2f7f7bf35ee403c90716": {
+      "files": 2,
+      "manifests": {
+        "e-evidence-20261222-axelhu-breadth-environments-01": "7fd434bf87a2069b4ad232b57c87b88ed3a3040a6cff90b88ecd257a2b8e9aaf"
+      },
+      "size": 8650286
+    },
+    "88eb93dea4fda1537df75e22b65d12be02645e6735cc4d371a4faa339575aa62": {
+      "files": 4,
+      "manifests": {
+        "e-evidence-20261222-axelresearchbreadth-01": "504f25056dfabbcc60eba83299b924a62d6b826b5aa7c6c4f34035a5395c737c",
+        "e-screen-axelresearchbreadth-20261222-01": "34f45ef8f78ded156e7343c1447929568f034717c7d212b3d83b59a6e894335c"
+      },
+      "size": 45947930
+    }
+  },
+  "release": false,
+  "screening31": "9efa65d8dc88ceb58a965f1ef4759549a8843a24ed175ff642a87b286d7cec20",
+  "training_authorization": false,
+  "uses": []
+}

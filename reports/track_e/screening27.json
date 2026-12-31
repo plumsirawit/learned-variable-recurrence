@@ -1,0 +1,42 @@
+{
+  "axeloverlapsexpansion": {
+    "offer": {
+      "batch_id": "e-screen-axeloverlapsexpansion-20261222-01",
+      "distinct_structural": 661,
+      "files": [
+        {
+          "bytes": 3947842,
+          "path": "screen.jsonl.gz",
+          "rows": 661,
+          "sha256": "bac71d5683f922828f7282c1930078efc2869098ea390f478a384e664e675979",
+          "uncompressed_bytes": 8572004,
+          "uncompressed_sha256": "10c6afba59f14bb3770d68de04abe98ceb6816f71c7434eb677ae26d72a8ad34"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "71f3abaea3ee4af3de565dc4f0be186bb5f99b45",
+      "projection_sha256": "8208bb28fe0db57b3319f72dce4d33224881cced4304878687f692a66d0961a2",
+      "roles": {
+        "proof_supervision": 661
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "AxelHu/exact-overlaps": "1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f"
+      },
+      "staging_sha256": "8b40ad4e3f6adb7203a97c4e2f7dee4c154b126279a816dc2f73574e215c1040",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "12a3a55b45da10409bc17695642b1be7963b6a184e23873b0c52377cc86a5444",
+    "comparison": "7903b4a32a2e438320dea6903b4afb95f7515a18f5ab3f8b6d31864d672ebefa",
+    "outcomes": {
+      "hold": 521,
+      "screen_negative": 140
+    },
+    "audit_families": 140,
+    "subset": "b6a5f6d4490d7a97a03e53556677bba9d5718150231200784830496dddf82113",
+    "retained": 140,
+    "uses": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "admitted": 0,
+  "coverage": {
+    "classfield_development": {
+      "attempts": 31,
+      "built": 2,
+      "covered_attempts": 31,
+      "modules": 2,
+      "overlap_local_dev": 1
+    },
+    "classfield_validation": {
+      "attempts": 14,
+      "built": 1,
+      "covered_attempts": 12,
+      "missing_build": 1,
+      "modules": 2
+    },
+    "geometry_development": {
+      "attempts": 18,
+      "built": 1,
+      "covered_attempts": 16,
+      "missing_build": 1,
+      "modules": 2
+    },
+    "geometry_validation": {
+      "attempts": 7,
+      "built": 1,
+      "covered_attempts": 3,
+      "missing_build": 1,
+      "modules": 2
+    }
+  },
+  "local": "02a37523e9cf635bfe7c7dd37c0d35a153c64c00ba1141ce3ce6cdd53f184659",
+  "packet": "04fc33303f5bf4921f72d8e7959dfdb2444a27648f5f84092e6a1cbdcd1a019b",
+  "plan": "08ab35f91be955fc8d05066501550d6c1eb407c51b9e0094c43b9b79b53b247d",
+  "producer": "9116481694018d513caf6ea444de06f9dddb410ec8cf9a6a900c9c76473587df",
+  "training_authorization": false,
+  "uses": []
+}

@@ -1,0 +1,210 @@
+{
+  "admitted": 0,
+  "builds": {
+    "ExactOverlaps": {
+      "pin": "2387059db0716c53feceee9600cdd54f74969f32f3239c6103821d5f6db1af23",
+      "report": {
+        "admitted": 0,
+        "failures": {},
+        "finished": true,
+        "holds": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "matched": 379,
+        "pilot": false,
+        "planned": 379,
+        "release": false,
+        "token": "87c587a6797d1f9cbb5b3c21f592b2e6c50ac3acd0d4f48aab7c4a65f94b9e9b",
+        "total": 381,
+        "training_authorization": false,
+        "uses": [],
+        "verified": "fb88c3394435897566b8de988de48a9ace8448b029203607f479f84ec2e23c36"
+      }
+    },
+    "MathResearch": {
+      "pin": "5c56eac2fc052b644fe124f6cbebc5dc28395cc14501865f7c072e6cc2bf093c",
+      "report": {
+        "admitted": 0,
+        "failures": {
+          "compiler": 6,
+          "dependency": 3
+        },
+        "finished": false,
+        "holds": "7519b5594d37398ac10ba77cf806db4281bc77341269525043b548253190e1c2",
+        "matched": 899,
+        "pilot": false,
+        "planned": 2182,
+        "release": false,
+        "token": "4de84ccdabfee919f4b1368cadc057d2987b7c5dd8ead26e9ba509f735901a50",
+        "total": 2310,
+        "training_authorization": false,
+        "uses": [],
+        "verified": "3671a2ee474b3a09a388f26c39b4f5e42343c503d976a4d94282290cb1d2dba0"
+      }
+    }
+  },
+  "deliveries": {
+    "53f59dfe2eb0a972c65df4d8720ecde190342c0b49d0b1e1abc55a5661a2911c": {
+      "files": 8,
+      "manifests": {
+        "e-original-axelresearchvolume-20261222-01": "79b68bc04ddfdbc866583573b6f115fa37805b0839449c378d99d853afc9fc57",
+        "e-source-axelresearchvolume-20261222-01": "9ffcd9509e68c262c98c743cdb31ed47f0fbd30292b8eb6ed238b29081d6eeb3"
+      },
+      "size": 9217447
+    },
+    "c2b37b1d30db6885c5d9a9cb29babe5ac863709bb7e1e0034bebdfd372f5e9b0": {
+      "files": 8,
+      "manifests": {
+        "e-original-axelresearchexpansion-20261222-01": "4b4e0bd463fde0d4ff24d6f4815368be30e38252099e4dd2d6b0449845c499f5",
+        "e-source-axelresearchexpansion-20261222-01": "ab7a03b987604c4f1a980632b3a2f2d83864522eb40c078e656035eb3c704107"
+      },
+      "size": 3399458
+    }
+  },
+  "earlier": "cf1495dabb8cb2ded048098c5ec4501475ab5c42597d6faea05a8a8e6958b7f8",
+  "grants": {
+    "axeloverlapsexpansion": {
+      "admitted": 0,
+      "library": "c480fef4cf57c0ea80b1750efd7873cc64d9a40afff24303c175ac9a3cb68e4c",
+      "manifests": {
+        "proof_supervision": "3402d2b6dea2d680133ff3ddc4eeb901036deb25d080d5e944607659db441b41",
+        "source_lm": "318ddecf5036d6ec696341e55ddd9477bf5be42646264015c57cfe4a11d05756"
+      },
+      "offered": 661,
+      "producer": "50c280dbd0aed57032f6d4547c9dc5240d272856",
+      "register": "6a40c5ba2bee61dd27e975fbee302db30cb213579f85810598fda4ab04a3be46",
+      "release": false,
+      "screen": "d6b4a2bf8f45fc3dd8a729dea03d514130eda3f413952aab2fa82aeb0bf2ca40",
+      "selected": 140,
+      "subset": "b6a5f6d4490d7a97a03e53556677bba9d5718150231200784830496dddf82113",
+      "training_authorization": false,
+      "transport": "d96885b9578f2e7678d2bf1be0f9985a66de1dd3504fad5528fc66e065b49df5",
+      "uses": []
+    },
+    "axeloverlapsvolume": {
+      "admitted": 0,
+      "library": "d8c7a55ed6ae2c02139cbb096da9922e623e2fbbdf8e592e26544cad8abf8849",
+      "manifests": {
+        "proof_supervision": "0385d005078ab59b114def8f7f73b1397380b28e03d5f34d50aa7da3a52c9248",
+        "source_lm": "7cac911590ad37d04fbb7776f1b8585164460573de119250752e78cccc1b41c7"
+      },
+      "offered": 411,
+      "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "register": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
+      "release": false,
+      "screen": "a7cb8a3a5a73798ac44bbe11cd55debe61d757f4dca25c48cbddb8d647a28ee6",
+      "selected": 51,
+      "subset": "4eb5cd5a4ba8a9f04fad9034f9bfa9de82e32b44945d61d6b3a6c21bc0941568",
+      "training_authorization": false,
+      "transport": "596ab32d6642179aa5aea5d60e666092706d09bde5780e28ea9252ce20470ad0",
+      "uses": []
+    },
+    "axeloverlapswide": {
+      "admitted": 0,
+      "library": "0f529257d55b750a92c466ad74703a959283d56cd535a282b48f66ac21d40745",
+      "manifests": {
+        "proof_supervision": "5f0b35bd7b11d8ee326d929b2598ff9d3cc5b267d9a0ac9546c5945ca4036e74",
+        "source_lm": "e7ac5556af232c78589229033f4b49dc6646ac937a4b15b43f982a1030e0c251"
+      },
+      "offered": 68,
+      "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "register": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
+      "release": false,
+      "screen": "1ffb85376e9b5a987be19fd02f79fbba307aeb942a090648b0984eb698a5ab98",
+      "selected": 5,
+      "subset": "c09addd27b679ecf1a03b351f191096e518e4b4da4d8a9a8a2b5feac935147c9",
+      "training_authorization": false,
+      "transport": "0dc07f8205cee09531573a0a5e0108767ace8c04b17217bc59b1725a54ae9776",
+      "uses": []
+    },
+    "axelresearchexpansion": {
+      "admitted": 0,
+      "library": "a233d9dfb1cee73e47d1f00bcdb1874762f282d7740539c5c0dfb5acc0cec00d",
+      "manifests": {
+        "proof_supervision": "4b4e0bd463fde0d4ff24d6f4815368be30e38252099e4dd2d6b0449845c499f5",
+        "source_lm": "ab7a03b987604c4f1a980632b3a2f2d83864522eb40c078e656035eb3c704107"
+      },
+      "offered": 1353,
+      "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "register": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
+      "release": false,
+      "screen": "f7a06cbfbd2b69fb356a3881a3de76ba6220c2060aa52ebe8e592e2773f2cd7c",
+      "selected": 130,
+      "subset": "2b40902c2e5365fe69c009bdabcf32ca500f6735627766352871190f9c1078ef",
+      "training_authorization": false,
+      "transport": "c2b37b1d30db6885c5d9a9cb29babe5ac863709bb7e1e0034bebdfd372f5e9b0",
+      "uses": []
+    },
+    "axelresearchvolume": {
+      "admitted": 0,
+      "library": "167105006695640c1afc2d07f1e5106312c13b2520d94d0b15394a5944dafb05",
+      "manifests": {
+        "proof_supervision": "79b68bc04ddfdbc866583573b6f115fa37805b0839449c378d99d853afc9fc57",
+        "source_lm": "9ffcd9509e68c262c98c743cdb31ed47f0fbd30292b8eb6ed238b29081d6eeb3"
+      },
+      "offered": 3692,
+      "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "register": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
+      "release": false,
+      "screen": "e07585d8bde062427b526f441dc3e421e9ce45abc9c2ce6c59cca3d829a6f7f4",
+      "selected": 367,
+      "subset": "0bd73a76ac350065aba184f8606a5de790f124b22fc19fdd8a6386b2f8fb7b5c",
+      "training_authorization": false,
+      "transport": "53f59dfe2eb0a972c65df4d8720ecde190342c0b49d0b1e1abc55a5661a2911c",
+      "uses": []
+    },
+    "foundationpilot": {
+      "admitted": 0,
+      "library": "6dcc4d5aa9d96756d8d809d92a1817553a3ef2a05cc98e3dd8dda65cd6087cd0",
+      "manifests": {
+        "proof_supervision": "1e8241fba70829a88bcad63c72c1bb82319426e82574eeb8197d82b55983ff09",
+        "source_lm": "ff9da0dea317f1ead6b7c78bad4a22bd92e68dc1e1c544dca480635c11b18c93"
+      },
+      "offered": 169,
+      "producer": "168efbeee75afd24f38ff0de31c416bdd5b0179f",
+      "register": "978e933b5748d2ce7f5b8c5b05a8d71f26fa14b9c2103a58025bb23949c054b0",
+      "release": false,
+      "screen": "15cb1ed9877315f39c113733372607f6ddaf1d9600b3b70cb0081f2b9f102320",
+      "selected": 67,
+      "subset": "168423e2312aaefbc27d252f0adbb15700c7d30fd26e932b07f7f9e9b4a9834b",
+      "training_authorization": false,
+      "transport": "b9ef768e46bc67fd5636b6bb9a64eb990df37b873f9bbe6852f3d0c7784c1099",
+      "uses": []
+    }
+  },
+  "release": false,
+  "sources": {
+    "ExactOverlaps": {
+      "admitted": 0,
+      "checksum_sidecars": 1,
+      "delta": "4dd73ca2bc53719246d6c9d80f5337f0e8ffc619d1b64ec588260d356d0cd5be",
+      "index": "9b8ba8816f18e78413cf4611a056c1003362a4e904ffb7fb117878d640c992d6",
+      "library": "0f529257d55b750a92c466ad74703a959283d56cd535a282b48f66ac21d40745",
+      "license": "9826cc7b61d70e0bad7e938c5d1b049c29ece942368c325abe2d1def1afbdc0a",
+      "modules": 381,
+      "origin": "AxelHu/exact-overlaps",
+      "project": "ExactOverlaps",
+      "release": false,
+      "reviewed": 30,
+      "revision": "1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f",
+      "training_authorization": false,
+      "uses": []
+    },
+    "MathResearch": {
+      "admitted": 0,
+      "checksum_sidecars": 5,
+      "delta": "a16a68cd0b5953d3fe56c7c97ee07ef643ecac185ae09c975781255652ce5257",
+      "index": "0a35e7e6e9d4ae385be727527c0893f93ec63495adc927735e50b0a7bffa75d9",
+      "library": "bdac9eafb1163e623ce6939ac9e98d40871916253c25706e6e5051c9328fd6e0",
+      "license": "9826cc7b61d70e0bad7e938c5d1b049c29ece942368c325abe2d1def1afbdc0a",
+      "modules": 2310,
+      "origin": "AxelHu/math-research",
+      "project": "MathResearch",
+      "release": false,
+      "reviewed": 1202,
+      "revision": "9a368c2e113188b54c3838c9bd1d046d67a0ca92",
+      "training_authorization": false,
+      "uses": []
+    }
+  },
+  "training_authorization": false,
+  "uses": []
+}

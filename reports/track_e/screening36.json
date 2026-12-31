@@ -1,0 +1,43 @@
+{
+  "classfieldmemoryrecovery": {
+    "offer": {
+      "batch_id": "e-screen-classfieldmemoryrecovery-20261222-01",
+      "distinct_structural": 1158,
+      "files": [
+        {
+          "bytes": 10645953,
+          "path": "screen.jsonl.gz",
+          "rows": 1158,
+          "sha256": "2e49b33389629239d93173b01b64a3ccd2ff410e1a43fc64b27b8890099aeeb6",
+          "uncompressed_bytes": 20745807,
+          "uncompressed_sha256": "a1a331cda7c58cec16fba984299cd7e137f22345fe7eed0a93ce7bb4110e6ce3"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "980be401175bf38ee6bfc6d44325d207fefedb12",
+      "projection_sha256": "e382b70eb9ed4ef787019060a72dc5cfbad3a1263106d5d332584ff1946e12a5",
+      "roles": {
+        "proof_supervision": 1158
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "n-yamaguchi-0729/ClassFieldTheory": "dd6dad148c10d51f94b4d1972d89a4fcaff89314"
+      },
+      "staging_sha256": "5a89c045fb1f4712775c4e7955a5a30bc68d88363b95dee520ccb809ffc4c56a",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "59185638ed3c41f9bb6d062b2199997a68283983f1d3cbf7f9cb34328e0868fd",
+    "comparison": "f55ada4257f6e9bd11693bf9a1ba55fe2eca1eae3d28149c943e66b99c8b279b",
+    "outcomes": {
+      "hold": 1048,
+      "screen_negative": 108,
+      "target_overlap": 2
+    },
+    "audit_families": 108,
+    "subset": "98bc9cd8adc5e230a5dfc06975b3a563c48945d12a795091bd23df339706e5ed",
+    "retained": 108,
+    "uses": []
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "admitted": 0,
+  "deliveries": "b8f6d15241fe1522932ae46d23fb9a97ea9e12498567c1b17b06c9aa9aaad812",
+  "inputs": {
+    "DifferentialGeometry": {
+      "modules": 3520,
+      "origin": "qinz1yang/differential-geometry",
+      "plan": {
+        "admitted": 0,
+        "matched_before": 0,
+        "new": 622,
+        "planned": 1084,
+        "project": "DifferentialGeometry",
+        "release": false,
+        "reused": 462,
+        "selected": 534,
+        "source": "b9e241f00d3eaf06b951174c562208ff3697a0cd8d1b0f91660af4b84d1da4da",
+        "supported": 534,
+        "targets": 314,
+        "token": "488a42e02b481dd5d4055b6f1be7f83b97e4c6298a232cec3dc7e6c4e95dc08a",
+        "training": false,
+        "uses": []
+      },
+      "plan_sha256": "e42ede2cfb8470928a9928c3a45b8a737bc3bafc7111b665b5af7719d9866a4f",
+      "prior": [
+        "aa57ebe8cde7cdf2a3b6f86e7c71a5a8410f7f00c41bdd5755b019d90a5e586c",
+        "52460d098d497cd6a471b6820fdbff1fb1079d18feb46e6293b457d7e583f491"
+      ],
+      "revision": "260d78bde1734eea2c25ed8b015c254d680f481f"
+    },
+    "Nyll": {
+      "modules": 870,
+      "origin": "n-yamaguchi-0729/ClassFieldTheory",
+      "plan": {
+        "admitted": 0,
+        "matched_before": 0,
+        "new": 160,
+        "planned": 369,
+        "project": "Nyll",
+        "release": false,
+        "reused": 209,
+        "selected": 194,
+        "source": "61f63b2b23b131d23fc7450947c15ecad518f92a5dcc9fa3fbf1a6ea8e8e3ffe",
+        "supported": 157,
+        "targets": 75,
+        "token": "a68eaa41babbd3cffd4246df3471b3439aacb465447d1488c2595b12b7d7dcac",
+        "training": false,
+        "uses": []
+      },
+      "plan_sha256": "6c1cf53bbfdf9e8b67184bbf9c1eb4950bf357a0c7445267e0d4139f0f5fc23e",
+      "prior": [
+        "68bbbb0040b6c3e1a6a17f26908ca03f4cbed2849188684e2d90b1d998831c11",
+        "a1f4fc6c14ba48fceb51787cb5bb1f4e9b166befe434d14e487075be36191155"
+      ],
+      "revision": "dd6dad148c10d51f94b4d1972d89a4fcaff89314"
+    }
+  },
+  "phase": "offline native dependency reconstruction",
+  "release": false,
+  "runtime": "7c570875ee5e509cc941b09a6a3a0ce6c500f9c83a029a8819c105f49a0cd78a",
+  "screening": "8c5400a5bd5558682e6cf3fbc43ef43bf867750a94663a3288342bc0e37874d9",
+  "selected_crosswalks": [
+    "82f72d9297010d895fa3c4e3531690b77e0018061a5bc962a3c0c6b90cb7aeac",
+    "91036b29348ec3134db4523215c642f8718d337b17f00809a4a07725f8000c54",
+    "f4bebbb1b85f73ea71748e725993026416cce6a9d3244f4ceb0f4ce19d55678f",
+    "7997a969fbf600f0a21fff02bfe0cbbca53d512685798b91cb98c5d1dad13a18"
+  ],
+  "software": {
+    "breadth_build.py": "62417b2b227c0aaefad92da70adfbf6e08557aab00f5ac3333c71cee33085642",
+    "build87.py": "5d31c23dbc7764160045ab7521f43cce12ca0178da920f55e3a41bd6d06427ef",
+    "economics_build.py": "1a80c1c593e9f9ba446cddb1b0409de5e886b92ac161ae5d05121d55bb5514d9",
+    "native_build.py": "b1dea7d311ffd91dfca048e3067c5bf8d4f5bb36dc927dbc21eab843161b7a57",
+    "project_audit.py": "f7fc1ad3095881fee4cfaa826af8af23545f8c27d562479211f9eb52e7f633bf",
+    "project_build.py": "9d8a3252166629d34f354b921db6226174e7f63d0185d658bbcd6eadd59df36f",
+    "recovery87.py": "8a53645c6efaf963240438c12212aaecb6b43fd0cd60d0f2861b6d0b48d8f1da",
+    "released_replay.py": "7a3ac3e07cfe3063c71b6f27e34e9fc67c0143eca891232826282894b737386e",
+    "transport.py": "7a2366f08f30a6b1140c50983526d6432011eda404e529cdd3dcc65f9a502810"
+  },
+  "teacher": null,
+  "training_authorization": false,
+  "uses": []
+}

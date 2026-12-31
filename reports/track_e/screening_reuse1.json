@@ -1,0 +1,58 @@
+{
+  "additional_only": true,
+  "admitted": 0,
+  "comparison": "65eeeeb9227ffe0d9b16917883e34f48718a8ac5b29ec1e8b88aeba12342011c",
+  "offers": {
+    "classfieldmemoryrecovery": {
+      "manifest": "59185638ed3c41f9bb6d062b2199997a68283983f1d3cbf7f9cb34328e0868fd",
+      "parent": "f55ada4257f6e9bd11693bf9a1ba55fe2eca1eae3d28149c943e66b99c8b279b",
+      "subset": "aec6fcf62d4f3d2835016e2e79883f9b356971559884768358a5801967d08afa",
+      "uses": []
+    },
+    "classfieldrecovery": {
+      "manifest": "160cb093335dce0a7fe57abd501f129a9551a8bd1c3715c27f011da05b482279",
+      "parent": "b9b5a64a07306616a57b8dbd7e81d1fa8d8df1e131cd357586ab01dc9faf30b2",
+      "subset": "26d7bffd445ba47fe0fd4142f90f5eda87fca56d1beb4c1c2cd0fb0e59e69c86",
+      "uses": []
+    },
+    "differentialadditional": {
+      "manifest": "b980b3e23f765acfa64ba1994b982d1fd5112aa1e8710065d8f9d510e5e70a54",
+      "parent": "14e6661da68a79b40fd76fd77fbb44883e99fe704ebb238de168e5d53fb280a4",
+      "subset": "a76014aac71ae96d71f48296f04375d723d360e9b8084012e607891c5a26f94c",
+      "uses": []
+    },
+    "differentialfinalbreadth0": {
+      "manifest": "8b4eed7ca98cc05b8cc4976a2400501c52a185bef6942bfbc51c0dd5f89f682b",
+      "parent": "ffbb86b8d656e128e78869c22905ffdc2a0b5cf760e814a03f1f34ef7d572749",
+      "subset": "595f1ba9db3fc82bdd462bd47855ea0f99007d2d310b56a86cbfbfbf9f21ead1",
+      "uses": []
+    },
+    "differentialfinalbreadth1": {
+      "manifest": "2122514485cc8c66690610d4f11f0709b663ecbaca63411dc101cf7f14b605e2",
+      "parent": "5e5865fbc6e9f8f500f8cb31ae7588a7ae3d8c6016f745651958d55d396fe530",
+      "subset": "cc6937cc5a7e45eafbe7f37587d43e17689c9300b2b547706d24e7c97a23b180",
+      "uses": []
+    },
+    "differentialfinalbreadth2": {
+      "manifest": "dde38d1b8615e56f8fe1f470b92e8df4162094d8cc02b84c8790833159665b53",
+      "parent": "a1516150ad95f9fee38fb8afe53de095dd6d851c35ab2c274f1f0ef5a4ddd111",
+      "subset": "58ae6ff555643cc0f7a1a11c86ee03fa1005ea753dbc3b2673e8977798c66e1e",
+      "uses": []
+    },
+    "geometrymemoryrecovery": {
+      "manifest": "f8d9e226b3c308eb01bd8c5ae7d94e911ab531ac10a4bc0d63d3ac2006819b68",
+      "parent": "56fdc4b5a445df98b3a021cda5dbbff333530b7c437a516e20ab1806a9615b72",
+      "subset": "71c963301c7c47032f89ca13e8bb59764d8b00d35e393927d4cced1050e5cc69",
+      "uses": []
+    },
+    "infogeometrypilot": {
+      "manifest": "e7ad769d5021d36b406dbbf1a441861be11543750920ee1886cc2bbd709b1b47",
+      "parent": "4977112319139651b9c1b08c485f316a6ce85c87fc2ae6d4673173f9f4cc7e9d",
+      "subset": "266b4c462c9d87a01b76705e164229d356ef402163d4c4b45aff009b10b2e79c",
+      "uses": []
+    }
+  },
+  "policy": "external-mathlib-reference/1",
+  "receipt": "0f147fc9e92cfaa4240de138a684177d7c4b2e88a723c9b42adb30d00d9de74a",
+  "uses": []
+}

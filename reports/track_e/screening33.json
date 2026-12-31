@@ -1,0 +1,162 @@
+{
+  "differentialfinalbreadth0": {
+    "offer": {
+      "batch_id": "e-screen-differentialfinalbreadth0-20261222-01",
+      "distinct_structural": 1814,
+      "files": [
+        {
+          "bytes": 22319202,
+          "path": "screen.jsonl.gz",
+          "rows": 1814,
+          "sha256": "fd5fc6ee34b31bc48bb7a8dc9b9818f70df5be8bf08578b3645911a17425bb00",
+          "uncompressed_bytes": 42277746,
+          "uncompressed_sha256": "63baae62fd2c9033f946b7b4929c5a455c54ef1b7016783a63911542437dc452"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "cd23ad36cd7f886d83f3997f3b532cf4c0152457",
+      "projection_sha256": "1ba3a9727a837480eca464d7bf8250389cd0cc351ac0f878f9ec8253375c974b",
+      "roles": {
+        "proof_supervision": 1814
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "371d549e9b210a029e436964dbaa1f415a24c962475d041845dc05bafa5ced9d",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "8b4eed7ca98cc05b8cc4976a2400501c52a185bef6942bfbc51c0dd5f89f682b",
+    "comparison": "ffbb86b8d656e128e78869c22905ffdc2a0b5cf760e814a03f1f34ef7d572749",
+    "outcomes": {
+      "hold": 1653,
+      "screen_negative": 161
+    },
+    "audit_families": 161,
+    "subset": "131bd4fa53bd50c8e75b9eb9b1ffcbb76b7ef4acc13bd6ed2b71afc13ac13153",
+    "retained": 161,
+    "uses": []
+  },
+  "differentialfinalbreadth1": {
+    "offer": {
+      "batch_id": "e-screen-differentialfinalbreadth1-20261222-01",
+      "distinct_structural": 1926,
+      "files": [
+        {
+          "bytes": 23519084,
+          "path": "screen.jsonl.gz",
+          "rows": 1926,
+          "sha256": "aee30326f51824ea23a329a899dc316e4bd35990dbaa76ea0aebaed68fa19e9c",
+          "uncompressed_bytes": 44483333,
+          "uncompressed_sha256": "094fc1e82b65438f8e1029c8463f6f3be05792e26cc8ff8d925065645da60d6b"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "cd23ad36cd7f886d83f3997f3b532cf4c0152457",
+      "projection_sha256": "c98fe9772b865f9c126959ada9310eaa4cfc26f5bc710c8b7a45875f12634cc4",
+      "roles": {
+        "proof_supervision": 1926
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "3f61aab9660807ea9170a23ada2c784970b92d6f274f692cad37d3626eed1f64",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "2122514485cc8c66690610d4f11f0709b663ecbaca63411dc101cf7f14b605e2",
+    "comparison": "5e5865fbc6e9f8f500f8cb31ae7588a7ae3d8c6016f745651958d55d396fe530",
+    "outcomes": {
+      "hold": 1729,
+      "screen_negative": 197
+    },
+    "audit_families": 197,
+    "subset": "e97df9b7bb661935ddcffe4f172989b97656f481147e96e3a9075619c0687d40",
+    "retained": 197,
+    "uses": []
+  },
+  "differentialfinalbreadth2": {
+    "offer": {
+      "batch_id": "e-screen-differentialfinalbreadth2-20261222-01",
+      "distinct_structural": 1924,
+      "files": [
+        {
+          "bytes": 23585281,
+          "path": "screen.jsonl.gz",
+          "rows": 1924,
+          "sha256": "beb752f7f097ba73f7db9f227def6c904ea657c7591ce2062c5ed198273cde2e",
+          "uncompressed_bytes": 44710111,
+          "uncompressed_sha256": "75a47983f686e53330e97524ab0e737378fba3037e5a1a8d0fed3d401d0412d4"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "cd23ad36cd7f886d83f3997f3b532cf4c0152457",
+      "projection_sha256": "49e28ead53b5e4ea8c65de7b14c6fe734d4cb14e8b4a6ebb2d5504186e2864b9",
+      "roles": {
+        "proof_supervision": 1924
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "69c3cabaee06adeface967ff903811f48ffd097ce07a2a85e83a8a6ddc98ed77",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "dde38d1b8615e56f8fe1f470b92e8df4162094d8cc02b84c8790833159665b53",
+    "comparison": "a1516150ad95f9fee38fb8afe53de095dd6d851c35ab2c274f1f0ef5a4ddd111",
+    "outcomes": {
+      "hold": 1748,
+      "screen_negative": 176
+    },
+    "audit_families": 176,
+    "subset": "b1d0bc9b95420cd850b013e0f990cb996d4db863a0e1b2fd7fc8444086b9db0e",
+    "retained": 176,
+    "uses": []
+  },
+  "classfieldrecovery": {
+    "offer": {
+      "batch_id": "e-screen-classfieldrecovery-20261222-01",
+      "distinct_structural": 1133,
+      "files": [
+        {
+          "bytes": 9816880,
+          "path": "screen.jsonl.gz",
+          "rows": 1133,
+          "sha256": "ea5d4cd99e06b27bc495beffc29ff4c609bf2721f2835c0bdef40f8f07a49da7",
+          "uncompressed_bytes": 19158063,
+          "uncompressed_sha256": "2a03f71b67161dc8a06f9bd914bd947ff7191fb9a3319b3e06ee2c5eb2766af3"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "b98d1b30a72aa4e3cd3d3f340686a701db2a02da",
+      "projection_sha256": "5c90a50e0905c33543b9f9c2b4a29381ac0434edb431f4e506eadeb0cc081b22",
+      "roles": {
+        "proof_supervision": 1133
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "n-yamaguchi-0729/ClassFieldTheory": "dd6dad148c10d51f94b4d1972d89a4fcaff89314"
+      },
+      "staging_sha256": "5300d1414cb61d01c15bc11ef7a334b3751bd0ce10f06dd017f6610005fe9b67",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "160cb093335dce0a7fe57abd501f129a9551a8bd1c3715c27f011da05b482279",
+    "comparison": "b9b5a64a07306616a57b8dbd7e81d1fa8d8df1e131cd357586ab01dc9faf30b2",
+    "outcomes": {
+      "hold": 939,
+      "screen_negative": 194
+    },
+    "audit_families": 194,
+    "subset": "30e065fbca333f59845680a23fb0f5fd0c070ce4b3e226b4afb8f3ac163b4abe",
+    "retained": 194,
+    "uses": []
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "upstream": "b84ee82f04b6cee7e6d87c21f2e0763286caf42d",
+  "deliveries": {
+    "2c6c0a8fe7a3ecdb3fd42a898d125b0d01b07dd16601878ddae8708abb36f2c3": {
+      "files": 8,
+      "manifests": {
+        "e-original-foundationexpansion-20261222-01": "5850c1599509627b1de04615e98185860ba6b5034e542dc656122505be1269d7",
+        "e-source-foundationexpansion-20261222-01": "c230eab388e3df50c1214db412223cc228238acc74504ae8c80d80b221e1914a"
+      },
+      "size": 1290161
+    },
+    "80d11bcaaa06239272daef567a7691fba5beb8df2452c0d9c46fc45078f4ef29": {
+      "files": 8,
+      "manifests": {
+        "e-original-axelresearchwide-20261222-01": "bbf41de7c1155c8997da872148443a93f03ef051b952a6b2b7530f5e6f199be7",
+        "e-source-axelresearchwide-20261222-01": "b50cd033d41e252cc80ea7a97be594e03a8ec4e21dd4735195155d6fab2b46d0"
+      },
+      "size": 17208553
+    }
+  },
+  "grants": {
+    "axelresearchwide": {
+      "admitted": 0,
+      "library": "bdac9eafb1163e623ce6939ac9e98d40871916253c25706e6e5051c9328fd6e0",
+      "manifests": {
+        "proof_supervision": "bbf41de7c1155c8997da872148443a93f03ef051b952a6b2b7530f5e6f199be7",
+        "source_lm": "b50cd033d41e252cc80ea7a97be594e03a8ec4e21dd4735195155d6fab2b46d0"
+      },
+      "offered": 4586,
+      "producer": "43046dfe36bb6b44538a2423f7025cb5f17095f2",
+      "register": "ba13b3cd56576c6c1b73686c7ae6ba3278a21fb7f6703e43322a7f3290120548",
+      "release": false,
+      "screen": "25c05553baaddceb360dbfdadd3e1cce6bab0c39d9cd7c8957cce1fe7fa73de3",
+      "selected": 333,
+      "subset": "55e5032d5cc6832a0b102e6ed4ca8808c816c1941a295a7e10672606e651083a",
+      "training_authorization": false,
+      "transport": "80d11bcaaa06239272daef567a7691fba5beb8df2452c0d9c46fc45078f4ef29",
+      "uses": []
+    },
+    "foundationexpansion": {
+      "admitted": 0,
+      "library": "900cbcb63d4d9b0ac6570f070f35996289401caf7a263e2214e1173e6927b8b5",
+      "manifests": {
+        "proof_supervision": "5850c1599509627b1de04615e98185860ba6b5034e542dc656122505be1269d7",
+        "source_lm": "c230eab388e3df50c1214db412223cc228238acc74504ae8c80d80b221e1914a"
+      },
+      "offered": 762,
+      "producer": "361c31a1c58bd6faa3d3a7ac35ed1212fd1c96dc",
+      "register": "54f356b494d7c2b3c86b2e6caa20173f6c2f03804a58b67cfa2bfed6c2dbc43d",
+      "release": false,
+      "screen": "2f1e50b31b0cc35f6592ff01df0e55b0f07a1af0c53e2e80db5b30653edf4d77",
+      "selected": 534,
+      "subset": "5f86184f465735779acfe8864ab50bcf8dbb29624630f1d95236a5d662cffc41",
+      "training_authorization": false,
+      "transport": "2c6c0a8fe7a3ecdb3fd42a898d125b0d01b07dd16601878ddae8708abb36f2c3",
+      "uses": []
+    }
+  },
+  "notation": {
+    "admitted": 0,
+    "failures": {},
+    "finished": true,
+    "holds": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "matched": 99,
+    "planned": 99,
+    "reused": 30,
+    "token": "12aa95f8901bcd0274f6d157ebd0305ea77a6818e0e0c2df1cf91ad7309ecbbe",
+    "training_authorization": false,
+    "uses": [],
+    "verified": "472c68f8530d33e30569b39921def82e16f51d39c213fd263c73e600e55fd22d"
+  },
+  "additional_pilot": {
+    "a": {
+      "pin": "9b4dae331e88fad47800e349a852aa28267fc0853af4f4a521e5bbb63715017b",
+      "report": {
+        "admitted": 0,
+        "build": "6574dfd3ed772ef99aab057a95d7dbfc6beee807ae1c9d0d621bf5e3418135ac",
+        "engine": "77a1873e5a5b24da132e8f553aaaf4d88236063b14d02aab7ef85768cc1a379a",
+        "finished": true,
+        "grant": "247988588c800f9481f707a5a1840a7a0311435d78a7eceb56b4ab9407f055a5",
+        "inventory": "ad4310e3c5dab4aad8150a68539f84ef42ce7e75696e8a2f01602ebc70fd37cf",
+        "lane": "a",
+        "passed": 25,
+        "release": false,
+        "statuses": {
+          "ok": 8
+        },
+        "submitted": 25,
+        "training_authorization": false,
+        "uses": []
+      }
+    },
+    "b": {
+      "pin": "13d1db2c5cb53936313b4b0e636c7e4dd634edfb0c47b2418f86b5d2a40f3efc",
+      "report": {
+        "admitted": 0,
+        "build": "6574dfd3ed772ef99aab057a95d7dbfc6beee807ae1c9d0d621bf5e3418135ac",
+        "engine": "186f307691ea77b1d647f25000ca3a3dc0e12ef88767d3f7fba4449678606a23",
+        "finished": true,
+        "grant": "247988588c800f9481f707a5a1840a7a0311435d78a7eceb56b4ab9407f055a5",
+        "inventory": "ad4310e3c5dab4aad8150a68539f84ef42ce7e75696e8a2f01602ebc70fd37cf",
+        "lane": "b",
+        "passed": 25,
+        "release": false,
+        "statuses": {
+          "ok": 8
+        },
+        "submitted": 25,
+        "training_authorization": false,
+        "uses": []
+      }
+    },
+    "owner": {
+      "pin": "4a12a9eec934a54e524398d219bc9b809c4a03f37e1bb2972a78ca7acd5e33ef",
+      "report": {
+        "admitted": 0,
+        "build": "6574dfd3ed772ef99aab057a95d7dbfc6beee807ae1c9d0d621bf5e3418135ac",
+        "engine": "58f99aa709fbd20e83c41dcf3e5c459a354c14cc389308d421b20aa916c71261",
+        "finished": true,
+        "grant": "247988588c800f9481f707a5a1840a7a0311435d78a7eceb56b4ab9407f055a5",
+        "inventory": "f377cab55d742ee4f331cd4f4a47561c3d87b1271c0e04e55b21f8f89eb72433",
+        "lane": "owner",
+        "passed": 25,
+        "release": false,
+        "statuses": {
+          "ok": 8
+        },
+        "submitted": 25,
+        "training_authorization": false,
+        "uses": []
+      }
+    }
+  },
+  "definitions": {
+    "expansion": {
+      "bytes": 8174,
+      "positive": 117,
+      "sha256": "f402e83b9a1734d1791545016add1e84f4d5a153702161a033a27208a5ee4fab"
+    }
+  },
+  "admitted": 0,
+  "uses": [],
+  "release": false,
+  "training_authorization": false
+}

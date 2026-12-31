@@ -1,0 +1,57 @@
+{
+  "admitted": 0,
+  "cohorts": [
+    {
+      "attempts": 9,
+      "modules": 2,
+      "prefix_bytes": [
+        1301,
+        11795
+      ],
+      "requests": 2,
+      "source": "DifferentialGeometry",
+      "split": "dev"
+    },
+    {
+      "attempts": 13,
+      "modules": 4,
+      "prefix_bytes": [
+        1597,
+        1901,
+        23783,
+        25232
+      ],
+      "requests": 7,
+      "source": "DifferentialGeometry",
+      "split": "validation"
+    },
+    {
+      "attempts": 30,
+      "modules": 2,
+      "prefix_bytes": [
+        1374,
+        29864
+      ],
+      "requests": 30,
+      "source": "Nyll",
+      "split": "dev"
+    },
+    {
+      "attempts": 38,
+      "modules": 4,
+      "prefix_bytes": [
+        2157,
+        2877,
+        20954,
+        30661
+      ],
+      "requests": 38,
+      "source": "Nyll",
+      "split": "validation"
+    }
+  ],
+  "harness": "40d2fe693825810759a81436b1166c88707ac2fa11081db8488fa90744e236b9",
+  "plan": "02a37523e9cf635bfe7c7dd37c0d35a153c64c00ba1141ce3ce6cdd53f184659",
+  "planner": "24b22bce6c0f1b822e89c61dab9a1496e9f98624f1f288e92d354d32beba55af",
+  "uses": []
+}

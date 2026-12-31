@@ -1,0 +1,202 @@
+{
+  "axelresearchexpansion": {
+    "offer": {
+      "batch_id": "e-screen-axelresearchexpansion-20261222-01",
+      "distinct_structural": 1353,
+      "files": [
+        {
+          "bytes": 9045908,
+          "path": "screen.jsonl.gz",
+          "rows": 1353,
+          "sha256": "be0691d7678362663edbc47aaf34b82fdfd07aeb62d6d0d5370523db0e95cad4",
+          "uncompressed_bytes": 19463309,
+          "uncompressed_sha256": "0deec5db092b421e11a14fa680ee187621b263d22d9b26db495fb7626208cf2b"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "71f3abaea3ee4af3de565dc4f0be186bb5f99b45",
+      "projection_sha256": "2a10ce95080aeb2f7d8654f53a9fb5f85c443e2279cdb359e83cdb6ba08ae2ad",
+      "roles": {
+        "proof_supervision": 1353
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "AxelHu/math-research": "9a368c2e113188b54c3838c9bd1d046d67a0ca92"
+      },
+      "staging_sha256": "5d89c2b84085543f41cd4ec93f9af6dcb0db25ac50ea5f81d8717dae29bd1d18",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "0cd4d7f83514866a05b5535b9239e569a7a9edc9003e687b918ba7852892dc09",
+    "comparison": "33956bae4ce1fe859b9780a07f79caea7839182f71605ee014f80176cad80f6e",
+    "outcomes": {
+      "hold": 1223,
+      "screen_negative": 130
+    },
+    "audit_families": 130,
+    "subset": "2b40902c2e5365fe69c009bdabcf32ca500f6735627766352871190f9c1078ef",
+    "retained": 130,
+    "uses": []
+  },
+  "axeloverlapsvolume": {
+    "offer": {
+      "batch_id": "e-screen-axeloverlapsvolume-20261222-01",
+      "distinct_structural": 411,
+      "files": [
+        {
+          "bytes": 3400719,
+          "path": "screen.jsonl.gz",
+          "rows": 411,
+          "sha256": "abc28f293e26b8939a85186e912ea4cf804b082e81979c6398f5b360bcc5fa29",
+          "uncompressed_bytes": 7147737,
+          "uncompressed_sha256": "0834cfb92e46f65db8cb81eb6e86fd3152bf2e646808c6a00e15e836c009c63a"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "89676cb016076f981d451605e51c082d5548853a",
+      "projection_sha256": "1a1e864e62bf6043c5525d1663ac7ff5add3e20910850012c5522e5767981f60",
+      "roles": {
+        "proof_supervision": 411
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "AxelHu/exact-overlaps": "1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f"
+      },
+      "staging_sha256": "4946a6ac5bf4057e48e606e5a4d0c45eab27a65f9c12e9bad1ae123f63849bc9",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "4fce25d6ad81cdb37695533bc7d4e984a0054561d3192b92569a02210434a97a",
+    "comparison": "254293cfe8770545584a3beac188ccfb03948c592cd0a1952d2d868220c1657d",
+    "outcomes": {
+      "hold": 360,
+      "screen_negative": 51
+    },
+    "audit_families": 51,
+    "subset": "4eb5cd5a4ba8a9f04fad9034f9bfa9de82e32b44945d61d6b3a6c21bc0941568",
+    "retained": 51,
+    "uses": []
+  },
+  "axelresearchvolume": {
+    "offer": {
+      "batch_id": "e-screen-axelresearchvolume-20261222-01",
+      "distinct_structural": 3692,
+      "files": [
+        {
+          "bytes": 26215771,
+          "path": "screen.jsonl.gz",
+          "rows": 3692,
+          "sha256": "2c74baf2ba4874230995ca9ea00751c02ee0c3afdca5c1f46d53656bd617be98",
+          "uncompressed_bytes": 55792132,
+          "uncompressed_sha256": "f88d67dbf74ddb45e574c0f61baa9105b7bb2da2a13f0e95148fc7b045973e95"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "89676cb016076f981d451605e51c082d5548853a",
+      "projection_sha256": "246198d4fa338f3614d46ff0d75373cc2ddf04d76047f4895be5a098c14526e8",
+      "roles": {
+        "proof_supervision": 3692
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "AxelHu/math-research": "9a368c2e113188b54c3838c9bd1d046d67a0ca92"
+      },
+      "staging_sha256": "5d36fb7a38be80745489cbb8d7e800d9be60aa0566956c09602641ba54b0f083",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "a8a3f97942521329396fa404b50772a62d81727bc14ec21d171393911507dc0d",
+    "comparison": "60bb8d6e57e754c5d98d910f52cfd1dbface5d36d041a89be42fcf806a502028",
+    "outcomes": {
+      "hold": 3325,
+      "screen_negative": 367
+    },
+    "audit_families": 300,
+    "subset": "0bd73a76ac350065aba184f8606a5de790f124b22fc19fdd8a6386b2f8fb7b5c",
+    "retained": 367,
+    "uses": []
+  },
+  "foundationpilot": {
+    "offer": {
+      "batch_id": "e-screen-foundationpilot-20261222-01",
+      "distinct_structural": 169,
+      "files": [
+        {
+          "bytes": 579917,
+          "path": "screen.jsonl.gz",
+          "rows": 169,
+          "sha256": "9f526eeed6e43c80520b9e56236d2c87efe5b90c67b16b01571f2a74c0f492d9",
+          "uncompressed_bytes": 1206465,
+          "uncompressed_sha256": "5ada704cd47c21feff08c9f9e16c86e187006b09524ebab167317893755c0a0e"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "7e56ccf8945d6f7a1e819b9c3aab55553a705ee5",
+      "projection_sha256": "25299a3a115cef82fbd7d6c0ffdcf4836469ef747c5529a890c8720b9223591f",
+      "roles": {
+        "proof_supervision": 169
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "FormalizedFormalLogic/Foundation": "9167f2d0e383d5ab6bd2ff4af6d00a4eca893de5"
+      },
+      "staging_sha256": "92993f1a4d5b195df8b63c0aec6ce123df349ba14ae6e5f8d99fda5414f8f46a",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "37bd3b1654c8584a445158e32df430bb54c7fd817cf644053616a0b4fd534383",
+    "comparison": "3a0ee7d3d58e6e8598fb87649592c6a3ec1b1050b827c86a2f02b993aff61810",
+    "outcomes": {
+      "hold": 102,
+      "screen_negative": 67
+    },
+    "audit_families": 67,
+    "subset": "168423e2312aaefbc27d252f0adbb15700c7d30fd26e932b07f7f9e9b4a9834b",
+    "retained": 67,
+    "uses": []
+  },
+  "axeloverlapswide": {
+    "offer": {
+      "batch_id": "e-screen-axeloverlapswide-20261222-01",
+      "distinct_structural": 68,
+      "files": [
+        {
+          "bytes": 724956,
+          "path": "screen.jsonl.gz",
+          "rows": 68,
+          "sha256": "d5902d3c7c19de272adfa1dc5e46ddd1d335496e0169af3895712d7095b9b2f5",
+          "uncompressed_bytes": 1529250,
+          "uncompressed_sha256": "89fc43056a9aaebc11fe4f471076843236a7fedbe67f432b2e647f70f7a16c53"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "7e56ccf8945d6f7a1e819b9c3aab55553a705ee5",
+      "projection_sha256": "4822a14ea5f1ad73519082e99035ff60403ab1ce3d29b28a407840cdc3f84f6c",
+      "roles": {
+        "proof_supervision": 68
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "AxelHu/exact-overlaps": "1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f"
+      },
+      "staging_sha256": "8ced07c4be21872aeaceea280e1baf0b9da226302f229c23f9875bdcd198988f",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "64528867c2fe469f8332052179db07959588d330b4910ede9260117e087e6d15",
+    "comparison": "9a27e21ffcc289557de9aff6da2b33d666887026f0e2102963bfc2b342c907ba",
+    "outcomes": {
+      "hold": 63,
+      "screen_negative": 5
+    },
+    "audit_families": 5,
+    "subset": "c09addd27b679ecf1a03b351f191096e518e4b4da4d8a9a8a2b5feac935147c9",
+    "retained": 5,
+    "uses": []
+  }
+}

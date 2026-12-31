@@ -1,0 +1,18 @@
+{
+  "admitted": 0,
+  "counts": {
+    "explicit": 93,
+    "inherited": 906,
+    "supplement": 63
+  },
+  "identities": 511,
+  "imports": "fa55df2ab7a519942cee4e00ca474d0fde063fa022c6c35732faf7c7738bfe4a",
+  "modules": 1062,
+  "owner": "3483fd16a17c8825862d812b9878f61072baf54bd1f21abfd5280e8cd75ad500",
+  "project": "DifferentialGeometry",
+  "release": false,
+  "review": "0758998b3f6bf2cdae1f08f69078ac734f8f5d359d60b5c1c52380d97af02a03",
+  "training_authorization": false,
+  "uses": [],
+  "worker": "8a5741d07a1d26a5e8008e68042e775dc94101cf06d2a2d4fcefe2eedd01cc8b"
+}

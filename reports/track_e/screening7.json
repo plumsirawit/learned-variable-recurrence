@@ -1,0 +1,82 @@
+{
+  "distlongpilot": {
+    "offer": {
+      "batch_id": "e-screen-distlongpilot-20261221-01",
+      "distinct_structural": 12,
+      "files": [
+        {
+          "bytes": 38697,
+          "path": "screen.jsonl.gz",
+          "rows": 12,
+          "sha256": "b09fcf67ef53fa9007ae4dde27e45b4146b8a431a263d5b7b29d624d21214c9d",
+          "uncompressed_bytes": 108441,
+          "uncompressed_sha256": "f664df2671a7d227003156faf767fad44e0a7df473e1b10dd1c1f91871f23717"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "22790d250696f1e50d46153d532d3c694561f9f1",
+      "projection_sha256": "8bace71b63af021d715f73b7554d12bed49e4dfb247a06c8f77aff5937a4f3ee",
+      "roles": {
+        "proof_supervision": 12
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "6c7e8b9830d4f5e664bb31b131dbc68ee81f38883ce85923e243580b7112b068",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "c5d44cbf7d374133f7d034f59a19e7c61580b7cc81d167c64e1e198a902972f9",
+    "comparison": "8f2bfcf81d67618649e71e4395befa35a670f6c2e176e5a1bce3b8737bf27c1a",
+    "outcomes": {
+      "hold": 2,
+      "screen_negative": 10
+    },
+    "audit_families": 10,
+    "subset": "00737495f4dfca3710e4e8966040517ae769ee7f914abc97e305abf5cf40e87f",
+    "retained": 10,
+    "uses": []
+  },
+  "distlongb": {
+    "offer": {
+      "batch_id": "e-screen-distlongb-20261221-01",
+      "distinct_structural": 49,
+      "files": [
+        {
+          "bytes": 240129,
+          "path": "screen.jsonl.gz",
+          "rows": 49,
+          "sha256": "7a0910c0408fd1e3c84e1133f8e391c1aaecef698c94171bb09af54ae193b693",
+          "uncompressed_bytes": 557421,
+          "uncompressed_sha256": "83ff239f013aa2ca34b5e5b7f53f8173688b6ee5c1b7bb7bf38f18522017ce59"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "22790d250696f1e50d46153d532d3c694561f9f1",
+      "projection_sha256": "cc6b3cfe828316752012209572b4c945a77fe9f7acca5cc7d939f646dc7df702",
+      "roles": {
+        "proof_supervision": 49
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "leanprover/lean4": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"
+      },
+      "staging_sha256": "5955635b57bf417435872578aac86565ed7d084fb647fc27f7a93ce1066b912a",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "b643cae4733560207d231cd7756fedf18e1b7fdca5365f3f35794228112848bd",
+    "comparison": "ab6a6f3df18156be40d20494caa1ab84f0a9932280cb9a5944349a3c3d84b09e",
+    "outcomes": {
+      "hold": 6,
+      "screen_negative": 43
+    },
+    "audit_families": 43,
+    "subset": "8eec1db24baa62132038c19e74539fb19068a825969e19a787cc9c6311996a93",
+    "retained": 43,
+    "uses": []
+  }
+}

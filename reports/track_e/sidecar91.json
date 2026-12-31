@@ -1,0 +1,25 @@
+{
+  "packet": "d51e2627be6d83b87277f7f71db63776faaf899a71f0bb3cc57024efa33fab19",
+  "manifests": {
+    "e-evidence-20261222-classfieldmemoryrecovery-environment-01": {
+      "digest": "756f41ae0aa3949ee38ea4a8f1b98652137c1bd48350026a29d4017f482f5946"
+    }
+  },
+  "library": "94b7e8a8433eb5c9417449d3d233ac63c0424968384931de18f2e6687ca649f0",
+  "files": 130443,
+  "same_as_classfieldrecovery": {
+    "library_files": true,
+    "environment": true,
+    "compiler": true,
+    "build_plan": true,
+    "source_notices": true,
+    "native_import_closure": false,
+    "required_source_records": false,
+    "source_scope": false
+  },
+  "scope": 256,
+  "producer": "0dc5944",
+  "admitted": 0,
+  "uses": [],
+  "training_authorization": false
+}

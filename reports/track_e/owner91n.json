@@ -1,0 +1,20 @@
+{
+  "admitted": 0,
+  "affected": 153,
+  "dependency_rights_pending": true,
+  "files": {
+    "completed": 61
+  },
+  "key": "f8a2338ceea39e8e6e3377cef906065411ec449897b1fef847c88b30e5dbe3d2",
+  "matched": 156,
+  "outside_grant_modules": 245,
+  "paired": "2443425aad938474b6d404cee8019d2ee85b3a3a7e61930108c2855fabf8c447",
+  "project": "Nyll",
+  "receipt": "825f8cfb6878bf64de5b4befe4378c86325a800bfddbb2d9c56bf3102589c8df",
+  "release": false,
+  "submitted": 156,
+  "summary": "734eb6419eb6e8e304dc1799146015ed7e47b282f9a8c095d6aaf2e03a0b6972",
+  "training_authorization": false,
+  "uses": [],
+  "worker": "26b753b3b4e21b22966f47dd36279c68470a97bb86130da3c18f18047631d7bb"
+}

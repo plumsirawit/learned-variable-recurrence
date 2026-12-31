@@ -1,0 +1,68 @@
+{
+  "admitted": 0,
+  "projects": {
+    "ExactOverlaps": {
+      "pin": "c1a342bda0368403532677a02d01e3568e9ed3738e3837e2d886fec8bcf2853a",
+      "report": {
+        "admitted": 0,
+        "checksum_sidecars": 1,
+        "delta": "4dd73ca2bc53719246d6c9d80f5337f0e8ffc619d1b64ec588260d356d0cd5be",
+        "index": "ed312e17af96e6a33b1e404f09ccec4b28516a8c2045da30c9f781855fb50ae9",
+        "library": "c7f0c6a7a8cc2931da532e85816600126939497f63e830c83c240fb4d033fc20",
+        "license": "9826cc7b61d70e0bad7e938c5d1b049c29ece942368c325abe2d1def1afbdc0a",
+        "modules": 51,
+        "origin": "AxelHu/exact-overlaps",
+        "project": "ExactOverlaps",
+        "release": false,
+        "reviewed": 31,
+        "revision": "1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f",
+        "training_authorization": false,
+        "uses": []
+      }
+    },
+    "InfinitaryCombinatorics": {
+      "pin": "0b8a2b729280d548647599b2b686c6d0c1073f198f227a1b51224d79c6bd7e11",
+      "report": {
+        "admitted": 0,
+        "checksum_sidecars": 0,
+        "delta": null,
+        "index": "e7593e088c1a3931bbfd2346cbf9f3e8194364fcd1f69fa3b87e4241f36814b3",
+        "library": "1892a7dabd23d3796e90b9271f9ca3ce0d4d3291df75e2cfe43a0102d53e44c6",
+        "license": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "modules": 44,
+        "origin": "EgoFakeFantasy/InfinitaryCombinatorics",
+        "project": "InfinitaryCombinatorics",
+        "release": false,
+        "reviewed": 11,
+        "revision": "fc2c313e9355eb4aeb876129e1c1f827664c6bab",
+        "training_authorization": false,
+        "uses": []
+      }
+    },
+    "MathResearch": {
+      "pin": "658fff64fc1a6b00c358a243ca95d1d7b36ba10d41f133ebba3d6858f56e4302",
+      "report": {
+        "admitted": 0,
+        "checksum_sidecars": 5,
+        "delta": "a16a68cd0b5953d3fe56c7c97ee07ef643ecac185ae09c975781255652ce5257",
+        "index": "84096bc635fef3b214330bff53b1cc50708364819a10a0d53040337f05c9bf7c",
+        "library": "b7acd6363332b4b56835a788e42c4873a42e30962c8a4dd1553115803b41a6a9",
+        "license": "9826cc7b61d70e0bad7e938c5d1b049c29ece942368c325abe2d1def1afbdc0a",
+        "modules": 67,
+        "origin": "AxelHu/math-research",
+        "project": "MathResearch",
+        "release": false,
+        "reviewed": 62,
+        "revision": "9a368c2e113188b54c3838c9bd1d046d67a0ca92",
+        "training_authorization": false,
+        "uses": []
+      }
+    }
+  },
+  "release": false,
+  "review": "source and producer inventory only",
+  "software": "43fda52a23f84bccedcf9eb536feb799d25389641f35cbd6fc4b2feb3d0e9a9d",
+  "training_authorization": false,
+  "transfers": "35d4e065fff5beabd731c2725238f5edfff8d1d2138c35486fbba7d1c7b48ccf",
+  "uses": []
+}

@@ -1,0 +1,18 @@
+{
+  "admitted": 0,
+  "library": "20744f8762cd188436eeadb97a0af0da170f8de77ba37d85e41fb5d3648e96bd",
+  "manifests": {
+    "proof_supervision": "a37fddc0f0dca30e252c383a2924d77d29ba226963e12aa5d1de9129c3e1a076",
+    "source_lm": "f273c8807142bd228c9efa97264bee3f634efe3161e2a38f6fa561697aec2b5d"
+  },
+  "offered": 715,
+  "producer": "5e4fa08a9371b2507de44207307f29f29ccfd8b2",
+  "register": "d235f5b668aeadabcdd7e9981cbf8828178edade078f1ca082246dbfe62f8a1c",
+  "release": false,
+  "screen": "adb8921a25293f8692d14de04c21afd27f58580686f4808d5184caa5e26aad92",
+  "selected": 65,
+  "subset": "36f0e04c5292408a48296f3f2db49c748b93cfe96c2a499a5443aa25d0dd49ba",
+  "training_authorization": false,
+  "transport": "800c340678d7f6f63009ed16d808347b78d6a18864a78e134fc70ef5b5ed1a14",
+  "uses": []
+}

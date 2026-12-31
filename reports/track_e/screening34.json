@@ -1,0 +1,42 @@
+{
+  "geometrymemoryrecovery": {
+    "offer": {
+      "batch_id": "e-screen-geometrymemoryrecovery-20261222-01",
+      "distinct_structural": 715,
+      "files": [
+        {
+          "bytes": 8729066,
+          "path": "screen.jsonl.gz",
+          "rows": 715,
+          "sha256": "94b84587079950bca678e266a98580a2e1e3d0462e2963368ff15e7aa1066ce8",
+          "uncompressed_bytes": 16738557,
+          "uncompressed_sha256": "3cf15e576899615bae2cc7668b362c4ede867af1733b626585e648901647a348"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "980be401175bf38ee6bfc6d44325d207fefedb12",
+      "projection_sha256": "422a6dd907d75efb62ff9e86549b4d14cc4c81304300010ef3133c249c201f63",
+      "roles": {
+        "proof_supervision": 715
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "qinz1yang/differential-geometry": "260d78bde1734eea2c25ed8b015c254d680f481f"
+      },
+      "staging_sha256": "886ed156411d7ce7f8ac28b16e0fbc3609de69579cda60f0dd9457634d230b5d",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "f8d9e226b3c308eb01bd8c5ae7d94e911ab531ac10a4bc0d63d3ac2006819b68",
+    "comparison": "56fdc4b5a445df98b3a021cda5dbbff333530b7c437a516e20ab1806a9615b72",
+    "outcomes": {
+      "hold": 650,
+      "screen_negative": 65
+    },
+    "audit_families": 65,
+    "subset": "36f0e04c5292408a48296f3f2db49c748b93cfe96c2a499a5443aa25d0dd49ba",
+    "retained": 65,
+    "uses": []
+  }
+}

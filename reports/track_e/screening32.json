@@ -1,0 +1,42 @@
+{
+  "alphacentauripilot": {
+    "offer": {
+      "batch_id": "e-screen-alphacentauripilot-20261222-01",
+      "distinct_structural": 221,
+      "files": [
+        {
+          "bytes": 1197351,
+          "path": "screen.jsonl.gz",
+          "rows": 221,
+          "sha256": "85367a31650c03c91247d8ce3ae1ad0f24b4a6af3f8cf87b626bb9a8a06b4b7f",
+          "uncompressed_bytes": 2515551,
+          "uncompressed_sha256": "95e96f1eb1ac872751829463fb2135bcaddbf47dab4a719ac6697d127836443b"
+        }
+      ],
+      "kind": "digest_only",
+      "producer_commit": "88b2024718d94aa95b66581f3966e6bcec80cfd7",
+      "projection_sha256": "5784f8e5600dc801877282e116a52296e4e0fc6bc6dcc3dec6dcfbe33a8a0507",
+      "roles": {
+        "proof_supervision": 221
+      },
+      "schema": "zahedi-screen/2",
+      "screening_only": true,
+      "source_revisions": {
+        "FormalizedFormalLogic/AlphaCentauri": "639affd056abde0ec92b786abed50df1fcb1c377"
+      },
+      "staging_sha256": "d9e322f4cfa8645f929a11f4bd6db845de5536299a8db2c9d647b753eaddb5e0",
+      "training_authorization": false,
+      "uses": []
+    },
+    "manifest": "a1e5ba1905c859dff5d383233e05d7aad031d2d11397773a9f51f4eb41e6496a",
+    "comparison": "07d71533e6855bb031335fced4bc7736ddfc7c5d6c51b890392f0c16b0bb87e0",
+    "outcomes": {
+      "hold": 173,
+      "screen_negative": 48
+    },
+    "audit_families": 48,
+    "subset": "abc6479fc9348418381dee626a5a029e84694bae222251509ad8032c475ea60c",
+    "retained": 48,
+    "uses": []
+  }
+}
