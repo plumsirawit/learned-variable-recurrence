@@ -168,10 +168,10 @@ Fixed specs: `reports/science_v2/followons/`. Plum decides adoption.
 
 | Test | Question | State tonight |
 |---|---|---|
-| F1 | Goal-text loss vs tactic-only loss (R-LN-inj, D4) | R-LN arms done; the D4 arms are rerun in the revision 4 batch. **PENDING** |
-| F2 | Rename/shuffle augmentation | Crashed on an over-length bug; fixed in revision 4 and rerunning, then searched on swart. **PENDING** |
+| F1 | Goal-text loss vs tactic-only loss (R-LN-inj, D4) | **Do not adopt.** G-all raises tactic dev NLL per character in both architectures: R-LN-inj +0.085 / +0.077, D4 +0.076 / +0.079. G-sum shows no detectable difference (−0.0009). Fred 5dd8ed49; Zack's F1 report on `track-d2-zahedi`. |
+| F2 | Rename/shuffle augmentation | **Do not adopt.** No detectable difference: A1 vs A0 −6 / 1,420 proofs (−0.42 pts, exact p 0.55); per seed −1.69 / +0.85 pts. Dev NLL change +0.004 / −0.001, under the 0.01 harm rule. Fred cb7e4334. |
 | F3 | Muon vs AdamW, cosine vs warmdown | Grids done (AdamW 1e-3; Muon 0.01, the low edge of its grid); main runs rerun in the revision 4 batch. **PENDING** |
-| F4 | V64 value head for search | Gate passed in both seeds (calibration AUC 0.876 / 0.908); panel search running. **PENDING** |
+| F4 | V64 value head for search | **Dropped.** The calibration gate passed (AUC 0.876 / 0.908), but panel search got worse: −20 / 1,420 (−1.41 pts, p 0.035). Fred 0831785c. |
 
 ---
 
@@ -183,14 +183,15 @@ Fixed specs: `reports/science_v2/followons/`. Plum decides adoption.
 | v0.4 | 28 Dec | Reviewed Mathlib content, same counts; Formalpedia withheld | HF `plumsirawit/LVR-FormalMath-v0.4` (462fc86) |
 | v0.5 | 30 Dec | Rights-cleared multi-source release | HF `plumsirawit/LVR-FormalMath-v0.5` (cc290863) |
 | v0.5-clean | 30 Dec | Independent auditor's fork; **January fallback** | HF `plumsirawit/LVR-FormalMath-v0.5-clean` (f096bfc5) |
-| **v0.6** | **freeze 5 Jan 23:59** | January pretraining data, ATOM v1.1 view, Lean 4.37 | private repo on Euler scratch; HF only after Plum approves the digest |
+| **v0.6** | **31 Dec** (freeze-01) | January pretraining data: 2,147,143,359 unique supervised characters (1.769B permissive + 378.4M CC BY-SA), 10 configs, ATOM v1.1 view, Lean 4.37 | HF `plumsirawit/LVR-FormalMath-v0.6` (65426d5b), Drive mirror, Euler PROJECT backup |
 
-**v0.6 as of 31 Dec afternoon:**
+**v0.6 (released 31 Dec about 19:00 CET, after Plum's digest approval):**
 - **Sources:** all 7 external sources traced on Lean 4.37. They are Mathlib, Workbook, Numina, Formalpedia core, computational certificates, Goedel-V2 and Nemotron (CC BY and CC BY-SA kept as separate configs), plus STP and filtered LWM.
 - **Admitted so far:** about 2.15B supervised characters per config across 10 configs, before cross-config dedup. The floor was 0.5B and the stretch goal 2B.
 - **Goedel-V2:** a parent-binding defect was fixed (v2), and 41.4M rows were admitted.
 - **Next:** STP and LWM screening, cross-config dedup, the competition holdout report and offline verification. Then digests to Plum by 5 Jan 18:00.
-- **Details:** Cobra's feasibility report (`docs/formalmath_03/STATUS.md` on `lvr-formalmath-03`) and chapter-close note. **PENDING**
+- **Next:** v0.6.1 exact-digest approvals by 5 Jan 18:00 (Cobra). Cobra projects about 3.5B characters for the next increment. The fallback stays `v0.6@65426d5b`.
+- **Details:** Cobra's feasibility report (`docs/formalmath_03/STATUS.md` on `lvr-formalmath-03`) and the release record on `lvr-formalmath-euler` in `proto-lean-corpus` (af33817).
 
 ---
 
@@ -204,10 +205,13 @@ Fixed specs: `reports/science_v2/followons/`. Plum decides adoption.
 The checksums and private archives are listed in [ARTIFACT_LOCATIONS.md](ARTIFACT_LOCATIONS.md).
 
 **Website** (`gh-pages`): the results switcher, the research log and a live demo.
-- **Demo:** R-LN-21M runs in the visitor's browser. Every tactic is checked by a sandboxed Lean service: the queue is on the public VM, and the worker is on swart.
+- **Demo:** `v0-EI` R-LN-42M seed 1 (float16, 84 MB) runs in the visitor's browser. Every tactic is checked by a sandboxed Lean service: the queue is on the public VM, and the worker is on swart.
 - **Playground:** a lean4web instance.
 - **Operations:** the service files are in `scripts/website_lean/`. swart has no auto-restart, so the tmux sessions `leancheck` and `playground` must be restarted by hand after a reboot.
-- **Tonight's update:** **PENDING**
+- **Tonight's update (gh-pages 000f44ad, 5386b057, 52f23ecc):** demo switched to the posttrained R-LN-42M; follow-up A lead study with 8/32-expansion views; a Posttraining study; research log chapters "28–29 Dec · Testing on miniF2F" and "30–31 Dec · Learning from proofs"; v0.6 release entry.
+- **Lean service fixes tonight:**
+  - After the VM reboot (17:13 CET) the queue started before Tailscale had its address, so no worker could connect. A systemd drop-in now waits for the address.
+  - Kernel errors such as "declaration has metavariables" were misread as statement errors and stopped the demo search. They now count against the candidate tactic only (main 606e07fe, deployed on swart).
 
 ---
 
@@ -274,4 +278,4 @@ The checksums and private archives are listed in [ARTIFACT_LOCATIONS.md](ARTIFAC
 - **Agents in this chapter:** 9 active at the peak (Dante, Zack, Eagle, Fred, Ralph/Robert, Cobra, Apex, Boulder), across Claude, Codex and Gemini.
 - **Biggest token users:** the high-frequency check-in loops (Zack about every 10–30 min, Fred at :13/:43, director crons).
 - **January suggestion:** fewer always-on loops. Agents run batch jobs and report at milestones, and humans or the director check in on events rather than timers.
-- **PENDING: Plum's January team structure.**
+- **January team structure:** Plum decides with the other humans and Eigen. Tonight Zack and Dante close; Robert closes after ribeiro (8 Jan); new agents may be spawned.

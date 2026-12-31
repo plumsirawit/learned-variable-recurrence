@@ -35,8 +35,9 @@ This handoff creates no new permissions. All owner decisions, standing rules and
 - **Posttraining (Robert, `B2_ei_atomrep`):** +3.96 pts on Valid and +3.28 on Test, all 6/6 models. Released as `LVR-Prover-v0-EI`.
 - **F-series (zahedi rev 4 plus swart):**
   - **F4** (V64 value head): dropped (−1.41 pts, p 0.035).
-  - **F1** (goal-text loss) on R-LN-inj: G-all hurts and G-sum shows no difference.
-  - **F1 D4, F2, F3:** **FILL AT ~22:30**, from Fred's analyses.
+  - **F1** (goal-text loss): do not adopt. G-all hurts on both R-LN-inj (+0.085 / +0.077 dev NLL per char) and D4 (+0.076 / +0.079); G-sum shows no detectable difference (Fred 5dd8ed49).
+  - **F2** (rename/shuffle augmentation): do not adopt. −6 / 1,420 proofs (p 0.55); seeds −1.69 / +0.85 pts (Fred cb7e4334).
+  - **F3** (Muon vs AdamW, cosine vs warmdown): **FILL**, Fred's verdict script is pinned (6b7dbd6e); waiting on Zack's F3 aggregates.
 - **Earlier this chapter (all closed):**
   - C1: null (+5, p 0.30).
   - C1b: null.
@@ -104,7 +105,7 @@ This handoff creates no new permissions. All owner decisions, standing rules and
 2. **Eagle's January runner prep note.** This is the main schedule risk (Eagle chapter close §4, dd1f0696): 4 prep days before a fixed 6 Jan start.
    - The runner can be built size-agnostic from 1 Jan: DDP on 8 × 2 RTX 4090, bf16 autocast with fp32 master weights and no GradScaler, v0.6 parquet loader with √-family weights and explicit source shares, last-3 checkpoint averaging, and saving the final optimizer state (needed by §B adaptation 1).
    - Sizes plug in once the spec is fixed.
-   - I have not sent Eagle a prep note; that is Eigen's first act.
+   - I have not sent Eagle a prep note; that is Eigen's first act. Plum confirmed at 22:40 on 31 Dec that the definite January recipe is passed to Eigen to work out in detail, so the prep note follows from that discussion.
 
 ---
 
@@ -175,7 +176,7 @@ None of these depend on the laptop.
 - **Lean pin:** all new work from 1 Jan uses Lean 4.37.0-rc2 / Mathlib 0c200c9b. In-flight work is exempt. Don't compare v1 and v2 driver counts directly.
 - **Evaluation:** score January models at ≥ 32 expansions, report the 8/16/32 curve, cold-verify, and keep miniF2F Test sealed except under the release protocol.
 - **JANUARY_FOLLOWUPS** (`science_v2/followons/JANUARY_FOLLOWUPS.md`):
-  1. D4 completion: run tonight in rev 4. **FILL**.
+  1. D4 completion: done tonight in rev 4 (F1 D4 arms and F3 D4 pair finished).
   2. Pilot A (negative-aware loss): approved, swart, after F1–F4. It now falls under the 4.37 pin, and Eigen decides when.
   3. P-r̄12 at r = 8: not recommended.
   4. Muon lr grid extension: only if F3 makes it relevant. **FILL**.
