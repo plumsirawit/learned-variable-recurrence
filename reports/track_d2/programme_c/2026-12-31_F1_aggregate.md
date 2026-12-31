@@ -1,6 +1,6 @@
 # F1 · Goal loss at 5M · Zahedi
 
-31 December 2026 · Revision 3 · Development results only. All six R-LN-inj runs completed 30,000 steps at batch size 64 with bf16 on L40S. All six depth sweeps completed. The F1 CPU limit stopped all four D4 runs at 14:48 CET. No retries.
+31 December 2026 · Revisions 3 and 4 · Development results only. All ten runs completed 30,000 steps at batch size 64 with bf16 on L40S. Revision 3 completed six R-LN-inj runs and their depth sweeps. The approved revision 4 invocation completed the four D4 runs after the revision 3 CPU stop. G-all had higher tactic-only development NLL than B on both seeds for both architectures.
 
 ## R-LN-inj endpoints
 
@@ -41,9 +41,27 @@ Each column reports development NLL at the indicated recurrence depth. Depths 12
 | G-sum | 1 | 0.630822 | 0.591053 | 0.587302 | 0.588593 | 0.592046 | 0.593729 | 0.594587 | 0.594696 |
 | G-sum | 2 | 0.627957 | 0.591824 | 0.58839 | 0.589947 | 0.5934 | 0.595013 | 0.595848 | 0.596028 |
 
-## D4 · CPU limit
+## D4 · Revision 4 endpoints and curves
 
-No D4 run produced a final result. The last logged evaluation is a progress marker only. Both D4 B baselines required for the shared F3 AdamW cosine comparison are unavailable.
+The D4 comparison uses the trainer's 30,000-step evaluation. All 24 evaluations were finite with zero skipped steps. Differences use the displayed four-decimal NLLs. The two B runs also provide F3's AdamW cosine baselines.
+
+| Arm | Seed | NLL at 30k | Difference vs B | Exact match | Tactic positions | Goal positions | Train seconds |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| B | 1 | 0.6207 | +0.0000 | 5% | 2885 | 0 | 3845 |
+| B | 2 | 0.6162 | +0.0000 | 5% | 3262 | 0 | 3844 |
+| G-all | 1 | 0.6962 | +0.0755 | 3% | 2885 | 24543 | 3803 |
+| G-all | 2 | 0.6953 | +0.0791 | 4% | 3262 | 21042 | 3805 |
+
+| Arm | Seed | 5k | 10k | 15k | 20k | 25k | 30k |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| B | 1 | 0.7849 | 0.7089 | 0.6662 | 0.6401 | 0.6242 | 0.6207 |
+| B | 2 | 0.7870 | 0.7029 | 0.6581 | 0.6325 | 0.6202 | 0.6162 |
+| G-all | 1 | 0.8073 | 0.7534 | 0.7262 | 0.7077 | 0.6973 | 0.6962 |
+| G-all | 2 | 0.8108 | 0.7552 | 0.7287 | 0.7124 | 0.7008 | 0.6953 |
+
+## D4 · Revision 3 interrupted attempts
+
+The F1 CPU limit stopped the original attempts at 14:48 CET. The last logged steps below document partial progress only. The revision 4 results above exclude these evaluations.
 
 | Arm | Seed | Last logged step |
 | --- | --- | --- |
@@ -54,4 +72,4 @@ No D4 run produced a final result. The last logged evaluation is a progress mark
 
 ## Cost
 
-F1 used 14.95 core-hours and 8.21 card-hours, including interrupted work and sweeps. The monitor counted one core per active slot and the union of occupied intervals on each card. Individual training times overlap.
+F1 used 19.21 of 21 core-hours and 10.34 of 12 card-hours across both invocations, including interrupted work and sweeps. Revision 3 accounted for 14.95 core-hours and 8.21 card-hours. The monitor counted one core per active slot and the union of occupied intervals on each card. Individual training times overlap.
