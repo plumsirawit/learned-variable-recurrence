@@ -2,13 +2,13 @@
  {
   "label": "miniF2F",
   "tag": "miniF2F · Pretrained provers · Programme C",
-  "title": "The smallest recurrent model proved as many as any",
-  "body": "We pretrained six architectures, each with two seeds, on the same Mathlib proofs. Each model searched all 488 miniF2F problems twice. R-LN-21M applies two shared blocks three times. With half the parameters of any other model, it verified 18.4% of Valid and 18.8% of Test, the highest rate on both panels. On Test, each recurrent model beat the dense model of equal compute, by 2.7 and 3.9 points. A paired test on the same problems confirmed the larger gap: at both search seeds, R-LN-42M verified more Test problems than D8-84M (87 vs 67 and 83 vs 65 of 488 searches; exact McNemar test, Holm-adjusted p = 0.024 and 0.060).",
-  "caution": "The result is not conclusive. On Valid, every gap between architectures stayed under one point, so the Test pattern may be noise. The smaller pair, R-LN-21M against D8-42M, separated at only one Test seed (one-sided p = 0.046), and no pair separated on Valid. The training data was not screened against miniF2F, so the scores are descriptive. The 84M dense model had the lowest training loss and the fewest Test proofs.",
-  "url": "https://github.com/plumsirawit/learned-variable-recurrence/blob/413c248a95bb7b407880db377dece318d579dba131cfa271b9094bc2e2b6ad33/reports/science_v2/programme_c/minif2f_pretrained_report.md",
-  "control": "Search seed",
-  "metric": "Verified proofs (%) of 244 problems, eight expansions",
-  "notes": "Orange bars are the recurrent models. Each bar averages two training seeds, and Both also averages the two search seeds: 976 searches per bar. Lean checked every proof afresh in the full file. R-LN models run one block, two shared blocks three times, then one block: eight block passes, as in D8. D4 has four wider blocks, and G4 adds a structure mask to D4. M is the parameter count.",
+  "title": "The smallest recurrent model led at every search budget",
+  "body": "We pretrained six architectures, each with two seeds, on the same Mathlib proofs, and searched all 488 miniF2F problems with two search seeds. R-LN-21M applies two shared blocks three times. With half the parameters of any other model, it had the highest verified rate at eight expansions, 18.4% of Valid and 18.8% of Test, and at 32 expansions, 27.9% and 27.4%. Each doubling of the search budget added about four points. At 32 expansions, R-LN-21M beat the 42M dense model of equal compute on Test at each search seed separately (+4.5 and +5.3 points; exact McNemar p = 0.014 and 0.0016) and on Valid (+2.9 points, p = 0.015).",
+  "caution": "The recurrent models did not reliably beat a shallower dense model of the same size: R-LN-42M against D4-42M differed by +4.1, +0.4 and +1.0 points across three blocks. The tests are descriptive, with 15 contrasts per block, the same 244 problems within each panel and one pair of training seeds per architecture, and the training data was not screened against miniF2F. Some searches at eight expansions closed falsely in our Lean driver and count as misses; counting every such dense-model case as a solve still leaves R-LN-21M ahead on Test by at least 2.9 points.",
+  "url": "https://github.com/plumsirawit/learned-variable-recurrence/blob/67c78ff70938afe999604824ede92a4040c1042a5705a6f09ac16a85b4a6d331/reports/science_v2/programme_c/followup_A_test_summary.md",
+  "control": "Search budget",
+  "metric": "Verified proofs (%) of 244 problems, both search seeds",
+  "notes": "Orange bars are the recurrent models. Each bar averages two training seeds and two search seeds: 976 searches per bar. The 16- and 32-expansion runs re-ran every search left unsolved at eight, with the same seeds, decoder and harness. Lean checked every proof afresh in the full file. R-LN models run one block, two shared blocks three times, then one block: eight block passes, as in D8. D4 has four wider blocks, and G4 adds a structure mask to D4. M is the parameter count.",
   "series": [
    "miniF2F Valid",
    "miniF2F Test"
@@ -21,11 +21,11 @@
    "D4-42M",
    "G4-42M"
   ],
-  "max": 25,
+  "max": 30,
   "unit": "%",
   "variants": [
    {
-    "name": "Both",
+    "name": "8 expansions",
     "values": [
      [
       18.4,
@@ -46,50 +46,87 @@
     ]
    },
    {
-    "name": "41",
+    "name": "32 expansions",
     "values": [
      [
-      17.8,
-      17.8,
-      16.4,
-      15.4,
-      17.4,
-      16.6
+      27.9,
+      25.0,
+      26.3,
+      23.5,
+      25.3,
+      24.4
      ],
      [
-      19.3,
-      16.2,
-      17.8,
-      13.7,
-      15.0,
-      16.4
-     ]
-    ]
-   },
-   {
-    "name": "42",
-    "values": [
-     [
-      19.1,
-      17.6,
-      17.2,
-      17.0,
-      16.6,
-      17.0
-     ],
-     [
-      18.2,
-      16.0,
-      17.0,
-      13.3,
-      16.2,
-      15.0
+      27.4,
+      22.4,
+      25.2,
+      21.9,
+      23.0,
+      23.6
      ]
     ]
    }
   ],
   "accent": [
    "R-LN-21M",
+   "R-LN-42M"
+  ],
+  "decimals": 1
+ },
+ {
+  "label": "Posttraining",
+  "tag": "miniF2F · Posttrained provers · LVR-Prover-v0-EI",
+  "title": "Training on its own verified proofs lifted every model",
+  "body": "We posttrained six of the pretrained models for 512 updates, about two minutes each. Each batch mixes 16 proof steps the model found itself and Lean verified with 48 single-step human examples. The recipe was chosen on held-out Mathlib theorems, never on miniF2F. All six models improved on both panels: from 18.2% to 22.1% of Valid (+4.0 points, 95% interval +2.4 to +5.7) and from 18.4% to 21.7% of Test (+3.3 points, +1.8 to +4.9). R-LN-42M gained most and reached the highest rates, 23.6% of Valid and 24.2% of Test. Search also ran about 30% faster.",
+  "caution": "These runs use one search seed at eight expansions on Lean 4.37, so they are not comparable with the pretrained study, which used Lean 4.24 and two seeds. Part of the gain comes from the cleaner single-step replay data alone. In a later check of R-LN-42M on 256 held-out theorems at 32 expansions, the posttrained model led its parent by 2.3 points, and twice as many updates on human single steps alone matched it.",
+  "url": "https://github.com/plumsirawit/learned-variable-recurrence/blob/fe0c336a93361ddd97dc699b8d3663c0f978da00081bdaebd2c514ef8fb31e54/reports/robert/DEC31_POSTTRAIN.md",
+  "control": "miniF2F panel",
+  "metric": "Verified proofs (%) of 244 problems, eight expansions",
+  "notes": "Each bar averages two training seeds: 488 searches per bar, search seed 41. Lean 4.37.0-rc2 with Mathlib 0c200c9 checked every proof afresh in the full file. Orange marks the recurrent model.",
+  "series": [
+   "Pretrained",
+   "Posttrained"
+  ],
+  "names": [
+   "R-LN-42M",
+   "D8-42M",
+   "D8-84M"
+  ],
+  "max": 30,
+  "unit": "%",
+  "variants": [
+   {
+    "name": "Valid",
+    "values": [
+     [
+      18.2,
+      19.5,
+      16.8
+     ],
+     [
+      23.6,
+      23.0,
+      19.9
+     ]
+    ]
+   },
+   {
+    "name": "Test",
+    "values": [
+     [
+      20.7,
+      18.6,
+      15.8
+     ],
+     [
+      24.2,
+      21.5,
+      19.3
+     ]
+    ]
+   }
+  ],
+  "accent": [
    "R-LN-42M"
   ],
   "decimals": 1

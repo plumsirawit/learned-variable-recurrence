@@ -1,4 +1,4 @@
-// Runs LVR-Prover's R-LN-21M policy off the main thread.
+// Runs LVR-Prover's R-LN-42M policy (LVR-Prover-v0-EI, seed 1) off the main thread.
 import { LVRModel } from './lvr-model.js';
 
 let model, current = 0;
@@ -11,18 +11,20 @@ function rng(seed) { // mulberry32
 const view = samples => samples.map(s => ({ text: s.out.join(''), logprob: s.logprob, done: s.done }));
 
 async function load(base) {
-  const man = await (await fetch(base + 'rln21m-s1.json')).json();
-  const res = await fetch(base + 'rln21m-s1.f16.bin');
-  if (!res.ok) throw new Error(`weights: HTTP ${res.status}`);
+  const man = await (await fetch(base + 'rln42m-ei-s1.json')).json();
   const total = man.tensors.reduce((s, t) => s + t.size, 0) * 2, bytes = new Uint8Array(total);
-  const reader = res.body.getReader();
   let got = 0, last = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (got + value.length > total) throw new Error('weights: file larger than the manifest says');
-    bytes.set(value, got); got += value.length;
-    if (got - last > total / 100) { last = got; postMessage({ type: 'progress', got, total }); }
+  for (const file of man.files) { // the weights are split into parts below 50 MB, read in order
+    const res = await fetch(base + file);
+    if (!res.ok) throw new Error(`weights: HTTP ${res.status}`);
+    const reader = res.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (got + value.length > total) throw new Error('weights: files larger than the manifest says');
+      bytes.set(value, got); got += value.length;
+      if (got - last > total / 100) { last = got; postMessage({ type: 'progress', got, total }); }
+    }
   }
   if (got !== total) throw new Error(`weights: expected ${total} bytes, got ${got}`);
   postMessage({ type: 'progress', got, total, checking: true });

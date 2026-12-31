@@ -1,4 +1,4 @@
-// Section 3: best-first proof search, run live. R-LN-21M proposes tactics in the visitor's browser, and a sandboxed
+// Section 3: best-first proof search, run live. R-LN-42M (LVR-Prover-v0-EI) proposes tactics in the visitor's browser, and a sandboxed
 // Lean checker on our server checks them. The loop mirrors scripts/m4_search.py (S3): priority = cumulative
 // log-probability, k = 8 samples per expansion at temperature 1 (deduplicated), 8 expansions, an expanded state is
 // pushed back with cost + 2, candidates containing sorry, admit or native_decide are never sent to Lean, and states
@@ -358,7 +358,7 @@ function stop() {
 function setButton() {
   const b = $('ask');
   b.disabled = status === 'loading';
-  b.textContent = status === 'idle' || status === 'failed' ? 'Load the model and search · 43 MB'
+  b.textContent = status === 'idle' || status === 'failed' ? 'Load the model and search · 84 MB'
     : status === 'loading' ? 'Loading…' : status === 'busy' ? 'Stop' : status === 'paused' ? 'Next expansion →'
     : ex?.search ? 'Search again' : 'Run the search';
   const st = $('stop'); if (st) st.hidden = status !== 'paused';
@@ -402,7 +402,7 @@ function setupCustom() {
   box.addEventListener('input', changed);
   attachLeanInput(box, base + 'abbreviations.json', changed).then(f => { flushInput = f; }).catch(() => {});
   box.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && status !== 'busy') { e.preventDefault(); onAsk(); } });
-  fetch(base + 'rln21m-s1.json').then(r => r.json()).then(m => { alphabet = new Set(m.vocab.slice(4)); checkAlphabet(); }).catch(() => {});
+  fetch(base + 'rln42m-ei-s1.json').then(r => r.json()).then(m => { alphabet = new Set(m.vocab.slice(4)); checkAlphabet(); }).catch(() => {});
 }
 
 function init(d) {
