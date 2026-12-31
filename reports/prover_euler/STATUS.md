@@ -2,6 +2,85 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-31 12:05 CET · Check-in 62: training-depth ablation COMPLETE (spec + A1–A6, Addendum 1, Amendment 2)
+
+**Runs.** All 27 planned runs completed: 14 arms in seed 1, and 13 in seed 2 with **P-r̄32 s2 dropped** under the spec's cap rule.
+- **Every run: fp16 autocast + GradScaler (Amendment 2), on RTX 2080 Ti**, with the trainer's micro-batching at `apps_per_mb` 4 (accumulation parity in check-in 53).
+- **No A2 stops** (0 non-finite, 0 > 2× reference), **no lrhalf reruns, no TBPTT**.
+- **A4 (P-r̄100) not triggered:** P-r̄32 s1 does not beat P-r̄12 (0.5918 vs 0.5822), and its argmin is 24.
+- **Spec §6 parity:** the 2×2 INJ s1 checkpoint re-measured with the extended r list (bf16, RTX 4090) matches the 2×2 report **exactly at every shared r**, 1–16, including r = 3 = 0.5903624735476388.
+
+**Per arm and seed** (dev NLL nats/char on the 2,000-example dev subsample; best over r ∈ {1,2,3,4,6,8,12,16,24,32,48,64}; FLOP multiple = (2 + 2r)/8 relative to r = 3; agree = greedy agreement r̄ vs 2r̄ on 200 dev goals):
+
+| arm | NLL at r̄ (s1 / s2) | best NLL (s1 / s2) | argmin r | FLOP × at argmin | rel. step at r = 64 | agree r̄ vs 2r̄ |
+|---|---|---|---|---|---|---|
+| P1 | 0.6183 / 0.6154 | same | 1 / 1 | 0.50 | 0.037 / 0.053 | 0.00 / 0.00 |
+| P2 | 0.5988 / 0.5971 | same | 2 / 2 | 0.75 | ≈0 | 0.44 / 0.37 |
+| **R3 (fp16)** | 0.5898 / 0.5918 | same | 3 / 3 | 1.00 | ≈0 | 0.43 / 0.51 |
+| P6 | 0.5850 / 0.5837 | same | 6 / 6 | 1.75 | 0.0002 | 0.63 / 0.71 |
+| **P12** | 0.5824 / 0.5839 | **0.5822 / 0.5838** | 8 / 8 | 2.25 | 0.0007 / 0.0010 | 0.85 / 0.90 |
+| P32 (s1 only) | 0.5918 | 0.5918 | 24 | 6.25 | 0.0008 | 0.985 |
+| F1 | 0.6246 / 0.6242 | same | 1 / 1 | 0.50 | 0.083 / 0.089 | 0.00 / 0.00 |
+| F2 | 0.5933 / 0.5886 | same | 2 / 2 | 0.75 | ≈0 | 0.40 / 0.44 |
+| F6 | 0.6078 / 0.6031 | same | 6 / 6 | 1.75 | 0.0003 | 0.66 / 0.68 |
+| F12 | 0.6418 / 0.6442 | same | 12 / 12 | 3.25 | 0.0007 / 0.0015 | 0.83 / 0.83 |
+| F32 | 0.7938 / 0.8305 | 0.7938 / 0.8304 | 32 / 64 | 8.25 / 16.25 | ≈0 | 0.99 / 0.97 |
+| D4-30k | 0.6219 / 0.6145 | — | — | — | — | — |
+| D8-30k | 0.6046 / 0.6127 | — | — | — | — | — |
+| D4-60k | 0.6307 / 0.6278 | — | — | — | — | — |
+
+**A1, best intermediate NLL at r̄:**
+- the final checkpoint for every R-LN P arm, and for F2–F32;
+- earlier for F1 (0.6142 at 40k / 0.6140 at 50k), D8-30k (0.6009 / 0.6079 at 25k) and D4-60k (0.6220 at 40k / 0.6166 at 50k), i.e. late overfitting in the long or deep-dense runs.
+- Using those best intermediates does not change any readout below.
+
+**Readouts (spec §5, stated before data; reference R3 is the fp16 r̄ = 3 retrain, best 0.5898 / 0.5918):**
+- **"Depth training helps, iso-param": PASSES, via P-r̄12.**
+  - Best NLL is below R3's by **0.0076 (s1) and 0.0080 (s2)**, over 10× the Pilot D seed spread of about 0.0007, with **argmin r = 8 ≥ 4** in both seeds.
+  - P-r̄6 passes in s2 only (by 0.0081), and misses in s1 (by 0.0048 < 0.005).
+  - P-r̄32 (s1 only) is 0.0020 *worse* than R3. It cannot pass a both-seed rule.
+  - **Inference cost of the gain:** P-r̄12 at its argmin r = 8 is **2.25× the r = 3 forward FLOPs**. Per the spec, that later has to beat spending 2.25× compute on more search.
+- **"Depth training helps, iso-FLOP": does not pass.**
+  - Every F arm with r̄ ≥ 6 is worse than both R3 and the best dense iso-FLOP reference: F6 0.6078 / 0.6031, F12 0.6418 / 0.6442, F32 0.79 / 0.83.
+  - The best dense reference is D8-30k, at 0.6046 / 0.6127.
+  - At fixed training FLOPs, deeper training means fewer steps, and the loss from fewer steps outweighs the depth gain at 5M.
+- **"Shallow is enough": does not pass.**
+  - P1/P2 are 0.0285 / 0.0236 and 0.0090 / 0.0053 above R3.
+  - F2 is mixed: 0.0035 above R3 in s1, and 0.0032 *below* in s2. Neither is within 0.002.
+- **Curves:** best NLL against r̄ is U-shaped. In P it falls from r̄ 1 to a minimum at r̄ 12 and rises at 32. In F it is minimal at r̄ 2–3 and degrades steeply beyond.
+
+**A6 (GPU-h, wall, throughput; all RTX 2080 Ti, fp16):**
+- Each job had one GPU, so GPU-h = wall.
+  - P1 1.53 / 1.52, P2 2.43 / 2.10, R3 3.10 / 2.68, P6 4.15 / 4.11, P12 6.73 / 6.76, P32 16.20;
+  - F1 2.88 / 2.85, F2 2.73 / 2.76, F6 2.46 / 2.53, F12 2.39 / 2.34, F32 2.86 / 2.83;
+  - D4-30k 1.39 / 1.37, D8-30k 2.47 / 2.48, D4-60k 2.74 / 2.64.
+- **Training throughput:** real tokens/s (64 random rows per step × 372.6 mean tokens per row):
+  - about 141–151k for D4, P1 and F1;
+  - about 69–80k for R3 and D8;
+  - about 51k for r̄ = 6;
+  - about 31k for r̄ = 12;
+  - about 12–13k for r̄ = 32.
+  - The s/step data per arm is in the archive. For reference, the fp16 RTX 3090 smoke ran at about 0.195 s/step at r̄ = 3.
+
+**Ledger** (since the ablation's ledger start; smokes, parity and analysis included):
+- **91.9 GPU-h of the 100 cap**;
+- **93.7 core-h consumed** (TotalCPU of the batch steps, the basis of every earlier ledger) against the 160 cap. On the allocated basis (4 cores per GPU job) it is 367.5 core-h.
+- Nothing charged to January.
+
+**Archive:** `train_depth_ablation_20261231.tar` in the project area, holding the 27 runs (A1 checkpoints every 5k plus final), sweeps, analysis, parity and logs, with inner SHA256SUMS and an outer `.sha256`. - **Size 4,278,446,080 B; SHA-256 `e4a4db467c22fffd37e5af50643318ba58e0d68e6d351f3787f15b8328b6a286`.**
+- Read-back: the outer sha256 matches, and the inner SHA256SUMS lists 468 files, all OK.
+- Copied to Drive `lvr-prover-artifacts/`; `rclone check --one-way` found 0 differences (2 files matching).
+
+**Ablation parked.** No ablation jobs are queued or running, and there is no cron and no idle allocation. Run scratch is kept until the archive is acknowledged.
+
+**Next item (Dante, after check-in 61):** diagnosis of the dev-panel verification failures, **CPU only** (16 CPU, 3 h cap, no GPU), submitted 12:05.
+- For every solved-but-not-verified proof from the 25 re-baseline cells, it re-checks four variants:
+  - the cold `_verify` replica;
+  - the module-mode target;
+  - the same file with the driver body imported, which tests the driver-session vs cold name-resolution gap (bundle check-in 603);
+  - a fresh-driver replay of the found tactics.
+- It reports aggregate first-error categories only. No scoring rule changes; any proposed fix comes to Dante first.
+
 ## 2026-12-31 05:15 CET · Check-in 61: 4.37 re-baseline done (12 checkpoints × miniF2F Valid + dev panel), port parity passed
 
 All 25 cells ran on RTX 4090, 31 Dec 03:17–03:47. They started much earlier than the queue estimate.
