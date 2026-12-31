@@ -4,6 +4,22 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2026-12-31 17:30 CET · Study 1 Wave 1 complete, Wave 2 launched, chapter-close note pushed
+
+**Summary:** Completed Study 1 Wave 1 (`R-LN-42M s1` Lean 4.37 + driver v2 `panel_256` `B = 32` baselines, `2.23 GPU-h`, `0` integrity faults), launched Study 1 Wave 2 (`acq_2048` `B = 32` `div` on-policy v2 collection with `--trace-all --log-fail` on `P0` and `A_atom`), and pushed the 28–31 Dec chapter-close handoff note ([`CHAPTER_CLOSE_2026-12-31.md`](CHAPTER_CLOSE_2026-12-31.md)).
+
+- **Study 1 Wave 1 results (`panel_256`, Lean 4.37 + driver v2, `B = 32`, `R-LN-42M s1`):**
+  - `P0` parent (`r_test = 3`, `25.9 min`): `@8 = 65`, `@16 = 80`, `@32 = 90/256` (`fcls = 1`, `multi = 25`, `div = 5.185`, `acc = 17.95%`).
+  - `R0_512` pure `ATOM` replay (`17.4 min`, `ΔNLL_ATOM = −0.0174`): `@8 = 79` (`+5.47 pp`, `p = 0.0013`), `@16 = 87`, `@32 = 92/256` (`+0.78 pp`, `p = 0.79`, `fcls = 2`, `div = 6.895`, `acc = 22.13%`).
+  - `B2_dec31` locked Dec 31 EI (`18.5 min`): `@8 = 81` (`+6.25 pp`, `p = 0.0015`), `@16 = 89`, `@32 = 96/256` (`+2.34 pp`, `+10/−4`, `fcls = 1`, `div = 6.884`, `no_mv = 0`).
+  - `A_atom_1024` synthetic `ATOM`-adapted parent (`16.3 min`, `ΔNLL_ATOM = −0.0182`): `@8 = 77` (`+4.69 pp`), `@16 = 87`, `@32 = 96/256` (`+2.34 pp`, `+12/−6`, `fcls = 0`, `multi = 36`, `div = 7.018`, `acc = 22.64%`).
+  - `P0` zero-shot at `r_test = 6` (`47.5 min`, `16` shards): `@8 = 57`, `@16 = 70`, `@32 = 72/256` (`−7.03 pp`, `p = 0.00012`, `no_mv = 16`).
+- **Key scientific insight:** Pure `ATOM` replay (`R0_512`) delivers a big speed/diversity jump at `B = 8` (`+5.47 pp`), but `P0` nearly catches up at `B = 32` (`90` vs `92`), while `1,024u` pure `ATOM` replay (`A_atom_1024`) saturates `ATOM` NLL and matches off-policy `B2_dec31` (`96/256` at `B = 32`). This validates both scoring at `B = 32` and testing every Phase 2 EI/RL candidate from `A_atom_1024` (not just raw `P0`) to isolate genuine proving lift for January's `ATOM v1.1` parents. False closes under v2 fell to `5/451` (`1.1%`, down from `19–24%` on v1).
+- **Compute:** `2.23 GPU-h` (~`40` CPU core-h) for Study 1 Wave 1 (`10.54 GPU-h` cumulative across 31 Dec).
+- **Active now:** Study 1 Wave 2 (`acq_2048` `B = 32` `div cap = 2` on-policy v2 collection with `--trace-all --log-fail` on `R-LN-42M s1 P0` then `A_atom_1024`, est. `~4–4.5 h`), followed by Round 1–2 on-policy EI + simplification fits and `panel_256` `B = 32` evaluations.
+
+---
+
 ## 2026-12-31 15:12 CET · Study 0 PASS (driver v2 verified); launching Study 1 Wave 1
 
 **Summary:** Received and verified Eagle's relayed driver body v2 (`sha256` `e7ca8fc10b8d32956d9a5400ac4a01c1502d7e2eb9e0973fb23d36962ed3705d`, `SHA256SUMS` 2/2 OK; kept strictly outside Git). Study 0 passed all verification gates with `0` false closes and `0` integrity faults. Now running Study 1 Wave 1 (matched `ATOM` replay controls, synthetic `ATOM`-adapted parent `A_atom`, and `R-LN-42M s1` v2 `panel_256` `B = 32` baselines at `r_test = 3` and `r_test = 6`).
