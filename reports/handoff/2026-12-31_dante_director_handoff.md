@@ -65,7 +65,7 @@ This handoff creates no new permissions. All owner decisions, standing rules and
 - **Deleted without merging:** `track-c-euler` (already merged) and `track-d-plan` (salvaged into `reports/history/`).
 - **Archive tags:** every retired tip is kept as an `archive/<branch>` tag.
 - **Branch-only `AGENTS.md`:** never merged to `main`. Copies are in `reports/history/branch_instructions/`.
-- **Live branches:** `main`, `gh-pages`, `prover-euler` (Eagle), `robert-ei` (Robert, until about 8 Jan) and `track-d2-zahedi`. Dante merges `track-d2-zahedi` after Zack closes tonight.
+- **Live branches:** `main`, `gh-pages`, `prover-euler` (Eagle), `robert-ei` (Robert, until about 8 Jan). `track-d2-zahedi` was merged into `main` at 8f20ba67 after Zack closed (check-in 913) and archived as the tag `archive/track-d2-zahedi`; its AGENTS.md is under `reports/history/branch_instructions/`.
 - **Eigen's job:** merge `prover-euler` and `robert-ei` the same way when those agents close.
 - **Not done:** a directory refactor, deferred because live agents and relative links depend on current paths. Suggested for a quiet day.
 

@@ -75,7 +75,7 @@ There are three tracks:
 | [`reports/ARTIFACT_LOCATIONS.md`](reports/ARTIFACT_LOCATIONS.md) | Where the large artifacts live, with checksums |
 | [`LVR_AUTORESEARCH.md`](LVR_AUTORESEARCH.md) | The original research protocol |
 
-**Branches.** `main` holds the shared record. `gh-pages` is the website. Agents work on their own branches (for example `track-d2-zahedi`, `prover-euler` and `robert-ei`), which are merged into `main` when their work closes. Retired branch tips are kept as `archive/<branch>` tags.
+**Branches.** `main` holds the shared record. `gh-pages` is the website. Agents work on their own branches (for example `prover-euler` and `robert-ei`), which are merged into `main` when their work closes. Retired branch tips are kept as `archive/<branch>` tags.
 
 ## Reproducing the research
 
