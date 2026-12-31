@@ -25,7 +25,9 @@ TP = {r["rel"]: r for r in map(json.loads, open(tpl))}
 TM = {r["rel"]: r for r in map(json.loads, open(tmod))}
 TV = {r["rel"]: r for r in map(json.loads, open(tval))}
 
-cases = []
+cases, controls = [], []
+STRICT = os.environ.get("BODY_STRICT")
+DUMP = os.environ.get("VF_DUMP")  # private per-item dump (scratch, 600); never in git
 for d in sorted(glob.glob(os.path.join(R, "rb437_*"))):
     panel = "dev" if "/rb437_dev_" in d else ("valid" if "/rb437_valid_" in d else None)
     if panel is None: continue
@@ -35,6 +37,8 @@ for d in sorted(glob.glob(os.path.join(R, "rb437_*"))):
             r = json.loads(l)
             if r.get("solved_at") is not None and not r.get("verified") and r.get("found"):
                 cases.append((panel, lab, r["rel"], r["decl"], r["found"]["tactics"]))
+            elif r.get("verified") and r.get("found") and len(controls) < 400:
+                controls.append((panel, lab, r["rel"], r["decl"], r["found"]["tactics"]))
 
 
 def cat(out):
@@ -106,17 +110,47 @@ def one(ic):
         ok_m, out_m = compile_(vtext(TM[rel]["text"], tacs), f"m{i}"); res.update(module_ok=ok_m, module_cat=cat(out_m))
     ok_d, out_d = compile_(vtext(T, tacs, with_body=True), f"d{i}"); res.update(driver_ok=ok_d, driver_cat=cat(out_d))
     res["replay_status"] = replay(T, tacs, f"r{i}")
+    res["first_err"] = next((l for l in out_c.splitlines() if ": error" in l), "")[:300]
     res["n_tactics"] = len(tacs); res["multiline"] = any("\n" in t for t in tacs)
     return res
 
 
+def strict_one(ic):
+    i, (panel, lab, rel, decl, tacs) = ic
+    T = (TP if panel == "dev" else TV)[rel]["text"]
+    return replay(T, tacs, f"s{i}")
+
+
+def ctl_one(ic):
+    i, (panel, lab, rel, decl, tacs) = ic
+    T = (TP if panel == "dev" else TV)[rel]["text"]
+    return compile_(vtext(T, tacs), f"k{i}")[0], compile_(vtext(T, tacs, with_body=True), f"q{i}")[0]
+
+
+ctl = controls[::max(1, len(controls) // 60)][:60]
 with cf.ThreadPoolExecutor(int(jobs)) as ex:
     out = list(ex.map(one, enumerate(cases)))
+    ctl_res = list(ex.map(ctl_one, enumerate(ctl)))
+if STRICT:
+    mktemp.BODY = open(STRICT).read()
+    with cf.ThreadPoolExecutor(int(jobs)) as ex:
+        st = list(ex.map(strict_one, enumerate(cases)))
+        st_ctl = list(ex.map(strict_one, [(i + 100000, c) for i, c in enumerate(ctl)]))
+    for r, s_ in zip(out, st): r["strict_status"] = s_
 A = collections.defaultdict(collections.Counter)
 for r in out:
     k = f'{r["panel"]}|{r["arch"]}'
     A[k]["cases"] += 1; A[k]["cold_still_fails"] += not r["cold_ok"]; A[k]["cold_cat:" + r["cold_cat"]] += 1
-    A[k]["driver_ctx_passes"] += r["driver_ok"]; A[k]["replay_C"] += r["replay_status"] == "C"
-    A[k]["replay_" + str(r["replay_status"])] += 1; A[k]["multiline"] += r["multiline"]
+    A[k]["driver_ctx_passes"] += r["driver_ok"]; A[k]["replay:" + str(r["replay_status"])] += 1
+    A[k]["multiline"] += r["multiline"]
     if "module_ok" in r: A[k]["module_passes"] += r["module_ok"]
+    if "strict_status" in r: A[k]["strict:" + str(r["strict_status"])] += 1
+C = collections.Counter(n=len(ctl), cold_ok=sum(a for a, _ in ctl_res), driver_ctx_ok=sum(b for _, b in ctl_res))
+if STRICT: C.update("strict:" + str(x) for x in st_ctl)
 print("VFAIL", json.dumps({k: dict(sorted(v.items())) for k, v in sorted(A.items())}, indent=1))
+print("VCTRL", json.dumps(dict(sorted(C.items()))))
+if DUMP:
+    fd = os.open(DUMP, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        for (panel, lab, rel, decl, tacs), r in zip(cases, out):
+            f.write(json.dumps(dict(r, label=lab, rel=rel, tactics=tacs)) + "\n")

@@ -2,6 +2,56 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-31 13:00 CET · Check-in 63: dev-panel verification failures diagnosed; driver fix v2 proposed (awaiting Dante)
+
+**Scope.** These are all 511 cases from the 25 re-baseline cells where the 4.37 session reported C but the cold check (`search._verify` with the 4.37 shim) rejected the proof: dev 157 D8 + 300 R-LN, Valid 25 D8 + 29 R-LN.
+- Four Slurm jobs, CPU only: about 9.2 allocated core-h, 0 GPU-h.
+- Aggregates only; per-item records stay private.
+
+**Hypotheses Dante named: both ruled out.**
+
+| check | dev D8 | dev R-LN | Valid D8 | Valid R-LN |
+|---|---|---|---|---|
+| cold check fails again | 157/157 | 300/300 | 25/25 | 29/29 |
+| passes in the **module** build (plain-file conversion) | 0/157 | 0/300 | n/a | n/a |
+| passes with the **driver body inserted** cold (session context / check-in 603 gap) | 0/157 | 0/300 | 0/25 | 0/29 |
+| fresh-session **replay** closes again (C) | 157 | 300 | 25 | 29 |
+
+- **Controls:** 60 proofs that did verify pass the cold check 60/60, and pass with the body inserted 60/60.
+- So inserting the body is harmless, the failures are deterministic, and they are not caused by the conversion or by the session's names.
+
+**Actual cause: the driver accepts closes that the cold check is right to reject.** The rejection comes from three gaps in the driver's C/E decision. The cold check catches each of them correctly.
+
+| cause (first cold error) | dev | Valid | share of 511 |
+|---|---|---|---|
+| (1) a tactic **logs an error but still succeeds**: no sorry is left, so the driver's only test (`hasSorry` on the closed goals) misses it. The first error is mostly unknown identifier, inside e.g. `simp [...]` / `nlinarith [...]` | 195 | 54 | 48.7% |
+| (2) the proof **uses the theorem itself**, through the recursive auxiliary local the session exposes; the cold error is "fail to show termination" | 229 | 0 | 44.8% |
+| (3) the goals close but **expression metavariables remain**; the kernel says "declaration has metavariables" | 30 | 0 | 5.9% |
+| other (application type mismatch, all caught by the v2 check for (1)) | 3 | 0 | 0.6% |
+
+- (1) was isolated with a diagnostic body where any error-severity message logged by a tactic means E. It turns 249 of the 511 into E, and keeps the 60 controls at C.
+- (2) and (3) are the whole remainder. They occur only on the dev panel, whose Mathlib targets make a self-referencing close easy.
+- **R-LN accounts for the larger share** (300 of 457 dev failures).
+
+**Proposed fix: driver body v2, sha256 prefix `e7ca8fc10b8d3295`, private.** It changes **only** the session's E/C decision:
+- (a) a tactic that logs any error-severity message is E;
+- (b) a close is C only if the instantiated proof has no expression mvars and does not contain the theorem's recursive auxiliary local; otherwise the state is restored and the reply is E with a tag.
+- **Scoring is unchanged:** cold verification stays the sole accept test, untouched.
+- v2 can never cost a verifiable proof, because each check rejects only proofs the cold check already rejects. Its effect is that search keeps looking instead of stopping on a false close.
+
+**v2 validation (CPU):**
+- **all 511 now come back E** (157/300/25/29);
+- the 60 controls stay **C 60/60**;
+- the driver fixture parity test passes, with **22/22 replies agreeing** with the bundle and 12/12 E replies carrying text.
+
+**Share recovered: not measured yet; it needs a re-search.** Each affected search ended on a false C, so a recovered proof has to be found by searching again under v2. The proposal:
+- re-run the **affected (target, checkpoint) pairs only**, with v2 on RTX 4090, the same settings as the re-baseline, and `--log-fail`;
+- an estimated **2–4 GPU-h** within the 4.37 re-baseline cap (40 GPU-h; 4.09 used);
+- report verified counts per cell before and after, as aggregates.
+- Optionally, a full v2 re-baseline of the 12 checkpoints, about 4 GPU-h, so that the January eval harness has v2 numbers throughout.
+
+Nothing launches before Dante approves. No scoring rule has been touched.
+
 ## 2026-12-31 12:05 CET · Check-in 62: training-depth ablation COMPLETE (spec + A1–A6, Addendum 1, Amendment 2)
 
 **Runs.** All 27 planned runs completed: 14 arms in seed 1, and 13 in seed 2 with **P-r̄32 s2 dropped** under the spec's cap rule.
