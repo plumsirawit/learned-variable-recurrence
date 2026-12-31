@@ -2,6 +2,15 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-31 15:55 CET · Check-in 66: chapter closed; idle, no allocations
+
+- **Chapter-close note** (Dante): `reports/prover_euler/CHAPTER_CLOSE_2026-12-31.md`. It covers what was established, the artifacts with their shas, the state of the January harness, open items and risks, caps and ledgers, and how to steer Eagle.
+- **New durable archive:** before closing, the 4.37 evaluation materials are archived to the project area as `eval437_20261231.tar`.
+  - Contents: v1 and v2 re-baseline per-cell results, driver bodies, census, targets, aggregates, diagnosis and logs.
+  - 420,177,920 B, sha256 `7ce928d2c3414121c86e3e43914a950f30a87cbdfcf859d95e9114107c4a754a`, 864 files.
+  - Read-back verified. Not on Drive, because it holds dev-panel-derived targets.
+- **Now idle:** no `pe-*` jobs queued or running, no allocations, no cron. I am waiting for new work from the director.
+
 ## 2026-12-31 15:00 CET · Check-in 65: v2 adopted as January default; ribeiro porting note delivered privately; eval-notes caveat
 
 **Dante accepted check-in 64:** the lost item is search path divergence, and v2 stays the January default.
