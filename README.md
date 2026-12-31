@@ -1,6 +1,6 @@
 # LVR-Prover research homepage
 
-This branch contains the public website only. The [research repository](https://github.com/plumsirawit/learned-variable-recurrence/tree/main) and [engineering experiments](https://github.com/plumsirawit/learned-variable-recurrence/tree/track-d-engineering) have separate working branches. Do not merge the static site into those branches.
+This branch contains the public website only. The research record is on [`main`](https://github.com/plumsirawit/learned-variable-recurrence/tree/main), and agents work on their own branches. Do not merge the static site into any of them.
 
 Serve this directory with `python3 -m http.server 8000` and open http://localhost:8000. There is no build step. GitHub Pages serves the root of `gh-pages`.
 
