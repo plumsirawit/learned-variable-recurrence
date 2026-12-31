@@ -1,0 +1,46 @@
+--- a/ribeiro_pilots/rp_hooks.py
++++ b/ribeiro_pilots/rp_hooks.py
+@@ -13,2 +13,42 @@
+ def install_value_priority(ts, scorer, lam):
+-    raise NotImplementedError("bind to TheoremSearch's child-priority computation (spec V §5; Amendment 1)")
++    """Change ordering only. Descendants must inherit the unadjusted path score."""
++    if lam == 0:
++        return
++    import heapq
++    import math
++    from types import FunctionType, MethodType
++
++    if not math.isfinite(lam) or lam < 0:
++        raise ValueError("expected finite nonnegative lambda")
++    run = ts.run.__func__
++    if run.__globals__.get("heapq") is not heapq:
++        raise RuntimeError("unexpected or already wrapped search heap")
++
++    class ValueHeap:
++        @staticmethod
++        def heappush(frontier, entry):
++            cost, tie, node = entry
++            if not node["path"]:  # includes every re-expansion of the root
++                heapq.heappush(frontier, entry)
++                return
++            # The bundle has already joined the goals. One field preserves
++            # the exact text, including internal newlines. Scorer memoizes it.
++            logp = scorer.logv([node["goals"]])
++            if not math.isfinite(logp) or logp > 0:
++                raise ValueError("invalid log value")
++            heapq.heappush(frontier, (cost - lam * logp, tie, node, cost))
++
++        @staticmethod
++        def heappop(frontier):
++            entry = heapq.heappop(frontier)
++            if len(entry) == 3:
++                return entry
++            _, tie, node, raw_cost = entry
++            return raw_cost, tie, node
++
++    # Scope the heap adapter to this one bound method. Never mutate the
++    # shared heapq module or another policy's search. Unique ties are kept.
++    local_run = FunctionType(run.__code__, dict(run.__globals__, heapq=ValueHeap),
++                             run.__name__, run.__defaults__, run.__closure__)
++    local_run.__kwdefaults__ = run.__kwdefaults__
++    ts.run = MethodType(local_run, ts)
