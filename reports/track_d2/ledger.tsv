@@ -2492,3 +2492,4 @@ end_utc	job	wall_s	cpu_s	gpu_s	result
 2026-12-31T06:43:55+00:00	eval_fa_fa4z5	52135.22	52136	0	completed, 1-core ceiling rounded up
 2026-12-31T07:10:37+00:00	eval_fa_fa4z0	53747.25	53748	0	completed, 1-core ceiling rounded up
 2026-12-31T07:11:51+00:00	eval_fa_fa4z1	53818.81	53819	0	completed, 1-core ceiling rounded up
+2026-12-31T07:40:52+00:00	eval_fa_fa4z0r1	935.89	936	0	completed, 1-core ceiling rounded up
