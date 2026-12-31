@@ -71,6 +71,23 @@ Alternatively, the freed compute can finish the run in fewer days, or raise N to
 
 ---
 
+## A′. Working placeholder (Plum, 31 Dec, about 19:40 CET) — supersedes the r̄ = 6 lean in A
+
+Until the January recipe discussion with Eigen and the incoming humans, the working recipe is:
+
+- **r̄ = 3**, **R-LN-inj-165M**;
+- **D-165M**, matched parameters;
+- **D-330M**, matched compute ((2+2·3)/4 = 2× per token);
+- 2 seeds each, as in the 6-run table in A.
+
+This is a placeholder, not a final decision. Science's 31 Dec note (`notes_from_science/2026-12-31_note_on_rbar6_sizing.md`) gives the evidence for r̄ = 3.
+
+**Data:**
+- LVR-FormalMath v0.6 (freeze-01) is public on Hugging Face: `plumsirawit/LVR-FormalMath-v0.6`, revision 65426d5b, released 31 Dec. It has 2.147B unique supervised characters across all configurations.
+- FormalMath projects about 3.5B for the next freeze. At about 3.3B characters per run (A), that would cover a run in about 1 pass.
+
+The posttraining fallback in B is unchanged. Its r adaptation follows whatever pretraining r distribution is finally chosen.
+
 ## B. Posttraining fallback: FROZEN 31 Dec 2026
 
 This is the recipe used for the January checkpoints unless a Phase 2 winner is promoted (see C). It is `B2_ei_atomrep` from `reports/robert/DEC31_POSTTRAIN.md` (fe0c336a, robert-ei). It is the only recipe with paired evidence on both miniF2F splits:
