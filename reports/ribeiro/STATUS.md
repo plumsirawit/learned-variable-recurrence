@@ -1040,3 +1040,29 @@ and launchers should be treated as retired.
 | Final archive, handoff-final.tar.gz | `570001498d07d8f3c8c453b0e95589bbf88067b657c42b7247c13f7852ad3e6e` |
 | Archive index, SHA256SUMS | `cc7832ed620cf6ee8fcbb494440cf8565e113c81255cb95f856d0fe580f9f89f` |
 | Report, JANUARY_RECIPE.md | `0371d35e170256cf2ac997bfd7669f76ba6939d2f3aa2a7c918354387e0049c9` |
+
+## 31 December 2026 · Statement exclusions for EI and self-training
+
+The [owner decision, Addendum 4 §4](https://github.com/plumsirawit/learned-variable-recurrence/blob/578138df/reports/handoff/notes_from_director/2026-12-30_january_recipe_decisions.md)
+excludes syracuse, Brocard, RamareSaouter2003, TaoFivePrimes and
+WeakGoldbach. Applying the five family names to the [v0.5 statement-only
+inventory](https://huggingface.co/datasets/plumsirawit/LVR-FormalMath-v0.5/blob/cc2908630911aac10ec1be246792602032f315da/selections/statement-only.json.gz)
+reduces the candidate pool from **37,576 to 19,886**. The selection
+matched the published SHA-256. Each record counts once.
+
+| Inventory step | Removed or held | Remaining |
+| --- | ---: | ---: |
+| Published statement records | 0 | 37,576 |
+| Exclude all five family prefixes | 17,690 | 19,886 |
+| Set aside ambiguous names pending family review | 7 | 19,879 |
+
+I matched the exact first underscore-delimited field after `Thm_`.
+This covers the 17,308 numerical chunks identified in the [audit](V05_DEEP_REVIEW.md)
+and 382 other records in the same families. Seven more filenames contain
+“syracuse” outside that exact field match. I recommend holding those
+separately until the data team confirms their family links.
+
+These are inventory counts only. The v0.5 statement selection remains
+publication-only. Ribeiro used zero of these records for EI or
+self-training. The completed v0.3.2 studies are unaffected. Jobs remain
+closed. Recount on the approved v0.6 manifest before sampling.
