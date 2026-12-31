@@ -56,16 +56,16 @@ The C2 gate stays closed after C1 and C1b.
 | Item | State at write time | Recommendation (Plum decides) |
 |---|---|---|
 | **F4** value head V64 | **Final.** Gate passed (AUC 0.88 / 0.92), but value-guided search verified fewer: −20 / 1,420, p 0.035, negative in both seeds. | **Drop** |
-| **F1** goal-text loss | R-LN-inj final: G-all hurts (+0.085 / +0.077 NLL), G-sum shows no difference (−0.0009). D4 completed tonight by the rev 4 successor. | **Do not adopt**; keep the tactic + EOS loss |
-| **F3** Muon / warmdown | Grid winners: AdamW 1e-3; Muon 0.01, at the grid's low edge, for both architectures. Main runs finishing about 20:05–20:36. | In `followons/F3_analysis.md` tonight |
-| **F2** rename + shuffle | NLL harm rule not met (+0.0042 / −0.0012; 6,310 fallbacks). The deciding verified search runs on swart until about 23:00–23:20, because one cell is slower. | In `followons/F2_analysis.md` after the search |
+| **F1** goal-text loss | **Final.** G-all hurts in R-LN-inj (+0.085 / +0.077 NLL) and D4 (+0.076 / +0.079); G-sum shows no difference (−0.0009). | **Do not adopt**; keep the tactic + EOS loss |
+| **F3** Muon / warmdown | All runs done on Zahedi (grid winners AdamW 1e-3; Muon 0.01 at the low edge). Aggregates not yet relayed at write time; verdict script pinned (`scripts/f3_verdict.py`). | `followons/F3_analysis.md` once the aggregates arrive |
+| **F2** rename + shuffle | **Final.** Verified search A1 vs A0: −6 / 1,420 (−0.42 points, p 0.55), seeds −1.69 / +0.85; NLL harm rule not met (+0.0042 / −0.0012). | **Do not adopt** (no detectable difference) |
 
-The analyses are `followons/F4_analysis.md` and `F1_goal_loss_analysis.md`, with F3 and F2 to follow.
+The analyses are `followons/F4_analysis.md`, `F1_goal_loss_analysis.md` and `F2_analysis.md`, with F3 to follow.
 
 ## 2. Still open
 
 - **F-series:**
-  - the F2 search verdict, after about 23:20 tonight;
+  - the F3 verdict, waiting on Zahedi's aggregates;
   - F3 Muon at the lr grid edge (January item 4);
   - anything the rev 4 successor did not finish (January item 1).
 - **r̄ for January:** Plum is leaning towards r̄ = 6. Science's fixed-compute evidence favours r̄ = 3 (`reports/handoff/notes_from_science/2026-12-31_note_on_rbar6_sizing.md`). Plum decides tonight.
@@ -91,8 +91,10 @@ The analyses are `followons/F4_analysis.md` and `F1_goal_loss_analysis.md`, with
 ## 4. swart state
 
 - **Jobs (mine):**
-  - one gpucoord ticket, `f2-search`, from about 19:17, ending about 23:00–23:20 (one slower cell), in tmux `lvr-jobs`, window `f2search`;
-  - after it, a final F2 backup.
+  - one gpucoord ticket, `f2-search`, 19:17–22:26, closed cleanly (3.15 GPU-h), in tmux `lvr-jobs`, window `f2search`;
+  - the F2 backup ran after it.
+
+  **Science now holds no GPU job on swart.**
 
   Nothing else of Science's runs on swart. The owner's tmux session `lvr` also hosts the website Lean checker (Dante's).
 - **Data:** about 54 GB in `/tmp/lvr-spongn`. This is **ephemeral**: it is lost on reboot or when the booking ends. It holds the venv, the Lean and Mathlib environment (rebuild with `setup_lean.sh`), datasets and checkpoints.
@@ -104,7 +106,7 @@ The analyses are `followons/F4_analysis.md` and `F1_goal_loss_analysis.md`, with
   |---|---|---|
   | `science-20261231a.tar.gz` | learning pilots 1–2: checkpoints, views, search aggregates | 1.53 GB |
   | `science-20261231b-f4.tar.gz` | F4 labels, fine-tunes, gate and panel | 0.37 GB |
-  | `science-20261231c-f2.tar.gz` | F2 search results | tonight |
+  | `science-20261231c-f2.tar.gz` | F2 search results | 0.00 GB |
 
   - Older backups from 12–22 Dec are in the same folder; copy them only if the owner does not already hold them.
   - The HF cache (16 GB), venv and Lean environment can be rebuilt and need not be archived.
@@ -117,7 +119,7 @@ The analyses are `followons/F4_analysis.md` and `F1_goal_loss_analysis.md`, with
   sha256:
   - a: `bfdc034720da91eaf32f17fec6603dd0173610a5bb8c5af5265cc461d0734cf0`
   - b: `c0c85b6e85a4c771bf38519b5d8a788676dfc919991cca6dfbd37fdd7d036e38`
-  - c: published in STATUS after the F2 search ends (about 23:30)
+  - c: `95debd260557c84097f1ae0d0a0e12a12d2f445f1865a22977866374ecab0111`
 - **Not archived on purpose:** benchmark-derived per-item files. They stay private on their host of origin (Zahedi, Euler, Ribeiro), under those hosts' custody notes.
 
 ## 5. For the January director: steering Science
