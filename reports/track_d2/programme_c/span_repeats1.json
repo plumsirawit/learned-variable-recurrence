@@ -1,0 +1,23 @@
+{
+  "commands": "bef82e8172fa1901e8f43b84aa7f21057222a0a6d23e2f80ea879529064d208a",
+  "counts": {
+    "distinct_local_goals": 19791,
+    "duplicate_occurrences": 207,
+    "extra_goal_contexts": 12264,
+    "max_multiplicity": 96,
+    "modules": 8743,
+    "modules_with_repeats": 2084,
+    "multi_goal_spans": 7393,
+    "occurrences": 329274,
+    "repeated_occurrences": 19998,
+    "repeated_spans": 7527,
+    "single_goal_spans": 134,
+    "spans": 316803
+  },
+  "grants": 0,
+  "implementation": "f8371062a4d8d4003ca40a9722787c62f2fcc8a75ffed6847152f3503019b00f",
+  "original": "37d34d88fe213c1a2f2b066742e77b7eafe5d8eccd211531b9fd039b3526cdc2",
+  "release": false,
+  "training": false,
+  "uses": []
+}

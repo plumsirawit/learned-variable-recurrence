@@ -1,0 +1,19 @@
+{
+  "admitted": 0,
+  "candidates": 13873,
+  "counts": {
+    "answer_bpe": 51906,
+    "dense_bpe": 109480,
+    "multiple_source_matches": 1,
+    "proofs": 1071,
+    "selected": 1179,
+    "unique_source_match": 1070
+  },
+  "implementation": "0964b1294dbc77b5bedaba3572189c8b0895e64483a2e2dbdb42d83f212ba146",
+  "redistribution_cleared": 0,
+  "release": false,
+  "reused_edges": 4935,
+  "training": false,
+  "transport": "cc2951db8407433108027aaaf7a4ede29166452b2b1efdc4223c3cc815b76ff7",
+  "uses": []
+}

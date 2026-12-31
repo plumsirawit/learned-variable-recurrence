@@ -1,0 +1,37 @@
+{
+  "additional_structural": 6867,
+  "admitted": 0,
+  "audit_families": 2337,
+  "audit_members": 2337,
+  "events": [
+    {
+      "audit": "ac878e40382f6c4f7765093a6983158eaa42e29b4ea4dd78eebf0166e5f383e3",
+      "end_utc": "2026-12-22T22:23:10+00:00",
+      "exit": 0,
+      "job": "h9reuse1",
+      "manual_pairs": 0,
+      "model_uses": [],
+      "scoring": false,
+      "start_utc": "2026-12-22T22:21:15+00:00",
+      "task": "reuse"
+    },
+    {
+      "audit": "edb08c4ba81b68e22998f61df1b5873ae377506c89d4ea8f41b986d16b0f7c93",
+      "end_utc": "2026-12-22T22:23:41+00:00",
+      "exit": 0,
+      "job": "h9reuse2",
+      "manual_pairs": 0,
+      "model_uses": [],
+      "scoring": false,
+      "start_utc": "2026-12-22T22:21:46+00:00",
+      "task": "reuse"
+    }
+  ],
+  "manual_pairs": 0,
+  "policy": "external-mathlib-reference/1",
+  "prior": "531dce6ecd6dd286a9b274dd481dd0fb5eb42d48fb1a0922e1ada74e1dc6edbd",
+  "receipt": "0f147fc9e92cfaa4240de138a684177d7c4b2e88a723c9b42adb30d00d9de74a",
+  "scoring": false,
+  "training_authorization": false,
+  "uses": []
+}

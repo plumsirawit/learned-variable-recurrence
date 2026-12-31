@@ -1,0 +1,9 @@
+{
+  "verified": 2124,
+  "parents": 2004,
+  "diagnostic_sample_matches": 4,
+  "manifest": "eb22899462b22a658c83e8e2da177cf45fe8acb54c710b953ca92b39be8c78ee",
+  "recurring_dense": 4302,
+  "dense_content": 105902,
+  "loss": 35691
+}

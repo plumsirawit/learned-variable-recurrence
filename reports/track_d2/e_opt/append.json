@@ -1,0 +1,94 @@
+{
+  "added": 0,
+  "cores": 1,
+  "gpu_s": 0,
+  "mode": "append",
+  "result": {
+    "chunks": 304,
+    "exact": true,
+    "parents": 183,
+    "roles": {
+      "segment": {
+        "answer": 138244,
+        "labels": 140481,
+        "positions": 347796,
+        "records": 2237
+      },
+      "source": {
+        "labels": 0,
+        "positions": 4006206,
+        "records": 41095
+      },
+      "whole": {
+        "answer": 1414034,
+        "labels": 1442471,
+        "positions": 3056736,
+        "records": 28437
+      }
+    },
+    "snapshot": "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff"
+  },
+  "stages": {
+    "append": {
+      "cpu_s": 1.802777,
+      "disk_write_B": 612328,
+      "nested": {
+        "attempts": 34,
+        "bpe_cpu_s": 0.0038176899999982084,
+        "bpe_wall_s": 0.003817175980657339,
+        "dedup_cpu_s": 0.0021255199999927754,
+        "dedup_wall_s": 0.002113708993420005,
+        "duplicates": 0
+      },
+      "process_peak_KiB": 731032,
+      "read_B": 117784971,
+      "store_B": 19029035,
+      "wall_s": 1.803247,
+      "write_B": 612328
+    },
+    "frozen_inputs": {
+      "cpu_s": 4.857757,
+      "disk_write_B": 0,
+      "process_peak_KiB": 731032,
+      "read_B": 186362675,
+      "wall_s": 4.876905,
+      "write_B": 945
+    },
+    "prefix": {
+      "cpu_s": 19.532092,
+      "disk_write_B": 184780583,
+      "nested": {
+        "attempts": 71765,
+        "bpe_cpu_s": 6.829456329000019,
+        "bpe_wall_s": 6.8304675336694345,
+        "dedup_cpu_s": 0.7424406090001279,
+        "dedup_wall_s": 0.7286791969672777,
+        "duplicates": 30
+      },
+      "process_peak_KiB": 731032,
+      "read_B": 290970797,
+      "store_B": 18970823,
+      "wall_s": 19.535156,
+      "write_B": 184780583
+    },
+    "readback": {
+      "cpu_s": 0.286134,
+      "disk_write_B": 0,
+      "process_peak_KiB": 731032,
+      "read_B": 21318372,
+      "wall_s": 0.286134,
+      "write_B": 0
+    },
+    "unchanged": {
+      "cpu_s": 1.850893,
+      "disk_write_B": 0,
+      "nested": {},
+      "process_peak_KiB": 731032,
+      "read_B": 115951410,
+      "store_B": 19029035,
+      "wall_s": 1.85111,
+      "write_B": 0
+    }
+  },
+  "worker": "08d992d446886a051f3499b69308d4740df32168fe624f909575effe032ef384"
+}

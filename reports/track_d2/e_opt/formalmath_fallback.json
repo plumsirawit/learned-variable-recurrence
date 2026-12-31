@@ -1,0 +1,36 @@
+{
+  "cleared_for_redistribution": 0,
+  "copies": 2,
+  "internal": {
+    "builder": "183e8505c6953b3733e4359d9a50e16086cb584500f171d96b1c4a7cf930192c",
+    "chunks": 304,
+    "dense_content": 3965111,
+    "loader": "1ab4064c1e51475e52b1de7fedfce0d3f479d8a84ed8c1865eca9a1da9af83e3",
+    "parents": 183,
+    "registry": "10ec34f418ac7bb3f3d27600b1c9a1e01c2f06fb794873f1fc85345774141738",
+    "roles": {
+      "segment": {
+        "answer": 138244,
+        "labels": 140481,
+        "positions": 347796,
+        "records": 2237
+      },
+      "source": {
+        "labels": 0,
+        "positions": 4006206,
+        "records": 41095
+      },
+      "whole": {
+        "answer": 1414034,
+        "labels": 1442471,
+        "positions": 3056736,
+        "records": 28437
+      }
+    },
+    "snapshot": "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff",
+    "tokenizer": "ba0fff413f070dc7dcc10d9cd7b2b9b29881234e78c9708ca9045403ca7d8a66"
+  },
+  "new_admissions": 0,
+  "release": false,
+  "training": false
+}

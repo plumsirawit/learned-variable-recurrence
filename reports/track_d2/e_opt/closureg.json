@@ -1,0 +1,22 @@
+{
+  "added": 0,
+  "cores": 2,
+  "gpu_s": 0,
+  "mode": "closureg",
+  "result": {
+    "check": "closure92g",
+    "matched": true,
+    "units": 1062
+  },
+  "stages": {
+    "closureg": {
+      "cpu_s": 12.872211,
+      "disk_write_B": 0,
+      "process_peak_KiB": 467212,
+      "read_B": 880776365,
+      "wall_s": 12.877468,
+      "write_B": 0
+    }
+  },
+  "worker": "76130ce99b39239d7bc6fe9b87d314a73169dc4f704e028c2dbedc8975edcf16"
+}

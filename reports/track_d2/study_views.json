@@ -1,0 +1,25 @@
+{
+  "root": "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff",
+  "views": {
+    "dense_shared": {
+      "manifest": "560f1e393e1c9347dba0e6414ac0e1b79e45bca6bfd99b6c6c28a019716deb7e",
+      "records": 24563,
+      "positions": 1897007,
+      "labels": 0
+    },
+    "direct_proofs": {
+      "manifest": "14389b45a24ed7daf36d3194bd8deb49821f5b38d1271adf3996498d2b1fa022",
+      "records": 12044,
+      "positions": 920534,
+      "labels": 401188
+    },
+    "additional_proofs": {
+      "manifest": "cfe28f28dc0883195c07866afb4f66b32c69c09599acf99f20c8445edf4ce687",
+      "records": 16393,
+      "positions": 2136202,
+      "labels": 1041283
+    }
+  },
+  "training": false,
+  "release": false
+}

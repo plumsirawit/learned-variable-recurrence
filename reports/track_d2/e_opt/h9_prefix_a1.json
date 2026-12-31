@@ -1,0 +1,24 @@
+{
+  "admitted": 0,
+  "attempt": "1",
+  "completed": 384,
+  "engine": "585e152329515aa08c4e24438b2beeb8157e3dfb80d587ffaf1dcd9faad7ee68",
+  "files": {
+    "header": 10,
+    "ok": 360,
+    "partial": 14
+  },
+  "finished": false,
+  "matched": 1042,
+  "modules": 669,
+  "order": "a",
+  "outcomes": "6d0d9bc0248c771317affb954c023de6e02ede3601a01a31d68e18d6118e9ffd",
+  "plan": "7fe6a884ceea20dfaf2c8694a166a5583aad8661337569986692ea0b09dc7f7e",
+  "prior": 0,
+  "release": false,
+  "setup_s": 33.65,
+  "slice_s": 354.214,
+  "submitted": 1097,
+  "training": false,
+  "uses": []
+}

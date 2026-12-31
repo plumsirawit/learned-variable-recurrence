@@ -1,0 +1,56 @@
+{
+  "added": 0,
+  "cores": 2,
+  "gpu_s": 0,
+  "mode": "ownerg",
+  "result": {
+    "exact": true,
+    "harness": "4684a699b7b3877dde799e48f05f6879afa830251fe51f57963633dac7041a46",
+    "identities": 6,
+    "modules": 3
+  },
+  "stages": {
+    "ancestry": {
+      "cpu_s": 79.665861,
+      "disk_write_B": 0,
+      "process_peak_KiB": 1836420,
+      "read_B": 1878578746,
+      "wall_s": 79.676522,
+      "write_B": 0
+    },
+    "batch": {
+      "child_cpu_s": 0.008684,
+      "child_peak_KiB": 1836420,
+      "cpu_s": 0.028491,
+      "disk_write_B": 0,
+      "evidence_B": 560639,
+      "process_peak_KiB": 1836420,
+      "read_B": 5282901,
+      "wall_s": 9.411138,
+      "write_B": 749
+    },
+    "cached": {
+      "child_cpu_s": 0.0,
+      "child_peak_KiB": 1836420,
+      "cpu_s": 0.01335,
+      "disk_write_B": 0,
+      "evidence_B": 560639,
+      "process_peak_KiB": 1836420,
+      "read_B": 560760,
+      "wall_s": 0.013395,
+      "write_B": 0
+    },
+    "single": {
+      "child_cpu_s": 0.019277,
+      "child_peak_KiB": 1836420,
+      "cpu_s": 0.053443,
+      "disk_write_B": 0,
+      "evidence_B": 995531,
+      "process_peak_KiB": 1836420,
+      "read_B": 10439933,
+      "wall_s": 18.590619,
+      "write_B": 962
+    }
+  },
+  "worker": "91498978cc6bc8fb0823dafc059085b9c741255cb2364a04fe15370bd7fb7a28"
+}

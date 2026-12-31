@@ -1,0 +1,39 @@
+{
+  "manifest": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+  "plan": "f3e8cb46078d1ba8bbf11d4ab4e35f7ae2aed2502016ef8d16a802afc13ded3b",
+  "history": "95462b9cdece1ed534bc2befe165274dcbc66a548924ab78c62e527a9784b294",
+  "cursor": {
+    "completed": 217,
+    "dense": 3079034,
+    "supervised": 185,
+    "labels": 720660
+  },
+  "restarts": [
+    31,
+    32,
+    124
+  ],
+  "negative": 36,
+  "collective_counts": 434,
+  "tail": [
+    [
+      8192,
+      7034
+    ],
+    [
+      8192,
+      0
+    ],
+    [
+      8192,
+      0
+    ]
+  ],
+  "min_labels": 2864,
+  "max_labels": 4630,
+  "backend": "gloo",
+  "world": 3,
+  "training_authorization": false,
+  "weights": false,
+  "release_approved": false
+}

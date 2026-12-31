@@ -1,0 +1,22 @@
+{
+  "added": 0,
+  "cores": 2,
+  "gpu_s": 0,
+  "mode": "grants",
+  "result": {
+    "exact": true,
+    "manifests": 6,
+    "selected": 213
+  },
+  "stages": {
+    "role_preflight": {
+      "cpu_s": 12.624311,
+      "disk_write_B": 0,
+      "process_peak_KiB": 1091868,
+      "read_B": 280414932,
+      "wall_s": 12.62549,
+      "write_B": 0
+    }
+  },
+  "worker": "ba54445b19048bacc4de77c9f479186486b79459b42c956a564bcd276153d720"
+}

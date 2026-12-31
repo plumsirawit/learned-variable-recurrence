@@ -1,0 +1,115 @@
+{
+  "prefix_inventory": {
+    "dense": {
+      "files": 2360,
+      "steps": 151551,
+      "length_ok": 145615
+    },
+    "sft": {
+      "files": 1187,
+      "steps": 80431,
+      "length_ok": 77706
+    }
+  },
+  "counters": {
+    "files": 772,
+    "matched": 21255,
+    "formal_or_span_hold": 2842,
+    "science_filter": 503
+  },
+  "trace_manifest": "68bfe91ffb37a8c62cf0b7beef5efc77f95815118524fc8979f1e08c36e1a8cc",
+  "parent_manifest": "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+  "parent_records": "ac9550a66da57e8e3e84bf52ed3fe2f09522fb90c966743e855d70551b71687b",
+  "binding": "1a8d4d3cfe07ed285570a762087a9c64d6a2970b0f77c2459a91c4d7f9740328",
+  "possible_parents": 12044,
+  "matched_declarations": 6125,
+  "normalized_header_proxy": 6125,
+  "occurrences": {
+    "payload_bytes": 5160260,
+    "raw_chars": 4586906,
+    "truncated_goals": 36,
+    "removed": 25680,
+    "goal_chars": 3982785,
+    "tactic_chars": 578441,
+    "eos": 17910,
+    "sep": 17910,
+    "goal_unk": 402,
+    "tactic_unk": 20,
+    "fixed_batch_padded": {
+      "4": 5027208,
+      "8": 5671144,
+      "16": 7092312,
+      "32": 10095208,
+      "64": 16325544
+    },
+    "window1024_padded": 5460634,
+    "pairs": 17910,
+    "goals": 17782,
+    "tactics": 12418,
+    "distinct_pairs": 17856,
+    "vocab_including_controls": 271,
+    "nonpadding": 4597046,
+    "padded": 16325544,
+    "pad_only": 11728498,
+    "shuffle_seed": 101
+  },
+  "unique": {
+    "payload_bytes": 5146998,
+    "raw_chars": 4575322,
+    "truncated_goals": 36,
+    "removed": 25680,
+    "goal_chars": 3972235,
+    "tactic_chars": 577407,
+    "eos": 17856,
+    "sep": 17856,
+    "goal_unk": 402,
+    "tactic_unk": 20,
+    "fixed_batch_padded": {
+      "4": 5023940,
+      "8": 5679480,
+      "16": 7114480,
+      "32": 10145504,
+      "64": 16417280
+    },
+    "window1024_padded": 5440704,
+    "pairs": 17856,
+    "goals": 17782,
+    "tactics": 12418,
+    "distinct_pairs": 17856,
+    "vocab_including_controls": 271,
+    "nonpadding": 4585354,
+    "padded": 16417280,
+    "pad_only": 11831926,
+    "shuffle_seed": 101
+  },
+  "reference768": {
+    "payload_bytes": 5146998,
+    "raw_chars": 4575322,
+    "truncated_goals": 329,
+    "removed": 80481,
+    "goal_chars": 3917434,
+    "tactic_chars": 577407,
+    "eos": 17856,
+    "sep": 17856,
+    "goal_unk": 399,
+    "tactic_unk": 20,
+    "fixed_batch_padded": {
+      "4": 4861680,
+      "8": 5355184,
+      "16": 6465888,
+      "32": 8848320,
+      "64": 13822912
+    },
+    "window1024_padded": 5016640,
+    "pairs": 17856,
+    "goals": 17782,
+    "tactics": 12418,
+    "distinct_pairs": 17856,
+    "vocab_including_controls": 271,
+    "nonpadding": 4530553,
+    "padded": 13822912,
+    "pad_only": 9292359,
+    "shuffle_seed": 101
+  },
+  "admitted": 0
+}

@@ -1,0 +1,44 @@
+{
+  "base": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+  "by_reason": {
+    "fresh_changed_target_fresh_changed_target": 56,
+    "fresh_error_fresh_error": 3,
+    "no_portable_original_ok": 553
+  },
+  "code": "7722b65f99a11062e81d8e833e4fa257d7895aed8e3b5f95277d7dbd07011708",
+  "controls": 7,
+  "counts": {
+    "fresh_changed_target": 56,
+    "fresh_error": 3,
+    "ok": 553
+  },
+  "order": "04b4a0dd1a9ddec588bb2a33d1ee6ca601f799f94b0246f83d0d87236a32a8b3",
+  "portable_gate": "e687c49d8132a0d6fd69ff6a885b270b57d4817caa26d573dccd08f53b9b9a39",
+  "project": "2cc1d94aed8c04979a0f4267283e479fe63039d6cc348e63b4e36f3689616d4d",
+  "release_approved": false,
+  "rows": "4c4af40ef1ff6a37ad22b2b4397eb7d495d63766f28d84d35e63c41a08bad24d",
+  "settings": "6d5702fcc7a9677f3cb06c0121f573795c9679b567cf1d589a82c45affb1aa1c",
+  "tool": "6fac17343070b7f890e6aacf7efc6c2243484e7a7241554f505d167089596103",
+  "training_authorization": false,
+  "uses": [],
+  "receipt": "7cb88662e98ff6ba3f0e560957adc579aa8b3e5d81ec439854dfba39eb82a21c",
+  "audit": "87104d11eaa5c4e3703624e2699f5dc848fafb0f43f15cd52cf2a4baf93b4728",
+  "historical_v2_scope": {
+    "ok": 538,
+    "fresh_changed_target": 56,
+    "fresh_error": 3
+  },
+  "additional_types": 553,
+  "duplicates": 0,
+  "accounting": {
+    "whole": 553,
+    "whole_answer": 16482,
+    "whole_fit2048": 553,
+    "labels": 23591,
+    "segment": 95,
+    "segment_answer": 6461,
+    "segment_fit2048": 95
+  },
+  "projection": null,
+  "portable": false
+}

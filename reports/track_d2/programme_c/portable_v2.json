@@ -1,0 +1,82 @@
+{
+  "schema": "programme-c/preflight-2",
+  "execution": false,
+  "science": "c67fc62831f18c653db96863afa2132896b0b2572f602539b357b460b6de9f6f",
+  "engine_sha256": "3a34f20ea7c50ef295c4eee8a3003227007d5b5b50cf485db62bcf29606796b8",
+  "sampler_sha256": "a5dc5ae5f2ffa53aa832bb5e20b68419ef57bf16272616dc4b67d0f2e28472c1",
+  "snapshot": null,
+  "vocabulary": null,
+  "goal_limit": 1200,
+  "peak_lr": null,
+  "search_seeds": null,
+  "initialization": "random",
+  "global_batch": 64,
+  "proposed_passes": 4,
+  "checkpoints": [
+    1,
+    2,
+    4
+  ],
+  "jobs": [
+    {
+      "stage": "A",
+      "seed": 1,
+      "arm": "D8-42M"
+    },
+    {
+      "stage": "A",
+      "seed": 1,
+      "arm": "R-LN-42M"
+    },
+    {
+      "stage": "A",
+      "seed": 1,
+      "arm": "R-LN-21M"
+    },
+    {
+      "stage": "A",
+      "seed": 2,
+      "arm": "D8-42M"
+    },
+    {
+      "stage": "A",
+      "seed": 2,
+      "arm": "R-LN-42M"
+    },
+    {
+      "stage": "A",
+      "seed": 2,
+      "arm": "R-LN-21M"
+    },
+    {
+      "stage": "B",
+      "seed": 1,
+      "arm": "D4-42M"
+    },
+    {
+      "stage": "B",
+      "seed": 1,
+      "arm": "G4-42M"
+    },
+    {
+      "stage": "B",
+      "seed": 2,
+      "arm": "D4-42M"
+    },
+    {
+      "stage": "B",
+      "seed": 2,
+      "arm": "G4-42M"
+    },
+    {
+      "stage": "C",
+      "seed": 1,
+      "arm": "D8-84M"
+    },
+    {
+      "stage": "C",
+      "seed": 2,
+      "arm": "D8-84M"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "admitted": 0,
+  "content_overlaps": 0,
+  "coverage": {
+    "classfield": {
+      "claims": 125,
+      "claims_in_reference": 93,
+      "closure": 300,
+      "modules": 28,
+      "modules_in_reference": 15,
+      "outside_reference": 60,
+      "unavailable": 5
+    },
+    "geometry": {
+      "claims": 131,
+      "claims_in_reference": 62,
+      "closure": 187,
+      "modules": 28,
+      "modules_in_reference": 11,
+      "outside_reference": 50,
+      "unavailable": 0
+    }
+  },
+  "implementation": "e9b3b309d98168171e2cb0b8944227656de87d730b1177c4ad1b66455070b1b5",
+  "joint": "08ab35f91be955fc8d05066501550d6c1eb407c51b9e0094c43b9b79b53b247d",
+  "local": "02a37523e9cf635bfe7c7dd37c0d35a153c64c00ba1141ce3ce6cdd53f184659",
+  "path_overlaps": 0,
+  "plan": "a1a37547edc8a998425b267a81fa36e2c5706469eee7c776a843d0f3b99e2c2c",
+  "producer": "68453a3a68d0075c59681c8b173ff4b448fba39c52406b51e0aab551ce2e3e40",
+  "release": false,
+  "training": false,
+  "transport": "72d70abacce95d9b09aefb296cb3f1465a141cffa4820c5e0049f198742209c3",
+  "uses": []
+}

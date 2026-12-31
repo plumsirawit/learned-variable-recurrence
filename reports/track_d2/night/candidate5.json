@@ -1,0 +1,90 @@
+{
+  "manifest": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+  "rights": "2527303cf049573a52e2caa872ce2ea279601261c26b6153b81b2bb1ff1ce531",
+  "tokenizer": "03abf138e7637f28f6b03412239efef4ad88ca4091763537be9c143def0b97fe",
+  "fit_ids": "038239bede48e834743789be591bbd60809758b0bc1e9b599b84b00d280ca3ba",
+  "source": "174bcb04fdf1ab1ae1ed82aae78c49dfefd70bc2346016070e995b7fa62773d9",
+  "direct": "dc3bda8fe278319c483c184fc347c7e1d7937df2c6f41e6332639783100d9110",
+  "files": 2845,
+  "parents": 54118,
+  "policy": "green-f2-origin-20261221",
+  "code": "f2e8347c707ba15b69a27f5191dcfd0404c0cd2266a9a1515fc0cc3af875bd85",
+  "audit": "b67124e33f4e4a3466c58221d599388804305e9e4ec387ca758bf251acec89b3",
+  "proof_gate": "e687c49d8132a0d6fd69ff6a885b270b57d4817caa26d573dccd08f53b9b9a39",
+  "excluded": {
+    "no_portable_original": 553,
+    "fresh_changed_target": 56,
+    "fresh_error": 3,
+    "sft_type_repeat": 5,
+    "dense_type_repeat": 20
+  },
+  "channels": {
+    "source": {
+      "records": 31985,
+      "content": 2557161,
+      "positions": 2589146
+    },
+    "whole": {
+      "records": 14831,
+      "content": 1143472,
+      "fit2048": 14831,
+      "fit4096": 14831,
+      "answer": 515204,
+      "loss": 530035,
+      "processed": 1173134,
+      "different_answers": 11848
+    },
+    "definition": {
+      "records": 7302,
+      "content": 482587,
+      "positions": 489889
+    },
+    "segment": {
+      "records": 2893,
+      "content": 466687,
+      "fit2048": 2893,
+      "fit4096": 2893,
+      "answer": 187732,
+      "loss": 190625,
+      "processed": 472473,
+      "different_answers": 2851
+    },
+    "state": {},
+    "term": {},
+    "subterm": {}
+  },
+  "dense": 3039748,
+  "dense_positions": 3079035,
+  "updates": 185,
+  "actions": {
+    "singleton": 3338,
+    "multi": 3398,
+    "actions": 11258,
+    "answer": 251098,
+    "labels": 262356
+  },
+  "checks": {
+    "manifest": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+    "verified": {
+      "recurring": 139853,
+      "source": 31985,
+      "whole": 14831,
+      "definition": 7302,
+      "segment": 2893,
+      "labels": 720660
+    },
+    "rows": 57011,
+    "steps": 31,
+    "tail": 31610,
+    "full_batch_predictions": 3047424,
+    "predictions_per_parameter": {
+      "46000000": 0.06624834782608696,
+      "126642432": 0.024063214452483037,
+      "1000000000": 0.003047424
+    }
+  },
+  "training_authorization": false,
+  "release_approved": false,
+  "track_e_included": false,
+  "teacher_generated_here": false
+}

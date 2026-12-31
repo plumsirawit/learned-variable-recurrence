@@ -1,0 +1,77 @@
+{
+  "lineage": "7e53884a5e8eb27ee6a79970b1c7f489f965fce2d1941791ee8cc01643dfa1da",
+  "inputs": "205d5494ff93f5d300abab61fe3f4d7590f6e066ff21734ed0d72b2f9b2f6df9",
+  "implementation": "bdad719c4d4b0b35bb4163ee428d9e0f4f78853348c1bff3f3b4f802a5821f4f",
+  "source": "157c4d5d819ec55d133e0278d4a5f209b65449c89c4910fd01493cc02df6ca7e",
+  "receipts": {
+    "context2_pilot": "470828bfc622703b538ef5d205f62e1542ae3392df9c96d1fd90940a63509e56",
+    "context2_rest": "9d6028183e2988d2506d614180d21ee2859a7fa2f163a05688ff7a693a8b1c21",
+    "initial_pilot": "c9eb1434756043cade3015d6d73f76aeb23721dad6274a25c83f18229991e224",
+    "initial_rest": "533c4c7e5273b8cc72cc2de30c9f75fa589f36e1541879ac4ee988ae8462d945",
+    "detached_pilot": "dc6eab8c40fd4c89baa892d48b2d1bef47ae10086cc35ad96bd0af9e23ecd425",
+    "detached_rest": "ff7196669fcafb8cfd2f1c6d13b6f23c3fc4153424bf613a78bb17e0c093976c"
+  },
+  "code": "9dbfd502337cc5ee020b2ac09be827adbce27f7b2c8db4938536fcde89398e6c",
+  "uses": [],
+  "release_approved": false,
+  "detached": {
+    "total": 7755,
+    "public_section": 7755,
+    "counts": {
+      "error": 7225,
+      "unverified": 421,
+      "matched": 85,
+      "changed_target": 24
+    },
+    "by_local": {
+      "local_error": 3915,
+      "local_unverified": 225,
+      "other_error": 3310,
+      "other_unverified": 196,
+      "other_matched": 85,
+      "other_changed_target": 24
+    },
+    "on_chains": {
+      "error": 3057,
+      "unverified": 205,
+      "matched": 21,
+      "changed_target": 6
+    },
+    "cli_calls": 109
+  },
+  "headers": {
+    "total": 3289,
+    "counts": {
+      "error": 3194,
+      "different": 54,
+      "matched": 41
+    },
+    "multi": {
+      "error": 1621,
+      "different": 26,
+      "matched": 18
+    },
+    "prefix_header_proof": {
+      "matched/error/error": 2987,
+      "matched/different/error": 40,
+      "matched/error/unverified": 205,
+      "matched/matched/error": 30,
+      "matched/matched/matched": 11,
+      "matched/different/changed_target": 5,
+      "matched/different/matched": 9,
+      "matched/error/matched": 1,
+      "matched/error/changed_target": 1
+    }
+  },
+  "initial": {
+    "total": 3289,
+    "counts": {
+      "matched": 3289
+    },
+    "multi": {
+      "matched": 1665
+    },
+    "distinct_expected": 3288,
+    "distinct_matched": 3288
+  }
+}

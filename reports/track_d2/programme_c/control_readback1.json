@@ -1,0 +1,24 @@
+{
+  "draws": {
+    "container": {
+      "alignment_hold": 28,
+      "match": 21,
+      "trace": 1
+    },
+    "inner": {
+      "ambiguous_hold": 2,
+      "local_match": 28,
+      "local_open": 20
+    }
+  },
+  "grants": 0,
+  "implementation": "f3454189d60d5fed87d002f32024af0b0a729726e65f830f6415faf0170e7fff",
+  "inner_commitments_established": 0,
+  "parents": {
+    "container": "70cab7b902d2d015cfd9f49f8ec1dcd909752f6c541c748119aaf7fc39726577",
+    "inner": "3018e699e442a6ca5cd7b7cf2629e54586b6552a668f5f7e9b54b8bcc4db7ae8"
+  },
+  "release": false,
+  "training": false,
+  "uses": []
+}

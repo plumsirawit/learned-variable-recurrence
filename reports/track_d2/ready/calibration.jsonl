@@ -1,0 +1,6 @@
+{"negative": "admission"}
+{"negative": "error"}
+{"negative": "error"}
+{"workers": 1, "seconds": 44.301084464997984, "per_s": 1.0834949207151916, "pairs": {"[True, True]": 23, "[True, False]": 1}}
+{"workers": 8, "seconds": 6.701053155004047, "per_s": 7.163053163390556, "pairs": {"[True, True]": 23, "[True, False]": 1}}
+{"workers": 24, "seconds": 4.188740654033609, "per_s": 11.45929145882491, "pairs": {"[True, True]": 23, "[True, False]": 1}}

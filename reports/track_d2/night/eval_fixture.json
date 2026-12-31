@@ -1,0 +1,67 @@
+{
+  "schema": "synthetic-only",
+  "identity": "fixture/4f8fd3f793975ff502cc4325961c6774da41d5a7a3d54d5e478ee53483e3b481",
+  "limits": {
+    "attempts": 16,
+    "tokens": 4096,
+    "ms": 90000
+  },
+  "synthetic_families": 512,
+  "negatives": {
+    "exposure": 8,
+    "unconfirmed": 18,
+    "duplicate": 4,
+    "dependency": 2,
+    "live": 1,
+    "missing": 1,
+    "invalid_attempt": 14,
+    "missing_arm": 1
+  },
+  "boundaries": 3,
+  "synthetic_results": {
+    "symbolic": {
+      "successes": 171,
+      "cost": {
+        "attempts": 1707,
+        "tokens": 6315,
+        "ms": 154455,
+        "rejected": 512,
+        "duplicate": 512,
+        "error": 512,
+        "closed": 171
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "model": {
+      "successes": 171,
+      "cost": {
+        "attempts": 1707,
+        "tokens": 6315,
+        "ms": 154455,
+        "rejected": 512,
+        "duplicate": 512,
+        "error": 512,
+        "closed": 171
+      },
+      "gains": 171,
+      "losses": 171
+    },
+    "hybrid": {
+      "successes": 170,
+      "cost": {
+        "attempts": 1706,
+        "tokens": 6314,
+        "ms": 154450,
+        "rejected": 512,
+        "duplicate": 512,
+        "error": 512,
+        "closed": 170
+      },
+      "gains": 170,
+      "losses": 171
+    }
+  },
+  "real_uses": [],
+  "approval": false
+}

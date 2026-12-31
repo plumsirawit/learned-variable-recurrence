@@ -1,0 +1,27 @@
+{
+  "bytes": 159938,
+  "counts": {
+    "answer_bpe": 11750,
+    "dense_bpe": 22393,
+    "families": 195,
+    "proofs": 195,
+    "statements": 195,
+    "types": 195
+  },
+  "engineering_review": "GREEN under original source terms",
+  "evidence": "46f0aeb81527d371976f3d55847937d6c254ad0b09f397d15d537944df102fd6",
+  "files": 4,
+  "final_rights_review": "pending",
+  "implementation": "e652de2f89b3dccf24cd807b9240ffb3f960897edd6c3178bb0c2a767d756a73",
+  "manifest": "1d4e3b6e510595bfc95924de7c93edfd9610f4aa48498cad8ab0bed6ba2033d2",
+  "new_admissions": 0,
+  "redistribution_cleared": 0,
+  "release": false,
+  "replay": "b33e49f5dbeba99e7c94d09b09751ea3265cfe9a7c7ec62c2b37b10cd8221875",
+  "source": "1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f",
+  "split": "train",
+  "tactic_pairs": 0,
+  "training": false,
+  "transitions": 0,
+  "uses": []
+}

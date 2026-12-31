@@ -1,0 +1,15 @@
+{
+  "gpu_seconds": 339.5964121679426,
+  "gpu_hours": 0.0943323367133174,
+  "three_gpu_active_wall_seconds": 113.19880405598087,
+  "elapsed_with_pause_seconds": 252.53214287757874,
+  "cpu_seconds_timed_jobs": 398.38,
+  "run_directory_bytes": 10638926008,
+  "cumulative_d2_gpu_seconds": 948.4624247640604,
+  "caps": {
+    "gpu_hours": 2,
+    "cpu_hours": 12,
+    "additional_GiB": 40,
+    "active_wall_minutes": 40
+  }
+}

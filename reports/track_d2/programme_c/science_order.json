@@ -1,0 +1,141 @@
+{
+  "prefix_inventory": {
+    "dense": {
+      "files": 2360,
+      "steps": 151551,
+      "length_ok": 145615
+    },
+    "sft": {
+      "files": 1187,
+      "steps": 80431,
+      "length_ok": 77706
+    }
+  },
+  "counters": {
+    "files": 772,
+    "matched": 21255,
+    "formal_or_span_hold": 2805,
+    "science_filter": 503,
+    "comment_changed": 52,
+    "comment_changed_retained": 37
+  },
+  "trace_manifest": "68bfe91ffb37a8c62cf0b7beef5efc77f95815118524fc8979f1e08c36e1a8cc",
+  "parent_manifest": "5b3c529765542e9fe1b23a117555cd649316b250338b72970bbc22cd51e7703e",
+  "parent_records": "ac9550a66da57e8e3e84bf52ed3fe2f09522fb90c966743e855d70551b71687b",
+  "binding": "72efbf21104906660288e4a7757676738ebef66a561e63f89eb672a9737c45aa",
+  "possible_parents": 12044,
+  "matched_declarations": 6147,
+  "normalized_header_proxy": 6147,
+  "four_pass": {
+    "numpy": "2.3.5",
+    "order": "PCG64(seed*1000+p), p=1..4, stable length sort within 64",
+    "seeds": {
+      "1": {
+        "steps": 1121,
+        "dropped": 44,
+        "sha256": "1299de3024eb986635f5bd6f7aa12210599e7bb1defb2be5ad385e3b41c50ca4",
+        "nonpad": 18399223,
+        "full64": 65630080,
+        "micro8": 22746864,
+        "supervised": 2388072
+      },
+      "2": {
+        "steps": 1121,
+        "dropped": 44,
+        "sha256": "aef93b1318dca79f0b2190710a71e75935e4ebd87dc9d1f2a39e674854df7205",
+        "nonpad": 18400077,
+        "full64": 65405120,
+        "micro8": 22738032,
+        "supervised": 2388266
+      }
+    }
+  },
+  "occurrences": {
+    "payload_bytes": 5167021,
+    "raw_chars": 4592985,
+    "truncated_goals": 36,
+    "removed": 25680,
+    "goal_chars": 3987876,
+    "tactic_chars": 579429,
+    "eos": 17947,
+    "sep": 17947,
+    "goal_unk": 402,
+    "tactic_unk": 20,
+    "fixed_batch_padded": {
+      "4": 5046006,
+      "8": 5706170,
+      "16": 7151330,
+      "32": 10215634,
+      "64": 16548690
+    },
+    "window1024_padded": 5453404,
+    "pairs": 17947,
+    "goals": 17819,
+    "tactics": 12441,
+    "distinct_pairs": 17893,
+    "vocab_including_controls": 271,
+    "nonpadding": 4603199,
+    "padded": 16548690,
+    "pad_only": 11945491,
+    "shuffle_seed": 101
+  },
+  "unique": {
+    "payload_bytes": 5153759,
+    "raw_chars": 4581401,
+    "truncated_goals": 36,
+    "removed": 25680,
+    "goal_chars": 3977326,
+    "tactic_chars": 578395,
+    "eos": 17893,
+    "sep": 17893,
+    "goal_unk": 402,
+    "tactic_unk": 20,
+    "fixed_batch_padded": {
+      "4": 5031511,
+      "8": 5684319,
+      "16": 7116799,
+      "32": 10146735,
+      "64": 16428143
+    },
+    "window1024_padded": 5443337,
+    "pairs": 17893,
+    "goals": 17819,
+    "tactics": 12441,
+    "distinct_pairs": 17893,
+    "vocab_including_controls": 271,
+    "nonpadding": 4591507,
+    "padded": 16428143,
+    "pad_only": 11836636,
+    "shuffle_seed": 101
+  },
+  "reference768": {
+    "payload_bytes": 5153759,
+    "raw_chars": 4581401,
+    "truncated_goals": 329,
+    "removed": 80481,
+    "goal_chars": 3922525,
+    "tactic_chars": 578395,
+    "eos": 17893,
+    "sep": 17893,
+    "goal_unk": 399,
+    "tactic_unk": 20,
+    "fixed_batch_padded": {
+      "4": 4866779,
+      "8": 5356727,
+      "16": 6461615,
+      "32": 8836367,
+      "64": 13807407
+    },
+    "window1024_padded": 5008301,
+    "pairs": 17893,
+    "goals": 17819,
+    "tactics": 12441,
+    "distinct_pairs": 17893,
+    "vocab_including_controls": 271,
+    "nonpadding": 4536706,
+    "padded": 13807407,
+    "pad_only": 9270701,
+    "shuffle_seed": 101
+  },
+  "admitted": 0
+}

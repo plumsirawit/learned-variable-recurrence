@@ -1,0 +1,45 @@
+{
+  "receipt": "9f8a91fa82c751a489edd6f67d5734e1ebf309895cedbd62ff29dba515a6479b",
+  "summary": {
+    "admitted": 0,
+    "answers": 260,
+    "cases": "c630b9efd9614081e81c700e2dfc801c76ae765a1c91646768ad6290efe3e50f",
+    "context": 331,
+    "credit": "Codex original synthetic",
+    "generator": "dfc2b4f4583cbbc3272729bde99b668601e00ee47f559b71a12c91ef3af87b3e",
+    "incremental": 0,
+    "incremental_answers": 0,
+    "input": 63,
+    "outcomes": {
+      "grind": {
+        "rejected": 3
+      },
+      "induction": {
+        "rejected": 3
+      },
+      "induction_grind": {
+        "rejected": 3
+      },
+      "reference": {
+        "ok": 3
+      },
+      "supplied_invariant": {
+        "ok": 3
+      }
+    },
+    "plan": "c00a120ba2f2594f128e61b3610507c8c6847d99c637a403a7c6d4e32c089e20",
+    "release": false,
+    "rights": "pending",
+    "roles": {
+      "reserve": 1,
+      "train": 3
+    },
+    "screened": false,
+    "teacher": null,
+    "training": false,
+    "uses": [],
+    "verified": 3
+  },
+  "cpu_seconds": 8,
+  "gpu_seconds": 0
+}

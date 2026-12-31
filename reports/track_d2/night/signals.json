@@ -1,0 +1,14 @@
+{
+  "register": "6a519ac3846dda4312a7368296e489294bd745a5c77a63056d765d12927a29bb",
+  "checker": "50821b9fa1f256899e66507b40677de45355598238a6637238337863de3dba92",
+  "files": 2900,
+  "flagged": 45,
+  "hits": {
+    "ai": 230,
+    "claude": 1,
+    "harmonic": 58,
+    "gemini": 1
+  },
+  "review": "39f9cae41dc98f421551373e5761eabfda01c228071ffba27eaf41b22459edb4",
+  "uses": []
+}

@@ -1,0 +1,31 @@
+{
+  "base": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+  "extension": "d86ab03d6881f5862d66b4723d8373469cbf002ea4f8dd038df3bed7b943b8e1",
+  "base_tree": "4f583fb755690658ca60f7425f9269093b64b32fcaf691883c94bc3e32f88256",
+  "extension_tree": "0b2f3c32d5e3ba21d59b399f5f2b8caedd17429c0252332f8696cfbe89b6ac20",
+  "extension_revocations": 35,
+  "inventory": {
+    "source": 32252,
+    "content": 3061108,
+    "recurring": 140202,
+    "definition": 7354,
+    "whole": 15074,
+    "whole_answer": 522856,
+    "labels": 731243,
+    "segment": 2936,
+    "segment_answer": 190377,
+    "theorem_types": 47326,
+    "parents": 54680,
+    "distinct_whole_answers": 12042,
+    "new_distinct_whole_answers": 194,
+    "extra_recurring_with_base": 349,
+    "positions": 3100714
+  },
+  "hypothetical_full_steps": 31,
+  "hypothetical_tail": 53289,
+  "code": "2aadcc9118211c838747cbc81f62dcd80d7aac0dd5603d30a57c8b4d9b60ccdc",
+  "track_e_included": false,
+  "merged": false,
+  "training_authorization": false,
+  "release_approved": false
+}

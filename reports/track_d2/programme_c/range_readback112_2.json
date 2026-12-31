@@ -1,0 +1,28 @@
+{
+  "blocks": {
+    "expression_differs": 23,
+    "match": 430
+  },
+  "complete": 100,
+  "engine": "613c84a900a9c4c9b2f0c301b1ad55518878846239138ba7ac9f6495b8d4ab10",
+  "grants": 0,
+  "implementation": "03a345481abe68d25c5613800700d8bb3ec7e224d6f0f993f55090f118032c7e",
+  "lexical_pairs": 705,
+  "modules": {
+    "no_binding": 28,
+    "no_simple_block": 14,
+    "submitted": 58
+  },
+  "receipts": {
+    "112": "a0355638c6f6be857faa4aa4302b3dc6ce40305e2933df116c689b7d75b2737a",
+    "113": "400d1cc10ea6f6c646bc0e589e2c4687661cc4fdca5111fc7e9d330090d30a25"
+  },
+  "release": false,
+  "steps": {
+    "expression_differs": 37,
+    "match": 705
+  },
+  "training": false,
+  "unique_pairs": 705,
+  "uses": []
+}

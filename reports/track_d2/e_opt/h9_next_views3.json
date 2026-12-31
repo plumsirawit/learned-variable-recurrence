@@ -1,0 +1,74 @@
+{
+  "admitted": 0,
+  "compiled": "8421cc30fedb3b4568188aaebaa905656b7e1407af1d827dbfa9bd3ce3b14946",
+  "counts": {
+    "formal_hold": 17,
+    "ready_for_dedup": 1773
+  },
+  "dependency_counts": {
+    "explicit": 122,
+    "inherited": 1545,
+    "supplement": 78
+  },
+  "files": {
+    "proof_supervision": "d5ae0138f9ebfc02976546f59accb2586e254be59fcfc01a4732f345abcb676c",
+    "source_lm": "2471f4252ca2f1c2492d4170a0d3b49d24edee2c88f4198d5e2e2ca6a6676f80"
+  },
+  "implementation": "fcb0467d907f3df3cc80313ce81dbfe64c18bcbbd27813380011b1aae182d840",
+  "manifest": "3f88c3d12df19a716ba96739c8d443b1d3ffd3ac6a73011045302b9b96a6c9cf",
+  "release": false,
+  "stages": {
+    "dependency_rights": {
+      "cpu_s": 1.174688,
+      "disk_write_B": 0,
+      "group_cpu_s": 1.175267,
+      "group_highwater_B": 793407488,
+      "process_peak_KiB": 955260,
+      "read_B": 205286770,
+      "wall_s": 1.175523,
+      "write_B": 0
+    },
+    "grants": {
+      "cpu_s": 99.040798,
+      "disk_write_B": 27,
+      "group_cpu_s": 99.041538,
+      "group_highwater_B": 2143764480,
+      "process_peak_KiB": 2271748,
+      "read_B": 1296951369,
+      "wall_s": 99.054878,
+      "write_B": 27
+    },
+    "owners": {
+      "cpu_s": 4.394925,
+      "disk_write_B": 0,
+      "group_cpu_s": 4.39559,
+      "group_highwater_B": 793407488,
+      "process_peak_KiB": 955260,
+      "read_B": 149599410,
+      "wall_s": 4.397102,
+      "write_B": 0
+    },
+    "paired_and_library": {
+      "cpu_s": 38.775634,
+      "disk_write_B": 0,
+      "group_cpu_s": 38.776224,
+      "group_highwater_B": 793407488,
+      "process_peak_KiB": 955260,
+      "read_B": 2430856468,
+      "wall_s": 38.788488,
+      "write_B": 0
+    },
+    "total": {
+      "cpu_s": 143.992976,
+      "disk_write_B": 11693049,
+      "group_cpu_s": 143.993838,
+      "group_highwater_B": 2143764480,
+      "process_peak_KiB": 2271748,
+      "read_B": 4106832656,
+      "wall_s": 144.023604,
+      "write_B": 11693049
+    }
+  },
+  "training": false,
+  "uses": []
+}

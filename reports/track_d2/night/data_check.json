@@ -1,0 +1,84 @@
+{
+  "cursor": {
+    "completed": 110,
+    "dense": 1400051,
+    "labels": 323244,
+    "supervised": 95
+  },
+  "cuts": [
+    14,
+    15,
+    62,
+    110
+  ],
+  "history": "25952fab85998f6a063478b251a2794cfa5f8e87547d2c3eb9fd2ad95633dbe4",
+  "negative": 36,
+  "pack": "f5416467dbe8b04323c4929f709f9ca6b6b7cd4c3b4153481601e18ae9908f4c",
+  "processes": 15,
+  "receipts": {
+    "110": "8a0a0f8f74a03427333652b48bc48a76f6e27684c5355cb0aace7278c1b8f60c",
+    "14": "2e66c8eb543af0f4e9a94fa135023de05baffbaf0faba4ba25d82ab615ec226f",
+    "15": "88c61b2189950321dfc898a777ed04dd7e2d739e22984b89401bc2b8e319648b",
+    "62": "f2991b1108ca30aaabb359337596a29eb3311aec5ccdff66784ccc214dc09c88"
+  },
+  "release_approved": false,
+  "restarts": 3,
+  "sft_positions": 1044288,
+  "spec": "c6dd47a3f3234372cdc0fbf0566d231db633bc845bfa0198d0be7de9bc41b6cd",
+  "tail": [
+    8192,
+    8192,
+    7411
+  ],
+  "uses": [],
+  "weights": false,
+  "code": "51d9277cd401a8b44f274fb11633f3f9f6c1406233903583de122f4715cc6447",
+  "row_id_changes": 9087,
+  "same_payload": "a059efb07a479f628a478008d8ef322ef129ded1cd9d4eed298e9234fe69e39e",
+  "original": {
+    "order": "6da6f09f3940207d6d29997fcbaee9fbda82230559e18e3799efae4a29ae9bc6",
+    "steps": 95,
+    "labels": {
+      "min": 441.0,
+      "p10": 711.8,
+      "median": 2109.0,
+      "p90": 7309.400000000003,
+      "max": 21808.0
+    },
+    "exposure_ratio": 49.45124716553288,
+    "padded_positions": 1094400,
+    "synchronous_positions_proxy": 1094400,
+    "padded_positions_per_step": {
+      "min": 6144.0,
+      "p10": 6144.0,
+      "median": 12288.0,
+      "p90": 18432.0,
+      "max": 80640.0
+    },
+    "rank_microbatches": 300,
+    "maximum_per_rank": 4
+  },
+  "per_rank": {
+    "order": "f7dd0b41af2419d5c4ec18f2573e5f08e4e17a9b939a45381c35ba93d427f75e",
+    "steps": 95,
+    "labels": {
+      "min": 2894.0,
+      "p10": 3283.4,
+      "median": 3433.0,
+      "p90": 3455.0,
+      "max": 3956.0
+    },
+    "exposure_ratio": 1.3669661368348307,
+    "padded_positions": 1044288,
+    "synchronous_positions_proxy": 1120896,
+    "padded_positions_per_step": {
+      "min": 4736.0,
+      "p10": 6131.2,
+      "median": 9344.0,
+      "p90": 19545.600000000002,
+      "max": 24000.0
+    },
+    "rank_microbatches": 285,
+    "maximum_per_rank": 1
+  }
+}

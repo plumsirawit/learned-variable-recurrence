@@ -1,0 +1,57 @@
+{
+  "archive": "dda4019a9ef8753c4a2f067dc3fe0de89a9b64130612eb170c8339ba5b0707fa",
+  "counts": {
+    "literal": {
+      "full_in_clean_file": 459,
+      "label_parse_hold": 40,
+      "literal_full_span": 762,
+      "no_tree_match": 1230,
+      "rows": 2039,
+      "shorter_span": 7,
+      "unique_in_clean_file": 463,
+      "unique_match": 769
+    },
+    "other": {
+      "full_in_clean_file": 0,
+      "label_parse_hold": 8,
+      "literal_full_span": 0,
+      "longer_span": 16,
+      "no_tree_match": 50,
+      "rows": 113,
+      "shorter_span": 38,
+      "unique_in_clean_file": 26,
+      "unique_match": 55
+    },
+    "preliminary": {
+      "full_in_clean_file": 4435,
+      "label_parse_hold": 173,
+      "literal_full_span": 8366,
+      "no_tree_match": 3774,
+      "rows": 12319,
+      "shorter_span": 6,
+      "unique_in_clean_file": 4437,
+      "unique_match": 8372
+    },
+    "space": {
+      "full_in_clean_file": 0,
+      "label_parse_hold": 62,
+      "literal_full_span": 0,
+      "longer_span": 777,
+      "no_tree_match": 558,
+      "rows": 1546,
+      "shorter_span": 87,
+      "unique_in_clean_file": 526,
+      "unique_match": 926
+    }
+  },
+  "files_with_parser_errors": 110,
+  "grants": 0,
+  "implementation": "1de3bc9eb61e8c4653d484f84b1d0109e5c4cbb41f7f21fd555a81c17dfba95e",
+  "modules": 256,
+  "parser": "5b6ddb915d28ee1e69dd17819319657d3092103516db3fed0267758a9371442b",
+  "release": false,
+  "trace_error_files": 2,
+  "training": false,
+  "tree": "e7bde639d4349e71bc2229f50dfd14608c23d360576b208c4799c132b960ad3c",
+  "uses": []
+}

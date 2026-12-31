@@ -1,0 +1,10 @@
+{
+  "code": "bab2124db8d882bc2ceecdab5ad268f77cfcce4053dc40ca7a39e9167abf6ef4",
+  "probe": "6fac17343070b7f890e6aacf7efc6c2243484e7a7241554f505d167089596103",
+  "targets": "5e2a0ec8a5d96d9e71398113aa423a507e14ba3c91203d5a7d88d635ad774dad",
+  "dense_theorems": 69,
+  "definitions": 7,
+  "files": 3,
+  "training_authorization": false,
+  "release_approved": false
+}

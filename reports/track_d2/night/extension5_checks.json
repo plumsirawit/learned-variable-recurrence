@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "ok": 243
+  },
+  "code": "343279eef82cdd61228087e1369e1f4a488ecb8968084e744547f4a43f6eb5c6",
+  "coverage": {
+    "dense": 319,
+    "sft": 243
+  },
+  "files": 18,
+  "probe": "5208623f99386c6fb6203adb7c8c2a74d8e768231449b73749277c07bb28af71",
+  "project": "6fac17343070b7f890e6aacf7efc6c2243484e7a7241554f505d167089596103",
+  "project_targets": "c2cbe99134d94eaf46c8ad5b893ff5ee97e306c6ac055fea031e8dc61428b06d",
+  "proofs": "d5514edd9ba9c9d50b6f7ada753b639d9d94fdcd8afe888e586f5fb225e673f1",
+  "register": "ab2882ac5b94511f5e96f7143d55860b44caa73298b2be594bc15b1ef6e32000",
+  "release_approved": false,
+  "sources": "edb0e2335ba7ace0e051c6c616e14e85c464cb2a25187348a081157fa9adcf50",
+  "training_authorization": false,
+  "typed": 510
+}

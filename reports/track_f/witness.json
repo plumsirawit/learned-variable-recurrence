@@ -1,0 +1,39 @@
+{
+  "admitted": 0,
+  "counts": {
+    "eligible": 24,
+    "no_minimal_query": 28,
+    "reserve": 11
+  },
+  "plan": "ac147184d6e4a5a72df25fdd6519442a1c9bac4b8c969d5eb22d515c1ae0a8d4",
+  "rows": "a0991f556092288bc611083fdc4893e33029846286cb2fb9f8d00e95e11766d5",
+  "summary": {
+    "answer": 1710,
+    "beyond_answer": 0,
+    "beyond_controls": 0,
+    "distinct_answers": 17,
+    "families": 24,
+    "input": 2988,
+    "outcomes": {
+      "grind": {
+        "ok": 24
+      },
+      "reference": {
+        "ok": 24
+      },
+      "simp": {
+        "rejected": 24
+      }
+    },
+    "verified": 24
+  },
+  "uses": [],
+  "receipt": "4b2fd2f8aaf6f514ce52d7f6c436a5cf34aabd8d57bba79081e72a8a1add6939",
+  "generator": "2548dea6d7fa093766be5d5bb96e64d1e8ee3a7aa017a3a57df40347930f003c",
+  "origin": "Codex-assisted original queries",
+  "teacher": null,
+  "rights": "project-original internal research",
+  "screened": 0,
+  "training_authorization": false,
+  "release": false
+}

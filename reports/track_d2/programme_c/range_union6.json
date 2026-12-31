@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "cross_group_repeats": 11,
+    "matched_blocks": 25358,
+    "matched_steps": 43445,
+    "modules": 6750,
+    "within_group_repeats": 75
+  },
+  "distinct_literal_pairs": 43359,
+  "excluded_ranges": {
+    "114": {
+      "complete": 15,
+      "scheduled": 50,
+      "sha256": "9e9d90772066705cb660804aa7cdc6da2b90dc209f22a43ec898ddb512936bc9"
+    }
+  },
+  "grants": 0,
+  "implementation": "47f7f037fb6b08dd31e9c3f3f34426a19a9e016306daf030f0f250a74f30d174",
+  "parents": [
+    "e78bd7174b6a2793e246722e7ca3c29d89cddb9adcd0d17dd7b17641e73dba17",
+    "cd69a27ba1fc3dc5ef15187c2f292b761d604c0deaa837838b4214e8ad8efb18",
+    "ea07d9de7e168c4c7a6a921585afb92247a72c3349523e284343dc2f14e4b79e",
+    "09fd299bf90df08b9b36b059e7ded6add9a799624518fa8f36d62318e3bc3537",
+    "2dd2aa4f7f2fbe42ea9f58b239e361aba43e3b31d9b3d6150450760d2042dd84",
+    "062620255083a69219ff9e017fc9b2ddd7fef094f1283103ac8a8fd1ff422489",
+    "92cceced0c8f6000174462094fa5d1974db4a4a8a25b997c852de9a5f1f8079b",
+    "f73f5a309e52d538401ce54e7347c9ba956049218bf60ec9f24b0ed7d85ca56e",
+    "1d618c8da0c4c2932f8b8d0785acfd98b1c0e6e570f7c0763731391e38496950",
+    "05e01263df64f9f8244c294399b7c7a06f823fbf1277eedf234c809c364f95e0",
+    "2-ddbf6219374bf959904db7c26cb6d2ba7ab08a8bb8c6e1963e2e779d407543cc",
+    "hold-9e9d90772066705cb660804aa7cdc6da2b90dc209f22a43ec898ddb512936bc9",
+    "b9c2fda60649cf11802b6ebb85ffdbe0c3f388d20947c8c944718c3d0bd4eab1",
+    "73b31432872432c5ce86d71758ab9a4309b77864cee55cf6ffb4b6cc14558170"
+  ],
+  "release": false,
+  "training": false,
+  "uses": []
+}

@@ -1,0 +1,90 @@
+{
+  "arms": {
+    "D4-42M": {
+      "anonymous_sha256": "07e906f55e376090d8248ee9ae4eeb4ec0cb92345a928401da3101ce92a70083",
+      "bytes": 506330787,
+      "exact": true,
+      "load_s": 0.3974,
+      "peak_bytes": 2272943616,
+      "save_s": 0.1868,
+      "stress_s": 0.0455
+    },
+    "D8-42M": {
+      "anonymous_sha256": "14255998d6525989b6c7b530dc51a5ae0d343efe8ed1f57cfe9a311bf0084b90",
+      "bytes": 507640227,
+      "exact": true,
+      "load_s": 0.6163,
+      "peak_bytes": 2949387264,
+      "save_s": 0.2023,
+      "stress_s": 0.5014
+    },
+    "D8-84M": {
+      "anonymous_sha256": "1d70b0be6b69c269d5ac4af6a19c5462b3e5428e9aabbc181391a3ec4d2e2367",
+      "bytes": 1007924643,
+      "exact": true,
+      "load_s": 1.0282,
+      "peak_bytes": 4281353728,
+      "save_s": 0.4859,
+      "stress_s": 0.0995
+    },
+    "G4-42M": {
+      "anonymous_sha256": "52409259fe681a3118c27a6362a730c97ee582ac2a0bbcf91a8acf4a0c7c1fc9",
+      "bytes": 506330787,
+      "exact": true,
+      "load_s": 0.4492,
+      "peak_bytes": 2317446656,
+      "save_s": 0.1861,
+      "stress_s": 0.0789
+    },
+    "R-LN-21M": {
+      "anonymous_sha256": "4f2c334465e7a25371af8951f0f8899dac5a4bababfeed138a5496bb4053ad11",
+      "bytes": 255531987,
+      "exact": true,
+      "load_s": 0.1757,
+      "peak_bytes": 4874663936,
+      "save_s": 0.0989,
+      "stress_s": 0.0809
+    },
+    "R-LN-42M": {
+      "anonymous_sha256": "9ad80bd5e6b276ab767044454cd0a9fda4dbbac3ec3c409e84c4a6963c64644c",
+      "bytes": 506354643,
+      "exact": true,
+      "load_s": 0.4206,
+      "peak_bytes": 6925228544,
+      "save_s": 0.1892,
+      "stress_s": 0.1401
+    }
+  },
+  "calibration": "b13f88c7723c4e59faa12fad34568dc188ee74e92d8d7794a500f599e27f62d6",
+  "deterministic": true,
+  "device": "NVIDIA L40S",
+  "engine": "3219d8e37e28c7490a8efd4ac3f1f464e152e81208485824f0c34a7e51bc2fd0",
+  "fixture": "4c8157a22e306dd986bae90ee340a9fc6a93afb301c0c44234abee047e8f83ec",
+  "source": "original formal fixtures only",
+  "student_uses": [],
+  "torch": "2.16.0+cu132",
+  "receipt_sha256": "28d5e492d119944549e2f5ea390204c1ed6eab5877ce6025314a8a65165bc95f",
+  "journal": [
+    {
+      "seconds": 11,
+      "status": "ok",
+      "utc": 1797959393.2332296,
+      "start_sha256": "69b107f81ef4e1ed35b2ec3041df4c3aebde0de7a5c7315f837acdf6d98e7c1b",
+      "end_sha256": "ff6a4d27241b40f74dc2abf27cacfe3c33c2dc870c6b7ae53ca1d1fb8a776ec6"
+    },
+    {
+      "seconds": 11,
+      "status": "failed",
+      "utc": 1797959588.331678,
+      "start_sha256": "1aebfa9842b3bcbad04df0b764f0104a3d2a8fcc173ae36cb28abffb9a65c3f3",
+      "end_sha256": "ca5032f4d2fa36895b977e4cfcd908060fb679f30d6107ffdc361ed588a53871"
+    },
+    {
+      "seconds": 14,
+      "status": "ok",
+      "utc": 1797959614.9945436,
+      "start_sha256": "3e83b973f808bd572ffd68e053ade2e343cf9bd253d873ab5b485567de722703",
+      "end_sha256": "648fea274538d5dbd95272a5a879525d13abd62d1c123bf4772c75aed4db0457"
+    }
+  ]
+}

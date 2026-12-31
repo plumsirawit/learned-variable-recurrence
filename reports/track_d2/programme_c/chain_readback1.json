@@ -1,0 +1,18 @@
+{
+  "draws": {
+    "expression_differs": 4,
+    "match": 45,
+    "replay_post": 1
+  },
+  "grants": 0,
+  "implementation": "4d90a462983639a3e4a2dc1ed6ec9c625b0bec2d96240bb06e0be559e7eb08fa",
+  "parent": "9dda55fd4678e945b5f35b94b96fc7f9824deaa25b5c436cef8e79d7591a642c",
+  "release": false,
+  "training": false,
+  "unique_block_steps": {
+    "expression_differs": 8,
+    "match": 164,
+    "replay_post": 2
+  },
+  "uses": []
+}

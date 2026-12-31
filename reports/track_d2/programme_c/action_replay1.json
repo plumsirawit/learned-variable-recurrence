@@ -1,0 +1,14 @@
+{
+  "cases": 10,
+  "discarded_different_assignment": 1,
+  "failed_children_detected": 3,
+  "grants": 0,
+  "implementation": "e5750f681bbf2d1bab7e7223c20d918dddb30f0c94e9335b93ee52f7b8dbe325",
+  "indistinguishable_same_assignment": 1,
+  "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+  "model_eligible": 0,
+  "release": false,
+  "source": "71ff2ca354d6a97523fa053f2a4f01b15aa7a3bf973d87af864978cccee6f344",
+  "training": false,
+  "uses": []
+}

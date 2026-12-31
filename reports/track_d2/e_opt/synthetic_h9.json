@@ -1,0 +1,105 @@
+{
+  "admitted": 0,
+  "comparator": "7a18929256b59c97380e6d899079e8255d77dd8f1cbed7d810f1838e09f1a071",
+  "contract": "568f5d59e5ad58d1135634563af19ba78059eef78f4f54ca85cce995e8f1c3b0",
+  "kernel": "265674f9ac4272221e2620a413d9afed816eb20fd1dde63a61d2b52173c2f63c",
+  "live_changes": 0,
+  "results": {
+    "development": {
+      "baseline": {
+        "affected_families": 0,
+        "false_holds": 0,
+        "families": 64,
+        "misses": 0,
+        "negatives": 128,
+        "positives": 192,
+        "wilson95": [
+          0.0,
+          0.05663
+        ]
+      },
+      "bounded": {
+        "affected_families": 0,
+        "false_holds": 0,
+        "families": 64,
+        "misses": 0,
+        "negatives": 128,
+        "positives": 192,
+        "wilson95": [
+          0.0,
+          0.05663
+        ]
+      }
+    },
+    "validation": {
+      "baseline": {
+        "affected_families": 0,
+        "false_holds": 0,
+        "families": 64,
+        "misses": 0,
+        "negatives": 128,
+        "positives": 192,
+        "wilson95": [
+          0.0,
+          0.05663
+        ]
+      },
+      "bounded": {
+        "affected_families": 0,
+        "false_holds": 0,
+        "families": 64,
+        "misses": 0,
+        "negatives": 128,
+        "positives": 192,
+        "wilson95": [
+          0.0,
+          0.05663
+        ]
+      }
+    }
+  },
+  "stages": {
+    "compile": {
+      "cpu_s": 0.000703,
+      "disk_write_B": 94567,
+      "process_peak_KiB": 39936,
+      "read_B": 4378278,
+      "wall_s": 0.36512,
+      "write_B": 94887
+    },
+    "development_baseline": {
+      "cpu_s": 0.082498,
+      "disk_write_B": 0,
+      "process_peak_KiB": 40960,
+      "read_B": 950,
+      "wall_s": 0.082497,
+      "write_B": 0
+    },
+    "development_bounded": {
+      "cpu_s": 0.065403,
+      "disk_write_B": 0,
+      "process_peak_KiB": 40960,
+      "read_B": 118,
+      "wall_s": 0.065402,
+      "write_B": 0
+    },
+    "validation_baseline": {
+      "cpu_s": 0.081513,
+      "disk_write_B": 0,
+      "process_peak_KiB": 40960,
+      "read_B": 118,
+      "wall_s": 0.081512,
+      "write_B": 0
+    },
+    "validation_bounded": {
+      "cpu_s": 0.066236,
+      "disk_write_B": 0,
+      "process_peak_KiB": 40960,
+      "read_B": 118,
+      "wall_s": 0.066235,
+      "write_B": 0
+    }
+  },
+  "synthetic": true,
+  "worker": "a04dc631db104f0d610f0d079da046413251b06b2b86ac9485407200e9f8a5b1"
+}

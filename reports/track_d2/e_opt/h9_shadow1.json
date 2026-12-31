@@ -1,0 +1,118 @@
+{
+  "admitted": 0,
+  "base": "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff",
+  "counts": {
+    "segment": {
+      "answer": 138244,
+      "labels": 140481,
+      "positions": 347796,
+      "records": 2237
+    },
+    "source": {
+      "labels": 0,
+      "positions": 4407071,
+      "records": 42522
+    },
+    "whole": {
+      "answer": 1677598,
+      "labels": 1707462,
+      "positions": 3460455,
+      "records": 29864
+    }
+  },
+  "delta": {
+    "source": {
+      "content": 399438,
+      "duplicates": 2,
+      "labels": 0,
+      "positions": 400865,
+      "records": 1427
+    },
+    "whole": {
+      "content": 399438,
+      "duplicates": 2,
+      "labels": 264991,
+      "positions": 403719,
+      "records": 1427
+    }
+  },
+  "implementation": "9826c4f4e7c580951ecb510d854be5ddbc711f752e8e8b39963ee9a3f6fb6f2c",
+  "parent": "486e2de1d9444e59dabda52bc0be2bdcef7f60f5367d5c7536f2848847f664ce",
+  "receipt": "af88c30e647a693f4e5f25afc141608015912e846efc02c9a89e168c4d444512",
+  "release": false,
+  "shadow": "336e4716789829ca8059dad03acaaccd6dd0afd6868dc85c66a0707c3d2afd09",
+  "stages": {
+    "append": {
+      "cpu_s": 2.736902,
+      "disk_write_B": 26161963,
+      "group_cpu_s": 2.737267,
+      "group_highwater_B": 581050368,
+      "process_peak_KiB": 752292,
+      "read_B": 127895609,
+      "wall_s": 2.737633,
+      "write_B": 26161963
+    },
+    "base": {
+      "cpu_s": 4.940076,
+      "disk_write_B": 0,
+      "group_cpu_s": 4.950793,
+      "group_highwater_B": 581050368,
+      "process_peak_KiB": 752292,
+      "read_B": 186335711,
+      "wall_s": 4.955853,
+      "write_B": 945
+    },
+    "prefix": {
+      "cpu_s": 19.337822,
+      "disk_write_B": 185341912,
+      "group_cpu_s": 19.338516,
+      "group_highwater_B": 581050368,
+      "process_peak_KiB": 752292,
+      "read_B": 294274604,
+      "wall_s": 19.343807,
+      "write_B": 185341912
+    },
+    "readback": {
+      "cpu_s": 0.283268,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.283882,
+      "group_highwater_B": 581050368,
+      "process_peak_KiB": 752292,
+      "read_B": 22425292,
+      "wall_s": 0.283279,
+      "write_B": 0
+    },
+    "role_check": {
+      "cpu_s": 1.235885,
+      "disk_write_B": 0,
+      "group_cpu_s": 1.236404,
+      "group_highwater_B": 581050368,
+      "process_peak_KiB": 752292,
+      "read_B": 9731958,
+      "wall_s": 1.235922,
+      "write_B": 0
+    },
+    "total": {
+      "cpu_s": 30.354397,
+      "disk_write_B": 211503875,
+      "group_cpu_s": 30.365226,
+      "group_highwater_B": 581050368,
+      "process_peak_KiB": 752292,
+      "read_B": 758809373,
+      "wall_s": 30.377237,
+      "write_B": 211504820
+    },
+    "unchanged": {
+      "cpu_s": 1.811766,
+      "disk_write_B": 0,
+      "group_cpu_s": 1.812364,
+      "group_highwater_B": 581050368,
+      "process_peak_KiB": 752292,
+      "read_B": 118135576,
+      "wall_s": 1.81205,
+      "write_B": 0
+    }
+  },
+  "training": false,
+  "uses": []
+}

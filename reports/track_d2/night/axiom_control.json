@@ -1,0 +1,51 @@
+{
+  "code": "0cc7e4f79f50398dc238027ba6d60667a7997f352200a7e12add7212e51e736f",
+  "compiler": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+  "probe": "5208623f99386c6fb6203adb7c8c2a74d8e768231449b73749277c07bb28af71",
+  "implementation": "b39bd22253a76816ee6d24284e69674d0b491be343fd71f9ee9376833d1485f6",
+  "observations": {
+    "module_sound": {
+      "admissible": true,
+      "axioms": []
+    },
+    "legacy_sound": {
+      "admissible": true,
+      "axioms": []
+    },
+    "module_unsound": {
+      "admissible": false,
+      "axioms": [
+        "Control.hiddenFoundation"
+      ]
+    },
+    "legacy_unsound": {
+      "admissible": false,
+      "axioms": [
+        "Control.hiddenFoundation"
+      ]
+    },
+    "module_bridgeGood": {
+      "admissible": true,
+      "axioms": []
+    },
+    "legacy_bridgeGood": {
+      "admissible": true,
+      "axioms": []
+    },
+    "module_bridgeBad": {
+      "admissible": false,
+      "axioms": [
+        "Control.hiddenFoundation"
+      ]
+    },
+    "legacy_bridgeBad": {
+      "admissible": false,
+      "axioms": [
+        "Control.hiddenFoundation"
+      ]
+    }
+  },
+  "synthetic": true,
+  "uses": [],
+  "release_approved": false
+}

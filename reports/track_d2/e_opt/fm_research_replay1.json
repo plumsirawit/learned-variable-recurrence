@@ -1,0 +1,32 @@
+{
+  "admitted": 0,
+  "bytes": 2769630,
+  "completed": 16,
+  "counts": {
+    "answer_bpe": 51906,
+    "dense_bpe": 109480,
+    "families": 1071,
+    "proofs": 1071,
+    "statements": 1071,
+    "types": 1071
+  },
+  "engine": "17b804095b910ac4f9eb4a097724a1773b1551a1b9033d1cd55aa1e3126e0b17",
+  "files": 28,
+  "finished": true,
+  "join": "aedfa73bf8a1a2cb439e1d21a731bb9da5ee0c96fb6c2c04808f3f24196c8d31",
+  "modules": 699,
+  "outcomes": {
+    "ok": 16
+  },
+  "package": "7abf685a294c7222d9499926ffdd6a6fad477265ea37b999f8d30e7909830ba4",
+  "passed": 21,
+  "pending": 0,
+  "receipt": "c34bb4c3971d7fbfa93ddda14e21df7dcc23877706ee6a0e63d04e206384464f",
+  "redistribution_cleared": 0,
+  "release": false,
+  "sample_size": 21,
+  "selected": 16,
+  "training": false,
+  "unmatched": 0,
+  "uses": []
+}

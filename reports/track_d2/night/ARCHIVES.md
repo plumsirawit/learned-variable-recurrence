@@ -1,0 +1,17 @@
+# Earlier sources and contribution history · 21 December 2026
+
+[Why v3 was withdrawn](HISTORY.md) · [Full credit scan](credit_history.json) · [Revision list](snapshots.json) · [Private match receipt](witnesses.json)
+
+The full local scan of the 36,762 first-parent commits ending at the pinned Mathlib revision found 17,723 commit records touching 2,842 current paths in the prior assignment register. 447 messages or author records triggered review on 2,378 paths. It scanned metadata only. The second pass reproduced the path register and credit evidence byte for byte. The first 512-commit pilot understated the breadth. The broader review also retained three ambiguous or adjacent records, adding a single path to the hold. Tooling, automated repository maintenance, common personal or mathematical names, and actual proof assistance have different implications. This conservative file-level screen does not measure the share of generated text.
+
+## Can a historical independent source establish provenance?
+
+Use the public revision identifier only for network access. Pin immutable snapshots in a separate bare store without checkout, hooks or historical code execution. Read only grants and exact positively assigned paths. A current path with a signal must have a source **earlier in the first-parent sequence than its earliest detected credit**, verified independently of commit timestamps. The date labels in the revision list are exclusive monthly cutoffs. Try the most recent qualifying historical snapshot first. A file contributes at a single revision. No new tasks, family relabeling, or counts from held-out panels. No original or renamed historical scripts are executed.
+
+The August pilot identified 11,160 full-line matches on 769 files before stricter checks. For the production audit, require the root license hash, no unhandled root notice, verified source object, affirmative header review, no attribution or origin marker on the historical file, unique full-line match, line start outside comments, no indented continuation, original role and exact digest. Stop scanning for command starts at an ambiguous quotation. Retain original notice, source digest, offsets and transformations privately. The current Lean verification separately establishes the original **current** declaration boundaries and compatibility. This is not evidence of identical elaboration or dependencies in older Lean versions.
+
+Two complete independent audits agreed on 27,631 witnesses in 2,284 files, including 16,226 dense theorems, 3,314 definitions and 8,091 whole proofs. 3,720 declarations are at the pinned current revision on 401 files with no path signal. 23,911 match earlier versions. These counts precede portability and duplicate filters. Exact bytes can establish an independent textual source even if the same current file later received assisted changes. A later alternative proof, changed statement or partial match cannot qualify this way. No blanket review of the entire upstream project.
+
+## Limits
+
+A first-parent screen cannot guarantee completeness for moves, squashed branches, external discussion, unpublished assistance or missing credit. A historical matching proof still depends on its original context for meaning. The ownership review here concerns the exact printed bytes. Current verification is a separate compatibility measurement. These are internal engineering decisions and require a new rights review before any release. The withdrawn v3 graph, previous fit and seed 29 remain unusable regardless of subsequent exact matches.

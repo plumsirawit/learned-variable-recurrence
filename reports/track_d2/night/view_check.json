@@ -1,0 +1,130 @@
+{
+  "lineage": "7e53884a5e8eb27ee6a79970b1c7f489f965fce2d1941791ee8cc01643dfa1da",
+  "inputs": "205d5494ff93f5d300abab61fe3f4d7590f6e066ff21734ed0d72b2f9b2f6df9",
+  "implementation": "bdad719c4d4b0b35bb4163ee428d9e0f4f78853348c1bff3f3b4f802a5821f4f",
+  "source": "157c4d5d819ec55d133e0278d4a5f209b65449c89c4910fd01493cc02df6ca7e",
+  "parent": "6fb8724e88e365ad7d178095da0560cea033d82e5f8cbf39fd297b054c724305",
+  "code": "5ac6034cf2e56155db21765f3c3b3d0d9f5ea6ea080e8e99da53ef0ed4cb20d2",
+  "verified": {
+    "proof": {
+      "manifest": "12335da7ac0e9b234d19c337e71416c5ce2d9b55c6fb5314a69fcaa0ec28dede",
+      "rights": "2b3cda4c28e9b89b2e976645c54472ed35d5ae59f0db5186df492073b2c735d0",
+      "cost": {
+        "rows": 9087,
+        "prompt": 444691,
+        "answer": 314157,
+        "eos": 9087,
+        "response": 9087,
+        "predictions": 777022,
+        "labels": 323244
+      },
+      "original": {
+        "order": "dacdbc6b70fd59d8f7ea1d0aeeff54d7482e5f97ac431207f3d64f625d018a98",
+        "steps": 95,
+        "labels": {
+          "min": 445.0,
+          "p10": 718.0,
+          "median": 2088.0,
+          "p90": 7379.600000000002,
+          "max": 21808.0
+        },
+        "exposure_ratio": 49.00674157303371,
+        "padded_positions": 1094400,
+        "synchronous_positions_proxy": 1094400,
+        "padded_positions_per_step": {
+          "min": 6144.0,
+          "p10": 6144.0,
+          "median": 12288.0,
+          "p90": 18432.0,
+          "max": 80640.0
+        },
+        "rank_microbatches": 300,
+        "maximum_per_rank": 4
+      },
+      "balanced": {
+        "order": "e2686fd992ad1640801d52c1e0099c56c7cbe9bedf44c6e2f20dc25bd7176d45",
+        "steps": 95,
+        "labels": {
+          "min": 2886.0,
+          "p10": 3297.0,
+          "median": 3434.0,
+          "p90": 3450.6,
+          "max": 3924.0
+        },
+        "exposure_ratio": 1.3596673596673596,
+        "padded_positions": 1045376,
+        "synchronous_positions_proxy": 1115904,
+        "padded_positions_per_step": {
+          "min": 4864.0,
+          "p10": 5939.2,
+          "median": 9216.0,
+          "p90": 19648.0,
+          "max": 22464.0
+        },
+        "rank_microbatches": 285,
+        "maximum_per_rank": 1
+      }
+    },
+    "action": {
+      "manifest": "f119b9d3dd229ac0537e90d679201fae7645fa3a8543273e365ca1017867aaf2",
+      "rights": "1f4aeef6c4a8792679dd66afb8ec34bb1e43646c9271d7569089940b92dcf844",
+      "cost": {
+        "rows": 5293,
+        "prompt": 448335,
+        "answer": 108972,
+        "eos": 5293,
+        "response": 5293,
+        "predictions": 567893,
+        "labels": 114265
+      },
+      "original": {
+        "order": "6f0a4f319cc7536ef2173abc4265a88c7afe58566cbf2b02420a5e4365545e37",
+        "steps": 56,
+        "labels": {
+          "min": 498.0,
+          "p10": 944.0,
+          "median": 1762.5,
+          "p90": 3168.0,
+          "max": 7474.0
+        },
+        "exposure_ratio": 15.008032128514056,
+        "padded_positions": 761216,
+        "synchronous_positions_proxy": 763008,
+        "padded_positions_per_step": {
+          "min": 6144.0,
+          "p10": 6144.0,
+          "median": 12288.0,
+          "p90": 18432.0,
+          "max": 54656.0
+        },
+        "rank_microbatches": 177,
+        "maximum_per_rank": 3
+      },
+      "balanced": {
+        "order": "43cbb440ce276021b41ddb385a3ace1fcf4229a70396228b41609675ae62c2bf",
+        "steps": 56,
+        "labels": {
+          "min": 1939.0,
+          "p10": 2023.5,
+          "median": 2041.0,
+          "p90": 2047.0,
+          "max": 2291.0
+        },
+        "exposure_ratio": 1.1815368746776689,
+        "padded_positions": 734592,
+        "synchronous_positions_proxy": 783168,
+        "padded_positions_per_step": {
+          "min": 7040.0,
+          "p10": 9120.0,
+          "median": 12992.0,
+          "p90": 17984.0,
+          "max": 20608.0
+        },
+        "rank_microbatches": 168,
+        "maximum_per_rank": 1
+      }
+    }
+  },
+  "uses": [],
+  "trained": false
+}

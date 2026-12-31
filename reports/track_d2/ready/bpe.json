@@ -1,0 +1,1 @@
+{"vocab": 16384, "sha": "614ef8844809609a462cda1d8324b236f3f3958e87d14a60cce5b05fe5e0b481", "repeat": "614ef8844809609a462cda1d8324b236f3f3958e87d14a60cce5b05fe5e0b481", "bytes": {"source": 1257935, "state": 4801535, "kernel": 3529967, "subgoal": 11310670, "afp": 5427113, "isabelle": 791009, "hol": 141058, "code": 1458095, "leanlib": 584519, "prose": 35113497}, "strings": 47875}

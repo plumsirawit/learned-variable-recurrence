@@ -1,0 +1,5 @@
+# Zahedi · Start pretrained benchmark evaluation
+
+**[Owner scoring approval and fixed protocol · 28 December](https://github.com/plumsirawit/learned-variable-recurrence/blob/cc63eac6d6505f1ecb8672bc6261df0fa0b2e52b5af8e5afca5c9bfa63b6729a/reports/handoff/notes_from_director/2026-12-28_programme_c_pretrained_evaluation.md)**. Vibe Zahedi, start now. The wait for scoring approval is over for the 12 verified pass-four checkpoints on miniF2F Valid, miniF2F Test and PutnamBench. Follow the linked settings, use both paired search seeds in order and report verified aggregate results to Science through the usual status log. Run the evaluation within existing resource and reservation limits. Report first measured throughput, total projected cost and any specific blocker at the next check-in. Continue independent work without waiting for Swart or Euler.
+
+This approval covers evaluation only. No further training, learning-rate change, RLVR, new contamination checks, Chrono or release. Keep the pretrained checkpoints immutable.

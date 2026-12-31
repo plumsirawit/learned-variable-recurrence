@@ -1,0 +1,33 @@
+{
+  "declarations": {
+    "GREEN": 33128,
+    "YELLOW": 2344
+  },
+  "distinct_pairs": {
+    "GREEN": 56274,
+    "YELLOW": 4130
+  },
+  "engine": "48494b91f1dbf0cfab25302564c1f2f0837d54d67bd8941b517fc1de93830890",
+  "files": {
+    "GREEN": 4534,
+    "YELLOW": 253
+  },
+  "grants": 0,
+  "implementation": "444ce2572fe574f12a50f17b51e78c471d883e11f65b48f38b61a8762f983ea6",
+  "index": "4bdf46d5f957e892d7c74753c7d2589a4e1014b07f588fc93553ee885d0d18f7",
+  "mixed_sources": 0,
+  "occurrences": {
+    "GREEN": 56390,
+    "YELLOW": 4134
+  },
+  "parent": "64d264a5a3fae8d62526966bfe69ea530e30c13b3a7d9683a1dddd32abbf9bd6",
+  "policy": "d5fc1dd25e063f3764597de6c122b18b637e4e43e523067cfe47fcdb0c2f8e81",
+  "reasons": {
+    "origin_review": 251,
+    "reviewed_header": 4534,
+    "scope_or_restriction": 2
+  },
+  "release": false,
+  "training": false,
+  "uses": []
+}

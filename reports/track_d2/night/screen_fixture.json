@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "protected_inputs": 0,
+  "authorized_uses": [],
+  "decisions": {
+    "exclude_source": 1,
+    "exclude_equivalent": 1,
+    "review_surface": 1,
+    "review_near": 2,
+    "review_lineage": 2,
+    "audit_pool": 2,
+    "hold_missing": 2,
+    "hold_parse": 1
+  },
+  "parameters": {
+    "shingle": 4,
+    "jaccard": 0.55,
+    "containment": 0.8,
+    "minimum_contained": 6
+  }
+}

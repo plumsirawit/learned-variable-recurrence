@@ -1,0 +1,57 @@
+{
+  "chunks": 69,
+  "commitment": "5e68bf4ef104919305a4e6e9076786e2021f889fcc5a47fa3db5498d6551011b",
+  "complete": 8743,
+  "counts": {
+    "literal": {
+      "full_in_clean_file": 12999,
+      "label_parse_hold": 1917,
+      "literal_full_span": 25911,
+      "no_tree_match": 50187,
+      "rows": 78068,
+      "shorter_span": 53,
+      "unique_in_clean_file": 13023,
+      "unique_match": 25964
+    },
+    "other": {
+      "full_in_clean_file": 0,
+      "label_parse_hold": 284,
+      "literal_full_span": 0,
+      "longer_span": 640,
+      "no_tree_match": 1328,
+      "rows": 3084,
+      "shorter_span": 750,
+      "unique_in_clean_file": 741,
+      "unique_match": 1472
+    },
+    "preliminary": {
+      "full_in_clean_file": 141466,
+      "label_parse_hold": 3738,
+      "literal_full_span": 262948,
+      "no_tree_match": 143546,
+      "rows": 410484,
+      "shorter_span": 252,
+      "unique_in_clean_file": 141614,
+      "unique_match": 263200
+    },
+    "space": {
+      "full_in_clean_file": 0,
+      "label_parse_hold": 3821,
+      "literal_full_span": 0,
+      "longer_span": 24404,
+      "no_tree_match": 19452,
+      "rows": 51050,
+      "shorter_span": 2518,
+      "unique_in_clean_file": 14231,
+      "unique_match": 27777
+    }
+  },
+  "engine": "bbe5a5f6aa909c91ec42b3db4e0adcca4acee6cdfdc79bf905f3968bbb243686",
+  "errors": 3716,
+  "finished": true,
+  "grants": 0,
+  "release": false,
+  "skipped": 124,
+  "training": false,
+  "uses": []
+}

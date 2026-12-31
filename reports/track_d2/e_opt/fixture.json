@@ -1,0 +1,45 @@
+{
+  "added": 0,
+  "cores": 2,
+  "gpu_s": 0,
+  "mode": "fixture",
+  "result": {
+    "library_B": 22096,
+    "queries_per_channel": 18048,
+    "rows": 2048,
+    "synthetic": true
+  },
+  "stages": {
+    "compile": {
+      "cpu_s": 0.000514,
+      "disk_write_B": 94567,
+      "group_cpu_s": 0.360651,
+      "group_highwater_B": 64659456,
+      "process_peak_KiB": 36864,
+      "read_B": 4378274,
+      "wall_s": 0.361621,
+      "write_B": 94887
+    },
+    "index70": {
+      "cpu_s": 0.514626,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.515023,
+      "group_highwater_B": 68632576,
+      "process_peak_KiB": 81920,
+      "read_B": 947,
+      "wall_s": 0.514637,
+      "write_B": 0
+    },
+    "index75": {
+      "cpu_s": 0.509239,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.509848,
+      "group_highwater_B": 69255168,
+      "process_peak_KiB": 82944,
+      "read_B": 115,
+      "wall_s": 0.509254,
+      "write_B": 0
+    }
+  },
+  "worker": "8c63682f0b8c5710d8f4e769456e8bd602600fa6b0fe771988d2fa0cd299f271"
+}

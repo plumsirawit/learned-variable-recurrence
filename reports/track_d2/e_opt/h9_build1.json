@@ -1,0 +1,21 @@
+{
+  "admitted": 0,
+  "covered": 1894,
+  "failures": {},
+  "finished": true,
+  "holds": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "implementation": "a050ea8be65aa0a784ba4804026c77565dc5e9d81a4ef0def75fea02a9abe571",
+  "key": "c1acae3e30dee72855455e2cc88b083347675bff696a9d3bb151dfc9bf04a05d",
+  "matched": 1768,
+  "plan": "ce2774ccaa34235d9be2c1befe30b098d939ed17c5b6a34b8b6cc852eea23f66",
+  "planned": 1768,
+  "queue_s": 327.939,
+  "readback_s": 4.416,
+  "release": false,
+  "resumed": 0,
+  "reused": 985,
+  "setup_s": 28.913,
+  "training": false,
+  "uses": [],
+  "verified": "15379aa1d471bbe1eb334d68ab3d9f1e343b55d12717f96e7c688bf2997bb907"
+}

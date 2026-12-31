@@ -1,0 +1,36 @@
+{
+  "blocks": {
+    "error": 6,
+    "expression_differs": 128,
+    "match": 2617,
+    "replay_post": 3,
+    "timeout": 63,
+    "trace": 6
+  },
+  "complete": 143,
+  "engine": "613c84a900a9c4c9b2f0c301b1ad55518878846239138ba7ac9f6495b8d4ab10",
+  "grants": 0,
+  "implementation": "03a345481abe68d25c5613800700d8bb3ec7e224d6f0f993f55090f118032c7e",
+  "lexical_pairs": 4359,
+  "modules": {
+    "no_simple_block": 4,
+    "submitted": 139
+  },
+  "receipts": {
+    "172": "4d27c3a576c6edc5455e5b7693e54c9f839d6f10751743561627bd77e708b69f",
+    "173": "5ee516354ec9a5dc726168979f888df0eef873dd67042d6b6599d9b0ffed22fa",
+    "174": "86f2445fd18c00ffa72a73ac264ee7836ad12d4f18512787d424a0406ad15b91"
+  },
+  "release": false,
+  "steps": {
+    "error": 8,
+    "expression_differs": 180,
+    "match": 4364,
+    "replay_post": 10,
+    "timeout": 141,
+    "trace": 16
+  },
+  "training": false,
+  "unique_pairs": 4359,
+  "uses": []
+}

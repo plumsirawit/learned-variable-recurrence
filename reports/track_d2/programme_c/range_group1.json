@@ -1,0 +1,18 @@
+{
+  "chars": 12320557,
+  "components": 32884,
+  "declarations": 33126,
+  "distinct": 56272,
+  "extra_hold": 2,
+  "goals": 56059,
+  "grants": 0,
+  "implementation": "1c8dcf93bf441b472943480c0c3964b97b13b6737822a4261bc3daf7383849a9",
+  "labels": 2137743,
+  "parent": "20595cd522918c34fca6e7a6f2d47b7d1df0d72ed5ab6d21b4580c9db6284266",
+  "release": false,
+  "tactics": 41558,
+  "training": false,
+  "truncated": 53,
+  "uses": [],
+  "utf8": 13786509
+}

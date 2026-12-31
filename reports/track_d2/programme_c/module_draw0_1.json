@@ -1,0 +1,33 @@
+{
+  "cached": 0,
+  "commitment": "0ecb1d6d403ccc5fa388840e7fedb45cbc3c2e769570684616a964f160f47d38",
+  "complete": 50,
+  "counts": {
+    "expression_differs": 6,
+    "match": 309
+  },
+  "engine": "b24eae89b6df63c3213af47587b9754551bac6b250bae3a25cc3cf8baed0c7b7",
+  "excluded": 191,
+  "finished": true,
+  "grants": 0,
+  "implementation": "15f8f5d75b93afac88064e09b66b2b35c3ba6d3ff2ebbe145de5450d7720e855",
+  "lane": 0,
+  "modules": {
+    "no_binding": 9,
+    "no_simple_block": 7,
+    "submitted": 33,
+    "trace_error": 1
+  },
+  "pairs": "ebe70eb6b01a3c4752919ae554755ac3eb67a59ce74266c3294a84885ae5957b",
+  "parent": "b4a71f089d790003bfe413072a70b98295e0f63614a658254b665303b3342562",
+  "release": false,
+  "scheduled": 50,
+  "selected": "9cbc300158e64c730f4c4804b60aaa9059520fa0c993417912287a36116de9ba",
+  "steps": {
+    "expression_differs": 7,
+    "match": 463
+  },
+  "training": false,
+  "unique": 463,
+  "uses": []
+}

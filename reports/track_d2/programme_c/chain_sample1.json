@@ -1,0 +1,24 @@
+{
+  "block_steps": 174,
+  "blocks": 50,
+  "cached": 0,
+  "commitment": "907ae371e1b4dbd1e77ba098d8b812ab96b700fcc28ceee4c8932c01eb4361a6",
+  "complete": 50,
+  "counts": {
+    "expression_differs": 4,
+    "match": 45,
+    "replay_post": 1
+  },
+  "engine": "6e4f2d5d8256d9818f10d68485ae0bf3291630ba564eed35093ca505a6cb5660",
+  "finished": true,
+  "grants": 0,
+  "implementation": "fbc028cff45dec9e6684ffff91b9703ff110287772af0ba0e4f0e924a7d66e0e",
+  "lean": "0d003cb18642a7935d827390dbad69ed4a313b1d35eaaa646e02f110200a794b",
+  "matched_steps": 164,
+  "modules": 49,
+  "parent": "b4a71f089d790003bfe413072a70b98295e0f63614a658254b665303b3342562",
+  "release": false,
+  "scheduled": 50,
+  "training": false,
+  "uses": []
+}

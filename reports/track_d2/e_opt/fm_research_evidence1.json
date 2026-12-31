@@ -1,0 +1,25 @@
+{
+  "admitted": 0,
+  "candidate_records": 13873,
+  "external": 10281,
+  "grant_count": 9,
+  "historical_objects": [
+    8582,
+    9248,
+    10548,
+    12232
+  ],
+  "implementation": "bda8935349234d872748b45fb2b4cf44f1e7fb4e648cfa250e63cbb64c62d03b",
+  "joined": 1071,
+  "local_native": 2999,
+  "members": "e095c2da5461c74bbed8191637819d00486ff984addbbf0a883b83245bea9792",
+  "metadata": 13,
+  "native": 3994,
+  "proof_modules": 699,
+  "redistribution_cleared": 0,
+  "release": false,
+  "toolchain": 2049,
+  "training": false,
+  "transport": "cc2951db8407433108027aaaf7a4ede29166452b2b1efdc4223c3cc815b76ff7",
+  "uses": []
+}

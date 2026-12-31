@@ -1,0 +1,33 @@
+{
+  "code": "8093e81b6cb0f9b41b16a5501005905d8f98e443414017e5c3c0f350ab1e1dc5",
+  "commits": 290,
+  "edits": 4409,
+  "evidence": "82066c9004a73597e2db38deffa9cd6a156fe5d75eecebc75e80f02265ef624a",
+  "first_parent": 512,
+  "flagged": 867,
+  "hits": 33,
+  "implementation": "4b62a044f52edea5e2f0aea0874caab866bc291596385611c42686ee7197433e",
+  "inputs": "26ae098fdc39459754ca71829177ba5755db6fd3021c0a6c792e8b2c42b66e32",
+  "labels": {
+    "ai": 8,
+    "anthropic": 2,
+    "claude": 39,
+    "gemini": 5,
+    "harmonic": 1,
+    "llm": 4,
+    "opus": 7,
+    "sonnet": 3
+  },
+  "lineage": "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f",
+  "mapping": "b1804121d871c5388f21a31eca765397c6ddab8b18cfc71b60efc568230873a3",
+  "objects": {
+    "commit": 512,
+    "tree": 10436
+  },
+  "paths": 2249,
+  "revision": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "shallow": true,
+  "signals": "50821b9fa1f256899e66507b40677de45355598238a6637238337863de3dba92",
+  "source": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+  "uses": []
+}

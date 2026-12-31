@@ -1,0 +1,59 @@
+{
+  "observed_new": 0,
+  "prior_cpu_s": {
+    "closure92": 42,
+    "native87g": 2248,
+    "native87n": 1344,
+    "owner91g": 1862,
+    "owner91n": 406,
+    "replay88ga": 2366,
+    "replay88gb": 2352,
+    "replay88na": 609,
+    "replay88nb": 616,
+    "screen87": 320
+  },
+  "prior_failed_cpu_s": 672,
+  "projection_only": true,
+  "scenario": [
+    {
+      "core_equivalents": 3.98,
+      "core_s_per_k_limit": 288.0,
+      "half_pass_core_equivalents": 7.96,
+      "identities": 786,
+      "proposals": 8005,
+      "target": 100000
+    },
+    {
+      "core_equivalents": 19.9,
+      "core_s_per_k_limit": 57.6,
+      "half_pass_core_equivalents": 39.79,
+      "identities": 3928,
+      "proposals": 40022,
+      "target": 500000
+    },
+    {
+      "core_equivalents": 39.79,
+      "core_s_per_k_limit": 28.8,
+      "half_pass_core_equivalents": 79.59,
+      "identities": 7855,
+      "proposals": 80043,
+      "target": 1000000
+    },
+    {
+      "core_equivalents": 79.59,
+      "core_s_per_k_limit": 14.4,
+      "half_pass_core_equivalents": 159.18,
+      "identities": 15710,
+      "proposals": 160086,
+      "target": 2000000
+    },
+    {
+      "core_equivalents": 330.29,
+      "core_s_per_k_limit": 3.47,
+      "half_pass_core_equivalents": 660.58,
+      "identities": 65195,
+      "proposals": 664356,
+      "target": 8300000
+    }
+  ]
+}

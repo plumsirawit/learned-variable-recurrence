@@ -1,0 +1,9 @@
+{"key": "Lean-Workbook", "idx": 1, "counts": {"raw": 140214, "headers": 140094, "markers_or_size": 120}, "sha": "b5d8012ff0409a8b953d1fbd43e9966ef3ceef213aacc3f04116c06c834b680f"}
+{"key": "Lean-Workbook", "idx": 2, "counts": {"raw": 25214, "headers": 25209, "markers_or_size": 5}, "sha": "3579c607eb7857b8a8268bf1caf713754fe0415842e8a32a95a411a056162135"}
+{"key": "NuminaMath-LEAN", "idx": 4, "counts": {"raw": 104155, "headers": 42320, "unsupported": 2480, "markers_or_size": 59355}, "sha": "106cbdd2cc7d355fe4886b9056cb58a4ded709e3a7f53b7072879eebfd4b89c3"}
+{"key": "Goedel-Pset-v1", "idx": 7, "counts": {"raw": 433149, "headers": 317786, "unsupported": 111870, "markers_or_size": 3493}, "sha": "b4c5cc79a51ed2783efc6936be9976fb95bc203ad85277d60a2768a8519414d3"}
+{"key": "Goedel-Pset-v1", "idx": 8, "counts": {"raw": 433149, "headers": 317677, "unsupported": 111944, "markers_or_size": 3528}, "sha": "3a4f3bddd90e1df4e7931176606b2001e5211df4966b6d56e6b261a9b85e1cd5"}
+{"key": "Goedel-Pset-v1", "idx": 9, "counts": {"raw": 433148, "headers": 318459, "unsupported": 111251, "markers_or_size": 3438}, "sha": "dd592b2124616472c0dab3abb90093758f3344e21edf8874a6ebe86745b8c25b"}
+{"key": "Goedel-Pset-v1", "idx": 10, "counts": {"raw": 433148, "headers": 317948, "unsupported": 111767, "markers_or_size": 3433}, "sha": "b14d66770ca723b40ad2d6a312789724c9440143f5f278ed180485af59b6b9f9"}
+{"key": "SFT_dataset_v2", "idx": 12, "counts": {"raw": 32315, "headers": 26425, "unsupported": 5549, "markers_or_size": 341, "ambiguous": 126}, "sha": "e14cc317201c50c34d4970e70b16a7a7cd90ef7d39282451f6c83c62b462afb8"}
+{"key": "gsm8k", "idx": 14, "counts": {"raw": 7473, "markers_or_size": 3}, "sha": "cb9b93c0fc0b0abc7d2b38724b884128f24e608d8938b4142c47e6748faa31d6"}

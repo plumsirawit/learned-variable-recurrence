@@ -1,0 +1,263 @@
+{
+  "manifest": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+  "trees": "4f583fb755690658ca60f7425f9269093b64b32fcaf691883c94bc3e32f88256",
+  "negative": 37,
+  "code": "1eca759b7e37102f6b8e54896beae67b7572efd6f2a061eb855821047b888fe5",
+  "topics": {
+    "Geometry": {
+      "whole": 457,
+      "whole_answer": 20028,
+      "segment": 119,
+      "segment_answer": 7817,
+      "source": 771,
+      "content": 69440,
+      "definition": 121
+    },
+    "Order": {
+      "whole": 1062,
+      "whole_answer": 25546,
+      "segment": 106,
+      "segment_answer": 5880,
+      "source": 966,
+      "content": 64105,
+      "definition": 195
+    },
+    "AlgebraicTopology": {
+      "whole": 175,
+      "whole_answer": 4592,
+      "segment": 32,
+      "segment_answer": 1686,
+      "definition": 164,
+      "content": 26592,
+      "source": 221
+    },
+    "Data": {
+      "whole": 1263,
+      "whole_answer": 25433,
+      "segment": 144,
+      "segment_answer": 6698,
+      "definition": 549,
+      "content": 237852,
+      "source": 3209
+    },
+    "Algebra": {
+      "whole": 2701,
+      "whole_answer": 73098,
+      "segment": 412,
+      "segment_answer": 23138,
+      "definition": 1119,
+      "content": 407634,
+      "source": 5388
+    },
+    "SetTheory": {
+      "whole": 698,
+      "whole_answer": 24983,
+      "segment": 167,
+      "segment_answer": 8809,
+      "definition": 23,
+      "content": 26426,
+      "source": 450
+    },
+    "LinearAlgebra": {
+      "whole": 1026,
+      "whole_answer": 34789,
+      "segment": 201,
+      "segment_answer": 13079,
+      "source": 1688,
+      "content": 172044,
+      "definition": 345
+    },
+    "Tactic": {
+      "whole": 228,
+      "whole_answer": 5336,
+      "segment": 20,
+      "segment_answer": 1036,
+      "definition": 248,
+      "content": 30803,
+      "source": 120
+    },
+    "Topology": {
+      "whole": 1453,
+      "whole_answer": 52312,
+      "segment": 300,
+      "segment_answer": 19913,
+      "source": 1745,
+      "content": 153906,
+      "definition": 415
+    },
+    "RingTheory": {
+      "whole": 1070,
+      "whole_answer": 48851,
+      "segment": 292,
+      "segment_answer": 21465,
+      "source": 2616,
+      "content": 278243,
+      "definition": 418
+    },
+    "Analysis": {
+      "whole": 1885,
+      "whole_answer": 85286,
+      "segment": 458,
+      "segment_answer": 33672,
+      "source": 4213,
+      "content": 376255,
+      "definition": 349
+    },
+    "CategoryTheory": {
+      "whole": 374,
+      "whole_answer": 13964,
+      "segment": 81,
+      "segment_answer": 5267,
+      "source": 2887,
+      "content": 391305,
+      "definition": 2064
+    },
+    "Combinatorics": {
+      "whole": 553,
+      "whole_answer": 17287,
+      "segment": 121,
+      "segment_answer": 6502,
+      "source": 546,
+      "content": 47843,
+      "definition": 85
+    },
+    "AlgebraicGeometry": {
+      "whole": 93,
+      "whole_answer": 4361,
+      "segment": 24,
+      "segment_answer": 1219,
+      "definition": 134,
+      "content": 56797,
+      "source": 552
+    },
+    "NumberTheory": {
+      "whole": 610,
+      "whole_answer": 32963,
+      "segment": 177,
+      "segment_answer": 14570,
+      "definition": 138,
+      "content": 78736,
+      "source": 676
+    },
+    "Logic": {
+      "whole": 236,
+      "whole_answer": 3748,
+      "segment": 16,
+      "segment_answer": 748,
+      "definition": 33,
+      "content": 3577,
+      "source": 38
+    },
+    "GroupTheory": {
+      "whole": 210,
+      "whole_answer": 11341,
+      "segment": 72,
+      "segment_answer": 5227,
+      "definition": 152,
+      "content": 98663,
+      "source": 1084
+    },
+    "Probability": {
+      "whole": 239,
+      "whole_answer": 10679,
+      "segment": 39,
+      "segment_answer": 3474,
+      "source": 866,
+      "content": 104710,
+      "definition": 79
+    },
+    "ModelTheory": {
+      "whole": 199,
+      "whole_answer": 6726,
+      "segment": 43,
+      "segment_answer": 2185,
+      "source": 50,
+      "content": 5043,
+      "definition": 9
+    },
+    "Dynamics": {
+      "whole": 49,
+      "whole_answer": 1395,
+      "segment": 6,
+      "segment_answer": 393,
+      "source": 80,
+      "content": 7605,
+      "definition": 7
+    },
+    "Basic": {
+      "whole": 78,
+      "whole_answer": 1189,
+      "segment": 2,
+      "segment_answer": 75,
+      "source": 481,
+      "content": 28785,
+      "definition": 40
+    },
+    "MeasureTheory": {
+      "whole": 140,
+      "whole_answer": 9390,
+      "segment": 46,
+      "segment_answer": 3928,
+      "source": 2319,
+      "content": 271226,
+      "definition": 139
+    },
+    "Condensed": {
+      "whole": 5,
+      "whole_answer": 563,
+      "segment": 4,
+      "segment_answer": 283,
+      "definition": 43,
+      "content": 2423,
+      "source": 10
+    },
+    "RepresentationTheory": {
+      "whole": 7,
+      "whole_answer": 257,
+      "segment": 2,
+      "segment_answer": 56,
+      "definition": 143,
+      "content": 26446,
+      "source": 270
+    },
+    "FieldTheory": {
+      "whole": 10,
+      "whole_answer": 714,
+      "segment": 6,
+      "segment_answer": 446,
+      "source": 343,
+      "content": 32074,
+      "definition": 57
+    },
+    "Computability": {
+      "whole": 10,
+      "whole_answer": 373,
+      "segment": 3,
+      "segment_answer": 166,
+      "definition": 89,
+      "content": 21167,
+      "source": 240
+    },
+    "Lean": {
+      "definition": 57,
+      "content": 4537
+    },
+    "Control": {
+      "definition": 53,
+      "content": 5587,
+      "source": 53
+    },
+    "InformationTheory": {
+      "source": 102,
+      "content": 7998,
+      "definition": 6
+    },
+    "Util": {
+      "definition": 28,
+      "content": 1926,
+      "source": 1
+    }
+  },
+  "training_authorization": false,
+  "release_approved": false
+}

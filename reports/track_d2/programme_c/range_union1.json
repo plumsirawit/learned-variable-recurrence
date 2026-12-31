@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "cross_group_repeats": 0,
+    "matched_blocks": 4957,
+    "matched_steps": 8563,
+    "modules": 1400,
+    "within_group_repeats": 13
+  },
+  "distinct_literal_pairs": 8550,
+  "grants": 0,
+  "implementation": "ad429b972703708d459836ce0b858ee4f54380c6eccc4addb53fb3372da1f324",
+  "parents": [
+    "e78bd7174b6a2793e246722e7ca3c29d89cddb9adcd0d17dd7b17641e73dba17",
+    "cd69a27ba1fc3dc5ef15187c2f292b761d604c0deaa837838b4214e8ad8efb18",
+    "ea07d9de7e168c4c7a6a921585afb92247a72c3349523e284343dc2f14e4b79e"
+  ],
+  "release": false,
+  "training": false,
+  "uses": []
+}

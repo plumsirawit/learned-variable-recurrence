@@ -1,0 +1,18 @@
+{
+  "implementation": "24d8f0bbfb257d758d3b754f0182910acfd3308b0af87d7ca35b19c1462614ad",
+  "probe": "6fac17343070b7f890e6aacf7efc6c2243484e7a7241554f505d167089596103",
+  "reference": "3b715ac1f9c94757785a4a071a4e132f39020a804c09fe82d1e61651b0ee8bbb",
+  "controls": 6,
+  "classes": 5,
+  "synthetic": [
+    "3b715ac1f9c94757785a4a071a4e132f39020a804c09fe82d1e61651b0ee8bbb",
+    "94f107912af7d8110f33a9b3b007d2a50c218af9221335839ab9c62239a4eea0",
+    "94f107912af7d8110f33a9b3b007d2a50c218af9221335839ab9c62239a4eea0",
+    "6d4b00f7b63b985c431145e1bfc6e663bdd700d48a53af24b9fd78c0a2ebb0e6",
+    "6fa8f68fc7310a4f1c6c7175a76d58ba17a4dca791da175e7ad3d9aa4e69c6d8",
+    "9af3eb67dbf06188ec37d25935e5ef73a2646b48d7dda6cb4e0d4a0a63412b28"
+  ],
+  "protected_inputs": 0,
+  "producer_payloads": 0,
+  "uses": []
+}

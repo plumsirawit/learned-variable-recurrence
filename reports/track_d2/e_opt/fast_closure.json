@@ -1,0 +1,55 @@
+{
+  "additional_reverse_discrepancies": 0,
+  "admitted": 0,
+  "affected": 1190,
+  "closure": 1028,
+  "closure_digest": "1c6c587098115f431247e5d048152598ebb7673522090874ffff6a30f6a9425f",
+  "matched": 1439,
+  "matched_digest": "2fbe1625eba742cba30b068e2f604a78ff556d5c3a81bd477573b25b93aded56",
+  "modules": 448,
+  "native_rights": {
+    "explicit": 86,
+    "inherited": 880,
+    "supplement": 62
+  },
+  "outside_grant_modules": 526,
+  "paired": "7ec0f7c8fcd159fe4c6b06e433cfc885d29d7fc1ea697960b40a7b5da909f06d",
+  "release": false,
+  "stages": {
+    "additional_rights": {
+      "cpu_s": 0.68807,
+      "disk_write_B": 0,
+      "process_peak_KiB": 902216,
+      "read_B": 123231596,
+      "wall_s": 0.688353,
+      "write_B": 0
+    },
+    "compiled_imports": {
+      "cpu_s": 1.266097,
+      "disk_write_B": 0,
+      "process_peak_KiB": 902216,
+      "read_B": 96842767,
+      "wall_s": 1.266362,
+      "write_B": 0
+    },
+    "paired": {
+      "cpu_s": 0.49541,
+      "disk_write_B": 0,
+      "process_peak_KiB": 494592,
+      "read_B": 2559025,
+      "wall_s": 0.495783,
+      "write_B": 0
+    },
+    "verified_build": {
+      "cpu_s": 11.493444,
+      "disk_write_B": 0,
+      "process_peak_KiB": 902216,
+      "read_B": 815284023,
+      "wall_s": 11.498338,
+      "write_B": 0
+    }
+  },
+  "summary": "256926640b2ef6a7a06dfd11e4b39ad91673bebc7689be80fee7c536646e6e1e",
+  "training_authorization": false,
+  "uses": []
+}

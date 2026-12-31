@@ -1,0 +1,126 @@
+{
+  "admitted": 0,
+  "builds": {
+    "DifferentialGeometry": {
+      "files": 250,
+      "fresh": 4,
+      "inventory": "ef7f331ad4daaefbfd2362439cc16f4bcaaf5df101eaaa3285724a51799a3f7b",
+      "key": "3a9d48c0cc55628c1881148fb7ca6dbc26e423e153506b96557553badeb64da1",
+      "modules": 50
+    },
+    "Nyll": {
+      "files": 770,
+      "fresh": 1,
+      "inventory": "b8724640c6fbce2825992511c87496b124eff1a5dd2c8d3f74784e79f136d4e0",
+      "key": "218dbfa373d1c17ce00ffff338c80574e45bbcee23b2b66f60f41aaae1750a27",
+      "modules": 154
+    }
+  },
+  "consumer": "5c640a0290f0d19232c9872b6c29a4c1a757e62ba3c87aa8250569bf31ee2550",
+  "implementation": "0bee23615432eb0c4de9590e79d1a3c64bf9503cb4983fc7d2e145b979448c63",
+  "plan": "08ab35f91be955fc8d05066501550d6c1eb407c51b9e0094c43b9b79b53b247d",
+  "stages": {
+    "DifferentialGeometry": {
+      "cpu_s": 0.344354,
+      "disk_write_B": 32248815,
+      "group_cpu_s": 8.540856,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 72285464,
+      "wall_s": 8.556769,
+      "write_B": 32249103
+    },
+    "DifferentialGeometry0": {
+      "cpu_s": 0.007243,
+      "disk_write_B": 177,
+      "group_cpu_s": 1.248003,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 1649227,
+      "wall_s": 1.25115,
+      "write_B": 249
+    },
+    "DifferentialGeometry1": {
+      "cpu_s": 0.00682,
+      "disk_write_B": 188,
+      "group_cpu_s": 1.929811,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 1915143,
+      "wall_s": 1.932947,
+      "write_B": 260
+    },
+    "DifferentialGeometry2": {
+      "cpu_s": 0.007145,
+      "disk_write_B": 191,
+      "group_cpu_s": 2.667451,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 2236077,
+      "wall_s": 2.671406,
+      "write_B": 263
+    },
+    "DifferentialGeometry3": {
+      "cpu_s": 0.006981,
+      "disk_write_B": 195,
+      "group_cpu_s": 2.380327,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 1986177,
+      "wall_s": 2.384628,
+      "write_B": 267
+    },
+    "DifferentialGeometry_readback": {
+      "cpu_s": 0.133024,
+      "disk_write_B": 30945,
+      "group_cpu_s": 0.133447,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 32279135,
+      "wall_s": 0.133363,
+      "write_B": 30945
+    },
+    "Nyll": {
+      "cpu_s": 1.012894,
+      "disk_write_B": 69738921,
+      "group_cpu_s": 2.199188,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 141123967,
+      "wall_s": 2.203491,
+      "write_B": 69738993
+    },
+    "Nyll0": {
+      "cpu_s": 0.006564,
+      "disk_write_B": 177,
+      "group_cpu_s": 1.193123,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 1645703,
+      "wall_s": 1.19643,
+      "write_B": 249
+    },
+    "Nyll_readback": {
+      "cpu_s": 0.303508,
+      "disk_write_B": 99629,
+      "group_cpu_s": 0.304084,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 69838502,
+      "wall_s": 0.303699,
+      "write_B": 99629
+    },
+    "total": {
+      "cpu_s": 24.191575,
+      "disk_write_B": 102118310,
+      "group_cpu_s": 33.573387,
+      "group_highwater_B": 787808256,
+      "process_peak_KiB": 949300,
+      "read_B": 1019169524,
+      "wall_s": 33.599025,
+      "write_B": 102118670
+    }
+  },
+  "training_authorization": false,
+  "uses": []
+}

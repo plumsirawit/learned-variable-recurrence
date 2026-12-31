@@ -1,0 +1,39 @@
+{
+  "science": "0954f4e6f1ab46250ab64abdf764fece1bf6ac3b09c040b0160dc3a8f8a996cf",
+  "torch": "2.16.0+cu132",
+  "reference_torch": "2.15.0+cu132",
+  "reference_goal": 768,
+  "depth_draws_matched": 48,
+  "results": {
+    "D8-42M": {
+      "init_match": true,
+      "n": 42292608,
+      "init": "948f81c8fa386543bbd3b6aa4fed818bf055a3e304ba079b59f9edca9221b01f"
+    },
+    "R-LN-42M": {
+      "init_match": true,
+      "n": 42189952,
+      "init": "8131bc393394a886e9569eefea52f4e604d7b17063e0feee67aa221caaea7e76"
+    },
+    "R-LN-21M": {
+      "init_match": true,
+      "n": 21288064,
+      "init": "80378d004fee6fa899646ac47c7229dc7f8d0eda3cff09562a1b15001b6f74ea"
+    },
+    "D4-42M": {
+      "init_match": true,
+      "n": 42188160,
+      "init": "c94762f416a27f98bc0a3823c4e663e11dd0c96a1545dcd491ce92e3387068fe"
+    },
+    "G4-42M": {
+      "init_match": true,
+      "n": 42188160,
+      "init": "c94762f416a27f98bc0a3823c4e663e11dd0c96a1545dcd491ce92e3387068fe"
+    },
+    "D8-84M": {
+      "init_match": true,
+      "n": 83982976,
+      "init": "a2dcd2996883e61e51d0fd6128f1ee7f816405387cd497ca0f7a4fe6bb958cc4"
+    }
+  }
+}

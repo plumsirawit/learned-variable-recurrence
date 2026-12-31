@@ -1,0 +1,77 @@
+{
+  "added": 0,
+  "cores": 4,
+  "gpu_s": 0,
+  "mode": "parallel",
+  "result": {
+    "chunks": 304,
+    "exact": true,
+    "parents": 183,
+    "roles": {
+      "segment": {
+        "answer": 138244,
+        "labels": 140481,
+        "positions": 347796,
+        "records": 2237
+      },
+      "source": {
+        "labels": 0,
+        "positions": 4006206,
+        "records": 41095
+      },
+      "whole": {
+        "answer": 1414034,
+        "labels": 1442471,
+        "positions": 3056736,
+        "records": 28437
+      }
+    },
+    "snapshot": "d30645f2163191db75fb98915383fb0b7a0fbe8c0e4d2bfde0fa5fa4e56590ff"
+  },
+  "stages": {
+    "frozen_inputs": {
+      "cpu_s": 5.685699,
+      "disk_write_B": 0,
+      "process_peak_KiB": 741512,
+      "read_B": 186362672,
+      "wall_s": 3.632209,
+      "write_B": 945
+    },
+    "parallel": {
+      "cpu_s": 22.281204,
+      "disk_write_B": 185341912,
+      "nested": {
+        "attempts": 71799,
+        "bpe_cpu_s": 9.550096061999998,
+        "bpe_wall_s": 3.596187124727294,
+        "dedup_cpu_s": 0.7466272879999707,
+        "dedup_wall_s": 0.7323951872531325,
+        "duplicates": 30
+      },
+      "process_peak_KiB": 741512,
+      "read_B": 294274600,
+      "store_B": 18978036,
+      "wall_s": 16.321936,
+      "write_B": 185341912
+    },
+    "readback": {
+      "cpu_s": 0.285768,
+      "disk_write_B": 0,
+      "process_peak_KiB": 741512,
+      "read_B": 21318372,
+      "wall_s": 0.285792,
+      "write_B": 0
+    },
+    "unchanged": {
+      "cpu_s": 1.826745,
+      "disk_write_B": 0,
+      "nested": {},
+      "process_peak_KiB": 741512,
+      "read_B": 115951410,
+      "store_B": 18978036,
+      "wall_s": 1.826808,
+      "write_B": 0
+    }
+  },
+  "worker": "08d992d446886a051f3499b69308d4740df32168fe624f909575effe032ef384"
+}

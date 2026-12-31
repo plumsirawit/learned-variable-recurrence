@@ -1,0 +1,23 @@
+{
+  "held_parents": {
+    "sft_origin_review": 1133,
+    "dense_origin_review": 2214,
+    "dense_extra_notice": 36,
+    "dense_notice_review": 2
+  },
+  "dense": {
+    "definition_full": 6983,
+    "content_seen": 2911495,
+    "eos_seen": 37626,
+    "source_full": 30643,
+    "source_partial": 1,
+    "source_unused": 229,
+    "unused_in_fit": 267,
+    "definition_unused": 46,
+    "unused_outside_fit": 8
+  },
+  "tokenizer_node": "97dcd5ce6d265a68f504d5bbe4f2d08ad903f462be77d17016779840fc04267d",
+  "tokenizer_sha256": "fa13d75adb2d746440ee826c9286764e9b2859aec16a58a2aec0ee1b22f4a8b3",
+  "continuation_peak": 7.9983720779418945,
+  "continuation_peak_rolling_median": 3.3332170248031616
+}

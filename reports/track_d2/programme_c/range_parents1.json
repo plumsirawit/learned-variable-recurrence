@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "closing": 15623,
+    "declarations": 35472,
+    "goals": 60173,
+    "modules_with_matches": 4787,
+    "nonfinal": 25052,
+    "pairs": 60404,
+    "shared_goals": 262,
+    "shared_pairs": 110,
+    "single": 19849,
+    "steps": 60524
+  },
+  "engine": "49dc952f2003a99c7f992dd9530b73816dfb5809a5718a9899f7b0116678f7e7",
+  "grants": 0,
+  "implementation": "b2fb2ee638a492ceed018ea06ff8ccd75e3c27e48c5453f3300d38bc8e054466",
+  "index": "87a0bad3690e141f935301367c28412d5d9878c9350a3aee024685fbc43454dd",
+  "parent": "a045cdc8788bc62b382ac3cc08d7ca796b4d6e7eebcf7fb2ea4012f9af39545c",
+  "release": false,
+  "training": false,
+  "uses": []
+}

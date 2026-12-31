@@ -1,0 +1,24 @@
+{
+  "manifest": "547522a180d8bc3ce8c2217e46ff30d2684aed85c29fbc6db629e7289999f79e",
+  "code": "d0265a9eaf0f9513252bfe415d30a4f7e8013042fe0427fb687124da35644821",
+  "chain": "5c1458206d98811767294f97aaf312c4bc21e7f63d0859ab21db3d8bebf1fa8d",
+  "old": "b4c7fd189d155dfeff0b1ce4873ba8be83ed9407e20e69b4954cabe43178b4b5",
+  "cold": "55bdb22ffd279b54be1df214706c7f03903d7d9c47305708002a51e20e7849bd",
+  "cached": "0f0f462187ce8762a5f51f3c9927eea82f86a1404108dd58c3856efd97e32dd7",
+  "reused": "d81d9ea5f10ec4e3ac90432bd10098129c2f5853c3809ea57baa2a0f517dabbe",
+  "prior_parents": 1665,
+  "prior_events": 5293,
+  "order": "597c9c7280211a1b43cad16104e29d8316b3184a7983f1142add5cc4c3a15fe2",
+  "new_parents": 1733,
+  "new_events": 5965,
+  "expected": "362977b56cb1af2d715568d91bb5e578e112381e5ac55f696dd97312fd2fadb8",
+  "training_authorization": false,
+  "uses": [],
+  "release_approved": false,
+  "receipts": {
+    "action5cold": "e8f33c8e4d8b232e43e83ec0359ef2e64992f3fe2456b25641ad22fe72475e64",
+    "action5hot": "6dc8f5878a4eceabcf094334557076fd2698a2943ebce2cb30c6e8411a343f7d"
+  },
+  "parents": 3398,
+  "events": 11258
+}

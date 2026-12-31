@@ -1,0 +1,35 @@
+{
+  "v3_source": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+  "receipts": [
+    "c16db351d1156a8ca9d9345ff780b525e329bead5843b1bf60713775f88a4e92",
+    "7d1624ba082dd2d1faec422f653896e8f2f2de8538271b05e8e6acd4b78d1f21"
+  ],
+  "training_controls": 512,
+  "reference_calls": 1024,
+  "total_calls": 4425,
+  "attempts": {
+    "rfl": 512,
+    "simp": 432,
+    "aesop": 419,
+    "grind": 383,
+    "omega": 381,
+    "assumption": 381,
+    "trivial": 381,
+    "ring": 381
+  },
+  "successful_roots": 131,
+  "first_success": {
+    "rfl": 80,
+    "simp": 13,
+    "aesop": 36,
+    "grind": 2
+  },
+  "search_seconds": 6107.50126629218,
+  "median_search_seconds": 9.18597940300242,
+  "longest_search_seconds": 90.01176607096568,
+  "search_calls": 3401,
+  "timeout": 1,
+  "student_calls": 0,
+  "uses": [],
+  "independent_evaluation": false
+}

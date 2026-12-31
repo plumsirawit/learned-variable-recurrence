@@ -1,0 +1,38 @@
+{
+  "archive": "dda4019a9ef8753c4a2f067dc3fe0de89a9b64130612eb170c8339ba5b0707fa",
+  "counts": {
+    "literal": {
+      "label_parse_hold": 7,
+      "literal_full_span": 402,
+      "no_tree_match": 72,
+      "rows": 483,
+      "unique_in_clean_file": 169,
+      "unique_match": 404
+    },
+    "other": {
+      "literal_full_span": 0,
+      "no_tree_match": 2,
+      "rows": 5,
+      "unique_in_clean_file": 0,
+      "unique_match": 3
+    },
+    "space": {
+      "label_parse_hold": 2,
+      "literal_full_span": 0,
+      "no_tree_match": 12,
+      "rows": 77,
+      "unique_in_clean_file": 38,
+      "unique_match": 63
+    }
+  },
+  "files_with_parser_errors": 5,
+  "grants": 0,
+  "implementation": "78fee702aa834ba2d156702c4668bdd65c472371cde23fcbd080fd8a5b0bdb8e",
+  "modules": 8,
+  "parser": "5b6ddb915d28ee1e69dd17819319657d3092103516db3fed0267758a9371442b",
+  "release": false,
+  "trace_error_files": 0,
+  "training": false,
+  "tree": "e7bde639d4349e71bc2229f50dfd14608c23d360576b208c4799c132b960ad3c",
+  "uses": []
+}

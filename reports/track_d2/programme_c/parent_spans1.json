@@ -1,0 +1,23 @@
+{
+  "commitment": "d3e086a1a126b19ab623549b06896f17e6858dedfb1599edcb2dc824b99a183c",
+  "complete": 8743,
+  "counts": {
+    "actions": 329274,
+    "agree": 266040,
+    "agree_clean_file": 143070,
+    "kind_1": 254505,
+    "kind_2": 11535,
+    "modules": 8743,
+    "name_disagreement": 1481,
+    "named_value": 267521,
+    "outside_value": 674,
+    "parents": 78329,
+    "unsupported": 61079
+  },
+  "engine": "9b59797f48281efade8748b7090453e9a4da9e5cc6bfc8def13ab17537cb5cba",
+  "finished": true,
+  "grants": 0,
+  "release": false,
+  "training": false,
+  "uses": []
+}

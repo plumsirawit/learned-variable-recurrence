@@ -1,0 +1,164 @@
+{
+  "admitted": 0,
+  "implementation": "b1ff69a3d665b455402fde9170a253da3afdac0f6fc711adb73e980bd4548c33",
+  "manifest": "0259aeba02a3106c85766543f42e9830d2260771252fc2e292b7d4627ab485e6",
+  "pack": {
+    "append": {
+      "cpu_s": 2.736255,
+      "disk_write_B": 26161963,
+      "group_cpu_s": 2.736796,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 127895611,
+      "wall_s": 2.737234,
+      "write_B": 26161963
+    },
+    "base": {
+      "cpu_s": 4.538063,
+      "disk_write_B": 0,
+      "group_cpu_s": 4.54878,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 186335719,
+      "wall_s": 4.553758,
+      "write_B": 945
+    },
+    "prefix": {
+      "cpu_s": 19.161157,
+      "disk_write_B": 185341912,
+      "group_cpu_s": 19.161325,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 294274609,
+      "wall_s": 19.168529,
+      "write_B": 185341912
+    },
+    "readback": {
+      "cpu_s": 0.285722,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.286303,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 22425294,
+      "wall_s": 0.285757,
+      "write_B": 0
+    },
+    "role_check": {
+      "cpu_s": 1.228928,
+      "disk_write_B": 0,
+      "group_cpu_s": 1.229606,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 9731963,
+      "wall_s": 1.229062,
+      "write_B": 0
+    },
+    "total": {
+      "cpu_s": 29.721468,
+      "disk_write_B": 211503875,
+      "group_cpu_s": 29.732549,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 758917444,
+      "wall_s": 29.745811,
+      "write_B": 211504820
+    },
+    "unchanged": {
+      "cpu_s": 1.759893,
+      "disk_write_B": 0,
+      "group_cpu_s": 1.76004,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 118135578,
+      "wall_s": 1.760007,
+      "write_B": 0
+    }
+  },
+  "reference": "e91624af9f36af99c008aa07248f4f55e23a663272f7c29704ba0952b58b89f9",
+  "release": false,
+  "shadow": "336e4716789829ca8059dad03acaaccd6dd0afd6868dc85c66a0707c3d2afd09",
+  "training": false,
+  "uses": [],
+  "views": {
+    "additional_rights": {
+      "cpu_s": 0.684982,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.685603,
+      "group_highwater_B": 739586048,
+      "process_peak_KiB": 903036,
+      "read_B": 123231596,
+      "wall_s": 0.685254,
+      "write_B": 0
+    },
+    "compiled_imports": {
+      "cpu_s": 1.263713,
+      "disk_write_B": 0,
+      "group_cpu_s": 1.263866,
+      "group_highwater_B": 739586048,
+      "process_peak_KiB": 903036,
+      "read_B": 96842767,
+      "wall_s": 1.264024,
+      "write_B": 0
+    },
+    "paired": {
+      "cpu_s": 0.489616,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.49051,
+      "group_highwater_B": 322510848,
+      "process_peak_KiB": 495616,
+      "read_B": 2559025,
+      "wall_s": 0.489794,
+      "write_B": 0
+    },
+    "readback": {
+      "cpu_s": 0.015244,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.01578,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 9171510,
+      "wall_s": 0.015297,
+      "write_B": 0
+    },
+    "revalidate": {
+      "cpu_s": 13.857056,
+      "disk_write_B": 0,
+      "group_cpu_s": 13.85723,
+      "group_highwater_B": 739586048,
+      "process_peak_KiB": 903036,
+      "read_B": 1038026039,
+      "wall_s": 13.861361,
+      "write_B": 0
+    },
+    "total": {
+      "cpu_s": 115.021213,
+      "disk_write_B": 9171412,
+      "group_cpu_s": 115.021713,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 2469403183,
+      "wall_s": 115.050644,
+      "write_B": 9171412
+    },
+    "verified_build": {
+      "cpu_s": 11.411115,
+      "disk_write_B": 0,
+      "group_cpu_s": 11.411693,
+      "group_highwater_B": 739586048,
+      "process_peak_KiB": 903036,
+      "read_B": 815284023,
+      "wall_s": 11.414649,
+      "write_B": 0
+    },
+    "views": {
+      "cpu_s": 101.129301,
+      "disk_write_B": 9171412,
+      "group_cpu_s": 101.129543,
+      "group_highwater_B": 2143490048,
+      "process_peak_KiB": 2271920,
+      "read_B": 1403850518,
+      "wall_s": 101.154371,
+      "write_B": 9171412
+    }
+  }
+}

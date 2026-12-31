@@ -1,0 +1,101 @@
+{
+  "admitted": 0,
+  "ancestry": "6701f3d29f75cd8fc54332284ac2d090638e4a14fb0510253583a4463d05e313",
+  "consumer": "4a75cf526586b37fef3c6acb7e00db49a915cdae949a5ff636174fcb820cdf4e",
+  "counts": {
+    "formal_hold": 10,
+    "not_paired": 2054,
+    "ready_for_dedup": 1429
+  },
+  "files": {
+    "proof_supervision": "99877a867c679e3a19e5e2ed0fd284a1aecbf4a29a75db3591a22c9bbd97c62d",
+    "source_lm": "99ec73ec0ab4afd2c3e5a309c520ffa56dc2a5398a1dc7f8678efda0be65c156"
+  },
+  "implementation": "29f43d1ce5c75c130e214087d21212d3025803dac17ed257c070110d45ee7933",
+  "manifest": "0259aeba02a3106c85766543f42e9830d2260771252fc2e292b7d4627ab485e6",
+  "release": false,
+  "stages": {
+    "additional_rights": {
+      "cpu_s": 0.676088,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.676673,
+      "group_highwater_B": 739041280,
+      "process_peak_KiB": 902368,
+      "read_B": 123231597,
+      "wall_s": 0.676363,
+      "write_B": 0
+    },
+    "compiled_imports": {
+      "cpu_s": 1.386064,
+      "disk_write_B": 0,
+      "group_cpu_s": 1.386467,
+      "group_highwater_B": 739041280,
+      "process_peak_KiB": 902368,
+      "read_B": 96842768,
+      "wall_s": 1.386595,
+      "write_B": 0
+    },
+    "paired": {
+      "cpu_s": 0.495332,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.495657,
+      "group_highwater_B": 321703936,
+      "process_peak_KiB": 495616,
+      "read_B": 2559026,
+      "wall_s": 0.495497,
+      "write_B": 0
+    },
+    "readback": {
+      "cpu_s": 0.015089,
+      "disk_write_B": 0,
+      "group_cpu_s": 0.015346,
+      "group_highwater_B": 2160283648,
+      "process_peak_KiB": 2288040,
+      "read_B": 9171510,
+      "wall_s": 0.015122,
+      "write_B": 0
+    },
+    "revalidate": {
+      "cpu_s": 15.250036,
+      "disk_write_B": 0,
+      "group_cpu_s": 15.250425,
+      "group_highwater_B": 739041280,
+      "process_peak_KiB": 902368,
+      "read_B": 1038026046,
+      "wall_s": 15.254775,
+      "write_B": 0
+    },
+    "total": {
+      "cpu_s": 118.231883,
+      "disk_write_B": 9179644,
+      "group_cpu_s": 118.232705,
+      "group_highwater_B": 2160283648,
+      "process_peak_KiB": 2288040,
+      "read_B": 2451865716,
+      "wall_s": 118.252678,
+      "write_B": 9179644
+    },
+    "verified_build": {
+      "cpu_s": 12.685074,
+      "disk_write_B": 0,
+      "group_cpu_s": 12.685661,
+      "group_highwater_B": 739041280,
+      "process_peak_KiB": 902368,
+      "read_B": 815284024,
+      "wall_s": 12.688833,
+      "write_B": 0
+    },
+    "views": {
+      "cpu_s": 102.923478,
+      "disk_write_B": 9171412,
+      "group_cpu_s": 102.924064,
+      "group_highwater_B": 2160283648,
+      "process_peak_KiB": 2288040,
+      "read_B": 1403850519,
+      "wall_s": 102.939495,
+      "write_B": 9171412
+    }
+  },
+  "training": false,
+  "uses": []
+}

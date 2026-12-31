@@ -1,0 +1,67 @@
+{
+  "policy": "green-f2-origin-20261221",
+  "code": "c14d1a8980f4ad6f763fb7cd1511c5da4b7778f2bc35c16ca9688163adb9e8b1",
+  "files": 2844,
+  "foundation": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+  "proof_gate": "e687c49d8132a0d6fd69ff6a885b270b57d4817caa26d573dccd08f53b9b9a39",
+  "logic_checks": 18,
+  "results": {
+    "2": {
+      "source": "a3682b8ada564f1d06693863e9c71a6413b6b77eb6edf165fc2dd18fa350c3b4",
+      "lineage": "7669471efde82e86f6413fe16bf2512d0b9a0e97a2fd27bd734192f43d5dc1f2",
+      "manifest": "fe6a7b2c68cd6b88f8881a202a69dbe529c44c5174d9901dbb9a6629fb9d0641",
+      "direct": "f4652ad5e8d872f47e9eaf702ef4ab62b8bbae13c9113d7c5f6e883cdb37ab5c",
+      "vocabulary": "fa13d75adb2d746440ee826c9286764e9b2859aec16a58a2aec0ee1b22f4a8b3",
+      "rights": "4160d5cef181ed89a2b716665b24d59f24ade2f8d19d5bccc72606aa699cfee7",
+      "fit": 36914,
+      "dense": 2932479,
+      "verified": {
+        "recurring": 135730,
+        "whole": 14791,
+        "segment": 2881,
+        "source": 30873,
+        "definition": 7029,
+        "labels": 712212
+      },
+      "rows": 55574,
+      "portable": {
+        "ok": 14194,
+        "no_portable_original": 538,
+        "fresh_changed_target": 56,
+        "fresh_error": 3
+      },
+      "logic": "40962c09ac58ed8cbee35fb63ca31707b1dad2525af3e559f05338c46aa3de33",
+      "training_authorization": false
+    },
+    "checkpoint_set": "5b51ae9fc612bc460e7f13bc36a3a1258f7181bc141192937625554216c77329",
+    "3": {
+      "source": "53226cef83b5fc97a65fbc7dd96301ea49c669339d9a25071096b1b2387356d3",
+      "lineage": "7e5c9deed78dad711ae8de38bd6b51e451a177a188cd9d14347a106a85d49d3f",
+      "manifest": "4ee45a30553171191db8581dbf3237359f64bb9babd8b50cd33c3ed402992261",
+      "direct": "26ae098fdc39459754ca71829177ba5755db6fd3021c0a6c792e8b2c42b66e32",
+      "vocabulary": "03abf138e7637f28f6b03412239efef4ad88ca4091763537be9c143def0b97fe",
+      "rights": "e145296c1c8d5d79c9a54f4d6b4ef38c07d12f2b039e86cce4d4631de025c11a",
+      "fit": 38209,
+      "dense": 3034966,
+      "verified": {
+        "recurring": 139341,
+        "whole": 15448,
+        "segment": 3001,
+        "source": 31936,
+        "definition": 7295,
+        "labels": 748131
+      },
+      "rows": 57680,
+      "portable": {
+        "ok": 14836,
+        "no_portable_original": 553,
+        "fresh_changed_target": 56,
+        "fresh_error": 3
+      },
+      "logic": "37d10eb11b2344bd40a7fff6a712dd449ea0ad9959f20e92af01e1ef6ef8a26c",
+      "training_authorization": false
+    }
+  },
+  "release_approved": false,
+  "training_authorization": false
+}

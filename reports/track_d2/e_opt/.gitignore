@@ -1,0 +1,3 @@
+# Local request and rights receipts stay outside Git.
+/h9_requests.json
+/h9_notice.json

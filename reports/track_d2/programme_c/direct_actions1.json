@@ -1,0 +1,19 @@
+{
+  "archive": "dda4019a9ef8753c4a2f067dc3fe0de89a9b64130612eb170c8339ba5b0707fa",
+  "commitment": "2fc7874369b2b47627d9b9e2ec03bcbd1754dc12bbe900eed982224af11460a3",
+  "counts": {
+    "actions": 266040,
+    "multiple_starts": 467,
+    "sole_start": 21143,
+    "unchanged": 21143,
+    "whole": 21610
+  },
+  "grants": 0,
+  "implementation": "1e7d1481caecdecb702936606718ed6f3550d0270f4f4f5bae8c115d29187e4c",
+  "modules": 3539,
+  "parent": "b91c806e616f241bf2f2b69f8fcd356aec50da1d01697b2d9786def248962f34",
+  "release": false,
+  "sample": 16,
+  "training": false,
+  "uses": []
+}

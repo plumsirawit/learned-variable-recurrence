@@ -1,0 +1,148 @@
+{
+  "lineage": "7e53884a5e8eb27ee6a79970b1c7f489f965fce2d1941791ee8cc01643dfa1da",
+  "inputs": "205d5494ff93f5d300abab61fe3f4d7590f6e066ff21734ed0d72b2f9b2f6df9",
+  "implementation": "bdad719c4d4b0b35bb4163ee428d9e0f4f78853348c1bff3f3b4f802a5821f4f",
+  "source": "157c4d5d819ec55d133e0278d4a5f209b65449c89c4910fd01493cc02df6ca7e",
+  "receipts": {
+    "typed": "8c500a88f6aa5de86d085934c6bf650367457e85a6b6962c108cb3d36aa69d05",
+    "proof": "e687c49d8132a0d6fd69ff6a885b270b57d4817caa26d573dccd08f53b9b9a39",
+    "trace": "5c1458206d98811767294f97aaf312c4bc21e7f63d0859ab21db3d8bebf1fa8d",
+    "selection": "05928c3dacdd533d8ca2954ff78280dc0aa46014796f3b50671e7ecc581e95c7",
+    "code": "7f7bd643a15bd24bec589a888bf47499468478e300a0def40b7d38cf0f218f31"
+  },
+  "selection": {
+    "ok": 7755
+  },
+  "accounting": {
+    "singleton": 1624,
+    "multi": 1665
+  },
+  "manifests": {
+    "proof": "12335da7ac0e9b234d19c337e71416c5ce2d9b55c6fb5314a69fcaa0ec28dede",
+    "action": "f119b9d3dd229ac0537e90d679201fae7645fa3a8543273e365ca1017867aaf2"
+  },
+  "results": {
+    "proof": {
+      "representation": "F2",
+      "schema": 1,
+      "records": "96697ee6a7ecab9a6e4b471218493f0f7573191420152b55a822fde6a25dda70",
+      "tokenizer": "83c29894d3ec547a743db12dedaadee4d977c56f697b4231173cf362fdb20947",
+      "vocab": 8192,
+      "controls": {
+        "action": 8191,
+        "bos": 8184,
+        "eos": 8186,
+        "pad": 8187,
+        "response": 8185,
+        "segment": 8190,
+        "state": 8188,
+        "whole": 8189
+      },
+      "files": {
+        "dense.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dense.idx": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "schedule.json": "be7678b93737d27e43ab8c236b431b4eb760caa713595d238c47f5346dc0487a",
+        "sft.bin": "a059efb07a479f628a478008d8ef322ef129ded1cd9d4eed298e9234fe69e39e",
+        "sft.idx": "b6387362f09b47f789928874439e48c243ba851fad5d37fe06cc8dfee85eba9e"
+      },
+      "channels": {
+        "whole": {
+          "records": 7755,
+          "content": 563572,
+          "fit2048": 7755,
+          "fit4096": 7755,
+          "answer": 236692,
+          "loss": 244447,
+          "processed": 579082,
+          "different_answers": 6292
+        },
+        "segment": {
+          "records": 1332,
+          "content": 195276,
+          "fit2048": 1332,
+          "fit4096": 1332,
+          "answer": 77465,
+          "loss": 78797,
+          "processed": 197940,
+          "different_answers": 1308
+        },
+        "source": {},
+        "definition": {},
+        "state": {},
+        "term": {},
+        "subterm": {}
+      },
+      "duplicate_dense": 0,
+      "dense_positions": 0,
+      "dense_content": 0,
+      "supervised_rows": 9087,
+      "updates": 95,
+      "padded": 1094400,
+      "longest": 1280,
+      "rights": "2b3cda4c28e9b89b2e976645c54472ed35d5ae59f0db5186df492073b2c735d0",
+      "parents": 7755,
+      "status": "staged",
+      "training_authorization": false,
+      "release_approved": false,
+      "objective": "proof",
+      "manifest_parent": "f5416467dbe8b04323c4929f709f9ca6b6b7cd4c3b4153481601e18ae9908f4c"
+    },
+    "action": {
+      "representation": "F2",
+      "schema": 1,
+      "records": "bacb50fdee1f9eefa83f1eb4909a80a52f7df1a05f9e37550bcdbb690ed04720",
+      "tokenizer": "83c29894d3ec547a743db12dedaadee4d977c56f697b4231173cf362fdb20947",
+      "vocab": 8192,
+      "controls": {
+        "action": 8191,
+        "bos": 8184,
+        "eos": 8186,
+        "pad": 8187,
+        "response": 8185,
+        "segment": 8190,
+        "state": 8188,
+        "whole": 8189
+      },
+      "files": {
+        "dense.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dense.idx": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "schedule.json": "9883419e45806f5e13febf2d7bfcaf05a4683b5fd2e959b99b68f88251650f97",
+        "sft.bin": "1198c17c2caf2330f0d53d817f3fd06cb56eddd5ef612497ec5b059b2761682b",
+        "sft.idx": "d2480ce9707fdff06332a7613e612aeed8210646a88507128e912b62d95c055a"
+      },
+      "channels": {
+        "action": {
+          "records": 5293,
+          "content": 557307,
+          "fit2048": 5293,
+          "fit4096": 5293,
+          "answer": 108972,
+          "loss": 114265,
+          "processed": 567893,
+          "different_answers": 4318
+        },
+        "source": {},
+        "definition": {},
+        "state": {},
+        "term": {},
+        "subterm": {}
+      },
+      "duplicate_dense": 0,
+      "dense_positions": 0,
+      "dense_content": 0,
+      "supervised_rows": 5293,
+      "updates": 56,
+      "padded": 761216,
+      "longest": 896,
+      "rights": "1f4aeef6c4a8792679dd66afb8ec34bb1e43646c9271d7569089940b92dcf844",
+      "parents": 1665,
+      "status": "staged",
+      "training_authorization": false,
+      "release_approved": false,
+      "objective": "action",
+      "manifest_parent": "f5416467dbe8b04323c4929f709f9ca6b6b7cd4c3b4153481601e18ae9908f4c"
+    }
+  },
+  "trained": false,
+  "release_approved": false
+}
