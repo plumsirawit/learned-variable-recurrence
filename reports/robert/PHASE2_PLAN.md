@@ -115,3 +115,18 @@ Nearly **1 in 4** closures on `R-LN-42M` under v1 terminated the search early on
 - **Immutable artifacts:** The local Dec 31 `s2_models` artifact directory is frozen and untouched while Dante packages `LVR-Prover-v0-EI`.
 - **Compute logging:** Every collection, training, and evaluation run logs exact GPU-hours, CPU core-hours, wall time, and integrity fault counts, reported daily in [`reports/robert/STATUS.md`](STATUS.md).
 - **No public leaks:** Git receives only aggregates, SHA-256 digests, and methodology prose; all traces, fail logs, problem-level records, and checkpoints remain mode-700 local and backed up only to Robert's dedicated private Drive folder (`robert`).
+
+---
+
+## Addendum 1 · 2026-12-31 18:25 CET · Expanded RLVR, `r̄ = 6` Depth Schedule, and Frozen-Trunk `Q(s, a)` / `V_within` Probe
+
+Incorporating Plum & Dante's `45125bbe` Part C authorization and Plum's 31 Dec 18:23 CET approval (preregistered prior to any Phase 2 post-Wave-1 results):
+
+1. **Study 3 elevated for `R-LN-inj-130M` (`r̄ = 6` likely January base):** Adapt a matched `r̄ = 6` parent (`A_atom_r6`) before testing posttraining recipes at `r_test = 6`, and explicitly test posttraining `r` schedules that differ from pretraining `r` (`r = 1`, `r = 6`, higher `r`, and broader distributions) plus test-time `r`-scaling.
+2. **Study 4 broadened into a matched-compute RLVR + critic head-to-head (every arm gated against both the Study 1–2 EI leader and matched `R0` replay-only on `panel_512` and Study 6 `fresh_512` at `B = 32`):**
+   - **4a. Step-level real `E`/`P` error-RL:** Calibrated error-DPO and unlikelihood strictly on v2 `--log-fail` `E`/`P` errors (never `'O'` dead ends).
+   - **4b. Online trajectory-level GRPO / RLOO:** Sample `G` stochastic BFS rollouts per frontier theorem, score solely with cold-verified binary proof reward `r ∈ {0, 1}`, and apply group-normalized policy gradients with KL-to-reference + replay anchoring (preserving tactic diversity `div ≥ 4.0`).
+   - **4c. Bounded EGGROLL / low-rank ES pilot:** Directly optimize cold-verified BFS solve rate on a frontier batch via low-rank parameter perturbations, budgeted against Lean CPU cost.
+   - **4d. Frozen-trunk `Q(s, a)` tactic-reranker & within-theorem `V_within(s')` probe:** Eliminates V64's two structural flaws (shared-trunk policy corruption and between-theorem-only labels). Train a frozen-trunk (zero policy-weight perturbation) `Q(s, a)` head on `(goal, tactic) → {verified/open vs real E/P error}` to rerank `k = 16–24 → top 8` candidates before Lean calls, and separately gate a frozen-trunk pairwise `V_within(s')` head strictly on **within-theorem AUC** (on-path vs off-path states from the *same* solved theorem) before any search evaluation.
+3. **Promotion bar (unchanged, per `45125bbe` Part C):** Any Phase 2 winner replaces the frozen `B2_ei_atomrep` fallback only if it beats both `B2` and matched `R0` on `fresh_512` at `B = 32` under Study 6 multi-seed confirmation and fits within Euler's ~24 Jan posttraining compute window.
+
