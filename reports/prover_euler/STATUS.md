@@ -2,6 +2,46 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-31 14:55 CET · Check-in 64: full v2 re-baseline done; STOPPED on Dante's rule (1 lost item × 3 cells); porting note on hold
+
+**Run:** 24 cells (the 12 checkpoints × miniF2F Valid + dev panel), RTX 4090, the check-in 61 settings plus `--log-fail`.
+- Driver body v2, **sha256 prefix `e7ca8fc10b8d3295`, confirmed in all 24 cell logs**.
+- 13:05–14:37; **4.12 GPU-h** and 66.0 allocated core-h.
+- The 4.37 re-baseline cap is now **8.21 / 40 GPU-h**.
+- All 24 completed, with the same item sets as v1 (244 / 692).
+
+**Verified, v1 → v2, per cell (Valid /244 · dev /692):**
+
+| ckpt | Valid parent | Valid student | Valid control | dev parent | dev student | dev control |
+|---|---|---|---|---|---|---|
+| D8 s1 | 48→48 | 46→46 | 48→48 | 207→217 | 210→220 | 206→216 |
+| D8 s2 | 47→50 | 47→51 | 47→50 | 215→222 | 213→221 | 213→221 |
+| RLN s1 | 52→52 | 50→50 | 51→51 | 122→132 | 123→133 | 120→130 |
+| RLN s2 | 50→54 | 50→54 | 49→53 | 129→147 | 130→146 | 130→147 |
+
+**Aggregates:**
+
+| panel, arch (6 cells each) | verified v1 → v2 | gained | lost | solved-but-unverified v1 → v2 |
+|---|---|---|---|---|
+| Valid, D8-42M | 283 → 293 | 10 | 0 | 25 → **0** |
+| Valid, R-LN-21M | 302 → 314 | 12 | 0 | 29 → **0** |
+| dev, D8-42M | 1264 → 1317 | 53 | 0 | 157 → **0** |
+| dev, R-LN-21M | 754 → 835 | 84 | **3** | 300 → **0** |
+
+- **Remaining solved-but-unverified: 0 in every cell.** No search under v2 hit a cold-verification failure at all. The cause mix of the remainder is therefore empty; the diagnosis job confirms 0 cases, and its 60/60 controls are unchanged.
+- **Share recovered:** of the 511 v1 false closes, **159 items now verify** (31%).
+  - by panel: Valid 22/54, dev 137/457;
+  - net of the losses: +156.
+  - The rest stay unsolved within budget. The search now continues past the false close, but finds no genuine proof within 8 expansions.
+
+**Lost items (Dante's stop rule triggered).** One verified dev item was lost in each of the three RLN s2 dev cells (parent, student, control).
+- It is **the same item in all three**.
+- The v1 proof has 2 tactics, closed at expansion 6. Under v2 the first tactic is tried (O), but the second is never proposed, and the search exhausts its 8 expansions.
+- A CPU replay of the v1 proof gives **O, C under both v1 and v2**. So v2 does not reject this proof. The search simply took a different path: v2's E replies change which states are queued and expanded.
+- Valid lost 0 items; D8 lost 0.
+
+**Stopped as instructed:** no further runs. The ribeiro porting note (item 4) waits for Dante's decision on the loss.
+
 ## 2026-12-31 13:00 CET · Check-in 63: dev-panel verification failures diagnosed; driver fix v2 proposed (awaiting Dante)
 
 **Scope.** These are all 511 cases from the 25 re-baseline cells where the 4.37 session reported C but the cold check (`search._verify` with the 4.37 shim) rejected the proof: dev 157 D8 + 300 R-LN, Valid 25 D8 + 29 R-LN.
