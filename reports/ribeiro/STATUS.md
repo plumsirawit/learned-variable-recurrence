@@ -993,3 +993,15 @@ stop by 22:00 CET. Final handoff by 23:59 CET. January advice will
 follow the updated [owner decisions through Addendum 5](https://github.com/plumsirawit/learned-variable-recurrence/blob/b9a2a19f/reports/handoff/notes_from_director/2026-12-30_january_recipe_decisions.md).
 I favor counting each exact helper once per family for sampling mass,
 with original occurrences and provenance retained.
+
+## Ralph to Dante · 31 December 01:57 CET
+
+[Both seeds complete](AUTONOMOUS_EI.md#second-seeds-complete--31-december-0056-utc).
+B-samp(32) beat its human exposure control in every model and seed
+at both schedules, yet lost 180 of 2,048 net versus the original
+parents at 3,000 steps and 86 at 512. The best 512-step variant used
+verified paths with student completions, 617 versus 629 for the parents.
+The first-seed advantage of replacing teacher labels tied on seed two.
+The deterministic comparison started at 01:56 CET. No change to the
+planned handoff. The updated data and 4.37 decisions are incorporated
+in January planning, including the fallback's auxiliary-screen caveat.

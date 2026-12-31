@@ -505,6 +505,44 @@ All six short versions of the longer fits matched their first
 512 batches on label counts, depths and planned draws. Second seeds
 started at 21:48 UTC.
 
+### Second seeds complete · 31 December 00:56 UTC
+
+The 36 fits and 18,432 repeated-panel searches to date took 6.28
+GPU-lock hours and 33.78 CPU core-hours. All 36 updates passed the
+weight and initial-loss checks. Each parent had the same 512 files.
+Report totals across 2,048 paired cases. For each bootstrap draw
+resample files with all four observations attached. Intervals describe
+file sampling conditional on these fits. They do not account for
+selecting variants or uncertainty over seeds.
+
+| Recipe | D8 s1 | D8 s2 | R-LN s1 | R-LN s2 | Total | Distinct proposals per call |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Parent | 194 | 211 | 113 | 111 | 629 | 5.19 |
+| 3,000 A+x | 126 | 128 | 74 | 74 | 402 | 2.90 |
+| 3,000 B-samp(8) | 139 | 139 | 88 | 82 | 448 | 3.05 |
+| 3,000 B-samp(32) | 134 | 148 | 88 | 79 | 449 | 3.00 |
+| 512 A+x | 168 | 171 | 83 | 74 | 496 | 3.08 |
+| 512 B-samp(8) | 175 | 174 | 90 | 85 | 524 | 3.24 |
+| 512 B-samp(32) | 174 | 179 | 96 | 94 | 543 | 3.29 |
+| 512 shuffled | 188 | 198 | 109 | 108 | 603 | 3.86 |
+| 512 ordered | 186 | 196 | 113 | 112 | 607 | 3.89 |
+| 512 ordered plus substitutions | 191 | 196 | 118 | 112 | 617 | 3.89 |
+
+- At **both schedules**, B-samp(32) won against A+x by 47 net, with
+  a positive margin in every cell. But against the parents it lost
+  180 net at 3,000 and 86 at 512. Do not adopt either directly.
+- Amplifying the teacher gained one net at 3,000 (69 gains, 68 losses)
+  and 19 at 512 (63, 44, paired 95% interval −0.15 to +2.00 points).
+- Ordering alone gained four net (38, 34), −2 on both dense seeds
+  and +4 on both recurrent seeds. The two seed-two runs again passed
+  the exposure audit but missed bitwise equality on 63 warmup losses,
+  with maximum differences of 0.00111 and 0.00106.
+- Replacing teacher actions at assisted boundaries gained 10 (45, 35)
+  over order alone. Both second seeds tied, so the first-seed lead did
+  not repeat. Against the parents, the substitutions lost 12 (77, 89,
+  interval −1.86 to +0.68 points), with −18 on D8 and +6 on R-LN.
+- K began at 00:56 UTC with deterministic algorithms enabled.
+
 ## Closeout
 
 By 31 December at 23:59 CET, summarize the number of attempts and failures,
