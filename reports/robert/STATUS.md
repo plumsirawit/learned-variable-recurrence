@@ -4,6 +4,20 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2026-12-31 15:12 CET · Study 0 PASS (driver v2 verified); launching Study 1 Wave 1
+
+**Summary:** Received and verified Eagle's relayed driver body v2 (`sha256` `e7ca8fc10b8d32956d9a5400ac4a01c1502d7e2eb9e0973fb23d36962ed3705d`, `SHA256SUMS` 2/2 OK; kept strictly outside Git). Study 0 passed all verification gates with `0` false closes and `0` integrity faults. Now running Study 1 Wave 1 (matched `ATOM` replay controls, synthetic `ATOM`-adapted parent `A_atom`, and `R-LN-42M s1` v2 `panel_256` `B = 32` baselines at `r_test = 3` and `r_test = 6`).
+
+- **Eagle fixture parity test (`pe_driver437_test.py`):** Exact match — `calls = 22`, **`status_and_goals_agree = 22/22`**, `E_calls = 12`, **`E_with_text_port = 12/12`**, `E_text_abortTactic_only = 0`.
+- **Study 0 end-to-end GPU smoke (`smoke_v2_32.jsonl`: `16` Dec 31 `R-LN-42M B2` false closes + `16` verified controls, `B = 8`, `--trace-all --log-fail`):**
+  - `r_test = 3` (`37 s`, 8 shards): **`21/32` cold-verified**, **`0` false closes (`fcls = 0`)**, `0` integrity faults (`bad = 0`), `div = 7.091`, `acc = 21.10%`. All `16/16` prior verified controls remained verified, and **`5/16` (`31%`) of the former false-close targets recovered genuine cold-verified proofs** once v2 refused to terminate early.
+  - `r_test = 6` (`29 s`, 4 shards, 8-target slice): `2/8` cold-verified, **`0` false closes**, `0` integrity faults (`div = 7.196`).
+  - `--log-fail` telemetry on the 32 targets: `472` `E` calls (`0` empty, `0` `abortTactic`-only: `unknown_id 164`, `no_progress 80`, `tactic_failed 68`, `type_mismatch 58`, `other_lean_err 57`, **`self_ref_reject 37`**, `synth_fail 6`, **`mvar_reject 2`**) and `238` `P` calls; extraction yielded `21/21` verified proofs (`26` EI steps) and `79` real `E`/`P` error-preference triples across `16` verified goals.
+- **Compute:** `~0.02 GPU-h` (~`0.1` CPU core-h) for Study 0 (voluntary GPU handoff yielded cleanly in `4.4 s`).
+- **Active now:** Study 1 Wave 1 (`R0` 512u replay controls, `A_atom` 1,024u synthetic `ATOM` parent, and 5 `R-LN-42M s1` v2 `panel_256` `B = 32` baselines); immediately followed by Study 1 Round-1 `B = 32` `div` on-policy v2 collection on `acq_2048`.
+
+---
+
 ## 2026-12-31 14:40 CET · Phase 2 preregistration & harness ready; waiting on driver v2 relay
 
 **Summary:** Acknowledged Dante's Phase 2 kickoff directive (`1–8 Jan 2027`, deliverable [`reports/robert/POSTTRAIN_RECIPE.md`](POSTTRAIN_RECIPE.md) by 8 Jan 23:59 CET). Completed all CPU-side Phase 2 infrastructure, false-close audit, pool staging, and preregistration ([`reports/robert/PHASE2_PLAN.md`](PHASE2_PLAN.md)). Holding all Phase 2 GPU searches until Dante relays Eagle's fixed driver body v2 (`sha256` prefix `e7ca8fc10b8d3295`, expected ~16:00–17:00 CET).
