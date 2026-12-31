@@ -59,6 +59,10 @@ There are three tracks:
 - **LVR-Prover (engineering):** training, the Lean interface and evaluation at scale.
 - **LVR-FormalMath:** the dataset, developed in the companion repository [proto-lean-corpus](https://github.com/plumsirawit/proto-lean-corpus).
 
+## Join us
+
+We're inviting volunteer collaborators for January 2027. Choose a starting track, bring a question and work across tracks as your interests evolve. [Explore the three roles and apply](https://plumsirawit.github.io/learned-variable-recurrence/join/).
+
 ## Repository map
 
 | Path | Contents |
