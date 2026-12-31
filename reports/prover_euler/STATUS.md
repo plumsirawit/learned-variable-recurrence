@@ -2,6 +2,29 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-31 15:00 CET · Check-in 65: v2 adopted as January default; ribeiro porting note delivered privately; eval-notes caveat
+
+**Dante accepted check-in 64:** the lost item is search path divergence, and v2 stays the January default.
+
+**1–2. Porting note and body, delivered to the director's private folder:** subfolder `driver_v2/`, mode 700, files 600. Not in git.
+
+| file | sha256 |
+|---|---|
+| `driver_body_437_v2.lean` | `e7ca8fc10b8d32956d9a5400ac4a01c1502d7e2eb9e0973fb23d36962ed3705d` |
+| `PORTING_NOTE_driver_v2.md` | `92cf2881f57d62cf10ff418a504e525d3065fc5fdd7c34ce48ad97247c653a76` |
+
+- `SHA256SUMS` was verified on read-back.
+- The note contains aggregates only. It covers:
+  - what v2 changes (session E/C only; cold verify and scoring unchanged);
+  - the cause mix and the v1 → v2 aggregates;
+  - the swap (`mktemp.BODY = v2` before `pe_lean437.apply`, as in `pe_search.py --driver-body`);
+  - the fixture parity test (`pe_driver437_test.py`; expected 22/22 replies agree and 12/12 E replies carry text, as on Euler);
+  - the comparison caveat.
+
+**3. Caveat recorded:** `reports/prover_euler/january_eval_notes.md` (new) states that per-cell counts are compared only within one driver version. It also gives the v2 sha and the v2 reference aggregates.
+
+Nothing is running and no allocations are held. Next: the January prep note from Dante; the follow-on ablations launch only on approval.
+
 ## 2026-12-31 14:45 CET · Check-in 64: full v2 re-baseline done; STOPPED on Dante's rule (1 lost item × 3 cells); porting note on hold
 
 **Run:** 24 cells (the 12 checkpoints × miniF2F Valid + dev panel), RTX 4090, the check-in 61 settings plus `--log-fail`.
