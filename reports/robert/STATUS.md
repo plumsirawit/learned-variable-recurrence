@@ -4,6 +4,22 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2026-12-31 14:40 CET · Phase 2 preregistration & harness ready; waiting on driver v2 relay
+
+**Summary:** Acknowledged Dante's Phase 2 kickoff directive (`1–8 Jan 2027`, deliverable [`reports/robert/POSTTRAIN_RECIPE.md`](POSTTRAIN_RECIPE.md) by 8 Jan 23:59 CET). Completed all CPU-side Phase 2 infrastructure, false-close audit, pool staging, and preregistration ([`reports/robert/PHASE2_PLAN.md`](PHASE2_PLAN.md)). Holding all Phase 2 GPU searches until Dante relays Eagle's fixed driver body v2 (`sha256` prefix `e7ca8fc10b8d3295`, expected ~16:00–17:00 CET).
+
+- **Dec 31 false-close audit (motivating v2):** Reviewed Eagle's `prover-euler` check-in 63 (`02c1110b`) and `5616a655`, and audited false closes (`cls − ver`) across our Dec 31 Lean 4.37 v1 runs. `R-LN-42M` suffered the highest false-close rate (`18.9%` parent `14/74` and `23.7%` EI `23/97` on `panel_256`, vs `8.6%` / `7.2%` on `D8-42M`; across all 6 models: `9.2% / 7.4%` on Valid, `12.7% / 9.7%` on Test, `4/4` parent / `2/5` EI on PutnamBench). Cold verification kept all reported Dec 31 scores valid, and moving to v2 will stop premature search termination—especially on `R-LN`.
+- **Phase 2 harness staged & unit-tested (CPU-only):**
+  - Clean private workspace with Lean 4.37 (`pe_lean437.py`) + Eagle's `pe_kvpolicy.py` (`--r-test` 3/6 support), dynamic `fcntl`-locked work-queue launcher enforcing driver v2 SHA prefix `e7ca8fc10b8d3295`, `--budget 8/16/32/64`, and Eagle's `--log-fail` capture of real Lean `E`/`P` error text.
+  - Phase 2 trainer supporting depth-agnostic `R-LN` (`r̄ = 3` and `r̄ = 6`), fresh vs resumed AdamW, variable replay fraction & exposure caps, NanoProof matchmaker sample weights, real `E`/`P` error-DPO / unlikelihood (strictly excluding `'O'` dead ends), and dual `ALL` + `ATOM` (`1,117` pairs) held-out NLL guards.
+  - Extraction and multi-budget (`@8`, `@16`, `@32`) paired-bootstrap analysis scripts unit-tested on synthetic fixtures.
+- **Disjoint target pools verified:** `acq_2048` (`5b329c45…`), `panel_256` (`dc52452c…`), `panel_512` (`57872bce…`), `fresh_512` (`212a36c5…`), strictly-untouched `fresh_384` (`60f1f9ac…`), and a 32-target v2 smoke panel (`16` Dec 31 `R-LN` false closes + `16` verified solves). Verified `0` cross-split file overlaps, `0` hits on `miniF2F`/`PutnamBench`/`dev710`, and `0` five-certificate-family hits.
+- **Immutable custody & host state:** Dec 31 `s2_models` directory is completely untouched for Dante's `LVR-Prover-v0-EI` packaging. `dquell` nice-19 vLLM process currently holds ~44 GB VRAM; we will use voluntary handoff only once v2 arrives.
+- **Compute:** `0.00 GPU-h`, `~0.01` CPU core-h since the 11:55 CET entry.
+- **Next:** As soon as Dante relays `driver_body_437_v2.lean` (`e7ca8fc10b8d3295`) and Eagle's porting note, run Study 0 (v2 smoke & false-close rejection gate), then launch Study 1 (on-policy v2 `B = 32` collection with `--log-fail` on `acq_2048` + multi-round EI & simplification).
+
+---
+
 ## 2026-12-31 11:55 CET · 31 Dec posttraining study complete (`DEC31_POSTTRAIN.md`)
 
 **Summary:** Completed the owner-directed 31 Dec study ahead of the 12:00 CET deadline: optimized a short EI/RL posttraining recipe strictly on v0.3.2 train panels, applied the locked recipe (`B2_ei_atomrep`) to all 6 target Programme C models (`R-LN-42M`, `D8-42M`, `D8-84M`, seeds 1 & 2), and evaluated all 12 checkpoints (6 posttrained + 6 unchanged parents) on miniF2F Valid, miniF2F Test, and PutnamBench at `B = 8`, seed 41, Lean `4.37.0-rc2` / Mathlib `0c200c9b` (with Eagle's `pe_lean437.py` backtick-`sorry` shim). Full tables and CIs in [`reports/robert/DEC31_POSTTRAIN.md`](DEC31_POSTTRAIN.md).
