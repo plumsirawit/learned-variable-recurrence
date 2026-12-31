@@ -57,16 +57,15 @@ The C2 gate stays closed after C1 and C1b.
 |---|---|---|
 | **F4** value head V64 | **Final.** Gate passed (AUC 0.88 / 0.92), but value-guided search verified fewer: −20 / 1,420, p 0.035, negative in both seeds. | **Drop** |
 | **F1** goal-text loss | **Final.** G-all hurts in R-LN-inj (+0.085 / +0.077 NLL) and D4 (+0.076 / +0.079); G-sum shows no difference (−0.0009). | **Do not adopt**; keep the tactic + EOS loss |
-| **F3** Muon / warmdown | All runs done on Zahedi (grid winners AdamW 1e-3; Muon 0.01 at the low edge). Aggregates not yet relayed at write time; verdict script pinned (`scripts/f3_verdict.py`). | `followons/F3_analysis.md` once the aggregates arrive |
+| **F3** Muon / warmdown | **Final (15 of 16 endpoints).** Muon helps in R-LN-inj (−0.019 to −0.024 NLL, all 4 comparisons); D4 incomplete (3 of 3 available contrasts −0.020 to −0.022; one run occupancy-stopped). Warmdown: no detectable difference in R. | Frozen adoption rule **not met**: AdamW + cosine by default. Muon is a strong candidate only with January item 4 (about 1.6 GPU-h) |
 | **F2** rename + shuffle | **Final.** Verified search A1 vs A0: −6 / 1,420 (−0.42 points, p 0.55), seeds −1.69 / +0.85; NLL harm rule not met (+0.0042 / −0.0012). | **Do not adopt** (no detectable difference) |
 
-The analyses are `followons/F4_analysis.md`, `F1_goal_loss_analysis.md` and `F2_analysis.md`, with F3 to follow.
+The analyses are `followons/F4_analysis.md`, `F1_goal_loss_analysis.md`, `F2_analysis.md` and `F3_analysis.md`.
 
 ## 2. Still open
 
 - **F-series:**
-  - the F3 verdict, waiting on Zahedi's aggregates;
-  - F3 Muon at the lr grid edge (January item 4);
+  - F3 Muon: the missing D4 run plus lr 0.005 (January item 4), if Plum considers Muon;
   - anything the rev 4 successor did not finish (January item 1).
 - **r̄ for January:** Plum is leaning towards r̄ = 6. Science's fixed-compute evidence favours r̄ = 3 (`reports/handoff/notes_from_science/2026-12-31_note_on_rbar6_sizing.md`). Plum decides tonight.
 - **One superseding January prereg.** It is due after Ribeiro's recommendation (31 Dec 23:59). Its inputs:
