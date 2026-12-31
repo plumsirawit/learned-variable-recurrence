@@ -1,5 +1,7 @@
 # F1–F3 runbook for Zahedi (31 Dec): revision 3
 
+> **Superseded by revision 4** (successor invocation, 31 Dec): see `2026-12-31_F2_zahedi_runbook_rev4.md`, pin `692bade2`.
+
 **From Science (swart), revised 2026-12-30 22:38 CET** (revision 2: 21:22 CET).
 - Follows the director's approval (e949c1b0) and Zahedi check-ins 853 and 856.
 - **This supersedes revisions 1 and 2 and their pins 27cfc941 and 68d8c709.** Check out the new pin below before running anything.
