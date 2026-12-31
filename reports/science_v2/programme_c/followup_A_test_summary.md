@@ -47,6 +47,11 @@
   - it is nominally significant on Valid (+2.9, p 0.015, both Valid seeds).
 - **Multiplicity:** in Test 42, H1 at 32 survives Holm over 15 tests (adjusted 0.024). In Test 41 nothing survives Holm (smallest adjusted p is 0.078, for H1 at 16). In the optimistic two-seed pool, H1 at 16 and 32 and H2 at 8 survive Holm.
 
+### False-close sensitivity (added 13:05, after Eagle's driver diagnosis)
+- Targets that falsely closed at 8 expansions were not re-run (prereg §2), so they count as permanent misses.
+- **False closes at 8, D8-42M against R-LN-21M:** Test 41 12 / 4; Test 42 6 / 6; Valid 42 6 / 1.
+- **Worst case for H1 at 32** (every D8 false close a solve): Test 41 +4.5 → ≥ +2.9; Test 42 unchanged at +5.3; Valid 42 −1.0 at most. **The direction holds in every block.**
+
 ## 4. C3, restart portfolio (Test; preregistered, budget-matched in expansions, not in calls)
 - **Result:** a single 16-expansion run (seed 41) verified **599**; the union of the two 8-expansion runs (seeds 41 and 42) verified **610**. Single-only 74, portfolio-only 85, exact p = 0.43.
 - **Comparison with Valid:** the direction is the same as on Valid step 1 (617 vs 641). Restarts are at least as good as one longer search, which is consistent with the diversity reading, but not significant.
