@@ -8,7 +8,7 @@ at --hard_stop live items are terminated and reported unfinished. An item that e
 FAILED and is never re-dispatched within the same invocation (rev 3); a retry needs a new, explicit `run` call.
 
   fo_jobs.py plan --gpus 0,1,2         # write + print the static per-card queues (no GPU)
-  fo_jobs.py run --gpus 0,1,2 --slots 2 --no_dispatch 23:45 --hard_stop 23:55 [--precision bf16]
+  fo_jobs.py run --gpus 0,1,2 --slots 2 --no_dispatch 23:45 --hard_stop 23:55 [--precision bf16] [--only p1,p2,...]
   fo_jobs.py summary > fo_summary.json # aggregates only (final dev NLL, depth sweep, skipped, sup, wall time)
 Env: LVR_DS (mathlib_ds dir), LVR_RUNS (run root; must contain vocab.json), LVR_PY (python), LVR_LOGS (log dir).
 F2's A0 is F1's B (same host type and precision; director rule). F3's AdamW+cosine cell is F1's B / D4-B when the
@@ -29,6 +29,8 @@ BASE = {"track": "auto", "steps": 30000, "bs": 64, "warmup": 1000, "eval_every":
         "device": "cuda", "threads": 2, "lr": 0.001, "compile": True}
 ARCH = {"rinj": {"loop": {"pre": 1, "core": 2, "coda": 1, "r": 3, "ln": True}, "pd": "inj"}, "d4": {}}
 MUON_GRID, ADAM_GRID = [0.01, 0.02, 0.04], [0.0005, 0.001, 0.002]
+ONLY = ()                                          # rev 4: `run --only p1,p2,...` ordered prefix filter
+DRAIN_KILL_S, SETTLE_S = 60, 15                    # rev 4: slot drain (SIGKILL leftovers after 60 s) + settle
 SMOKE = os.environ.get("FO_SMOKE") == "1"          # CPU logic test: tiny model, few steps (never for results)
 if SMOKE:
     BASE.update(steps=6, eval_every=6, warmup=2, goal_max=128, device="cpu", compile=False, d=64, h=4, ffn=128, bs=8)
@@ -179,6 +181,9 @@ def cmd_for(item, sp, gpu, precision, slots):
                 f" > {LOGS / (n + '_depth.log')} 2>&1"), env
     if SMOKE and sp["name"] in os.environ.get("FO_SMOKE_FAIL", "").split(","):
         return "exit 1", env                                   # smoke-only failure injection (never for results)
+    if SMOKE and sp["name"] in os.environ.get("FO_SMOKE_LINGER", "").split(","):   # smoke-only: a forked child keeps
+        return (f"{PY} -c 'import os,sys,time; sys.exit(1) if os.fork() else (time.sleep(25), os._exit(0))'"
+                f" > {LOGS / (sp['name'] + '.log')} 2>&1"), env    # the inherited fds 25 s after the run "fails"
     sp = dict(sp, precision=precision, vram_frac=0.9 / slots)
     return f"{PY} {S / 'fo_train.py'} '{json.dumps(sp)}' > {LOGS / (sp['name'] + '.log')} 2>&1", env
 
@@ -203,7 +208,18 @@ def run(gpus, slots, no_dispatch, hard_stop, precision):
         _, tot = write_queues(gpus, qdir)
         print(f"{dt.datetime.now():%H:%M:%S} queues written to {qdir}; expected GPU-h per card {tot}", flush=True)
     queues = {g: [json.loads(l)["item"] for l in open(qdir / f"queue_card{g}.jsonl")] for g in gpus}
+    if ONLY:   # rev 4: --only p1,p2,... restricts dispatch to items whose names start with one of the prefixes. Items
+        # come from ALL queue files; priority = index of the first matching prefix, then queue order. All given --gpus
+        # share this one list, so the next item goes to whichever card has a free slot. Every other item is ignored.
+        allq = [json.loads(l)["item"] for f in sorted(qdir.glob("queue_card*.jsonl")) for l in open(f)]
+        rank = lambda it: next((i for i, p in enumerate(ONLY) if it.startswith(p)), None)
+        sel = sorted((it for it in allq if rank(it) is not None), key=lambda it: (rank(it), allq.index(it)))
+        shared = [it for it in sel if not done(it)]
+        queues = {g: shared for g in gpus}
+        print(f"{dt.datetime.now():%H:%M:%S} --only {ONLY}: {len(sel)} items, {len(shared)} without output, in order: "
+              f"{shared}", flush=True)
     live = {}                                                  # item -> (Popen, gpu)
+    draining, gone = {}, {}                                    # rev 4: ended items whose slot is not yet free
     failed = []                                                # ended without output: no retry in this invocation
     say = lambda m: print(f"{dt.datetime.now():%H:%M:%S} {m}", flush=True)
     while True:
@@ -211,8 +227,20 @@ def run(gpus, slots, no_dispatch, hard_stop, precision):
         for it, (p, g) in list(live.items()):
             if p.poll() is not None:
                 ok = done(it); say(f"end {it} gpu{g} rc={p.returncode} ok={ok}"); del live[it]
+                draining[it] = (p.pid, g, time.time(), False)  # rev 4: the slot stays taken until the group is gone
                 if not ok:
                     failed.append(it); say(f"FAILED {it} (no output; not retried in this invocation)")
+        for it, (pg, g, t0, killed) in list(draining.items()):  # rev 4 (code-70 fix): wait for every process of the
+            try:                                               # item's group (e.g. forked compile workers holding an
+                os.killpg(pg, 0)                               # inherited slot lock) to exit, then settle
+                if time.time() - t0 > DRAIN_KILL_S and not killed:
+                    os.killpg(pg, signal.SIGKILL); draining[it] = (pg, g, t0, True)
+                    say(f"drain: SIGKILL leftover processes of {it} gpu{g} ({DRAIN_KILL_S} s after its end)")
+            except ProcessLookupError:
+                if pg not in gone:
+                    gone[pg] = time.time()
+                if time.time() - gone[pg] >= SETTLE_S:
+                    del draining[it]; say(f"slot released: {it} gpu{g}")
         if now >= hs and live:
             for it, (p, g) in live.items():
                 try:
@@ -233,22 +261,24 @@ def run(gpus, slots, no_dispatch, hard_stop, precision):
                         os.killpg(p.pid, signal.SIGKILL); say(f"HARD STOP: SIGKILL {it} (did not exit in 30 s)")
                     except ProcessLookupError:
                         pass
-            failed.extend(live); live.clear()
+            failed.extend(live); live.clear(); draining.clear()
         remaining = {g: [it for it in queues[g] if not done(it) and it not in live and it not in failed] for g in gpus}
-        if not any(remaining.values()) and not live:
+        if not any(remaining.values()) and not live and not draining:
             if failed:
                 say(f"DONE WITH FAILURES: {failed}"); return 3
             say("ALL DONE"); return 0
         if now >= nd:
-            if not live:
-                left = [it for g in gpus for it in remaining[g]]
+            if not live and not draining:
+                left = list(dict.fromkeys(it for g in gpus for it in remaining[g]))
                 say(f"NO-DISPATCH reached; not started: {left}; failed or unfinished: {failed}"); return 2
         else:
             for g in gpus:
-                nlive = sum(1 for _, (_, gg) in live.items() if gg == g)
+                nlive = sum(1 for _, (_, gg) in live.items() if gg == g) + sum(1 for v in draining.values() if v[1] == g)
                 for it in remaining[g]:
                     if nlive >= slots:
                         break
+                    if it in live or it not in queues[g]:
+                        continue                               # rev 4 --only: taken or skipped by another card
                     sp = spec_of(it)
                     if sp == "WAIT":
                         if any(f.startswith("fo3g_") for f in failed):
@@ -294,6 +324,7 @@ if __name__ == "__main__":
             print(f"card {g}: expected {tot[g]} GPU-h:", " ".join(q[gpus.index(g)]))
         print("F3 main:", "pending grid selection" if f3_jobs() is None else f"{len(f3_jobs())} runs")
     elif a[:1] == ["run"]:
+        ONLY = tuple(x for x in kw.get("--only", "").split(",") if x)
         sys.exit(run(gpus, int(kw.get("--slots", 2)), kw.get("--no_dispatch", "23:45"), kw.get("--hard_stop", "23:55"),
                      kw.get("--precision", "bf16")))
     elif a[:1] == ["summary"]:

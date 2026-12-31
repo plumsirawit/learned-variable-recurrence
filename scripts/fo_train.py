@@ -146,6 +146,7 @@ def main():
     adt = torch.float16 if fp16 else torch.bfloat16
     scaler = torch.amp.GradScaler("cuda", enabled=fp16 and dev.type == "cuda")
     skipped = 0
+    aug_fallback = 0                             # rev 4: augmented rows reverted for exceeding TAC_MAX (F2 only)
     drng = random.Random(7); dsub = drng.sample(dv, min(2000, len(dv)))
     dev_b = [enc(g, t, vocab) for g, t in dsub]
     dev_chars = sum(len(t) + 1 for _, t in dsub)
@@ -160,8 +161,11 @@ def main():
                 g["lr"] = g.get("base_lr", lr0) * w * c
         pairs = [random.choice(tr) for _ in range(bs)]
         if aug:
-            pairs = [fo_augment.augment(g, t, arng, p=aug.get("p", 0.5), rename=aug.get("rename", True),
-                                        shuffle=aug.get("shuffle", True)) for g, t in pairs]
+            res = [fo_augment.augment_windowed(g, t, arng, TG.TAC_MAX, p=aug.get("p", 0.5),
+                                               rename=aug.get("rename", True), shuffle=aug.get("shuffle", True))
+                   for g, t in pairs]
+            aug_fallback += sum(fb for _, _, fb in res)
+            pairs = [(g, t) for g, t, _ in res]
         exs = [enc(g, t, vocab) for g, t in pairs]
         if m.loop and sp["loop"].get("rand", True):
             m.set_r(rrng)
@@ -227,11 +231,14 @@ def main():
             rec = {"step": st, "loss": round(float(loss.detach()), 4), "dev_nll_char": round(tot / dev_chars, 4),
                    "dev_nll_tok": round(tot / n, 4), "dev_tok_per_tac": round(n / len(dsub), 2), "dev_em100": em,
                    "s": round(time.time() - t0), "sup_tac": ntac, "sup_goal": ngoal, "skipped": skipped}
+            if aug:
+                rec["aug_fallback"] = aug_fallback
             log.write(json.dumps(rec) + "\n"); log.flush(); print(json.dumps(rec), flush=True)
     torch.save(m.state_dict(), out / "weights.pt")
     (out / "result.json").write_text(json.dumps({"spec": sp, "n_params": n_params,
                                                  "block_apps_eval": m.block_apps(eval_depth=True), "final": rec,
                                                  "n_train": len(tr), "n_extra": 0, "skipped": skipped,
+                                                 **({"aug_fallback": aug_fallback} if aug else {}),
                                                  "train_s": round(time.time() - t0)}, indent=1))
 
 

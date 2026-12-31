@@ -56,6 +56,19 @@ def _names(entry):
     return lhs.split()
 
 
+def augment_windowed(goal, tac, rng, tac_max, **kw):
+    """Rev 4 (31 Dec, F2 fix): augment, then re-apply the trainer's tactic window rule. The trainer drops rows whose
+    tactic exceeds TAC_MAX (train_tacgen.load) and never truncates a tactic; renaming can lengthen a tactic past it
+    (Zahedi check-in 897: 1,406 > 1,394 positions). An over-length augmented row falls back to its unaugmented
+    (goal, tac) pair, both together. No extra rng draws, so the data order and later draws are unchanged.
+    The goal needs no check: encode() keeps its last GOAL_MAX characters, the same rule as unaugmented rows.
+    Returns (goal', tac', fell_back)."""
+    g2, t2 = augment(goal, tac, rng, **kw)
+    if len(t2) > tac_max:
+        return goal, tac, True
+    return g2, t2, False
+
+
 def augment(goal, tac, rng, p=0.5, rename=True, shuffle=True):
     if rng.random() >= p:
         return goal, tac
