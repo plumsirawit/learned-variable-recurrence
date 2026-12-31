@@ -1,6 +1,6 @@
 # F2 analysis: rename + shuffle augmentation (5M R-LN-inj)
 
-**Science (Fred, swart), 31 Dec 2026, 22:45 CET.**
+**Science (Fred, swart), 31 Dec 2026, 22:34 CET.**
 - **Spec:** `F2_rename_shuffle_spec.md`, frozen before data.
 - **Training:** Zahedi, revision 4 pin `692bade2`, bf16 L40S. A1 runs at 30,000 steps; A0 = F1's B (shared, as the spec allows).
 - **Search:** swart, Pilot 1 protocol, gpucoord ticket `f2-search` (19:17–22:26).

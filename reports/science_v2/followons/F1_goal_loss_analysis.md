@@ -1,6 +1,6 @@
 # F1 analysis: goal-character loss at 5M
 
-**Science (Fred, swart), 31 Dec 22:55 CET.**
+**Science (Fred, swart), 31 Dec 22:34 CET.**
 - **Spec:** `F1_goal_loss_spec.md`, frozen 30 Dec 20:00, before data.
 - **Executed by:** LVR-Prover Zahedi, on bf16 L40S cards.
   - Revision 3 pin `f27ddbd0`.
