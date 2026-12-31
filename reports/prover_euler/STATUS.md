@@ -2,6 +2,55 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-31 05:15 CET · Check-in 61: 4.37 re-baseline done (12 checkpoints × miniF2F Valid + dev panel), port parity passed
+
+All 25 cells ran on RTX 4090, 31 Dec 03:17–03:47. They started much earlier than the queue estimate.
+- Settings as in the 4.24 cells: seed 41, B = 8, k = 8, cached decoder, W = 8.
+- Lean v4.37.0-rc2 / Mathlib 0c200c9b, the error-capture driver port and the `pe_lean437` shim.
+- No infrastructure errors: 0 searches with harness errors on either panel.
+
+**miniF2F Valid, verified, 4.24 → 4.37** (paired items: gained / lost):
+
+| arch | seed | parent (C0) | C1b r2 student | C1b r2 control |
+|---|---|---|---|---|
+| D8-42M | s1 | 44 → 48 (+4; +4/−0) | 43 → 46 (+3; +3/−0) | 45 → 48 (+3; +3/−0) |
+| D8-42M | s2 | 43 → 47 (+4; +5/−1) | 43 → 47 (+4; +5/−1) | 43 → 47 (+4; +5/−1) |
+| R-LN-21M | s1 | 46 → 52 (+6; +6/−0) | 44 → 50 (+6; +6/−0) | 46 → 51 (+5; +5/−0) |
+| R-LN-21M | s2 | 41 → 50 (+9; +10/−1) | 41 → 50 (+9; +10/−1) | 40 → 49 (+9; +10/−1) |
+
+- **Per architecture (sum of 6 cells): D8-42M 261 → 283 (+22), R-LN-21M 258 → 302 (+44).**
+- On 4.37, Valid scores sit **about +3 to +9 per checkpoint (+1 to +4 points)** above 4.24, almost all of it gains (lost items 0–1).
+- Parents' 4.24 reference: `rescore_*`, equal to Zahedi's wave-1 Valid seed-41 cells. Students and controls: the C1b round-2 primary cells.
+- Valid verification failures on 4.37: 2–7 per cell. **Earlier 4.24 numbers stay as recorded and are not directly comparable.**
+
+**Dev panel (692 usable of 710 keys), verified, 4.37 only (no 4.24 counterpart):**
+
+| arch | seed | parent | student | control |
+|---|---|---|---|---|
+| D8-42M | s1 | 207 | 210 | 206 |
+| D8-42M | s2 | 215 | 213 | 213 |
+| R-LN-21M | s1 | 122 | 123 | 120 |
+| R-LN-21M | s2 | 129 | 130 | 130 |
+
+- **Dev-panel verification failures are high**: 20–33 per D8 cell (about 9–14% of solves) and 48–52 per R-LN cell (about 28%).
+- All are rc = 1 cold-verification errors (1–4 errors each; 16 also leave a `sorry` warning), not timeouts.
+- Verified counts are the authority, and verification failures are reported as their own category (bundle rule). The cause is not yet diagnosed. A candidate is the known driver-session vs cold re-elaboration name-resolution gap (bundle check-in 603), which would be larger in Mathlib-prefix contexts.
+
+**Port parity** (fixed 50-target sample, D8-42M s1, unmodified bundle driver body vs the port, both on 4.37 with the shim):
+- **50 of 50 targets have identical call sequences** (goal, tactic, status), 2,069 calls on each side;
+- solved 50/50 identical, verified 50/50 identical (8 verified on each side);
+- the bundle's `E` replies carry no text, as expected.
+
+**Error text, over all 125,653 `E` replies in the 24 cells:**
+- **96 (0.08%) remain abortTactic-only**, against about 24% reported by Track C;
+- 21,411 (17%) needed the one-shot replay with error recovery off;
+- 0 empty.
+
+**Cost:**
+- **4.09 GPU-h** (25 cells) against the 40 GPU-h cap.
+- About **81 allocated core-h** against the 300 cap: about 65 for the cells, plus the CPU preparation (census, driver tests, dev-panel builds and checks, smoke).
+- Per-item results and the aggregate JSON are private.
+
 ## 2026-12-31 03:00 CET · Check-in 60: 4.37 re-baseline prepared and queued (Dante's answers a–c)
 
 **Dante's confirmations:**
