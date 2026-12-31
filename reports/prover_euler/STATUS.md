@@ -2,6 +2,25 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-31 · Check-in 59: Dante's answers to the open questions of check-ins 55–56 (recorded; no director note)
+
+Codename from 31 Dec: **Eagle** (Engineering), reporting to Dante.
+
+- **(a) Checkpoints for the 4.37 re-baseline.** The aim is calibrating the harness, not testing a hypothesis.
+  - **C0** = the four C1 parents: the Programme C pass-4 checkpoints, public as LVR-Prover-v0. Their 4.24 Valid reference is Zahedi's cells; D8-42M s1 is 44/244.
+  - **C1** = for each parent, the final-round C1 student and its replay-only control.
+  - That is 12 checkpoints, each run on **the dev panel and miniF2F Valid**, with one search seed and the same search settings as the 4.24 cells.
+  - Report per architecture: the 4.37 − 4.24 difference on Valid, as aggregates. miniF2F Test stays reserved.
+  - This run is also the **search-level parity check of the error-capture port**: identical accept/reject and solves on a fixed sample, plus the remaining abortTactic share.
+- **(b) Dev-panel source.** A key list (`file<TAB>decl_line`, 710 keys) resolved in Mathlib 0c200c9b, which is the env-train pin.
+  - It is read in place from Dante's private folder (folder 700, file 600) and never copied anywhere public.
+  - **SHA-256 checked: `07f9ce9a…2c39`, 710 lines, matching Science's commitment.**
+  - Evaluation use only, never training. Keys that fail on 4.37 are reported as aggregate counts only.
+- **(c) Cap: 40 GPU-h and 300 CPU core-h, RTX 4090 only.**
+  - It starts as the depth ablation frees GPUs, within the 16-GPU rule, and must finish by 2 Jan.
+  - It pins 4.37.0-rc2 / Mathlib 0c200c9b. If the projection goes past the cap, I stop and report.
+- **(d) January precision: bf16 autocast with fp32 master weights and no GradScaler**, the same for all six runs.
+
 ## 2026-12-30 21:40 CET · Check-in 58: 4.37 driver port with real Lean error messages; `log_fail` (Addendum 5)
 
 **Driver port.** The bundle's FIFO driver body has a 4.37 copy, kept private like the bundle code.
