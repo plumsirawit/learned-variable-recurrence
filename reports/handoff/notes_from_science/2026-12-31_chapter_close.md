@@ -106,7 +106,7 @@ The analyses are `followons/F4_analysis.md`, `F1_goal_loss_analysis.md` and `F2_
   |---|---|---|
   | `science-20261231a.tar.gz` | learning pilots 1–2: checkpoints, views, search aggregates | 1.53 GB |
   | `science-20261231b-f4.tar.gz` | F4 labels, fine-tunes, gate and panel | 0.37 GB |
-  | `science-20261231c-f2.tar.gz` | F2 search results | 0.00 GB |
+  | `science-20261231c-f2.tar.gz` | F2 search results (checkpoints stay on zahedi runs-v3 and in `lvr_share/f2_inbox`) | 0.8 MB |
 
   - Older backups from 12–22 Dec are in the same folder; copy them only if the owner does not already hold them.
   - The HF cache (16 GB), venv and Lean environment can be rebuilt and need not be archived.
