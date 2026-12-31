@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "revision": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "dev_sha": "ebb0e54a1f62705f6c8f6883f54fa700f4553500dbd7dfef955d818372f93100",
+  "dev": 5847,
+  "files": 1514,
+  "counts": {
+    "raw": 96814,
+    "duplicate": 995,
+    "file_errors": 26,
+    "invalid": 1
+  },
+  "pairs": 95818,
+  "bytes_with_delimiters": 41928743,
+  "p50": 339,
+  "p95": 1091,
+  "fits_256": 33233,
+  "pairs_sha256": "2c011cae98aea4b7b7b695346a2f249be2b7337466844988fd954f7c02bc11b5"
+}

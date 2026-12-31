@@ -1,0 +1,68 @@
+import Lean
+-- APPROVED_IMPORTS
+open Lean Meta
+
+set_option pp.proofs true
+set_option pp.maxSteps 1000
+set_option maxRecDepth 1500
+
+namespace TrackDSubterms
+
+structure Walk where
+  seen : Std.HashSet Expr := {}
+  pairs : Array (String × String) := #[]
+  errors : Nat := 0
+
+partial def walk (state : IO.Ref Walk) (term : Expr) (root : Bool) (depth : Nat) : MetaM Unit := do
+  let t := term.consumeMData
+  let s ← state.get
+  if depth > 40 || s.seen.size >= 384 || s.pairs.size >= 24 || s.seen.contains t then return
+  state.modify fun z => {z with seen := z.seen.insert t}
+  match t with
+  | .lam n ty v bi =>
+    withLocalDecl n bi ty fun x => walk state (v.instantiate1 x) root (depth+1)
+  | .letE n ty val body _ =>
+    walk state val false (depth+1)
+    withLetDecl n ty val fun x => walk state (body.instantiate1 x) root (depth+1)
+  | .app .. =>
+    if !root then
+      try
+        if ← isProof t then
+          let target ← inferType t
+          let mvar ← mkFreshExprMVar target
+          let goal := (← ppGoal mvar.mvarId!).pretty 100
+          let body := (← ppExpr t).pretty 100
+          if goal.length + body.length <= 4096 && body.length >= 4 then
+            state.modify fun z => {z with pairs := z.pairs.push (goal,body)}
+      catch _ => state.modify fun z => {z with errors := z.errors + 1}
+    for arg in t.getAppArgs do
+      if arg.isApp || arg.isLambda || arg.isLet || arg.isMData then
+        walk state arg false (depth+1)
+  | .proj _ _ val => walk state val false (depth+1)
+  | _ => return
+
+set_option maxHeartbeats 100000000 in
+run_cmd do
+  let e ← getEnv
+  let modules : List String := -- APPROVED_NAMES
+  let requested : List String := -- THEOREM_NAMES
+  let wanted := Std.HashSet.ofList requested
+  for label in modules do
+    let some idx := e.getModuleIdx? label.toName | throwError "missing module"
+    for c in e.header.moduleData[idx.toNat]!.constants do
+      let .thmInfo t := c | continue
+      if t.name.isInternal || !wanted.contains t.name.toString then continue
+      if t.value.hasSorry || t.type.hasSorry then throwError "admitted constant"
+      let some rs ← findDeclarationRanges? t.name | throwError "missing source"
+      let r := rs.range
+      let state ← IO.mkRef ({} : Walk)
+      Elab.Command.liftTermElabM do
+        try walk state t.value true 0
+        catch _ => state.modify fun z => {z with errors := z.errors + 1}
+      let s ← state.get
+      let z := Json.mkObj [("module",toJson label),("decl",toJson t.name.toString),
+        ("range",toJson [r.pos.line,r.pos.column,r.endPos.line,r.endPos.column]),
+        ("count",toJson s.seen.size),("errors",toJson s.errors),("pairs",toJson s.pairs)]
+      IO.println s!"TRACK_D_SUB {z.compress}"
+
+end TrackDSubterms

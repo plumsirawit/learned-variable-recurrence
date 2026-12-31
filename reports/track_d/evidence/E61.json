@@ -1,0 +1,155 @@
+{
+ "aggregates": {
+  "combined": {
+   "actions": 14,
+   "pairs": 14,
+   "roots": 6,
+   "shared": {
+    "large-29 large-41": 3,
+    "large-29 pilot-29": 2,
+    "large-29 pilot-41": 2,
+    "large-41 pilot-29": 2,
+    "large-41 pilot-41": 2,
+    "pilot-29 pilot-41": 2
+   }
+  },
+  "policies": {
+   "large-29": {
+    "eligible": false,
+    "extra": 3,
+    "families": {
+     "simp": 5
+    },
+    "files": 4,
+    "frequency": {
+     "0": 1020,
+     "1": 2,
+     "2": 1,
+     "6": 1
+    },
+    "greedy": 1,
+    "max_file": 1,
+    "pairs": 5,
+    "sites": 1024,
+    "slots": {
+     "excluded": 2737,
+     "lean_error": 5445,
+     "verified": 10
+    },
+    "strings": 5,
+    "successful": 4,
+    "three_common": 3,
+    "unique": {
+     "0": 1020,
+     "1": 3,
+     "2": 1
+    }
+   },
+   "large-41": {
+    "eligible": false,
+    "extra": 2,
+    "families": {
+     "rw": 1,
+     "simp": 7
+    },
+    "files": 4,
+    "frequency": {
+     "0": 1020,
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "6": 1
+    },
+    "greedy": 2,
+    "max_file": 1,
+    "pairs": 8,
+    "sites": 1024,
+    "slots": {
+     "excluded": 2740,
+     "lean_error": 5439,
+     "verified": 13
+    },
+    "strings": 8,
+    "successful": 4,
+    "three_common": 3,
+    "unique": {
+     "0": 1020,
+     "1": 2,
+     "2": 1,
+     "4": 1
+    }
+   },
+   "pilot-29": {
+    "eligible": false,
+    "extra": 2,
+    "families": {
+     "rw": 1,
+     "simp": 2,
+     "simp_rw": 1
+    },
+    "files": 3,
+    "frequency": {
+     "0": 1021,
+     "1": 2,
+     "4": 1
+    },
+    "greedy": 1,
+    "max_file": 1,
+    "pairs": 4,
+    "sites": 1024,
+    "slots": {
+     "excluded": 2808,
+     "lean_error": 5376,
+     "timeout": 2,
+     "verified": 6
+    },
+    "strings": 4,
+    "successful": 3,
+    "three_common": 3,
+    "unique": {
+     "0": 1021,
+     "1": 2,
+     "2": 1
+    }
+   },
+   "pilot-41": {
+    "eligible": false,
+    "extra": 1,
+    "families": {
+     "rw": 1,
+     "simp": 4
+    },
+    "files": 2,
+    "frequency": {
+     "0": 1022,
+     "2": 1,
+     "5": 1
+    },
+    "greedy": 1,
+    "max_file": 1,
+    "pairs": 5,
+    "sites": 1024,
+    "slots": {
+     "excluded": 2761,
+     "lean_error": 5424,
+     "verified": 7
+    },
+    "strings": 5,
+    "successful": 2,
+    "three_common": 3,
+    "unique": {
+     "0": 1022,
+     "1": 1,
+     "4": 1
+    }
+   }
+  }
+ },
+ "inputs": {
+  "fresh/combined.json": "662ab521216ffb409a5e4271549c81e9ccbef35444270e7074a6e75cf0e7ea8b",
+  "fresh/verified-large-29.json": "3075cb9b68cdbec66a633038e88a1449d5eaffdb73a87e9a0bff3dce5c3026b6",
+  "fresh/verified-large-41.json": "6d85a6efec32654ce6f08e43212267f6d2eeb2be4190b830acaa3facdb9fd5d1",
+  "fresh/verified-pilot-29.json": "a5686cab181923aeda344003ef53809e41233d84d4bbed3c2374aaf59d38ea81",
+  "fresh/verified-pilot-41.json": "549323ffce06c4ebe2cc9aefaac4a3b14a36995fc5ddabed861090435a387e1a"
+ }
+}

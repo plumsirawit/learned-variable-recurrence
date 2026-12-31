@@ -1,0 +1,31 @@
+# E36 · Verified local premise supervision
+
+E35 showed that ordinary imitation often recovers little beyond direct identifier matching. Before allocating more optimization, measure the available supervision for selecting among accessible alternatives. Use only the 16,384 already screened E13 training roots in the same frozen order. No E33–E35 sites or labels in the construction. Regenerate source prefixes from v2 blob identities. Exclude mismatched declarations, unsupported header balance, prior benchmark flags and near matches against allowed development and competition sources. Require a complete visible-prompt exclusion check against both development panels before including any training row in fitting.
+
+Propose E33's eight most recent single-name simp lists and compare with plain simp and skip under the same E24 postlude. Apply the same grammar and declaration exclusions. Require original clean proof and repeat, accepted named axioms, plus a separate suffix-preserving confirmation before downstream use. A negative here means a valid candidate script returned a Lean error. It need not be an invalid mathematical step. Timeouts and missing records are never positive or negative supervision. Record which successful actions differ from the recorded first tactic. This is a symbolic search data source. It is separate from self-improvement or teacher distillation.
+
+Run the first 256 roots, then consider 2,048 and at most 16,384. Assess verification cost and yield of examples with both a verified name and a failed alternative, especially beyond both plain controls. Stop at low yield or if the projection would interfere with the medium comparisons. Do not tune on development proof outcomes. Additional supervised experiments require distinct decisions and the cumulative GPU guard. Keep all examples and traces private.
+
+## 256-site pilot · 09:01 UTC
+
+One unsupported header, 255 ready. Of 2,320 slots including both controls, seven ineligible, 2,151 Lean errors and 162 successes under two checks. No timeout. At least one local action succeeded on 39 sites. Of those, 26 also had a failed local action. Plain controls both failed at 18 of the 39 sites, including 17 with a failed alternative and 13 where every successful local action differed from the recorded human first string. This last measure does not establish semantic diversity. Cost 7,403.68 CPU seconds over 145.53 wall seconds. The 16,384-site upper envelope at that rate is about 132 CPU hours or 2.6 hours of full worker throughput before independent confirmation.
+
+Proceed on the first 2,048 including the pilot. Reuse exact cached scripts. Maintain the shared E25 worker limits alongside E30. Check site yield, disagreement and timeout cost before further expansion. Early plans are conditional on a positive and negative pair being available for at least 4% of roots outside both plain controls.
+
+The 17 pilot pairs came from 17 training files. A second implementation reconstructed all candidate names from the original prefix, checked membership and script identities, and excluded exact visible prompt matches with all 5,847 approved dev roots and formal Valid header fragments in addition to the v2 screens. All 18 retained positive scripts passed a fresh-name replay preserving the original stem after two clean checks under the original name. A matching name by itself is never proof credit. This confirmation used 55.46 CPU seconds and 30.21 seconds elapsed alongside two other verification sweeps.
+
+Run `THREADS=1 CORES=11-12 bash track_d/cpu.sh track_d.local_supply 256`, then `THREADS=1 CORES=10 bash track_d/cpu.sh track_d.supply_confirm 256`. Substitute 2048 for the next approved batch. Summary receipts are cumulative. Charge incremental work from the individual job logs.
+
+## 2,048-site decision · 09:44 UTC
+
+Of 2,048 sites, 18 failed header checks and 49 the overlap screen. Local proposals solved 259, including 119 where both plain controls failed and 87 where all successful extra actions differed from the human first action. The paired condition retained 111 sites (5.42%) from 98 training files, with all 129 accepted scripts passing the suffix replay. There was one timeout among 17,807 slots. It cannot provide either side of a pair. The incremental sweep took 47,687.53 CPU seconds over 1,397.72 wall seconds with shared workers. The audit took 282.66 CPU seconds, including cached positives.
+
+Proceed on the full 16,384. The observed fraction is above the 4% pilot threshold. At this rate the additional 14,336 sites could yield about 780 more pairs at a cost of 106 CPU hours, or roughly three hours of elapsed time at the shared pilot rate. Use all earlier receipts with their exact keys. Preserve E30's separate queue and verification. No GPU ticket for data collection. Confirm the full pool before training. This is an exploratory fine-tuning resource and a small one relative to v2.
+
+## Full inventory · 13:11 UTC
+
+Of 16,384 roots, 144 failed the header check and 405 the overlap screen. The 15,835 ready roots produced 133,632 Lean errors, 8,544 positives before suffix checks, 389 ineligible and eight timed out slots including the two plain controls. At 2,022 roots a local action succeeded. At 998 both plain controls failed. At 728 of those every local success differed from the recorded first action. The 940 sites with both a successful alternative and a failed competitor came from 499 files. All **1,092** positive scripts on those sites passed suffix replay after two original passes. No timeouts provided labels.
+
+The final incremental batch cost 374,481.08 CPU seconds over 10,080.00 wall seconds, and confirmation 2,390.19 CPU seconds over 908.30 wall seconds. Including both pilots and audits, this is about 120 CPU hours for 940 sites, approximately 460 CPU seconds per site. The shared worker profile scales much better for generation of large verifier batches than for a low density of suffix checks in sequential 128-root chunks.
+
+Requiring the identical human target in v2 left 925 training sites in 497 files with 1,074 positive and 5,563 negative actions. Of the positives, 250 equal the human action string. Use the E37 manifest for this final subset. These labels are conditional on both the candidate family and the automatic postlude.

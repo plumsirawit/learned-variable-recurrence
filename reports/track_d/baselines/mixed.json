@@ -1,0 +1,78 @@
+[
+  {
+    "model": "Distill",
+    "scenarios": [
+      "mixed"
+    ],
+    "n": 16,
+    "k": 4,
+    "first": 2,
+    "verified": 5,
+    "solved": [
+      "amc12_2001_p2",
+      "induction_divisibility_9div10tonm1",
+      "mathd_algebra_267",
+      "mathd_numbertheory_284",
+      "mathd_numbertheory_629"
+    ],
+    "incremental": 4,
+    "union": 6,
+    "tokens": 199649,
+    "tokens_per_problem": 12478.0625,
+    "gen_s": 559.4686398397898,
+    "tokens_per_s": 356.8546756386055,
+    "gpu_generation_s_per_new": 139.86715995994746,
+    "verify_s": 118.43440329981968,
+    "replay_s": 49.44549117994029,
+    "peak_bytes": 9283819520,
+    "peak_reservation_bytes": 31029460992,
+    "attempts": {
+      "no_code": 33,
+      "lean_error": 19,
+      "verified": 12
+    },
+    "finish": {
+      "length": 33,
+      "eos": 31
+    }
+  },
+  {
+    "model": "RL",
+    "scenarios": [
+      "mixed"
+    ],
+    "n": 16,
+    "k": 4,
+    "first": 4,
+    "verified": 6,
+    "solved": [
+      "amc12_2001_p2",
+      "induction_divisibility_9div10tonm1",
+      "mathd_algebra_267",
+      "mathd_numbertheory_284",
+      "mathd_numbertheory_629",
+      "mathd_numbertheory_780"
+    ],
+    "incremental": 5,
+    "union": 7,
+    "tokens": 168852,
+    "tokens_per_problem": 10553.25,
+    "gen_s": 559.8853940010304,
+    "tokens_per_s": 301.5831486393254,
+    "gpu_generation_s_per_new": 111.97707880020607,
+    "verify_s": 149.96102517133113,
+    "replay_s": 72.6579994369531,
+    "peak_bytes": 9293705728,
+    "peak_reservation_bytes": 31037849600,
+    "attempts": {
+      "lean_error": 20,
+      "no_code": 23,
+      "verified": 18,
+      "forbidden": 3
+    },
+    "finish": {
+      "eos": 41,
+      "length": 23
+    }
+  }
+]

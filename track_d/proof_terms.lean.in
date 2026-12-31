@@ -1,0 +1,25 @@
+import Lean
+-- APPROVED_IMPORTS
+open Lean
+
+set_option maxHeartbeats 20000000 in
+run_cmd do
+  let e ← getEnv
+  let modules : List String := -- APPROVED_NAMES
+  for label in modules do
+    let some i := e.getModuleIdx? label.toName | throwError "Missing approved module"
+    let mut count : Nat := 0
+    for c in e.header.moduleData[i.toNat]!.constants do
+      let .thmInfo t := c | continue
+      if t.name.isInternal || t.value.hasSorry then continue
+      let some rs ← findDeclarationRanges? t.name | continue
+      let deps := t.value.getUsedConstants.filter fun n =>
+        !n.isInternal && (e.find? n).any fun info => info matches .thmInfo ..
+      let r := rs.range
+      let z := Json.mkObj [("module",toJson label),("decl",toJson t.name.toString),
+        ("range",toJson [r.pos.line,r.pos.column,r.endPos.line,r.endPos.column]),
+        ("premises",toJson (deps.map fun n => n.toString)),
+        ("constants",toJson t.value.getUsedConstants.size)]
+      IO.println s!"TRACK_D_TERM {z.compress}"
+      count := count + 1
+    IO.println s!"TRACK_D_MODULE {label} {count}"

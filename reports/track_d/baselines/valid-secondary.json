@@ -1,0 +1,42 @@
+{
+  "Distill": {
+    "rechecked": {
+      "verified": 16,
+      "lean_error": 17,
+      "timeout": 1
+    },
+    "total": 95,
+    "vs_controls": {
+      "gained": 32,
+      "lost": 31,
+      "shared": 63,
+      "union": 126,
+      "exact_p": 1.0
+    }
+  },
+  "RL": {
+    "rechecked": {
+      "verified": 17,
+      "lean_error": 14
+    },
+    "total": 104,
+    "vs_controls": {
+      "gained": 35,
+      "lost": 25,
+      "shared": 69,
+      "union": 129,
+      "exact_p": 0.2450608330229457
+    }
+  },
+  "rl_vs_distill": {
+    "gained": 23,
+    "lost": 14,
+    "shared": 81,
+    "union": 118,
+    "exact_p": 0.18774155899882317
+  },
+  "union": 137,
+  "wall_s": 129.64532327000052,
+  "cpu_s": 378.100855076,
+  "frozen": "77937fc3106f4804484db7573dba89e144e755e30e209775ce84ce99e588177e"
+}

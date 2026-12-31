@@ -1,0 +1,31 @@
+import Lean
+-- APPROVED_IMPORTS
+open Lean
+
+set_option pp.proofs true
+set_option pp.maxSteps 2000
+set_option maxRecDepth 1500
+set_option maxHeartbeats 30000000 in
+run_cmd do
+  let e ← getEnv
+  let modules : List String := -- APPROVED_NAMES
+  let requested : List String := -- THEOREM_NAMES
+  let wanted := Std.HashSet.ofList requested
+  for label in modules do
+    let some idx := e.getModuleIdx? label.toName | throwError "missing module"
+    for c in e.header.moduleData[idx.toNat]!.constants do
+      let .thmInfo t := c | continue
+      if t.name.isInternal || !wanted.contains t.name.toString then continue
+      if t.value.hasSorry || t.type.hasSorry then throwError "admitted constant"
+      let some rs ← findDeclarationRanges? t.name | throwError "missing source"
+      let r := rs.range
+      let (ty,body) ← Elab.Command.liftTermElabM do
+        try
+          let ty ← Meta.ppExpr t.type
+          let value ← Meta.ppExpr t.value
+          pure (ty.pretty 100,value.pretty 100)
+        catch _ => pure ("","")
+      let z := Json.mkObj [("module",toJson label),("decl",toJson t.name.toString),
+        ("range",toJson [r.pos.line,r.pos.column,r.endPos.line,r.endPos.column]),
+        ("type", toJson ty), ("proof",toJson body)]
+      IO.println s!"TRACK_D_TEXT {z.compress}"

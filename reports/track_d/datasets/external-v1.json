@@ -1,0 +1,74 @@
+[
+  {
+    "repo": "Goedel-LM/Goedel-Pset-v1",
+    "revision": "79fc4fbe87b4c694a941bc63ad92dc38d39d41db",
+    "path": "LICENSE",
+    "bytes": 58,
+    "blob": "95cb1d83c834a0f80b448eb1f82671a33c26fee6",
+    "sha256": null
+  },
+  {
+    "repo": "Goedel-LM/Goedel-Pset-v1",
+    "revision": "79fc4fbe87b4c694a941bc63ad92dc38d39d41db",
+    "path": "README.md",
+    "bytes": 4555,
+    "blob": "f10815153ddb60f22119e7b40448048555370b54",
+    "sha256": null
+  },
+  {
+    "repo": "internlm/Lean-Workbook",
+    "revision": "2e066e310b2c6d2c27616927ae131f82901c8f1c",
+    "path": "README.md",
+    "bytes": 1120,
+    "blob": "3f071a51c5e35d136c0221ff55f8c8d9442d6d0c",
+    "sha256": null
+  },
+  {
+    "repo": "internlm/Lean-Workbook",
+    "revision": "2e066e310b2c6d2c27616927ae131f82901c8f1c",
+    "path": "wkbk_1009.parquet",
+    "bytes": 4600174,
+    "blob": "f923236aaae9882fec8ee0577add169c2a557c58",
+    "sha256": "80275c48d2ec0f989aadb248380f37b9da5131c48a17a7a92898f760c2c663f2"
+  },
+  {
+    "repo": "nvidia/Nemotron-Math-Proofs-v1",
+    "revision": "3b328da00f8d4884d350fb13ef55750426e990d1",
+    "path": "README.md",
+    "bytes": 11699,
+    "blob": "82c6477ad6efec1c1a48c1844cd1c9dbdc616d5d",
+    "sha256": null
+  },
+  {
+    "repo": "project-numina/NuminaMath-LEAN",
+    "revision": "51fa67f1f647ae1ecd81eef9f19306aa8a7b3a94",
+    "path": "README.md",
+    "bytes": 5866,
+    "blob": "50a79f90fefad881cb56bf43c7ce238e29715608",
+    "sha256": null
+  },
+  {
+    "repo": "project-numina/NuminaMath-LEAN",
+    "revision": "51fa67f1f647ae1ecd81eef9f19306aa8a7b3a94",
+    "path": "data/train-00000-of-00001.parquet",
+    "bytes": 78426425,
+    "blob": "ebdc75f805057fa90191a35204b9754eabe1d2c7",
+    "sha256": "cddeac3b98ad642b53e41b1751ceb7ab34ad22019d8e542b403de67ecf337bc9"
+  },
+  {
+    "repo": "Goedel-LM/SFT_dataset_v2",
+    "revision": "da71b450f771880ea314a8860532ee26bf494753",
+    "path": "README.md",
+    "bytes": 763,
+    "blob": "e3a5cac3bcc3ca5a3db9e0236265af1c4712f802",
+    "sha256": null
+  },
+  {
+    "repo": "Goedel-LM/SFT_dataset_v2",
+    "revision": "da71b450f771880ea314a8860532ee26bf494753",
+    "path": "data/train-00048-of-00054.parquet",
+    "bytes": 101247355,
+    "blob": "f181305cd0e39c5d37cb73013ea4edb2a3b7144e",
+    "sha256": "da07112264e6d00c281d61e5e47845a9c56b2c24a0fb5f7940401f7d41bef960"
+  }
+]

@@ -1,0 +1,376 @@
+{
+  "replay_sha256": "77937fc3106f4804484db7573dba89e144e755e30e209775ce84ce99e588177e",
+  "generation": {
+    "Distill": {
+      "gen_s": 2236.876888190978,
+      "tokens": 683073,
+      "tokens_per_s": 305.3690632712555,
+      "tokens_per_problem": 2799.4795081967213,
+      "cpu_s_last_batch": 2232.06986917,
+      "peak_bytes": 9768741376,
+      "reserved_bytes": 31037849600,
+      "gen_s_per_extra": 111.84384440954891
+    },
+    "RL": {
+      "gen_s": 2197.0346155308653,
+      "tokens": 632028,
+      "tokens_per_s": 287.67320984939704,
+      "tokens_per_problem": 2590.27868852459,
+      "cpu_s_last_batch": 2192.127710355,
+      "peak_bytes": 9777920000,
+      "reserved_bytes": 31031558144,
+      "gen_s_per_extra": 95.52324415351588
+    }
+  },
+  "checks": {
+    "symbolic": {
+      "n": 2196,
+      "wall_s": 2704.3172220319975,
+      "cpu_s": 7963.522847436,
+      "check_s": 7310.554164939793,
+      "replay_s": 798.2978815800743
+    },
+    "Distill": {
+      "n": 244,
+      "wall_s": 200.07136841805186,
+      "cpu_s": 580.6960178639999,
+      "check_s": 325.29601244220976,
+      "replay_s": 266.33697772282176
+    },
+    "RL": {
+      "n": 244,
+      "wall_s": 217.2100388420513,
+      "cpu_s": 628.6536642670001,
+      "check_s": 357.0384819947649,
+      "replay_s": 284.0869173492538
+    }
+  },
+  "all": {
+    "version": {
+      "attempts": {
+        "elaborates": 244
+      },
+      "check_s": 789.9230583600001,
+      "replay_s": 0.0
+    },
+    "norm_num": {
+      "attempts": {
+        "lean_error": 220,
+        "verified": 23,
+        "timeout": 1
+      },
+      "check_s": 840.0458817431936,
+      "replay_s": 76.19859767565504
+    },
+    "decide": {
+      "attempts": {
+        "lean_error": 220,
+        "verified": 24
+      },
+      "check_s": 793.692912522587,
+      "replay_s": 76.782666208921
+    },
+    "linarith": {
+      "attempts": {
+        "lean_error": 224,
+        "verified": 20
+      },
+      "check_s": 801.8527759567369,
+      "replay_s": 65.41056659235619
+    },
+    "omega": {
+      "attempts": {
+        "lean_error": 221,
+        "verified": 23
+      },
+      "check_s": 794.6283753289608,
+      "replay_s": 75.74676464067306
+    },
+    "ring": {
+      "attempts": {
+        "lean_error": 214,
+        "verified": 29,
+        "timeout": 1
+      },
+      "check_s": 844.1974958170904,
+      "replay_s": 93.98838744522072
+    },
+    "aesop": {
+      "attempts": {
+        "lean_error": 218,
+        "verified": 26
+      },
+      "check_s": 829.3191766388481,
+      "replay_s": 84.19775125721935
+    },
+    "grind": {
+      "attempts": {
+        "lean_error": 168,
+        "verified": 76
+      },
+      "check_s": 809.2720674276352,
+      "replay_s": 249.6593282809481
+    },
+    "nlinarith": {
+      "attempts": {
+        "lean_error": 221,
+        "verified": 23
+      },
+      "check_s": 807.6224211447407,
+      "replay_s": 76.31381947908085
+    },
+    "Distill": {
+      "attempts": {
+        "no_code": 101,
+        "unsupported": 34,
+        "verified": 79,
+        "lean_error": 16,
+        "forbidden": 13,
+        "statement_changed": 1
+      },
+      "check_s": 325.29601244220976,
+      "replay_s": 266.33697772282176,
+      "finish": {
+        "length": 101,
+        "eos": 143
+      },
+      "by_finish": {
+        "length/no_code": 101,
+        "eos/unsupported": 34,
+        "eos/verified": 79,
+        "eos/lean_error": 16,
+        "eos/forbidden": 13,
+        "eos/statement_changed": 1
+      },
+      "paired_vs_controls": {
+        "gained": 20,
+        "lost": 35,
+        "shared": 59,
+        "union": 114,
+        "exact_p": 0.058064146792409066
+      },
+      "wilson95": [
+        0.2681838445160227,
+        0.3848201346841705
+      ]
+    },
+    "RL": {
+      "attempts": {
+        "no_code": 90,
+        "forbidden": 18,
+        "verified": 87,
+        "unsupported": 31,
+        "lean_error": 17,
+        "statement_changed": 1
+      },
+      "check_s": 357.0384819947649,
+      "replay_s": 284.0869173492538,
+      "finish": {
+        "length": 90,
+        "eos": 154
+      },
+      "by_finish": {
+        "length/no_code": 90,
+        "eos/forbidden": 18,
+        "eos/verified": 87,
+        "eos/unsupported": 31,
+        "eos/lean_error": 17,
+        "eos/statement_changed": 1
+      },
+      "paired_vs_controls": {
+        "gained": 23,
+        "lost": 30,
+        "shared": 64,
+        "union": 117,
+        "exact_p": 0.4101027163746913
+      },
+      "wilson95": [
+        0.2991070696755301,
+        0.4184543087432317
+      ]
+    },
+    "combined": {
+      "n": 244,
+      "symbolic": 94,
+      "all_methods": 122,
+      "RL_vs_Distill": {
+        "gained": 20,
+        "lost": 12,
+        "shared": 67,
+        "union": 99,
+        "exact_p": 0.21532714972272515
+      },
+      "residual_RL_vs_Distill": {
+        "gained": 8,
+        "lost": 5,
+        "shared": 15,
+        "union": 28,
+        "exact_p": 0.5810546875
+      }
+    }
+  },
+  "fresh": {
+    "version": {
+      "attempts": {
+        "elaborates": 224
+      },
+      "check_s": 725.38563904888,
+      "replay_s": 0.0
+    },
+    "norm_num": {
+      "attempts": {
+        "lean_error": 205,
+        "verified": 18,
+        "timeout": 1
+      },
+      "check_s": 774.8429699222324,
+      "replay_s": 59.80645382986404
+    },
+    "decide": {
+      "attempts": {
+        "lean_error": 205,
+        "verified": 19
+      },
+      "check_s": 728.741672516684,
+      "replay_s": 60.736449775868095
+    },
+    "linarith": {
+      "attempts": {
+        "lean_error": 207,
+        "verified": 17
+      },
+      "check_s": 736.2891112257494,
+      "replay_s": 55.483294446370564
+    },
+    "omega": {
+      "attempts": {
+        "lean_error": 204,
+        "verified": 20
+      },
+      "check_s": 730.0249540457735,
+      "replay_s": 65.8746678866446
+    },
+    "ring": {
+      "attempts": {
+        "lean_error": 199,
+        "verified": 24,
+        "timeout": 1
+      },
+      "check_s": 778.8773739176104,
+      "replay_s": 77.66639967623632
+    },
+    "aesop": {
+      "attempts": {
+        "lean_error": 202,
+        "verified": 22
+      },
+      "check_s": 762.0729789817706,
+      "replay_s": 71.02400388428941
+    },
+    "grind": {
+      "attempts": {
+        "lean_error": 153,
+        "verified": 71
+      },
+      "check_s": 742.3837121495744,
+      "replay_s": 233.23671729990747
+    },
+    "nlinarith": {
+      "attempts": {
+        "lean_error": 205,
+        "verified": 19
+      },
+      "check_s": 741.3078568248311,
+      "replay_s": 62.96117588900961
+    },
+    "Distill": {
+      "attempts": {
+        "no_code": 94,
+        "unsupported": 30,
+        "verified": 73,
+        "lean_error": 13,
+        "forbidden": 13,
+        "statement_changed": 1
+      },
+      "check_s": 296.6249079970876,
+      "replay_s": 247.27652059076354,
+      "finish": {
+        "length": 94,
+        "eos": 130
+      },
+      "by_finish": {
+        "length/no_code": 94,
+        "eos/unsupported": 30,
+        "eos/verified": 73,
+        "eos/lean_error": 13,
+        "eos/forbidden": 13,
+        "eos/statement_changed": 1
+      },
+      "paired_vs_controls": {
+        "gained": 20,
+        "lost": 31,
+        "shared": 53,
+        "union": 104,
+        "exact_p": 0.16077960181198847
+      },
+      "wilson95": [
+        0.2678973587929369,
+        0.3897593275549844
+      ]
+    },
+    "RL": {
+      "attempts": {
+        "no_code": 85,
+        "forbidden": 18,
+        "verified": 78,
+        "unsupported": 31,
+        "statement_changed": 1,
+        "lean_error": 11
+      },
+      "check_s": 291.65152163186576,
+      "replay_s": 253.51754713617265,
+      "finish": {
+        "length": 85,
+        "eos": 139
+      },
+      "by_finish": {
+        "length/no_code": 85,
+        "eos/forbidden": 18,
+        "eos/verified": 78,
+        "eos/unsupported": 31,
+        "eos/statement_changed": 1,
+        "eos/lean_error": 11
+      },
+      "paired_vs_controls": {
+        "gained": 21,
+        "lost": 27,
+        "shared": 57,
+        "union": 105,
+        "exact_p": 0.4708790136217118
+      },
+      "wilson95": [
+        0.2888608686790861,
+        0.41268598608576834
+      ]
+    },
+    "combined": {
+      "n": 224,
+      "symbolic": 84,
+      "all_methods": 110,
+      "RL_vs_Distill": {
+        "gained": 17,
+        "lost": 12,
+        "shared": 61,
+        "union": 90,
+        "exact_p": 0.45825831964612007
+      },
+      "residual_RL_vs_Distill": {
+        "gained": 6,
+        "lost": 5,
+        "shared": 15,
+        "union": 26,
+        "exact_p": 1.0
+      }
+    }
+  }
+}
