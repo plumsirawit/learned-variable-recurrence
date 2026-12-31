@@ -2,7 +2,7 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
-## 2026-12-31 14:55 CET · Check-in 64: full v2 re-baseline done; STOPPED on Dante's rule (1 lost item × 3 cells); porting note on hold
+## 2026-12-31 14:45 CET · Check-in 64: full v2 re-baseline done; STOPPED on Dante's rule (1 lost item × 3 cells); porting note on hold
 
 **Run:** 24 cells (the 12 checkpoints × miniF2F Valid + dev panel), RTX 4090, the check-in 61 settings plus `--log-fail`.
 - Driver body v2, **sha256 prefix `e7ca8fc10b8d3295`, confirmed in all 24 cell logs**.
