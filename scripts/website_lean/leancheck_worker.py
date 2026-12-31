@@ -92,6 +92,14 @@ def classify(job, out, code, blocks, secs=0):
             msgs.append((m['pos'].get('line', 0), m['pos'].get('column', 0), m['severity'], str(m.get('data', ''))))
     msgs.sort()
     results, statement_error = [], None
+
+    def head_errors(b):
+        return [m for m in msgs if m[0] == b['head'] and m[2] == 'error']
+
+    # An error on a theorem's header line is a statement error only if every block shows one and it is not a
+    # kernel error. The kernel reports problems with the finished proof term (for example "(kernel) declaration
+    # has metavariables") on the header line, but they come from the tactics, so they count against the candidate.
+    stmt_wide = all(any(not m[3].startswith('(kernel)') for m in head_errors(b)) for b in blocks) if blocks else False
     for b in blocks:
         mine = [m for m in msgs if b['head'] <= m[0] <= b['end']]
         errs = [m for m in mine if m[2] == 'error']
@@ -100,9 +108,11 @@ def classify(job, out, code, blocks, secs=0):
         sorry = any(m[2] == 'warning' and "declaration uses 'sorry'" in m[3] for m in mine)
         if others:
             line, _, _, data = others[0]
-            if line == b['head']:
+            if line == b['head'] and stmt_wide and not data.startswith('(kernel)'):
                 statement_error = statement_error or data[:MSG_CHARS]
                 results.append({'outcome': 'statement_error', 'error': data[:MSG_CHARS]})
+            elif line == b['head']:
+                results.append({'outcome': 'error', 'error': data[:MSG_CHARS]})
             elif line <= b['path_end']:
                 results.append({'outcome': 'path_error', 'error': data[:MSG_CHARS]})
             else:
