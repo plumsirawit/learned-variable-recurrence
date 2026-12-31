@@ -4,6 +4,21 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2026-12-31 11:55 CET · 31 Dec posttraining study complete (`DEC31_POSTTRAIN.md`)
+
+**Summary:** Completed the owner-directed 31 Dec study ahead of the 12:00 CET deadline: optimized a short EI/RL posttraining recipe strictly on v0.3.2 train panels, applied the locked recipe (`B2_ei_atomrep`) to all 6 target Programme C models (`R-LN-42M`, `D8-42M`, `D8-84M`, seeds 1 & 2), and evaluated all 12 checkpoints (6 posttrained + 6 unchanged parents) on miniF2F Valid, miniF2F Test, and PutnamBench at `B = 8`, seed 41, Lean `4.37.0-rc2` / Mathlib `0c200c9b` (with Eagle's `pe_lean437.py` backtick-`sorry` shim). Full tables and CIs in [`reports/robert/DEC31_POSTTRAIN.md`](DEC31_POSTTRAIN.md).
+
+- **Stage 1 recipe optimization (v0.3.2 `panel-256` & untouched `fresh-128`; zero benchmark touches):** Screened 8 arms (`A0` ALL replay, `A1` ATOM replay, `A2` ATOM A+x, `B1` Ralph `tmix`, `B2` EI + ATOM replay, `B3` 50/50 EI + ATOM, `B4` ATOM B-samp, `C1` dead-end DPO) plus 2 higher-dose cosine variants (`D1`, `D2`) across both `D8-42M s1` and `R-LN-42M s1`. Locked **`B2_ei_atomrep`** (512 steps, `peak = 1e-5`, `warm64-flat384-cool64`, resumed AdamW, whole-batch character-weighted CE, deterministic, `16` shuffled verified EI + `48` ATOM-filtered replay): #1 on `panel-256` (`177/512`, `+32` vs parent) and tied #1 on untouched `fresh-128` (`119/256`, `+16/−3` = `+5.08 pp` vs parent, `+14` = `+5.47 pp` vs pure ATOM replay `A1`). Dead-end DPO (`C1`) hurt (`163/512`) because `'O'` dead ends included valid moves.
+- **Stage 2 posttraining (6 models):** All 6 fits completed cleanly (`0.19 GPU-h` total; ~100–124 s/model; `clipped = 0–50/512`).
+- **Stage 3 final benchmarks (`B = 8`, seed 41, Lean 4.37, 0 integrity faults across 13,920 searches):**
+  - **miniF2F Valid (244 targets, 1,464 cases):** `266 → 324` (`18.17% → 22.13%`, **`+58` solves, `+3.96 pp`, 95% CI `[+2.39, +5.67]`**, union `85 → 90`). **6/6 models positive** (`+5` to `+13`), **3/3 architectures have 95% CI > 0**: `R-LN-42M` `18.24% → 23.57%` (`+5.33 pp`), `D8-42M` `19.47% → 22.95%` (`+3.48 pp`), `D8-84M` `16.80% → 19.88%` (`+3.07 pp`).
+  - **miniF2F Test (244 targets, 1,464 cases):** `269 → 317` (`18.37% → 21.65%`, **`+48` solves, `+3.28 pp`, 95% CI `[+1.78, +4.92]`**, union `82 → 91`). **6/6 models positive** (`+5` to `+12`), **3/3 architectures have 95% CI > 0**: `R-LN-42M` `20.70% → 24.18%` (`+3.48 pp`), `D8-42M` `18.65% → 21.52%` (`+2.87 pp`), `D8-84M` `15.78% → 19.26%` (`+3.48 pp`). Multistep Test proofs nearly doubled (`20 → 39`), and search ran ~30% faster.
+  - **PutnamBench (672 targets, 667 elaborating, 4,032 cases):** `0 → 3` (`+3/−0`, `+0.07 pp`, 95% CI `[0.00, +0.22]`; `D8-42M s1`: `1`, `D8-42M s2`: `1` multistep, `R-LN-42M s2`: `1` multistep; union `0 → 1`). Stalled searches dropped 2×–4.4× (`124–156 → 28–81`) and search ran ~25% faster.
+- **Compute:** `8.29 GPU-h` (~`167` CPU core-h) total across Stages 0–3; GPU is now idle (`0` active processes, 30-min watchdog cancelled).
+- **Next:** Ready to discuss the 1–8 Jan Phase 2 posttraining research plan with Plum and Dante.
+
+---
+
 ## 2026-12-31 03:15 CET · Phase 1 independent audit complete (`AUDIT.md`)
 
 **Summary:** Completed the independent offline audit of Ralph's final report (`reports/ribeiro/JANUARY_RECIPE.md` at `62a8b255`, SHA-256 `0371d35e…`). Full findings and claim-by-claim classification are in [`reports/robert/AUDIT.md`](AUDIT.md).
