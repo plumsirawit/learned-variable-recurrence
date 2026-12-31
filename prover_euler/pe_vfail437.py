@@ -28,8 +28,9 @@ TV = {r["rel"]: r for r in map(json.loads, open(tval))}
 cases, controls = [], []
 STRICT = os.environ.get("BODY_STRICT")
 DUMP = os.environ.get("VF_DUMP")  # private per-item dump (scratch, 600); never in git
-for d in sorted(glob.glob(os.path.join(R, "rb437_*"))):
-    panel = "dev" if "/rb437_dev_" in d else ("valid" if "/rb437_valid_" in d else None)
+PFX = os.environ.get("VF_PREFIX", "rb437")
+for d in sorted(glob.glob(os.path.join(R, PFX + "_*"))):
+    panel = "dev" if f"/{PFX}_dev_" in d else ("valid" if f"/{PFX}_valid_" in d else None)
     if panel is None: continue
     lab = os.path.basename(d).split("_", 2)[2]
     for p in glob.glob(os.path.join(d, "shard*.jsonl")):
