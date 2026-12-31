@@ -45,7 +45,30 @@ Spec: `probe1_rsweep_spec.md`, written before any probe-1 data. Aggregates only.
 - **GPU check:** 0.78 + 1.7 is about 2.5 of 6 GPU-h.
 - **Timing:** A2 runs after Pilot 1's search wave, with Pilot 2's searches keeping priority (spec §5).
 
-## Part A2: verified search (not yet run)
+## Part A2: verified search (complete, 2026-12-31 07:22 CET)
+
+**Run:**
+- Cells: (r = 6, s1) and (r = 6, s2), the first two entries of the priority list. The Pilot 1 protocol is unchanged except \`r_test\`.
+- r = 3 is Pilot 1's own ALL cells.
+- Analysis: \`scripts/lp_pilot2_analyze.py\`, committed in bffe4646 before any A2 count. The coverage assertion passed and there were no clock cuts.
+- **Cost:** 2.63 GPU-h (ticket \`probe1-a2\`) and 15.3 core-h. The other priority cells (r = 12, 2, 4, 8, 1) were **not run**: Pilot 2's searches came first, and the queue moves on to F4.
+
+**Result** (verified on the dev panel, 2 × 710 pairs):
+
+| | seed 1 | seed 2 | pooled |
+|---|---|---|---|
+| r = 6 | 91 | 101 | 192 / 1,420 (13.5%) |
+| r = 3 (Pilot 1 ALL) | 107 | 113 | 220 / 1,420 (15.5%) |
+| discordant (r 6 only / r 3 only) | 16 / 32 | 18 / 30 | 34 / 62 |
+| Δ (points) | −2.25 | −1.69 | **−1.97** |
+
+- Exact McNemar **p = 0.0056**; exact 95% CI [−3.26, −0.56] points; 231-file cluster bootstrap [−3.69, −0.26]. The 687 prefix-state keys give the same result (Δ −1.97, p = 0.0073).
+- **Running the trained recurrence deeper at test time hurts search, in both seeds,** and costs 1.75× the generation FLOPs.
+- Search does **not** turn depth-driven re-sampling (A1 reading 3) into extra solves. It loses about 2 points, in line with the loss increase at r = 6 (A1: +0.023 to +0.029 nats/char).
+- **Anytime verified at ≤ 4 / 8 / 16 expansions:** r = 6 gives 94 / 143 / 166 against r = 3's 114 / 145 / 196. The loss shows from the first expansions.
+- **Wall time is not compared.** The r = 3 cells ran concurrently with other Pilot 1 cells, the r = 6 cells two at a time.
+- **Answer to Plum's question** ("does increasing r at inference help; concrete data?"): at 21M, on the dev panel, at 160 calls, **no. It hurts by about 2 points** (p 0.006). The model was trained at r ~ 1 + Poisson(2) and searched at r = 6, inside its training range. Pilot 2 adds that a model trained *at* depth 12 does not gain either (H-D1 null). Scope: one scale, one test-time depth beyond the mode, two seeds.
+
 
 ## Part B: Programme C v0.3.2 checkpoints on miniF2F Valid (complete; analysis 2026-12-30 05:45 CET)
 
