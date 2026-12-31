@@ -52,9 +52,13 @@ sys.path.insert(0, os.path.join(A.bundle, "code/anc12"))
 sys.path.insert(0, A.repo)
 from eval_policy import EvalPolicy  # noqa: E402
 from search import TheoremSearch  # noqa: E402
-if A.driver_body:
+if A.driver_body:                              # 4.37 harness: error-capture driver body + compatibility shim
     import mktemp  # noqa: E402  (build_temp reads mktemp.BODY at call time)
+    import search as _search_mod  # noqa: E402
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import pe_lean437  # noqa: E402
     mktemp.BODY = open(A.driver_body).read()
+    pe_lean437.apply(_search_mod, mktemp)
 
 targets = [json.loads(l) for l in open(A.targets)]
 if A.select:

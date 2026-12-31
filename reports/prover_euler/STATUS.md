@@ -2,6 +2,45 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2026-12-31 03:00 CET · Check-in 60: 4.37 re-baseline prepared and queued (Dante's answers a–c)
+
+**Dante's confirmations:**
+- "Final-round C1" = the C1b round-2 students and their replay controls.
+- Plain-file dev-panel targets are allowed if the goal-equivalence test passes. If goals differed, I was to report the share and wait.
+
+**Bug found and fixed: the cold verifier on 4.37.**
+- The bundle's cold verifier counts `declaration uses 'sorry'`, but Lean 4.37 prints backticks.
+- Unfixed, the verifier's sorry check is silently off on miniF2F and the dev panel. The driver's own `sorry` detection still guards closes there. On PutnamBench every proof would fail verification.
+- `pe_lean437.py` is a runtime shim: the bundle files stay byte-identical. It normalises the quoting in the verifier's output, and extends mktemp's import-block regex to the module header (`module`, `public`/`meta import`). miniF2F targets are unaffected.
+- Test: without the shim a `sorry` proof was accepted; with it, rejected.
+
+**Dev panel targets** (key file read in place; targets and usable list private, mode 600):
+- Target = the Mathlib file up to the key's declaration, then the header with `:= by sorry`. `lemma` → `theorem` (220 keys); same-line modifiers go on their own line (43). All 710 keys built.
+- **Module builds cannot host the driver:** the module system rejects the driver's access to declarations imported as `meta`. So targets are plain files: `module` dropped, `public import` → `import`, `public section` → `section`, and the header lines made contiguous.
+- **Goal equivalence over all 710 keys.** Each key was elaborated in both builds with `trace_state` at the proof start, between marker lines, comparing the goal text:
+  - 692 elaborate in both builds, and **692 of 692 give identical goals**.
+  - An earlier count of 20 differences came from my goal extraction picking up linter warnings that only plain builds print. It was not a goal difference.
+- **18 keys excluded** (aggregates):
+  - 12 fail in both builds: 7 "not a field of structure", 2 header parse errors (probably my proof-start cut), and 1 each of unknown identifier, `calc` type mismatch and unexpected identifier. These look like target-builder edge cases more than 4.37 drift, since the panel was defined on this pin.
+  - 6 fail only as plain files: 3 module-only imports, 2 stuck instance problems, 1 unsolved goals.
+- **Dev denominator: 692 of 710.** Elaboration takes 2–6 s per target, well under the harness's 150 s start and 120 s verify limits.
+
+**Smoke** (CPU, D8-42M s1, 3 Valid + 3 dev targets, B = 2):
+- no harness errors;
+- **33 of 33 `E` replies carry real Lean error text**, none abortTactic-only.
+
+**Queued: 25 cells** on RTX 4090 (`rb437_cell.sbatch`, 4 h limit, W = 8).
+- 12 checkpoints × {miniF2F Valid 244, dev 692}. The checkpoints are the 4 C1 parents (D8-42M s1/s2, R-LN-21M s1/s2, pass 4) and the C1b round-2 student and replay control of each.
+- One parity cell: D8-42M s1 on the fixed 50-target sample with the **unmodified bundle driver body** (shim only). It is compared call by call with the port's run on the same targets, using `--log-fail` records.
+- Settings as in the 4.24 cells: seed 41, B = 8, k = 8, cached decoder.
+- A rolling submitter keeps at most 16 of my GPU jobs (ablation plus re-baseline) queued or running.
+- `--test-only` estimates a start around 31 Dec 20:48. The deadline is 2 Jan.
+
+**Projection:**
+- A Valid cell takes about 10 min, from the 4.24 C1b cells. A dev cell is estimated at about 3×.
+- About 10 GPU-h and about 160 core-h in all, against a cap of 40 GPU-h and 300 core-h.
+- Preparation so far was CPU only, about 12 core-h. If the first cells project past the cap, I stop and report.
+
 ## 2026-12-31 · Check-in 59: Dante's answers to the open questions of check-ins 55–56 (recorded; no director note)
 
 Codename from 31 Dec: **Eagle** (Engineering), reporting to Dante.
