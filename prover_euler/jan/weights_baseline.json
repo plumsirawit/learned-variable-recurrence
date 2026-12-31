@@ -1,0 +1,5 @@
+{
+ "note": "Shakedown baseline source shares (Eigen runner-prep note 2.5): shares of supervised characters (tactic + EOS), epoch-capped C_s^0.75. nemotron_cc_by_sa excluded. mean_sup_chars_weighted is filled by jaudit.py.",
+ "shares": {"goedel_v2": 0.645, "nemotron_cc_by": 0.100, "stp_lean": 0.090, "lwm_filtered": 0.080, "numina": 0.035,
+            "mathlib": 0.025, "formalpedia_core": 0.015, "workbook": 0.0095, "computational_certs": 0.0005}
+}
