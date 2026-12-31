@@ -53,3 +53,17 @@ The table shows the ALL dev view; the ATOM dev view has the same shape.
 - **Probe 1 A2:** Pilot 1 ALL searched at r = 6 vs r = 3, two seeds.
 
 The full Pilot 2 report follows after A2, at about 09:00.
+
+## Wave 2 (complete 2026-12-31 04:43 CET; seed 1 only, descriptive; same script, coverage assertion passed, no clock cuts)
+
+| contrast (seed 1, 710 pairs) | A | B | A only / B only | Δ (points) | exact p | 95% CI |
+|---|---|---|---|---|---|---|
+| **Stabilizer separation:** C3-inj vs C3, both at r = 3 | 102 | 106 | 24 / 28 | −0.56 | 0.68 | [−2.60, +1.54] |
+| DC-inj at r = 3 vs DC-inj at r = 12 | 104 | 112 | 15 / 23 | −1.13 | 0.26 | [−2.78, +0.71] |
+| DC-inj at r = 3 vs C3 at r = 3 | 104 | 106 | 21 / 23 | −0.28 | 0.88 | [−2.17, +1.65] |
+
+- **Injection and gating on their own** (C3-inj) give no solve gain. The spec's interpretation rule ("a depth gain counts as depth only if it exceeds C3-inj's gain over C3") is moot, because H-D1 found no depth gain to attribute.
+- **C3-inj's loss profile.** It has the **lowest dev NLL of any Pilot 2 arm at r = 3** (0.745, against C3 s1 at 0.763 and DC-inj s1 at r = 12 at 0.756). It is far more stable past its training depth than C3: 0.801 at r = 48 against 3.15, with residual 0.003 at iteration 20. Yet it has the fewest solves (102). **The loss–solve disconnect from wave 1 repeats:** at this scale, NLL differences of 1–3% between these arms do not predict verified solves.
+- **DC-inj run shallow (r = 3)** loses about 1 point against itself at r = 12 (not significant) and ties C3. Depth training therefore does not make shallow use worse in a detectable way.
+
+**Pilot 2 overall:** none of the three architecture or training-depth variations moves dev-panel solves beyond about ±1 point at 21M and 160 calls. Probe 1 A2 (Pilot 1 ALL at r = 6 against r = 3) started at 04:43, ETA about 07:15. The final report follows it.
