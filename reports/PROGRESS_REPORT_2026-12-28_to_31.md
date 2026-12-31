@@ -1,6 +1,6 @@
 # LVR progress report, 28–31 December 2026
 
-**Director (Dante), for Plum, the January team and the next director.** Aggregates only. The numbers come from the linked reports, and the linked report wins if the two disagree. Lines marked **PENDING** are filled in after tonight's runs finish (about 22:30 CET).
+**Director (Dante), for Plum, the January team and the next director.** Aggregates only. The numbers come from the linked reports, and the linked report wins if the two disagree. Completed about 22:50 CET on 31 Dec, after tonight's runs finished.
 
 ---
 
@@ -170,7 +170,7 @@ Fixed specs: `reports/science_v2/followons/`. Plum decides adoption.
 |---|---|---|
 | F1 | Goal-text loss vs tactic-only loss (R-LN-inj, D4) | **Do not adopt.** G-all raises tactic dev NLL per character in both architectures: R-LN-inj +0.085 / +0.077, D4 +0.076 / +0.079. G-sum shows no detectable difference (−0.0009). Fred 5dd8ed49; Zack's F1 report on `track-d2-zahedi`. |
 | F2 | Rename/shuffle augmentation | **Do not adopt.** No detectable difference: A1 vs A0 −6 / 1,420 proofs (−0.42 pts, exact p 0.55); per seed −1.69 / +0.85 pts. Dev NLL change +0.004 / −0.001, under the 0.01 harm rule. Fred cb7e4334. |
-| F3 | Muon vs AdamW, cosine vs warmdown | Grids done (AdamW 1e-3; Muon 0.01, the low edge of its grid); main runs rerun in the revision 4 batch. **PENDING** |
+| F3 | Muon vs AdamW, cosine vs warmdown | **Default stays AdamW + cosine; Muon is a strong candidate.** Muon lowers tactic dev NLL by about 0.02 nats/char (3–4%) in all 4 R-LN-inj comparisons and all 3 available D4 ones. Warmdown: no detectable difference. One D4 run stopped at 25k steps, so the frozen rule is formally not met. Adopting Muon needs that run plus an lr check below 0.01 (about 1.6 GPU-h). Fred d3a693d8. |
 | F4 | V64 value head for search | **Dropped.** The calibration gate passed (AUC 0.876 / 0.908), but panel search got worse: −20 / 1,420 (−1.41 pts, p 0.035). Fred 0831785c. |
 
 ---
@@ -267,7 +267,7 @@ The checksums and private archives are listed in [ARTIFACT_LOCATIONS.md](ARTIFAC
    - a one-point Muon grid extension (lr 0.005), if F3 makes it relevant.
 4. **Archive before access ends:**
    - Robert's original EI checkpoints and logs on ribeiro `/tmp`, by 8 Jan;
-   - zahedi and swart leftovers, listed in Zack's and Fred's chapter-close notes. **PENDING**
+   - zahedi and swart leftovers: Fred's three swart archives and the zahedi follow-on runs (F1–F3, 35 checkpoints) were copied to the laptop tonight and verified; mirror to Drive. The rest stays under Zack's chapter inventory.
 5. **PutnamBench:** 20/672 statements don't elaborate on 4.37, and models are near zero. It stays dropped until the models improve.
 6. **Euler storage:** home 41.2/45 GB. The scratch file count is above its soft quota, and scratch is purged after about 2 weeks untouched.
 

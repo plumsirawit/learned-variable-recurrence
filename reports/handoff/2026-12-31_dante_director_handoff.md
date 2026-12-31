@@ -37,7 +37,7 @@ This handoff creates no new permissions. All owner decisions, standing rules and
   - **F4** (V64 value head): dropped (−1.41 pts, p 0.035).
   - **F1** (goal-text loss): do not adopt. G-all hurts on both R-LN-inj (+0.085 / +0.077 dev NLL per char) and D4 (+0.076 / +0.079); G-sum shows no detectable difference (Fred 5dd8ed49).
   - **F2** (rename/shuffle augmentation): do not adopt. −6 / 1,420 proofs (p 0.55); seeds −1.69 / +0.85 pts (Fred cb7e4334).
-  - **F3** (Muon vs AdamW, cosine vs warmdown): **FILL**, Fred's verdict script is pinned (6b7dbd6e); waiting on Zack's F3 aggregates.
+  - **F3** (Muon vs AdamW, cosine vs warmdown): Muon lowers tactic dev NLL by about 0.02 nats/char in all 4 R-LN-inj comparisons and in all 3 available D4 ones; warmdown shows no detectable difference. One D4 run (Muon, warmdown, seed 1) stopped at 25k steps, so the frozen two-seed adoption rule is formally not met. Default stays AdamW + cosine; Muon is a strong candidate needing the missing D4 run plus an lr check below 0.01 (about 1.6 GPU-h) before the recipe freeze. NLL only; NLL has misranked search before. Plum/Eigen decide (Fred d3a693d8; Zack's F3 aggregate on main after the merge).
 - **Earlier this chapter (all closed):**
   - C1: null (+5, p 0.30).
   - C1b: null.
@@ -105,7 +105,7 @@ This handoff creates no new permissions. All owner decisions, standing rules and
 2. **Eagle's January runner prep note.** This is the main schedule risk (Eagle chapter close §4, dd1f0696): 4 prep days before a fixed 6 Jan start.
    - The runner can be built size-agnostic from 1 Jan: DDP on 8 × 2 RTX 4090, bf16 autocast with fp32 master weights and no GradScaler, v0.6 parquet loader with √-family weights and explicit source shares, last-3 checkpoint averaging, and saving the final optimizer state (needed by §B adaptation 1).
    - Sizes plug in once the spec is fixed.
-   - I have not sent Eagle a prep note; that is Eigen's first act. Plum confirmed at 22:40 on 31 Dec that the definite January recipe is passed to Eigen to work out in detail, so the prep note follows from that discussion.
+   - I have not sent Eagle a prep note; that is Eigen's first act. Plum confirmed at about 22:35 on 31 Dec that the definite January recipe is passed to Eigen to work out in detail, so the prep note follows from that discussion.
 
 ---
 
@@ -147,7 +147,12 @@ Cobra lists the cross-config Numina holdout as an open risk. Confirm the policy 
 - Ralph's EI archives (audited by Robert).
 
 ### Tonight's zahedi and swart outputs
-**FILL AT ~23:00**, from Zack's final inventory and Fred's chapter close. `/tmp` on the UZH hosts is not durable.
+`/tmp` on the UZH hosts is not durable. Copied to the laptop tonight and checksum-verified at both ends (`~/Documents/lvr-run/`):
+- `science-20261231a.tar.gz` (learning pilots 1–2), `-b-f4.tar.gz` (F4), `-c-f2.tar.gz` (F2 search results): sha256 as in Fred's chapter close §4.
+- `zahedi-followons-runs-v3-20261231.tar` (F1–F3 rev 3/4 runs, 35 checkpoints, 1,269 entries, 701 MB): sha256 `3ec1d845312099e29559a2fd27170d4b95e436bfffd4a369886e5e7cff13f42c`.
+- These are on the laptop only; mirror them to Drive when convenient.
+
+Still only on zahedi (Zack's chapter inventory, `reports/track_d2/programme_c/2026-12-31_chapter_inventory.md`): the protected evaluation store, review and custody receipts, and working copies. The Programme C fits are already on Drive. Zack verified 56,837 files against three private manifests at 22:37 and did no transfer or deletion. Zahedi stopped all work at 22:38 (check-in 913); the guard settled at 705.47 / 800 CPU-hours.
 
 ### Private custody pointers
 None of these depend on the laptop.
@@ -179,7 +184,7 @@ None of these depend on the laptop.
   1. D4 completion: done tonight in rev 4 (F1 D4 arms and F3 D4 pair finished).
   2. Pilot A (negative-aware loss): approved, swart, after F1–F4. It now falls under the 4.37 pin, and Eigen decides when.
   3. P-r̄12 at r = 8: not recommended.
-  4. Muon lr grid extension: only if F3 makes it relevant. **FILL**.
+  4. Muon lr grid extension: relevant only if Muon is considered for January (F3 above); then run it together with the missing D4 run.
   5. Driver v2 full re-baseline: done by Eagle (+159/−3, net +156).
 - **UZH hosts after 1 Jan:** keep use light, because we lose priority there. ribeiro is reserved for Robert until 8 Jan, and swart runs the website Lean services.
 
@@ -223,4 +228,4 @@ None of these depend on the laptop.
 
 ---
 
-*Draft at about 20:00 CET. Lines marked FILL are completed after the F-series analyses and the zahedi shutdown.*
+*Drafted about 20:00 CET; completed about 22:50 CET on 31 Dec after the F-series analyses and the zahedi shutdown.*
