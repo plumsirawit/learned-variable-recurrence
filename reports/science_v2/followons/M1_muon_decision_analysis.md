@@ -45,7 +45,7 @@ Muon’s winner agrees with A2. AdamW selected the high edge of its grid. The be
 
 The AdamW winner triggers B1′. Both existing Pilot 1 controls pass the 710-key and 23-fallback checks, but their learning rate was 0.0003. The paired comparison now requires four new cells, two per optimizer. The Muon fits started at 01:53 CET on 1 January. AdamW follows at 0.0006, with 17,944 updates per fit for both optimizers.
 
-Part A and B0 together used 2.0655 GPU-hours and 4.241 core-hours in the training services. Extrapolating the winning fits’ training times leaves roughly 1.3 GPU-hours for search. Full coverage is at risk under the 6 GPU-hour and 30 core-hour caps.
+Part A and B0 together used 2.0655 GPU-hours and 4.241 core-hours in the training services. The original 6 GPU-hour and 30 core-hour caps would have left an estimated 1.3 GPU-hours for four search cells. After B0 triggered B1′ and before B2 began, the director [amended the total limits](../../handoff/notes_from_director/2027-01-01_m1_cap_amendment.md) to **10 GPU-hours and 55 core-hours** (`ce227d67`). Prior usage counts against these totals. The amendment leaves all selection and decision rules unchanged.
 
 ### B2 · Verified search
 
