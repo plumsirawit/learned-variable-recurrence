@@ -529,3 +529,48 @@ def test_pillar3_lemma_oracle_funnel_accounting():
     assert agg["paired_vs_ordinary"]["oracle_statement"]["gained"] == 1
     assert agg["paired_vs_ordinary"]["oracle_statement"]["delta_pp"] == 100.0
     assert agg["paired_vs_ordinary"]["model_self_proposal"]["delta_pp"] == 0.0
+
+
+def test_exclusion_filter_v1_schema_ingestion(tmp_path: Path):
+    """Verify ExclusionFilter parses lvr_panel_exclusions_sha256_v1 pools & union hashes accurately."""
+    import json
+    from programme_i.census_replay import derive_family_key_hashes, norm_sha256
+
+    sample = {
+        "schema": "lvr_panel_exclusions_sha256_v1",
+        "pools": {
+            "panel_256": {
+                "n_rows": 1,
+                "decl_sha256": [norm_sha256("Foo.Bar.secret_thm")],
+                "rel_sha256": [norm_sha256("Mathlib/Algebra/Secret.lean")],
+                "rel_decl_sha256": [norm_sha256("Mathlib/Algebra/Secret.lean::Foo.Bar.secret_thm")],
+                "family_sha256": [norm_sha256("Mathlib/Algebra")],
+            }
+        },
+        "union_panel512_fresh512": {
+            "n_rows": 1,
+            "decl_sha256": [norm_sha256("Other.fresh_thm")],
+            "rel_sha256": [],
+            "rel_decl_sha256": [],
+            "family_sha256": [],
+        },
+    }
+    p = tmp_path / "excl.json"
+    p.write_text(json.dumps(sample), encoding="utf-8")
+    ef = ExclusionFilter.from_json_files([p], exclude_certs=True)
+
+    assert ef.is_eligible("mathlib", "ok_fam", rel_path="Mathlib/Order/Ok.lean", decl_name="Order.ok_thm")[0] is True
+    assert ef.is_eligible("mathlib", "ok_fam", rel_path="Other/File.lean", decl_name="Foo.Bar.secret_thm") == (
+        False, "excluded_decl_name_hash"
+    )
+    assert ef.is_eligible("mathlib", "ok_fam", rel_path="Mathlib/Algebra/Secret.lean", decl_name="Unrelated") == (
+        False, "excluded_rel_hash"
+    )
+    assert ef.is_eligible("mathlib", "ok_fam", rel_path="Mathlib/Algebra/Neighbor.lean", decl_name="Neighbor") == (
+        False, "excluded_family_hash"
+    )
+    assert ef.is_eligible("mathlib", "ok_fam", rel_path="Other/File.lean", decl_name="Other.fresh_thm") == (
+        False, "excluded_decl_name_hash"
+    )
+    assert norm_sha256("Mathlib/Algebra") in derive_family_key_hashes(rel_path="Mathlib/Algebra/X.lean")
+

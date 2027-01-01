@@ -104,12 +104,54 @@ def detect_focus_change(state_before: Optional[str], state_after: Optional[str])
     return bool(cb and ca and cb[0] != ca[0])
 
 
+def norm_sha256(text: str) -> str:
+    """Normalized SHA-256 matching lvr_panel_exclusions_sha256_v1: sha256(s.strip().lower())."""
+    return hashlib.sha256(text.strip().lower().encode("utf-8")).hexdigest()
+
+
+def derive_family_key_hashes(
+    rel_path: Optional[str] = None,
+    decl_name: Optional[str] = None,
+    family_id: Optional[str] = None,
+) -> Set[str]:
+    """Derive all normalized family key SHA-256 hashes per lvr_panel_exclusions_sha256_v1:
+    stem without .lean, 2-level and 3-level '/' path prefixes, declaration namespace before
+    first '.', plus explicit family_id if supplied.
+    """
+    keys: Set[str] = set()
+    if family_id and family_id.strip():
+        keys.add(family_id.strip())
+    if rel_path and rel_path.strip():
+        rp = rel_path.strip().replace("\\", "/")
+        stem = rp[:-5] if rp.lower().endswith(".lean") else rp
+        keys.add(stem)
+        parts = [p for p in stem.split("/") if p]
+        if len(parts) >= 2:
+            keys.add("/".join(parts[:2]))
+        if len(parts) >= 3:
+            keys.add("/".join(parts[:3]))
+    if decl_name and decl_name.strip():
+        dn = decl_name.strip()
+        if "." in dn:
+            keys.add(dn.split(".", 1)[0])
+        keys.add(dn)
+    return {norm_sha256(k) for k in keys if k}
+
+
 @dataclass(frozen=True)
 class ExclusionFilter:
-    """Private exclusion filter blocking protected benchmarks and Robert's panels."""
+    """Private exclusion filter blocking protected benchmarks and Robert's panels.
+
+    Supports both flat JSON lists and `lvr_panel_exclusions_sha256_v1` schema
+    (top-level `pools` / `union_*` dicts containing `decl_sha256`, `rel_sha256`,
+    `rel_decl_sha256`, `family_sha256`).
+    """
 
     excluded_families: frozenset = frozenset()
+    excluded_family_hashes: frozenset = frozenset()
     excluded_decl_hashes: frozenset = frozenset()
+    excluded_rel_hashes: frozenset = frozenset()
+    excluded_rel_decl_hashes: frozenset = frozenset()
     excluded_file_hashes: frozenset = frozenset()
     excluded_rel_paths: frozenset = frozenset()
     exclude_certs: bool = False
@@ -117,19 +159,54 @@ class ExclusionFilter:
     @classmethod
     def from_json_files(cls, paths: Sequence[Path], exclude_certs: bool = False) -> "ExclusionFilter":
         fams: Set[str] = set()
-        decls: Set[str] = set()
-        files: Set[str] = set()
+        fam_h: Set[str] = set()
+        decl_h: Set[str] = set()
+        rel_h: Set[str] = set()
+        reldecl_h: Set[str] = set()
+        file_h: Set[str] = set()
         rels: Set[str] = set()
+
+        def _ingest_bucket(obj: Mapping[str, object]) -> None:
+            for k, target in (
+                ("families", fams),
+                ("family_sha256", fam_h),
+                ("family_hashes", fam_h),
+                ("decl_sha256", decl_h),
+                ("decl_hashes", decl_h),
+                ("rel_sha256", rel_h),
+                ("rel_hashes", rel_h),
+                ("rel_decl_sha256", reldecl_h),
+                ("rel_decl_hashes", reldecl_h),
+                ("file_sha256", file_h),
+                ("file_hashes", file_h),
+                ("rel_paths", rels),
+            ):
+                vals = obj.get(k)
+                if isinstance(vals, list):
+                    target.update(str(x) for x in vals)
+
         for p in paths:
             data = json.loads(Path(p).read_text(encoding="utf-8"))
-            fams.update(data.get("families", []))
-            decls.update(data.get("decl_hashes", []))
-            files.update(data.get("file_hashes", []))
-            rels.update(data.get("rel_paths", []))
+            if not isinstance(data, dict):
+                continue
+            _ingest_bucket(data)
+            for k, v in data.items():
+                if isinstance(v, dict):
+                    if k == "pools":
+                        for pool_obj in v.values():
+                            if isinstance(pool_obj, dict):
+                                _ingest_bucket(pool_obj)
+                    elif k.startswith("union") or any(
+                        fk in v for fk in ("decl_sha256", "rel_sha256", "family_sha256", "rel_decl_sha256")
+                    ):
+                        _ingest_bucket(v)
         return cls(
-            excluded_families=fams and frozenset(fams) or frozenset(),
-            excluded_decl_hashes=frozenset(decls),
-            excluded_file_hashes=frozenset(files),
+            excluded_families=frozenset(fams),
+            excluded_family_hashes=frozenset(fam_h),
+            excluded_decl_hashes=frozenset(decl_h),
+            excluded_rel_hashes=frozenset(rel_h),
+            excluded_rel_decl_hashes=frozenset(reldecl_h),
+            excluded_file_hashes=frozenset(file_h),
             excluded_rel_paths=frozenset(rels),
             exclude_certs=exclude_certs,
         )
@@ -142,6 +219,7 @@ class ExclusionFilter:
         decl_sha256: Optional[str] = None,
         file_sha256: Optional[str] = None,
         rel_path: Optional[str] = None,
+        decl_name: Optional[str] = None,
     ) -> Tuple[bool, str]:
         """Return (eligible, reason)."""
         if config in EXCLUDED_CONFIGS or config not in PERMITTED_V061_CONFIGS:
@@ -158,6 +236,17 @@ class ExclusionFilter:
             return False, "excluded_file_hash"
         if rel_path and rel_path in self.excluded_rel_paths:
             return False, "excluded_rel_path"
+        if self.excluded_decl_hashes and decl_name and norm_sha256(decl_name) in self.excluded_decl_hashes:
+            return False, "excluded_decl_name_hash"
+        if self.excluded_rel_hashes and rel_path and norm_sha256(rel_path) in self.excluded_rel_hashes:
+            return False, "excluded_rel_hash"
+        if self.excluded_rel_decl_hashes and rel_path and decl_name:
+            if norm_sha256(f"{rel_path}::{decl_name}") in self.excluded_rel_decl_hashes:
+                return False, "excluded_rel_decl_hash"
+        if self.excluded_family_hashes:
+            cand_fhashes = derive_family_key_hashes(rel_path=rel_path, decl_name=decl_name, family_id=family_id)
+            if cand_fhashes & self.excluded_family_hashes:
+                return False, "excluded_family_hash"
         return True, "ok"
 
 
