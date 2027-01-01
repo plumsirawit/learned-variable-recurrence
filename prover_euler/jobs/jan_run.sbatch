@@ -7,8 +7,8 @@
 #SBATCH --job-name=pe-janrun
 #SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=rtx_4090:2
-#SBATCH --cpus-per-task=8
-#SBATCH --mem-per-cpu=6g
+#SBATCH --cpus-per-task=4
+#SBATCH --mem-per-cpu=12g
 #SBATCH --tmp=40g
 : "${RUN_NODES:?}" "${RUN_MINUTES:?}"; CHAIN_N=${CHAIN_N:-0}; CHAIN_MAX=${CHAIN_MAX:-12}
 NAME=""; RR=""; prev=""

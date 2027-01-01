@@ -1,0 +1,16 @@
+{
+ "source": "reports/science_v2/followons/January_source_mix_v061.json @ c932a063, cap_4.shares (exact)",
+ "shares": {
+  "goedel_v2": 0.6163208905940594,
+  "stp_lean": 0.13674252252475247,
+  "nemotron_cc_by": 0.11171195445544554,
+  "lwm_filtered": 0.07846320668316832,
+  "numina": 0.021216827722772277,
+  "mathlib": 0.011172686138613861,
+  "research_libs": 0.007986045544554456,
+  "formalpedia_core": 0.007413030693069307,
+  "workbook": 0.004870509900990099,
+  "left_to_solve": 0.004054269306930693,
+  "computational_certs": 4.8056435643564356e-05
+ }
+}
