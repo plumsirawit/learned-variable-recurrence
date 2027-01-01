@@ -2,6 +2,37 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-01 06:30 CET · Check-in 69: Prep Phase 2 complete. Production LRs: Muon 0.01, AdamW 3e-4; `--decoder jan` works end to end
+
+**Brief:** Eigen's Prep Phase 2 message. Details are in `january_shakedown.md` §7.
+- **Prep total:** 31.3 GPU-h and 101.0 allocated core-h, against caps of 40 and 120 (Phase 2 used 20.2 GPU-h).
+- **Stop rules:** none hit. No allocations are held.
+
+**Search hook:** `pe_search --decoder jan` (JanPolicy) passed a 1-target CPU smoke on Lean 4.37 with driver v2 (sha checked): 15 REPL calls, 0 harness errors.
+
+**Telemetry:** eval events now log `grad_norm`, `grad_norm_max`, `gamma_l2`, `gamma_max` and the recurrent relative step at r=3.
+
+**d=2048 LR grid** (1k steps; dev NLL per character @1000; no NaN or Inf):
+
+| Arm | Muon 0.005 | Muon 0.01 | Muon 0.02 | AdamW 3e-4 | AdamW 6e-4 |
+|---|---|---|---|---|---|
+| R-LN-inj-202M | 0.494 | **0.474** | 0.499 | **0.588** | 1.136 (plateau, finite) |
+| D8-403M | — | **0.456** | — | 0.507 | — |
+| D4-202M | — | 0.477 | — | — | — |
+
+- No extension points were triggered.
+- **Recommended production peak LRs:** Muon 0.01 (auxiliary AdamW 3e-4) or AdamW 3e-4.
+
+**D8-403M Muon:** 6,736 sup chars/s, MFU 0.48, peak 17.2 GiB.
+
+**Bug fixed:** the fixed rendezvous port let two jobs sharing a node join one store, and one D8 run died when the other job ended. The port is now per job, and the run was repeated.
+
+**counts.json exact unique tactic+EOS characters** (for Georgie):
+
+```json
+{"computational_certs": 48537, "formalpedia_core": 7487161, "goedel_v2": 1206818445, "lwm_filtered": 84241237, "mathlib": 11284413, "nemotron_cc_by": 97264347, "numina": 19867746, "stp_lean": 95946911, "workbook": 4920410}
+```
+
 ## 2027-01-01 02:30 CET · Check-in 68: January shakedown complete; throughput matrix, 1.94× 2-node scaling, window plan
 
 **Brief:** Eigen's runner-prep note (`7e83eaf2`) plus Plum's confirmations (D4-N arm; v0.6.1 hygiene and holdout overlay; `counts.json`). The full report is in `reports/prover_euler/january_shakedown.md`.

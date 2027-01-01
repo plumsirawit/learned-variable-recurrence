@@ -144,3 +144,65 @@ Passes are computed as share × 4.04B ÷ unique characters. Within-config √-fa
 ## 6. Ledger (since 31 Dec 23:30 CET)
 
 11.1 GPU-h and 60.4 allocated core-h, counting GPU jobs at 8 cores per node and the CPU audits. This is within the 40 GPU-h and 120 core-h caps. No allocations are held.
+
+## 7. Prep Phase 2 (Eigen, 1 Jan): `--decoder jan`, telemetry, d=2048 LR micro-grid
+
+**Search hook.** `pe_search --decoder jan` loads a January run directory (weights, `spec.json` and `vocab.json`) through `JanPolicy`.
+- **Smoke:** job `jobs/jan_search_smoke.sbatch`, 1 miniF2F Valid target, B=2, CPU. It runs Lean 4.37.0-rc2 / Mathlib 0c200c9b with driver v2; the job checks the body sha256 `e7ca8fc1…` before it starts.
+- **Result:** 15 REPL calls, 0 harness errors. Nothing was solved, as expected from the tiny test checkpoint. The full path works end to end.
+
+**Telemetry.** Every eval event now logs:
+- `grad_norm`, and `grad_norm_max` since process start;
+- `gamma_l2` and `gamma_max`;
+- `rec_rel_step`: ‖H[t+1]−H[t]‖/‖H[t]‖ for t = 1..3 at eval r=3, over real tokens of 32 dev rows per rank.
+
+**Grid setup.**
+- 1,000 steps, 1,024 rows per step, warmup 150, cosine to 0.1× over 1,000 steps, bf16 without GradScaler, seed 1.
+- New aux tables (vocabulary 324) plus the hygiene overlay.
+- Muon runs use wd 0.01 and auxiliary AdamW 3e-4 on non-2D, embedding and norm parameters. AdamW runs use wd 0.01.
+- Dev NLL is nats per tactic+EOS character on the 2,917-row dev set.
+- No NaN or Inf in any run.
+
+| Arm | Optimizer, LR | @250 | @500 | @750 | @1000 | Max grad norm (any step) | γ L2 / max @1000 | Rel. step t=1/2/3 @1000 |
+|---|---|---|---|---|---|---|---|---|
+| R-LN-inj-202M | Muon 0.005 | 1.030 | 0.623 | 0.526 | 0.494 | 40.3 | 0.71 / 0.027 | 0.85 / 0.42 / 0.24 |
+| R-LN-inj-202M | **Muon 0.01** | 0.909 | 0.597 | 0.512 | **0.474** | 42.8 | 1.17 / 0.038 | 0.80 / 0.40 / 0.21 |
+| R-LN-inj-202M | Muon 0.02 | 0.863 | 0.652 | 0.550 | 0.499 | 44.1 | 1.41 / 0.045 | 0.86 / 0.36 / 0.17 |
+| R-LN-inj-202M | **AdamW 3e-4** | 1.455 | 0.855 | 0.644 | **0.588** | 82.5 | 1.54 / 0.047 | 0.78 / 0.40 / 0.21 |
+| R-LN-inj-202M | AdamW 6e-4 | 2.243 | 1.428 | 1.214 | 1.136 | 73.7 | 1.31 / 0.073 | 0.99 / 0.34 / 0.04 |
+| D8-403M | Muon 0.01 | 0.786 | 0.563 | 0.490 | **0.456** | 37.4 | — | — |
+| D8-403M | AdamW 3e-4 | 0.933 | 0.636 | 0.549 | 0.507 | 48.0 | — | — |
+| D4-202M | Muon 0.01 | 0.825 | 0.586 | 0.511 | 0.477 | 32.0 | — | — |
+
+**Reading.**
+- **Muon:** 0.01 wins. Neither extension rule fires: 0.02 does not beat 0.01, and 0.005 does not win.
+- **AdamW:** 3e-4 wins by a wide margin, so no 1e-3 point was run.
+  - AdamW 6e-4 stays finite but plateaus high. Its first recurrent pass rewrites almost the whole state (0.99), and its third barely moves it (0.04).
+  - So it is a poor LR, not a bf16 instability.
+- **Recurrence telemetry:** gamma growth and the relative steps are smooth. Gradient norms fall to 0.2–0.4 by step 1,000, and the early-step maxima (32–83) are clipped to 1.0.
+- **Muon vs AdamW:** Muon beats AdamW by 0.11 nats/char on R-LN-inj and by 0.05 on D8.
+- **Arm ordering at 1k steps:** D8-2N 0.456 < R-LN-inj-N 0.474 ≈ D4-N 0.477. This is too early to read as an architecture result.
+
+**D8-403M throughput and memory** (full runs, steady state):
+- Muon: 6,736 sup chars/s, 4,582 ms/step, MFU 0.48, peak 17.2 GiB.
+- AdamW: 7,158 sup chars/s, 4,313 ms/step, MFU 0.51, peak 18.7 GiB.
+- The full-run rates for R-LN-inj-N (Muon 7,021–7,088; AdamW 7,255–7,263) match §3, so the §5 sizing stands.
+- These runs used 4 CPU cores per node, down from 8, with no throughput loss. Production should do the same to save core-h.
+
+**Recommended production LRs** (peak; warmup 2k steps, then cosine to 0.1× over 131k steps):
+- **Muon 0.01** on 2-D block matrices, with auxiliary AdamW 3e-4 (betas 0.9/0.95, wd 0.01; gamma and norms at wd 0) on everything else.
+- **AdamW 3e-4** (betas 0.9/0.95, wd 0.01) if AdamW is chosen.
+- Both optima come from a 1k-step horizon. Longer runs usually tolerate the same or slightly lower peaks, so I would not go above these.
+
+**Bug found and fixed.** Every job used rendezvous port 29517. Two single-node jobs on one node (D4 and D8-AdamW) joined one c10d store, and the D8 agent died at step 550 when D4 ended and took the store down.
+- **Fix:** `jobs/jan_node.sh` now derives the port from the Slurm job id.
+- **Rerun:** D8-AdamW was rerun from scratch; the failed run's dev NLL at 250 and 500 agrees with the rerun within 0.006.
+- **Production impact:** production would have hit this whenever two runs shared a node.
+
+**Exact `counts.json` unique supervised characters** (unrounded, tactic+EOS, after all exclusions; overlay digest `7de73606…72bb65e0`):
+
+```json
+{"computational_certs": 48537, "formalpedia_core": 7487161, "goedel_v2": 1206818445, "lwm_filtered": 84241237, "mathlib": 11284413, "nemotron_cc_by": 97264347, "numina": 19867746, "stp_lean": 95946911, "workbook": 4920410}
+```
+
+**Ledger (prep, since 31 Dec 23:30 CET).** 31.3 GPU-h and 101.0 allocated core-h, within the 40 GPU-h / 120 core-h caps. Phase 2 used 20.2 GPU-h, including 1.5 GPU-h lost to the failed D8-AdamW run. No allocations are held.
