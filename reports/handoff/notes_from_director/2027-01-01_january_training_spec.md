@@ -50,8 +50,8 @@ Character-level causal Transformers (`Block`: pre-LN, RoPE, causal SDPA, GELU FF
 
 - **Optimizer (adopted — M1 PASS `58b04e0e`, Eagle `d = 2048` grid `4e1dc8e4`):**
   - **Muon** on 2D block weight matrices: peak `lr = 0.01`, Nesterov momentum `0.95`, 5 `fp32` Newton-Schulz steps, decoupled weight decay `0.01`, `max(1.0, fan_out/fan_in)**0.5` spectral scaling.
-  - **Auxiliary AdamW** on embeddings, norms, biases, `gamma`, and 1D parameters: peak `lr = 3e-4`, `betas = (0.9, 0.95)`, `wd = 0.01`.
-  - **Schedule:** Linear warmup + cosine decay to `0.1×` peak LR over the full `4.04B`-char step count.
+  - **Auxiliary AdamW** on embeddings, norms, biases, `gamma`, and 1D parameters: peak `lr = 3e-4`, `betas = (0.9, 0.95)`, `wd = 0.01` on 2D non-block weights (embeddings) and `wd = 0.0` on 1D parameters (LayerNorm scales, biases, `gamma` — standard practice matching M1 `58b04e0e` and Eagle's shakedown `4e1dc8e4`).
+  - **Schedule:** Linear warmup (`2,000` steps) + cosine decay to `0.1×` peak LR over the full `4.04B`-char step count (`131,655` steps at global batch `1,024`).
 - **Precision & loss:** `bf16` autocast with `fp32` master weights (**no GradScaler**), whole-batch character-weighted cross-entropy on tactic + EOS positions only (F1/F2/F4 not adopted), global grad-norm clip `1.0`.
 - **Telemetry & stop rules:** Log `grad_norm`, `grad_norm_max`, `gamma_l2`, `gamma_max`, and `r = 3` recurrent relative step at every eval checkpoint. Halt and report immediately on any NaN/Inf or sustained loss divergence.
 - **Checkpointing:** Retain the **last 3 scheduled checkpoints** per run (for **last-3 weight averaging**, our evaluation checkpoint) AND save the **final checkpoint's optimizer state** alongside the weights.
