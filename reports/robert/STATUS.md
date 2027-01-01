@@ -4,6 +4,28 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-01 04:38 CET · Study 1 Wave 3 complete (1-pass simplification & fresh AdamW win); launching Wave 4 (Study 2 + Study 4a real `E`/`P` error-RL)
+
+**Summary:** Completed Study 1 Wave 3 (`8` fits + `8` `panel_256` `B = 32` v2 evaluations, `2.51 GPU-h`, `0` integrity faults). Two strong positive results: (1) **1-pass cold-verified proof simplification beat unsimplified EI on both starting points (`99/256` on both `P0` and `A_atom`)**, and (2) **`fresh` AdamW (`warm = 128`) matched/beat `resumed` AdamW** on the synthetic `ATOM` parent (`98/256` vs `96/256`, `@8 = 83` vs `80`), validating January's last-3 averaged checkpoint regime. Launched Wave 4 (10 arms from `A_atom_1024`: dose/LR/replay-ratio/exposure-cap, difficulty step-weighting, and Study 4a real Lean `E`/`P` error-DPO & unlikelihood).
+
+- **1-pass driver-v2 proof simplification (`simplify_p2.py`, CPU-only):**
+  - `P0` pool (`30.9 s`): shortened `35/204` (`17.2%`) multistep proofs (`948 → 913` steps).
+  - `A_atom` pool (`57.3 s`): shortened `49/266` (`18.4%`) multistep proofs (`1,129 → 1,080` steps).
+- **Wave 3 `panel_256` `B = 32` v2 results (`R-LN-42M s1`, `r_test = 3`, `0` integrity faults):**
+  - *From raw `P0`* (`P0 = 65/80/90`, `R0_512 = 79/87/92`, `B2_dec31 = 81/89/96`):
+    - `S1_P0_onpol_r1` (unsimplified): `@8 = 77`, `@16 = 86`, `@32 = 95/256` (`+1.95 pp` vs `P0`).
+    - **`S1_P0_onpol_r1_simp` (1-pass simplified):** **`@8 = 81`, `@16 = 91`, `@32 = 99/256`** (`+9 = +3.52 pp [0.39, 7.03]` vs `P0`, `g_multi = 13`, `l_1step = 2`; `+4` over unsimplified, `+3` over `B2_dec31`).
+    - `S2_P0_onpol_r1_fresh` (`warm = 64`): `@8 = 77`, `@16 = 85`, `@32 = 94/256` (`−1` vs resumed).
+  - *From synthetic `ATOM` parent `A_atom_1024`* (`A_atom = 77/87/96`; matched replay control `S1_Aa_R0_512 = 72/82/93`, `−3` vs `A_atom`):
+    - `S1_Aa_onpol_r1` (unsimplified, resumed): `@8 = 80`, `@16 = 90`, `@32 = 96/256` (`+3` vs `R0`).
+    - **`S1_Aa_onpol_r1_simp` (1-pass simplified, resumed):** **`@8 = 82`, `@16 = 86`, `@32 = 99/256`** (`+3` vs `A_atom`, **`+6 = +2.34 pp` vs `R0`**, `l_1step = 1`, `div = 6.992`).
+    - `S2_Aa_onpol_r1_fresh64`: `@8 = 81`, `@16 = 93`, `@32 = 95/256` (`−1` vs resumed).
+    - **`S2_Aa_onpol_r1_fresh128` (`warm = 128`):** **`@8 = 83` (`+6` vs `A_atom`, `+11` vs `R0`), `@16 = 90`, `@32 = 98/256`** (`+2` vs `A_atom`, `+5` vs `R0`, `37` multistep, `ΔNLL_ATOM = +0.00119`, `clipped = 41/512`).
+- **Compute:** `2.51 GPU-h` (~`45` CPU core-h) for Wave 3 (`18.05 GPU-h` cumulative).
+- **Active now (`Wave 4`, ~2.8 h, ETA ~07:25 CET):** 10 arms from `A_atom_1024` (`fresh`, `warm = 128`, simplified EI): combined baseline (`W4_Aa_simp_f128`), `50%` practice (`prac32`), exposure cap (`max_epochs = 4`), `lr = 2e-5` cosine, `1024` steps cosine, NanoProof difficulty-weighted steps (`0.25×` 1-step), Study 4a real `E`/`P` error-DPO (`α ∈ {0.02, 0.05, 0.10}`, `β = 2.0`), and calibrated `E`/`P` error-unlikelihood (`α = 0.03`), evaluated on `panel_256` at `B = 32`.
+
+---
+
 ## 2027-01-01 02:05 CET · Study 1 Wave 2 complete (`acq_2048` v2 collections); Study 1 Wave 3 launched
 
 **Summary:** Completed Study 1 Wave 2 (`acq_2048` `B = 32` `div cap = 2` on-policy Lean 4.37 + driver v2 collections with `--trace-all --log-fail` for both `R-LN-42M s1 P0` and synthetic `ATOM` parent `A_atom_1024`, `0` integrity faults across `4,096` searches). Launched Study 1 Wave 3 (1-pass driver-v2 cold-verified proof simplification, 8 Round-1 EI / simplification / `fresh` vs `resumed` AdamW fits, and `panel_256` `B = 32` v2 evaluations).
