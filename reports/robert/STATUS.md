@@ -4,6 +4,26 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-01 07:45 CET · Wave 4 complete (exposure cap `max_epochs=4` & real `E`/`P` error-DPO win); launching Study 4d frozen-trunk `Q(s,a)`/`V_within` gate
+
+**Summary:** Completed Wave 4 (`10` arms from synthetic `ATOM` parent `A_atom_1024`, `fresh` AdamW `warm = 128`, evaluated on `panel_256` at `B = 32`, Lean 4.37 + driver v2, `3.03 GPU-h`, `0` integrity faults). Two sharp findings: (1) **EI exposure capping (`max_epochs = 4.0`) is critical** — `50%` practice (`15.2` epochs) crashed to `89/256` (`−7`), uncapped `25%` (`7.6` epochs) got `95/256`, and **`max_epochs = 4.0` jumped to `99/256`** (`+3` vs `A_atom`, **`+6 = +2.34 pp` vs `R0`**, `0` false closes, `ΔNLL_ATOM = +0.00038`); (2) **real Lean `E`/`P` error-DPO (`α = 0.05`, `β = 2.0`) beat uncapped EI by `+3` solves (`95 → 98/256`)** while raising tactic acceptance to an all-time high (`23.42–23.49%`) with zero diversity loss (`div = 7.00`), sharply reversing Dec 31's `'O'` dead-end DPO failure. Now running Study 4d (Plum's frozen-trunk `Q(s, a)` tactic reranker + within-theorem `V_within(s')` offline gate).
+
+- **Wave 4 `panel_256` `B = 32` v2 results (`R-LN-42M s1` from `A_atom_1024 = 77/87/96`; matched `R0_512 = 72/82/93`):**
+  - `W4_Aa_cap4` (`16/64`, **`max_epochs = 4.0`**): **`@8 = 82`, `@16 = 91`, `@32 = 99/256`** (`+3` vs `A_atom`, `+6` vs `R0`, `fcls = 0`, `l_1step = 1`, `div = 7.053`, `ΔNLL_ATOM = +0.00038`).
+  - `W4_err_dpo_a005` (real `E`/`P` error-DPO, `α = 0.05`, uncapped EI): **`@8 = 81`, `@16 = 90`, `@32 = 98/256`** (`+3` vs uncapped `W4_Aa_simp_f128`, `+5` vs `R0`, `acc = 23.42%`, `div = 7.005`, `l_1step = 1`).
+  - `W4_err_dpo_a010` (`α = 0.10`): `@8 = 80`, `@16 = 90`, `@32 = 97/256` (`37` multistep, **`acc = 23.49%`**, `div = 6.995`).
+  - `W4_Aa_lr2e5_cos` (`peak = 2e-5`, cosine): `@8 = 83`, `@16 = 91`, `@32 = 97/256`.
+  - `W4_Aa_1024_cos` (`1024` steps, cosine): `@8 = 78`, `@16 = 89`, `@32 = 97/256`.
+  - `W4_Aa_weighted` (`0.25×` 1-step weighting): `@8 = 80`, `@16 = 88`, `@32 = 96/256` (`35` multistep).
+  - `W4_err_unlik_a003` (calibrated `E`/`P` unlikelihood): `@8 = 80`, `@16 = 89`, `@32 = 96/256`.
+  - `W4_Aa_simp_f128` (uncapped `7.6` epochs): `@8 = 80`, `@16 = 90`, `@32 = 95/256`.
+  - `W4_err_dpo_a002` (`α = 0.02`): `@8 = 79`, `@16 = 83`, `@32 = 92/256`.
+  - `W4_Aa_prac32` (`50%` EI = `15.2` epochs): `@8 = 75`, `@16 = 84`, **`@32 = 89/256`** (`−7` vs `A_atom`, `ΔNLL_ATOM = +0.0052` — clear overfitting).
+- **Compute:** `3.03 GPU-h` (~`54` CPU core-h) for Wave 4 (`21.08 GPU-h` cumulative).
+- **Active now (Study 4d gate):** Training frozen-trunk `Q(s, a)` tactic reranker and within-theorem `V_within(s')` pairwise ranker strictly on `acq_2048` (`85/15` file-disjoint split) to test offline within-goal & within-theorem AUROC before search eval; next up: Wave 6 (Round-2 multi-round v2 collection on `acq_2048` with `W4_Aa_cap4` + `cap4 + err_dpo` combo), Study 4b GRPO/RLOO, Study 4c EGGROLL, and Study 3 `r` schedules.
+
+---
+
 ## 2027-01-01 04:38 CET · Study 1 Wave 3 complete (1-pass simplification & fresh AdamW win); launching Wave 4 (Study 2 + Study 4a real `E`/`P` error-RL)
 
 **Summary:** Completed Study 1 Wave 3 (`8` fits + `8` `panel_256` `B = 32` v2 evaluations, `2.51 GPU-h`, `0` integrity faults). Two strong positive results: (1) **1-pass cold-verified proof simplification beat unsimplified EI on both starting points (`99/256` on both `P0` and `A_atom`)**, and (2) **`fresh` AdamW (`warm = 128`) matched/beat `resumed` AdamW** on the synthetic `ATOM` parent (`98/256` vs `96/256`, `@8 = 83` vs `80`), validating January's last-3 averaged checkpoint regime. Launched Wave 4 (10 arms from `A_atom_1024`: dose/LR/replay-ratio/exposure-cap, difficulty step-weighting, and Study 4a real Lean `E`/`P` error-DPO & unlikelihood).
