@@ -267,6 +267,10 @@ def ckpt_paths():
     return sorted(glob.glob(str(out / "ckpt_*.pt")), key=lambda p: int(Path(p).stem.split("_")[1]))
 
 
+def is_sched(step):
+    return step % A.save_every == 0 or step == A.steps
+
+
 def save(step, data_state, final=False):
     states = [None] * WORLD
     dist.all_gather_object(states, {"data": data_state, "py": random.getstate(), "np": np.random.get_state(),
@@ -276,9 +280,12 @@ def save(step, data_state, final=False):
         blob = {"step": step, "spec": spec, "args": vars(A), "model": m.state_dict(),
                 "opts": [o.state_dict() for o in opts], "ranks": states, "world": WORLD}
         tmp = out / f"ckpt_{step}.pt.part"; torch.save(blob, tmp); os.replace(tmp, out / f"ckpt_{step}.pt")
-        ps = ckpt_paths()
-        for p in ps[:-A.keep]:
-            os.remove(p)
+        ps = ckpt_paths()                       # keep the last `keep` SCHEDULED checkpoints + the newest one (a stop save)
+        sched = [p for p in ps if is_sched(int(Path(p).stem.split("_")[1]))]
+        keep = set(sched[-A.keep:]) | {ps[-1]}
+        for p in ps:
+            if p not in keep:
+                os.remove(p)
         logf.write(json.dumps({"event": "save", "step": step, "kept": [Path(p).name for p in ckpt_paths()]}) + "\n"); logf.flush()
     dist.barrier()
 
@@ -286,7 +293,7 @@ def save(step, data_state, final=False):
 def finalize(step):
     if RANK != 0:
         return
-    ps = ckpt_paths()[-3:]
+    ps = [p for p in ckpt_paths() if is_sched(int(Path(p).stem.split("_")[1]))][-3:]   # last 3 scheduled saves
     sd = [torch.load(p, map_location="cpu", weights_only=False)["model"] for p in ps]
     avg = {k: (sum(s[k].float() for s in sd) / len(sd)).to(sd[0][k].dtype) for k in sd[0]}
     torch.save(m.state_dict(), out / "weights.pt"); torch.save(avg, out / "weights_avg3.pt")

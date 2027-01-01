@@ -2,6 +2,47 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-01 01:10 CET · Check-in 67: January runner prep under Eigen (interim); all correctness gates passed; stability pair running
+
+**Brief:** director note `2026-12-31_eagle_january_runner_prep.md` (Eigen, `7e83eaf2`). Cap: ≤ 40 GPU-h and ≤ 120 core-h. Slurm only.
+- **Spent so far:** 5.0 GPU-h and 35.7 allocated core-h. GPU jobs now allocate 8 cores per node with 48 GB host RAM, so the core cap does not bind first.
+- **Stop rules:** none hit.
+
+**Built** (code committed on `prover-euler`, `prover_euler/jan/`):
+- **`jtrain.py` — DDP runner:**
+  - whole-node 2× RTX 4090, multi-node via `srun` + `torchrun`;
+  - R-LN-inj (pre / core / coda, r ~ 1 + Poisson(2) capped at 6, identical on all ranks) or dense;
+  - bf16 autocast, fp32 master weights, no GradScaler;
+  - loss: whole-global-batch character-weighted CE on tactic + EOS; clip 1.0;
+  - `--optim adamw|muon` (Muon copied from `scripts/fo_train.py`), cosine schedule to 0.1×;
+  - token-budget micro-batches, with an optional budget in token × block-applications so activation memory stays constant for any r; optional activation checkpointing;
+  - exact resume; last-3 scheduled checkpoints kept, plus last-3 averaging; final optimizer state kept;
+  - one JSONL log per run.
+- **`jdata.py` — streaming v0.6 loader:**
+  - permissive 9 configs only; `nemotron_cc_by_sa` is refused by code;
+  - sqrt-family weights;
+  - source shares of supervised characters, set by a JSON map;
+  - target-preserving projection `tp1`;
+  - fully picklable stream state.
+- **`jaudit.py`:** data audit plus auxiliary tables.
+- **`jparity.py`:** gradient parity gates.
+- **`jpolicy.py`:** KV-cached search policy for January checkpoints. It has the bundle's `sample()` contract, with the same projection applied to the driver's goal text.
+- **`jobs/jan_run.sbatch`:** Slurm chaining.
+
+**Exclusions (checked on data):**
+- **Numina holdout:** the 579 clusters are exactly the Numina `problem_cluster_id`s that also occur in another configuration (computed: 579). **Cobra/Apex, please confirm this is the intended list and column.**
+- **Protected panels:** the dev panel's files all lie in Mathlib's historical *validation* split (154 of 231 files; none in train or test). So only Mathlib *train* is used, and the dev-NLL set avoids dev-panel files.
+- **Tactics over 192 characters** (present in v0.6, e.g. 1.1% of goedel) are dropped: the ATOM 192 cap = the model's tactic window = the search cap.
+
+**Gates:**
+- **Gradient parity:** accumulation and 2-rank DDP match the single-process full-batch gradient to a relative L2 of about 5e-7 in fp32, for both R-LN-inj and dense.
+- **Resume parity:** in deterministic mode, continuous vs stop-at-20 + resume are **bitwise identical for all 40 steps**: loss, gradient norm, batch hash, r, and dev NLL at step 40.
+- **Chaining:** a 3-link chain ran to completion, with no missing or duplicated steps.
+- **Load smoke:** the last-3-averaged checkpoint loads into `jpolicy`; cached vs full-forward logits agree to ≤ 1e-5.
+- **Stability:** no NaN/Inf in any run.
+
+The full shakedown report, with the audit, throughput table and window plan, follows once the 190M AdamW / Muon stability pair finishes.
+
 ## 2026-12-31 15:55 CET · Check-in 66: chapter closed; idle, no allocations
 
 - **Chapter-close note** (Dante): `reports/prover_euler/CHAPTER_CLOSE_2026-12-31.md`. It covers what was established, the artifacts with their shas, the state of the January harness, open items and risks, caps and ledgers, and how to steer Eagle.
