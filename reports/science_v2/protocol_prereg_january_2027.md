@@ -2,7 +2,7 @@
 
 **Frozen 1 January 2027 · Georgie · before January miniF2F Valid scoring**
 
-Plum approved the [operative specification](../handoff/notes_from_director/2027-01-01_january_training_spec.md) at 15:47 CET on 1 January. Eigen published it at 15:50 CET in `f04db444`. That revision governs this preregistration. The [standing rules in §7](../handoff/2026-12-31_dante_director_handoff.md) remain in force. Earlier programme drafts and pilot decision thresholds do not carry over.
+Plum approved the [operative specification](../handoff/notes_from_director/2027-01-01_january_training_spec.md) at 15:47 CET on 1 January. Eigen published it at 15:50 CET in `f04db444`. The pre-evaluation erratum in `97deef29` clarifies auxiliary weight decay and the training schedule in §3. The [standing rules in §7](../handoff/2026-12-31_dante_director_handoff.md) remain in force. Earlier programme drafts and pilot decision thresholds do not carry over.
 
 The primary outcome is a cold-verified proof on **miniF2F Valid at 32 expansions**. Six pretrained models provide two architecture contrasts and, after posttraining, three within-arm comparisons. The recipe selection experiment uses a separate confirmation panel.
 
@@ -72,9 +72,9 @@ The recurrent core applies `H[t+1] = LN_c(R(H[t] + gamma * H[0]))` with `gamma` 
 | Parameter group | Optimizer | Peak learning rate | Settings |
 |---|---|---:|---|
 | 2D block weight matrices | Muon | `0.01` | Nesterov momentum `0.95`, five `fp32` Newton–Schulz steps, decoupled weight decay `0.01`, spectral scaling `max(1.0, fan_out/fan_in)**0.5` |
-| Embeddings, norms, biases, `gamma` and 1D parameters | Auxiliary AdamW | `3e-4` | Betas `(0.9, 0.95)`, weight decay `0.01` |
+| 2D non-block weights and 1D parameters | Auxiliary AdamW | `3e-4` | Betas `(0.9, 0.95)`, `wd = 0.01` on 2D non-block weights (embeddings) and `wd = 0.0` on 1D parameters (LayerNorm scales, biases, `gamma`) |
 
-Use linear warmup and cosine decay to `0.1×` each peak over the full step count for 4.04B supervised characters. Use `bf16` autocast, `fp32` master weights and no GradScaler. Compute whole-batch character-weighted cross-entropy on tactic and EOS positions only. Clip the global gradient norm at `1.0`. The [M1 decision](followons/M1_muon_decision_analysis.md) (`58b04e0e`) and width-2048 grid (`4e1dc8e4`) fix the optimizer choice across arms.
+Use `2,000` steps of linear warmup and cosine decay to `0.1×` each peak learning rate. The full 4.04B-character schedule spans `131,655` steps at global batch `1,024`. Use `bf16` autocast, `fp32` master weights and no GradScaler. Compute whole-batch character-weighted cross-entropy on tactic and EOS positions only. Clip the global gradient norm at `1.0`. The [M1 decision](followons/M1_muon_decision_analysis.md) (`58b04e0e`) and width-2048 grid (`4e1dc8e4`) fix the optimizer choice across arms.
 
 **Stop and report immediately** on any NaN/Inf or sustained loss divergence. At every evaluation checkpoint log `grad_norm` and `grad_norm_max`, plus `gamma_l2`, `gamma_max` and the relative recurrent step at `r = 3` where applicable.
 
