@@ -30,6 +30,23 @@ A1 and A2 ran on swart with unchanged revision 4 spec and command builders (`692
 
 The original and updated default AdamW trainers produced identical saved tensors after two full-width CPU updates at seed 1 with shortened evaluation. A reduced CPU test also checked explicit AdamW, the bf16 Muon forward pass and the optimizer partition. A one-item CPU shard exercised cold verification under the 96 GiB memory limit. The preflight is excluded from scoring.
 
-Both existing Pilot 1 control cells have the expected 710 distinct keys and 23 prefix fallbacks. The symmetric six-fit grid started on 1 January at 00:58 CET. If the AdamW winner differs from 0.0003, the comparison requires two new AdamW fits and their searches.
+### B0 · Symmetric learning-rate grid
+
+All six seed-1 fits completed 4,000 updates with cosine decay over 4,000 steps. Selection used final dev NLL on the same fixed ALL sample. Muon applied to the block matrices, with AdamW at 0.0003 on the remaining parameters.
+
+| Optimizer | Low rate · NLL | Middle rate · NLL | High rate · NLL | Selected rate |
+|---|---:|---:|---:|---:|
+| Muon | 0.005 · 1.0491 | 0.01 · 1.0406 | 0.02 · 1.0643 | **0.01** |
+| AdamW | 0.00015 · 1.1375 | 0.0003 · 1.1044 | 0.0006 · 1.0754 | **0.0006** |
+
+Muon’s winner agrees with A2. AdamW selected the high edge of its grid. The best grid endpoints differ by −0.0348 nats per character. This short-horizon comparison selects rates only.
+
+### B1 and B1′ · Two seeds per optimizer
+
+The AdamW winner triggers B1′. Both existing Pilot 1 controls pass the 710-key and 23-fallback checks, but their learning rate was 0.0003. The paired comparison now requires four new cells, two per optimizer. The Muon fits started at 01:53 CET on 1 January. AdamW follows at 0.0006, with 17,944 updates per fit for both optimizers.
+
+Part A and B0 together used 2.0655 GPU-hours and 4.241 core-hours in the training services. Extrapolating the winning fits’ training times leaves roughly 1.3 GPU-hours for search. Full coverage is at risk under the 6 GPU-hour and 30 core-hour caps.
+
+### B2 · Verified search
 
 The search gate requires all 1,420 pairs, a pooled Muon minus AdamW difference of at least zero, a conditional exact 95% lower bound strictly above −1.5 percentage points and no significant harm. Only internal swart `m4_search` cold verifications count. The results cannot be compared with driver v2.
