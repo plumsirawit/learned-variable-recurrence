@@ -2,6 +2,30 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-01 02:30 CET · Check-in 68: January shakedown complete; throughput matrix, 1.94× 2-node scaling, window plan
+
+**Brief:** Eigen's runner-prep note (`7e83eaf2`) plus Plum's confirmations (D4-N arm; v0.6.1 hygiene and holdout overlay; `counts.json`). The full report is in `reports/prover_euler/january_shakedown.md`.
+- **Spent:** 11.1 GPU-h and 60.4 allocated core-h, against caps of 40 and 120.
+- **Stop rules:** none hit. No allocations are held.
+
+**Results:**
+- **Overlay exclusion wired in** (`ca9ea57e`). Rows flagged with any of the 3 hygiene booleans or `numina_competition_family_holdout` are dropped, using data columns (v0.6.1) or the overlay joined on (source_path, row_in_shard).
+  - The old 579-cluster guard now removes 0 further rows, which confirms the superset.
+  - k_mix is 9.43.
+- **counts.json:** unique tactic+EOS characters after exclusions total 1.53B. goedel_v2 is 1.21B; the smallest configs are 5–20M each.
+- **Throughput at d=2048, one node of 2× 4090, sup chars/s:**
+  - R-LN-inj-N (202M): 7,131 with AdamW, 6,893 with Muon.
+  - D4-N (202M): 13,019 / 12,383.
+  - D8-2N (403M): 7,144 with AdamW.
+  - MFU 0.45–0.52; peak at most 18.7 GiB without activation checkpointing.
+- **2-node scaling:** 1.94×, above the 1.7× bar.
+- **Gates:** all pass (gradient, resume and chaining parity; harness policy compatibility).
+- **Stability pair** (190M, 1,200 steps): no NaN or Inf. Dev NLL per character: Muon 0.500, AdamW 0.601.
+- **Proposed window:** d=2048; 4.04B supervised characters per run (20 per parameter, 131k steps); one node per run; 2 seeds per arm on 6 nodes plus 2 spares.
+  - R-LN-inj-N and D8-2N take about 158–163 h, D4-N about 86–90 h.
+  - Muon is proposed.
+  - Decisions for Eigen: d=2048 vs d=1920, the optimizer, and use of the spare node-hours.
+
 ## 2027-01-01 01:10 CET · Check-in 67: January runner prep under Eigen (interim); all correctness gates passed; stability pair running
 
 **Brief:** director note `2026-12-31_eagle_january_runner_prep.md` (Eigen, `7e83eaf2`). Cap: ≤ 40 GPU-h and ≤ 120 core-h. Slurm only.
