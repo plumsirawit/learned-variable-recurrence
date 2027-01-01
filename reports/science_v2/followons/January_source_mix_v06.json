@@ -1,0 +1,80 @@
+{
+  "budget_sup_chars": 4040000000,
+  "alpha": 0.75,
+  "unique_sup_chars": {
+    "computational_certs": 48537,
+    "formalpedia_core": 7487161,
+    "goedel_v2": 1206818445,
+    "lwm_filtered": 84241237,
+    "mathlib": 11284413,
+    "nemotron_cc_by": 97264347,
+    "numina": 19867746,
+    "stp_lean": 95946911,
+    "workbook": 4920410
+  },
+  "cap_4": {
+    "shares": {
+      "goedel_v2": 0.6821180574257426,
+      "nemotron_cc_by": 0.09630133366336634,
+      "stp_lean": 0.09499694158415842,
+      "lwm_filtered": 0.08340716534653465,
+      "numina": 0.019671035643564358,
+      "mathlib": 0.011172686138613861,
+      "formalpedia_core": 0.007413030693069307,
+      "workbook": 0.004871693069306931,
+      "computational_certs": 4.8056435643564356e-05
+    },
+    "target_sup_chars": {
+      "goedel_v2": 2755756952,
+      "nemotron_cc_by": 389057388,
+      "stp_lean": 383787644,
+      "lwm_filtered": 336964948,
+      "numina": 79470984,
+      "mathlib": 45137652,
+      "formalpedia_core": 29948644,
+      "workbook": 19681640,
+      "computational_certs": 194148
+    },
+    "capped": [
+      "computational_certs",
+      "formalpedia_core",
+      "lwm_filtered",
+      "mathlib",
+      "nemotron_cc_by",
+      "numina",
+      "stp_lean",
+      "workbook"
+    ]
+  },
+  "cap_6": {
+    "shares": {
+      "goedel_v2": 0.6509193128712871,
+      "nemotron_cc_by": 0.0984602556930693,
+      "stp_lean": 0.09745832673267327,
+      "lwm_filtered": 0.08839735173267327,
+      "numina": 0.029506553465346533,
+      "mathlib": 0.016759029207920793,
+      "formalpedia_core": 0.01111954603960396,
+      "workbook": 0.007307539603960396,
+      "computational_certs": 7.208465346534654e-05
+    },
+    "target_sup_chars": {
+      "goedel_v2": 2629714024,
+      "nemotron_cc_by": 397779433,
+      "stp_lean": 393731640,
+      "lwm_filtered": 357125301,
+      "numina": 119206476,
+      "mathlib": 67706478,
+      "formalpedia_core": 44922966,
+      "workbook": 29522460,
+      "computational_certs": 291222
+    },
+    "capped": [
+      "computational_certs",
+      "formalpedia_core",
+      "mathlib",
+      "numina",
+      "workbook"
+    ]
+  }
+}

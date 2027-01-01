@@ -1,0 +1,90 @@
+{
+  "budget_sup_chars": 4040000000,
+  "alpha": 0.75,
+  "unique_sup_chars": {
+    "computational_certs": 48537,
+    "formalpedia_core": 7487161,
+    "goedel_v2": 1315363690,
+    "lwm_filtered": 84241237,
+    "mathlib": 11284413,
+    "nemotron_cc_by": 134928243,
+    "numina": 21428996,
+    "stp_lean": 176674870,
+    "workbook": 4919215,
+    "research_libs": 8065906,
+    "left_to_solve": 4094812
+  },
+  "cap_4": {
+    "shares": {
+      "goedel_v2": 0.6163208905940594,
+      "stp_lean": 0.13674252252475247,
+      "nemotron_cc_by": 0.11171195445544554,
+      "lwm_filtered": 0.07846320668316832,
+      "numina": 0.021216827722772277,
+      "mathlib": 0.011172686138613861,
+      "research_libs": 0.007986045544554456,
+      "formalpedia_core": 0.007413030693069307,
+      "workbook": 0.004870509900990099,
+      "left_to_solve": 0.004054269306930693,
+      "computational_certs": 4.8056435643564356e-05
+    },
+    "target_sup_chars": {
+      "goedel_v2": 2489936398,
+      "stp_lean": 552439791,
+      "nemotron_cc_by": 451316296,
+      "lwm_filtered": 316991355,
+      "numina": 85715984,
+      "mathlib": 45137652,
+      "research_libs": 32263624,
+      "formalpedia_core": 29948644,
+      "workbook": 19676860,
+      "left_to_solve": 16379248,
+      "computational_certs": 194148
+    },
+    "capped": [
+      "computational_certs",
+      "formalpedia_core",
+      "left_to_solve",
+      "mathlib",
+      "numina",
+      "research_libs",
+      "workbook"
+    ]
+  },
+  "cap_6": {
+    "shares": {
+      "goedel_v2": 0.6006741242574257,
+      "stp_lean": 0.1332709896039604,
+      "nemotron_cc_by": 0.10887588193069307,
+      "lwm_filtered": 0.07647123217821782,
+      "numina": 0.027390875,
+      "mathlib": 0.016759029207920793,
+      "research_libs": 0.011979068316831683,
+      "formalpedia_core": 0.01111954603960396,
+      "workbook": 0.007305764851485148,
+      "left_to_solve": 0.00608140396039604,
+      "computational_certs": 7.208465346534654e-05
+    },
+    "target_sup_chars": {
+      "goedel_v2": 2426723462,
+      "stp_lean": 538414798,
+      "nemotron_cc_by": 439858563,
+      "lwm_filtered": 308943778,
+      "numina": 110659135,
+      "mathlib": 67706478,
+      "research_libs": 48395436,
+      "formalpedia_core": 44922966,
+      "workbook": 29515290,
+      "left_to_solve": 24568872,
+      "computational_certs": 291222
+    },
+    "capped": [
+      "computational_certs",
+      "formalpedia_core",
+      "left_to_solve",
+      "mathlib",
+      "research_libs",
+      "workbook"
+    ]
+  }
+}
