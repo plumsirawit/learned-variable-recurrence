@@ -4,6 +4,24 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-01 09:42 CET · Study 4d complete (critical negative result on `Q_exec` + big `logp` oversampling insight); launching Wave 6 (Round-2 EI + `cap4 + err_dpo`)
+
+**Summary:** Completed Study 4d (Plum's frozen-trunk `Q(s, a)` tactic reranker + within-theorem `V_within` probe, `1.97 GPU-h`, `0` integrity faults). A textbook controlled-experiment lesson: offline `Q_exec(s, a)` achieved `0.9287` within-goal AUROC and tripled Top-4 Lean-validity (`15.74% → 48.20%`), and raised live search solves from `96 → 102/256` (`@8 = 90`, `acc = 30.93%`) — **but our matched oversampling-without-`Q` control (`k_over = 24 → top 8` by policy `logp` alone) hit `108/256` (`+12 = +4.69 pp` over standard `k = 8`, `41` multistep)!** Thus `Q_exec` actually *cost* `−6` solves (`−15` for pure `Q`) vs `logp`-only oversampling because predicting `O`-validity rewards safe non-closing detours over sharp proof-closing moves. Stopped the redundant remaining `Q_exec` arms early and launched Wave 6 (Round-2 `acq_2048` v2 collection on `W4_Aa_cap4` + cumulative Round 1+2 simplified EI + `cap4 + err_dpo` arms).
+
+- **Study 4d offline gates (100% frozen policy trunk, file-disjoint `85/15` split of `acq_2048`):**
+  - `Q_exec(s, a)` on `A_atom` / `W4_Aa_cap4`: within-goal AUROC **`0.9287` / `0.9305`** (`1,251` val goals), Top-4 valid-tactic rate `15.74% → 48.20% / 48.46%`.
+  - `V_within(s')` (strictly within-theorem on-path vs off-path states, `189` train / `35` val solved branched theorems): within-theorem AUROC **`0.6984` / `0.7288`**.
+- **Study 4d live search (`panel_256`, Lean 4.37 + driver v2, `B = 32`, `A_atom_1024`, `k_over = 24 → top 8`, `0` integrity faults):**
+  - Standard `base k = 8` (`A_atom`): `@8 = 77`, `@16 = 87`, `@32 = 96/256` (`multi = 36`, `div = 7.018`, `acc = 22.64%`).
+  - **`S4d_ctrl_over24_logp` (`k_over = 24 → top 8` by policy `logp` only, NO `Q`):** **`@8 = 89 (+12)`, `@16 = 98 (+11)`, `@32 = 108/256 (+12 = +4.69 pp)`** (`multi = 41`, `div = 7.907`, `acc = 28.93%`).
+  - `S4d_Aa_Q_bayes1` (`logp + log P(valid|s,a)`): `@8 = 90`, `@16 = 98`, `@32 = 102/256` (`−6` vs `ctrl`, `acc = 30.93%`).
+  - `S4d_Aa_Q_pure` (pure `Q_exec`): `@8 = 76`, `@16 = 84`, `@32 = 93/256` (`−15` vs `ctrl`, `acc = 30.56%`).
+- **Takeaway:** (1) Drop `Q_exec` (`O`-validity) reranking — optimizing tactic validity without proof-progress signal diverts BFS onto safe detours; (2) `k_over = 24 → top 8` by policy `logp` is a clean inference-time search improvement (`+4.69 pp` at `B = 32`, kept strictly separate from our fixed standard `base k = 8` posttraining evaluation harness).
+- **Compute:** `~1.97 GPU-h` (~`25` CPU core-h) for Study 4d (`23.05 GPU-h` cumulative).
+- **Active now (`Wave 6`, ~3.5 h, ETA ~13:15 CET):** Round-2 `acq_2048` v2 collection (`W4_Aa_cap4`, fresh seed `7332`) → 1-pass simplification → cumulative R1+R2 pools → 5 fits (`R1 cap4+err_dpo`, `R2 reset cap4 512/1024`, `R2 warm cap4`, `R2 reset cap4+err_dpo 1024`) evaluated on standard `base k = 8`, `panel_256` `B = 32`. Next up today: **Study 4b (true online trajectory-level GRPO/RLOO)**, **Study 4c (bounded EGGROLL / low-rank ES)**, and **Study 3 (posttraining `r` schedules on `r̄ = 3` base)**.
+
+---
+
 ## 2027-01-01 07:45 CET · Wave 4 complete (exposure cap `max_epochs=4` & real `E`/`P` error-DPO win); launching Study 4d frozen-trunk `Q(s,a)`/`V_within` gate
 
 **Summary:** Completed Wave 4 (`10` arms from synthetic `ATOM` parent `A_atom_1024`, `fresh` AdamW `warm = 128`, evaluated on `panel_256` at `B = 32`, Lean 4.37 + driver v2, `3.03 GPU-h`, `0` integrity faults). Two sharp findings: (1) **EI exposure capping (`max_epochs = 4.0`) is critical** — `50%` practice (`15.2` epochs) crashed to `89/256` (`−7`), uncapped `25%` (`7.6` epochs) got `95/256`, and **`max_epochs = 4.0` jumped to `99/256`** (`+3` vs `A_atom`, **`+6 = +2.34 pp` vs `R0`**, `0` false closes, `ΔNLL_ATOM = +0.00038`); (2) **real Lean `E`/`P` error-DPO (`α = 0.05`, `β = 2.0`) beat uncapped EI by `+3` solves (`95 → 98/256`)** while raising tactic acceptance to an all-time high (`23.42–23.49%`) with zero diversity loss (`div = 7.00`), sharply reversing Dec 31's `'O'` dead-end DPO failure. Now running Study 4d (Plum's frozen-trunk `Q(s, a)` tactic reranker + within-theorem `V_within(s')` offline gate).
