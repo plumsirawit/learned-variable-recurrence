@@ -2,6 +2,30 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-01 07:00 CET · Check-in 70: v0.6.1 read-only audit complete; 11-config loader ready; v0.6 tree cleared for replace-in-place
+
+**Brief:** Eigen's bounded CPU-only step. 0 GPU-h and 1.5 core-h; prep total 31.3 GPU-h and 102.5 core-h. No allocations are held. Details are in `january_shakedown.md` §8.
+
+- **Input:** the v0.6.1 candidate was read in place (`SHA256SUMS` digest `495f2ac4…` matches), with nothing modified, copied or moved.
+- **Loader:**
+  - 11 permissive configurations (adding `research_libs` and `left_to_solve`); `nemotron_cc_by_sa` is still refused.
+  - The inline holdout flag is honoured; null on legacy Mathlib is read as False.
+  - `computational_certs` keeps `original_family_size` (0 nulls).
+  - New guards: the sparse overlay is refused on v0.6.1 data, and the aux tables are bound to a data-tree fingerprint.
+- **Audit:**
+  - 622 shared clusters, matching the manifest.
+  - k_mix 9.48 on the baseline 9 shares.
+  - Vocabulary 377, up from 324: 62 new characters, mostly Unicode math symbols from research_libs.
+  - Projection drops ≤0.56% per config; tactic-identifier survival 0.87–0.97.
+  - Two audit runs give identical outputs.
+- **Exact 11-key `counts.json`** (unique tactic+EOS characters after exclusions; total 1,768,537,080):
+
+```json
+{"computational_certs": 48537, "formalpedia_core": 7487161, "goedel_v2": 1315363690, "lwm_filtered": 84241237, "mathlib": 11284413, "nemotron_cc_by": 134928243, "numina": 21428996, "stp_lean": 176674870, "workbook": 4919215, "research_libs": 8065906, "left_to_solve": 4094812}
+```
+
+- **v0.6 dependency:** the shakedown no longer depends on `/cluster/project/math/spongnakintr/lvr-v06/`; the path is referenced only as a default. **Cobra and Apex are cleared to replace in place** after Plum's approval.
+
 ## 2027-01-01 06:30 CET · Check-in 69: Prep Phase 2 complete. Production LRs: Muon 0.01, AdamW 3e-4; `--decoder jan` works end to end
 
 **Brief:** Eigen's Prep Phase 2 message. Details are in `january_shakedown.md` §7.

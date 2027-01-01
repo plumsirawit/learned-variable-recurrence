@@ -40,8 +40,9 @@ def ovl_rows(c, f):
 def flag_cols(names):
     return [k for k in J.EXCL_FLAGS if k in names]
 os.makedirs(aux, exist_ok=True); os.chmod(aux, 0o700)
-CFGS = J.PERMISSIVE
+CFGS = J.permissive_configs(root)
 ALL_LINEAGE = [c for c in CFGS if c != "mathlib"] + ["nemotron_cc_by_sa"]   # cluster sets only; sa rows never trained
+print("CONFIGS", len(CFGS), CFGS, flush=True)
 
 
 def files_any(c):
@@ -222,6 +223,8 @@ def main():
     sh = wj["shares"]; tot = sum(sh.values())
     out["k_mix"] = sum(sh[c] / tot * out["configs"][c]["k_weighted"] for c in CFGS if sh.get(c))
     wj["mean_sup_chars_weighted"] = mean_w
+    wj["data_fingerprint"] = J.data_fingerprint(root, CFGS); wj["fingerprint_configs"] = CFGS
+    out["data_fingerprint"] = wj["data_fingerprint"]
     json.dump(wj, open(os.path.join(aux, "weights.json"), "w"), indent=1)
     # dev set: 2,000 holdout-bucket rows drawn by the mix shares, + 1,000 Mathlib validation rows outside dev-panel files
     rng = random.Random(20270101)

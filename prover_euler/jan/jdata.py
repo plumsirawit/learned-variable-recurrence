@@ -39,9 +39,15 @@ from collections import deque
 
 import numpy as np
 
-PERMISSIVE = ["computational_certs", "formalpedia_core", "goedel_v2", "lwm_filtered", "mathlib", "nemotron_cc_by",
-              "numina", "stp_lean", "workbook"]
+PERMISSIVE_V06 = ["computational_certs", "formalpedia_core", "goedel_v2", "lwm_filtered", "mathlib", "nemotron_cc_by",
+                  "numina", "stp_lean", "workbook"]
+PERMISSIVE = PERMISSIVE_V06 + ["research_libs", "left_to_solve"]      # v0.6.1: 11 permissive configurations
 FORBIDDEN = {"nemotron_cc_by_sa"}
+
+
+def permissive_configs(root):
+    """The permissive configurations present under root (9 for v0.6, 11 for v0.6.1); never nemotron_cc_by_sa."""
+    return [c for c in PERMISSIVE if config_files(root, c)]
 W_DEFAULT = 1200
 TAC_MAX = 192          # rows with longer tactics are dropped (ATOM 192 cap; model tactic window; search cap)
 MARK = "⋯\n"
@@ -68,6 +74,16 @@ def load_overlay(overlay_dir, cfg, flags=EXCL_FLAGS):
         if any(t[k][i] for k in flags if k in t):
             out.setdefault(t["source_path"][i], set()).add(t["row_in_shard"][i])
     return out
+
+
+def data_fingerprint(root, cfgs):
+    """sha256 over (relative path, byte size) of every training parquet of cfgs: ties an aux table set to the exact data
+    tree it was audited on (a replace-in-place of the data root changes it)."""
+    h = hashlib.sha256()
+    for c in sorted(cfgs):
+        for f in config_files(root, c):
+            h.update(f"{rel_source_path(root, f)}\t{os.path.getsize(f)}\n".encode())
+    return h.hexdigest()
 
 
 def overlay_digest(overlay_dir):
@@ -173,6 +189,9 @@ class ConfigStream:
             md = pq.ParquetFile(f).metadata; off = 0
             for g in range(md.num_row_groups):
                 self.rgs.append((fi, g)); self.rg_off[(fi, g)] = off; off += md.row_group(g).num_rows
+        if overlay_dir and "numina_competition_family_holdout" in pq.ParquetFile(self.files[0]).schema_arrow.names:
+            raise ValueError(f"{cfg}: data carries inline hygiene/holdout flags (v0.6.1); the v0.6 sparse overlay "
+                             "must not be joined onto it (drop --overlay)")
         ovl = load_overlay(overlay_dir, cfg)
         self.ovl = {fi: ovl.get(rel_source_path(root, f), set()) for fi, f in enumerate(self.files)}
         self.fam, self.excl, self.certs_orig = fam_sizes, excl_clusters, certs_orig
@@ -256,6 +275,10 @@ class MixStream:
     def __init__(self, root, weights_json, aux_dir, vocab, seed, rank=0, buffer=16384, W=W_DEFAULT, overlay_dir=None):
         wj = json.load(open(weights_json))
         self.cfgs = [c for c in wj["shares"] if wj["shares"][c] > 0]
+        fp = wj.get("data_fingerprint")
+        if fp is not None and fp != data_fingerprint(root, wj.get("fingerprint_configs", self.cfgs)):
+            raise ValueError("aux tables were audited on a different data tree (data_fingerprint mismatch): "
+                             "rerun jaudit.py on this data root")
         for c in self.cfgs:
             assert c in PERMISSIVE and c not in FORBIDDEN, c
         excl = set(json.load(open(os.path.join(aux_dir, "excl_clusters.json")))["clusters"])

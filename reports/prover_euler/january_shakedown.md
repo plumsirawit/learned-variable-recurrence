@@ -206,3 +206,67 @@ Passes are computed as share × 4.04B ÷ unique characters. Within-config √-fa
 ```
 
 **Ledger (prep, since 31 Dec 23:30 CET).** 31.3 GPU-h and 101.0 allocated core-h, within the 40 GPU-h / 120 core-h caps. Phase 2 used 20.2 GPU-h, including 1.5 GPU-h lost to the failed D8-AdamW run. No allocations are held.
+
+## 8. v0.6.1 read-only audit (Eigen, 1 Jan; CPU only, 0 GPU-h)
+
+**Input.** The sealed v0.6.1 candidate was read in place; nothing in it was written, copied or moved. Its `SHA256SUMS` digest matches `495f2ac4…d781a`. The v0.6 project tree was not touched.
+
+**Loader changes.**
+- **Permissive set:** the loader now has 11 permissive configurations, adding `research_libs` and `left_to_solve`.
+  - The configurations used are those present under the data root, so v0.6 still resolves to its 9.
+  - `nemotron_cc_by_sa` is still refused by code.
+- **Inline flags:** the inline `numina_competition_family_holdout` flag is honoured on all 11 lineage-bearing configurations.
+  - On legacy Mathlib the flag is null (276,740 of 276,740 train rows) and is treated as False.
+  - `computational_certs` keeps `original_family_size` (0 nulls), so its family weighting is unchanged. The other 10 configs do not use that column; it is null on `formalpedia_core` and `research_libs`.
+- **Guard 1 (overlay refused):** the v0.6 sparse overlay is refused when the data carries the inline flags. This is tested.
+- **Guard 2 (data fingerprint):** the aux tables record a fingerprint of the data tree they were audited on (relative path and size of every training shard). The loader refuses a mismatched tree, so a replace-in-place cannot silently pair stale aux tables with new data.
+
+**Results.**
+- The shared-cluster guard recomputes **622** Numina clusters, matching the manifest. With the inline holdout applied it removes 0 further rows.
+- **k_mix = 9.48** under the baseline 9-config shares. `research_libs` and `left_to_solve` have no share until Georgie's mix; their own k is 9.61 and 12.48.
+- **Vocabulary V = 377** including specials, against 324 on v0.6 with the overlay.
+  - 62 characters are new, mostly Unicode mathematical symbols from the research libraries. 9 rare characters fell below the ≥20-in-sample threshold.
+  - Unknown-character mass is 2.5e-6.
+- **Reproducibility:** two independent audit runs give identical vocabulary, dev set, exclusion list, `counts.json`, family tables (by content) and weights.
+- **Loader smoke:** the streaming loader draws from all 11 configurations, and its state snapshot works.
+
+| Config | Eligible rows | Holdout rows excluded | Projected | Dropped | Collision rate (projected) | Tactic-ident. survival | k (weighted) | Families |
+|---|---|---|---|---|---|---|---|---|
+| goedel_v2 | 44,350,851 | 584,936 | 0.75% | 0.03% | 0.21% | 0.880 | 9.74 | 630,070 |
+| stp_lean | 6,562,169 | 0 | 0.05% | 0.09% | 2.92% | 0.943 | 6.52 | 404,776 |
+| nemotron_cc_by | 4,285,367 | 14,492 | 1.34% | 0.03% | 0.18% | 0.974 | 11.47 | 17,925 |
+| lwm_filtered | 3,579,919 | 0 | 2.08% | 0.36% | 0.15% | 0.925 | 8.37 | 465,823 |
+| numina | 851,902 | 17,042 | 0.53% | 0.02% | 0.50% | 0.941 | 9.68 | 25,553 |
+| mathlib (train) | 276,740 | 0 | 1.81% | 0.13% | 0.39% | 0.957 | 9.24 | — |
+| formalpedia_core | 231,923 | 6 | 2.05% | 0.28% | 0.78% | 0.932 | 12.34 | 1,200 |
+| research_libs | 198,321 | 0 | 4.02% | 0.56% | 0.50% | 0.950 | 9.61 | 2,801 |
+| workbook | 154,988 | 1,321 | 0.10% | 0.10% | 1.31% | 0.871 | 3.79 | 14,772 |
+| left_to_solve | 121,106 | 0 | 6.60% | 0.06% | 0.19% | 0.958 | 12.48 | 1,037 |
+| computational_certs | 1,321 | 0 | 0.08% | 0.00% | 0.00% | 1.000 | 8.38 | 3 |
+
+- **Columns:** "Eligible" counts rows after the empty-row and 192-character tactic filters. "Holdout rows excluded" counts rows removed by the inline flag after those filters. Dropped means the target alone exceeds 1,200 characters.
+- **stp_lean collisions:** the higher collision rate applies to only 0.05% of its rows, the projected ones.
+
+**Exact v0.6.1 `counts.json` unique supervised characters.** The unit is tactic+EOS characters. Counts are taken after these exclusions:
+- the 192-character tactic cap;
+- the competition-family holdout;
+- the shared-cluster guard;
+- the 1/10,000 dev-NLL bucket;
+- duplicate helpers;
+- 1,200-character projection drops.
+
+Deduplication is on the exact (ordered `goals_before`, tactic) pair. These counts are therefore below the README's whole-config figures.
+
+```json
+{"computational_certs": 48537, "formalpedia_core": 7487161, "goedel_v2": 1315363690, "lwm_filtered": 84241237, "mathlib": 11284413, "nemotron_cc_by": 134928243, "numina": 21428996, "stp_lean": 176674870, "workbook": 4919215, "research_libs": 8065906, "left_to_solve": 4094812}
+```
+
+Total: 1,768,537,080.
+
+**Dependency on the v0.6 project tree.** Nothing in the shakedown reads `/cluster/project/math/spongnakintr/lvr-v06/` at run time.
+- **Results and tables:** all shakedown and grid results, aux tables and checkpoints are self-contained in private scratch.
+- **Path references:** the path appears only as a default (`jtrain.py --data-root` and the audit job's input).
+- **Jobs:** no job is running or queued.
+- **After replace-in-place:** production will pass the v0.6.1 root explicitly. It uses the v0.6.1 aux set (data fingerprint `62b053cc…`) without `--overlay`, and both guards above catch a mismatch. So **Cobra and Apex are cleared to replace in place** once Plum approves.
+
+**Ledger.** This step used 1.5 core-h and 0 GPU-h. The prep total is 31.3 GPU-h and 102.5 core-h, against caps of 40 and 120. No allocations are held.
