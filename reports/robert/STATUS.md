@@ -4,6 +4,23 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-01 16:08 CET · Study 4b (online GRPO/RLOO) complete; launching Wave 8 (Study 4c EGGROLL + Study 3 `r`-schedule sweep)
+
+**Summary:** Completed Study 4b (3-iteration online trajectory-level GRPO + pure-positive Frontier-RLOO ablation from `A_atom_1024`, `2.82 GPU-h`, `0` integrity faults). Signed GRPO climbed monotonically across all 3 iterations (`@8: 77 → 79 → 81 → 83`, `@32: 92 → 94 → 96`, hitting a record `24.45%` tactic acceptance), while dropping the negative `E`/`P` term (**pure-positive Frontier-RLOO, `neg_scale = 0.0`**) immediately jumped to **`98/256` at `B = 32`** (`+2` vs `A_atom`, `+5` vs `R0`, `@16 = 91`), confirming a unified pattern across `Q_exec`, `err_dpo`, and signed GRPO: penalizing `E`/`P` errors boosts acceptance and tight-budget `@8` precision, whereas positive-only verified methods (`W4_Aa_cap4 = 99`, `RLOO pos-only = 98`) maximize `@32` recall. Launched Wave 8 (Study 4c bounded EGGROLL / low-rank ES + Study 3 posttraining `r` variation `fixed:1 / fixed:3 / fixed:6 / r6`).
+
+- **Study 4b online GRPO/RLOO (`panel_256`, standard `base k = 8`, Lean 4.37 + driver v2, `B = 32`, from `A_atom_1024 = 77/87/96`, `R0_512 = 72/82/93`, `W4_Aa_cap4 = 82/91/99`):**
+  - Online rollouts: `3` disjoint 256-target `acq` frontier batches × `G = 4` seeds (`B = 16`) yielded `166` mixed-outcome frontier theorems (`724` positive frontier steps, `1,340` real `E`/`P` negative steps) + `157` all-solved theorems; rollout wall time sped up monotonically (`522 s → 498 s → 485 s` per batch).
+  - `S4b_grpo_i1`: `@8 = 79`, `@16 = 84`, `@32 = 92/256` (`acc = 23.83%`, `kl = 0.0106`).
+  - `S4b_grpo_i2`: `@8 = 81`, `@16 = 88`, `@32 = 94/256` (`acc = 23.73%`, `kl = 0.0126`).
+  - `S4b_grpo_i3`: **`@8 = 83` (`+6` vs `A_atom`, `+11` vs `R0`, `g_multi = 7`), `@16 = 91`, `@32 = 96/256` (`acc = 24.45%`, `kl = 0.0136`)**.
+  - **`S4b_rloo_posonly` (`neg_scale = 0.0`):** `@8 = 80`, `@16 = 91`, **`@32 = 98/256`** (`+2` vs `A_atom`, `+5` vs `R0`, `kl = 0.0035`, `div = 7.034`).
+- **Compute:** `2.82 GPU-h` (~`51` CPU core-h) for Study 4b (`29.38 GPU-h` cumulative).
+- **Active now (`Wave 8`, ~3.5–4.0 h, ETA ~20:00 CET):**
+  - **Part A (Study 4c — EGGROLL / low-rank ES):** `3` gens × `5` antithetic pairs (`rank = 8`, `sigma = 3e-3`, `lr = 1.5e-3`, `B = 16`) directly optimizing cold-verified BFS solve rate on a `64`-theorem `acq` frontier subset, then evaluated on held-out `panel_256` `B = 32`.
+  - **Part B (Study 3 — posttraining `r` schedules on `r̄ = 3` base):** `fixed:1`, `fixed:3`, `fixed:6` (+ matched `R0_fixed6` replay control), and `r6` distribution, evaluated across `r_test ∈ {1, 3, 6}` on `panel_256` `B = 32`.
+
+---
+
 ## 2027-01-01 13:18 CET · Wave 6 complete (Round-2 EI & `err_dpo` saturate on `A_atom`); launching Wave 7 (Study 4b online GRPO/RLOO)
 
 **Summary:** Completed Wave 6 (`Round-2` `acq_2048` v2 collection with `W4_Aa_cap4`, 1-pass simplification, cumulative R1+R2 pool merge, 5 fits, and 5 standard `base k = 8` `panel_256` `B = 32` v2 evaluations; `3.51 GPU-h`, `0` integrity faults). Despite strong in-pool Round-2 growth (`747 → 805` solved on `acq_2048`, `+75` brand-new theorems, union `822`, `1,387` cumulative simplified steps, `7,318` real `E`/`P` triples), **none of the Round-2 EI or `cap4 + err_dpo` arms beat Round-1 `W4_Aa_cap4` (`99/256`) on held-out `panel_256`**. Real `E`/`P` error-DPO monotonically pushed tactic acceptance to new highs (`22.64% → 23.90% → 24.22%`) while lowering `@32` solves (`95 / 92`), indicating a conservatism trade-off similar to `Q_exec`. Pivoting immediately to **Wave 7 (Study 4b: 3-iteration online trajectory-level GRPO/RLOO on frontier theorems)**.
