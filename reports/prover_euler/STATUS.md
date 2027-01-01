@@ -2,6 +2,51 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-01 16:20 CET · Check-in 72: January 2027 pretraining Wave 1 launched (4 runs × 2 nodes = 16 GPUs)
+
+**Brief:** frozen spec `f04db444` (Eigen, approved by Plum) plus Eigen's launch message.
+
+**Data:** LVR-FormalMath v0.6.1, read-only from the sealed release copy (`SHA256SUMS` digest verified `495f2ac44c023b788a179140036dc921b85a6824386284313c5be9d61add781a`).
+- Per Eigen, the PROJECT path is not read while Apex performs the replace-in-place.
+- 11 permissive configurations; `nemotron_cc_by_sa` excluded.
+- Inline `numina_competition_family_holdout`; no overlay.
+- Projection tp1 with the `db01ae72` boundary fix; `TAC_MAX` 192.
+
+**Production aux (`aux_v061_cap4`):**
+- exact `cap_4.shares` from `c932a063` (`jan/weights_v061_cap4.json`);
+- **k_mix = 9.38029581**;
+- V = 377;
+- data fingerprint `62b053cca205fd2f03226aa928823efe73d84152770f4ea6fee1847a1fe51c5e`;
+- 622 shared-cluster guard (0 extra rows);
+- dev-NLL set 2,939 rows.
+
+**Steps:** T = 4,040,000,000 supervised characters ÷ (1,024 rows × 29.967 expected supervised characters per row under the mix) = **131,655 steps**.
+
+**Recipe (identical across runs except architecture and seed):**
+- d=2048, h=16, f=8192;
+- Muon 0.01 (auxiliary AdamW 3e-4, wd 0.01), warmup 2,000 steps, then cosine to 0.1×;
+- bf16 with fp32 master weights, clip 1.0;
+- global batch 1,024 rows (4 ranks × 256);
+- checkpoint and dev NLL plus telemetry every 2,000 steps; keep the last 3, average the last 3, final optimizer state saved;
+- 4 cores per node, per-job rendezvous port, 119 h Slurm links with chaining.
+
+| Run | Slurm job | Arch | Params | Steady-state sup chars/s | ms/step | ETA (one link) |
+|---|---|---|---|---|---|---|
+| `jan_rln202_s1` | 27156009 | R-LN-inj 1/2/1, r̄=3 | 202.2M | 11,510 | 2,679 | ≈ 98 h |
+| `jan_rln202_s2` | 27156010 | R-LN-inj 1/2/1, r̄=3 | 202.2M | 12,036 | 2,545 | ≈ 93 h |
+| `jan_d8_403_s1` | 27156011 | dense 8 | 403.6M | 10,187 | 3,022 | ≈ 111 h |
+| `jan_d8_403_s2` | 27156012 | dense 8 | 403.6M | 10,198 | 2,998 | ≈ 110 h |
+
+- **Start:** all 4 runs started between 15:54 and 16:01 CET.
+- **Stop rules:** no NaN or Inf; loss falling. The first telemetry comes at step 2,000.
+
+**Scaling caveat (for the director):** at the matched global batch (256 rows per rank), the effective 2-node speedup is lower than the 1.94× measured at twice the batch.
+- R-LN-inj: 1.64–1.71×. D8: 1.51×.
+- The cause is worse micro-batch packing (padding 0.19–0.21 vs 0.11–0.13 on 1 node) and all-reduce against half the compute per step.
+- Wall time is still well below 1 node: about 95 h / 111 h vs about 160 h / 167 h.
+- Wave 1 ends around 5 Jan evening (R-LN) and 6 Jan morning (D8).
+- For Wave 2 (D4-202M), the ≥1.7× rule will be applied to a matched-batch measurement at launch time.
+
 ## 2027-01-01 07:45 CET · Check-in 71: projection boundary fix (Georgie `3fb61070`) landed and tested; v0.6.1 counts unchanged
 
 - **Fix:** `jdata.project_text` now returns the intact target without the omission marker when context must be cut and `len(T) + 2 > 1,200`. Previously such prompts reached 1,201 or 1,202 characters, which with a 192-character tactic overflows the 1,394-position rope window.
