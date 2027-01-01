@@ -360,6 +360,7 @@ t_start = time.time(); step = start; last_state = None
 if dev.type == "cuda":
     torch.cuda.reset_peak_memory_stats(dev)
 acc = {"t": 0.0, "sup": 0, "tok": 0, "pad": 0, "flops": 0.0, "n": 0, "loss": 0.0, "mbs": 0, "bh": 0}
+_INJECT_NAN = int(os.environ.get("PE_TEST_INJECT_NAN_STEP", "-1"))
 gn_max_t = torch.zeros((), device=dev)      # max pre-clip grad norm since this process started (eval telemetry)
 gnorm_last = gnorm_max = None
 tw = time.time()
@@ -387,6 +388,13 @@ while step < A.steps:
             (l * (WORLD / nglob)).backward()      # DDP averages over ranks: x WORLD restores the global sum / nglob
         lsum += l.detach()
     gn = torch.nn.utils.clip_grad_norm_(m.parameters(), A.clip)
+    if _INJECT_NAN == step:                       # test hook only (PE_TEST_INJECT_NAN_STEP); never set in production
+        gn = gn * float("nan")
+    if not math.isfinite(float(gn)):              # per-step guard BEFORE the optimizer step: gn is the global norm of the
+        if RANK == 0:                             # all-reduced gradients, identical on every rank, so all ranks stop here
+            logf.write(json.dumps({"event": "STOP_NONFINITE", "step": step, "where": "pre_optimizer",
+                                   "grad_norm": float(gn), "loss_local": float(lsum)}) + "\n"); logf.flush()
+        dist.barrier(); sys.exit(3)               # weights and optimizer state untouched; last checkpoint stays clean
     gn_max_t = torch.maximum(gn_max_t, gn.detach().float())
     for o in opts:
         o.step()
