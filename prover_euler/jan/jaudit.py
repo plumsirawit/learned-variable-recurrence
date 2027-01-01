@@ -1,10 +1,14 @@
 """January data audit + auxiliary tables (Eigen's note section 3.1). CPU Slurm job; private outputs, aggregate JSON.
-  python jaudit.py V06_ROOT DEVPANEL_TARGETS.jsonl AUX_DIR WEIGHTS_IN.json NPROC
+  python jaudit.py V06_ROOT DEVPANEL_TARGETS.jsonl AUX_DIR WEIGHTS_IN.json NPROC [OVERLAY_DIR]
+OVERLAY_DIR (optional): v0.6.1 hygiene/holdout overlay; rows flagged with any of jdata.EXCL_FLAGS are excluded in passes 1-2
+(data columns of the same names are honoured when present, so v0.6.1 needs no overlay).
 Pass 0: problem_cluster_id sets per config -> cross-config Numina holdout = numina clusters present in any other config.
 Pass 1: family sizes after exclusions (holdout, dev bucket, duplicate helpers); computational_certs original sizes.
 Pass 2: per row: projection status, collisions, tactic-identifier survival, supervised/processed characters (unweighted and
         sqrt-family weighted), length histogram, char counts for the vocabulary (1/40 sample), dev-bucket rows.
-Writes AUX_DIR/{excl_clusters.json, fam_<cfg>.pkl, certs_orig.pkl, vocab.json, dev.jsonl, weights.json, audit.json}."""
+Writes AUX_DIR/{excl_clusters.json, fam_<cfg>.pkl, certs_orig.pkl, vocab.json, dev.jsonl, weights.json, audit.json,
+counts.json}. counts.json: per config, trainable rows after all exclusions and their tactic+EOS characters, total and
+deduplicated on the exact (ordered goals_before, tactic) pair (for scripts/source_mix.py cap checks)."""
 import collections
 import json
 import math
@@ -21,6 +25,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jdata as J  # noqa: E402
 
 root, devtargets, aux, win, nproc = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
+OVL = sys.argv[6] if len(sys.argv) > 6 else None
+
+
+def ovl_rows(c, f):
+    """row_in_shard set of overlay-flagged rows of shard f (empty without overlay)."""
+    if not OVL or not os.path.exists(os.path.join(OVL, f"{c}.parquet")):
+        return set()
+    rel = J.rel_source_path(root, f)
+    t = pq.read_table(os.path.join(OVL, f"{c}.parquet"), filters=[("source_path", "=", rel)]).to_pydict()
+    return {t["row_in_shard"][i] for i in range(len(t["row_in_shard"])) if any(t[k][i] for k in J.EXCL_FLAGS if k in t)}
+
+
+def flag_cols(names):
+    return [k for k in J.EXCL_FLAGS if k in names]
 os.makedirs(aux, exist_ok=True); os.chmod(aux, 0o700)
 CFGS = J.PERMISSIVE
 ALL_LINEAGE = [c for c in CFGS if c != "mathlib"] + ["nemotron_cc_by_sa"]   # cluster sets only; sa rows never trained
@@ -39,13 +57,16 @@ def p0(args):
 def p1(args):
     c, f, excl = args
     names = pq.ParquetFile(f).schema_arrow.names
-    cols = [x for x in ("family_id", "problem_cluster_id", "is_duplicate_helper", "original_family_size", "tactic", "goals_before") if x in names]
+    fl = flag_cols(names)
+    cols = [x for x in ("family_id", "problem_cluster_id", "is_duplicate_helper", "original_family_size", "tactic", "goals_before") if x in names] + fl
     t = pq.read_table(f, columns=cols).to_pydict()
+    ov = ovl_rows(c, f)
     fam = collections.Counter(); orig = {}
     ex = collections.Counter()
     for i in range(len(t[cols[0]])):
         tac = (t["tactic"][i] or "").strip()
         if not tac or not t["goals_before"][i] or len(tac) > 192: ex["empty_or_gt192"] += 1; continue
+        if i in ov or any(t[k][i] for k in fl): ex["overlay_flag"] += 1; continue
         cl = t["problem_cluster_id"][i]
         if cl in excl: ex["holdout579"] += 1; continue
         if J.in_dev_bucket(cl): ex["dev_bucket"] += 1; continue
@@ -58,17 +79,22 @@ def p1(args):
 def p2(args):
     c, f, excl, famw = args          # famw: callable data (dict) -> weight per family
     pf = pq.ParquetFile(f); names = pf.schema_arrow.names
-    cols = [x for x in J.COLS if x in names]
+    fl = flag_cols(names)
+    cols = [x for x in J.COLS if x in names] + fl
+    ov = ovl_rows(c, f); off = 0
+    uh, ul = [], []                  # (goals, tactic) pair hashes and tactic+EOS lengths of trainable rows
     S = collections.Counter(); hist = np.zeros(24, dtype=np.float64); histu = np.zeros(24, dtype=np.int64)
     chars = collections.Counter(); coll = {}; dev = []
     rng = random.Random(J.stable_hash(os.path.basename(os.path.dirname(os.path.dirname(f))) + "/" + os.path.basename(f)))
     for g in range(pf.metadata.num_row_groups):
         t = pf.read_row_group(g, columns=cols).to_pydict()
-        for i in range(len(t["tactic"])):
+        n_rg = len(t["tactic"])
+        for i in range(n_rg):
             S["rows"] += 1
             tac = (t["tactic"][i] or "").strip(); goals = t["goals_before"][i]
             if not tac or not goals: S["empty"] += 1; continue
             if len(tac) > 192: S["tac_gt192"] += 1; continue      # ATOM 192 cap = model tactic window = search cap
+            if (off + i) in ov or any(t[k][i] for k in fl): S["overlay_flag"] += 1; continue
             cl = t["problem_cluster_id"][i] if "problem_cluster_id" in t else None
             if cl is not None and cl in excl: S["holdout579"] += 1; continue
             dup = "is_duplicate_helper" in t and t["is_duplicate_helper"][i]
@@ -86,6 +112,7 @@ def p2(args):
             if st == "drop":
                 continue
             sup = len(tac) + 1; proc = len(s) + 1 + sup
+            uh.append(J.stable_hash("\x00".join(goals) + "\x01" + tac)); ul.append(sup)
             S["sup"] += sup; S["proc"] += proc; S["w_sup"] += w * sup; S["w_proc"] += w * proc
             b = min(23, proc // 64); hist[b] += w; histu[b] += 1
             if st == "proj":
@@ -99,8 +126,8 @@ def p2(args):
                 else: coll.setdefault(ph, oh)
             if rng.random() < 0.025:
                 chars.update(s); chars.update(tac)
-    ncoll = sum(1 for v in coll.values() if v == -1)
-    return c, S, hist, histu, chars, coll, dev
+        off += n_rg
+    return c, S, hist, histu, chars, coll, dev, (np.array(uh, dtype=np.uint64), np.array(ul, dtype=np.int32))
 
 
 def main():
@@ -138,15 +165,29 @@ def main():
     tasks = [(c, f, excl, None) for c in CFGS for f in J.config_files(root, c)]
     res = collections.defaultdict(lambda: {"S": collections.Counter(), "hist": np.zeros(24), "histu": np.zeros(24, dtype=np.int64),
                                            "coll": {}, "dev": []})
-    chars = collections.Counter()
+    chars = collections.Counter(); uniq = collections.defaultdict(list)
     FAM, CERTS = fam, certs
     pool.close(); pool = Pool(nproc, initializer=_init, initargs=(dict((c, dict(v)) for c, v in fam.items()), certs))
-    for c, S, h, hu, ch, coll, dev in pool.imap_unordered(_p2w, tasks):
+    for c, S, h, hu, ch, coll, dev, u in pool.imap_unordered(_p2w, tasks):
+        uniq[c].append(u)
         r = res[c]; r["S"].update(S); r["hist"] += h; r["histu"] += hu; chars.update(ch); r["dev"].extend(dev)
         for k, v in coll.items():
             if k in r["coll"] and r["coll"][k] != v: r["coll"][k] = -1
             else: r["coll"].setdefault(k, v)
     pool.close()
+    counts = {"unit": "tactic+EOS characters (len(stripped tactic)+1) of trainable rows: after empty/>192, overlay flags, "
+                      "579-cluster guard, dev bucket, duplicate helpers and projection drops",
+              "dedup_key": "exact (ordered goals_before list, stripped tactic)",
+              "overlay": J.overlay_digest(OVL),
+              "configs": {}}
+    for c in CFGS:
+        hs = np.concatenate([a for a, _ in uniq[c]]); ls = np.concatenate([b for _, b in uniq[c]])
+        _, first = np.unique(hs, return_index=True)
+        counts["configs"][c] = {"rows": int(len(hs)), "sup_chars": int(ls.sum(dtype=np.int64)),
+                                "unique_pairs": int(len(first)), "unique_sup_chars": int(ls[first].sum(dtype=np.int64))}
+    del uniq
+    json.dump(counts, open(os.path.join(aux, "counts.json"), "w"), indent=1)
+    print("COUNTS", json.dumps(counts["configs"]), flush=True)
     # vocabulary: characters seen >= 20 times in the 2.5% sample
     keep = sorted(ch for ch, n in chars.items() if n >= 20)
     vocab = {ch: i + 4 for i, ch in enumerate(keep)}
@@ -154,7 +195,7 @@ def main():
     unk_mass = sum(n for ch, n in chars.items() if ch not in vocab) / max(1, sum(chars.values()))
     # weights + audit
     wj = json.load(open(win))
-    out = {"window": J.W_DEFAULT, "projection": J.TP_VERSION, "holdout_clusters": len(excl), "vocab_size": len(vocab) + 4,
+    out = {"window": J.W_DEFAULT, "projection": J.TP_VERSION, "holdout_clusters": len(excl), "overlay_sha256sums": counts["overlay"], "vocab_size": len(vocab) + 4,
            "unk_char_mass": unk_mass, "configs": {}}
     mean_w = {}
     for c in CFGS:
@@ -162,7 +203,8 @@ def main():
         ncol = sum(1 for v in n.values() if v == -1)
         mean_w[c] = round(S["w_sup"] / max(1e-9, S["w_eligible"] - S["w_drop"]), 6)
         out["configs"][c] = {
-            "rows": S["rows"], "empty": S["empty"], "tac_gt192": S["tac_gt192"], "holdout579_rows": S["holdout579"],
+            "rows": S["rows"], "empty": S["empty"], "tac_gt192": S["tac_gt192"], "overlay_flag_rows": S["overlay_flag"],
+            "holdout579_rows": S["holdout579"],
             "dev_bucket_rows": S["dev_bucket"], "dup_helper_rows": S["dup_helper"], "eligible": S["eligible"],
             "share_fit": S["fit"] / max(1, S["eligible"]), "share_proj": S["proj"] / max(1, S["eligible"]),
             "share_drop": S["drop"] / max(1, S["eligible"]),

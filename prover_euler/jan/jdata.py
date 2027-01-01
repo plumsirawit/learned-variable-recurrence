@@ -16,7 +16,10 @@ Target-preserving projection (director note 2026-12-30 section 2, Addendum 3; wi
 Rows that fit are byte-identical to today's view; nothing else changes.
 
 Rows whose tactic exceeds 192 characters are dropped (ATOM v1.1 step 2 cap, the model's tactic window and the search's
-192-token generation cap). Exclusions (all configs): rows whose problem_cluster_id is in the cross-config Numina holdout (the 579 Numina clusters
+192-token generation cap). Hygiene and holdout (Plum / Cobra, 1 Jan): rows flagged initial_true_variant, explicit_no_op, within_variant_exact_repeat or
+numina_competition_family_holdout (642 clusters, 562 families; superset of the 579 shared clusters) are excluded, from data
+columns (v0.6.1) or the sparse overlay joined on (source_path, row_in_shard) (v0.6 freeze-01). Further exclusions (all
+configs, redundant guard): rows whose problem_cluster_id is in the cross-config Numina holdout (the 579 Numina clusters
 that also occur in another configuration; list built by v06_probe-style scan and stored privately), rows in the dev-NLL
 holdout bucket (stable hash of problem_cluster_id), duplicate inlined helpers (is_duplicate_helper). Mathlib: train
 split only (the dev panel's files are all in the historical validation split; checked). nemotron_cc_by_sa: never read.
@@ -46,6 +49,36 @@ TP_VERSION = "tp1"
 IDENT = re.compile(r"[A-Za-z_\u0370-\u03ff\u1f00-\u1fff][\w'.!?\u2080-\u209c]*")
 DEV_BUCKET_MOD = 10000          # dev-NLL holdout: clusters with stable_hash % MOD == 0 (about 0.01% of clusters)
 COLS = ["tactic", "goals_before", "family_id", "problem_cluster_id", "is_duplicate_helper"]
+# Hygiene + holdout flags (Cobra's v0.6.1 overlay; Plum, 1 Jan): a row is excluded if ANY is true. In v0.6.1 the flags are
+# data columns with these names; for v0.6 freeze-01 they come from the sparse overlay joined on (source_path, row_in_shard).
+EXCL_FLAGS = ["initial_true_variant", "explicit_no_op", "within_variant_exact_repeat", "numina_competition_family_holdout"]
+
+
+def load_overlay(overlay_dir, cfg, flags=EXCL_FLAGS):
+    """{source_path: set(row_in_shard)} of rows the overlay flags with any of `flags` (empty dict if no overlay)."""
+    if not overlay_dir:
+        return {}
+    import pyarrow.parquet as pq
+    f = os.path.join(overlay_dir, f"{cfg}.parquet")
+    if not os.path.exists(f):
+        return {}
+    t = pq.read_table(f).to_pydict()
+    out = {}
+    for i in range(len(t["source_path"])):
+        if any(t[k][i] for k in flags if k in t):
+            out.setdefault(t["source_path"][i], set()).add(t["row_in_shard"][i])
+    return out
+
+
+def overlay_digest(overlay_dir):
+    """sha256 of the overlay's SHA256SUMS file (None without overlay)."""
+    if not overlay_dir:
+        return None
+    return hashlib.sha256(open(os.path.join(overlay_dir, "SHA256SUMS"), "rb").read()).hexdigest()
+
+
+def rel_source_path(root, f):
+    return os.path.relpath(f, root)
 
 
 def stable_hash(s):
@@ -130,12 +163,18 @@ class ConfigStream:
     order; each eligible row is accepted with probability w_row / w_max (Bernoulli thinning, so every pass is an unbiased
     weighted sample); accepted rows of a row group are shuffled. All state is picklable (exact resume)."""
 
-    def __init__(self, root, cfg, fam_sizes, excl_clusters, seed, W=W_DEFAULT, certs_orig=None):
+    def __init__(self, root, cfg, fam_sizes, excl_clusters, seed, W=W_DEFAULT, certs_orig=None, overlay_dir=None):
         import pyarrow.parquet as pq
         self.pq = pq
         self.cfg, self.W = cfg, W
         self.files = config_files(root, cfg)
-        self.rgs = [(fi, g) for fi, f in enumerate(self.files) for g in range(pq.ParquetFile(f).metadata.num_row_groups)]
+        self.rgs, self.rg_off = [], {}
+        for fi, f in enumerate(self.files):
+            md = pq.ParquetFile(f).metadata; off = 0
+            for g in range(md.num_row_groups):
+                self.rgs.append((fi, g)); self.rg_off[(fi, g)] = off; off += md.row_group(g).num_rows
+        ovl = load_overlay(overlay_dir, cfg)
+        self.ovl = {fi: ovl.get(rel_source_path(root, f), set()) for fi, f in enumerate(self.files)}
         self.fam, self.excl, self.certs_orig = fam_sizes, excl_clusters, certs_orig
         self.rng = np.random.default_rng(seed)
         self.pass_idx, self.order, self.cur, self.pending = -1, [], 0, deque()
@@ -165,9 +204,11 @@ class ConfigStream:
         fi, g = self.rgs[self.order[self.cur]]; self.cur += 1
         pf = self.pq.ParquetFile(self.files[fi])
         names = pf.schema_arrow.names
-        cols = [c for c in COLS if c in names]
+        cols = [c for c in COLS + EXCL_FLAGS if c in names]
         t = pf.read_row_group(g, columns=cols).to_pydict()
         n = len(t["tactic"])
+        off, ovl = self.rg_off[(fi, g)], self.ovl[fi]
+        flagcols = [k for k in EXCL_FLAGS if k in t]
         self.stats["rows_read"] += n
         u = self.rng.random(n)
         out = []
@@ -176,6 +217,8 @@ class ConfigStream:
             if not tac or not goals or len(tac) > TAC_MAX:
                 continue
             if "is_duplicate_helper" in t and t["is_duplicate_helper"][i]:
+                continue
+            if (off + i) in ovl or any(t[k][i] for k in flagcols):
                 continue
             cl = t["problem_cluster_id"][i] if "problem_cluster_id" in t else None
             if cl is not None and (cl in self.excl or in_dev_bucket(cl)):
@@ -210,7 +253,7 @@ class MixStream:
     """Draws a config by p_c, takes that config's next row, encodes it, and passes it through a shuffle buffer.
     batch(B) returns B encoded examples. state()/load_state() capture everything (exact resume)."""
 
-    def __init__(self, root, weights_json, aux_dir, vocab, seed, rank=0, buffer=16384, W=W_DEFAULT):
+    def __init__(self, root, weights_json, aux_dir, vocab, seed, rank=0, buffer=16384, W=W_DEFAULT, overlay_dir=None):
         wj = json.load(open(weights_json))
         self.cfgs = [c for c in wj["shares"] if wj["shares"][c] > 0]
         for c in self.cfgs:
@@ -229,7 +272,7 @@ class MixStream:
                 fam = pickle.load(open(os.path.join(aux_dir, f"fam_{c}.pkl"), "rb"))
             if c == "computational_certs":
                 certs = pickle.load(open(os.path.join(aux_dir, "certs_orig.pkl"), "rb"))
-            self.streams[c] = ConfigStream(root, c, fam, excl, base + 101 * (k + 1), W, certs)
+            self.streams[c] = ConfigStream(root, c, fam, excl, base + 101 * (k + 1), W, certs, overlay_dir)
         self.rng = np.random.default_rng(base)
         self.buf, self.bufsize = [], buffer
         self.served = 0

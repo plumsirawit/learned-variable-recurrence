@@ -41,6 +41,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--name", required=True); ap.add_argument("--run-root", required=True)
 ap.add_argument("--data-root", default="/cluster/project/math/spongnakintr/lvr-v06")
 ap.add_argument("--aux", required=True); ap.add_argument("--weights", default=None)
+ap.add_argument("--overlay", default=None, help="v0.6 sparse hygiene/holdout overlay dir (not needed when the data carries the flag columns)")
 ap.add_argument("--arch", choices=["rln_inj", "dense"], required=True)
 ap.add_argument("--d", type=int, default=1280); ap.add_argument("--heads", type=int, default=10)
 ap.add_argument("--ffn", type=int, default=0, help="0 = 4*d")
@@ -303,7 +304,7 @@ def finalize(step):
 
 
 # ---------------------------------------------------------------- resume
-stream = J.MixStream(A.data_root, A.weights or os.path.join(A.aux, "weights.json"), A.aux, vocab, A.seed, RANK, A.buffer)
+stream = J.MixStream(A.data_root, A.weights or os.path.join(A.aux, "weights.json"), A.aux, vocab, A.seed, RANK, A.buffer, overlay_dir=A.overlay)
 start = 0
 logf = open(out / "log.jsonl", "a") if RANK == 0 else None
 if A.resume and ckpt_paths():
@@ -321,7 +322,7 @@ if A.resume and ckpt_paths():
         logf.write(json.dumps({"event": "resume", "step": start}) + "\n"); logf.flush()
     del blob
 if RANK == 0:
-    logf.write(json.dumps({"event": "start", "step": start, "world": WORLD, "params": NPARAM, "spec": spec,
+    logf.write(json.dumps({"event": "start", "step": start, "world": WORLD, "params": NPARAM, "spec": spec, "overlay_sha256sums": J.overlay_digest(A.overlay),
                            "args": vars(A), "gpu": torch.cuda.get_device_name(dev) if dev.type == "cuda" else "cpu"}) + "\n")
     logf.flush()
 
