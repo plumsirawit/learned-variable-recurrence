@@ -2,6 +2,20 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-01 17:45 CET · Check-in 73: Wave 1 first eval (step 2,000) healthy on all 4 runs
+
+| Run | Dev NLL per char @2000 | Grad norm @2000 (max so far) | γ L2 / max | Rel. step t=1/2/3 (r=3) |
+|---|---|---|---|---|
+| `jan_rln202_s1` | 0.562 | 0.243 (43.9) | 2.08 / 0.070 | 0.82 / 0.40 / 0.21 |
+| `jan_rln202_s2` | 0.565 | 0.246 (40.0) | 1.97 / 0.072 | 0.82 / 0.43 / 0.25 |
+| `jan_d8_403_s1` | 0.557 | 0.220 (31.3) | — | — |
+| `jan_d8_403_s2` | 0.556 | 0.211 (34.8) | — | — |
+
+- **Stability:** no NaN or Inf on any run. The recurrence telemetry is in the same range as the healthy Muon grid runs (`4e1dc8e4`).
+- **Checkpoints:** first checkpoint saved, 1.70 GB for R-LN-inj and 3.31 GB for D8. Rotation keeps the last 3 plus the newest, so about 40 GB of scratch in total.
+- **Guard:** the per-step pre-optimizer non-finite guard (`5b4e2148`) applies to Wave 2 and to any resubmitted link.
+- **Schedule:** the ETAs from check-in 72 stand.
+
 ## 2027-01-01 16:20 CET · Check-in 72: January 2027 pretraining Wave 1 launched (4 runs × 2 nodes = 16 GPUs)
 
 **Brief:** frozen spec `f04db444` (Eigen, approved by Plum) plus Eigen's launch message.
