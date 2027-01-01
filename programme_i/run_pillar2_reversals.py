@@ -201,7 +201,7 @@ def run_one_root(
             for rank, (tac, lp) in enumerate(slate):
                 t_chk = time.time()
                 if not _reach_path(drv, root_state, ()):
-                    entries.append(CandidateSlateEntry(rank, lp, None, False, "infra_fault", round(time.time() - t_chk, 3), ()))
+                    entries.append(CandidateSlateEntry(rank, lp, None, False, "infra_fault", round(time.time() - t_chk, 3), (), tac))
                     continue
                 st, goals = drv.tactic(tac)
                 chk_s = round(time.time() - t_chk, 3)
@@ -209,7 +209,7 @@ def run_one_root(
                     ts = search_mod.TheoremSearch(None, str(lean_repo), str(toolchain_bin), wdir, f"v1_{rank}")
                     ver_ok, _, _, _ = ts._verify(target_text, [tac], other_s)
                     oc: OutcomeClass = "verified" if ver_ok else "unverified_close"
-                    entries.append(CandidateSlateEntry(rank, lp, None, True, oc, chk_s, ()))
+                    entries.append(CandidateSlateEntry(rank, lp, None, True, oc, chk_s, (), tac))
                 elif st == "O":
                     nxt_state = "\n".join(goals)
                     trials: List[ContinuationTrial] = []
@@ -220,11 +220,11 @@ def run_one_root(
                             rid, rank, s, max_lean_calls=max_lean_calls, k=cont_k,
                         )
                         trials.append(tr)
-                    entries.append(CandidateSlateEntry(rank, lp, None, True, "budget_exhausted", chk_s, tuple(trials)))
+                    entries.append(CandidateSlateEntry(rank, lp, None, True, "budget_exhausted", chk_s, tuple(trials), tac))
                 else:
                     err_txt = " ".join(goals) if goals else ""
                     oc = classify_lean_error(st, err_txt)
-                    entries.append(CandidateSlateEntry(rank, lp, None, False, oc, chk_s, ()))
+                    entries.append(CandidateSlateEntry(rank, lp, None, False, oc, chk_s, (), tac))
             drv.end(timeout=10.0)
         finally:
             drv.close()
@@ -246,6 +246,7 @@ def main() -> None:
     ap.add_argument("--seeds", default="101,102")
     ap.add_argument("--max-lean-calls", type=int, default=16)
     ap.add_argument("--cont-k", type=int, default=4)
+    ap.add_argument("--resume", action="store_true", help="Skip root_ids already present in --items-out")
     ap.add_argument("--items-out", type=Path, default=Path("/tmp/lvr-spongn/programme_i/runs/pillar2_reversals_items.jsonl"))
     ap.add_argument("--agg-out", type=Path, default=Path("/tmp/lvr-spongn/programme_i/runs/pillar2_reversals_agg.json"))
     args = ap.parse_args()
@@ -257,11 +258,38 @@ def main() -> None:
     roots = [r for idx, r in enumerate(roots_all) if idx % sh_n == sh_i]
     pol = FrozenTacGenPolicy(args.ckpt_dir, device=args.device)
 
+    args.items_out.parent.mkdir(parents=True, exist_ok=True)
     results: List[RootSlateResult] = []
+    done_ids: set[str] = set()
+    if args.resume and args.items_out.is_file():
+        with args.items_out.open("r", encoding="utf-8") as fin:
+            for line in fin:
+                if not line.strip():
+                    continue
+                d = json.loads(line)
+                done_ids.add(d["root_id"])
+                cands = tuple(
+                    CandidateSlateEntry(
+                        rank=c["rank"],
+                        proposal_logprob=c["proposal_logprob"],
+                        forecast_prob=c["forecast_prob"],
+                        executable=c["executable"],
+                        check_outcome=c["check_outcome"],
+                        check_elapsed_s=c["check_elapsed_s"],
+                        continuations=tuple(ContinuationTrial(**ct) for ct in c["continuations"]),
+                        tactic=c.get("tactic", ""),
+                    )
+                    for c in d["candidates"]
+                )
+                results.append(RootSlateResult(root_id=d["root_id"], family_id=d["family_id"], candidates=cands, seeds=tuple(d["seeds"])))
+
+    mode = "a" if (args.resume and args.items_out.is_file()) else "w"
     t0 = time.time()
-    for r in roots:
-        results.append(
-            run_one_root(
+    with args.items_out.open(mode, encoding="utf-8") as fout:
+        for r in roots:
+            if r["root_id"] in done_ids:
+                continue
+            res = run_one_root(
                 r,
                 pol,
                 args.driver_body,
@@ -272,14 +300,13 @@ def main() -> None:
                 max_lean_calls=args.max_lean_calls,
                 cont_k=args.cont_k,
             )
-        )
-
-    args.items_out.parent.mkdir(parents=True, exist_ok=True)
-    with args.items_out.open("w", encoding="utf-8") as f:
-        for res in results:
+            results.append(res)
             rec = {
                 "root_id": res.root_id,
                 "family_id": res.family_id,
+                "config": r.get("config", ""),
+                "reference_n_actions": r.get("reference_n_actions", 0),
+                "root_state": r.get("root_state", ""),
                 "seeds": list(res.seeds),
                 "candidates": [
                     {
@@ -289,7 +316,8 @@ def main() -> None:
                     for c in res.candidates
                 ],
             }
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            fout.flush()
     os.chmod(args.items_out, 0o600)
 
     agg = aggregate_reversal_pilot(results)

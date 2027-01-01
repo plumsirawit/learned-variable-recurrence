@@ -42,6 +42,7 @@ class CandidateSlateEntry:
     check_outcome: OutcomeClass  # 'verified' if 1-step closed, 'budget_exhausted' if open & legal, else error/infra
     check_elapsed_s: float
     continuations: Tuple[ContinuationTrial, ...] = ()
+    tactic: str = ""  # private only (never emitted in public aggregates)
 
     def has_infra_fault(self) -> bool:
         if self.check_outcome == "infra_fault":
