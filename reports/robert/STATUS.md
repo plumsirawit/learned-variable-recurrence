@@ -4,6 +4,24 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-01 13:18 CET · Wave 6 complete (Round-2 EI & `err_dpo` saturate on `A_atom`); launching Wave 7 (Study 4b online GRPO/RLOO)
+
+**Summary:** Completed Wave 6 (`Round-2` `acq_2048` v2 collection with `W4_Aa_cap4`, 1-pass simplification, cumulative R1+R2 pool merge, 5 fits, and 5 standard `base k = 8` `panel_256` `B = 32` v2 evaluations; `3.51 GPU-h`, `0` integrity faults). Despite strong in-pool Round-2 growth (`747 → 805` solved on `acq_2048`, `+75` brand-new theorems, union `822`, `1,387` cumulative simplified steps, `7,318` real `E`/`P` triples), **none of the Round-2 EI or `cap4 + err_dpo` arms beat Round-1 `W4_Aa_cap4` (`99/256`) on held-out `panel_256`**. Real `E`/`P` error-DPO monotonically pushed tactic acceptance to new highs (`22.64% → 23.90% → 24.22%`) while lowering `@32` solves (`95 / 92`), indicating a conservatism trade-off similar to `Q_exec`. Pivoting immediately to **Wave 7 (Study 4b: 3-iteration online trajectory-level GRPO/RLOO on frontier theorems)**.
+
+- **Wave 6 Round-2 collection (`acq_2048`, `B = 32`, `div cap = 2`, fresh seed `7332`, `0` integrity faults):**
+  - `W4_Aa_cap4`: `@8 = 705` (vs `590` in R1, `+115`), `@16 = 761`, **`@32 = 805/2,048`** (`39.3%`, `+58` vs R1 `747`, `291` multistep, `13` false closes = `1.6%`); 1-pass simplification shortened `32/291` proofs (`1,211 → 1,179` steps); cumulative R1+R2 union = **`822` theorems (`1,387` unique simplified steps, `7,318` real `E`/`P` triples across `931` goals)**.
+- **Wave 6 `panel_256` `B = 32` v2 results (`R-LN-42M s1` from `A_atom_1024 = 77/87/96`; `R0_512 = 72/82/93`; R1 leader `W4_Aa_cap4 = 82/91/99`):**
+  - `W6_R1_cap4_errdpo05` (`cap4` + `err_dpo α=0.05`): `@8 = 78`, `@16 = 84`, `@32 = 95/256` (`acc = 23.90%`).
+  - `W6_R2_reset_cap4` (cum R1+R2, 512u): `@8 = 75`, `@16 = 88`, `@32 = 93/256`.
+  - `W6_R2_reset_cap4_1024` (cum R1+R2, 1024u): `@8 = 75`, `@16 = 81`, `@32 = 95/256`.
+  - `W6_R2_warm_cap4` (warm from `W4_Aa_cap4`, 512u): `@8 = 72`, `@16 = 85`, `@32 = 96/256`.
+  - `W6_R2_reset_cap4_errdpo05` (cum R1+R2 + `err_dpo`, 1024u): `@8 = 77`, `@16 = 86`, `@32 = 92/256` (**`acc = 24.22%`**).
+- **Diagnostic takeaway:** On an already-`ATOM`-aligned parent (`A_atom_1024`), Round-1 `W4_Aa_cap4` (`99/256`, `+3` vs `A_atom`, `+6` vs `R0`) remains #1, while Round-2 EI on the same 2,048 statements saturates (`93–96/256`) and step-level `err_dpo` trades solve rate for conservative tactic acceptance (`24.22%`).
+- **Compute:** `3.51 GPU-h` (~`63` CPU core-h) for Wave 6 (`26.56 GPU-h` cumulative).
+- **Active now (`Wave 7`, Study 4b, ~2.6 h, ETA ~15:55 CET):** 3-iteration online trajectory-level **GRPO/RLOO** (`G = 4` stochastic `B = 16` rollouts × `256` frontier `acq` targets/iter, cold-verified binary reward `r ∈ {0, 1}`, Schulman KL `β = 0.04` to `A_atom`, `48/64` `ATOM` replay anchor), testing both signed GRPO (`neg_scale = 0.25`) and frontier-weighted positive RLOO (`neg_scale = 0.0`), evaluated on `panel_256` `B = 32`. Queued right after: **Study 4c (bounded EGGROLL / low-rank ES)** and **Study 3 (posttraining `r` schedules `fixed:1 / fixed:3 / fixed:6 / r6`)**.
+
+---
+
 ## 2027-01-01 09:42 CET · Study 4d complete (critical negative result on `Q_exec` + big `logp` oversampling insight); launching Wave 6 (Round-2 EI + `cap4 + err_dpo`)
 
 **Summary:** Completed Study 4d (Plum's frozen-trunk `Q(s, a)` tactic reranker + within-theorem `V_within` probe, `1.97 GPU-h`, `0` integrity faults). A textbook controlled-experiment lesson: offline `Q_exec(s, a)` achieved `0.9287` within-goal AUROC and tripled Top-4 Lean-validity (`15.74% → 48.20%`), and raised live search solves from `96 → 102/256` (`@8 = 90`, `acc = 30.93%`) — **but our matched oversampling-without-`Q` control (`k_over = 24 → top 8` by policy `logp` alone) hit `108/256` (`+12 = +4.69 pp` over standard `k = 8`, `41` multistep)!** Thus `Q_exec` actually *cost* `−6` solves (`−15` for pure `Q`) vs `logp`-only oversampling because predicting `O`-validity rewards safe non-closing detours over sharp proof-closing moves. Stopped the redundant remaining `Q_exec` arms early and launched Wave 6 (Round-2 `acq_2048` v2 collection on `W4_Aa_cap4` + cumulative Round 1+2 simplified EI + `cap4 + err_dpo` arms).
