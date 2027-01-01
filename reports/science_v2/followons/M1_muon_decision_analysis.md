@@ -43,10 +43,19 @@ Muon’s winner agrees with A2. AdamW selected the high edge of its grid. The be
 
 ### B1 and B1′ · Two seeds per optimizer
 
-The AdamW winner triggers B1′. Both existing Pilot 1 controls pass the 710-key and 23-fallback checks, but their learning rate was 0.0003. The paired comparison now requires four new cells, two per optimizer. Both Muon seeds completed 17,944 updates at 0.01 with zero skipped steps. Final dev NLL was **0.9942** for seed 1 and **0.9984** for seed 2. Both checkpoints loaded with all tensors finite and evaluation depth 3. AdamW training at 0.0006 started for both seeds at 03:14 CET on 1 January. The two-seed NLL comparison will use the same final update for each fit.
+AdamW selected 0.0006, triggering B1′. The existing Pilot 1 controls used 0.0003, so both AdamW seeds were retrained. All four 21,288,064-parameter fits completed the same 17,944-update ATOM-4p recipe with batch size 64, 1,000 warm-up steps, cosine decay, four sorted microbatches and mean training depth 3. All four final checkpoints loaded with finite tensors and evaluation depth 3.
 
-Part A and B0 together used 2.0655 GPU-hours and 4.241 core-hours in the training services. The original 6 GPU-hour and 30 core-hour caps would have left an estimated 1.3 GPU-hours for four search cells. After B0 triggered B1′ and before B2 began, the director [amended the total limits](../../handoff/notes_from_director/2027-01-01_m1_cap_amendment.md) to **10 GPU-hours and 55 core-hours** (`ce227d67`). Prior usage counts against these totals. The amendment leaves all selection and decision rules unchanged.
+| Seed | Muon 0.01 | AdamW 0.0006 | Muon minus AdamW |
+|---|---:|---:|---:|
+| 1 | 0.9942 | 1.0605 | −0.0663 |
+| 2 | 0.9984 | 1.0616 | −0.0632 |
+
+**The descriptive 21M NLL check passes.** Muon lowered final dev NLL in both seeds. The adoption decision still requires verified search.
+
+Through B1′ the training tickets used 4.6402 GPU-hours and 9.394 core-hours, excluding CPU preflight. The original 6 GPU-hour and 30 core-hour caps would have left an estimated 1.3 GPU-hours for four search cells. After B0 triggered B1′ and before B2 began, the director [amended the total limits](../../handoff/notes_from_director/2027-01-01_m1_cap_amendment.md) to **10 GPU-hours and 55 core-hours** (`ce227d67`). Prior usage counts against these totals. The amendment leaves all selection and decision rules unchanged.
 
 ### B2 · Verified search
+
+B2 began on 1 January at 04:27 CET under one coordinated ticket. Each of the four cells runs five shards under its own 96 GiB memory limit. Each cell must cover exactly the same 710 distinct dev keys and the same 23 prefix fallbacks as Pilot 1. Only the new AdamW controls enter the comparison.
 
 The search gate requires all 1,420 pairs, a pooled Muon minus AdamW difference of at least zero, a conditional exact 95% lower bound strictly above −1.5 percentage points and no significant harm. Only internal swart `m4_search` cold verifications count. The results cannot be compared with driver v2.
