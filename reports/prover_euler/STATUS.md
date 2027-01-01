@@ -2,6 +2,17 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-01 07:45 CET · Check-in 71: projection boundary fix (Georgie `3fb61070`) landed and tested; v0.6.1 counts unchanged
+
+- **Fix:** `jdata.project_text` now returns the intact target without the omission marker when context must be cut and `len(T) + 2 > 1,200`. Previously such prompts reached 1,201 or 1,202 characters, which with a 192-character tactic overflows the 1,394-position rope window.
+- **Test** (`jan/jtest_projection_boundary.py`, 32 cases through dense and R-LN-inj TacGen):
+  - 0 failures with the fix;
+  - 12 failures on the pre-fix code (negative control);
+  - the 1,395-position overflow is confirmed as a RuntimeError.
+- **Incidence on v0.6.1:** 100 trainable rows now lose only the marker.
+- **Aux tables:** the v0.6.1 aux set is byte-identical after the fix (counts, weights, vocabulary 377, dev set, fingerprint). k_mix changes in the 7th digit.
+- **Ledger:** 0 GPU-h and 0.8 core-h; prep total 31.3 GPU-h and 103.2 core-h. No allocations are held.
+
 ## 2027-01-01 07:00 CET · Check-in 70: v0.6.1 read-only audit complete; 11-config loader ready; v0.6 tree cleared for replace-in-place
 
 **Brief:** Eigen's bounded CPU-only step. 0 GPU-h and 1.5 core-h; prep total 31.3 GPU-h and 102.5 core-h. No allocations are held. Details are in `january_shakedown.md` §8.

@@ -139,6 +139,8 @@ def project_text(s, W=W_DEFAULT):
         return None, "drop"
     if len(C) + len(T) <= W:
         return C + T, "proj"
+    if len(T) + len(MARK) > W:        # no room for the omission marker (len(T) in {W-1, W}): intact target alone, <= W
+        return T, "proj"              # (Georgie, 3fb61070: MARK + T would give W+1 / W+2 and overflow the rope window)
     budget = W - len(T) - len(MARK)
     lines = C.splitlines(keepends=True)
     head, tail, hb, tb = [], [], budget // 2, budget - budget // 2

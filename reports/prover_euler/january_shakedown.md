@@ -270,3 +270,28 @@ Total: 1,768,537,080.
 - **After replace-in-place:** production will pass the v0.6.1 root explicitly. It uses the v0.6.1 aux set (data fingerprint `62b053cc…`) without `--overlay`, and both guards above catch a mismatch. So **Cobra and Apex are cleared to replace in place** once Plum approves.
 
 **Ledger.** This step used 1.5 core-h and 0 GPU-h. The prep total is 31.3 GPU-h and 102.5 core-h, against caps of 40 and 120. No allocations are held.
+
+## 9. Projection boundary fix (Georgie, `3fb61070`; CPU only, 0 GPU-h)
+
+**Bug.** `jdata.project_text` prepended the 2-character omission marker whenever context had to be cut.
+- With an intact target of 1,199 or 1,200 characters, the prompt became 1,201 or 1,202 characters.
+- With a 192-character tactic, that is 1,395 or 1,396 positions, one or two past `TacGen.rope`'s 1,394. This is a hard `RuntimeError` in training and in search.
+
+**Fix (Georgie's remedy, applied unchanged).** After the oversize-target drop (`len(T) > W`), if context must be cut and `len(T) + len(MARK) > W`, return the intact target without the marker. The result is at most W = 1,200.
+
+**Test.** New `jan/jtest_projection_boundary.py`, run on Slurm CPU.
+- **Cases:** 32. `len(T)` ∈ {1198, 1199, 1200, 1201}, single-line and multi-line targets, with no context, short context, excess context, and excess context plus a trailing goal.
+- **Check:** every kept prompt plus a 192-character tactic is run through `TacGen` (dense and R-LN-inj), exercising the full 1,394-position rope window.
+- **Fixed code:** 0 of 32 fail.
+- **Pre-fix code (negative control):** 12 of 32 fail. These are exactly the `len(T)` = 1,199 or 1,200 cases with context, at 1,201 or 1,202 characters.
+- **Failure mode:** the test confirms that 1,395 positions raise `RuntimeError` in both model families.
+
+**Corpus incidence (v0.6.1).** 100 trainable rows are affected: goedel_v2 18, lwm_filtered 65, mathlib 6, stp_lean 9, research_libs 2. They now lose only the marker.
+
+**Effect on the v0.6.1 aux tables.** The audit was rerun with the fix. Every file is byte-identical to the previous set:
+- `counts.json`, `weights.json`, vocabulary (V = 377) and dev set;
+- the exclusion list, the certs table and the data fingerprint.
+
+Only audit statistics on processed characters move: k_mix 9.4820326 → 9.4820324. **`counts.json` is unchanged**, because no row changes status and supervised counts do not depend on the marker.
+
+**Ledger.** This step used 0.8 core-h and 0 GPU-h. The prep total is 31.3 GPU-h and 103.2 core-h, against caps of 40 and 120. No allocations are held.
