@@ -4,6 +4,20 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-01 21:30 CET · Wave 8 complete (Study 4c EGGROLL & Study 3 `r`-schedules); launching Wave 9 (Stronger-Search Self-Distillation + Study 5 Matchmaker)
+
+**Summary:** Completed Wave 8 (Study 4c EGGROLL / low-rank ES and full Study 3 posttraining `r`-schedule matrix across `r_test ∈ {1, 3, 6}`, `4.75 GPU-h`, `0` integrity faults), and uploaded the SHA-256 exclusion file for Programme I (`LVR-Science-Haken`) privately to Drive (`91bb7def…`, never in public Git). Two clear verdicts: (1) **EGGROLL / low-rank ES** moved in-batch fitness (`20 → 22/64`) but did not transfer to held-out `panel_256` (`95/256`, `~50×` less Lean-CPU-efficient than gradient methods); (2) **keep the pretraining `r̄ = 3` distribution (`r_mode = orig`) during posttraining and `r_test = 3` at evaluation** — `orig` (`99/256`) beat every fixed `r` (`fixed:1 = 95`, `fixed:3 = 93`, `r6 = 95`), `r_test = 1` dropped `−15.23 pp` (`57/256`), and 512u of `r = 6` posttraining only lifted `r_test = 6` from `83 → 85/256` (still `−14` behind `r_test = 3` at `1.8×` search time). Launched Wave 9 overnight (Stronger-Search Self-Distillation using `k_over = 24 → 8` `logp_only` collection on `acq_2048` + Study 5 NanoProof Matchmaker-1024 vs Uniform-1024 + tuned pure-positive Frontier-RLOO).
+
+- **Wave 8 results (`panel_256`, standard `base k = 8`, Lean 4.37 + driver v2, `B = 32`, from `A_atom_1024 = 77/87/96`, `W4_Aa_cap4 = 82/91/99`, `0` integrity faults):**
+  - *Study 4c (EGGROLL low-rank ES, `3` gens × `5` pairs, `rank = 8`, `64`-thm frontier batch):* in-batch `20 → 22/64` (`fitness 0.318 → 0.350`); held-out `panel_256`: `@8 = 76`, `@16 = 89`, `@32 = 95/256` (`+3/−4`, n.s.).
+  - *Study 3 (`r_test = 3` evals):* `r_mode = orig` (`W4_Aa_cap4`) **`99/256`** > `fixed:1` (`95/256`, `@16 = 93`) = `r6` (`95/256`) > `fixed:3` (`93/256`).
+  - *Study 3 (`r_test = 1` eval):* `fixed:1` at `r_test = 1`: `@8 = 46`, `@32 = 57/256` (`−39 = −15.23 pp`, `p < 1e-6`).
+  - *Study 3 (`r_test = 6` evals, `14` shards, `~28 min` each):* `A_atom` zero-shot `83/256` (`−13 = −5.08 pp`), `R0_fixed6` `83/256` (`@8 = 67`), `EI fixed:6` `81/256`, `EI r6-dist` `85/256` (`@8 = 69`, still `−11 = −4.30 pp` vs `r_test = 3`).
+- **Compute:** `4.75 GPU-h` (~`80` CPU core-h) across Wave 8 (`34.13 GPU-h` cumulative).
+- **Active now (`Wave 9`, overnight ~5.5 h, ETA ~03:00 CET on 2 Jan):** Stronger-Search `acq_2048` collection (`A_atom_1024`, `k_over = 24 → 8` `logp_only`, `B = 32`, `14` shards) → 1-pass simplification → 6 fits (`SS24 cap4`, `R1+SS24 Union cap4`, `Frontier-weighted Union`, **Study 5** `Uniform-1024` vs `Matchmaker-1024`, and tuned pure-positive Frontier-RLOO `rl_alpha = 0.15`), all evaluated on standard `base k = 8`, `panel_256` `B = 32`.
+
+---
+
 ## 2027-01-01 16:08 CET · Study 4b (online GRPO/RLOO) complete; launching Wave 8 (Study 4c EGGROLL + Study 3 `r`-schedule sweep)
 
 **Summary:** Completed Study 4b (3-iteration online trajectory-level GRPO + pure-positive Frontier-RLOO ablation from `A_atom_1024`, `2.82 GPU-h`, `0` integrity faults). Signed GRPO climbed monotonically across all 3 iterations (`@8: 77 → 79 → 81 → 83`, `@32: 92 → 94 → 96`, hitting a record `24.45%` tactic acceptance), while dropping the negative `E`/`P` term (**pure-positive Frontier-RLOO, `neg_scale = 0.0`**) immediately jumped to **`98/256` at `B = 32`** (`+2` vs `A_atom`, `+5` vs `R0`, `@16 = 91`), confirming a unified pattern across `Q_exec`, `err_dpo`, and signed GRPO: penalizing `E`/`P` errors boosts acceptance and tight-budget `@8` precision, whereas positive-only verified methods (`W4_Aa_cap4 = 99`, `RLOO pos-only = 98`) maximize `@32` recall. Launched Wave 8 (Study 4c bounded EGGROLL / low-rank ES + Study 3 posttraining `r` variation `fixed:1 / fixed:3 / fixed:6 / r6`).
