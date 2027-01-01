@@ -4,6 +4,19 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-01 02:05 CET · Study 1 Wave 2 complete (`acq_2048` v2 collections); Study 1 Wave 3 launched
+
+**Summary:** Completed Study 1 Wave 2 (`acq_2048` `B = 32` `div cap = 2` on-policy Lean 4.37 + driver v2 collections with `--trace-all --log-fail` for both `R-LN-42M s1 P0` and synthetic `ATOM` parent `A_atom_1024`, `0` integrity faults across `4,096` searches). Launched Study 1 Wave 3 (1-pass driver-v2 cold-verified proof simplification, 8 Round-1 EI / simplification / `fresh` vs `resumed` AdamW fits, and `panel_256` `B = 32` v2 evaluations).
+
+- **Study 1 Wave 2 collection yields (`acq_2048`, Lean 4.37 + driver v2, `B = 32`, `div cap = 2`, `18` shards, `r_test = 3`):**
+  - `R-LN-42M s1 P0` (`2,048/2,048`, `0` integrity faults): `@8 = 538`, `@16 = 628`, **`@32 = 690/2,048` (`33.7%`)**, `204` multistep proofs, `14` false closes (`2.0%`), `div = 5.902`, `acc = 17.92%`. Extracted **`690/690` proofs → `948` verified EI steps** and **`4,352` real `E`/`P` error-preference triples across `788` goals** (`87,217` `E` calls with only `0.10%` `abort_only`, `166,513` `P` calls; `unknown_id 25,652`, `tactic_failed 17,349`, `type_mismatch 11,291`, `no_progress 9,729`, `self_ref_reject 1,055`, `mvar_reject 747`).
+  - `R-LN-42M s1 A_atom_1024` (`2,048/2,048`, `2.10 h`, `0` integrity faults): `@8 = 590`, `@16 = 667`, **`@32 = 747/2,048` (`36.5%`, `+57` proofs vs `P0`)**, **`266` multistep proofs (`+62`)**, `12` false closes (`1.6%`), `div = 7.486`, `acc = 23.30%`, `no_mv = 5` (down from `44`). Extracted **`747/747` proofs → `1,129` verified EI steps** and **`4,608` real `E`/`P` error-preference triples across `735` goals** (`152,200` `E` calls with `0.13%` `abort_only`, `144,305` `P` calls; `unknown_id 47,114`, `tactic_failed 30,490`, `type_mismatch 23,179`, `self_ref_reject 1,721`, `mvar_reject 1,545`).
+- **Director transition & slate alignment:** Acknowledged Eigen as January director and Plum's locked `r̄ = 3` January slate (`R-LN-inj-165M`, `D-165M`, `D-330M`, last-3 averaging + saved final optimizer state). Preregistered Addendum 1 (`3d361358`) adding Study 4b GRPO/RLOO, Study 4c EGGROLL/ES, and Plum's Study 4d frozen-trunk `Q(s, a)` tactic-reranker + within-theorem `V_within` pairwise ranking gate.
+- **Compute:** `~5.0 GPU-h` (~`90` CPU core-h) across Study 1 Wave 2 (`15.54 GPU-h` cumulative across Dec 31–Jan 1).
+- **Active now (`Wave 3`):** 1-pass driver-v2 proof simplification (`simplify_p2.py`) + 8 fits (`P0` and `A_atom` Round-1 EI, simplified EI, `fresh` AdamW `warm = 64/128`, and matched `A_atom` `R0_512` control) + 8 `panel_256` `B = 32` v2 evaluations (~2.5 h, ETA ~04:35 CET).
+
+---
+
 ## 2026-12-31 17:30 CET · Study 1 Wave 1 complete, Wave 2 launched, chapter-close note pushed
 
 **Summary:** Completed Study 1 Wave 1 (`R-LN-42M s1` Lean 4.37 + driver v2 `panel_256` `B = 32` baselines, `2.23 GPU-h`, `0` integrity faults), launched Study 1 Wave 2 (`acq_2048` `B = 32` `div` on-policy v2 collection with `--trace-all --log-fail` on `P0` and `A_atom`), and pushed the 28–31 Dec chapter-close handoff note ([`CHAPTER_CLOSE_2026-12-31.md`](CHAPTER_CLOSE_2026-12-31.md)).
