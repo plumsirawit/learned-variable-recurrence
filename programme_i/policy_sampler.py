@@ -58,6 +58,7 @@ class FrozenTacGenPolicy:
         self.nv = len(self.vocab) + 4
         self.goal_max = int(self.spec.get("goal_max", 1200))
         self.dev = torch.device(device)
+        tg.GOAL_MAX = max(tg.GOAL_MAX, self.goal_max)
         self.model = tg.model_from_spec(self.spec, self.nv, self.vocab)
         raw_sd = torch.load(self.ckpt_dir / "weights.pt", map_location="cpu", weights_only=False)
         if isinstance(raw_sd, dict) and "model" in raw_sd and isinstance(raw_sd["model"], dict):

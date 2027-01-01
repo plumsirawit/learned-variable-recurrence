@@ -28,6 +28,7 @@ from programme_i.census_replay import (
     ExclusionFilter,
     ProofSummary,
     aggregate_census,
+    goal_state_to_theorem,
     summarize_proof_steps,
 )
 from programme_i.driver_v2 import (
@@ -101,12 +102,91 @@ def _normalize_manifest_row(raw: Dict[str, Any], idx: int) -> Dict[str, Any]:
     }
 
 
+def _strip_head_by(tac: str, atom_class: Optional[str]) -> str:
+    t = tac.strip()
+    if atom_class == "head":
+        if t.endswith(":= by"):
+            return t[:-5].strip()
+        if t.endswith(" by"):
+            return t[:-3].strip()
+    return t
+
+
+def _load_step_level_parquet(path: Path) -> List[Dict[str, Any]]:
+    """Group Cobra's step-level v0.6.1 manifest Parquet into 1 canonical proof per independent family."""
+    from collections import defaultdict
+    import pyarrow.parquet as pq
+
+    tbl = pq.read_table(path)
+    rows = tbl.to_pylist()
+    by_fam: Dict[Tuple[str, str], Dict[Tuple[str, str, Any], List[Dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        cfg = str(r.get("programme_i_config") or r.get("source") or "unknown")
+        fam = str(r.get("programme_i_family") or r.get("family_id") or r.get("problem_cluster_id") or r.get("file") or "unknown")
+        fl = str(r.get("file") or r.get("replay_source_path") or "")
+        pid = str(r.get("proof_id") or r.get("decl_name") or r.get("replay_decl_name") or "none")
+        vidx = r.get("proof_variant_idx")
+        by_fam[(cfg, fam)][(fl, pid, vidx)].append(r)
+
+    items: List[Dict[str, Any]] = []
+    for idx, ((cfg, fam), pmap) in enumerate(sorted(by_fam.items())):
+        cands = []
+        for pk, prs in pmap.items():
+            prs_s = sorted(prs, key=lambda x: (int(x.get("ordinal") or 0), int(x.get("start_byte") or 0)))
+            n = len(prs_s)
+            sl = str(prs_s[0].get("programme_i_stratum_length") or "")
+            loc = 1 if (any(x.get("uses_local_helper") for x in prs_s) or any((x.get("n_local_defs") or 0) > 0 for x in prs_s)) else 0
+            b = "1" if n == 1 else ("2-3" if n <= 3 else "4+")
+            mismatch = 0 if (not sl or b == sl) else 1
+            vidx_i = int(prs_s[0]["proof_variant_idx"]) if prs_s[0].get("proof_variant_idx") is not None else 0
+            cands.append((loc, mismatch, vidx_i, str(pk), prs_s))
+        cands.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+        _, _, _, _, chosen = cands[0]
+
+        first = chosen[0]
+        gb0_list = first.get("goals_before") or []
+        gb0 = str(gb0_list[0]) if gb0_list and gb0_list[0] else ""
+        target_text = goal_state_to_theorem(gb0, name=f"pi_m_{idx}") if gb0 else ""
+        steps: List[Dict[str, Optional[str]]] = []
+        for x in chosen:
+            gb = x.get("goals_before")
+            ga = x.get("goals_after")
+            sb = "\n".join(gb) if isinstance(gb, list) and gb else (gb if isinstance(gb, str) else None)
+            sa = "\n".join(ga) if isinstance(ga, list) and ga else (ga if isinstance(ga, str) else None)
+            tac = _strip_head_by(str(x.get("tactic") or ""), x.get("atom_class"))
+            steps.append({"tactic": tac, "state_before": sb, "state_after": sa, "atom_class": x.get("atom_class")})
+
+        items.append(
+            {
+                "item_id": f"{cfg}:{idx}",
+                "config": cfg,
+                "family_id": fam,
+                "rel_path": str(first.get("replay_source_path") or first.get("file") or ""),
+                "decl_name": str(first.get("replay_decl_name") or first.get("decl_name") or first.get("decl") or ""),
+                "decl_sha256": first.get("decl_body_sha256") or first.get("decl_sig_sha256"),
+                "file_sha256": first.get("source_sha256"),
+                "numina_holdout": bool(first.get("numina_competition_family_holdout") or False),
+                "target_text": target_text,
+                "other_sorries": 0,
+                "steps": steps,
+                "uses_local_helper": bool(any(x.get("uses_local_helper") for x in chosen)),
+                "has_head_row": bool(any(x.get("atom_class") == "head" for x in chosen)),
+                "stratum_length_meta": str(first.get("programme_i_stratum_length") or ""),
+            }
+        )
+    return items
+
+
 def load_manifest(path: Path) -> List[Dict[str, Any]]:
     p = Path(path)
     rows: List[Dict[str, Any]] = []
     if p.suffix == ".parquet":
         import pyarrow.parquet as pq
 
+        pf = pq.ParquetFile(p)
+        cols = set(pf.schema_arrow.names)
+        if "ordinal" in cols and "programme_i_config" in cols:
+            return _load_step_level_parquet(p)
         tbl = pq.read_table(p)
         for idx, rec in enumerate(tbl.to_pylist()):
             rows.append(_normalize_manifest_row(rec, idx))
@@ -249,7 +329,7 @@ def find_lemma_prefix_case(rec: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """If a cold-verified multistep proof contains a `have`/`suffices` step used later, extract the prefix."""
     tacs: List[str] = rec.get("tactics_accepted") or []
     states: List[str] = rec.get("replayed_states") or []
-    if not rec.get("cold_verified") or len(tacs) < 3 or len(states) < len(tacs):
+    if not rec.get("cold_verified") or len(tacs) < 2 or len(states) < len(tacs):
         return None
     for idx, tac in enumerate(tacs[:-1]):
         parsed = extract_lemma_statement(tac)

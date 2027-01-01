@@ -434,6 +434,7 @@ def main() -> None:
     ap.add_argument("--toolchain-bin", type=Path, default=DEFAULT_TOOLCHAIN_BIN)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--max-cases", type=int, default=64)
+    ap.add_argument("--shard", default="0/1", help="Optional i/n shard split across parallel workers")
     ap.add_argument("--max-lean-calls", type=int, default=32)
     ap.add_argument("--k", type=int, default=8)
     ap.add_argument("--seed", type=int, default=7331)
@@ -442,7 +443,9 @@ def main() -> None:
     args = ap.parse_args()
 
     _, full_sha = verify_driver_v2_file(args.driver_body)
-    cases = [json.loads(line) for line in args.prefixes.open("r", encoding="utf-8") if line.strip()][: args.max_cases]
+    sh_i, sh_n = (int(x) for x in args.shard.split("/"))
+    cases_all = [json.loads(line) for line in args.prefixes.open("r", encoding="utf-8") if line.strip()][: args.max_cases]
+    cases = [c for idx, c in enumerate(cases_all) if idx % sh_n == sh_i]
     pol = FrozenTacGenPolicy(args.ckpt_dir, device=args.device)
 
     all_results: List[LemmaOracleCaseResult] = []

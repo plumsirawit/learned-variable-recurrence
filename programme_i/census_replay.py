@@ -171,11 +171,16 @@ class ExclusionFilter:
                 ("families", fams),
                 ("family_sha256", fam_h),
                 ("family_hashes", fam_h),
+                ("theorem_family_sha256", fam_h),
+                ("canonical_cluster_sha256", fam_h),
                 ("decl_sha256", decl_h),
+                ("decl_name_sha256", decl_h),
                 ("decl_hashes", decl_h),
                 ("rel_sha256", rel_h),
+                ("file_path_sha256", rel_h),
                 ("rel_hashes", rel_h),
                 ("rel_decl_sha256", reldecl_h),
+                ("file_line_sha256", reldecl_h),
                 ("rel_decl_hashes", reldecl_h),
                 ("file_sha256", file_h),
                 ("file_hashes", file_h),
@@ -248,6 +253,57 @@ class ExclusionFilter:
             if cand_fhashes & self.excluded_family_hashes:
                 return False, "excluded_family_hash"
         return True, "ok"
+
+
+def goal_state_to_theorem(goal: str, name: str = "pi_target") -> str:
+    """Reconstruct a standalone Lean 4.37 / Mathlib theorem from a pretty-printed root goal state."""
+    lines = [ln for ln in goal.splitlines() if ln.strip() and not ln.strip().startswith("case ")]
+    t_idx = None
+    for i, ln in enumerate(lines):
+        if ln.lstrip().startswith("⊢"):
+            t_idx = i
+            break
+    if t_idx is None:
+        return ""
+    ctx_lines = lines[:t_idx]
+    tgt = "\n".join(lines[t_idx:]).lstrip()
+    if tgt.startswith("⊢"):
+        tgt = tgt[1:].strip()
+    if not tgt:
+        return ""
+    merged: List[str] = []
+    for ln in ctx_lines:
+        if ln.startswith(" ") and merged:
+            merged[-1] = merged[-1] + " " + ln.strip()
+        else:
+            merged.append(ln.strip())
+    binders: List[str] = []
+    let_eq_idx = 0
+    for m in merged:
+        if ":=" in m and ":" in m.split(":=", 1)[0]:
+            lhs, rhs = m.split(":=", 1)
+            vname, vty = lhs.split(":", 1)
+            vn = vname.strip()
+            vt = vty.strip()
+            binders.append(f"({vn} : {vt})")
+            binders.append(f"(_hlet_{let_eq_idx} : {vn} = {rhs.strip()})")
+            let_eq_idx += 1
+        elif ":" in m:
+            lhs, rhs = m.split(":", 1)
+            lhs_s = lhs.strip()
+            rhs_s = rhs.strip()
+            if lhs_s.startswith("inst") or lhs_s.startswith("_inst"):
+                binders.append(f"[{rhs_s}]")
+            else:
+                binders.append(f"({lhs_s} : {rhs_s})")
+    b_str = " ".join(binders)
+    header = (
+        "import Mathlib\n"
+        "open scoped BigOperators Real Nat Classical Pointwise\n"
+        "open Real Nat Finset Set Filter Topology Polynomial\n"
+        "set_option maxHeartbeats 400000\n\n"
+    )
+    return f"{header}theorem {name} {b_str} : {tgt} := by\n  sorry\n"
 
 
 def sha256_text(text: str) -> str:

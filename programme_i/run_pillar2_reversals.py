@@ -241,6 +241,7 @@ def main() -> None:
     ap.add_argument("--toolchain-bin", type=Path, default=DEFAULT_TOOLCHAIN_BIN)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--n-roots", type=int, default=64)
+    ap.add_argument("--shard", default="0/1", help="Optional i/n shard split across parallel workers")
     ap.add_argument("--n-candidates", type=int, default=4)
     ap.add_argument("--seeds", default="101,102")
     ap.add_argument("--max-lean-calls", type=int, default=16)
@@ -250,8 +251,10 @@ def main() -> None:
     args = ap.parse_args()
 
     _, full_sha = verify_driver_v2_file(args.driver_body)
+    sh_i, sh_n = (int(x) for x in args.shard.split("/"))
     seeds = tuple(int(x.strip()) for x in args.seeds.split(",") if x.strip())
-    roots = [json.loads(line) for line in args.roots.open("r", encoding="utf-8") if line.strip()][: args.n_roots]
+    roots_all = [json.loads(line) for line in args.roots.open("r", encoding="utf-8") if line.strip()][: args.n_roots]
+    roots = [r for idx, r in enumerate(roots_all) if idx % sh_n == sh_i]
     pol = FrozenTacGenPolicy(args.ckpt_dir, device=args.device)
 
     results: List[RootSlateResult] = []

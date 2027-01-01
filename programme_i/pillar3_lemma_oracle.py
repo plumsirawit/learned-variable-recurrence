@@ -35,8 +35,8 @@ ARM_ORDER: Tuple[ArmName, ...] = (
     "oracle_proved_lemma",
 )
 
-# Match `have h : T := ...` or `have h : T := by` or `suffices h : T by`
-_HAVE_STMT_RE = re.compile(r"^\s*(have|suffices)\s+([A-Za-z_][\w']*)\s*:\s*(.+?)(?:\s*:=\s*(?:by\b.*)?|\s+by\b.*)?$")
+# Match `have h : T := ...`, `have h : T := by`, `have h : T`, or `suffices h : T by`
+_HAVE_STMT_RE = re.compile(r"^\s*(have|suffices)\s+([A-Za-z_][\w']*)\s*:\s*(.+?)(?:\s*:=.*|\s+by\b.*)?$")
 
 
 def extract_lemma_statement(tactic: str) -> Optional[Tuple[str, str, str]]:
