@@ -263,6 +263,35 @@ def dev_nll():
     return float(tot[0] / tot[1])
 
 
+@torch.no_grad()
+def telemetry():
+    """bf16 stability tracking for R-LN-inj at eval: gamma norms and the recurrent relative step
+    ||H[t+1]-H[t]|| / ||H[t]|| for t = 0..r_eval-1 (H[0] = state after the prelude, H[t] = loop_ln output), over real
+    tokens of the first 32 dev rows of this rank (eval mode, r = r_eval). Empty for dense models."""
+    if not hasattr(m, "gamma"):
+        return {}
+    out = {"gamma_l2": float(m.gamma.float().norm()), "gamma_max": float(m.gamma.float().abs().max())}
+    m.eval()
+    ids, tgt = batchify(dev_enc[:32])
+    real = (ids != 0).unsqueeze(-1).float()
+    a, nb = m.loop["pre"], m.loop["core"]; bl = list(m.blocks)
+    with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
+        x = m.emb(ids)
+        for b in bl[:a]:
+            x = b(x, m.rope)
+        h0 = x; steps = []
+        for _ in range(m.r_eval):
+            y = x + m.gamma * h0 if m.pd == "inj" else x
+            for b in bl[a:a + nb]:
+                y = b(y, m.rope)
+            xn = m.loop_ln(y)
+            steps.append(float(((xn.float() - x.float()) * real).norm() / ((x.float() * real).norm() + 1e-12)))
+            x = xn
+    m.train()
+    out["rec_rel_step"] = [round(v, 6) for v in steps]
+    return out
+
+
 # ---------------------------------------------------------------- checkpoint I/O
 def ckpt_paths():
     return sorted(glob.glob(str(out / "ckpt_*.pt")), key=lambda p: int(Path(p).stem.split("_")[1]))
@@ -331,6 +360,8 @@ t_start = time.time(); step = start; last_state = None
 if dev.type == "cuda":
     torch.cuda.reset_peak_memory_stats(dev)
 acc = {"t": 0.0, "sup": 0, "tok": 0, "pad": 0, "flops": 0.0, "n": 0, "loss": 0.0, "mbs": 0, "bh": 0}
+gn_max_t = torch.zeros((), device=dev)      # max pre-clip grad norm since this process started (eval telemetry)
+gnorm_last = gnorm_max = None
 tw = time.time()
 while step < A.steps:
     exs, last_state = prod.q.get()
@@ -356,6 +387,7 @@ while step < A.steps:
             (l * (WORLD / nglob)).backward()      # DDP averages over ranks: x WORLD restores the global sum / nglob
         lsum += l.detach()
     gn = torch.nn.utils.clip_grad_norm_(m.parameters(), A.clip)
+    gn_max_t = torch.maximum(gn_max_t, gn.detach().float())
     for o in opts:
         o.step()
     # accounting
@@ -391,8 +423,14 @@ while step < A.steps:
         tw = time.time()
     if A.eval_every and (step % A.eval_every == 0 or step == A.steps):
         nll = dev_nll()
+        try:
+            tel = telemetry()
+        except Exception as e:                  # telemetry must never kill a run
+            m.train(); tel = {"telemetry_error": repr(e)[:200]}
+        gnorm_last, gnorm_max = float(gn), float(gn_max_t)
         if RANK == 0:
-            logf.write(json.dumps({"event": "eval", "step": step, "dev_nll_char_tactic": nll}) + "\n"); logf.flush()
+            logf.write(json.dumps({"event": "eval", "step": step, "dev_nll_char_tactic": nll, "grad_norm": gnorm_last,
+                                   "grad_norm_max": gnorm_max, **tel}) + "\n"); logf.flush()
         tw = time.time()
     stop_now = (A.stop_after and step - start >= A.stop_after) or (A.max_minutes and (time.time() - t_start) / 60 > A.max_minutes)
     flag = torch.tensor([1.0 if stop_now else 0.0], device=dev); dist.all_reduce(flag, op=dist.ReduceOp.MAX)

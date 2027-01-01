@@ -32,8 +32,10 @@ ap.add_argument("--device", default="cuda")
 ap.add_argument("--max-exp", dest="max_exp", type=int, default=8, help="expansion budget B (C1b ladder: 16 or 8)")
 ap.add_argument("--r-test", dest="r_test", type=int, default=3,
                 help="R-LN test-time loop count (probe 1 Part B); cached decoder only; default 3 = the frozen eval depth")
-ap.add_argument("--decoder", choices=["frozen", "cached"], default="frozen",
-                help="frozen = the bundle's EvalPolicy.sample (default); cached = pe_kvpolicy KV-cached loop (director 29 Dec)")
+ap.add_argument("--decoder", choices=["frozen", "cached", "jan"], default="frozen",
+                help="frozen = the bundle's EvalPolicy.sample (default); cached = pe_kvpolicy KV-cached loop (director 29 Dec); "
+                     "jan = jan/jpolicy.JanPolicy for January runner checkpoints: --ckpt is a weights file inside a jtrain "
+                     "run directory (weights_avg3.pt or weights.pt, next to spec.json and vocab.json)")
 ap.add_argument("--timers", action="store_true", help="record wall time in sampling / REPL calls / cold verification")
 ap.add_argument("--trace", action="store_true",
                 help="C1b: record every REPL transition (state, tactic, status, next state) of the search; stored "
@@ -79,7 +81,12 @@ if A.resume and os.path.exists(A.out):
     have = {(r["rel"], r["decl"], r["search_seed"]) for r in map(json.loads, open(A.out))}
 os.makedirs(A.workdir, exist_ok=True)
 t_start = time.time()
-if A.decoder == "cached":
+if A.decoder == "jan":
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "jan"))
+    from jpolicy import JanPolicy  # noqa: E402
+    pol = JanPolicy(os.path.dirname(os.path.abspath(A.ckpt)), weights=os.path.basename(A.ckpt), device=A.device,
+                    r_test=A.r_test)
+elif A.decoder == "cached":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from pe_kvpolicy import CachedPolicy  # noqa: E402
     pol = CachedPolicy(A.ckpt, device=A.device, cached=True, r_test=A.r_test)
