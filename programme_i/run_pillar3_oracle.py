@@ -40,10 +40,22 @@ from programme_i.pillar3_lemma_oracle import (
 from programme_i.policy_sampler import DEFAULT_CKPT_DIR, FrozenTacGenPolicy
 
 
-def _reach_path(drv: Any, root_state: str, path: Sequence[Tuple[str, str]]) -> bool:
-    st, goals = drv.reset()
-    if st != "O" or "\n".join(goals) != root_state:
-        return False
+def _reach_path(drv: Any, root_state: str, path: Sequence[Tuple[str, str]], startup_timeout: float = 150.0) -> bool:
+    """Reset driver to root (restarting if driver exited after a prior 'C' close) and replay `path`."""
+    if not drv.alive():
+        drv.restart()
+        init_goals = drv.initial(timeout=startup_timeout)
+        if init_goals is None or "\n".join(init_goals) != root_state:
+            return False
+    else:
+        st, goals = drv.reset()
+        if st is None:
+            drv.restart()
+            init_goals = drv.initial(timeout=startup_timeout)
+            if init_goals is None or "\n".join(init_goals) != root_state:
+                return False
+        elif st != "O" or "\n".join(goals) != root_state:
+            return False
     for tac, expected in path:
         st, goals = drv.tactic(tac)
         if st != "O" or "\n".join(goals) != expected:
@@ -255,6 +267,7 @@ def run_case_all_arms(
             n_pre_goals = root_state.count("⊢")
             lemma_idx = len(prefix_tacs)
             oracle_proved_steps = 0
+            lemma_subproof_done = False
             for idx, tac in enumerate(full_tacs):
                 st, goals = drv.tactic(tac)
                 if st == "C":
@@ -267,17 +280,18 @@ def run_case_all_arms(
                 if idx < lemma_idx:
                     prefix_path.append((tac, s_txt))
                     n_pre_goals = len(goals)
-                if idx == lemma_idx:
+                elif idx == lemma_idx:
                     proved_lemma_path = list(prefix_path) + [(tac, s_txt)]
                     oracle_proved_steps = 1
-                elif idx > lemma_idx and oracle_proved_steps > 0 and len(goals) > n_pre_goals:
+                    # If the lemma tactic itself proved the lemma inline (e.g. `have h : P := by omega`),
+                    # goal count stays at n_pre_goals and the lemma is already proved!
+                    if len(goals) <= n_pre_goals:
+                        lemma_subproof_done = True
+                elif not lemma_subproof_done:
                     proved_lemma_path.append((tac, s_txt))
                     oracle_proved_steps += 1
-                elif idx > lemma_idx and oracle_proved_steps > 0 and len(goals) == n_pre_goals:
-                    # First step that restores pre-lemma goal count finishes the lemma subproof
-                    if len(proved_lemma_path) == lemma_idx + oracle_proved_steps:
-                        proved_lemma_path.append((tac, s_txt))
-                        oracle_proved_steps += 1
+                    if len(goals) <= n_pre_goals:
+                        lemma_subproof_done = True
 
             ref_cold_ver = False
             if ref_ok and ref_closed:

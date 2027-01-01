@@ -41,10 +41,22 @@ from programme_i.pillar2_reversals import (
 from programme_i.policy_sampler import DEFAULT_CKPT_DIR, FrozenTacGenPolicy
 
 
-def _reach_path(drv: Any, root_state: str, path: Sequence[Tuple[str, str]]) -> bool:
-    st, goals = drv.reset()
-    if st != "O" or "\n".join(goals) != root_state:
-        return False
+def _reach_path(drv: Any, root_state: str, path: Sequence[Tuple[str, str]], startup_timeout: float = 150.0) -> bool:
+    """Reset driver to root (restarting cleanly if a prior 'C' close ended the REPL) and replay `path`."""
+    if not drv.alive():
+        drv.restart()
+        init_goals = drv.initial(timeout=startup_timeout)
+        if init_goals is None or "\n".join(init_goals) != root_state:
+            return False
+    else:
+        st, goals = drv.reset()
+        if st is None:
+            drv.restart()
+            init_goals = drv.initial(timeout=startup_timeout)
+            if init_goals is None or "\n".join(init_goals) != root_state:
+                return False
+        elif st != "O" or "\n".join(goals) != root_state:
+            return False
     for tac, expected in path:
         st, goals = drv.tactic(tac)
         if st != "O" or "\n".join(goals) != expected:
@@ -188,8 +200,7 @@ def run_one_root(
             # 2. Check each candidate in original Lean context + paired continuations
             for rank, (tac, lp) in enumerate(slate):
                 t_chk = time.time()
-                r_st, r_goals = drv.reset()
-                if r_st != "O" or "\n".join(r_goals) != root_state:
+                if not _reach_path(drv, root_state, ()):
                     entries.append(CandidateSlateEntry(rank, lp, None, False, "infra_fault", round(time.time() - t_chk, 3), ()))
                     continue
                 st, goals = drv.tactic(tac)
