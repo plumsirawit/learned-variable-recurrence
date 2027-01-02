@@ -2,6 +2,25 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-02 01:45 CET · Check-in 74: Wave 1 healthy at about 10 h, but D8-403M has plateaued (flag for director; no action taken)
+
+**Health:** all 4 jobs are running with 0 restarts. No NaN or Inf, no stop or resume events. Checkpoint rotation is correct (last 3 scheduled kept). Scratch use is 29 GB.
+
+| Run | Step | Dev NLL per char @2k/4k/6k/8k/10k/12k | Train loss over 1k windows (5k → 12k) | Grad norm over 1k windows (5k → 12k) |
+|---|---|---|---|---|
+| `jan_rln202_s1` | 13,350 | 0.562 / 0.477 / 0.439 / 0.420 / 0.410 / 0.397 | 0.204 → 0.163 | 0.19 → 0.14 |
+| `jan_rln202_s2` | 13,400 | 0.565 / 0.487 / 0.449 / 0.423 / 0.410 / 0.396 | 0.194 → 0.162 | 0.18 → 0.14 |
+| `jan_d8_403_s1` | 11,250 | 0.557 / 0.523 / 0.511 / 0.509 / 0.506 | 0.216 → 0.202 (flat about 0.216 from 5k to 11k) | 0.22 → 0.31 |
+| `jan_d8_403_s2` | 11,500 | 0.556 / 0.519 / 0.512 / 0.508 / 0.501 | 0.216 → 0.213 | 0.21 → 0.26 |
+
+**D8 flag:**
+- **What:** since about step 4k, D8-403M's training loss and dev NLL are nearly flat, while its pre-clip gradient norm rises. R-LN-inj keeps improving with falling gradient norms. Both D8 seeds behave the same way.
+- **Stop rules:** this is not a stop-rule event. There is no divergence, and the loss is not rising.
+- **Likely cause:** the pattern matches a peak learning rate at the stability edge for this arm. The LR factor is still about 0.99 of peak, because the cosine has barely started at step 12k of 131,655.
+- **Where the LR came from:** Muon 0.01 was selected on a 1k-step horizon (warmup 150, fast cosine) and was best for D8 there. Whether it holds at peak for about 130k steps was not tested.
+- **Outlook:** D8 may recover as the LR decays, but the gap matters for the H1 comparison.
+- **Action:** nothing has been changed. Decision is with the director.
+
 ## 2027-01-01 17:45 CET · Check-in 73: Wave 1 first eval (step 2,000) healthy on all 4 runs
 
 | Run | Dev NLL per char @2000 | Grad norm @2000 (max so far) | γ L2 / max | Rel. step t=1/2/3 (r=3) |
