@@ -228,7 +228,10 @@ class BranchMemoryManager:
 
     def with_frozen_memory(self, node: SearchNode, frozen: bool = True) -> SearchNode:
         """Intervention: freeze (or unfreeze) memory updates for descendants of `node`."""
-        return SearchNode(**{**node.__dict__, "memory_frozen": frozen})
+        updated = SearchNode(**{**node.__dict__, "memory_frozen": frozen})
+        if updated.node_id in self._nodes:
+            self._nodes[updated.node_id] = updated
+        return updated
 
     def with_exchanged_memory(self, node: SearchNode, donor: SearchNode) -> SearchNode:
         """Intervention: transplant `donor.memory` into `node` without mutating either original."""

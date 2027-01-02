@@ -340,9 +340,10 @@ def test_backtrack_reset_freeze_exchange_and_rejection_isolation():
     c1_zero = mgr.with_reset_memory(c1, reset_to="zero")
     assert torch.equal(c1_zero.memory, torch.zeros_like(c1.memory))
 
-    # Freeze intervention: child of frozen node preserves exact memory
+    # Freeze intervention: child of frozen node preserves exact memory (including via get_node lookup)
     c1_frz = mgr.with_frozen_memory(c1, frozen=True)
-    c2 = mgr.expand_accepted_child(c1_frz, "simp", "⊢ True", StepFeedback(True, 2, 1, False, False))
+    assert mgr.get_node(c1.node_id).memory_frozen is True
+    c2 = mgr.expand_accepted_child(mgr.get_node(c1.node_id), "simp", "⊢ True", StepFeedback(True, 2, 1, False, False))
     assert c2 is not None and torch.equal(c2.memory, c1.memory)
 
     # Exchange intervention: swap memory without mutating originals
