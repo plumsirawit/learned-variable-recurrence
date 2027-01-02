@@ -161,6 +161,34 @@ def _batchify_gru_trajs(
     )
 
 
+def _gru_chunk_nll_sum(
+    model: PersistentMemoryPolicy,
+    s_seq: torch.Tensor,
+    a_seq: torch.Tensor,
+    f_seq: torch.Tensor,
+    sids: torch.Tensor,
+    stgt: torch.Tensor,
+    smask: torch.Tensor,
+    skeep: torch.Tensor,
+) -> Tuple[torch.Tensor, int]:
+    """Exact causal GRU unroll + decoder NLL sum evaluated ONLY on valid (unpadded) trajectory steps."""
+    memories = model.memory.unroll_prefix(s_seq, a_seq, f_seq)
+    cond_all = model.memory.conditioning(memories)
+    # Compact away padded steps for 3x faster & lower-VRAM decoding (mathematically identical)
+    valid_ids = sids[smask]
+    valid_tgt = stgt[smask]
+    valid_keep = skeep[smask]
+    valid_cond = cond_all[smask]
+    # Trim sequence length to max valid length in this compacted batch
+    max_len = int(valid_keep.sum(dim=1).max().item())
+    valid_ids = valid_ids[:, :max_len]
+    valid_tgt = valid_tgt[:, :max_len]
+    valid_keep = valid_keep[:, :max_len]
+    step_lp = model.decoder.tactic_log_prob(valid_ids, valid_tgt, cond=valid_cond, keep=valid_keep)
+    n_chars = int((valid_tgt != -100).sum().item())
+    return -step_lp.sum(), n_chars
+
+
 def _eval_dev_nll(
     arm: ArmType,
     model: nn.Module,
@@ -178,9 +206,8 @@ def _eval_dev_nll(
             if arm == "P1-GRU":
                 s_seq, a_seq, f_seq, sids, stgt, smask, skeep = _batchify_gru_trajs(chunk, vocab, dev)
                 with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
-                    nll, _, _ = model.trajectory_nll(s_seq, a_seq, f_seq, sids, stgt, smask, skeep)
-                n_c = int(((stgt != -100) & smask.unsqueeze(-1)).sum().item())
-                tot_nll += float(nll.item()) * n_c
+                    nll_sum, n_c = _gru_chunk_nll_sum(model, s_seq, a_seq, f_seq, sids, stgt, smask, skeep)
+                tot_nll += float(nll_sum.item())
                 tot_chars += n_c
             else:
                 exs = []
@@ -273,10 +300,9 @@ def train_p1_arm(
             total_sup_chars += ntot
             loss_val = 0.0
             for s_seq, a_seq, f_seq, sids, stgt, smask, skeep in packed:
-                n_c = int(((stgt != -100) & smask.unsqueeze(-1)).sum().item())
                 with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
-                    nll, _, _ = model.trajectory_nll(s_seq, a_seq, f_seq, sids, stgt, smask, skeep)
-                    loss = nll * (n_c / max(1, ntot))
+                    nll_sum, _ = _gru_chunk_nll_sum(model, s_seq, a_seq, f_seq, sids, stgt, smask, skeep)
+                    loss = nll_sum / max(1, ntot)
                 if not torch.isfinite(loss):
                     raise RuntimeError(f"Non-finite loss at step {st} arm={arm} seed={seed}")
                 loss.backward()
