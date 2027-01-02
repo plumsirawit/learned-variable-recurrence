@@ -235,6 +235,9 @@ class DiscreteStrategyMixturePolicy(nn.Module):
         self.root_encoder = StateEncoder(vocab_size, d=d)
         self.prior_head = nn.Linear(d, num_codes)
         self.code_emb = nn.Embedding(num_codes, d)
+        nn.init.normal_(self.code_emb.weight, std=0.02)
+        nn.init.normal_(self.prior_head.weight, std=0.02)
+        nn.init.zeros_(self.prior_head.bias)
         self.decoder = ConditionedCharDecoder(vocab_size, d=d, n_layers=n_layers, n_heads=n_heads, ffn=ffn, maxlen=maxlen)
 
     def root_log_prior(

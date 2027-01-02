@@ -575,3 +575,32 @@ def test_exclusion_filter_v1_schema_ingestion(tmp_path: Path):
     )
     assert norm_sha256("Mathlib/Algebra") in derive_family_key_hashes(rel_path="Mathlib/Algebra/X.lean")
 
+
+@pytest.mark.parametrize("objective", ["local", "persistent"])
+def test_i3_exact_per_code_backward_matches_joint_autograd(objective: str):
+    """Verify memory-efficient per-code EM backward pass is gradient-identical to joint logsumexp."""
+    import copy
+    from programme_i.stage1_i3_run import _i3_chunk_backward_exact, _i3_chunk_nll_sum
+
+    torch.manual_seed(31)
+    m_ref = DiscreteStrategyMixturePolicy(vocab_size=64, num_codes=8, d=32, n_layers=2, n_heads=4, ffn=64, maxlen=128).train()
+    m_eff = copy.deepcopy(m_ref)
+    trajs = [
+        [("⊢ a + 0 = a", "simp"), ("⊢ a = a", "rfl")],
+        [("⊢ x + y = y + x", "induction x"), ("⊢ 0 + y = y", "simp"), ("⊢ s + y = y + s", "omega")],
+    ]
+    rids, sids, stgt, smask, skeep = _pack_trajectories(trajs)
+    ntot = int(((stgt != -100) & smask.unsqueeze(-1)).sum().item())
+
+    nll_s, _, _ = _i3_chunk_nll_sum(m_ref, rids, sids, stgt, smask, skeep, objective)  # type: ignore[arg-type]
+    loss_ref = nll_s / ntot
+    loss_ref.backward()
+
+    loss_eff = _i3_chunk_backward_exact(m_eff, rids, sids, stgt, smask, skeep, objective, ntot, use_amp=False)  # type: ignore[arg-type]
+    assert abs(float(loss_ref.item()) - loss_eff) < 1e-6
+    for (n1, p1), (n2, p2) in zip(m_ref.named_parameters(), m_eff.named_parameters()):
+        assert n1 == n2
+        assert p1.grad is not None and p2.grad is not None
+        assert torch.allclose(p1.grad, p2.grad, atol=1e-5, rtol=1e-4), f"grad mismatch on {n1}"
+
+

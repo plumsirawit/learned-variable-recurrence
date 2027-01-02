@@ -102,6 +102,91 @@ def _pack_i3_batch(trajs: List[Dict[str, Any]], vocab: Dict[str, int], dev: torc
     )
 
 
+def _i3_chunk_backward_exact(
+    model: DiscreteStrategyMixturePolicy,
+    root_ids: torch.Tensor,
+    step_ids: torch.Tensor,
+    step_tgt: torch.Tensor,
+    step_mask: torch.Tensor,
+    step_keep: torch.Tensor,
+    objective: ObjectiveType,
+    ntot: int,
+    use_amp: bool,
+) -> float:
+    """Memory-efficient EXACT backward pass for local / persistent K=8 log-sum-exp NLL.
+
+    By the chain rule for logsumexp:
+      d/d(theta) [-log P(tau)] = -sum_{t,z} r_{t,z} d/d(theta) log p_{t,z}
+      d/d(phi)   [-log P(tau)] = -sum_{z}   R_z     d/d(phi)   log w_z
+    where r_{t,z} are the exact detached posterior responsibilities. Running backward one code z
+    at a time reduces peak activation VRAM by ~8x while remaining mathematically identical to
+    backpropagating through the joint K-code graph.
+    """
+    B, T, _ = step_ids.shape
+    K = model.num_codes
+    valid_ids = step_ids[step_mask]
+    valid_tgt = step_tgt[step_mask]
+    valid_keep = step_keep[step_mask]
+    max_len = int(valid_keep.sum(dim=1).max().item())
+    valid_ids = valid_ids[:, :max_len]
+    valid_tgt = valid_tgt[:, :max_len]
+    valid_keep = valid_keep[:, :max_len]
+    N_valid = valid_ids.shape[0]
+    denom = float(max(1, ntot))
+
+    # 1. Exact no-grad pass to compute step_lp (B, T, K) and posterior responsibilities
+    with torch.no_grad():
+        log_w_det = model.root_log_prior(root_ids, mode="learned").float()  # (B, K)
+        step_lp_list = []
+        for z in range(K):
+            cond = model.code_emb.weight[z].unsqueeze(0).expand(N_valid, model.d)
+            with torch.autocast(step_ids.device.type, dtype=torch.bfloat16, enabled=use_amp):
+                lp_z = model.decoder.tactic_log_prob(valid_ids, valid_tgt, cond=cond, keep=valid_keep).float()
+            step_lp_list.append(lp_z)
+        step_lp_flat = torch.stack(step_lp_list, dim=-1)  # (N_valid, K)
+        step_lp = torch.zeros(B, T, K, dtype=torch.float32, device=step_ids.device)
+        step_lp[step_mask] = step_lp_flat
+
+        if objective == "local":
+            traj_lp = local_trajectory_log_prob(log_w_det, step_lp, step_mask=step_mask)
+            # r_{b,t,z} = softmax_z(log_w[b,z] + step_lp[b,t,z]) on valid steps
+            resp_btz = F.softmax(log_w_det.unsqueeze(1) + step_lp, dim=-1)
+            resp_btz = torch.where(step_mask.unsqueeze(-1), resp_btz, torch.zeros_like(resp_btz))
+            prior_weights = resp_btz.sum(dim=1)  # (B, K)
+        else:
+            traj_lp = persistent_trajectory_log_prob(log_w_det, step_lp, step_mask=step_mask)
+            traj_per_code = torch.where(step_mask.unsqueeze(-1), step_lp, torch.zeros_like(step_lp)).sum(dim=1)
+            resp_bz = F.softmax(log_w_det + traj_per_code, dim=-1)  # (B, K)
+            resp_btz = resp_bz.unsqueeze(1).expand(B, T, K)
+            resp_btz = torch.where(step_mask.unsqueeze(-1), resp_btz, torch.zeros_like(resp_btz))
+            prior_weights = resp_bz  # (B, K)
+
+        resp_valid = resp_btz[step_mask]  # (N_valid, K)
+        nll_val = float((-traj_lp.sum() / denom).item())
+
+    if not math.isfinite(nll_val):
+        raise RuntimeError(f"Non-finite NLL: {nll_val}")
+
+    # 2. Exact prior gradient (root_encoder + prior_head)
+    with torch.autocast(step_ids.device.type, dtype=torch.bfloat16, enabled=use_amp):
+        log_w = model.root_log_prior(root_ids, mode="learned")
+    prior_loss = -(prior_weights * log_w.float()).sum() / denom
+    prior_loss.backward()
+
+    # 3. Exact decoder + code_emb gradient, one code z at a time (~8x less VRAM!)
+    for z in range(K):
+        wz = resp_valid[:, z]
+        if float(wz.max().item()) == 0.0:
+            continue
+        cond = model.code_emb.weight[z].unsqueeze(0).expand(N_valid, model.d)
+        with torch.autocast(step_ids.device.type, dtype=torch.bfloat16, enabled=use_amp):
+            lp_z = model.decoder.tactic_log_prob(valid_ids, valid_tgt, cond=cond, keep=valid_keep)
+        dec_loss = -(wz * lp_z.float()).sum() / denom
+        dec_loss.backward()
+
+    return nll_val
+
+
 def _i3_chunk_nll_sum(
     model: DiscreteStrategyMixturePolicy,
     root_ids: torch.Tensor,
@@ -277,13 +362,9 @@ def train_i3(
         opt.zero_grad(set_to_none=True)
         loss_val = 0.0
         for rids, sids, stgt, smask, skeep in chunks:
-            with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
-                nll_s, _, _ = _i3_chunk_nll_sum(model, rids, sids, stgt, smask, skeep, objective)
-                loss = nll_s / max(1, ntot)
-            if not torch.isfinite(loss):
-                raise RuntimeError(f"Non-finite loss at step {st} obj={objective} seed={seed}")
-            loss.backward()
-            loss_val += float(loss.detach().item())
+            loss_val += _i3_chunk_backward_exact(
+                model, rids, sids, stgt, smask, skeep, objective, ntot, use_amp=(dev.type == "cuda")
+            )
 
         gn = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0).item())
         if not math.isfinite(gn):
