@@ -4,6 +4,23 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-02 04:05 CET · Wave 9 complete (Stronger-Search frontier weighting ties `#1` at `99/256`; Study 5 Matchmaker +34% multistep yield); launching Wave 10 (Haken zero-cost in-tree reversals)
+
+**Summary:** Completed Wave 9 (`6.53 GPU-h`, `0` integrity faults): Stronger-Search `acq_2048` collection (`k_over = 24 → 8` `logp_only`, `B = 32`) solved **`820/2,048` (`40.0%`, `+110` newly unlocked theorems beyond `div k = 8`, union `857`, `1,551` simplified steps)**. Distilling uniformly over the larger pool gave `94–95/256`, whereas **frontier-weighting the exact same Union pool (`W9_Union_fw_cap4_512`: `2×` newly unlocked, `1×` multistep, `0.25×` 1-step) jumped `+4` solves to tie `#1` at `99/256`** (`+8/−5` vs `A_atom`, `+6` vs `R0`, `0` false closes, `l_1step = 1`, `35` multistep). In Study 5 at matched `N = 1,024` targets, NanoProof Matchmaker harvested **`+18.4%` more steps (`708` vs `598`) and `+33.9%` more multistep steps (`446` vs `333`)**, tying Uniform on `panel_256` (`96` vs `96`, `0` vs `3` false closes). Launching **Wave 10** now: testing Haken's zero-cost in-tree legal-sibling reversals (`340` in R1, `505` in R1+R2; `2×`/`4×` up-weighting and reversal-only arms) ahead of our full `panel_512` finalist tournament.
+
+- **Wave 9 Stronger-Search collection (`acq_2048`, `A_atom_1024`, `k_over = 24 → 8` `logp_only`, `B = 32`, `14` shards, `0` faults):**
+  - `@8 = 691`, `@16 = 771`, **`@32 = 820/2,048` (`40.0%`, `+73` over `div k = 8`'s `747`, `301` multistep, `div = 7.887`, `acc = 30.84%`)**; 1-pass simplification shortened `39/301` proofs (`1,236 → 1,196` steps); union with R1 = `857` theorems (`110` newly unlocked, `1,551` unique simplified steps).
+- **Wave 9 `panel_256` `B = 32` v2 results (`R-LN-42M s1`, standard `base k = 8`, from `A_atom = 77/87/96`, `R0 = 72/82/93`, `W4_Aa_cap4 = 82/91/99`):**
+  - **`W9_Union_fw_cap4_512` (frontier-weighted Union):** `@8 = 74`, `@16 = 88`, **`@32 = 99/256`** (`+8/−5` vs `A_atom`, `+6` vs `R0`, **`+4` over uniform Union**, `0` false closes, `l_1step = 1`, `35` multistep).
+  - `W9_Union_cap4_512` (uniform Union): `@8 = 80`, `@16 = 87`, `@32 = 95/256` (`0` false closes).
+  - `W9_SS24_cap4_512` (uniform SS24): `@8 = 77`, `@16 = 90`, `@32 = 94/256` (`0` false closes).
+  - `S5_matchmaker_1024` vs `S5_uniform_1024` (Study 5 matched `N = 1,024`): both `@8 = 79`, `@32 = 96/256` (`0` vs `3` false closes; Matchmaker yielded `+33.9%` more multistep steps per target).
+  - `W9_rloo_pos_a015` (low-`α` RLOO): `@8 = 76`, `@32 = 92/256` (weaker than `rl_alpha = 0.5`'s `98/256`).
+- **Compute:** `6.53 GPU-h` (~`95` CPU core-h) for Wave 9 (`40.66 GPU-h` cumulative).
+- **Active now (`Wave 10`, ~1.4 h, ETA ~05:30 CET):** Testing 5 zero-cost in-tree reversal arms (inspired by Haken's Programme I Pillar 2 handoff: `340` legal-sibling reversals in R1, `505` in R1+R2, `801` non-greedy reversals; `2×` and `4×` up-weighting + reversal-only + `Union rev4×+ss2×`), evaluated on `panel_256` `B = 32`. Immediately after Wave 10: **Wave 11 (`panel_512` full head-to-head tournament of top finalists)** → **Study 6 freeze & multi-seed untouched `fresh_512` confirmation (`R-LN-42M s1/s2`, `D8-42M s1/s2`)**.
+
+---
+
 ## 2027-01-01 21:30 CET · Wave 8 complete (Study 4c EGGROLL & Study 3 `r`-schedules); launching Wave 9 (Stronger-Search Self-Distillation + Study 5 Matchmaker)
 
 **Summary:** Completed Wave 8 (Study 4c EGGROLL / low-rank ES and full Study 3 posttraining `r`-schedule matrix across `r_test ∈ {1, 3, 6}`, `4.75 GPU-h`, `0` integrity faults), and uploaded the SHA-256 exclusion file for Programme I (`LVR-Science-Haken`) privately to Drive (`91bb7def…`, never in public Git). Two clear verdicts: (1) **EGGROLL / low-rank ES** moved in-batch fitness (`20 → 22/64`) but did not transfer to held-out `panel_256` (`95/256`, `~50×` less Lean-CPU-efficient than gradient methods); (2) **keep the pretraining `r̄ = 3` distribution (`r_mode = orig`) during posttraining and `r_test = 3` at evaluation** — `orig` (`99/256`) beat every fixed `r` (`fixed:1 = 95`, `fixed:3 = 93`, `r6 = 95`), `r_test = 1` dropped `−15.23 pp` (`57/256`), and 512u of `r = 6` posttraining only lifted `r_test = 6` from `83 → 85/256` (still `−14` behind `r_test = 3` at `1.8×` search time). Launched Wave 9 overnight (Stronger-Search Self-Distillation using `k_over = 24 → 8` `logp_only` collection on `acq_2048` + Study 5 NanoProof Matchmaker-1024 vs Uniform-1024 + tuned pure-positive Frontier-RLOO).
