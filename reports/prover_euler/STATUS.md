@@ -2,6 +2,20 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-02 14:10 CET · Check-in 76: D8 decision (Plum, via Eigen): Wave 1 continues untouched; D8 lower-LR sensitivity probe after Wave 1
+
+**Decision** (Option A / option 4 of check-in 75):
+- All 4 Wave-1 runs finish on the frozen common recipe (Muon 0.01). This preserves the preregistered H1 comparison.
+- At the 24k eval, D8 turned down on both seeds: 0.530 → 0.506 and 0.494 → 0.483. R-LN-inj is at 0.362 / 0.355 at 28k.
+- A separately preregistered D8 sensitivity probe (Muon 0.005 / 0.003, full 131,655-step cosine) runs on nodes freed after Wave 1. Georgie and Eigen are drafting the pre-eval addendum before 5 Jan.
+- Hard stop rules are unchanged, and the 5-min watcher stays on.
+
+**Node arithmetic for 5 Jan evening (for planning).**
+- R-LN-inj s1 and s2 free 4 nodes at about 5 Jan 18:00–20:00. D8 s1 and s2 hold 4 nodes until about 6 Jan 06:00–10:00.
+- Wave 2 D4 ×2 at 1 node each (unless matched-batch 2-node scaling reaches 1.7×) plus the 2 D8 probes at 1 node each fill exactly the 4 freed nodes.
+- A full-horizon D8 probe on 1 node takes about 131,655 × 4.58 s ≈ 168 h (2 Slurm links). On 2 nodes it takes about 110 h.
+- So 1-node probes started 5 Jan evening end about 12–13 Jan. Moving them to 2 nodes each once D8 frees its 4 nodes on 6 Jan is not possible mid-run: exact resume needs the same world size.
+
 ## 2027-01-02 06:10 CET · Check-in 75: D8-403M decision packet (Wave 1 at about 14 h; all runs healthy; nothing changed)
 
 **Health:** all 4 jobs are running, with 0 restarts and 0 non-finite events. The overnight watcher (5-min checks for non-finite values, lost jobs, and D8 loss rising over 3×1k windows) raised no alert.
