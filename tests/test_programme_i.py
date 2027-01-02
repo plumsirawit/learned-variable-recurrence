@@ -604,3 +604,34 @@ def test_i3_exact_per_code_backward_matches_joint_autograd(objective: str):
         assert torch.allclose(p1.grad, p2.grad, atol=1e-5, rtol=1e-4), f"grad mismatch on {n1}"
 
 
+def test_stage2_top_p_and_single_frontier_code_selection():
+    """Verify Stage 2 top-p nucleus filtering and learned/uniform/locked1 code selection."""
+    from programme_i.stage2_track2a1 import sample_next_token_top_p, select_single_frontier_codes
+
+    # Sharp logits: token 2 has ~0.92 prob, token 5 has ~0.07 prob, others ~1e-5
+    logits = torch.full((64, 10), -12.0)
+    logits[:, 2] = 0.0
+    logits[:, 5] = -2.5
+    torch.manual_seed(0)
+    nxt, logp = sample_next_token_top_p(logits, temp=1.0, top_p=0.95, greedy_row0=True)
+    assert int(nxt[0].item()) == 2
+    # Every sampled token with top_p=0.95 must stay within nucleus {2, 5}
+    assert set(nxt.tolist()).issubset({2, 5})
+    assert torch.allclose(logp, torch.log_softmax(logits, dim=-1))
+
+    # Very small top_p must still keep top-1 token without NaN/error
+    nxt_tiny, _ = sample_next_token_top_p(logits, temp=1.4, top_p=0.01, greedy_row0=True)
+    assert set(nxt_tiny.tolist()) == {2}
+
+    prior = torch.tensor([0.05, 0.05, 0.60, 0.10, 0.05, 0.05, 0.05, 0.05])
+    rng = torch.Generator().manual_seed(42)
+    locked = select_single_frontier_codes(prior, 8, "locked1", rng)
+    assert locked == [2] * 8
+    learned = select_single_frontier_codes(prior, 8, "learned", rng)
+    assert len(learned) == 8 and learned[0] == 2
+    unif_draws = [select_single_frontier_codes(prior, 8, "uniform", rng) for _ in range(30)]
+    flat_u = [c for d in unif_draws for c in d]
+    assert len(set(flat_u)) == 8
+
+
+
