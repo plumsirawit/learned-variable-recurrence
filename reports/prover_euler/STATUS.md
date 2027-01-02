@@ -2,6 +2,62 @@
 
 Branch `prover-euler`. Brief: director note `2026-12-28_putnam_dropped_c1_to_euler.md` §4. The newest director note is operative. Aggregates only; private paths and per-problem data stay off git.
 
+## 2027-01-02 06:10 CET · Check-in 75: D8-403M decision packet (Wave 1 at about 14 h; all runs healthy; nothing changed)
+
+**Health:** all 4 jobs are running, with 0 restarts and 0 non-finite events. The overnight watcher (5-min checks for non-finite values, lost jobs, and D8 loss rising over 3×1k windows) raised no alert.
+The LR factor is 0.95–0.97 of peak on every run.
+
+**Dev NLL per char** (every 2k steps):
+
+| Run | 2k | 4k | 6k | 8k | 10k | 12k | 14k | 16k | 18k |
+|---|---|---|---|---|---|---|---|---|---|
+| R-LN-inj s1 | 0.562 | 0.477 | 0.439 | 0.420 | 0.410 | 0.397 | 0.390 | 0.391 | 0.398 |
+| R-LN-inj s2 | 0.565 | 0.487 | 0.449 | 0.423 | 0.410 | 0.396 | 0.393 | 0.392 | 0.389 |
+| D8 s1 | 0.557 | 0.523 | 0.511 | 0.509 | 0.506 | 0.509 | 0.505 | 0.505 | — |
+| D8 s2 | 0.556 | 0.519 | 0.512 | 0.508 | 0.501 | 0.502 | 0.499 | 0.497 | — |
+
+**Train loss / mean pre-clip grad norm** (1k windows):
+
+| Run | 2k | 4k | 6k | 8k | 10k | 12k | 14k | 16k | 18k |
+|---|---|---|---|---|---|---|---|---|---|
+| R-LN-inj s1 | 0.259 / 0.28 | 0.213 / 0.20 | 0.190 / 0.18 | 0.177 / 0.16 | 0.166 / 0.15 | 0.163 / 0.14 | 0.158 / 0.13 | 0.156 / 0.13 | 0.150 / 0.12 |
+| D8 s1 | 0.243 / 0.24 | 0.229 / 0.21 | 0.216 / 0.23 | 0.215 / 0.25 | 0.218 / 0.26 | 0.215 / 0.30 | 0.218 / 0.29 | 0.216 / 0.28 | — |
+| D8 s2 | 0.253 / 0.24 | 0.225 / 0.21 | 0.212 / 0.22 | 0.214 / 0.24 | 0.216 / 0.25 | 0.211 / 0.26 | 0.213 / 0.26 | 0.211 / 0.26 | — |
+
+R-LN-inj s2 tracks s1 within about 0.005.
+
+**Recurrence telemetry (R-LN-inj).**
+- gamma L2 rose from 3.7 to 4.1, with gamma max from 0.27–0.31 to 0.31–0.39.
+- The relative step at r = 3 is 0.84 / 0.19 / 0.08 and stable.
+
+**Checkpoint statistics** (read-only, CPU: top singular value / weight RMS / largest norm gain per block).
+- **R-LN-inj, 14k → 18k:** weights are near equilibrium. The core block's top singular value is 16.1 → 16.2 and 15.1 → 14.3, RMS 0.059 → 0.060, largest norm gain 1.34 → 1.38–1.42.
+- **D8, 12k → 16k:** the top blocks are still growing. Block 7's top singular value is 17.6 → 18.4 and 16.6 → 17.2, with RMS 0.062 → 0.065. Block 7's largest norm gain is 1.39–1.40 → 1.52.
+  - The weight-growth and gain-growth gradient runs upward through the stack, in blocks 4–7 on both seeds.
+
+**Reading.**
+- D8 ran level with R-LN-inj to about 2k steps (0.557 vs 0.562), then stalled at about 0.50–0.51 from 6k onward. Its gradient norm rose from 0.21 to about 0.28 and has now levelled off, and its upper-block weights and norm gains are still growing.
+- In the 1k-step grid, where the LR decayed quickly, D8 with Muon 0.01 was the best arm.
+- Together this points to the peak learning rate being too high for the deeper dense stack when held for many steps. It does not point to a capacity limit.
+- R-LN-inj is also flattening at peak LR (about 0.39 at 14–18k), so a lower LR might help it too.
+
+**Options for the director and Plum.**
+1. **Let both D8 runs continue.**
+   - Cost: none. D8 finishes around 6 Jan morning.
+   - Risk: H1 would then compare a well-tuned R-LN-inj against a D8 that sat about 30 h at a likely too-high peak LR. Recovery during the cosine decay is plausible but not known.
+2. **Restart both D8 runs from scratch at a lower Muon LR** (0.005 or 0.003) with an explicit preregistration addendum.
+   - Cost: about 16k steps × 2 runs of D8 progress (about 14 h on 4 nodes, about 112 GPU-h) discarded.
+   - New D8 ETA: about 111 h after restart, so about 6–7 Jan. The Wave 2 D4 start is unaffected.
+   - Fairness: this changes one arm's optimizer settings only. The addendum should state a per-arm selection rule, or apply the same check to R-LN-inj.
+3. **Bounded probe first.** Cancel D8 s2 (seed 1 keeps running as the reference) and use its 2 nodes for two 1-node D8 probes from scratch, at Muon 0.005 and 0.003, with the production schedule.
+   - Compare dev NLL at 6k steps (about 7.6 h on 1 node) against D8 at 6k (0.511/0.512) and R-LN-inj at 6k (0.439/0.449).
+   - Then restart D8 at the winning LR, or keep seed 1 if neither helps.
+   - Cost: D8 s2's progress (about 56 GPU-h) plus about 30 GPU-h of probes. It stays within 16 GPUs.
+4. **Variant of 3:** run the two probes on 1 node each only when nodes free up after the R-LN-inj runs finish (about 5 Jan evening).
+   - Cost: no waste now, but the D8 decision would slip by about 3.5 days.
+
+**Recommendation (Eagle):** option 3. It gives a clean, matched-schedule answer in about 8 h for about 86 GPU-h, keeps a D8 reference run alive, and supports a principled per-arm LR addendum before any miniF2F scoring. The decision rests with the director and Plum.
+
 ## 2027-01-02 01:45 CET · Check-in 74: Wave 1 healthy at about 10 h, but D8-403M has plateaued (flag for director; no action taken)
 
 **Health:** all 4 jobs are running with 0 restarts. No NaN or Inf, no stop or resume events. Checkpoint rotation is correct (last 3 scheduled kept). Scratch use is 29 GB.
