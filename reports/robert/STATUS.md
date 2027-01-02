@@ -4,6 +4,24 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-02 08:25 CET · Wave 11 complete (full `panel_512` tournament: `W10_rev_legsib_2x` #1 at `215/512`, `+2.93 pp` vs `R0`, `p = 0.017`); launching Wave 12 (even-spread `8/64` check before Study 6 freeze)
+
+**Summary:** Completed Wave 11 (full `panel_512`, `n = 512`, standard `base k = 8`, Lean 4.37 + driver v2, `B = 32`, `2.85 GPU-h`, `0` integrity faults across 5,120 searches). On the synthetic `ATOM`-adapted parent (`A_atom_1024 = 203/512`, matched `R0 = 200/512`), **zero-cost 1-round simplified EI + `2×` in-tree legal-sibling reversals (`W10_rev_legsib_2x`) finished `#1` overall at `215/512` (`41.99%`, `+12 = +2.34 pp [0.00, 4.69]` vs `A_atom`, **`+15 = +2.93 pp [0.78, 5.27]`, `p = 0.0167`** vs `R0`, `78` multistep)**, just ahead of uniform `W4_Aa_cap4` (`214/512`, `+2.73 pp`, `p = 0.0335` vs `R0`, `@8 = 179`, `p = 0.008`) and well ahead of `RLOO_posonly` (`205/512`, `p = 0.46`). Also caught an important implementation detail on raw `P0`: front-loading `max_epochs = 4.0` at `16/64` exhausted `P0`'s `913`-step pool at step `228/512` and ran `284` pure-replay cooldown steps (`204/512` vs `P0_B2_dec31 = 213/512`, `+3.32 pp`, `p = 0.0033`). Launched **Wave 12** (~1.5 h) testing **evenly spread `prac_slots = 8/64`** (`~4` epochs across ALL 512 steps, zero cooldown washout) on full `panel_512` before locking ONE recipe for Study 6 multi-seed confirmation on untouched `fresh_512`.
+
+- **Wave 11 full `panel_512` (`n = 512`, standard `base k = 8`, Lean 4.37 + v2, `B = 32`, `0` integrity faults):**
+  - *From synthetic `ATOM` parent (`A_atom_1024`):*
+    - `Aatom_1024` parent: `@8 = 167 (32.62%)`, `@16 = 185`, `@32 = 203/512 (39.65%)`, `multi = 75`.
+    - `Aa_R0_512` (matched replay control): `@8 = 164 (32.03%)`, `@16 = 181`, `@32 = 200/512 (39.06%)`, `multi = 69`.
+    - **`Aa_W10_rev_legsib_2x`** (**#1 at `B = 32`**, 0 extra Lean calls): `@8 = 175 (34.18%)`, `@16 = 193`, **`@32 = 215/512 (41.99%)`** (`+12 = +2.34 pp [0.00, 4.69]` vs `A_atom`, **`+15 = +2.93 pp [0.78, 5.27]`, `p = 0.0167`** vs `R0`, `multi = 78`, `l_1step = 2`).
+    - **`Aa_W4_cap4`** (**#1 at `B = 8` & `16`**): **`@8 = 179 (34.96%)` (`+15`, `p = 0.008` vs `R0`), `@16 = 201`, `@32 = 214/512 (41.80%)`** (`+14 = +2.73 pp [0.39, 5.08]`, `p = 0.0335` vs `R0`).
+    - `Aa_W10_rev_union_4x`: `@8 = 178 (34.77%)`, `@16 = 199`, `@32 = 212/512 (41.41%)` (`+12 = +2.34 pp`, `p = 0.036` vs `R0`, `multi = 80`).
+    - `Aa_RLOO_posonly`: `@8 = 170`, `@16 = 192`, `@32 = 205/512 (40.04%)` (`+5`, `p = 0.46` vs `R0`).
+  - *From raw `v0` parent (`P0`):* `P0 = 144 / 196`, `P0_R0 = 170 / 201` (`+0.98 pp`), **`P0_B2_dec31 = 179 / 213` (`+17 = +3.32 pp [1.17, 5.47]`, `p = 0.0033`)**, front-loaded `P0_rev_legsib_2x = 169 / 204` (washed out by 284 pure-replay steps).
+- **Compute:** `2.85 GPU-h` (~`51` CPU core-h) for Wave 11 (`44.99 GPU-h` cumulative).
+- **Active now (`Wave 12`, ~1.5 h, ETA ~10:00 CET):** Testing evenly spread `prac_slots = 8/64` (`~3.8–4.5` epochs across all 512 steps, zero cooldown washout) on full `panel_512` (`Aa_spread8_rev2x`, `Aa_spread8_unif`, `P0_spread8_rev2x`). Immediately after Wave 12: **freeze ONE recipe → launch Study 6** (multi-seed, multi-architecture confirmation on untouched `fresh_512` / `fresh_384` across `R-LN-42M s1/s2` and `D8-42M s1/s2`, plus locked `miniF2F Valid` v2 transfer check).
+
+---
+
 ## 2027-01-02 05:32 CET · Wave 10 complete (Haken zero-cost in-tree reversals break `100/256` twice!); launching Wave 11 (full `panel_512` finalist tournament)
 
 **Summary:** Completed Wave 10 (`5` zero-cost in-tree reversal arms inspired by Haken's Programme I Pillar 2 handoff, `1.48 GPU-h`, `0` integrity faults). **Zero-cost in-tree legal-sibling reversal up-weighting broke the `100/256` barrier twice — setting new all-time Phase 2 highs across `@8`, `@16`, and `@32`!** On the exact same 1-round `div k = 8` collection (`0` extra Lean calls!), `W10_rev_legsib_2x` (`2×` legal-sibling reversals, `0.25×` greedy 1-step, `max_epochs = 4.0`) hit **`100/256`** (`+4` vs `A_atom`, **`+7 = +2.73 pp` vs `R0`**, **`0` 1-step losses** at both `B = 8` and `B = 32`, `37` multistep). Combining reversals with the Wave 9 `R1 + SS24` Union (`W10_rev_union_4x`: `4×` legal-sibling reversals + `2×` SS24-newly-unlocked) hit **`@8 = 84`, `@16 = 94`, `@32 = 101/256`** (`+5 = +1.95 pp` vs `A_atom`, **`+8 = +3.12 pp` vs `R0`**, `39` multistep) — `#1` at every single budget! Launching **Wave 11** now: completing full **`panel_512` (`n = 512`)** head-to-head across all 10 finalists and controls (including testing `rev_legsib_2x` directly from raw `P0` vs `B2_dec31`) before freezing ONE recipe for Study 6 multi-seed confirmation on untouched `fresh_512`.
