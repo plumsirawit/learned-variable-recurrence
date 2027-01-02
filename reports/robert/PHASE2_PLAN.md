@@ -130,3 +130,21 @@ Incorporating Plum & Dante's `45125bbe` Part C authorization and Plum's 31 Dec 1
    - **4d. Frozen-trunk `Q(s, a)` tactic-reranker & within-theorem `V_within(s')` probe:** Eliminates V64's two structural flaws (shared-trunk policy corruption and between-theorem-only labels). Train a frozen-trunk (zero policy-weight perturbation) `Q(s, a)` head on `(goal, tactic) → {verified/open vs real E/P error}` to rerank `k = 16–24 → top 8` candidates before Lean calls, and separately gate a frozen-trunk pairwise `V_within(s')` head strictly on **within-theorem AUC** (on-path vs off-path states from the *same* solved theorem) before any search evaluation.
 3. **Promotion bar (unchanged, per `45125bbe` Part C):** Any Phase 2 winner replaces the frozen `B2_ei_atomrep` fallback only if it beats both `B2` and matched `R0` on `fresh_512` at `B = 32` under Study 6 multi-seed confirmation and fits within Euler's ~24 Jan posttraining compute window.
 
+---
+
+## Addendum 2 · 2027-01-02 10:05 CET · Study 6 Recipe Freeze (`EI-RevCap4`) Before Touching `fresh_512`
+
+Locked strictly on `panel_512` (`n = 512`, `0` touches to `fresh_512` during Phase 2) before launching Study 6 multi-seed confirmation across `R-LN-42M s1/s2` and `D8-42M s1/s2` (all starting from synthetic `ATOM`-adapted parents `A_atom_1024` to match January's `ATOM v1.1` parents without `ALL → ATOM` confound):
+
+- **Frozen Phase 2 candidate — `EI-RevCap4` (`panel_512` `#1` at `215/512`, `+2.34 pp` vs `A_atom`, `+2.93 pp [0.78, 5.27]`, `p = 0.0167` vs `R0`, `0` extra Lean collection calls beyond `B2`):**
+  1. **Collection:** Single round of on-policy `B = 32` `div (cap = 2, k = 8)` search under Lean `4.37.0-rc2` / Mathlib `0c200c9b` + driver v2 (`e7ca8fc10b8d3295`) with `--trace-all --log-fail` on `acq_2048` (`2,048` disjoint non-benchmark, non-certificate statements). Cold verification is the sole accept gate.
+  2. **1-pass cold-verified proof simplification:** Shorten redundant tactics along verified multistep proofs via driver v2 state replay + cold verification (`simplify_p2.py`, CPU-only ~1 min).
+  3. **Zero-cost in-tree legal-sibling reversal weighting (`tag_reversals.py`):** Using exact descending-`logp` call order already in `--log-fail`: `2.0×` if an earlier legal `O` sibling failed to close before the winning tactic; `0.25×` for greedy rank-0 1-step proofs; `1.0×` otherwise.
+  4. **Training (`512` steps, global batch `64`, `r_mode = orig`):** Fresh AdamW (`betas = (0.9, 0.95)`, `weight_decay = 0.01`, `eps = 1e-8`), `peak = 1e-5`, trapezoid `warm = 128`, flat `256`, cool `128`, global grad-norm clip `1.0`, bf16 autocast with fp32 master weights, deterministic whole-batch character-weighted CE (`sum(CE)/total_chars`); `16/64` weighted simplified EI + `48/64` `ATOM` replay, capped at **`max_epochs = 4.0`** with pure `ATOM` replay backfill for a clean replay-anchored cooldown tail.
+- **Matched Study 6 controls per model (all from the same `A_atom_1024` parent & same `acq_2048` collection):**
+  1. `A_atom_1024` unchanged parent;
+  2. `R0` matched 512-step pure `ATOM` replay (`fresh` AdamW `warm = 64`);
+  3. `B2_fb` exact `45125bbe` Part B frozen fallback (`16/64` uncapped unsimplified shuffled EI, `fresh` AdamW `warm = 64`, `r_mode = orig`).
+- **Evaluation:** Untouched `fresh_512` (reporting both full `512` and strictly-untouched `fresh_384 = fresh[128:]`) at `B = 8, 16, 32` (`base k = 8`, Lean 4.37 + driver v2), pooled across 4 models (`2,048` trials on `fresh_512`, `1,536` on `fresh_384`), followed by a post-freeze diagnostic transfer check on `miniF2F Valid` (`244`, Lean 4.37 + driver v2, `B = 8` & `B = 32`).
+
+

@@ -4,6 +4,22 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-02 10:05 CET · Wave 12 complete; froze `EI-RevCap4` before touching `fresh_512` and launching Study 6A (`R-LN-42M s1/s2`)
+
+**Summary:** Completed Wave 12 (`3` evenly spread `8/64` arms on full `panel_512`, `1.62 GPU-h`, `0` integrity faults). Wave 12 cleanly confirmed both mechanisms at `n = 512`: (1) **zero-cost in-tree legal-sibling reversal weighting (`rev2x`) beat uniform EI in both paired contrasts** (`204 → 211` under `spread8`, `214 → 215` under `cap4_front`), and (2) **front-loaded `16/64` + `max_epochs = 4.0` replay-cooldown tail beat evenly spread `8/64` in both contrasts** (`214` vs `204` uniform; **`215` vs `211` with `rev2x`**). Formally froze **`EI-RevCap4`** in [`PHASE2_PLAN.md`](PHASE2_PLAN.md) Addendum 2 prior to touching `fresh_512`, and launching **Study 6A** (`R-LN-42M s1` & `s2` × 4 arms: `A_atom` parent, `R0` replay control, exact `45125bbe` Part B `B2_fb`, and frozen `EI-RevCap4`) on untouched `fresh_512` (`fresh_384`) at `B = 8, 16, 32`.
+
+- **Wave 12 full `panel_512` (`n = 512`, `B = 32`, `0` integrity faults):**
+  - *From `A_atom_1024 = 203/512` (`Aa_R0 = 200/512`):*
+    - **`Aa_W10_rev2x_front` (frozen `EI-RevCap4`):** `@8 = 175`, `@16 = 193`, **`@32 = 215/512 (41.99%)`** (`+12 = +2.34 pp [0.00, 4.69]` vs `A_atom`, **`+15 = +2.93 pp [0.78, 5.27]`, `p = 0.0167`** vs `R0`, `78` multistep).
+    - `Aa_W4_cap4_front` (uniform, `cap4` front-loaded): `@8 = 179`, `@16 = 201`, `@32 = 214/512 (41.80%)` (`+14`, `p = 0.0335` vs `R0`).
+    - `Aa_spread8_rev2x` (`8/64` even spread, `rev2x`): `@8 = 178`, `@16 = 197`, `@32 = 211/512 (41.21%)` (`+11`, `p = 0.071` vs `R0`; `+7` over `spread8_unif`).
+    - `Aa_spread8_unif` (`8/64` even spread, uniform): `@8 = 170`, `@16 = 185`, `@32 = 204/512 (39.84%)` (`+4`, `p = 0.57` vs `R0`).
+  - *From raw `P0 = 196/512`:* `P0_spread8_rev2x = 206/512` (`@8 = 177`, `+33` vs `P0`), behind `P0_B2_dec31 = 213/512` (which used a `1,720`-step multi-model pool vs `913` single-pass steps).
+- **Compute:** `1.62 GPU-h` (~`29` CPU core-h) for Wave 12 (`46.61 GPU-h` cumulative).
+- **Active now (`Study 6A`, ~6.5 h, ETA ~16:40 CET):** Confirmatory 2-seed `R-LN-42M` (`s1` & `s2`) × 4 arms (`A_atom`, `R0`, exact Part B `B2_fb`, frozen `EI-RevCap4`) on untouched `fresh_512` (`fresh_384`) at `B = 8, 16, 32` (`1,024` trials on `fresh_512`, `768` on strictly-untouched `fresh_384`). Immediately followed tonight by **Study 6B** (identical 2-seed confirmation on `D8-42M s1/s2`).
+
+---
+
 ## 2027-01-02 08:25 CET · Wave 11 complete (full `panel_512` tournament: `W10_rev_legsib_2x` #1 at `215/512`, `+2.93 pp` vs `R0`, `p = 0.017`); launching Wave 12 (even-spread `8/64` check before Study 6 freeze)
 
 **Summary:** Completed Wave 11 (full `panel_512`, `n = 512`, standard `base k = 8`, Lean 4.37 + driver v2, `B = 32`, `2.85 GPU-h`, `0` integrity faults across 5,120 searches). On the synthetic `ATOM`-adapted parent (`A_atom_1024 = 203/512`, matched `R0 = 200/512`), **zero-cost 1-round simplified EI + `2×` in-tree legal-sibling reversals (`W10_rev_legsib_2x`) finished `#1` overall at `215/512` (`41.99%`, `+12 = +2.34 pp [0.00, 4.69]` vs `A_atom`, **`+15 = +2.93 pp [0.78, 5.27]`, `p = 0.0167`** vs `R0`, `78` multistep)**, just ahead of uniform `W4_Aa_cap4` (`214/512`, `+2.73 pp`, `p = 0.0335` vs `R0`, `@8 = 179`, `p = 0.008`) and well ahead of `RLOO_posonly` (`205/512`, `p = 0.46`). Also caught an important implementation detail on raw `P0`: front-loading `max_epochs = 4.0` at `16/64` exhausted `P0`'s `913`-step pool at step `228/512` and ran `284` pure-replay cooldown steps (`204/512` vs `P0_B2_dec31 = 213/512`, `+3.32 pp`, `p = 0.0033`). Launched **Wave 12** (~1.5 h) testing **evenly spread `prac_slots = 8/64`** (`~4` epochs across ALL 512 steps, zero cooldown washout) on full `panel_512` before locking ONE recipe for Study 6 multi-seed confirmation on untouched `fresh_512`.
