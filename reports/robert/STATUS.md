@@ -4,6 +4,20 @@ Newest entries first. All timestamps in CET. Branch: `robert-ei` (branched from 
 
 ---
 
+## 2027-01-02 16:15 CET · Study 6A complete (`R-LN-42M s1+s2`, `n = 1,024` on `fresh_512`: `EI-RevCap4` `+2.54 pp`, `p = 0.0038` vs `A_atom` & `+1.66 pp`, `p = 0.0396` vs `R0`); launching Study 6B (`D8-42M s1/s2`)
+
+**Summary:** Completed Study 6A (`R-LN-42M s1` & `s2` starting from synthetic `ATOM`-adapted parents `A_atom_1024`, `6.21 GPU-h`, `0` integrity faults across 6,144 searches). **Both on-policy v2 EI recipes (`EI-RevCap4` and exact `45125bbe` Part B `B2_fb`) beat both the already-`ATOM`-saturated parent and matched fresh replay `R0` on untouched `fresh_512` at `B = 32`!** Pooled across `R-LN-42M s1 + s2` (`n = 1,024`), **`EI-RevCap4` finished `#1` at `424/1,024 (41.41%)`** (`+26 = +2.54 pp [0.88, 4.20]`, `p = 0.00384` vs `A_atom`; `+17 = +1.66 pp [0.20, 3.12]`, `p = 0.0396` vs `R0`; `+2` vs `B2_fb`, `p = 0.90`, with `2.7×` lower `ΔNLL_ATOM` drift), driven by a strong **`s2` (never-touched seed) win (`220/512 = 42.97%`, `+15`, `p = 0.0135` vs `R0`, `+9` over `B2_fb`)**, while `B2_fb` led on `s1` (`211` vs `204`) and edged `fresh_384` (`295` vs `291`, `p = 0.67`). Launching **Study 6B (`D8-42M s1/s2`)** now (~7.5 h) to complete the full `4`-model (`2,048`-trial) confirmatory matrix.
+
+- **Study 6A `R-LN-42M` results (`fresh_512`, standard `base k = 8`, Lean 4.37 + driver v2, `B = 32`, `0` integrity faults):**
+  - *`R-LN-42M s1` (`512` targets):* `A_atom = 193`, `R0 = 202`, **`B2_fb = 211`** (`+18 = +3.52 pp`, `p = 0.0133`), `EI-RevCap4 = 204` (`+11 = +2.15 pp`).
+  - *`R-LN-42M s2` (`512` targets; brand-new seed, `acq_2048` solved `733/2,048`, `51/257` multistep simplified, `338` legal-sibling rev):* `A_atom = 205`, `R0 = 205`, `B2_fb = 211` (`+6`), **`EI-RevCap4 = 220 (42.97%)`** (**`+15 = +2.93 pp`, `p = 0.020` vs `A_atom`, `p = 0.0135` vs `R0`, `+9` vs `B2_fb`**).
+  - *Pooled `R-LN-42M s1 + s2` (`fresh_512`, `n = 1,024`):* `A_atom = 398 (38.87%)`, `R0 = 407 (39.75%)`, `B2_fb = 422 (41.21%)`, **`EI-RevCap4 = 424 (41.41%)`** (`@8 = 342` vs `338/330/334`; `@32`: **`+2.54 pp [0.88, 4.20]`, `p = 0.00384`** vs `A_atom`; **`+1.66 pp [0.20, 3.12]`, `p = 0.0396`** vs `R0`; `+0.20 pp [−1.27, 1.76]`, `p = 0.90` vs `B2_fb`).
+  - *Strictly-untouched `fresh_384` (`fresh[128:]`, `n = 768` pooled):* `A_atom = 275 (35.81%)`, `R0 = 287 (37.37%)`, `B2_fb = 295 (38.41%)`, `EI-RevCap4 = 291 (37.89%)` (`+2.08 pp [0.26, 3.91]`, `p = 0.0328` vs `A_atom`; `−0.52 pp`, `p = 0.67` vs `B2_fb`).
+- **Compute:** `6.21 GPU-h` (~`110` CPU core-h) for Study 6A (`52.82 GPU-h` cumulative).
+- **Active now (`Study 6B`, ~7.5 h, ETA ~23:50 CET):** Identical pipeline on `D8-42M s1` & `s2` (`A_atom_1024`, on-policy `acq_2048` v2 collection, 1-pass simplification + zero-cost reversals, `R0`, `B2_fb`, `EI-RevCap4`, `fresh_512` `B = 32` evals), yielding the full `4`-model (`2,048`-trial) confirmatory verdict.
+
+---
+
 ## 2027-01-02 10:05 CET · Wave 12 complete; froze `EI-RevCap4` before touching `fresh_512` and launching Study 6A (`R-LN-42M s1/s2`)
 
 **Summary:** Completed Wave 12 (`3` evenly spread `8/64` arms on full `panel_512`, `1.62 GPU-h`, `0` integrity faults). Wave 12 cleanly confirmed both mechanisms at `n = 512`: (1) **zero-cost in-tree legal-sibling reversal weighting (`rev2x`) beat uniform EI in both paired contrasts** (`204 → 211` under `spread8`, `214 → 215` under `cap4_front`), and (2) **front-loaded `16/64` + `max_epochs = 4.0` replay-cooldown tail beat evenly spread `8/64` in both contrasts** (`214` vs `204` uniform; **`215` vs `211` with `rev2x`**). Formally froze **`EI-RevCap4`** in [`PHASE2_PLAN.md`](PHASE2_PLAN.md) Addendum 2 prior to touching `fresh_512`, and launching **Study 6A** (`R-LN-42M s1` & `s2` × 4 arms: `A_atom` parent, `R0` replay control, exact `45125bbe` Part B `B2_fb`, and frozen `EI-RevCap4`) on untouched `fresh_512` (`fresh_384`) at `B = 8, 16, 32`.
