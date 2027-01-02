@@ -634,4 +634,52 @@ def test_stage2_top_p_and_single_frontier_code_selection():
     assert len(set(flat_u)) == 8
 
 
+def test_rln_local_mixture_exact_per_code_backward_matches_joint():
+    """Verify RLNLocalMixturePolicy exact per-code EM backward matches joint logsumexp on TacGen(loop=...)."""
+    import copy
+    from scripts import train_tacgen as tg
+    from programme_i.stage2_track2a2_rln import (
+        RLNLocalMixturePolicy,
+        rln_local_chunk_backward_exact,
+        tacgen_tactic_log_prob,
+    )
+
+    torch.manual_seed(41)
+    loop_cfg = {"pre": 1, "core": 1, "coda": 1, "r": 2, "ln": True}
+    bb = tg.TacGen(nv=64, d=32, h=4, ffn=64, maxlen=128, loop=loop_cfg)
+    bb.r_now = bb.r_eval = 2
+    m_ref = RLNLocalMixturePolicy(bb, nv=64, d=32, num_codes=4, enc_d=16).train()
+    m_eff = copy.deepcopy(m_ref)
+
+    trajs = [
+        [("⊢ a + 0 = a", "simp"), ("⊢ a = a", "rfl")],
+        [("⊢ x + y = y + x", "induction x"), ("⊢ 0 + y = y + 0", "simp")],
+    ]
+    rids, sids, stgt, smask, skeep = _pack_trajectories(trajs)
+    ntot = int(((stgt != -100) & smask.unsqueeze(-1)).sum().item())
+
+    # Reference joint autograd
+    B, T, _ = sids.shape
+    v_ids, v_tgt, v_keep = sids[smask], stgt[smask], skeep[smask]
+    ml = int(v_keep.sum(dim=1).max().item())
+    v_ids, v_tgt, v_keep = v_ids[:, :ml], v_tgt[:, :ml], v_keep[:, :ml]
+    log_w = m_ref.root_log_prior(rids)
+    lp_list = []
+    for z in range(m_ref.num_codes):
+        cond = m_ref.code_emb.weight[z].unsqueeze(0).expand(v_ids.shape[0], m_ref.d)
+        lp_list.append(tacgen_tactic_log_prob(m_ref.backbone, v_ids, v_tgt, cond=cond, keep=v_keep))
+    step_lp = torch.zeros(B, T, m_ref.num_codes)
+    step_lp[smask] = torch.stack(lp_list, dim=-1)
+    loss_ref = -local_trajectory_log_prob(log_w, step_lp, step_mask=smask).sum() / float(ntot)
+    loss_ref.backward()
+
+    loss_eff = rln_local_chunk_backward_exact(m_eff, rids, sids, stgt, smask, skeep, ntot, use_amp=False)
+    assert abs(float(loss_ref.item()) - loss_eff) < 1e-6
+    for (n1, p1), (n2, p2) in zip(m_ref.named_parameters(), m_eff.named_parameters()):
+        assert n1 == n2
+        assert p1.grad is not None and p2.grad is not None
+        assert torch.allclose(p1.grad, p2.grad, atol=1e-5, rtol=1e-4), f"grad mismatch on {n1}"
+
+
+
 
